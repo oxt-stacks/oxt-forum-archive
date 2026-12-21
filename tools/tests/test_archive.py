@@ -395,7 +395,10 @@ class Build(unittest.TestCase):
             self.assertNotIn("<i>ann", page, name)
             # Our own script tag is the only one, and only on the index.
             self.assertEqual(page.count("<script"), 1 if name == "index.html" else 0, name)
-            self.assertIn("script-src 'self'", page)
+            self.assertIn("script-src 'self'; base-uri", page)
+            # Inline styles only for the colours a post may keep (phpbb.SAFE_STYLE);
+            # the CSP lets them through so coloured words keep their colour.
+            self.assertIn("style-src 'self' 'unsafe-inline';", page)
 
     def test_forum_links_point_into_the_archive(self):
         page = self.read("t/5.html")
@@ -409,6 +412,9 @@ class Build(unittest.TestCase):
         self.assertIn('<img src="https://openxtalk.org/forum/download/file.php?id=35">', page)  # not copied yet
         self.assertIn('<img src="https://github.com/o/r/releases/download/pictures-a/a.png">', page)
         self.assertIn('<a href="https://example.org/a.png?x=1&amp;y=2"', page)  # a link stays a link
+
+    def test_index_says_when(self):
+        self.assertIn("posts, last copied Dec 21, 2026 02:00 UTC.", self.read("index.html"))
 
     def test_search_index(self):
         rows = read_json(os.path.join(self.out, "search.json"))
