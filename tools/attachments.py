@@ -1,0 +1,326 @@
+"""Copy the forum's attached files, and every picture a post shows, into the archive.
+
+    GITHUB_TOKEN=... python3 tools/attachments.py --repo oxt-stacks/oxt-forum-archive
+        [--data data] [--delay 1.0] [--max-files 1500] [--max-bytes 1500000000]
+
+Every `download/file.php?id=N` that a post in data/topics names is
+downloaded once (as a guest) and stored as an asset of a GitHub release
+of this repository, a thousand to a release (`attachments-000`,
+`attachments-001`, ...: GitHub allows a thousand assets a release).
+Release assets, unlike the Pages site and the git history, have no
+total size limit, so the archive can hold every file however much the
+forum gathers. data/attachments.json records where each one went.
+
+Every other picture a post shows (`<img src=...>`: the forum's smilies,
+and pictures posted from other sites, which can vanish at any time) is
+copied the same way into `pictures-0` ... `pictures-f`, chosen by the
+hash of its address, and recorded in data/pictures.json. Only pictures
+are taken from other sites, at most 50 MB each; a link to a page or a
+download elsewhere is left as a link.
+
+A file no topic names any more (its topic or post was removed from the
+forum) is deleted from the release on the next run.
+
+Each run copies at most --max-files files and --max-bytes bytes, so the
+first runs spread the backlog over a few days instead of one long pull
+from the forum.
+"""
+
+import argparse
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from archive import BASE, USER_AGENT, load, save  # noqa: E402
+
+PER_RELEASE = 1000
+RETRY_MISSING_AFTER = timedelta(days=30)
+FILE_LINK = re.compile(r"(?:https?://(?:forums\.openxtalk\.org/|(?:www\.)?openxtalk\.org/forum/))"
+                       r"download/file\.php\?id=(\d+)")
+
+
+IMG_SRC = re.compile(r'<img [^>]*?src="([^"]+)"')
+MAX_PICTURE = 50_000_000
+
+
+def tag_for(aid):
+    return f"attachments-{aid // PER_RELEASE:03d}"
+
+
+def asset_name(aid, filename):
+    """GitHub keeps only some characters in an asset's name; choose them ourselves."""
+    stem = re.sub(r"[^A-Za-z0-9._-]+", "-", filename or "").strip("-.")[:100] or "file"
+    return f"{aid}-{stem}"
+
+
+def _post_html(data):
+    for path in glob.glob(os.path.join(data, "topics", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            topic = json.load(f)
+        for p in topic.get("posts", []):
+            yield p.get("html", "") + p.get("attachments", "")
+
+
+def referenced(data):
+    """Every attachment id named by a post in data/topics."""
+    ids = set()
+    for text in _post_html(data):
+        ids.update(int(i) for i in FILE_LINK.findall(html.unescape(text)))
+    return ids
+
+
+def referenced_pictures(data):
+    """Every picture address a post shows that is not an attachment."""
+    urls = set()
+    for text in _post_html(data):
+        for src in IMG_SRC.findall(text):
+            src = html.unescape(src)
+            if src.startswith(("http://", "https://")) and not FILE_LINK.match(src):
+                urls.add(src)
+    return urls
+
+
+def picture_key(url):
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()
+
+
+def picture_tag(key):
+    return f"pictures-{key[0]}"
+
+
+def picture_name(key, url):
+    tail = urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1]
+    stem = re.sub(r"[^A-Za-z0-9._-]+", "-", urllib.parse.unquote(tail)).strip("-.")[:80] or "picture"
+    return f"{key[:16]}-{stem}"
+
+
+def filename_of(headers, aid):
+    cd = headers.get("Content-Disposition", "")
+    m = re.search(r"filename\*=UTF-8''([^;]+)", cd) or re.search(r'filename="([^"]+)"', cd)
+    return urllib.parse.unquote(m.group(1)) if m else f"file-{aid}"
+
+
+class Forum:
+    """Downloads attachments from the forum, politely."""
+
+    def __init__(self, delay):
+        self.delay = delay
+        self._last = 0.0
+
+    def download(self, aid):
+        """(bytes, filename, content type), or None if the forum says it is gone."""
+        wait = self._last + self.delay - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        self._last = time.monotonic()
+        req = urllib.request.Request(f"{BASE}download/file.php?id={aid}", headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                body = r.read()
+                ctype = r.headers.get("Content-Type", "application/octet-stream").split(";")[0]
+                if ctype == "text/html":
+                    return None  # phpBB's "file not found" or "not allowed" page
+                return body, filename_of(r.headers, aid), ctype
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 410):
+                return None
+            raise
+
+
+    def picture(self, url):
+        """(bytes, content type) of a picture anywhere on the web, or None."""
+        wait = self._last + self.delay - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        self._last = time.monotonic()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                ctype = r.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                if not ctype.startswith("image/") or ctype == "image/svg+xml":
+                    return None  # not a picture (or one that can carry script)
+                body = r.read(MAX_PICTURE + 1)
+                return None if len(body) > MAX_PICTURE else (body, ctype)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            print(f"  picture not copied, {url}: {e}", file=sys.stderr)
+            return None
+
+
+class Releases:
+    """The GitHub releases that hold the files (REST API, GITHUB_TOKEN)."""
+
+    API = "https://api.github.com"
+
+    def __init__(self, repo, token):
+        self.repo, self.token = repo, token
+        self._ids = {}
+
+    def _call(self, method, url, body=None, ctype="application/json"):
+        headers = {"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+                   "X-GitHub-Api-Version": "2022-11-28", "User-Agent": USER_AGENT}
+        if body is not None:
+            headers["Content-Type"] = ctype
+        req = urllib.request.Request(url, data=body, method=method, headers=headers)
+        with urllib.request.urlopen(req, timeout=600) as r:
+            text = r.read()
+            return json.loads(text) if text else None
+
+    def release_id(self, tag):
+        if tag not in self._ids:
+            try:
+                rel = self._call("GET", f"{self.API}/repos/{self.repo}/releases/tags/{tag}")
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                if tag.startswith("pictures-"):
+                    name = f"Forum pictures {tag.rsplit('-', 1)[1]}"
+                    body = ("Pictures shown in posts on the OpenXTalk forum, kept by the archive. "
+                            "data/pictures.json says where each came from.")
+                else:
+                    first = int(tag.rsplit("-", 1)[1]) * PER_RELEASE
+                    name = f"Forum attachments {first} to {first + PER_RELEASE - 1}"
+                    body = ("Files attached to posts on the OpenXTalk forum, kept by the archive. "
+                            "data/attachments.json lists them.")
+                rel = self._call("POST", f"{self.API}/repos/{self.repo}/releases", json.dumps({
+                    "tag_name": tag, "name": name, "body": body, "make_latest": "false"}).encode())
+            self._ids[tag] = rel["id"]
+        return self._ids[tag]
+
+    def upload(self, tag, name, body, ctype):
+        rid = self.release_id(tag)
+        url = (f"https://uploads.github.com/repos/{self.repo}/releases/{rid}/assets?"
+               + urllib.parse.urlencode({"name": name}))
+        try:
+            a = self._call("POST", url, body, ctype)
+        except urllib.error.HTTPError as e:
+            if e.code != 422:  # 422: an asset of that name is there already (an interrupted run)
+                raise
+            a = self.find(rid, name)
+        return {"asset_id": a["id"], "url": a["browser_download_url"]}
+
+    def find(self, rid, name):
+        for page in range(1, 12):
+            batch = self._call("GET", f"{self.API}/repos/{self.repo}/releases/{rid}/assets?per_page=100&page={page}")
+            for a in batch:
+                if a["name"] == name:
+                    return a
+            if len(batch) < 100:
+                break
+        raise RuntimeError(f"asset {name} neither uploaded nor found")
+
+    def delete(self, asset_id):
+        try:
+            self._call("DELETE", f"{self.API}/repos/{self.repo}/releases/assets/{asset_id}")
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+
+
+def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None):
+    now = now or datetime.now(timezone.utc)
+    path = os.path.join(data, "attachments.json")
+    held = {int(k): v for k, v in load(path, {}).items()}
+    wanted = referenced(data)
+
+    def store():
+        save(path, {str(k): v for k, v in sorted(held.items())})
+
+    removed = 0
+    for aid in sorted(set(held) - wanted):
+        if held[aid].get("asset_id"):
+            releases.delete(held[aid]["asset_id"])
+        del held[aid]
+        removed += 1
+
+    def due(aid):
+        if aid not in held:
+            return True
+        missing = held[aid].get("missing")
+        return bool(missing) and now - datetime.fromisoformat(missing) > RETRY_MISSING_AFTER
+
+    todo = sorted(a for a in wanted if due(a))
+    copied = sent = 0
+    for n, aid in enumerate(todo, 1):
+        if copied >= max_files or sent >= max_bytes:
+            break
+        got = forum.download(aid)
+        if got is None:
+            held[aid] = {"missing": now.replace(microsecond=0).isoformat()}
+        else:
+            body, filename, ctype = got
+            tag = tag_for(aid)
+            stored = releases.upload(tag, asset_name(aid, filename), body, ctype)
+            held[aid] = {"name": filename, "type": ctype, "size": len(body), **stored}
+            copied += 1
+            sent += len(body)
+        if n % 50 == 0:
+            store()
+    store()
+    left = len([a for a in wanted if due(a)])
+    print(f"attachments: {copied} copied ({sent / 1e6:.1f} MB), {removed} removed, {left} still to copy",
+          file=sys.stderr)
+
+    # Pictures from anywhere else, under what is left of this run's limits.
+    ppath = os.path.join(data, "pictures.json")
+    pics = load(ppath, {})
+    pwanted = referenced_pictures(data)
+    for url in sorted(set(pics) - pwanted):
+        if pics[url].get("asset_id"):
+            releases.delete(pics[url]["asset_id"])
+        del pics[url]
+        removed += 1
+
+    def pdue(url):
+        if url not in pics:
+            return True
+        missing = pics[url].get("missing")
+        return bool(missing) and now - datetime.fromisoformat(missing) > RETRY_MISSING_AFTER
+
+    pcopied = 0
+    for n, url in enumerate(sorted(u for u in pwanted if pdue(u)), 1):
+        if copied + pcopied >= max_files or sent >= max_bytes:
+            break
+        got = forum.picture(url)
+        if got is None:
+            pics[url] = {"missing": now.replace(microsecond=0).isoformat()}
+        else:
+            body, ctype = got
+            key = picture_key(url)
+            stored = releases.upload(picture_tag(key), picture_name(key, url), body, ctype)
+            pics[url] = {"type": ctype, "size": len(body), **stored}
+            pcopied += 1
+            sent += len(body)
+        if n % 50 == 0:
+            save(ppath, dict(sorted(pics.items())))
+    save(ppath, dict(sorted(pics.items())))
+    pleft = len([u for u in pwanted if pdue(u)])
+    print(f"pictures: {pcopied} copied, {pleft} still to copy", file=sys.stderr)
+    return {"copied": copied, "removed": removed, "left": left, "pictures": pcopied, "pictures_left": pleft}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--data", default="data")
+    ap.add_argument("--delay", type=float, default=1.0)
+    ap.add_argument("--max-files", type=int, default=1500)
+    ap.add_argument("--max-bytes", type=int, default=1_500_000_000)
+    args = ap.parse_args()
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        sys.exit("GITHUB_TOKEN is not set")
+    run(args.data, Forum(args.delay), Releases(args.repo, token), args.max_files, args.max_bytes)
+
+
+if __name__ == "__main__":
+    main()

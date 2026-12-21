@@ -1,3 +1,58 @@
 # OpenXTalk forum archive
 
-A daily copy of the public posts on the OpenXTalk forum.
+A copy of every public post on the [OpenXTalk forum](https://openxtalk.org/forum/),
+made once a day and published as plain web pages:
+**https://oxt-stacks.github.io/oxt-forum-archive/**
+
+It is there so the community's conversations are never lost, and so they
+can be read and searched even when the forum is down. To post or reply,
+use the forum itself.
+
+## What is copied
+
+Only what anyone can read without an account: forums open only to
+members stay private. Each post keeps its
+author, date and words, and every file attached to it and every
+picture it shows (from the forum or from any other site) is copied too. Those are kept as downloads of this repository's
+[releases](../../releases) (`attachments-000`, `attachments-001`, ...,
+a thousand files each, and `pictures-0` to `pictures-f`), because GitHub limits the size of a Pages site
+and of a repository's history but not of its releases.
+
+When a topic is removed from the forum, it and its files are removed
+from the archive on the next run.
+
+## How it works
+
+Once a day [`archive.yml`](.github/workflows/archive.yml):
+
+1. reads the forum's topic lists and re-reads every topic with a new
+   post, plus the 250 topics checked longest ago (so every topic is
+   read again about once a week and edits are caught), one page a second;
+2. copies any attached file or picture it does not have yet into the
+   releases (at most 1,500 a day unless a run is started by hand with a
+   higher number);
+3. commits what changed to [`data/`](data/), one JSON file per topic;
+4. builds the pages from `data/` and publishes them on GitHub Pages.
+
+The `data/` folder is the archive itself: its history shows every
+day's changes, and anyone can download it.
+
+## Working on it
+
+Python 3 standard library only.
+
+```sh
+python3 -m unittest discover -s tools/tests       # the tests (no network)
+python3 tools/archive.py --data data              # bring data/ up to date (reads the forum)
+python3 tools/build_site.py --data data --out site
+python3 -m http.server -d site                    # look at it on http://localhost:8000
+```
+
+- `tools/phpbb.py` reads forum pages into data and cleans post HTML
+  against an allowlist.
+- `tools/archive.py` decides what to read and writes `data/`.
+- `tools/attachments.py` copies attached files into the releases and
+  records them in `data/attachments.json`.
+- `tools/build_site.py` writes the site. Every word from the forum is
+  escaped and every post cleaned again, so nothing a post contains can
+  run on the archive's pages.
