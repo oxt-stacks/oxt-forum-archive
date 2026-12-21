@@ -151,6 +151,16 @@ class FakeFetch:
         return page
 
 
+class Refusals(unittest.TestCase):
+    def test_a_block_says_who_and_why(self):
+        # The second run on GitHub got a bare "HTTP Error 403" for index.php.
+        e = archive.refusal("https://openxtalk.org/forum/index.php", 403, {"Server": "nginx"},
+                            "<html><body><h1>403 Forbidden</h1><p>Access denied by rule 42</p></body></html>")
+        self.assertIsInstance(e, archive.Refused)
+        self.assertIn("HTTP 403 from server 'nginx'", str(e))
+        self.assertIn("Access denied by rule 42", str(e))
+
+
 class Crawl(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
