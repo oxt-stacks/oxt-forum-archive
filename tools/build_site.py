@@ -111,7 +111,7 @@ def when(iso):
         d = datetime.fromisoformat(iso)
     except ValueError:
         return iso
-    return d.strftime("%b %d, %Y %H:%M UTC").replace(" 0", " ", 1)
+    return f"{d:%b} {d.day}, {d.year} {d:%H:%M} UTC"
 
 
 def page(title, root, body, canonical=None, crumbs=()):
@@ -122,7 +122,7 @@ def page(title, root, body, canonical=None, crumbs=()):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; media-src *; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; media-src *; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>{esc(title)} - OpenXTalk forum archive</title>{canon}
 <link rel="stylesheet" href="{root}style.css"></head>
 <body><header><a class="site" href="{root}index.html">OpenXTalk forum archive</a>
@@ -251,8 +251,9 @@ class Site:
         roots = sorted((f for f in self.forums.values() if not f.get("parents")), key=lambda f: f["order"])
         parts = []
         total_posts = sum(len(t["posts"]) for t in self.topics.values())
+        copied = f", last copied {esc(when(self.updated))}" if self.updated else ""
         parts.append(f"<h1>OpenXTalk forum archive</h1><p class=\"mute\">{len(self.topics)} topics and "
-                     f"{total_posts} posts, last copied {esc(when(self.updated))}. "
+                     f"{total_posts} posts{copied}. "
                      f'<a href="latest.html">Newest posts</a></p>')
         parts.append('<input type="search" id="q" placeholder="Find a topic by its title" aria-label="Find a topic">'
                      '<ul class="list" id="hits"></ul>')
