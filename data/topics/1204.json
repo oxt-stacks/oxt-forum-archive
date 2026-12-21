@@ -1,0 +1,57 @@
+{
+ "forum": 2,
+ "id": 1204,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Supposedly <strong class=\"text-strong\"><span>baseConvert </span></strong>can, erm, convert, Hexadecimal number into Decimal ones: but this does not seem to be true:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4852\" class=\"postimage\" alt=\"SShot 2024-10-08 at 11.55.57.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-10-08 at 11.55.57.png (15.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4853\" class=\"postimage\" alt=\"SShot 2024-10-08 at 11.56.22.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-10-08 at 11.56.22.png (18.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4854\" class=\"postimage\" alt=\"SShot 2024-10-08 at 11.58.15.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-10-08 at 11.58.15.png (23.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11186,
+   "notices": [],
+   "subject": "Base Conversions",
+   "time": "2024-10-08T09:00:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Another LC-inconsistency:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4855\" class=\"postimage\" alt=\"SShot 2024-10-08 at 12.02.32.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-10-08 at 12.02.32.png (18.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nA Hex number that contains ONLY digits does NOT need double quotes, but a Hex number that contains alphabetics needs double quotes.",
+   "id": 11187,
+   "notices": [],
+   "subject": "Re: Base Conversions",
+   "time": "2024-10-08T09:05:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What is interesting is that while that works in the MessageBox,<br>\nit does NOT seem to in a button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"SCL\"\n   ask \"Start of Unicode range in Hexadecimal: \"\n   put it into HEXK\n   put quote before HEXK\n   put quote after HEXK\n   put baseConvert(HEXK, 16, 10) into KOUNT</code></pre></div>\n\nThe script gets stuck at the baseConvert.",
+   "id": 11188,
+   "notices": [],
+   "subject": "Re: Base Conversions",
+   "time": "2024-10-08T09:31:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11188#p11188\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 08, 2024 9:31 am</span></cite>\nWhat is interesting is that while that works in the MessageBox,<br>\nit does NOT seem to in a button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"SCL\"\n   ask \"Start of Unicode range in Hexadecimal: \"\n   put it into HEXK\n   put quote before HEXK\n   put quote after HEXK\n   put baseConvert(HEXK, 16, 10) into KOUNT</code></pre></div>\n\nThe script gets stuck at the baseConvert.\n</div></blockquote>\n\nYou could try this. It tries with the quoted and unquoted form, and outputs in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   ask \"Start of Unicode range in Hexadecimal: \"\n   put it into hHex\n   try\n      put baseConvert(hHex, 16, 10) into hCount\n   catch e\n      if e is not \"\" then\n         put \"error while trying unquoted: \" &amp; hHex into e\n         -- try with quotes\n         put QUOTE &amp; hHex &amp; QUOTE into hHex\n         try\n            put baseConvert(hHex, 16, 10) into hCount\n         catch e\n            put \"error while trying unquoted &amp; quoted approaches: \" &amp; hHex into e\n         end try\n      end if\n   end try\n   if e is \"\" then\n      put hCount\n   else\n      put e\n   end if\nend mouseup</code></pre></div>",
+   "id": 11199,
+   "notices": [],
+   "subject": "Re: Base Conversions",
+   "time": "2024-10-08T16:25:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11186#p11186\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 08, 2024 9:00 am</span></cite>\nSupposedly <strong class=\"text-strong\"><span>baseConvert </span></strong>can, erm, convert, Hexadecimal number into Decimal ones: but this does not seem to be true:\n</div></blockquote>\n\nIf 'unquoted' how would the script engine know if it's a variable name or a hexadecimal literal? (that's a rhetorical question)<br>\nThe '0x' (like 0x12AF) I believe according to the docs '0x' is <em class=\"text-italics\">supposed</em> to be recognized by the interpreter as a hex literal value, but I don't think it's ever worked the few times I've tried to use it.<br>\n<br>\nI've never had baseConvert <em class=\"text-italics\">not</em> work though.<br>\n<br>\nAt some point I think I've rolled my own routine for Decimal&lt;&gt;Hex <br>\nI also acquired a script ( sometime in the late 1980s) that does decimal to binary 'bits' (as a string of '0's and '1's) that is about as fast as a compiled external function, even on a 0.6MHz Motorola 68K CPU  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> .",
+   "id": 11208,
+   "notices": [],
+   "subject": "Re: Base Conversions",
+   "time": "2024-10-08T22:01:44+00:00"
+  }
+ ],
+ "title": "Base Conversions"
+}

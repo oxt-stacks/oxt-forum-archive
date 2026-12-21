@@ -1,0 +1,207 @@
+{
+ "forum": 36,
+ "id": 2304,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12248\" class=\"postimage\" alt=\"OXT-Beyond-0.2.8-dp.2-infographic.png\"></dt>\n\t\t\t\t\t\t<dd>OXT-Beyond-0.2.8-dp.2-infographic.png (1.26 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<strong class=\"text-strong\">OXT-Beyond 0.2.8-dp.2 is out: the second developer preview of 0.2.8</strong><br>\n The <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/#downloads\" class=\"postlink\" rel=\"nofollow ugc noopener\">downloads page</a> offers both, the stable release and the newest preview, each under its own heading. Thank you bwmilby, xapwing, tperry2x, CamelCaps, richmond62 and OpenXTalkPaul for the reports behind this one.<br>\n<br>\n<strong class=\"text-strong\">New on the desktop</strong>\n<ul>\n<li><strong class=\"text-strong\">A modern browser:</strong> the browser widget and revBrowser run Chromium 156 on Windows and on Linux x86-64, where they ran Chromium 74 from 2019. Scripts get the same <em class=\"text-italics\">htmlText</em> and <em class=\"text-italics\">url</em> as before. On Linux, where the built-in browser can't load, the widget falls back to WebKitGTK, and in a Wayland session Chromium stays on X11, like the engine, so a page is drawn inside the stack's window (thanks bwmilby). The Mac's browser is unchanged</li>\n<li><strong class=\"text-strong\">Networking built in:</strong> curlxt does HTTP(S), FTP(S), SFTP, SCP and SMTP through libcurl, with a helper library, and it's compatible with the commercial networking equivalent: its calls (tsNetGet, tsNetPost, tsNetGetSync, tsNetSmtpSync and the rest) are answered by name, so a stack written for that finds them. libURL is unchanged</li>\n<li><strong class=\"text-strong\">JSON lists and objects that round-trip:</strong> the new JSON Codec Library gives <em class=\"text-italics\">jsonDecode</em> and <em class=\"text-italics\">jsonEncode</em>, which keep a JSON list a list and an object an object, with the keys in their order and each number as it was written, so the same JSON comes back. It's opt-in: JsonImport, JsonExport and the rest give what they gave before</li>\n<li><strong class=\"text-strong\">MP4 plays on Windows:</strong> the player opens files DirectShow cannot, such as an MP4, through Media Foundation, with no codec to install. Every file DirectShow opens plays as before</li>\n<li><strong class=\"text-strong\">Animated GIFs:</strong> they play as browsers show them, and an image has two new properties, <em class=\"text-italics\">the frameDurations</em> (each frame's milliseconds) and <em class=\"text-italics\">the playRate</em> (2 is twice as fast). Optimised GIFs flashed or showed holes (thanks OpenXTalkPaul)</li>\n<li><strong class=\"text-strong\">The community gallery in the IDE:</strong> File &gt; Community Stacks shows the OXT Community Stacks gallery in a window. For each stack it gives the title, the author, the licence, what the stack does and what it reaches for (the internet, files, JavaScript), with Play in Browser, Read Its Scripts and Get a Copy. A copy is checked file by file against the gallery's signed list, and it can be opened to look at with its opening scripts not run. File &gt; Share Stack packs a stack of yours into one .zip for the gallery, and you post it on the forum, so no GitHub account is needed. A stack is shared as GPL 3 or GPL 3 or later, the two licences the gallery takes</li>\n<li><strong class=\"text-strong\">Script libraries from the gallery:</strong> the same window has a Libraries side. Each library's page says what it gives your stacks and what it reaches for, with Try the Demo and Read Its Script. Install asks first, checks the package against the gallery's signed list and installs it through the Extension Manager</li>\n<li><strong class=\"text-strong\">HyperCard import:</strong> about fifty more of the externals old stacks call now really work: text windows and dialogs, text files, files and folders, lists, pictures, alerts and sounds, and Harry Chesley's MacTCP externals on this engine's sockets (HyperFTP, HyperFinger and news readers use them). A HyperCard standalone imports, more script lines come in working, and the text a script runs with <em class=\"text-italics\">do</em> gets the same rewrites as the stack's scripts</li>\n<li><strong class=\"text-strong\">xTalk MCP Bridge:</strong> four new tools for Claude (set a long script from a file, wait until something is so, quiet the sounds, restart the IDE), a long call is answered after 40 seconds that it is still running, and the server Claude's app runs stays current with the OXT-Beyond you have installed. A call whose code ended with <em class=\"text-italics\">exit to top</em> no longer leaves the bridge refusing every later call as busy, and the question before an undo says which change it is and what Undo and Cancel each do</li>\n<li><strong class=\"text-strong\">Fresher libraries inside:</strong> SQLite 3.54.1, expat 2.10.0 and FreeType 2.14.3, for their security fixes. Text is measured and laid out as before</li>\n</ul>\n\n<strong class=\"text-strong\">Building for Android</strong>\n<ul>\n<li><strong class=\"text-strong\">Android, the API level you target:</strong> Standalone Application Settings has a Target menu beside the minimum Android version (Default, or API 33 to the newest the builder knows). Until now only a script could set it, and a stack that never picks keeps the builder's choice</li>\n<li><strong class=\"text-strong\">Android libraries get their own resources:</strong> a stack built with an Android library (.aar) gets the library's resource ids as they are in the package, where a library could get the wrong resource, or none. On macOS and Linux a library's class is no longer refused as defined twice</li>\n<li><strong class=\"text-strong\">Android networking:</strong> with OXT-Beyond's own engine <em class=\"text-italics\">the dnsServers</em> answers the network's DNS servers, where it threw an error, and <em class=\"text-italics\">the peerAddress</em> of a socket answers empty on Android and iOS, where it handed back a stray value</li>\n<li><strong class=\"text-strong\">The xTalk Suite on Android:</strong> SodiumXT, TorrentXT, enetxt, dataChannelXT, Box2Dxt, CoinXT and curlxt carry their native libraries for Android, for all four kinds of Android processor, so an app that includes one gets its library, and the ones that open sockets ask for the internet permission. Each one's own test runs inside an app on the Android 13 and Android 16 emulators</li>\n</ul>\n\n<strong class=\"text-strong\">New on the web</strong>\n<ul>\n<li><strong class=\"text-strong\">One more sample in the Stack Player:</strong> the Box2Dxt platformer</li>\n<li><strong class=\"text-strong\"><em class=\"text-italics\">go stack URL</em> in an HTML5 standalone:</strong> it opens a stack from the page's own site, and from another site whose server sends an Access-Control-Allow-Origin header, as on the desktop. It is checked on every build now, and the Deploying guide explains the other-site case (thanks OpenXTalkPaul)</li>\n<li><strong class=\"text-strong\">A fullscreen stack follows the page:</strong> when the page gets narrower or shorter, not only wider (thanks OpenXTalkPaul)</li>\n<li><strong class=\"text-strong\">A website search engines can read:</strong> the site has a sitemap, and each page names its one address</li>\n</ul>\n\n<strong class=\"text-strong\">Squashed since 0.2.8-dp.1</strong>\n<ul>\n<li><strong class=\"text-strong\">Four engine crashes:</strong> <em class=\"text-italics\">the properties</em> of an EPS, a color palette or a video clip quit the engine, a crash we inherited (thanks bwmilby); <em class=\"text-italics\">popup</em> of a field crashed it; deleting the default stack with no stack window open crashed it at its next use; and on a Mac a TERM signal (<em class=\"text-italics\">kill</em>, <em class=\"text-italics\">killall</em>) could hang or crash the IDE or a standalone (a known issue of dp.1)</li>\n<li><strong class=\"text-strong\">A build that stopped on an error and left its marks:</strong> it could leave the IDE's Answer and Ask dialogs in your stack and lose its standalone settings. A build that stops now leaves the stack as it was (thanks tperry2x)</li>\n<li><strong class=\"text-strong\">Stack files the builder refused:</strong> a stack file named .mc, .lc, .stk or .oxtscript builds, where the build stopped with error 91. When the engine to attach is missing, the dialog says the whole message, where its first word was lost</li>\n<li><strong class=\"text-strong\">The Quick Start Guide's first lesson:</strong> it says its stack is the lesson's own window, that the Message Box is a small window opened with Ctrl-M (Cmd-M on a Mac), and which tile of the Tools palette the standard button is (thanks xapwing)</li>\n<li><strong class=\"text-strong\">Lessons you couldn't read in the dark:</strong> the Guide's lessons follow dark mode. Their pages stayed light, so a control dropped on the Try It box had white words on a white box (thanks bwmilby and xapwing)</li>\n<li><strong class=\"text-strong\">Icons you couldn't see in a dark Inspector:</strong> under Navigation data, a navigation bar's item icons were drawn in the Inspector's light text on a white sheet, so only the highlighted icon showed. They're black on the sheet now (thanks bwmilby)</li>\n<li><strong class=\"text-strong\">Visual effects that didn't play on a Mac:</strong> on macOS 11 and later each frame of a <em class=\"text-italics\">visual effect</em> was drawn as the card it was going to, so the card just changed. Dissolve, wipe, push, iris, barn door and the Core Image transitions play again (thanks OpenXTalkPaul)</li>\n<li><strong class=\"text-strong\">Visual effects that crashed with no direction:</strong> a wipe, push, reveal or scroll with no direction (<em class=\"text-italics\">visual effect wipe</em>) quit the engine on a Mac, on phones and on the web. Now wipe, push and reveal go down and scroll goes left, as they already did on Linux (thanks richmond62)</li>\n<li><strong class=\"text-strong\">A click that waited on Windows:</strong> after many controls were named, a press of the mouse was held up, by half a second and then by seconds. It isn't any more</li>\n<li><strong class=\"text-strong\">\"A stack with the same name is already open\":</strong> after File &gt; Save As under another name the IDE asked this when a control was renamed, and the same question could stop a standalone build on Windows. It no longer asks</li>\n<li><strong class=\"text-strong\">Keys that went nowhere on Linux:</strong> with the backdrop shown, closing the Message Box or the Tools palette (Ctrl+M, Ctrl+T) left the keyboard in the backdrop until a click. It goes on to the stack in front now. And on Ubuntu, Xubuntu, Xfce and IceWM the two palettes open once, where they opened and were made again, zoomed in (thanks bwmilby)</li>\n<li><strong class=\"text-strong\">Breakpoints that took their neighbour's condition:</strong> after a breakpoint was dropped because its control was deleted, the ones after it took the state and the condition of the one before. Each keeps its own now, and so do watches</li>\n<li><strong class=\"text-strong\">Extension Manager:</strong> installing an extension after removing another in the same session no longer loses Box2D or refuses the Box2Dxt Kit</li>\n<li><strong class=\"text-strong\">Settings a standard user couldn't save:</strong> Plugin Settings and the Report Builder keep their settings in an install for all users</li>\n<li><strong class=\"text-strong\">Dates that lost their time zone:</strong> <em class=\"text-italics\">convert</em> reads an internet date's time zone when no \"from\" form is named. For years it took the time as local and dropped the zone</li>\n<li><strong class=\"text-strong\">\"No Java\" that didn't say why:</strong> when no Java starts on the desktop, the error says where the engine looked and what failed</li>\n<li><strong class=\"text-strong\">Two padlocks lost in the dark:</strong> Edit &gt; Replicate's two padlock buttons can be seen in the dark appearance</li>\n<li><strong class=\"text-strong\">Full screen that came back on an iPad:</strong> a web stack that asked for full screen, as the Phone Starter's \"Full screen\" button does, got it and lost it in a split second, in Safari and in Chrome. Safari ends full screen on an iPad when a text input has the focus, and the engine's hidden input for the keys had it. It now gives the focus up while the page is full screen (thanks CamelCaps). Two limits are under Known issues</li>\n<li><strong class=\"text-strong\">Examples lost in the dark, or cut off:</strong> A Data Grid Tour's grids and A Tour of SQLite's hint bar and labels can be read in the dark look. On Linux SVG Lab's checkboxes no longer draw over the first letter of their labels, and the code sample of Home's \"Your first app\" is whole. At the window's smallest size an Academy lesson's header keeps its reading time</li>\n<li><strong class=\"text-strong\">A key that turned the page:</strong> in Home, the Academy, How-to, Guides and the examples the left and right arrow keys no longer turn the page: a key pressed after a click on a lesson took the reader off it. Back, Next and the list turn it, and a card built to play the arrow keys still hears them</li>\n</ul>\n\n<strong class=\"text-strong\">What a script can see since 0.2.8-dp.1</strong>\n<ul>\n<li><em class=\"text-italics\">convert</em> with no \"from\" form reads the zone of an internet date: \"Mon, 16 Nov 2026 12:00:00 +0000\" converts to noon universal time wherever the computer is. A date in the local zone converts as before; one in another zone now converts to the moment it names</li>\n<li><em class=\"text-italics\">the properties</em> of an EPS, a color palette or a video clip gives the properties, and <em class=\"text-italics\">popup</em> of a field looks for a stack by the field's text, as <em class=\"text-italics\">popup</em> of a name does. Both ended the engine before</li>\n<li>An image has <em class=\"text-italics\">the frameDurations</em> and <em class=\"text-italics\">the playRate</em>. Neither is saved with the stack or listed among <em class=\"text-italics\">the properties</em>, and without them a GIF plays at its own pace, as before. An animated GIF's transparent pixels keep what earlier frames drew, as browsers show it, where they punched holes</li>\n<li>On Windows and Linux x86-64 the browser widget and revBrowser are Chromium 156. <em class=\"text-italics\">htmlText</em> and <em class=\"text-italics\">url</em> give what they gave, and a page's JavaScript handlers are there before the page's own script runs. On Linux the browser needs four more system libraries (libcups2, libgbm1, libxkbcommon0 and libudev1); without one the launcher turns the browser off, as it does for the others</li>\n<li>A stack that tests for the commercial networking equivalent now finds a compatible one, built on curlxt. libURL is unchanged</li>\n<li>On Windows the player opens a file DirectShow cannot, through Media Foundation. A file DirectShow opens plays as before</li>\n<li>On Android, in a stack built with OXT-Beyond's own engine, <em class=\"text-italics\">the dnsServers</em> answers the DNS servers, one a line, where it threw an error. It needs the ACCESS_NETWORK_STATE permission and answers empty without it. On Android and iOS <em class=\"text-italics\">the peerAddress</em> of a socket is empty</li>\n<li>In a fullscreen stack on the web, the stack follows the page when it gets narrower or shorter. In a browser on an iPad or an iPhone, the keys of an attached keyboard do not reach the stacks while the page is full screen; every other browser is as it was</li>\n<li>In Home, the Academy, How-to, Guides and the examples the left and right arrow keys no longer turn the page, and in the Edit tool they no longer nudge the controls an installed example was built with. No other stack's arrow keys change</li>\n<li>SQLite 3.54.1 gives values back as before, with two small differences in how very large or very precise reals are written. With FreeType 2.14.3, in the web and Android engines, text is measured and laid out as before and a hinted glyph's outline can differ by a pixel</li>\n<li>In a HyperCard stack imported from now on, the externals named above give their values where their stand-ins gave empty: Switch(5), for one, gives 5, as the original did. Only the scripts of newly imported HyperCard stacks change</li>\n<li>A new function, <em class=\"text-italics\">revHyperCardImageFileInfo</em>, gives a file's type, creator, dates and sizes on a disk image</li>\n<li>The JSON Codec Library's handlers (<em class=\"text-italics\">jsonDecode</em>, <em class=\"text-italics\">jsonDecodeWithShape</em>, <em class=\"text-italics\">jsonEncode</em>, <em class=\"text-italics\">jsonGuessShape</em>, <em class=\"text-italics\">jsonSetKind</em> and <em class=\"text-italics\">jsonKindOf</em>) are new names. Nothing calls them unless a script does, and a script's own handler of the same name is still found first</li>\n<li>On macOS 11 and later a card change made with a visual effect shows the effect again and takes its effectRate's time on the screen, as on Windows, Linux and older macOS</li>\n<li>A wipe, push, reveal or scroll with no direction plays down (scroll: left) on a Mac, iOS, Android and the web, where the engine quit; on Linux it plays as before, and on Windows it now plays the same way</li>\n<li>No other change is meant to be seen by a script</li>\n</ul>\n\n<strong class=\"text-strong\">Behind the scenes</strong>\n<ul>\n<li>Every fix and every new thing above comes with a test</li>\n<li>A standalone you build for another platform runs on this release's engine: the runtimes every package carries for the other platforms are rebuilt from it, Android's included, and the Windows and Linux x86-64 runtimes have Chromium 156 too</li>\n<li>The everyday IDE tasks now build a standalone from the File menu and run it, stop a build part way, save a stack under a second name, and do the Quick Start Guide's first lesson as a reader would, on Windows, macOS and Linux</li>\n<li>The Linux build shows the backdrop under three window managers, closes a palette, clicks into the backdrop and types. It fails on 0.2.8-dp.1</li>\n<li>The Android script tests no longer blame the engine for what the test app lacked: the list of known failures fell from 110 to 22 with OXT-Beyond's engine</li>\n<li>Every source file we've changed says so in a notice under its header, and the notices, the About text and the README credit more of what came from HyperXTalk, from Tom Perry's OXTL7 and from the forum's testers</li>\n</ul>\n\n<strong class=\"text-strong\">Known issues</strong>\n<ul>\n<li>File &gt; Community Stacks is in the desktop IDE and not in the web IDE. On Windows and on a Mac nobody has yet tried its window against the live gallery by hand (the automatic tour runs it with a stand-in gallery), so a report is welcome</li>\n<li>On an iPad, a web stack in full screen has two limits, both from Safari's rule that a text input with the focus ends full screen: the keys of an attached keyboard do not reach the stack while the page is full screen, and tapping a field brings the keyboard and ends full screen. The fix was shown on Apple's iPad simulator (iPadOS 18.5 and 26); we have no iPad to try it on, so a report from one is welcome</li>\n<li>Nova Rescue's tilt is tested with made-up sensor readings and has not had a pass on a real phone yet. A report from a phone is welcome</li>\n<li>The xTalk Suite's Android libraries for ARM phones are in every package but haven't run on a phone yet; the emulators ran the x86 ones. A report from a phone is welcome</li>\n<li>On Android 15 and newer, a standalone may have the bottom of its stack hidden under the navigation bar. It isn't new (0.2.7 and dp.1 do it too), and a fix is coming after this preview</li>\n</ul>\n\n<strong class=\"text-strong\">Coming next in dp.3: JSON, the rest of the way</strong><br>\nThe JSON Codec Library in dp.2 keeps track of lists and objects for you. In dp.3 the engine itself will know a list from a dictionary, compatible with the commercial equivalent's checks and conversions (<em class=\"text-italics\">is a sequence</em>, <em class=\"text-italics\">is a dictionary</em>, <em class=\"text-italics\">as a sequence</em>, <em class=\"text-italics\">as a dictionary</em>), so a list stays a list without any library's help. Your existing scripts, including any that use \"sequence\" or \"dictionary\" as variable names, will work as before. It's built and being tested now (thanks bwmilby for the pointers).<br>\n<br>\n<strong class=\"text-strong\">Downloads</strong>\n<ul>\n<li><a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/#downloads\" class=\"postlink\" rel=\"nofollow ugc noopener\">Get 0.2.8-dp.2, or the stable 0.2.7, for Windows, Mac or Linux</a>, plus the web IDE and Stack Player zips</li>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases/tag/v0.2.8-dp.2\" class=\"postlink\" rel=\"nofollow ugc noopener\">Release notes, install notes and checksums</a>, and every file of the release</li>\n</ul>\n\n<strong class=\"text-strong\">Try it in your browser, nothing to install</strong>\n<ul>\n<li><a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/player/\" class=\"postlink\" rel=\"nofollow ugc noopener\">The Stack Player</a>: open any stack (HyperCard stacks too) and run it</li>\n<li><a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/ide/\" class=\"postlink\" rel=\"nofollow ugc noopener\">The web IDE</a>, which follows the newest release</li>\n</ul>\n\nIf you run 0.2.8-dp.1, Help &gt; Check for Updates offers this preview. On 0.2.7 it will say you're up to date, because a preview is offered only to someone who already runs one: get it from the downloads page. If something's broken, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/issues/new?template=bug_report.yml\" class=\"postlink\" rel=\"nofollow ugc noopener\">file it on GitHub</a> or post it here.",
+   "id": 26572,
+   "notices": [],
+   "subject": "RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T01:49:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "It's Friday somewhere.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 26573,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T01:53:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I'll download and test in the morning, going to get some shuteye now <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 26578,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T04:10:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Unfortunately, I'm still getting a \"Segmentation fault\" on my Ubuntu 26 LTS seat when grabbing a browser widget or opening the dictionary.  If I rename the Externals/CEF folder to force WebKit, then I can see the dictionary but the scaling is wrong (double size).  I can also drag a browser widget to a new stack which does work.  Keyboard capture issue solved.  Message box still seems to draw twice when opened.<br>\n<br>\nCrossfade on MacOS works now in the Community Stacks.<br>\n<br>\nLast line of long text is cut off in Community Stacks.  Visible in both Linux and MacOS.  Easing Library is the one I used to see the issue.",
+   "id": 26611,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T18:59:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here in Bulgaria it is:<br>\n<br>\nDamn nearly past my bedtime after a long and stressful week (you don't want to know, and I won't tell you).<br>\n<br>\nDamn nearly Saturday.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nDownloading tomorrow:<br>\n<br>\n1. Run my visual effects stack.<br>\n<br>\n2. Post b*tchy remarks (hope not).",
+   "id": 26614,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T19:19:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26611#p26611\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 20, 2026 6:59 pm</span></cite>\nUnfortunately, I'm still getting a \"Segmentation fault\" on my Ubuntu 26 LTS seat when grabbing a browser widget or opening the dictionary.  If I rename the Externals/CEF folder to force WebKit, then I can see the dictionary but the scaling is wrong (double size).  I can also drag a browser widget to a new stack which does work.  Keyboard capture issue solved.  Message box still seems to draw twice when opened.<br>\n<br>\nCrossfade on MacOS works now in the Community Stacks.<br>\n<br>\nLast line of long text is cut off in Community Stacks.  Visible in both Linux and MacOS.  Easing Library is the one I used to see the issue.\n</div></blockquote>\n\nThanks Brian, glad hear keyboard capture and the macOS crossfade are sorted. The cut-off last line in Community Stacks is found and fixed for dp.3 (the page's scroll stopped a few points short).<br>\n<br>\nFor the other three, could you send a few details?<br>\n\n<ol>\n<li>Start the IDE from a terminal, open the Dictionary, and paste what the terminal prints before \"Segmentation fault\". If <strong class=\"text-strong\">coredumpctl info</strong> shows a crash entry, that too.</li>\n\n<li>The output of this, and your display scale in Settings (100%, 200%, fractional?):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>echo $XDG_SESSION_TYPE $DESKTOP_SESSION $GDK_SCALE</code></pre></div></li>\n\n<li>For the double-size Dictionary under WebKit: is the rest of the IDE the right size, and only the Dictionary page doubled?</li>\n\n<li>Message Box: is the double draw on Linux, macOS, or both, and do you open it with Ctrl+M, the toolbar button, or the menu?</li>\n</ol>\n\nI am not seeing these issues on Kubuntu 24.04",
+   "id": 26616,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T19:22:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "1. Same as the private build:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Segmentation fault         (core dumped) ../oxt-beyond</code></pre></div>\nIf started from command line\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>           PID: 159254 (OXT-Beyond)\n           UID: 1000 (milby)\n           GID: 1000 (milby)\n        Signal: 11 (SEGV)\n     Timestamp: Fri 2026-11-20 14:47:19 EST (6s ago)\n  Command Line: /home/milby/.local/share/oxt-beyond/OXT-Beyond\n    Executable: /home/milby/.local/share/oxt-beyond/OXT-Beyond\n Control Group: /user.slice/user-1000.slice/<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>/app.slice/ptyxis-&gt;\n          Unit: <a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\n     User Unit: ptyxis-spawn-6d6af550-da77-47ce-b56a-1ff8a934c4b0.scope\n         Slice: user-1000.slice\n     Owner UID: 1000 (milby)\n       Boot ID: f8d41fd7612747a5891e5da950f650ee\n    Machine ID: f6227b03931a451ca579400ad4652135\n      Hostname: milby-iMac15-1\n       Storage: none\n       Message: Process 159254 (OXT-Beyond) of user 1000 terminated abnormally without generating a coredump.\n</code></pre></div>\nIf started from the launch icon\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>     User Unit: app-gnome-oxt\\x2dbeyond-160102.scope</code></pre></div>\n2. Scale 150% / wayland ubuntu<br>\n3. yes, the rest of the IDE was the correct size<br>\n4. only Linux; tried ctrl-m and toolbar button.  Same with menu.<br>\n<br>\nOXT-Beyond 0.2.8-dp.2 (Make It So), build 202611192314, engine 9.7.1-BeyondEngine, Linux",
+   "id": 26619,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T19:57:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<em class=\"mention\">@bwmilby</em> <br>\n<br>\nFixes are here: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/604\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/O ... d/pull/604</a><br>\n<br>\nWill be in dp3, I will send you a test build later this evening.",
+   "id": 26622,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-20T20:13:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<em class=\"mention\">@bwmilby</em> <br>\n<br>\nHey Brian, here's a test build with your fixes if you want to give it a spin:<br>\n<br>\n<a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/44822666460/artifacts/14675760655\" class=\"postlink\" rel=\"nofollow ugc noopener\">Windows</a> | <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/44822666453/artifacts/14680190183\" class=\"postlink\" rel=\"nofollow ugc noopener\">macOS</a> | <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/44822666423/artifacts/14680447605\" class=\"postlink\" rel=\"nofollow ugc noopener\">Linux x86-64</a> | <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/44822666423/artifacts/14679110891\" class=\"postlink\" rel=\"nofollow ugc noopener\">Linux ARM64</a><br>\n<br>\nYou need to be signed in to GitHub to download. It still says dp.2, but the build number starts with 20261120.<br>\n<br>\nIt should fix the segfault, the double-size Dictionary, and the Message Box drawing twice and the cut-off last line.",
+   "id": 26632,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T03:20:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Verified the cut-off line fix on my Mac.  Downloading for Linux now.",
+   "id": 26633,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T03:59:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Tested on Linux:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>## Software Information:\n- **OS Name:**                                     Ubuntu 26.04.1 LTS\n- **OS Type:**                                     64-bit\n- **GNOME Version:**                               50\n- **Windowing System:**                            Wayland\n- **Kernel Version:**                              Linux 7.0.0-43-generic</code></pre></div>\n\nVerified CEF &amp; WebKit browsers work, size is correct in the WebKit browser.<br>\n<br>\nOne note on web site dark mode theme... highlight icons do not render well.  There is a white shadow that obscures the image.  Possibly antialiasing?  That issue appears regardless of OS.",
+   "id": 26634,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T04:26:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The link from the IDE churned and churned, and never got there.",
+   "id": 26636,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T07:56:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26636#p26636\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 21, 2026 7:56 am</span></cite>\nThe link from the IDE churned and churned, and never got there.\n</div></blockquote>\n\nSeems to be working as expected here...",
+   "id": 26637,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T09:45:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I downloaded it through the link here.",
+   "id": 26642,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T10:57:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The IDE's Window menu, the seperated section of that menu where IDE stacks are listed and that should bring items window to the top when selected, needs its hard-coded list of IDE stacks that show in their own section to be updated to include: revExtensionManager, revExtensionBuilder, and any other user-facing IDE palette/stack that's been left out of that list (for about a decade or so  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ). If any new IDE palettes (like revColorSwatches, revSVGGlyphs palette  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">  ) gets added to the IDE it should be added to that list as well. It might be better if it was set up in a way that that list (and any other hard-coded list like it) could be generated, like dynamically created, perhaps by setting and checking for a custom Prop on any stacks that are meant to be treated as part of the IDE.<br>\n<br>\nObviously it wasn't a high-priority to fix (when were the revExtension stacks introduced? LCv8 iirc  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), but it's one of those little bugs that's annoyed me for a very long time. To me it's a significant usability flaw.",
+   "id": 26643,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T12:51:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also can we add this Script Editor tweak I had in OXT DPE?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12277\" class=\"postimage\" alt=\"Screenshot 2026-11-21 at 8.15.29 AM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-11-21 at 8.15.29 AM.jpg (199.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n...because my eyes ain't getting any younger.<br>\n<br>\nMaybe add an Size... menu choice too (for arbitrary sizes).<br>\n<br>\nThose menu <em class=\"text-italics\">should</em> be calling: <br>\nscriptTextSize tFontSize<br>\nwhich is a version of scriptTextSize I added to OXT IDE <em class=\"text-italics\">as a command</em> (because 'scriptTextSize' is a non-functional in-Engine reserved word, but only a stub for compatibility with HyperTalk).<br>\nCalling scriptTextSize command changes any open scriptEditor window's textSize immediately.<br>\nscriptTextSize command also sets \"the scriptTextSize\" which already existed as a set-able global engine property. Using the command makes this return accurate scriptEditor textSize and it also updates in the revPreferencesUI stack (if that window is open).<br>\n<br>\nIMO, this is more convenient, allowing to change scriptEditor's textSize from the message box, rather than digging for the setting in the preference panels. I used it with HC frequently.",
+   "id": 26645,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T13:36:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, I just set the scriptEditor font &amp; size (Ubuntu Bold, 18) in my preferences.",
+   "id": 26646,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T13:38:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26646#p26646\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 21, 2026 1:38 pm</span></cite>\nWell, I just set the scriptEditor font &amp; size (Ubuntu Bold, 18) in my preferences.\n</div></blockquote>\nThat's fine too, but I think you're completely missing the point. <br>\nI want to be able to set it more <em class=\"text-italics\">immediately</em>  in the Editor window, and more dynamically like from the message box. 'the scriptTextSize\" was <em class=\"text-italics\">already</em> in the engine as a reserved property name just for HyperTalk compatibility, it was just not-functional, didn't return the relevant info from the IDE. Adding a small handler in the IDE corrects that.",
+   "id": 26647,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T13:52:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think it' even more important now then ever to be able to quickly change scriptTextSize (and scriptTextFont too I suppose), due to the fact that in the Web IDE users can change the screenPixelScale of the entire IDE all at once, using standard web browsers command key combos for scaling a web page (which I use frequently).",
+   "id": 26649,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T14:08:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "There is a regression on Mac (ARM and Intel).  Message box never appears.  If you open the message box stack PI from the PB, you can toggle the \"Float above everything\" setting and it works normally for that session of the IDE.<br>\n<br>\nIf you remove all of the added code from the Message Box stack binary (revert to essentially what it was in LCC), it works properly on Mac and Linux.  I left the stack script of the binary with just the <strong class=\"text-strong\">ideInitialiseMessageBox</strong> handler.  If you want the message box to appear at launch, uncomment out the handler that opens the palette.<br>\n<br>\nOXT-Beyond 0.2.8-dp.2 (Make It So), build 202611202025, engine 9.7.1-BeyondEngine, macOS",
+   "id": 26650,
+   "notices": [],
+   "subject": "Re: RELEASE: OXT-Beyond 0.2.8-dp2",
+   "time": "2026-11-21T14:10:18+00:00"
+  }
+ ],
+ "title": "RELEASE: OXT-Beyond 0.2.8-dp2"
+}

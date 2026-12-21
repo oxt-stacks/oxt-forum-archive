@@ -1,0 +1,37 @@
+{
+ "forum": 8,
+ "id": 69,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I don't know if anyone is paying attention to the repos, but I've slowly been rearranging the IDE repo and uploading files to match what the LCC Installers installed on both macOS and Windows (I promise I'll do Linux soon), merging them together into one big directory that is effectively a cross-platform install. <br>\n<br>\nThe IDE Bundle /Contents directory is where the macOS install begins. The files Info.plist and PkgInfo, and subdirectories MacOS (where the macOS executables are), Resources (icons, AppleScript dictionary, localization files etc.), _CodeSignature all being specific to the IDE on macOS <br>\n<br>\nWithin IDE Bundle /Contents directory is a Tools subdirectory, the directory structure of this folder and subdirectories largely matches up across mac/win installs, and is where the merging of the two versions starts. This Tools directory is the same as the IDE root level on Windows and is where you'll find the Windows IDE executable.<br>\n<br>\nAlso you'll notice that I've changed the Windows App/Doc icons to OXT icons.<br>\n<br>\nFrom there down most of the differences/merging is in the Externals. On macOS externals are .bundle format (they're actually folders but they show as single files in the macOS Finder), while on Windows externals are in the familiar .dll, and on Linux .so format. So in the externals you'll have for example revxml.bundle (mac) AND revxml.dll (win) AND revxml.so<br>\n<br>\nOne significant difference is that in recent versions revBrowser uses WebKit that comes with macOS, while on Windows/Linux revBrowser uses Chromium Embedded Framework that is in the CEF subdirectory in the externals folder (I believe LC is moving to WebKit across all platforms going forward). There seems to also be redundant copies of these CEF files in the Runtime folder that are used when building standalones, I'm not sure if there is any differences ( perhaps with some tweaks to the Standalone build scripts, the IDE overall size could be reduced by several hundred megabytes ). These CEF folders contain a libcef file that is too large for GitHub to except (100mb) and so as a workaround I've Zip compressed them (which cuts the size in half on certain copies) and renamed (example: libcef.dll.zipcompressed). There is facilities for hosting files larger than 100mb on GitHub, but this workaround is fine for now in my opinion.<br>\n<br>\nAnother significant difference is that macOS version has a standalone runtime for iOS which Win/Lin doesn't have since you can only build iOS apps on macOS.<br>\n<br>\nI've tested this shared install setup on a shared FAT64 partition on macOS 10.14 and Win 10 with a shortcut to the Win EXE on my win desktop. Seems to work fine in my limited testing. Be warned that this multi-platform IDE setup with everything combined is over 2 Gigabytes!",
+   "id": 411,
+   "notices": [],
+   "subject": "OpenXtalk IDE Repo Reorganization",
+   "time": "2021-10-05T17:40:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I will try and \"pull my finger out\" this weekend as have just had a few lumpy weeks<br>\nas my private language school gets into gear.",
+   "id": 412,
+   "notices": [],
+   "subject": "Re: OpenXtalk IDE Repo Reorganization",
+   "time": "2021-10-05T18:15:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=412#p412\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 05, 2021 6:15 pm</span></cite>\nI will try and \"pull my finger out\" this weekend as have just had a few lumpy weeks<br>\nas my private language school gets into gear.\n</div></blockquote>\n\nNo worries, I appreciate the moral support.<br>\nMy normal busy season is starting to wind down a bit so I'm hoping to have more time to work on this soon.",
+   "id": 413,
+   "notices": [],
+   "subject": "Re: OpenXtalk IDE Repo Reorganization",
+   "time": "2021-10-05T20:24:13+00:00"
+  }
+ ],
+ "title": "OpenXtalk IDE Repo Reorganization"
+}

@@ -1,0 +1,107 @@
+{
+ "forum": 8,
+ "id": 1863,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "How do we get the data grid to have less dark colours? I know it was fixed on the Project Browser, but using it in my own app it's still dark.<br>\n<br>\nOpenXTalk 1.14 build: 202601171326<br>\nmacOS 26.3",
+   "id": 20159,
+   "notices": [],
+   "subject": "data grid colours",
+   "time": "2026-02-20T16:40:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20159#p20159\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 4:40 pm</span></cite>\nHow do we get the data grid to have less dark colours? I know it was fixed on the Project Browser, but using it in my own app it's still dark.<br>\n<br>\nOpenXTalk 1.14 build: 202601171326<br>\nmacOS 26.3\n</div></blockquote>\nIf I recall correct from the last time I edited it, the Project Browser doesn't uses DataGrid.<br>\n<br>\nWhen you add a DataGrid to one of your stack the DG lib puts a copy of it's group template into a substack of your stack, you can edit that substack (there's two template groups actually, one for column, one for rows), you can even make some fairly extreme modifications to it (for example I built an x/y grid from a DG to use it for making MIDI/drum beat sequences).<br>\n<br>\nOr do you mean you want to modify the original DG template that's built-into the DG library? I think the base template could probably use some editing for better light/dark mode compatibility (by default). For example,  currently if you're in a darkmode, and make a new DG in a stack, the column labels are in white (instead of black when in lightmode), which is hard to see against the light-gradiation that comes in by default, at least for my tired ol' eyes.",
+   "id": 20174,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T02:46:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "I found a spot that was edited by tperry and just reversed those changes, now my data grid rows are white with system highlighting when the row is selected. This is with the alternate row colours disabled, otherwise it's still the dark stripes (which I think can easily be fixed in the same script)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9432\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 22.40.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 22.40.27.png (137.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nOpen the behaviour script add find the _HiliteControl command and undo the changes made by tperry, or just copy the code below and replace the command in the script<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>private command _HiliteControl pControl, pBoolean\n   if there is a graphic \"Background\" of pControl then\n      ## Compute the new background color based on whether it is hilited and\n      ## if not hilited, whether alternating colors should be used.\n      local tNewBackgroundColor\n      if pBoolean then\n         put _GetHiliteColor() into tNewBackgroundColor\n      else\n         set the wholeMatches to true\n         local theLine\n         put itemOffset(the dgIndex of pControl, sIndexSequencing) into theLine\n         if theLine mod 2 is kAlternatingRowModValue then\n            put _GetEffectiveColor(\"alternate row color\") into tNewBackgroundColor\n            -- tperry 5/10/2025 -- neutral darker view for datagrid background\n            --            put 126,126,126 into tNewBackgroundColor\n         else\n            put _GetEffectiveColor(\"row color\") into tNewBackgroundColor\n            -- tperry 5/10/2025 -- neutral darker view for datagrid background\n            --            put 97,97,97  into tNewBackgroundColor\n         end if            \n      end if\n      \n      ## [[ ColorRedraw ]] Only update the background color if it has actually\n      ## changed.\n      if the backgroundColor of graphic \"Background\" of pControl is not tNewBackgroundColor then\n         set the backgroundColor of graphic \"Background\" of pControl to tNewBackgroundColor\n      end if\n   end if\n   \n   local msgsAreLocked\n   put the lockMessages into msgsAreLocked\n   unlock messages\n   set the dgHilite of pControl to pBoolean\n   set the lockMessages to msgsAreLocked\nend _HiliteControl</code></pre></div>",
+   "id": 20175,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T03:42:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "But then of course, you have the opposite problem - a huge glaring white data grid when you are on dark mode.<br>\nAdmittedly I was just fooling about with an idea, but would be better to make it conditional (if I cared about datagrids).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 20184,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T09:54:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a huge glaring white data grid when you are on dark mode.</div></blockquote>\n\nIndeed, but . . .<br>\n<br>\nre 'mutability' . . .<br>\n<br>\nI realise that dark mode is NOT a simple inversion of light mode . . . but, might there not be a way that a dataGrid (or anuthing else for that matter) could 'simply' invert between the 2 modes?<br>\n<br>\n[Oh: where does one find a datagrid in 1.14?]<br>\n<br>\nI have just had to open LC 963 to set up a stack with a dataGrid in it.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9439\" class=\"postimage\" alt=\"Light Mode\"></dt>\n\t\t\t<dd><em>Light Mode</em></dd>\t\t\t<dd>SS 2026-02-21 at 12.32.55.png (47.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9440\" class=\"postimage\" alt=\"Dark Mode\"></dt>\n\t\t\t<dd><em>Dark Mode</em></dd>\t\t\t<dd>SS 2026-02-21 at 12.31.05.png (47.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9441\" class=\"postimage\" alt=\"Inverted\"></dt>\n\t\t\t<dd><em>Inverted</em></dd>\t\t\t<dd>invert.png (38.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20190,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T10:36:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It's probably time for one of those nifty compare-and-contrast exercises:<br>\n<br>\n<strong class=\"text-strong\"><span>DataGrids</span></strong><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9442\" class=\"postimage\" alt=\"SS 2026-02-21 at 14.27.35.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-21 at 14.27.35.jpg (206.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThere are 2 ways to find datagrids in LC 963.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9443\" class=\"postimage\" alt=\"SS 2026-02-21 at 14.29.27.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-21 at 14.29.27.jpg (219.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThere are apparently NONE in OXT Lite 1.14.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9444\" class=\"postimage\" alt=\"SS 2026-02-21 at 14.36.42.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-21 at 14.36.42.jpg (206.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNOR in OXT Lite 1.13.<br>\n<br>\nThat is an oversight that needs to be remedied.",
+   "id": 20192,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T12:38:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20192#p20192\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 21, 2026 12:38 pm</span></cite>\nThat is an oversight that needs to be remedied.\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9445\" class=\"postimage\" alt=\"Screenshot 2026-02-21 at 15.30.07.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-21 at 15.30.07.png (311.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nRemedied:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9446\" class=\"postimage\" alt=\"Screenshot 2026-02-21 at 15.32.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-21 at 15.32.02.png (136.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9447\" class=\"postimage\" alt=\"Screenshot 2026-02-21 at 15.53.47.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-21 at 15.53.47.png (5.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div> Thar' she blows!",
+   "id": 20194,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T15:31:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ah, but . . .<br>\n<br>\nDoes that mean when 'chummy' installs OXT Lite for the first time DataGrids show up?",
+   "id": 20195,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T15:35:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, should do... let me check<br>\n..yes, the <strong class=\"text-strong\"><em class=\"text-italics\">cDisableDataGrid of stack \"revPreferences\"</em></strong> is false as default.<br>\n<br>\nSo in other words, the datagrdrids are enabled as default. It's only types like me who don't care for them - that's why the option is there.",
+   "id": 20197,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T15:38:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>It's only types like me who don't care for them</div></blockquote>\n\nMy God: we've got something in common.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20198,
+   "notices": [],
+   "subject": "Re: data grid colours",
+   "time": "2026-02-21T15:42:39+00:00"
+  }
+ ],
+ "title": "data grid colours"
+}

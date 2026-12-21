@@ -1,0 +1,137 @@
+{
+ "forum": 21,
+ "id": 1972,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nI have a field \"champ\" with:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9928\" rel=\"nofollow ugc noopener\">Capture d’écran 2026-04-21 à 08.28.51.pdf</a></dt>\n\t\t\t\t\t\t<dd>(22.93 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nLigne 1<br>\ntab  — Ligne 2<br>\ntab  — Ligne 3<br>\nLigne 4<br>\ntab — Ligne 5<br>\n<br>\nThe output response to my script is:<br>\nError executing line 12: end repeat Found \"end repeat\" without a matching repeat statement<br>\nany idea? it works with OXTalk.<br>\nTHANKS\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put \"\" into tText\n   put the number of lines of fld \"champ\" into tLines\n   put the clickline of me into tLine\n   put fld \"champ\" into tChamp\n   switch tLine\n      case 1\n      repeat with L = 2 to tLines\n         if char 1 of line L of tChamp is tab then\n            put line L of tChamp &amp; lf after tText\n         else\n            exit repeat\n         end if\n      end repeat\n      clear message box\n      put tText\n      break\n      case 4\n      repeat with L = 5 to tLines\n         if char 1 of line L of tChamp is tab then\n            put line L of tChamp &amp; lf after tText\n         else\n            exit repeat\n         end if\n      end repeat\n      clear message box\n      put tText\n      break\n   end switch  \nend mouseup</code></pre></div>",
+   "id": 21391,
+   "notices": [],
+   "subject": "Repeat problem",
+   "time": "2026-04-21T06:32:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why not post screen shots as images so they are easy to see directly?",
+   "id": 21392,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T09:13:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just tried an intial test, with debug output. This works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"\" into tText\n   put the number of lines of fld \"champ\" into tLines\n   put the clickLine of field \"champ\" into tLine\n   clear message box\n   put tLine -- debug out\n   -- up until this point, this works! (output is my clickline)\n   put fld \"champ\" into tChamp\n   if tLine is 1 then\n      put \"executing tline is 1 branch\" -- debug\n      repeat with L = 2 to tLines\n         if char 1 of line L of tChamp is tab then\n            put line L of tChamp &amp; lf after tText\n         else\n            exit repeat\n         end if\n      end repeat\n      put tText\n   end if\n   if tLine is 4 then\n      put \"executing tline is 4 branch\" -- debug\n      repeat with L = 5 to tLines\n         if char 1 of line L of tChamp is tab then\n            put line L of tChamp &amp; lf after tText\n         else\n            exit repeat\n         end if\n      end repeat\n      put tText\n   end if\nend mousedown</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9930\" rel=\"nofollow ugc noopener\">champ.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.12 KiB) Downloaded 26 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9931\" class=\"postimage\" alt=\"Screenshot at 2026-04-21 12-17-40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-04-21 12-17-40.png (9.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat just checks that the if statements are firing. I put them in if statements, because something about your case statements is locking things up, and I'm not sure why yet.",
+   "id": 21393,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T11:16:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks for reminding me Richmond\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9929\" class=\"postimage\" alt=\"Capture d’écran 2026-04-21 à 08.28.51.png\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-04-21 à 08.28.51.png (6.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21394,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T11:17:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks Tom<br>\nSo, the \"switch\" procedure is not the best in this case.",
+   "id": 21395,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T11:22:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, you may have just discovered a bug with the switch case statement that I'd not thought of.<br>\n(probably because I seldom use them!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\nBut, you are right - that should work. I'll simplify your script when I get a moment and do some more testing, but this time with the switch case.",
+   "id": 21396,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T11:28:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "THANKS<br>\nBest regards Tom",
+   "id": 21398,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T13:57:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, I can narrow it down.<br>\nThe case, switch statement is okay in itself. I can produce this which works:<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/case-statement-errors.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example stack here</a>)<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   clear message box\n   put \"\" into tText\n   put the number of lines of fld \"champCase\" into tLines\n   put the clickline of me into tLine\n   put fld \"champCase\" into tChamp\n   switch tLine\n      case 1\n      send checkLine(tLine) to me\n      break\n      case 4\n      send checkLine(tLine) to me\n      break\n   end switch\nend mouseup\n\non checkLine tLine\n   -- function to do something with our clicked lines\n   put \"line: \" &amp; tLine -- debug out\n   put tLine +1 into myAdvLine\n   if the number of lines of field \"champCase\" &lt; myAdvLine then\n      -- exceeded line range\n      put \"exceeded line range\"\n   else\n      put line myAdvLine of field \"champCase\" into myEval\n      put \"debug: \" &amp; QUOTE &amp; char 1 of myEval &amp; QUOTE\n      if char 1 of myEval is \"\t\" then\n         put \"debug: char 1 of line \" &amp; myAdvLine &amp; \" (the next line) does start with TAB\"\n      end if\n   end if\nend checkLine</code></pre></div>\n\nBut then I'm kind of cheating, since I'm peeling off to another handler (\"checkLine\").<br>\nI would like to find out what stupid human error I've used in the repeat statement which makes it unusable inside a switch case statement structure... this might take me a while to figure out.",
+   "id": 21400,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T16:45:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks Tom<br>\nFor me it's easier to detect the error than to correct it. <br>\nI would be very surprised if you couldn't do it. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21402,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T17:08:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hmmm. Try that stack again. I've added a \"logic test\" button -- seems to work when the random value is 1 or 4. (simulating your clickline).<br>\n<br>\nEdit, got it. <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/case-statement-errors.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Try using the field in that stack</a> with the red border:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9933\" class=\"postimage\" alt=\"Screenshot 2026-04-21 at 19.58.12.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-21 at 19.58.12.png (30.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21406,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T18:53:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a bug with the switch case statement</div></blockquote>\n\nAs my Devawriter uses about 25 x 1200 switch cases I am wary of attempting a 'transition' to WebTalk just yet.",
+   "id": 21407,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T19:03:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21407#p21407\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 7:03 pm</span></cite>\nAs my Devawriter uses about 25 x 1200 switch cases I am wary of attempting a 'transition' to WebTalk just yet.\n</div></blockquote>\n\nI'm sure a foray into Webtalk and you attempting a transition would at least let me know what isn't implemented.<br>\nOtherwise, I'm just going off on a tangent with other stuff, which I'll likely post tomorrow / thursday.",
+   "id": 21408,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T19:16:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Conclusive test. I continue to test.",
+   "id": 21411,
+   "notices": [],
+   "subject": "Re: Repeat problem",
+   "time": "2026-04-21T19:25:05+00:00"
+  }
+ ],
+ "title": "Repeat problem"
+}

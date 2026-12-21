@@ -1,0 +1,207 @@
+{
+ "forum": 16,
+ "id": 1825,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "hi,<br>\n<br>\nI'm trying and faililng to install the latest OXT Lite from openxtalk-lite-1.14-linux-intel.7z. On Kubuntu. It's quite possible that as a Linux beginner I'm not doing this right, but I'm following the same procedure I used to install 1.13 on the same system, which worked OK. <br>\n<br>\nI unzip the archive all into the same directory. Then in the terminal, from that directory, I run:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo ./run-install-in-terminal.sh</code></pre></div>\n\nAfter authenticating I get the following error message:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>thread 'main' panicked at src/exec/use_pty/monitor.rs:283:45:\ninternal error: entered unreachable code\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nsudo-rs: cannot execute '/home/dwf/Downloads/OXTLite v1.14 install/run-install-in-terminal.sh': Permission denied (os error 13)\n</code></pre></div>\n\nIf I repeat this routine with 1.13 it installs perfectly.",
+   "id": 19582,
+   "notices": [],
+   "subject": "Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-03T00:10:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "try renaming the folder without spaces, and put the folder on your desktop, and try running from there.<br>\n<br>\nSo you have something like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cd '/home/dwf/Desktop/OXTLiteinstall/'\nsudo ./run-install-in-terminal.sh</code></pre></div>\n\nNothing necessarily needs 'installing' if you don't want it to be installed in /opt/<br>\nYou could just open the \"installdata\" folder, manually unzip \"openxtalk-lite-installdata.7z\" and put that \"openxtalk_x86_64\" wherever you want. (perhaps /home/dwf/.local/share) but entirely up to you of course. It'll be happy to be run from anywhere, pretty much.<br>\n<br>\nThere's no enforced location that OXT Lite has to be installed at if you don't want it to go in /opt/<br>\n(I only defaulted it to /opt because that's where the old Livecode Community install used to attempt to install to).<br>\n<br>\nThe other bit of your output:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>thread 'main' panicked at src/exec/use_pty/monitor.rs:283:45:\ninternal error: entered unreachable code\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</code></pre></div>\nI don't think that's anything to do with the install script - seems like there's a bigger issue with an unrelated script at \"src/exec/use_pty/monitor.rs\" -- not sure what that relates to. I'm not using any rust scripts at all here.",
+   "id": 19585,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-03T06:39:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Thanks Tom - that worked. I extracted openxtalk_x86_64.7z to the desktop, did chmod +x to openxtalk.x86_64-gtk3 then double clicked the shortcut - opened without problem.  <br>\n<br>\nFirst impresssions are very good - it all looks very crisp and nicely laid out. In 1.13 greyed-out items in the menus were invisible in a dark theme, which is not the case now. <br>\n<br>\nHowever - any time I am in Preferences and try to do something (ie click on any of the items in the left-hand list), the application \"crashes\". Or rather, it just disappears. No message, just vanishes.",
+   "id": 19626,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-03T22:30:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Also getting these crashes - when OXT Lite just disappears - on other occasions, when doing things within a stack. Hard to isolate - I click on a button in a stack and the app vanishes. When I ran the same stack in LC Community and clicked the button it was fine (it was a button on List Sort.livecode, which I think was one of tlittle's example stacks?) Happened a couple of other times when clicking on a button or such. None of them doing anything special - regular button-type scripts.",
+   "id": 19627,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-03T23:01:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you tell me a bit more about what version of kubuntu you are running? The window manager etc, the type of session you are running, that kind of thing? <br>\n<br>\nYou might find that the gtk2 version may run better for you. I'll set up a kubumtu machine and see if I can replicate that instability.",
+   "id": 19629,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-03T23:34:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Switched to gtk2 and the crashing has stopped. Can move around in Preferences and tick/untick boxes. Generally clicking buttons etc in the various stacks and no crashes. My system details:<br>\n<br>\nKubuntu 25.10<br>\nPlasma 6.4.5<br>\nWayland<br>\n<br>\nOn the other hand... switching to gtk2 means I have gone back to the invisible greyed-out menu items. Well they're not strictly invisible, just so dark as not to show against my system's dark theme. Evidently going to gtk3 fixes this?<br>\n<br>\nBut both in gtk3 and gtk it's great to have a properly coloured dark mode script editor.",
+   "id": 19631,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T00:01:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There's probably something I forgot to add for Kubuntu, or plasma (or both) on the GTK3 version - but this is all handy to know. Hopefully I'll get a chance to adjust this further on Friday.",
+   "id": 19633,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T08:12:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The grey menu items on a black background are also a problem on MacOS.",
+   "id": 19637,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T09:48:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19637#p19637\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 9:48 am</span></cite>\nThe grey menu items on a black background are also a problem on MacOS.\n</div></blockquote>\n\nHow so?<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9203\" class=\"postimage\" alt=\"grey-menuitems-dark-bkgnd.png\"></dt>\n\t\t\t\t\t\t<dd>grey-menuitems-dark-bkgnd.png (105.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19640,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T13:44:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK, I apologise: NOT the menu items:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9204\" class=\"postimage\" alt=\"SS 2026-02-04 at 16.06.32.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-04 at 16.06.32.png (94.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19641,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T14:08:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19641#p19641\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 2:08 pm</span></cite>\n...NOT the menu items:\n</div></blockquote>\nAh, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19568#p19568\" class=\"postlink\" rel=\"nofollow ugc noopener\">that links back to here (different issue)</a> - not that I'm any closer to solving that one either. (I don't ever get this generic error dialog appearing). Only ever seen it when I've been playing around using libraries or lcb extensions that aren't compatible.<br>\n<br>\nAh, got it. It's when you turn \"Script Debug Mode\" OFF in the \"Development\" menu!<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Edit the script of stack \"revIDELibrary\"</code></pre></div>\nFind \"end revIDEErrorDialog\"<br>\n<br>\nChange it to read:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   -- at least make it visible\n   set the backgroundColor of field \"Error\" of group \"errordisplay\" of stack \"revErrorDisplay\" to the hiliteColor\nend revIDEErrorDialog</code></pre></div>\n\nSave the revIDELibrary stack.<br>\n<br>\nAt least you can read it now!\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9205\" class=\"postimage\" alt=\"read-it-now.png\"></dt>\n\t\t\t\t\t\t<dd>read-it-now.png (17.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut the simple answer is: Don't turn off \"Script Debug Mode\" !!",
+   "id": 19642,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T14:42:24+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9207\" rel=\"nofollow ugc noopener\">Error Thrower.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(404 Bytes) Downloaded 61 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No: that is NOT the 'simple answer' because I, for one, want to see those error messages.<br>\n<br>\nAnd while yourn showeth up with jolly blue, mine doth not:<br>\n<br>\nalso at a size which make my eyes go squinty.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9206\" class=\"postimage\" alt=\"SS 2026-02-04 at 18.36.10.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-04 at 18.36.10.png (101.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9208\" class=\"postimage\" alt=\"Image_17__26870.jpg\"></dt>\n\t\t\t\t\t\t<dd>Image_17__26870.jpg (134.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19644,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T16:46:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "What text size would you like it to be? 24, 36, 48pt?<br>\nBold perhaps?",
+   "id": 19646,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T16:59:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>What text size would you like it to be? 24, 36, 48pt?<br>\nBold perhaps?</div></blockquote>\n\nSome sort of size increase would be 'nice'.<br>\n<br>\nWhat might be an improvement is re contrast: and this should become clear when the error message is deselected:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9209\" class=\"postimage\" alt=\"SS 2026-02-04 at 19.06.13.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-04 at 19.06.13.png (90.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19647,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T17:07:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Replace file:<br>\nOpenXTalk-Lite.app/Contents/Tools/Toolset/libraries/revidelibrary.8.livecodescript<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9210\" rel=\"nofollow ugc noopener\">revidelibrary.8.livecodescript</a></dt>\n\t\t\t\t\t\t<dd>(441.91 KiB) Downloaded 70 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 19649,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T17:59:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "I am now getting problems with the script editor and message box: sometimes one or other, sometimes both. Cursor either freezes or becomes slow to respond: eg in editor I press up arrow, cursor disappears, about 5 seconds later the cursor reappears, moves up one line. Another symptom: arrows work, but ctrl-arrow (move by word) doesn't, cursor won't move. <br>\n<br>\nAll this is intermittent. It can come and go as you close and open stacks or close and open the editor; it's always fixed by closing and reopening the app. But eventually it will start again. This is across different stacks.",
+   "id": 19655,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:17:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2204\" rel=\"nofollow ugc noopener\">davidf</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19627#p19627\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 03, 2026 11:01 pm</span></cite>\n...I click on a button in a stack and the app vanishes....Happened a couple of other times when clicking on a button or such. None of them doing anything special - regular button-type scripts.\n</div></blockquote>\n\nI have isolated the issue in Kubuntu - it's because when GTK3 is used with Plasma, it has a different set of callbacks. Ones that I hadn't implemented. This is why the GTK2 version (and the Livecode version) works, because they aren't attempting to use the GTK3 layer.<br>\n<br>\nI have two options:<br>\nOption 1: set the installer to default to the GTK2 variant under Kubuntu &amp; Plasma.<br>\nOption 2: go through the engine, and try to add Plasma callbacks into the Linux GTK3 UI element rendering code. (which will probably take a week or more).",
+   "id": 19656,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:17:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2204\" rel=\"nofollow ugc noopener\">davidf</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19655#p19655\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 8:17 pm</span></cite>\nI am now getting problems with the script editor and message box: sometimes one or other, sometimes both. Cursor either freezes or becomes slow to respond: eg in editor I press up arrow, cursor disappears, about 5 seconds later the cursor reappears, moves up one line. Another symptom: arrows work, but ctrl-arrow (move by word) doesn't, cursor won't move. <br>\n<br>\nAll this is intermittent. It can come and go as you close and open stacks or close and open the editor; it's always fixed by closing and reopening the app. But eventually it will start again. This is across different stacks.\n</div></blockquote>\n\nAnd I assume this is in the GTK3 version, or is it also apparent in the GTK2 version?<br>\nI wonder - does it do the same in Livecode Community under this version of Kubuntu? (I'm guessing probably not).",
+   "id": 19657,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:18:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Sorry, should have said - this is in gtk2.",
+   "id": 19658,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:24:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Re LiveCode Community - no, I've never encountered this type of problem there. (Using 9.6.3 CE). It's a new one to me.",
+   "id": 19659,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:26:23+00:00"
+  }
+ ],
+ "title": "Can't install OXT Lite 1.14 on Linux"
+}

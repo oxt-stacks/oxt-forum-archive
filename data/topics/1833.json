@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1833,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom <br>\nI'm intending to write a database library using runScript ( .lc scripts, but presumably .py counterparts could then be supplied - I'm not familiar with python database access but livecodeserver has a very comprehensive set of revDatabase handlers which make it pretty straightforward). This would give webtalk server-side sqlite and mySQL capabilities without &lt;you&gt; having to implement them. Client side javascript sqlite would be different kettle of fish - new there's a thing, fish come kettles!.<br>\n<br>\nIt would really simplify the task if one easily could pass an array as the parameter to runScript, at least a stringified version of one.<br>\nput runScript(dbLib.lc,arrayToJSON(myArray),myCallBack) <br>\n<br>\nWhich leads me to ask:<br>\n<br>\nHow close are javascript arrays and webtalk arrays  ... might it be very easy to implement arrayToJSON ?",
+   "id": 19723,
+   "notices": [],
+   "subject": "arrayToJSON",
+   "time": "2026-02-07T11:07:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19723#p19723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 07, 2026 11:07 am</span></cite>\nThis would give webtalk server-side sqlite and mySQL capabilities without <strong class=\"text-strong\"><em class=\"text-italics\">&lt;you&gt;</em></strong> having to implement them.\n</div></blockquote>\nYou've got my vote!\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19723#p19723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 07, 2026 11:07 am</span></cite>\n Client side javascript sqlite would be different kettle of fish - new there's a thing, fish come kettles!.\n</div></blockquote>\nHaha, barrel of monkeys, kettle of fish, can of worms, house of cards, bag of cats, bucket of crabs, box of frogs...\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19723#p19723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 07, 2026 11:07 am</span></cite>\nIt would really simplify the task if one easily could pass an array as the parameter to runScript, at least a stringified version of one.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put runScript(dbLib.lc,arrayToJSON(myArray),myCallBack) </code></pre></div>\n\nWhich leads me to ask:<br>\n<br>\nHow close are javascript arrays and webtalk arrays  ... might it be very easy to implement arrayToJSON ?\n</div></blockquote>\n\nI'll look into that. That's a really good idea, and sounds like it would be really handy.",
+   "id": 19724,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-07T11:33:27+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9235\" rel=\"nofollow ugc noopener\">lc-array-test.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.83 KiB) Downloaded 61 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've added a test file \"arrayExchange.lc\", to the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> version.<br>\nThere's also a stack \"lc-array-test.json\" (also attached)<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">-- GET actions:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Ping: test if LiveCode Server is running\nrunScript(\"arrayExchange.lc?action=ping\")</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Sample: get a sample JSON array back\nrunScript(\"arrayExchange.lc?action=sample\")</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Default: echo back action and param\nrunScript(\"arrayExchange.lc?action=myAction&amp;param=hello\")</code></pre></div>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">-- POST actions:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- First, build an array to send\nput \"Alice\" into myData[\"name\"]\nput \"30\" into myData[\"age\"]\nput \"London\" into myData[\"city\"]</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Echo: send array, get it back unchanged (roundtrip test)\npostScript(\"arrayExchange.lc?action=echo\", myData)</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Keys: get back the keys of the sent array\npostScript(\"arrayExchange.lc?action=keys\", myData)</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Process: get back the array with added metadata\npostScript(\"arrayExchange.lc?action=process\", myData)</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Default (no action): echo back with element count\npostScript(\"arrayExchange.lc\", myData)</code></pre></div>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">-- STORING:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Store GET result into a variable\nput runScript(\"arrayExchange.lc?action=ping\") into pingResult</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Store POST result into a variable (as a WebTalk array)\nput postScript(\"arrayExchange.lc?action=echo\", myData) into resultArray</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Access the returned array keys\nrepeat for each key k in resultArray\n   put k &amp; \": \" &amp; resultArray[k]\nend repeat</code></pre></div>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">-- ASYNC Callbacks:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- GET with callback handler\nrunScript(\"arrayExchange.lc?action=sample\", \"\", \"onSampleReceived\")</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- POST with callback handler\npostScript(\"arrayExchange.lc?action=process\", myData, \"onProcessComplete\")</code></pre></div>\n\n-- Then in your stack/card/object script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on onSampleReceived pData\n   put \"Got sample: \" &amp; pData\nend onSampleReceived\n\non onProcessComplete pData\n   put \"Processed: \" &amp; pData\nend onProcessComplete\n</code></pre></div>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">-- Sequential keys:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Build a 1-based sequential array (will encode as JSON array)\nput \"red\" into colors[1]\nput \"green\" into colors[2]\nput \"blue\" into colors[3]\n</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Send and get back as JSON array [\"red\",\"green\",\"blue\"]\npostScript(\"arrayExchange.lc?action=echo\", colors)</code></pre></div>\n\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">--Using arrayToJson / jsonToArray locally</span></strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Convert array to JSON string without server\nput \"Alice\" into myData[\"name\"]\nput \"30\" into myData[\"age\"]\nput arrayToJson(myData) into myJson\nput myJson\n-- Output: {\"name\":\"Alice\",\"age\":\"30\"}</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Pretty-print\nput arrayToJson(myData, true) into prettyJson\nput prettyJson</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Parse JSON string back into array\nput '{\"fruit\":\"apple\",\"count\":\"5\"}' into jsonStr\nput jsonToArray(jsonStr) into myArr\nput myArr[\"fruit\"]\n-- Output: apple</code></pre></div>",
+   "id": 19727,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-07T13:17:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "webtalk arrays are json already (text and variables).<br>\nI added this to \"extended-functions.js\"<br>\n<br>\nSee where I've marked: \"// Handle arrayToJson function\" line 1129<br>\nThis is really for taking lc array data and converting this to a JSON style array.<br>\n<br>\nAlso, the other way:<br>\n\"// Handle jsonToArray function\", line 1201<br>\nThis section will convert an existing json style array, back to a livecode array (I hope!)<br>\n<br>\nI've commented this section throughout, (lines 1129 &gt; 1271), so you can see my thinking.<br>\n<br>\nYou'll have to run from a server instance, (or the localhost method as before) to try these out.<br>\n<br>\nYou may want to modify \"arrayExchange.lc\" drastically.<br>\nIf it processes Livecode script as I'd expect, then it should work. I apologise in advance if it doesn't, but I'll leave that to you to tweak as you see fit.<br>\n<br>\nWhen you are happy you've got it working, I'll gladly replace the cgi-bin folder with your version if you zip and attach to a post here. If you could create any sample stacks, I'll gladly add these in, as they will be no doubt handy for anyone looking to work with databases and such.<br>\n<br>\nThe examples, which I placed in the post above - I've also added as a huge comment block in the button \"using arrayExchange\". You'll find that in the stack \"lc-array-test.json\"",
+   "id": 19729,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-07T15:54:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "excellent. lot's for me here to chew on",
+   "id": 19733,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-07T21:09:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "just installed the latest version - ArrayToJSON and JSONtoArray   YAY!<br>\n<br>\nthe test stack gives me an error on running usingArrayExchange<br>\n<br>\n{{\"error\":\"Invalid JSON: 219,83,17,JSONToArray<br>\n465,83,17\"}<br>\npostScript: callback \"onComplete\" not found.<br>\n<br>\nwhich looks to me like there may be a small error in the construction of the return JSON in the exchange.lc script - I'll have a look some time today but I anticipate it shouldn't be a big problem.<br>\n<br>\nI do have a question about \"righ' and proppa html, guvner\", since I am just a hack at these things. I think I can see that your test arrayExchange. lc script needed all the headers for returning data since it is set up for GET and POST etc. <br>\n1    put header \"Content-Type: application/json; charset=utf-8\"<br>\n2    put header \"Access-Control-Allow-Origin: *\"<br>\n3    put header \"Access-Control-Allow-Methods: GET, POST, OPTIONS\"<br>\n4    put header \"Access-Control-Allow-Headers: Content-Type\"<br>\n<br>\nBut for simple .lc scripts to use for runScript do we need to include<br>\n2. since fetch() is only doing a GET and limited to Origin anyway (which is what the header is saying??)<br>\n3. I guess not<br>\n4. ? Default? I am not sure what this header does?<br>\n1. If the script is returning an ordinary string, I presume text/plain should be the correct type (?) - although actually come to think of it if an inline error is thrown it returns html, starting with &lt;pre&gt;, so maybe this should be left as text/html, which is the default?<br>\n If the script is returning a JSON is it necessary to use application/json  - what does this do as opposed to text/plain since the json is a plain text string anyway? Would webtalk do anything different (there is nothing to execute so why 'application') Hmm I guess it would create a json object, which could be queried with javascript for returning a webtalk array, and that could be what you do are doing in that code that I have yet to look at - I had assumed the callback would handle the conversion to an array.  I have probably just answered my own question about header 1  (?)",
+   "id": 19734,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-07T23:52:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the missing onComplete handler error message was caused by a missing onComplete handler in the button script.<br>\n<br>\nThe invalid JSON I don't understand. The line throwing the error is<br>\n<br>\nput JSONToArray(tBody) into tArray<br>\n<br>\nI print out tBody in the error message<br>\n<br>\n{{\"error\":\"Invalid JSON: 219,83,17,JSONToArray<br>\n465,83,17\"}tBody:{\"name\":\"Alice\",\"age\":\"30\"}<br>\n<br>\nI can't see anything wrong with that ...",
+   "id": 19735,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T01:05:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the error codes are<br>\n485 put: error in expression<br>\nand <br>\n219 function: error in handler<br>\n<br>\nput $_POST_RAW into tBody<br>\nMaybe a hidden character in tBody ?(CR or LF ?? although they don't print a newline)",
+   "id": 19737,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T01:18:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Harrumph!<br>\n<br>\narrayToJSON and JSONToArray are not implemented in LiveCodeServer, at least in the copy I have installed. They were supplied in Monty Goulding's merg externals, and they were ... external!<br>\n<br>\nThat certainly explains the error, but Phooey!, I was planning to pass arrays in my dbLibrary.<br>\n<br>\nAh well, I will<br>\n<br>\na) examine whether the latest copy of LCS includes them - as I recall the mergjson externals were part of the pro versions of LC, and the version of LCS installed on my computer may well date back to before the change in licencing before the last change in licensing, ie I had the\"cheapo\" version . But wait, arrayToJSON and JSONToArray do work in OxT so they are in the Community Edition of LC; so I must have the history wrong. Whatever, they are not in *my* copy of the LCServer, and therefore I am pretty sure would not be in the OxT version of LCServer.<br>\n<br>\nb) since users of OxT would only have available to them that version of LCS, they wouldn't get the mergjson externals. So I probably should write my own versions of arrayToJSON and JSONToArray and we can add them to our copy of the LCS distro - how hard can that be (he said, optimistically and probably stupidly; -what's all this about the force and prettyPrint options to arrayToJSON????) <br>\n<br>\nJust found a discussion about the missing handlers in LCServer<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=15&amp;t=32604\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... e34d0721ef</a><br>\nLooks like I am being both optimistic and stupid.<br>\n<br>\nBut seriously what are the gotcha's if one is just doing conversion between LC arrays and jsons? Clearly there is something about JSONs I need to know (surprise!)",
+   "id": 19738,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T03:50:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have asked the Google AI to provide a arrayToJSON and JSONToArray handlers<br>\n<br>\nHere's what it cam up with for arrayToJSON (it ignored my request for a prettyPrinting option, but the rest looks reasonable. These things usually make up a non-existent command along the way, but even so it seems helpful<br>\n\n<blockquote class=\"uncited\"><div>function ArrayToJSON_Manual pArray, pForceObject<br>\n    local tJson, tKeys, tIndexMode, tCount, i, tKey, tValue, tJsonValue<br>\n<br>\n    -- Determine if the array is purely numerical (1 to N)<br>\n    put the keys of pArray into tKeys<br>\n    put the number of lines in tKeys into tCount<br>\n    put true into tIndexMode<br>\n    repeat with i = 1 to tCount<br>\n        if tKeys<em class=\"text-italics\"> is not a number or tKeys<em class=\"text-italics\"> is not i then<br>\n            put false into tIndexMode<br>\n            exit repeat<br>\n        end if<br>\n    end repeat<br>\n<br>\n    -- Start JSON array or object<br>\n    if tIndexMode and not pForceObject then<br>\n        put \"[\" into tJson<br>\n    else<br>\n        put \"{\" into tJson<br>\n    end if<br>\n<br>\n    -- Build the body of the JSON string<br>\n    put 0 into i -- use i for tracking commas<br>\n    repeat for each key tKey in pArray<br>\n        put pArray[tKey] into tValue<br>\n<br>\n        -- Recursively handle nested arrays<br>\n        if tValue is an array then<br>\n            put ArrayToJSON_Manual(tValue) into tJsonValue<br>\n        else<br>\n            -- Handle string escaping and typing for simple values<br>\n            put quote &amp; replaceText(tValue, quote, \"\\\\\\\"\") &amp; quote into tJsonValue<br>\n            -- Basic type checking (LiveCode numbers might need specific handling, but default string is safer for manual implementation)<br>\n            if tValue is a number and not pForceObject then<br>\n                 put tValue into tJsonValue<br>\n            end if<br>\n        end if<br>\n<br>\n        -- Add comma if not the first element<br>\n        if i &gt; 0 then put \",\" after tJson<br>\n<br>\n        -- Add key-value pair for objects, or just value for arrays<br>\n        if tIndexMode and not pForceObject then<br>\n            put tJsonValue after tJson<br>\n        else<br>\n            put quote &amp; tKey &amp; quote &amp; \":\" &amp; tJsonValue after tJson<br>\n        end if<br>\n        add 1 to i<br>\n    end repeat<br>\n<br>\n    -- End JSON array or object<br>\n    if tIndexMode and not pForceObject then<br>\n        put \"]\" after tJson<br>\n    else<br>\n        put \"}\" after tJson<br>\n    end if<br>\n<br>\n    return tJson<br>\nend ArrayToJSON_Manual</em></em></div></blockquote><em class=\"text-italics\"><em class=\"text-italics\"><br>\n<br>\nHowever it fudged the request for a JSONToArray and insisted on using the built-in LiveCode (not LCS) function. Because:</em></em><br>\n\n<blockquote class=\"uncited\"><div><em class=\"text-italics\"><em class=\"text-italics\">The JSONToArray_Manual function is more complex to write \"by hand\" due to the nuances of JSON syntax (nested structures, escaping, data types). The easiest and most reliable way to perform the reverse conversion in LiveCode is to leverage the built-in JSONToArray function, as building a robust manual parser for all edge cases (escaping, nulls, booleans, nested depth) is non-trivial.</em></em></div></blockquote><em class=\"text-italics\"><em class=\"text-italics\"><br>\nSoi it's non-trivial, that's what an AI is for, stupid. <br>\n<br>\nNot sure what the difficulty with nested depth is (just recursion?). Nulls - what to convert to I suppose (empty string?). Booleans - what problem? Escaping - ah, yes that could be problem - could just   not allow if that gets difficult.But it appeared to provide for escaping and recursion in the arrayToJSON handler.</em></em>",
+   "id": 19739,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T07:24:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Arrays provide a subset of what JS objects. <br>\n<br>\nCould there be a bridge to use JS objects directly?",
+   "id": 19740,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T07:35:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "thanks Richard.<br>\n<br>\nLooking at the JSON spec and comparing with LC arrays, the only extra thing I see is the JS-array [\"John\",\"Alice\"] - this is nothing more than an ordered list, isn't it; it does not have a counterpart in LC; mergjson JSONtoArray converts this to an integer-indexed LC array (so that conversion is not symmetric]. What else I am missing?<br>\n<br>\nActually the data types are more varied with LC arrays, which can have binary data. Don't know what mergjson arrayToJSON does with binary data - maybe uses base64encode to convert it to a string? - or just throw an error? - not mentioned in the Dictionary entry. I think the AI-produced arrayToJSON fudges the matter.<br>\n<br>\nStill not sure why the AI choked on the null data type for JSONTOArray, LC does have null as an allowed data value(which is not the same as empty as I keep forgetting); or on boolean; or on escaped characters; or even on 'nested depth' (do LC arrays have a limit on subarray depth??)<br>\n<br>\nThe idea of a bridge adds something new. But I think to be avoided if possible. It doesn't make sense to me that LCServer should be missing these two handlers; it seem basic for a server cgi to be able to convert between the html standard for transport and its native array.",
+   "id": 19744,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-08T10:39:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19744#p19744\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 08, 2026 10:39 am</span></cite>\nIt doesn't make sense to me that LCServer should...\n</div></blockquote>\nAh, thanks. I missed the part about this being for Server. I'd thought this was part of the JS port discussion for the UI. On a server I'd just use Node.js. <br>\n<br>\nIf this is the LC engine (as opposed to the LC JS library Emscripten outputs), when did you problem you're seeing first arise?",
+   "id": 19758,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T00:41:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "HI Richard<br>\n<br>\nI think we may be at cross purposes. webtalk can now execute a script back on the server: it can be a python script or a livecodeserver script; the webtalk handler passes (via javascript fetch())  the script filename and a text parameter to the server. A convenient thing to pass would be a JSON, you'd think, which could then be converted to an LC array at the server end. But livecodeserver does not have a built-in JSONToArray parser, even though the desktop engine has had it for years. So I was looking at writing one from scratch. Given that the spec for a JSON is pretty straightforward you think it would be an easy task for an AI (and fairly easy for a human).<br>\n<br>\nThe Google AI gives a pretty reasonable looking arrayToJSON - I found some errors: escaping of quote is rubbish, conversion of javascript arrays [...] is somehow slightly wrong as is its treatment of booleans and nulls, it ignored my stipulation to provide prettyPrinting; but it's close and I think easily fixed. <br>\n<br>\nBut then it choked on JSONToArray. My last post was really asking the cognoscenti if the task is really all that hard, am I missing some complications of JSON? The possibility I thought of - LC style arrays can have binary data - is not relevant I realise, it's up to the user to provide array values in a format which will transport safely via [encode to JSON - network - decode from JSON]",
+   "id": 19760,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T06:58:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Why is the piece that handles JSONToArray missing from LC Server?",
+   "id": 19765,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T16:01:50+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9248\" rel=\"nofollow ugc noopener\">livecode_json_tools.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.12 KiB) Downloaded 40 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "jsonToArray is not available in the LiveCode Community edition.<br>\nIt exists only in LiveCode Indy and Business editions.<br>\n<br>\nSo, if Livecode server follows the same restrictive licensing - then that'll be why.<br>\n<br>\nWas wondering if it's worthwhile setting up a python go-between since the community edition of livecode server isn't going to be able to provide that.<br>\n<br>\nNow, I might be barking up the wrong tree (or just barking), but I've tried to roll-my-own.<br>\nPlease adjust as needed.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9247\" class=\"postimage\" alt=\"Screenshot 2026-02-09 at 21.18.39.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-09 at 21.18.39.png (74.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19769,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T20:49:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, for anyone just now reading this post (wondering why it's in the webtalk topic), coming back full circle - is this (any of this) handy to exchange a JSON array in either direction?",
+   "id": 19771,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T22:00:06+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9249\" rel=\"nofollow ugc noopener\">JSON.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(7.32 KiB) Downloaded 43 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I was just about to upload my own - tho only for arrayToJSON, the other direction is really quite complex, I'll have to look at yours, don't know how you were so quick!!. Here is mine anyway, with a test stack for most of the edge cases I can think of. <br>\n<br>\n[There are some differences from the LC mergson in my version<br>\nText array values should be utf-8, not native<br>\nbinary data might work but is probably unsafe<br>\nnull is correctly translated to null not the empty string<br>\nbooleans are correctly not quoted<br>\nnumbers are not quoted<br>\ncontrol(0) is translated to \\u0000 instead of ignored - not sure if that is correct!]<br>\n<br>\nI believe BTW that mergjson is NOT in the LC10 version of the LC Server. Perhaps Richard can disabuse me of that - but I thought the version I had installed is in fact from LC10.",
+   "id": 19772,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T23:08:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "haha I see, you \"cheated\" - you used python to do the heavy lifting. Have to see how you pass an LCarray to python however.<br>\n<br>\nNo doubt the best way to go since the python code is most likely to be correct! (I'll look at edge case)<br>\n<br>\nAnd this after all may be why LCServer doesn't include the two handlers, since python would always be available.<br>\n<br>\nOnce we have working handlers I will put them into an LC library stack. Then to use them one just needs to include a line<br>\n<br>\nstart using stack \"utilities.livecodescript\"<br>\n<br>\nor similar in any .lc script",
+   "id": 19773,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T23:18:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Your arrayTOJSON would need to handle nested arrays etc<br>\n<br>\nso have a go with my test array aa\n<blockquote class=\"uncited\"><div>\n   put hello into bb[1]<br>\n   put 30 into bb[2]<br>\n   put false into cc[\"new\"]<br>\n   put null into cc[\"old\"]<br>\n   put cc into bb[3]<br>\n   put bb into aa[\"array\"]<br>\n   put empty into aa[\"empty\"]<br>\n   put null into aa[\"null\"]<br>\n   put \"¨ü<img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">\" &amp; tab &amp; quote &amp; b &amp; return &amp; c into myStr<br>\n   put textEncode(myStr,\"utf-8\") into aa[\"utf-8 text\"]<br>\n   put myStr into aa[\"native text\"]<br>\n   put numToChar(1) &amp; numToChar(0) into aa[\"control\"]\n</div></blockquote>",
+   "id": 19774,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-09T23:33:50+00:00"
+  }
+ ],
+ "title": "arrayToJSON"
+}

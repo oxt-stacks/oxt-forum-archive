@@ -1,0 +1,149 @@
+{
+ "forum": 2,
+ "id": 1100,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "While poking around in the engine, I wondered if anyone knew about this.<br>\n(I might just be late to the party again here)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4065\" class=\"postimage\" alt=\"poking-around.png\"></dt>\n\t\t\t\t\t\t<dd>poking-around.png (184.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe answer command can take the name of a function at the end, so that whenever a button is clicked - that can be handled whenever. The rest of the script does not stop because it's waiting on user input.<br>\n<br>\nAs in:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer \"Do you want to save changes?\" with \"Save\" or \"Don't Save\" or \"Cancel\" tChosenOpt it\nend mouseUp\n\non tChosenOpt theButton\n   put \"you chose: \" &amp; theButton into fld \"output\"\nend tChosenOpt\n</code></pre></div>\nI just thought this was handy, and other people probably already know about it. It's not covered in the dictionary as an option though.",
+   "id": 9493,
+   "notices": [],
+   "subject": "Poking around in the engine",
+   "time": "2024-07-06T17:49:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "You may have just 'ruined' my Sunday as this is really fascinating . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9494,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-06T18:36:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "I believe that may be a bug, where the example given:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer \"Do you want to save changes?\" with \"Save\" or \"Don't Save\" or \"Cancel\" tChosenOpt it\nend mouseUp\n</code></pre></div>\n...is equivalent to having two statements separated by a semicolon:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer \"Do you want to save changes?\" with \"Save\" or \"Don't Save\" or \"Cancel\";  tChosenOpt it\nend mouseUp\n</code></pre></div>\nFrom time to time over the years I've seen cases where the parser stops working on a statement once it reaches the expected end of the statement, where anything beyond that is ignored.<br>\n<br>\nThis seems similar, except that the portion beyond the defined statement is treated as a new statement.",
+   "id": 9497,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T00:25:56+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4071\" rel=\"nofollow ugc noopener\">Answer Cutely.livecode.zip</a></dt>\n\t\t\t\t\t\t<dd>(798 Bytes) Downloaded 154 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just cracked open LC 963 and popped this into a button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer \"Well?\" with \"Yes\" or \"No\" myCrud it\nend mouseUp\n\non myCrud\n   put \"You Got It!\"\nend myCrud</code></pre></div>\n\nAnd, when I selected a button in the answer dialogue got \"You Got It!\" in the messageBox.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9502,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T09:31:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9497#p9497\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 07, 2024 12:25 am</span></cite>\nI believe that may be a bug...\n</div></blockquote>\n\nYes, unfortunately. Seems like it's a parameter left in but never implemented, which is a pity.",
+   "id": 9505,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T16:09:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why should that be regarded as a bug, and not a useful feature?",
+   "id": 9506,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T17:39:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9506#p9506\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 07, 2024 5:39 pm</span></cite>\nWhy should that be regarded as a bug, and not a useful feature?\n</div></blockquote>\nI suppose we can invent any convention we want, allowing all possibilities.<br>\n<br>\nBut historically, an xTalk command is the first word of a statement clause, and statements outside of inline conditional expressions are separated by carriage returns; inside of conditional expressions they follow the condition definition.<br>\n<br>\nMetaCard expanded on this convention to allow multiple statements on a single line when the statements are separated by a semicolon.<br>\n<br>\nSo in the OX/LC multiverse, the basic rule of commands applies fairly consistently, where the separator between them can be either a return or a semicolon, or a conditional expression.<br>\n<br>\nOXTalkers are free to do what they like, but I would invite reflection on the value of \"sometimes\" rules, breaks from otherwise-consistent conventions that work in some contexts but not others.<br>\n<br>\nIn this case the question boils down to: <br>\n<br>\nIs the additional cognitive and documentation encumbrance of yet another \"sometimes\" rule offset by not having to type one statement-delimiter character?<br>\n<br>\nI would imagine the answer will vary by reader. <br>\n<br>\nPersonally I avoid teaching and using \"sometimes\" options wherever practical, but that's just me.",
+   "id": 9507,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T18:06:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>But historically</div></blockquote>\n\nUm, 'historically' is no argument at all: in Scotland, historically, we used to torture socially marginalised women so they had mental breakdowns and would say they were witches: we then burnt them alive . . . the fact that that happened historically is no reason to keep doing it.<br>\n<br>\nAnd 2 lines of code from my <strong class=\"text-strong\">Devawriter Pro</strong> look 'kinda clunky' if we want to judge things by historic precedent:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   set the coloroverlay[\"color\"] of me to white\n   set the coloroverlay[\"opacity\"] of me to \"100\"</code></pre></div>\n\nPersonally I think:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer \"Do you sweat on cool days?\" with \"yes\" or \"no\" doSomethingElse it</code></pre></div>\n\nis pretty bizarre code, but I would assume whoever introduced that (K.M.?) had some reason for doing that and it was not just a 'blip'.",
+   "id": 9508,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T18:37:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9508#p9508\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 07, 2024 6:37 pm</span></cite>\nPersonally I think:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer \"Do you sweat on cool days?\" with \"yes\" or \"no\" doSomethingElse it</code></pre></div>\n\nis pretty bizarre code</div></blockquote>\nSo far, in our sample of two, we have unanimous agreement. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\n\n<blockquote class=\"uncited\"><div>but I would assume whoever introduced that (K.M.?) had some reason for doing that and it was not just a 'blip'.\n</div></blockquote>\nI wouldn't be so confident that it was an intended feature.  Parsing is complex stuff, and the Ask and Answer commands are unusual cases in LC, so we can imagine any review of parsing clean-up that might have found other anomalies can easily miss this one.<br>\n<br>\nEvidence that it isn't intentional:<br>\n- It's unlike the rest of the syntax;<br>\n- undocumented;<br>\n- I've not seen scripts depending on it written by either Dr Raney or anyone on the LC team;<br>\n- if you follow their bug DB closely you'll find from time to time similar oddities easily explained by incomplete exception handling during parsing that their CTO has flagged as a bug and fixed.<br>\n<br>\nWhat evidence can we find that it's intentional?",
+   "id": 9509,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T18:54:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>What evidence can we find that it's intentional?</div></blockquote>\n\nAlmost as much as evidence there is to prove it is unintentional.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nAND I can see no very good reason to remove it.",
+   "id": 9510,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T19:21:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9510#p9510\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 07, 2024 7:21 pm</span></cite>\n<blockquote class=\"uncited\"><div>What evidence can we find that it's intentional?</div></blockquote>\n\nAlmost as much as evidence there is to prove it is unintentional.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"></div></blockquote>\nI listed four elements evidencing the likelihood that this anomaly is unintentional.<br>\n<br>\nSo far the list of evidence that it's intentional is empty.<br>\n<br>\nDid you mean to include something that was deleted when posting? <br>\n\n<blockquote class=\"uncited\"><div>AND I can see no very good reason to remove it.\n</div></blockquote>\nAgreed there. I would leave it in place and undocumented.<br>\n<br>\nThe only priority at the moment is an m-series compile for macOS. Without that, everything done on this code base risks significant diminished value as soon as Apple stops supporting Intel compiles.",
+   "id": 9511,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-07T19:53:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>The only priority at the moment is an m-series compile for macOS.</div></blockquote>\n\nIs that a fact?<br>\n<br>\nOr is it just another of those things you decided unilaterally?<br>\n<br>\nEither way: what are you doing about it?",
+   "id": 9512,
+   "notices": [
+    "Last edited by richmond62 on Mon Jul 08, 2024 3:35 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-08T13:50:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9512#p9512\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 08, 2024 1:50 pm</span></cite>\n<blockquote class=\"uncited\"><div>The only priority at the moment is an m-series compile for macOS.</div></blockquote>\n\nIs that a fact?<br>\n<br>\nOr is it just another of those things you decided unilaterally?</div></blockquote>\nIt's obviously an opinion, like your own words.<br>\n<br>\nBut the importance of an m-series build has been expressed by others in various forms, and is based on well-known elements:<br>\n- Most xTalk fans are Mac users.<br>\n- Apple will not support dual architectures forever.<br>\n- All platforms benefit from ecosystem growth. <br>\n- Conversely, platforms suffer from ecosystem decline.<br>\n\n<blockquote class=\"uncited\"><div>Ether way: what are you doing about it?\n</div></blockquote>\nI haven't used a GPL-governed xTalk engine in many years, and while I'm considering this one for a project just over the horizon, the project is at least many months away from having to choose a dev platform to build it with.<br>\n<br>\nSo what little I've done to headhunt a resource for this is infinitely disproportionate to my usage. <br>\n<br>\nYou?",
+   "id": 9513,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-08T15:15:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>pretty bizarre code, but I would assume whoever introduced that (K.M.?) had some reason for doing that and it was not just a 'blip'.</div></blockquote>\n\nI was thinking there could have been some reason for this at one time, perhaps with 'Answer Record' or some other form of that's no longer supported. Maybe some good reason to break tradition just a bit, similar to filter command having a form that allows for a function in place of a sorting property?<br>\n<br>\nCertainly not being documented is not a great indicator that it was unintentional. The documentation has always been lacking.<br>\n<br>\nWhether it's a bug or just undocumented feature, I always find discoveries like this interesting and a bit like finding an \"Easter Egg\".<br>\n<br>\nI just noticed a feature (definitely not a bug) that the Tools palette had handlers that allow drag-and-drop installation of Widget modules (those .lcm files). It's not documented anywhere as far as I know.",
+   "id": 9960,
+   "notices": [],
+   "subject": "Re: Poking around in the engine",
+   "time": "2024-07-31T21:12:29+00:00"
+  }
+ ],
+ "title": "Poking around in the engine"
+}

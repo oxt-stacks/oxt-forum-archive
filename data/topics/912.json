@@ -1,0 +1,209 @@
+{
+ "forum": 7,
+ "id": 912,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "So, as I mentioned elsewhere, I am going to try and do a JRPG, in OpenXTalk. I am sitting here thinking... jeez, the calculations for \"how hard did I hit that gnome\" include character level, the Attack rating of the weapon, any elemental affinities or resistances it might have, the total Defense of the target gnome, probably his level...<br>\n<br>\nYou can see why this would have me all manner of messed up. I had heard that basically for FF1 on the NES, they just sort of borrowed a Popular at the Time (D&amp;D) ruleset, and of course, there were bugs in the calculations where things that should have mattered got ignored or totally messed up.<br>\n<br>\nI'm not trying to flat-out lift anything per se, in fact I think my other laptop has a list of stuff where I started with \"OK, let's just list the involved factors as a start\" but I'm not on it right now.<br>\n<br>\nDoes anyone wanna lend a hand? If we have any D&amp;D players about, or something similar, I'm betting this gets a lot clearer, a lot faster.",
+   "id": 6632,
+   "notices": [],
+   "subject": "",
+   "time": "2024-02-12T06:50:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This very much reminds me of the original borderlands. I was once part of the playtesting group a long time ago, on one of the early access builds. (I only played a small part: no pun intended).<br>\nThere were all manner of damage calculations going on;<br>\n<br>\nThe level of the player,<br>\nThe level of the opponent you hit,<br>\nWhat special items you might be carrying that enhance your abilities,<br>\nAny special items the opponent might be carrying that enhance their abilities,<br>\nAny environmental effects that may hinder / enhance the player's current skills,<br>\nThe skill tree (abilities) that the player and the opponent have that might hinder or enhance damage received or done.<br>\nAny armor (shields in BL's case), that will also affect movement speed &amp; attack time.<br>\nThe particular class of enemy and player (as various classes or factions also carried their own damage perks).<br>\nThe level of any weapons carried. (These could also be affected by any artifacts carried in the player's inventory).<br>\n<br>\nInitially all this was calculated 'per hit', which really slowed the game down (you think about this being calculated upon each impact of each bullet).<br>\nIn later testing builds, a lot of this was calculated at weapon equip time, (akin to a global variable), which meant only a few small calculations had to take place which dealt with the player and opponent variables. Things like weapon damage, elemental effects, artifacts in inventory, shields (armor) etc were all pre-calculated so that this was less 'expensive' on CPU time per impact.<br>\n<br>\nIs any of that useful?",
+   "id": 6633,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T08:29:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Actually, yes, you've not changed until your equipment (excluding magic but that's just spell power / resistance which could also be done \"at the equip phase\") in a simpler sense. And anything that reduces the number of times you calculate a character's \"everything\" is going to make things quicker.<br>\n<br>\nThe stuff still has to be determined, but how many times and for what would be drastically reduced going this route.<br>\n<br>\nI won't be doing \"bullets,\" but this certainly reduces when at least half of those calculations need to be done.<br>\n<br>\nUntil someone equips a different weapon mid-battle... but again, reduced, not the entire bunch of calculation every time.<br>\n<br>\nThanks! Sort of shrinks down the when of \"everything,\" which may be what I was originally thinking would be happening often enough that this strategy compartmentalizes certain bits, at certain times. Which may make my head spin quite a lot less.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 6634,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T09:59:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6632#p6632\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 6:50 am</span></cite>\nSo, as I mentioned elsewhere, I am going to try and do a JRPG, in OpenXTalk...<br>\n...<br>\nDoes anyone wanna lend a hand? If we have any D&amp;D players about, or something similar, I'm betting this gets a lot clearer, a lot faster.\n</div></blockquote>\nI've been studying TTRPGs and board games in general for the last several years. My preference for analog interactive media leaves gaping holes in my knowledge of things specific to computer games, but since most game design curricula start new designers working in cardboard to get mechanics and balance down before diving into the additional complexities of digital implementation, some of what I've been learning may be helpful.<br>\n<br>\nIf the question is just optimization of arithmetic, the discussion thus far about precalculating where practical is useful. But in early stages of any software I wouldn't worry so much about optimization as making sure the model does what you need. Computers are pretty fast with integer arithmetic, so an unoptimized system that's fun is a better investment than saving a few microseconds at the cost of balance or variety.<br>\n<br>\nThere's SO much out there for rules to inspire, a designer has vast resources for guidance. And while DnD and Pathfinder offer satisfying richness, there's an emerging interest in more-story-with-less-accounting, as with the popular Shadowdark.<br>\n<br>\nOne resource I've found especially useful is the Pathfinder 2e GM guide for encounter design, especially the part with tables to help design encounters that are challenging yet reasonably balanced:<br>\n<a href=\"https://2e.aonprd.com/Rules.aspx?ID=497\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://2e.aonprd.com/Rules.aspx?ID=497</a><br>\n<br>\nA couple years ago I started down the road of making a roguelike exploration game for the LC community. But sadly, with their audience size having plummeted when they dropped their FOSS edition and continuing in slower but evident decline since, I've set that aside to pursue other works which may have enough people using them to justify the effort (the roguelike had some interesting techniques worth sharing with devs, but without strong enough gameplay or graphics to bother attempting to compete in the crowded digital gaming space).<br>\n<br>\nFor now I'm very much focused on cardboard, and my RPG interest is mostly centered around studying those rulesets to find opportunities to adapt and simplify them to better meet the expectations of cooperative board game players.<br>\n<br>\nSo to wrap up this long-winded introduction, with 30 years of professional xTalk coding and six years of hobbyists board game study, I'm motivated to help and may be of assistance.<br>\n<br>\nWhat is your specific question at the moment? Was it just about arithmetic optimization, or are you exploring options for mechanical design?",
+   "id": 6639,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T17:57:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'd be willing to help with graphics, like making sprites, but I was never able to get into D&amp;D type game play, I'm more of an arcade gaming person.",
+   "id": 6640,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T18:39:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Oh wow, imagine waking up to finding such response! My head doesn't exactly clear up the moment I awaken, but I'll be back with all of you shortly.",
+   "id": 6641,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T19:27:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6639#p6639\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 5:57 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6632#p6632\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 6:50 am</span></cite>\nSo, as I mentioned elsewhere, I am going to try and do a JRPG, in OpenXTalk...<br>\n...<br>\nDoes anyone wanna lend a hand? If we have any D&amp;D players about, or something similar, I'm betting this gets a lot clearer, a lot faster.\n</div></blockquote>\nI've been studying TTRPGs and board games in general for the last several years. My preference for analog interactive media leaves gaping holes in my knowledge of things specific to computer games, but since most game design curricula start new designers working in cardboard to get mechanics and balance down before diving into the additional complexities of digital implementation, some of what I've been learning may be helpful.<br>\n<br>\nIf the question is just optimization of arithmetic, the discussion thus far about precalculating where practical is useful. But in early stages of any software I wouldn't worry so much about optimization as making sure the model does what you need. Computers are pretty fast with integer arithmetic, so an unoptimized system that's fun is a better investment than saving a few microseconds at the cost of balance or variety.<br>\n<br>\nThere's SO much out there for rules to inspire, a designer has vast resources for guidance. And while DnD and Pathfinder offer satisfying richness, there's an emerging interest in more-story-with-less-accounting, as with the popular Shadowdark.<br>\n<br>\nOne resource I've found especially useful is the Pathfinder 2e GM guide for encounter design, especially the part with tables to help design encounters that are challenging yet reasonably balanced:<br>\n<a href=\"https://2e.aonprd.com/Rules.aspx?ID=497\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://2e.aonprd.com/Rules.aspx?ID=497</a><br>\n<br>\nA couple years ago I started down the road of making a roguelike exploration game for the LC community. But sadly, with their audience size having plummeted when they dropped their FOSS edition and continuing in slower but evident decline since, I've set that aside to pursue other works which may have enough people using them to justify the effort (the roguelike had some interesting techniques worth sharing with devs, but without strong enough gameplay or graphics to bother attempting to compete in the crowded digital gaming space).<br>\n<br>\nFor now I'm very much focused on cardboard, and my RPG interest is mostly centered around studying those rulesets to find opportunities to adapt and simplify them to better meet the expectations of cooperative board game players.<br>\n<br>\nSo to wrap up this long-winded introduction, with 30 years of professional xTalk coding and six years of hobbyists board game study, I'm motivated to help and may be of assistance.<br>\n<br>\nWhat is your specific question at the moment? Was it just about arithmetic optimization, or are you exploring options for mechanical design?\n</div></blockquote>\n\nRight, currently I'm looking at the factors that would matter, the sheer number of them, and stalling out. I kinda covered it with the \"protagonist versus gnome\" scenario, but we both know that I skipped/glossed over some things.<br>\n<br>\nI mean really, I can just create a ruleset, throw it through the process, see what comes out, and adjust accordingly. In fact, that may well be what happens.<br>\n<br>\n<strong class=\"text-strong\">Edit:</strong> I'm finding the link you dropped quite fascinating, indeed.",
+   "id": 6642,
+   "notices": [
+    "Last edited by overclockedmind on Mon Feb 12, 2024 10:27 pm, edited 1 time in total."
+   ],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T22:16:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6640#p6640\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 6:39 pm</span></cite>\nI'd be willing to help with graphics, like making sprites, but I was never able to get into D&amp;D type game play, I'm more of an arcade gaming person.\n</div></blockquote>\n\nAwesome. I have some \"stock stuff\" that I purchased for that, but then, if someone's used it \"first,\" the second guy incurs wrath by fans of the first game because supposedly, Guy B lifted wholesale from Guy A. That's not what happened of course; both used the same assets, and in this case even purchased them for their use.<br>\n<br>\nPerhaps thinking of this in a Legend of Zelda style kind of thing (I mean 80's Zelda, not now) would be an acceptable compromise.<br>\n<br>\nAnd tbh, I don't plan on making any money on it. I *do* plan to credit OpenXTalk as much as can be, without being annoying.",
+   "id": 6643,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T22:23:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6643#p6643\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 10:23 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6640#p6640\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 6:39 pm</span></cite>\nI'd be willing to help with graphics, like making sprites, but I was never able to get into D&amp;D type game play, I'm more of an arcade gaming person.\n</div></blockquote>\n\nAwesome. I have some \"stock stuff\" that I purchased for that, but then, if someone's used it \"first,\" the second guy incurs wrath by fans of the first game because supposedly, Guy B lifted wholesale from Guy A. That's not what happened of course; both used the same assets, and in this case even purchased them for their use.<br>\n<br>\nPerhaps thinking of this in a Legend of Zelda style kind of thing (I mean 80's Zelda, not now) would be an acceptable compromise.<br>\n<br>\nAnd tbh, I don't plan on making any money on it. I *do* plan to credit OpenXTalk as much as can be, without being annoying.\n</div></blockquote>\n\nAwesome, and the publicity would be much appreciated, I'd love to see lots of indy game dev being done with xTalk, that would be amazing. Certainly it's more than capable of being a game engine for a 2D 80s Zelda style RPG to be built on! Why hasn't anybody? It was the type of thing that HyperCard was used for quite a bit. (like the original Myst, but also bunches of lesser ones were built with HyperCard).<br>\n<br>\nIf I ever had lots of time I'd love to make a 2D Fighter framework built on xTalk, like Mugen or Beats of Rage (OpenBOR) engines, that users could easily swap out assets with, and then release it on GitHub and Itch.io so people can make there own fandom-fueled fighters. I've totally imagine a crazy unofficial 'Star Wars vs Star Trek vs Doctor Who Fighter'... BORG vs CYBERMEN, BEGIN!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> Sure there's open-source game engines like that but none built in xTalk script... (IIRC there were actually simple 2D fighters built with HyperCard).",
+   "id": 6644,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-12T23:52:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6642#p6642\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 10:16 pm</span></cite>\nI'm looking at the factors that would matter, the sheer number of them, and stalling out.\n</div></blockquote>\nTry stripping it down to the bare minimum, playtest with that, and if it feels boring add back one detail at a time until it feels interesting.<br>\n<br>\nI've been using the board game Mice and Mystics as a test bed for more complex tactical options. I add in just a little Pathfinder- and wargame-inspired stuff as I go, looking for the optimal midpoint between too little dice-mitigating richness and too much cognitive load.<br>\n<br>\nIt's easier to add spice to a stew than to try to remove it.",
+   "id": 6645,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T01:11:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Thanks, guys, both of you:<br>\n<br>\nPaul, you don't even know what you just started with OpenBOR + me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nAnd FW, the line about the stew... yep. So simple; not everything in the cupboard makes for a stew!",
+   "id": 6647,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T02:09:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6644#p6644\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 12, 2024 11:52 pm</span></cite>\nCertainly it's more than capable of being a game engine for a 2D 80s Zelda style RPG to be built on! Why hasn't anybody?\n</div></blockquote>\n\nI think because of the varying rates of refresh when compared between platforms. There seems no way to set a reliable refresh rate of the stack / cards, so if you are locking the screen - making your change - then unlocking the screen between every 'frame' (for want of a better word), this is purely down to how fast the CPU can process it.<br>\n<br>\nThere's no 'frame skip' - so if you had 100 calculations to process - lets say we are moving two objects in iterations down the screen, while also changing size and colour, upon every screen unlock: this happens in the blink of an eye on an i9 processor. It takes an age on something like an intel celeron.<br>\n<br>\nThere's no way to reliably control this, so you can't have your game playing at light speed on someone else's computer, while on another machine, it runs like it's stuck in treacle.<br>\n<br>\nThat's one of the biggest hurdles to game creation in LC / OXT - parallel calculations which apply at the same timings regardless of platform and processor speed.<br>\n<br>\nAlso, this all has to be non-blocking ideally. However the CPU use climbs to over 20% even on a mid-range i5 processor, when simply moving a rectangle repeatedly while also changing colour. Even though (according to the user guides), stacks are read into memory first - at least the graphical side; the rendering of the stack / card by the IDE does not seem to be that efficient at all. I don't think it uses hardware support - seems to be all done in software rather than using any GPU that might be available.",
+   "id": 6683,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T14:08:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Another hurdle is that key repeat rate comes into play when reading keypresses. These are delayed under MacOS by the system key repeat rate setting, so if this is set to a lower threshold for typing, this results in sluggish delays upon repeats (if a key is held down, as it is in lots of games).<br>\n<br>\nIf moving a sprite with the arrowkeys, the result is a jerky pause between key repeats as the sprite is moved.<br>\n<br>\nThe key repeat rate is ignored on Linux, and on Windows 7. In windows 10, it mirrors the MacOS behaviour. This means that key repeats can be erratic between platforms, and can result in the wrong 'feel' and frustrating user input.<br>\n<br>\nIf would be better to be able to use a hid Input class, such as like you might read back from a joystick input, rather than attempting to read keypresses, but then you also come back to the timing issue in my above post where the sampling of these inputs will vary greatly between platform and processor.<br>\n<br>\n(yeah, I don't have solutions to this - sorry).<br>\n<br>\nMoreover, imagine multiple sprites added to a card - to get them all updating between each screen unlock, you have to iterate through a list. You could do this in multiple ways, using an array / simple list / or a global variable.<br>\n<br>\nYou could have a variable with the names of each object, and dispatch / send a message to update the frame to the next frame for each sprite object, but when you have 10+ or so of these, you'll start to see a noticeable slowdown.<br>\n<br>\nIt reminds me of what used to happen on the Megadrive / Genesis - if there were multiple sprites on screen at any one time, it just couldn't handle it and begins to get 'laggy'<br>\n<br>\nThis is partly why I wish someone would write an xTalk language plugin for the likes of Godot, as the Godot engine has all the 3D and GPU support that the LC / OXT engine doesn't.",
+   "id": 6688,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T14:23:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "You can 'fake' 3D quite easily in xTalk (LC/OXT), but what you cannot do is get the thing to move at any appreciable speed.",
+   "id": 6696,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T15:22:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "These are good answers, too, even though they are \"what won't work.\" I might as well know ahead of time what is going to cause me issues intrinsic or not... keep it coming, guys.",
+   "id": 6706,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T20:15:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6688#p6688\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 13, 2024 2:23 pm</span></cite>\nAnother hurdle is that key repeat rate comes into play when reading keypresses. These are delayed under MacOS by the system key repeat rate setting, so if this is set to a lower threshold for typing, this results in sluggish delays upon repeats (if a key is held down, as it is in lots of games).<br>\n<br>\nIf moving a sprite with the arrowkeys, the result is a jerky pause between key repeats as the sprite is moved.<br>\n<br>\nThe key repeat rate is ignored on Linux, and on Windows 7. In windows 10, it mirrors the MacOS behaviour. This means that key repeats can be erratic between platforms, and can result in the wrong 'feel' and frustrating user input.<br>\n<br>\nIf would be better to be able to use a hid Input class, such as like you might read back from a joystick input, rather than attempting to read keypresses, but then you also come back to the timing issue in my above post where the sampling of these inputs will vary greatly between platform and processor.<br>\n<br>\n(yeah, I don't have solutions to this - sorry).<br>\n<br>\nMoreover, imagine multiple sprites added to a card - to get them all updating between each screen unlock, you have to iterate through a list. You could do this in multiple ways, using an array / simple list / or a global variable.<br>\n<br>\nYou could have a variable with the names of each object, and dispatch / send a message to update the frame to the next frame for each sprite object, but when you have 10+ or so of these, you'll start to see a noticeable slowdown.<br>\n<br>\nIt reminds me of what used to happen on the Megadrive / Genesis - if there were multiple sprites on screen at any one time, it just couldn't handle it and begins to get 'laggy'<br>\n<br>\nThis is partly why I wish someone would write an xTalk language plugin for the likes of Godot, as the Godot engine has all the 3D and GPU support that the LC / OXT engine doesn't.\n</div></blockquote>\n\nDon't think the NES was immune to this, either... games earlier on slowed down like that because they had not yet learned how to program the NES \"tightly,\" and later games did it too because they were pushing the hardware \"too far.\" If they made it survivable, it was sort of like free slow-mo for the gamer, and could be taken advantage of. The problem is, when is the NES going to \"shake it off?\" I remember using this as a kid, but it had one drawback... you ALSO had to know that moment when the NES was going to recover and start running at full speed, or you went from that slowdown effect to, hey it's all good again without you knowing when to expect it, and how to react; otherwise in an intense game, you were essentially dead.",
+   "id": 6708,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-13T20:22:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6688#p6688\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 13, 2024 2:23 pm</span></cite>\nAnother hurdle is that key repeat rate comes into play when reading keypresses. These are delayed under MacOS by the system key repeat rate setting, so if this is set to a lower threshold for typing, this results in sluggish delays upon repeats (if a key is held down, as it is in lots of games).<br>\n<br>\nIf moving a sprite with the arrowkeys, the result is a jerky pause between key repeats as the sprite is moved.<br>\n<br>\nThe key repeat rate is ignored on Linux, and on Windows 7. In windows 10, it mirrors the MacOS behaviour. This means that key repeats can be erratic between platforms, and can result in the wrong 'feel' and frustrating user input.<br>\n<br>\nIf would be better to be able to use a hid Input class, such as like you might read back from a joystick input, rather than attempting to read keypresses, but then you also come back to the timing issue in my above post where the sampling of these inputs will vary greatly between platform and processor.<br>\n<br>\n(yeah, I don't have solutions to this - sorry).\n</div></blockquote>\nI know exactly what you mean. The way I would try to do things like this is to create my own check loop using something like 'send \"checkKeys\" to me in gUpdateInterval milliseconds', at specific intervals that handler checks 'the keysDown' engine property for a list of currently pressed keys and then takes appropriate actions based on that, this way the keyRepeat rate never comes into the picture, and you can recognize 'chords' (like \"Up' AND \"Left\" arrow keys at the same time for a diagonal direction). Then you do the expensive screen updates in between those gUpdateInterval milliseconds, the gUpdateInterval variable can then be adjusted to be appropriate for the Platform/CPU it's running on until there's no lag (but maybe not so good 'frame rate'). The same technique can be used with that cross-platform HIDAPI, an Extension wrapper I wrote a few years back (which uses the same library in 'PyGame'), to check for HID Gampad input instead of (or in combination with) keyBoard input. When stopping your update loop, you'll want to clear waiting messages and use flushEvents(all) otherwise it will keep processing the waiting events.<br>\n\n<blockquote class=\"uncited\"><div>It reminds me of what used to happen on the Megadrive / Genesis - if there were multiple sprites on screen at any one time, it just couldn't handle it and begins to get 'laggy'\n</div></blockquote>\n\nI also know what you mean as far as then Engine getting very laggy after moving bunches of sprites around on a card for a few minutes. I vaguely remember seeing that in a few SEGA 16bit games (like Robot Wreckage). <br>\nThere are strategies that might make big performance differences. Most people nowadays have magnitudes of more ram in their computers (or even in their Phones) than whatever memory Sega MD/Genesis had, plenty enough that we can load imagedata 'frames' into a 'Sprite' Array and apply that data very quickly to an Image control. I did some tests using the drawing library's 'compiled ImageData' to Draw 52 full color SVG files (SVG deck of playing cards), and it renders so fast that I had to put in a delay in to see anything more then a sort of motion-blur, and that was like a 2Ghz Core 2 Duo. <br>\n\n<blockquote class=\"uncited\"><div>This is partly why I wish someone would write an xTalk language plugin for the likes of Godot, as the Godot engine has all the 3D and GPU support that the LC / OXT engine doesn't.</div></blockquote>\n\nYeah that would be a lot of foreign function bindings to write, but it could be doable, and it would be super sweet to have a real GPU accelerated game engine that is xTalk scriptable. It might already be possible to use the web version of Godot in a BrowserWidget or Emscripten Engine or some other xTalk + JavaScript polyglot scriptiing.<br>\n<br>\nHave you tried playing around with accleratedRendering and related settings like compositeTileSize? Looking at the docs it appears set the acceleratedRendering only uses CPU rendering on Linux/Windows but it can use OpenGL rendering on others (MacOS/iOS/Android). The IDE comes with two rendering engines actually, libCairo (<a href=\"https://en.wikipedia.org/wiki/Cairo_%28graphics%29\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Cairo_(graphics)</a> that renders our cards/stacks/controls/etc., and libSkia (<a href=\"https://skia.org\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://skia.org</a>) which renders Widget canvas stuff. I believe both of those libraries <em class=\"text-italics\">can</em> use GPU acceleration. Skia is much newer and seems to do things like rounded corners and anti-aliasing smoothing better than the older libCairo.<br>\n<br>\nAs I understand it, the engine uses two threads, one for scripts/execution an one for rendering. Lots of locking screen/unlocking screen can actually hurt sometimes. I've had smother animations by taking out the lock screens sometimes. <br>\nAnother thing you might try if you have lots of image/graphics transformations going on in between each screen update might be t do all of your transformations ahead of time and then store the transformed versions in memory ready to paint on screen, you could store as Imagedata or SVG paths in a global Array.",
+   "id": 6713,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-14T01:43:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Interesting thread that may even apply to our thing:<br>\n<a href=\"https://news.ycombinator.com/item?id=16539446\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://news.ycombinator.com/item?id=16539446</a>",
+   "id": 6714,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-14T01:48:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Get an <a href=\"https://wiki.rpg.net/index.php/Open_Game_Systems#GNU_licenses\" class=\"postlink\" rel=\"nofollow ugc noopener\">open source rule set </a> and then you have a tested system to program, and a recipe of properties that you need. <br>\n<br>\nFind the essential <em class=\"text-italics\">fun </em>properties and pit them against each other <br>\n<br>\nMake up some leveled lists of property modifiers like potions, jewlery, armor , weapons  that inflate or deflate numbers, <br>\n<br>\nSpend hours making menu choices and/or button clicks and/or answering multiple choice questions to  make numbers change and objects on either  side of the screen be visible, discolored, or whatever.<br>\n<br>\nIt boils down to having fun with the numbers, form follows function.<br>\n<br>\nOnce the numbers game works, insert graphics, animate one frame of every animated thing each turn of the game loop.<br>\n<br>\nNever ever use key repeat rate for anything. It's terrible. The worst! It means you can't be lazy if other people are expected to use the software, you have to write traps for the keys and tightly control what can happen. While testing, sure, slack a bit with the scripting, seeing the IDE freak out is 1% of the fun.<br>\n<br>\nYou have to have a <strong class=\"text-strong\">game loop</strong> that fires at a constant rate and then check the <strong class=\"text-strong\">lastKey </strong>pressed  (or whatever custom property/global you want to use) before updating whatever a key might modify. Every game is basically turn based but some games run turns extremely fast without pause. I'm about to rework my action game example to illustrate the game loop, or game controller as it's sometimes called.<br>\n<br>\nTest the rendering engine speed, <a href=\"https://opengameart.org/art-search?keys=RPG%20tiles\" class=\"postlink\" rel=\"nofollow ugc noopener\">get a tile set</a>, make a script to produce a grid of images...and inside the game loop offset it by some amount (the walking directions). How big can you get it before it becomes un manageable? What tricks make that faster? <br>\n<br>\nA bridge between xTalk and the infinite game engines/frameworks is long overdo. I think the first step is defining what we can do in the IDE and language, then taking that to the all power all knowing AI and saying \"Make X be more Y\", from there we own the universe.",
+   "id": 6715,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-14T03:21:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I'm taking notes over here... LOL, or at least I would be, if the forum wasn't doing it for me.<br>\n<br>\n(I'll be archiving this thread either way later on. Too much good info to be lost.)",
+   "id": 6716,
+   "notices": [],
+   "subject": "Re: So... back of the envelope RPG damage calculations?",
+   "time": "2024-02-14T04:35:36+00:00"
+  }
+ ],
+ "title": "So... back of the envelope RPG damage calculations?"
+}

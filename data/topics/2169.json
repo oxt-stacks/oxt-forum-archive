@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 2169,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11301\" rel=\"nofollow ugc noopener\">hideGroup.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.87 KiB) Downloaded 12 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\nThis came up previously but seems to have been overlooked...<br>\n<br>\nIn the attached stack I have a group \"mygroup\" containing a couple of controls<br>\nIf you hide the group, all the controls are no longer displayed.<br>\nShow group then re-displays them. All good.<br>\n<br>\nHowever: <br>\nhide the group, <br>\nthen save the stack, <br>\nand reload it. <br>\nNow show group will not display the controls.<br>\n<br>\nThere is a <br>\nshow controls of group \"mygroup\"<br>\nwhich a useful command but it is not relevant to the issue - you may have wanted to have some of the controls hidden even when the group is visible.<br>\n<br>\nLooking more deeply, I find that when the group is hidden, the visible  property of each control is set to false. Which is <br>\nnot what I expected; i surmise this way of implementing hiding a group is a legacy of groups not being first-class objects. In fact it is mysterious to me how you deal with controls which were set to hidden by the user, which should - and indeed do - remain hidden when the group is shown; you must be holding some property to indicate which are temporarily hidden and which were user hidden, but I can't see anything in the Inspector which would flag this. <br>\n<br>\nThis is an overly complicated implementation, which appears to trigger the bug exposed above.<br>\n<br>\nWhat I would expect is that hiding the group should only set the visible of the group to false, it should not change the properties of its member controls. Then a control will actually be displayed if the visible of it AND each of its containers is true.<br>\n[In OxT \"containers\" would mean its nested groups, its card and stack. In webtalk , just its group. And card??? Clearly its stack could not have a visible property.  I presume you would also not allow cards to be set to invisible - they could be placed behind the front card if the user wanted a card hidden; and there would have to be visible front card.]",
+   "id": 24360,
+   "notices": [],
+   "subject": "hide group",
+   "time": "2026-09-09T11:56:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24360#p24360\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 09, 2026 11:56 am</span></cite>\nhide the group, <br>\nthen save the stack, <br>\nand reload it. <br>\nNow show group will not display the controls.\n</div></blockquote>\n\nI have sorted this one. Something I was struggling with was how do you keep track of items in a group that were hidden and then shown, or in various different combinations. It gets tricky.<br>\n<br>\nI have an internal property (not exposed to the interpreter), just to keep track of what the user and scripts might be doing.<br>\n<br>\ngroupProperties has an entry for this group so I wired it up to persist &amp; remember the \"visible\" flag and added a new \"memberVisibility\" map (which now survives save/reload stack commands, unlike my \"ephemeral / nebulous\" dataset attribute previously).",
+   "id": 24389,
+   "notices": [],
+   "subject": "Re: hide group",
+   "time": "2026-09-11T19:13:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "But I don't think you need to do that (that is, keep a separate flag). There is a simpler way...<br>\n<br>\nYou can just set the visible of the group to true or false; do not change any properties of its contained controls. Then in the code which draws the controls, you show the control if and only if <br>\n<br>\nthe visible of &lt;the control&gt; AND the visible of &lt;its containing group if any&gt; AND the visible of &lt;its containing card&gt;<br>\n<br>\nis true.<br>\n<br>\nThen whether the user has hidden some of the contained controls or not takes care of itself.<br>\n<br>\nOf course, you were checking the <br>\n      the visible of &lt;the containing card&gt;<br>\nanyway, so this is very minor change to the drawing routine.<br>\n<br>\n[You *were* checking the visible of &lt;the containing card&gt; weren't you?]<br>\n<br>\n[Actually you probably weren't, because hiding all cards of a webtalk stack is problematic. But that is easily handled - don't allow the last remaining visible card to be hidden. Or much simpler, don't allow cards to be hidden at all.]<br>\n<br>\nIn OxT they have to AND with the visible for each nested containing group AND with a containing substack.",
+   "id": 24423,
+   "notices": [],
+   "subject": "Re: hide group",
+   "time": "2026-09-14T07:46:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's not quite as easy as that, because what if you had controls within that group that are hidden, then you show the group. All controls become visible. Likewise, if you hide a group, the group becomes hidden, but the controls themselves do not inherit their visibility the same in all browsers. This is why there needs to be multiple flags, to prevent errant behaviour with different browsers (and different versions of those browsers on different OSs). It's messy (and a fudge) to put in script that checks the userAgent string and other identifiers to find out what browser is being used, then load in conditional patches based on what it might do... that's not what I wanted. Far simpler and more efficient to track two visibility variables, one for the group visibility, one for the items within that group.",
+   "id": 24446,
+   "notices": [],
+   "subject": "Re: hide group",
+   "time": "2026-09-15T20:06:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nIt's not quite as easy as that, because what if you had controls within that group that are hidden, then you show the group. All controls become visible. Likewise, if you hide a group, the group becomes hidden, but the controls themselves do not inherit their visibility the same in all browsers.\n</div></blockquote>\n\nNo. I don't think you understood my post. <br>\n<br>\nThere is no need for an extra flag. There is no need to change the visible properties of contained controls.<br>\n<br>\nIf a group has some controls set to hidden and some visible, then when the user sets the group to be hidden, all controls are invisible - because they are only displayed when BOTH properties are set to visible. When the group is changed back to visible, controls which were meant to visible are now shown, and those which were not still have their visible property set to false so are not displayed.<br>\n<br>\nThe only change in your code WOULD need is at the point when the control is drawn: you would need to check the visible flags of not only the control itself, but also its group if any.",
+   "id": 24472,
+   "notices": [],
+   "subject": "Re: hide group",
+   "time": "2026-09-17T01:20:33+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11378\" rel=\"nofollow ugc noopener\">hideGroupBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.55 KiB) Downloaded 10 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "In fact your method leads to the following bug:<br>\n<br>\nIn the attached stack, the first two buttons are in a group \"mygroup\"<br>\n<br>\nThere is a button which toggles the visibility of the group. There is another button which sets the visibility of btn 1 to false.<br>\n<br>\nA scenario to trigger the bug:<br>\n<br>\n1. make sure the group is visible: both buttons are visible - correct<br>\n<br>\n2. The user decides to hide the group.  Click the button to hide the group: both buttons are hidden - correct<br>\n<br>\n3. The user then decides that button 1 should not be visible when the group is reshown, so click the btn to do that: both buttons are still hidden -  correct<br>\n<br>\n4. The user finally decides it is time to show her carefully prepared group: Click the toggle button<br>\n: BOTH buttons are visible - INCORRECT<br>\n<br>\nYour method could probably be patched by watching the properties of groups but it would be a nightmare (and you might get around to implement nested groups in the future, making it even harder)<br>\n<br>\nThe simple method of implementing hiding group transparently avoids all such problems.",
+   "id": 24489,
+   "notices": [],
+   "subject": "Re: hide group",
+   "time": "2026-09-18T23:24:44+00:00"
+  }
+ ],
+ "title": "hide group"
+}

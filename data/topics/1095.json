@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 1095,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As one is able to export images in JPEG, PNG, and other bitmapped formats; surely it is a logical corollary to expect to be able to export vector objects as SVG files, and, even rnder text as SVG images?",
+   "id": 9428,
+   "notices": [],
+   "subject": "SVG export",
+   "time": "2024-06-29T14:11:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "One for my wish-list too: I wonder how hard it would be to set a paint bucket 'threshold' so you can make it fill more similar areas.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4013\" class=\"postimage\" alt=\"paint-test.png\"></dt>\n\t\t\t\t\t\t<dd>paint-test.png (28.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9430,
+   "notices": [],
+   "subject": "Re: SVG export",
+   "time": "2024-06-29T17:06:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9428#p9428\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 29, 2024 2:11 pm</span></cite>\nAs one is able to export images in JPEG, PNG, and other bitmapped formats; surely it is a logical corollary to expect to be able to export vector objects as SVG files, and, even rnder text as SVG images?\n</div></blockquote>\n\nThere's two(+) different ways that SVG are supported. <br>\n1) The SVG-Path Icon widget and some other widgets (most only use SVG's Path strings).<br>\n2) The Drawing Library and Image Control support for rendering (most of) SVG specification. This uses some format 'compiled SVG' binary data (which I believe is some optimized format from that is used by Skia rendering engine)<br>\n<br>\n1) SVG-Paths can easily be wrapped in some XML to turn them back into valid SVG files.<br>\nThere is a widget that can render addtional parts the SVG spec, most importantly the non-path-string shapes like rounded-rectangles, oval, etc (which matches up nicely to 'graphic control' styles. Widgets can also use fonts so I can't imagine why support for fonts specified in SVG tags was not implemented (in either method of support).<br>\n<br>\n2) The problems with Drawing Library / Image Control SVG support are:<br>\n    Doesn't support certain features of SVG, such as specifying Fonts/FontStyles and rendering Text data. To work around this, any text embedded into your artwork should be converted to outlines.<br>\n    Unlike normal pixel data in an image control, there's no way to extract the data and return it to it's original file format.     There's no 'DE-compiler' handlers for the optimized rendering data that gets it back to its original state. It's not pixel data being embeded in there, it is still resolution independent! If you try to use the paint tools on such an image control, you'll see that they don't work at all on an image control that has SVG data in it. To turn the image into actual pixels you can do a snapshot of the control of course, which you can then you can export to PNG,GIF,JPG, etc. That's not helpful if you want to edit art elements while keeping the art as resolution-independent vector-graphics.",
+   "id": 9436,
+   "notices": [],
+   "subject": "Re: SVG export",
+   "time": "2024-07-01T21:30:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, essentially you are rasterising the vector data by exporting and reimporting a snapshot (on a basic level), which destroys any vector data.<br>\nIf you wanted to go the other way, back to vector - we are probably looking at some kind of image trace function? which is slow.<br>\n(Adobe Illustrator, Adobe Streamline, Artpro etc).",
+   "id": 9451,
+   "notices": [],
+   "subject": "Re: SVG export",
+   "time": "2024-07-02T21:27:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9451#p9451\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 02, 2024 9:27 pm</span></cite>\nYes, essentially you are rasterising the vector data by exporting and reimporting a snapshot (on a basic level), which destroys any vector data.<br>\nIf you wanted to go the other way, back to vector - we are probably looking at some kind of image trace function? which is slow.<br>\n(Adobe Illustrator, Adobe Streamline, Artpro etc).\n</div></blockquote>\n\nTo go the other way, back to  SVG vector from this optimized-binary SVG data in an image control, I think it would be best to find out what the format of this data actually is, then look at the render libraries, perhaps Cairo or Skia has a function that can already 'undo' this format and that just needs to be exposed to script engine (either via Engine modification or via FFI with XBuilder). <br>\nAnother option is user could just keep the original SVG data in a custom prop set on the image control, of course that could potentially increaase the stack file size significantly.<br>\n<br>\nAuto-tracers are great for generating rough vector graphics or even really tight vectors with a ton of points (maybe too many points), but I've never once used an auto-trace (Adobe 'Streamline' or whatever) generated vector graphic as-is, they always need manual clean-up. The best I've ever seen was something (can't remember Photoshop plug-in's name) that somehow used fractals instead of pixels and was very good at 'upscaling' low-res images into high-res images, and IIRC there was also an Adobe Illustrator vector-graphic plug in from the same people that used the same sort of algorithm.",
+   "id": 9518,
+   "notices": [],
+   "subject": "Re: SVG export",
+   "time": "2024-07-09T02:09:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4157\" rel=\"nofollow ugc noopener\">vector2pdf_v02b.zip</a></dt>\n\t\t\t\t\t\t<dd>(25.24 KiB) Downloaded 84 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4156\" rel=\"nofollow ugc noopener\">export_vector_to_ilustrator.zip</a></dt>\n\t\t\t\t\t\t<dd>(7.53 KiB) Downloaded 78 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4155\" rel=\"nofollow ugc noopener\">export_regular_polygons.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.49 KiB) Downloaded 87 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"http://www.geocities.ws/capellan2000/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://www.geocities.ws/capellan2000/</a>",
+   "id": 9742,
+   "notices": [],
+   "subject": "Re: SVG export",
+   "time": "2024-07-19T09:02:44+00:00"
+  }
+ ],
+ "title": "SVG export"
+}

@@ -1,0 +1,117 @@
+{
+ "forum": 8,
+ "id": 1903,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "I'm writing an LCB library to access the macOS Keychain Services API. I need to use the Security framework constants like <em class=\"text-italics\">kSecClassGenericPassword</em>, <em class=\"text-italics\">kSecAttrService</em>, etc. in a dictionary that gets passed to <strong class=\"text-strong\">SecItemAdd</strong> and <strong class=\"text-strong\">SecItemCopyMatching</strong>. These constants are CFStringRef * globals — pointers to CFStringRef values — exported from Security.framework. What is the correct way to bind to and dereference these globals in LiveCode Builder so I can use them as dictionary keys?",
+   "id": 20548,
+   "notices": [],
+   "subject": "Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-07T19:24:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "just ended up writing glue code so it's all handled in Objective-C instead of trying to do it in Livecode Builder",
+   "id": 20551,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-07T21:41:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20548#p20548\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 07, 2026 7:24 pm</span></cite>\nI'm writing an LCB library to access the macOS Keychain Services API. I need to use the Security framework constants like <em class=\"text-italics\">kSecClassGenericPassword</em>, <em class=\"text-italics\">kSecAttrService</em>, etc. in a dictionary that gets passed to <strong class=\"text-strong\">SecItemAdd</strong> and <strong class=\"text-strong\">SecItemCopyMatching</strong>. These constants are CFStringRef * globals — pointers to CFStringRef values — exported from Security.framework. What is the correct way to bind to and dereference these globals in LiveCode Builder so I can use them as dictionary keys?\n</div></blockquote>\nFor certain Cocoa types, like CFStringRef and NSString there is <em class=\"text-italics\">automatic</em> bridging built into Apple's APIs, so you can basically use CFStringRef or  NSString interchangeably. 'ObjcId' is basically just 'NSObject' wrappings around a c 'Pointer' type, and there are xBuilder functions that can translate between them: PointerFromObjcObject( pObjcObject ), PointerToObjcObject( pPointer ). That might come in handy if you're mixing C Core Foundation stuff with higher-level API Objective C stuff (for example I've been writing modules that mix calls to CoreAudio and AVAudio ).",
+   "id": 20573,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-09T18:16:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Are you taking about to use the contents of the CFString that needs to be xBuilder String key for an Array/List?<br>\nFor stuff like that I've taken to just copying the literal string constants directly from the .h header files (Xcode/docs installed for that) and then using setValue:forKey / valueForKey: method setters/getters ( but apparently it's a problem for certain C types like CBool on mac-ARM64, fixing some of those right now)",
+   "id": 20575,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-09T18:25:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20575#p20575\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 09, 2026 6:25 pm</span></cite>\nAre you taking about to use the contents of the CFString that needs to be xBuilder String key for an Array/List?<br>\nFor stuff like that I've taken to just copying the literal string constants directly from the .h header files (Xcode/docs installed for that) and then using setValue:forKey / valueForKey: method setters/getters ( but apparently it's a problem for certain C types like CBool on mac-ARM64, fixing some of those right now)\n</div></blockquote>\n\nI got around it by writing the code in Objective-C dylib and then wrapping that dylib in a LCB. Pain, but it works.",
+   "id": 20579,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-09T18:46:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20579#p20579\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 09, 2026 6:46 pm</span></cite>\nI got around it by writing the code in Objective-C dylib and then wrapping that dylib in a LCB. Pain, but it works.\n</div></blockquote>\nCool, as many ways to make a thing work the better!<br>\nI'm still not clear on what you were doing, did you use dlopen or dlsym?<br>\nDid you get constants from the API / lib .dylib and were they made available to your xBuilder handlers as global variables (or module scoped)?<br>\n<br>\nOne thing I've used on macOS look at symbol names and such when I don't have the docs is ClassDump<br>\n<a href=\"https://github.com/nygard/class-dump\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/nygard/class-dump</a><br>\nMight help in your endeavors sometime.",
+   "id": 20585,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-09T22:01:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20585#p20585\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 09, 2026 10:01 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20579#p20579\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 09, 2026 6:46 pm</span></cite>\nI got around it by writing the code in Objective-C dylib and then wrapping that dylib in a LCB. Pain, but it works.\n</div></blockquote>\nCool, as many ways to make a thing work the better!<br>\nI'm still not clear on what you were doing, did you use dlopen or dlsym?<br>\nDid you get constants from the API / lib .dylib and were they made available to your xBuilder handlers as global variables (or module scoped)?<br>\n<br>\nOne thing I've used on macOS look at symbol names and such when I don't have the docs is ClassDump<br>\n<a href=\"https://github.com/nygard/class-dump\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/nygard/class-dump</a><br>\nMight help in your endeavors sometime.\n</div></blockquote>\n\nI'm not sure of the \"official\" wording, but you can create a dylib and put it a subfolder next to your LCB file and it gets loaded when you load your LCB.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9617\" class=\"postimage\" alt=\"Screenshot 2026-03-09 at 18.17.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-09 at 18.17.17.png (118.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20586,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-09T22:22:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20586#p20586\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 09, 2026 10:22 pm</span></cite>\nI'm not sure of the \"official\" wording, but you can create a dylib and put it a subfolder next to your LCB file and it gets loaded when you load your LCB.<br>\nScreenshot 2026-03-09 at 18.17.17.png\n</div></blockquote>\n\nAh OK... So you have some code that does the keychain things, compiled that to small libary .dynlib, like a shim, and then you're binding to that from xBuilder, which is loading the library from the code folder of your xBuilder project. Yes that works. You can pack up library binaries (well GPL ones anyway), for each supported platform + architecture, to include along with an xBuilder package to ship along with your modules. <br>\n<br>\nIt gets a little tricky on macOS when the library depends on other libraries, but it can still work in an extension but you mess with the binaries using the cli dev tool called otool. I managed to make that work with the FluidSynth Extension, which includes some other libraries that libFluidSynth depends on such as libSndFile.<br>\n<br>\nWhat you did there, compile some code as library, I' need to set up to do with this small MIT licensed cross-platform audio library called 'miniaudio' <a href=\"https://miniaud.io/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://miniaud.io/</a><br>\nIt comes as a header only, so needs to be setup to compile that as a library, on each supported platform (dynlib,dll,so), then I could wrap it in xBuilder for using it with OXT.  Miniaudio is small, has zero dependencies and it's cross platform (even web assembly), perfect!<br>\n<br>\nBasically I want to have 'Answer Record' available again, which doesn't work since Apple killed off QuickTime, and I don't think it ever worked on Linux (no QuickTime). The command line examples miniaudio comes with are almost suitable for those needs already, and presents the user microphone permissions dialog on macOS Sequoia when running them as sub-processes from the IDE (plus it's easier than messing around with pointers bindings for callbacks and other nonsense). We've got xTalk script that can draw the sound waveforms!",
+   "id": 20587,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-10T00:02:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20587#p20587\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 10, 2026 12:02 am</span></cite>\nAh OK, you're loading a library from the code folder of your xBuilder project, yes that works, you can pack up library binaries (the GPL ones anyway), for each supported platform + architecure, along with an xBuilder package to ship along with your modules. \n</div></blockquote>\n\nYeah, I found an old post of the Livecode forums to figure that out<br>\n<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20587#p20587\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 10, 2026 12:02 am</span></cite>\nThat gets a little trickier on macOS when the library depends on other libraries, but it can still work in an extension but you mess with the binaries using the cli dev tool called otool. I managed to make that work with the FluidSynth Extension, which includes some other libraries that libFluidSynth depends on such as libSndFile.\n</div></blockquote>\n\nI would like to get VLC working in OpenXTalk/Livecode but that's probably beyond my skill level. I see that source code is available for VLC",
+   "id": 20588,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-10T00:24:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20588#p20588\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 10, 2026 12:24 am</span></cite>\nI would like to get VLC working in OpenXTalk/Livecode but that's probably beyond my skill level. I see that source code is available for VLC\n</div></blockquote>\n\nYou seem quite capable to me.<br>\n<br>\nBut I'm also sure that doing all the binding to wrap lot of libVLC in order to use it from xTalk scripts would be a lot of work, might be easier to use command lines, depending on what you want to do with it. And yeah I'm pretty sure that libVLC depends on a lot of other libraries as well.<br>\n<br>\n<a href=\"https://images.videolan.org/vlc/libvlc.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://images.videolan.org/vlc/libvlc.html</a><br>\nBut some people have wrapped it up for using in other languages <br>\n<br>\n<a href=\"https://code.videolan.org/videolan/VLCKit\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://code.videolan.org/videolan/VLCKit</a><br>\n<a href=\"https://code.videolan.org/videolan/libvlcpp\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://code.videolan.org/videolan/libvlcpp</a><br>\n<a href=\"https://github.com/oaubert/python-vlc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/oaubert/python-vlc</a><br>\n<a href=\"https://code.videolan.org/videolan/LibVLCSharp\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://code.videolan.org/videolan/LibVLCSharp</a><br>\n<a href=\"https://code.videolan.org/videolan/vlc-android\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://code.videolan.org/videolan/vlc-android</a><br>\n<br>\nOn the other hand maybe could just wrap <em class=\"text-italics\">some</em> of it, then add more as needed. I mean if we just had playback with streaming that would be a cool feature, could have internet-radio station list for streaming various channels like <a href=\"https://www.deliciousagony.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.deliciousagony.com</a> whilst coding. There's been various threads over 4.5 years here, discussing things like wrapping libVLC or ffmpeg.<br>\n<br>\nTom  has done some work updating the Player in Linux (GStreamer), the Mac engine uses AVMedia APIs so that works, not sure the state of Player on Windows build.<br>\n<br>\nMedia capabilities is something I think has been neglected in the past in our little HyperMedia realm, something I've long wanted to change (actually one of the very first thing I did when discovering LC was try 'play C4q'  command in the message box, so the disappointed was immediate, along with 10+years of figuring out work-arounds <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"> ) The player relied on QuickTime for a long time, and some of its capabilities QuckTime was used for, like 'Answer Record', were never replaced in any updated form. I mean HyperCard 2.x came with a Sound Recorder XCMD/Wave Editor palette and it ran on Macs with 0.8Mhz CPUs, should be basic for 10+ core X-GHz computers!",
+   "id": 20589,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-10T00:44:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I started the process of changing away from mplayer to VLC in the linux engine already. The GTK3 version uses VLC for the loading, getting of player durations etc - that's already swapped over. It still doesn't play videos yet. I'm only part-way into that, as I have more to figure out.<br>\n<br>\nI haven't touched the windows or MacOS video player side of things - if it ain't broke (and all that).",
+   "id": 20595,
+   "notices": [],
+   "subject": "Re: Accessing CFStringRef globals from Security.framework in LCB [solved]",
+   "time": "2026-03-10T07:32:10+00:00"
+  }
+ ],
+ "title": "Accessing CFStringRef globals from Security.framework in LCB [solved]"
+}

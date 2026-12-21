@@ -1,0 +1,209 @@
+{
+ "forum": 14,
+ "id": 1837,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just fixed the audio playback in the Linux engine!<br>\n(<a href=\"https://www.tsites.co.uk/sites/other/audio-test-linux.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo</a>)<br>\n<br>\nWhile wading through the engine code, I discovered the Linux audio backend was built on EsounD (ESD), a sound daemon from the late 1990s (originally came with GNOME 1.x/2.x. I think). <br>\nESD was designed to multiplex audio from multiple applications to a single sound card — but things have moved on  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> .<br>\nIt was deprecated around 2009 and removed from most distributions <em class=\"text-italics\">years ago</em>.<br>\n<br>\nThe entire lnxaudio.cpp implementation was wrapped in <strong class=\"text-strong\">#ifdef HAVE_ESD guards</strong>. Since no modern build uses HAVE_ESD, every function returned true (<strong class=\"text-strong\">pretending to succeed</strong>), play() returned 0 (zero bytes written). Audio silently did nothing. Additionally, aclip.cpp gated the actual play call behind if (MCuseESD), which was always False. (so it was never going to work). It had been that way for a long time!<br>\n<br>\nThere were deeper bugs too!<br>\nThese were all rooted in the engine's classic Macintosh origins (big-endian PowerPC):<br>\n<br>\nThe WAV parser used MCswapbytes = !MCswapbytes then swap_uint2()/swap_uint4() to read header fields. On big-endian Macs this correctly converted little-endian WAV bytes to big-endian host order. On little-endian x86 Linux, it byte-swapped values that were already correct, (which it didn't need to, as this would ...and did by the look of it... corrupt every header field). This bug seems to have existed since the Linux port was created. (I can see the same thing in at least Livecode 7).<br>\n<br>\nIt looks like they'd just lifted this from MacOS PPC-era code (and not ever changed it).<br>\n<br>\nSecondly, when importing audio - the import code set format = AF_ULINEAR (unsigned) for all WAV data. (it just assumed all WAV files were to be treated as per 8-bit PCM). 8-bit is unsigned but 16-bit PCM is <em class=\"text-italics\">signed</em>. The open_audio() conversion then subtracted 32768 bytes from already-signed samples, which destroyed the waveform. Another big-endian-era assumption baked in.<br>\n<br>\n16-bit endian conversion — convert_ulintoslin() for 16-bit data called the function \"convert_slintoulin()\" which byte-swapped each sample — a big-endian &gt; little-endian conversion, <strong class=\"text-strong\">not</strong> an unsigned&gt;signed conversion. Correct on PowerPC, but this is completely wrong for Intel x86!<br>\n<br>\nThe playback duration calculation seems to be: (rate x nchannels x swidth) multiplied three uint2 16-bit values. For stereo 16-bit 44100 Hz: 44100 × 2 × 2 = 176400, which <strong class=\"text-strong\">overflows</strong> uint16 (max 65535). (Audio buffer overflow error). Although not fatal (didn't cause a crash), this always produced a near-zero duration, causing an immediate stop &gt; restart loop that looked like looping was enabled. (in reality, was yet another blocker for audio playing!)<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">What I've changed:</span></strong><br>\nThe binary doesn't link against PulseAudio; it loads libpulse-simple.so.0 at runtime. This means there's no longer a dependency. It'll use the system's PulseAudio.<br>\n<br>\nIf PulseAudio isn't available, audio silently fails with a stderr diagnostic; the engine still runs. PipeWire (the modern replacement) provides a PulseAudio compatibility layer - which is why I went for this over anything else.<br>\n<br>\n(You might think that I'm trying to ease <span><strong class=\"text-strong\">@OpenXTalkPaul</strong></span>'s transition away from MacOS)... that's only because I am.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Short version:</span></strong><br>\nThe Linux audio system in the engine was a dead EsounD wrapper full of big-endian Mac assumptions that silently corrupted audio data on every x86 Linux system it ever ran on. Hopefully it's now completely a PulseAudio backend with correct WAV handling.",
+   "id": 19766,
+   "notices": [],
+   "subject": "More improvements (linux)",
+   "time": "2026-02-09T18:28:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh, I should also add - if you have any livecode/oxt stacks (which were created on linux), with embedded audio: the damage to these embedded sound files will likely have already been done. (in fact, <em class=\"text-italics\">very</em> likely if they were wav files).<br>\n<br>\nThey will have been corrupted when the audio was originally imported by the LC linux engine, (and up until now - the OXT engine too). <br>\n<br>\nThe only way around this, (when using the soon-to-be uploaded GTK3 engine), is to reimport the audio - if you still have the original audio files that is!",
+   "id": 19768,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-09T20:24:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16479#p16479\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 16, 2025 5:26 pm</span></cite>\nSQLite Update. I don't want to pile-on and don't know if it's worth the aggravation to add the newest sqlite database update (v3.50.4) to the Engines. Looks like they have precompiled binaries for the three desktop platforms. <a href=\"https://sqlite.org/download.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sqlite.org/download.html</a>\n</div></blockquote>\n\nLooking into this now... hopefully. (hold my beer!)<br>\nCurrent SQLite version in the engine: 3.34.0 (I think that was circa december 2020).<br>\nI'll update it to sqlite-3.51.1.",
+   "id": 19783,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T07:48:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Beer at that stage in the morning?",
+   "id": 19784,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T08:15:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9251\" class=\"postimage\" alt=\"Screenshot 2026-02-10 at 08.39.56.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-10 at 08.39.56.png (72.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19784#p19784\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 8:15 am</span></cite>\nBeer at that stage in the morning?\n</div></blockquote>\n\nHaha, no not normally (ever) - but as the saying goes...<br>\nMight be cause for celebration though. Now off to try and do the same in Linux and Windows.",
+   "id": 19785,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T09:13:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Updated and built for Linux:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9252\" class=\"postimage\" alt=\"2026-02-10-09-41-43.png\"></dt>\n\t\t\t\t\t\t<dd>2026-02-10-09-41-43.png (20.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow off to the shed (not joking) to try and do the same for Windows...",
+   "id": 19786,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T09:44:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Now off to the shed</div></blockquote>\n\nSounds a bit like 'coming out of the closet'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nYou have every reason to celebrate, I for one am breathless with admiration at both your work and the speed of your work.",
+   "id": 19787,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T09:52:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "After a bit of struggling, success:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9253\" class=\"postimage\" alt=\"success.png\"></dt>\n\t\t\t\t\t\t<dd>success.png (15.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19790,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T13:18:45+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9255\" rel=\"nofollow ugc noopener\">sql-version-tester.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(2.46 KiB) Downloaded 83 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19768#p19768\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 09, 2026 8:24 pm</span></cite>\n...the soon-to-be uploaded GTK3 engine)...\n</div></blockquote>\n\nAll uploaded to <a href=\"https://mega.nz/folder/EHkVSYCJ#QskoQCVTFZma2QXeCRPG9Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">the normal place</a>. Please grab new versions.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9254\" class=\"postimage\" alt=\"Screenshot 2026-02-10 at 15.06.29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-10 at 15.06.29.png (176.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19791,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T14:50:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Please grab new versions.</div></blockquote>\n\nDoes that 's' mean 2 Linux versions, or all sorts of versions for all sorts of operating systems?",
+   "id": 19793,
+   "notices": [
+    "Last edited by richmond62 on Tue Feb 10, 2026 3:19 pm, edited 1 time in total."
+   ],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T15:16:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "All builds of OXT Lite 1.14 have been updated, because the engine and the DB extensions needed replacing in each engine.<br>\nThe Linux version has a GTK2 (old, legacy version - for old linux distros) <strong class=\"text-strong\"><em class=\"text-italics\">AND</em></strong> a GTK3 version included - the GTK3 version is the most updated and should match MacOS and Windows builds.",
+   "id": 19794,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T15:18:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Right, well, I'll take the GTK3 for a walk on Xubuntu tonight and see what gives.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\n[Please have a look at my silly word game stack]",
+   "id": 19795,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T15:20:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19795#p19795\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 3:20 pm</span></cite>\nRight, well, I'll take the GTK3 for a walk on Xubuntu tonight and see what gives.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> \n</div></blockquote>\n\nTo save you some advance agro, you need to have glibc 2.40, which you can check with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ldd --version</code></pre></div>\nIf you can't update glibc (because the distro is too old), then please use the GTK2 version. (provided for legacy distros) (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19703#p19703\" class=\"postlink\" rel=\"nofollow ugc noopener\">note about that here</a> and also <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19701#p19701\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.)<br>\nBecause glibc depends on the actual machine the engine was compiled on, it MIGHT mean I have to keep an old linux machine around, with a deliberately old distro - so that glibc is always at a lower version (to placate all linux users who might be on legacy hardware?) - like Livecode did by building on an ancient ubuntu. (security be damned!) - I've gone the more up-to-date and security focused route at the moment, with modern and security patched glibc.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19795#p19795\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 3:20 pm</span></cite>\n[Please have a look at my silly word game stack]\n</div></blockquote>\n\nWill do. I'm updating the OXT Lite updater stack currently.",
+   "id": 19796,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T15:24:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My home (detective series delivery system for Richmond and his wife's addiction) Xubuntu laptop is running on the latest version . . . so we shall see.",
+   "id": 19797,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T16:37:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9256\" class=\"postimage\" alt=\"Screenshot_2026-02-10_19-34-29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2026-02-10_19-34-29.png (25.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis is, however, a 'bastard' system insofar as it is a hybrid of Xubuntu, Lubuntu. and Edubuntu.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9257\" class=\"postimage\" alt=\"Screenshot_2026-02-10_19-38-44.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2026-02-10_19-38-44.png (14.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNot wishing to miss the opportunity to be offensive: but I do think you need some slightly better version numbering on your improvements.<br>\n<br>\n not a bad idea either about telling people about the need to set the executable bit:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9259\" class=\"postimage\" alt=\"Screenshot_2026-02-10_20-11-27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2026-02-10_20-11-27.png (57.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19798,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T17:39:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The <strong class=\"text-strong\"><span>GTK3</span></strong> version boots on my system, but the font on the splash screen stinks.<br>\n<br>\nThe<span> <strong class=\"text-strong\">messageBox</strong></span> accepts focus (which you remember was a killer earlier).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9260\" class=\"postimage\" alt=\"Screenshot_2026-02-10_20-15-52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2026-02-10_20-15-52.png (9.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19800,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-10T18:14:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19800#p19800\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 6:14 pm</span></cite>\nThe <strong class=\"text-strong\"><span>GTK3</span></strong> version boots on my system, but the font on the splash screen stinks.\n</div></blockquote>\n\nJust found out why that is:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9283\" class=\"postimage\" alt=\"splash-scrn.png\"></dt>\n\t\t\t\t\t\t<dd>splash-scrn.png (223.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe splash screen uses \"Lucida Grande\" -- that works on MacOS.<br>\nOn Linux, it was substituted with (? - can't be \"Lucida Grande\" as that's not available on Linux as default) -- It now uses \"Liberation Sans\", so shouldn't look terrible now.",
+   "id": 19856,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-12T19:56:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19766#p19766\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 09, 2026 6:28 pm</span></cite>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Short version:</span></strong><br>\nThe Linux audio system in the engine was a dead EsounD wrapper full of big-endian Mac assumptions that silently corrupted audio data on every x86 Linux system it ever ran on. Hopefully it's now completely a PulseAudio backend with correct WAV handling.\n</div></blockquote>\n\nWow, that's great, thanks for all the details in the long version.<br>\nI did already know that the engine used EsounD for BSD (MetCard/RunRev era I think) and then kept it for the Linux port, and that it was defunct. Even the OS it was built for (Enlightenment Sound Daemon) Enlightenment is long defunct!<br>\n<br>\nI did not realized that play audioClip <em class=\"text-italics\">never</em> worked correctly on Linux anyway due to big/little-endian issues. The OS X port didn't have those issues (probably used coreAudio?), so maybe that code was transplanted from source for PPC-based Unix servers. I think that because I'm fairly sure there was a Unix-PowerPC port of MetaCard.<br>\n<br>\nI basically stopped bothering with LC's 'audioClip' play command and embedded sounds all together, years ago, because:<br>\n1) no way to extract the sound back out of the stack<br>\n2) didn't work very well, and did not work at all on Linux because of missing EsounD lib<br>\nI did find EsounD package online in a SuSE repo somewhere, but manually installing that didn't help.<br>\n<br>\nIt's great that you've got it working on Linux though, and better yet that you understand <em class=\"text-italics\">how it </em>works on Linux! Maybe audioClip extractor/exporter would be possible!<br>\nThat's a sensible choice to go with PulseAudio, it's the most likely to be installed on most distros, plus as you mentioned PipeWire has PulseAudio compatibility layer.<br>\n<br>\nGreat work! Thanks yet again!",
+   "id": 19857,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-12T22:58:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "On the newer versions of OXT Lite, v1.14 (dated 10-02-2026) I added an extra 'hidden feature'.<br>\nAll engines are now capable of respringing on Linux, Windows, (and yes, MacOS too).<br>\n<br>\nThis is in preparation for my new updater stack, which is coming along nicely.",
+   "id": 19866,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-13T08:10:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>It now uses \"Liberation Sans\"</div></blockquote>\n\nDoes that mean if I download OXT Lite 1.14 for Linux again that is implemented?<br>\n\n<blockquote class=\"uncited\"><div>10-02-2026</div></blockquote>\n\nPlease do something about some sort of sequential number system . . .<br>\n<br>\nHow about:  OXT Lite 1.14.10.02.26 ?",
+   "id": 19867,
+   "notices": [],
+   "subject": "Re: More improvements (linux)",
+   "time": "2026-02-13T08:18:10+00:00"
+  }
+ ],
+ "title": "More improvements (linux)"
+}

@@ -1,0 +1,67 @@
+{
+ "forum": 10,
+ "id": 1871,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function FormatBytes pBytes\n   local tUnits, tSize, tIndex\n   \n   replace COMMA with EMPTY in pBytes\n   \n   put \"B,KB,MB,GB,TB,PB\" into tUnits\n   split tUnits by comma\n   \n   put pBytes into tSize\n   put 1 into tIndex\n   \n   repeat while tSize &gt;= 1000 and tIndex &lt; 6\n      divide tSize by 1000\n      add 1 to tIndex\n   end repeat\n   \n   if tIndex = 1 then\n      return round(tSize) &amp; \" \" &amp; tUnits[tIndex]\n   else\n      return format(\"%.1f\", tSize) &amp; \" \" &amp; tUnits[tIndex]\n   end if\nend FormatBytes</code></pre></div>\n\nLicense: GPLv3",
+   "id": 20259,
+   "notices": [],
+   "subject": "Format bytes to readable format",
+   "time": "2026-02-22T23:31:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20259#p20259\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 22, 2026 11:31 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function FormatBytes pBytes\n </code></pre></div>\n-SNIP-<br>\n<br>\nLicense: GPLv3\n</div></blockquote>\n\nI just cobbled together quick handler like this one the other day, because I couldn't find where I'd left the last one that I'd cobbled together. I will have to add this to ObjectLibrary so I don't lose it this time.<br>\nThanks!",
+   "id": 20290,
+   "notices": [],
+   "subject": "Re: Format bytes to readable format",
+   "time": "2026-02-24T03:35:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Good work once again, Emily. Is it worth adding an option to specify MiB to compliment the SI you have there?<br>\n<br>\n<a href=\"https://www.gigacalculator.com/converters/convert-bytes-to-mb.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.gigacalculator.com/converte ... -to-mb.php</a>",
+   "id": 20294,
+   "notices": [],
+   "subject": "Re: Format bytes to readable format",
+   "time": "2026-02-24T10:02:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20294#p20294\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 10:02 am</span></cite>Good work once again, Emily. Is it worth adding an option to specify MiB to compliment the SI you have there?</div></blockquote>\n\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function FormatBytes pBytes, useBinary\n   local tUnits, tSize, tIndex\n   \n   replace COMMA with EMPTY in pBytes\n   \n   if (useBinary) then put \"B,KiB,MiB,GiB,TiB,PiB\" into tUnits\n   else put \"B,KB,MB,GB,TB,PB\" into tUnits\n   split tUnits by COMMA\n   \n   put pBytes into tSize\n   put 1 into tIndex\n   \n   local divisor\n   if (useBinary) then put 1024 into divisor\n   else put 1000 into divisor\n   \n   repeat while tSize &gt;= divisor and tIndex &lt; 6\n      divide tSize by divisor\n      add 1 to tIndex\n   end repeat\n   \n   if tIndex = 1 then\n      return round(tSize) &amp; \" \" &amp; tUnits[tIndex]\n   else\n      return format(\"%.1f\", tSize) &amp; \" \" &amp; tUnits[tIndex]\n   end if\nend FormatBytes</code></pre></div>",
+   "id": 20301,
+   "notices": [],
+   "subject": "Re: Format bytes to readable format",
+   "time": "2026-02-24T15:23:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "You are the consummate completionist. Thank you. As with your DB designer, your attention to detail shines.",
+   "id": 20310,
+   "notices": [],
+   "subject": "Re: Format bytes to readable format",
+   "time": "2026-02-25T00:49:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20310#p20310\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 25, 2026 12:49 am</span></cite>\nYou are the consummate completionist. Thank you. As with your DB designer, your attention to detail shines.\n</div></blockquote>\n\nThank you for the kind words.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\">",
+   "id": 20311,
+   "notices": [],
+   "subject": "Re: Format bytes to readable format",
+   "time": "2026-02-25T01:17:46+00:00"
+  }
+ ],
+ "title": "Format bytes to readable format"
+}

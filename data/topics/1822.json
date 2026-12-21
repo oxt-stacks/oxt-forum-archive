@@ -1,0 +1,37 @@
+{
+ "forum": 21,
+ "id": 1822,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19514#p19514\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:54 pm</span></cite>\n1. Create a new stack with a button and a field.<br>\n2. Delete both of them (!!! this is to make sure the ID's of the next created objects are &gt;1)<br>\n3. Create a button and field<br>\n4. Run the following in the msgbox with n running successively from n=1 to 4<br>\nput \"hello\" into fld n<br>\n--- I get nothing for the n=1 or 2, then the name of the button appears to change to \"hello\" when n=3, and finally the field text becomes \"hello\" when n=4\n</div></blockquote>",
+   "id": 19524,
+   "notices": [],
+   "subject": "Bug with nextID",
+   "time": "2026-01-31T13:52:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There were multiple problems here.<br>\nThe first was that the nextID wasn't being reset, so that even when the original button and field were cleared from the card, the ID for the next object were not resetting (so they became 3 and 4 respectively). (<strong class=\"text-strong\"><span style=\"color:#55ff54\">fixed</span></strong>)<br>\n<br>\nSecondly, put \"hello\" into field 1 -- it was incorrectly looking for field \"1\" (as a name) -- couldn't find the field, then output the warning.<br>\n(because the ID was actually 3 or 4 respectively - depending on the order in which you created the second set of fields and buttons -- partly because of the nexID bug above). It should have been treating this as a numeric reference, rather than a name (<strong class=\"text-strong\"><span style=\"color:#55ff54\">fixed</span></strong>)<br>\n<br>\nThirdly: setting the name of the button to \"hello\" mistakenly was just weird.<br>\nThis was because there was a fallback, so when you ran:<br>\nput \"hello\" into field 3 -- if it found &lt;control&gt; with ID 3 (which because of the nextID bug again, it did) but it also incorrectly matched it with (the user must mean control with the ID of 3, since there's nothing else on the card with an ID of 3), so it stuffed it into the button name! <br>\n<br>\n(It now doesn't try and second-guess the user, or be 'helpful') - because it wasn't helpful. It previously went hunting for any object it could find with a matching ID. This is obviously not desired, and was an error on my part. (I think I left that in from when I was populating the overview palette as an experiment, and I forgot to remove it --oops!, but thanks for finding it).",
+   "id": 19525,
+   "notices": [],
+   "subject": "Re: Bug with nextID",
+   "time": "2026-01-31T14:14:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "When a button/field (specific name of a control type) is specified, the interpreter should NOT fall through to ID lookup (logically the control type should always be verified before any ID lookup)<br>\n<br>\nHopefully, I'll upload all these changes in a bit...",
+   "id": 19526,
+   "notices": [],
+   "subject": "Re: Bug with nextID",
+   "time": "2026-01-31T14:35:41+00:00"
+  }
+ ],
+ "title": "Bug with nextID"
+}

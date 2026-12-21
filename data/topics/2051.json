@@ -1,0 +1,67 @@
+{
+ "forum": 43,
+ "id": 2051,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10438\" rel=\"nofollow ugc noopener\">TorrentXT.zip</a></dt>\n\t\t\t\t\t\t<dd>(15.39 MiB) Downloaded 26 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10437\" class=\"postimage\" alt=\"toerrentxt.png\"></dt>\n\t\t\t\t\t\t<dd>toerrentxt.png (168.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've wrapped the libtorrent library for OpenXTalk and built a sample demo client to go with it. It's a fully working BitTorrent client - add magnets or .torrent files, download several at once, and create and seed your own - and the library covers as much of the protocol as I could fit in (DHT, magnets, trackers, seeding, and the rest).<br>\n<br>\nThe native engine is bundled inside, so it installs like any other extension - no extra setup.<br>\n<br>\nThis opens up a lot beyond just a client: self-seeding app updates, P2P file sharing, sending big project files or class datasets around without a server, and plenty more.<br>\n<br>\nHere's a YouTube video of the install and the client downloading multiple torrents:<br>\n<br>\n<a href=\"https://www.youtube.com/watch?v=37VrDm-nNhs\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=37VrDm-nNhs</a><br>\n<br>\nThe GitHub is here and has everything you need to get started. I've also uploaded the zip from the video (just the stack, without the extra repo docs/tools/etc.):<br>\n<br>\n<a href=\"https://github.com/SethMorrowSoftware/TorrentXT\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/TorrentXT</a>",
+   "id": 22803,
+   "notices": [],
+   "subject": "BitTorrent Protocol in xTalk",
+   "time": "2026-06-26T00:10:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "That's pretty impressive <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 22804,
+   "notices": [],
+   "subject": "Re: BitTorrent Protocol in xTalk",
+   "time": "2026-06-26T00:46:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22804#p22804\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 26, 2026 12:46 am</span></cite>\nThat's pretty impressive <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">\n</div></blockquote>\n\nThanks! Next up is adding a DHT key-value store to the library, so you can put and get small values (up to ~1KB) on the BitTorrent DHT itself, no server needed. They can be immutable (looked up by a content hash) or mutable (published under a signed key you own, so only you can update them).<br>\n<br>\nThis opens up things like peer rendezvous (two apps finding each other with no server), publishing a \"latest version\" pointer nobody can take down, or sharing small data by a short code. And since a magnet link easily fits, you can publish a magnet under your key and let the rest of the library move the actual files. Server-less publish-and-distribute, all from xTalk!",
+   "id": 22805,
+   "notices": [],
+   "subject": "Re: BitTorrent Protocol in xTalk",
+   "time": "2026-06-26T16:47:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10469\" class=\"postimage\" alt=\"DHT.png\"></dt>\n\t\t\t\t\t\t<dd>DHT.png (220.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>A couple more demos using TorrentXT library to enable P2P file sharing with no server anywhere. You publish a file and it goes out under your own ed25519 key, signed, so nobody can forge it or tamper with it. Give someone your channel ID, they follow you, and they pull your files straight off your machine while the DHT does all the finding. No tracker, no account, no middleman.<br>\nRun as many channels as you want (one for the band, one for the family, one for whatever), and there's a live transfers view so you can see exactly what you are posting and grabbing, progress bars and all. What you posted and what you pulled down are color coded so you never lose track of which is which.<br>\nWant it private? Set a passphrase. Now the file list AND the files themselves are encrypted, so only the people you trust, the ones you handed the passphrase to, can read a thing. Everyone else on the network just sees noise, neutral names and a blob of ciphertext. You still see the real names on your end, and so do your followers once they punch the passphrase in. Big files get chunked so they never have to fit in memory, the crypto is blocking for now, so if you are sharing something chunky, be ready to wait while it locks up.<br>\nAnd if you don't want the whole channel setup, there's a simple drag-and-drop version too. Drag a file onto the window, you get a short code, you hand that code to someone, they paste it in, and the file comes straight across, machine to machine. No server, no size limit, no uploading to the cloud first. Same passphrase trick if you want it: type one before you drop the file and it goes out fully encrypted, the real name tucked inside the code, and it unlocks itself on their end the second it lands. Anyone who is not the person you sent it to just sees noise.<br>\nNext up is wrapping libsodium and bringing a proper modern crypto library into play. And the best part? Every bit of this runs from xTalk.<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10468\" class=\"postimage\" alt=\"Screenshot 2026-06-29 172514.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-29 172514.png (110.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 22864,
+   "notices": [],
+   "subject": "Re: BitTorrent Protocol in xTalk",
+   "time": "2026-06-29T21:35:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This is GREAT work Seth! <br>\nThere's lot of potential uses for this.<br>\nAnd the UI is nice too (looks a bit like the classic UI from the Vuze Torrent client)<br>\nThanks for sharing!",
+   "id": 22884,
+   "notices": [],
+   "subject": "Re: BitTorrent Protocol in xTalk",
+   "time": "2026-06-30T14:31:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22884#p22884\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 30, 2026 2:31 pm</span></cite>\nThis is GREAT work Seth! <br>\nThere's lot of potential uses for this.<br>\nAnd the UI is nice too (looks a bit like the classic UI from the Vuze Torrent client)<br>\nThanks for sharing!\n</div></blockquote>\n\nThanks Paul! Almost done with libSodium wrapper. Should be ready in a day or two. I also have another slightly harder to implement medley of libraries I am working on that you may be interested in - Open Sound Control, rtMIDI, and artnet. I will be posting them whenever I manage to get it all working.",
+   "id": 22886,
+   "notices": [],
+   "subject": "Re: BitTorrent Protocol in xTalk",
+   "time": "2026-06-30T14:51:08+00:00"
+  }
+ ],
+ "title": "BitTorrent Protocol in xTalk"
+}

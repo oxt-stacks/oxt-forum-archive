@@ -1,0 +1,197 @@
+{
+ "forum": 8,
+ "id": 95,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I got a version of Ubuntu set up on Intel 64 bit (7th Gen Core i7) laptop with KDE Plasma to an executable level, and themes selected it to basically look like macOS dark mode. Nothing really special, everything straight from the package manager. I had run LCC 6.x and 7.x on a Raspbian on a Raspberry Pi 3, and it seemed OK except for the problem with dragging and dropping a browser widget. I expected similar or better experience on a perfectly normal laptop with LCC 9.6.3...<br>\n<br>\nSo then I installed LiveCode Community edition and copied over my builder wrapper for libFluidSynth (which I hadn't yet tested on Linux). My immediate impression was that LCC is not very good at all on Linux! \n<ul>\n<li> The UI Graphics / Palettes are not setup for Dark Mode, which I already knew from testing darkMode handler in my macOS Tools Extension.</li>\n<li> There's still the problem with dragging and dropping a browser widget, it sort of works sometimes but then I can't open anything else, such as the property inspector, once the widget is placed. The workaround of using the menu to create the widget still works normally, so it must have something to do with drag and drop from the tools palette.</li>\n<li> The Tools palette and other windows seem to randomly disappear, I'm not sure if this is due to a few KDE eye candy effects that I turned on, but I expect the average Linux user would customize the user interface settings somewhat.<br>\nI may switch to XFCE, MATE, etc. to test on those, but KDE Plasma is a quite popular Linux Desktop Environment, and the newer versions are as low-resource-using and responsive as XFCE, so IMO it should be supported, at least not break. Pehaps there's something generally wrong with the \"palette stack\" command on Linux?</li>\n<li> The dictionary stack window doesn't open, at all! The dictionary stack uses a Web Browser Widget and a generated local website that contains the Dictionary, but it didn't load any stack, I guess it tried to \"launch\" the index html with a web browser but on my fresh install it launched an eBook editor instead (which I went ahead and converted to eBook file since I was already there). This might be replaceable with something like BN's tinyDictionary or similar, but a syntax Dictionary is absolutely essential to have.</li>\n<li> The browser widget also uses an already outdated version of CEF (Chromium Embedded Framework) so if use it with a Google site, such as the Google search page, you get a message saying you need to update to the latest version of Chrome. LC Ltd. Google (Alphabet Inc. or whatever) has dropped support for Chromium, but it is still being supported by the open source community themselves. I believe has switched to WebKit on all platforms, which they had already done on macOS some years ago. This is the better way in my opinion, as CEF adds 10s of megabytes to the size of a Standalone App, but using the Operating System's existing Web View adds little to a standalone app's size. I understand and extra 50 or 70mb might now be that big of a deal to most people now days, but it might be to some. Interestingly it seems Google is still supporting the PDF rendering engine from Chromium as a separate spin-off project called PDFium.</li>\n<li> The wrapper Extension for FluidSynth which I've tested on macOS and Windows, did not work at first. I had expected it to automatically find the libFluidsynth libraries that were already installed and working with other apps on the machine. Seems like the Builder VM should look for external libraries in their standard Linux locations first to see if the lib is already installed there, but it doesn't. So I dug down from root/ until I found the libFluidsynth library and copied that binary to the LCB extension's /code/X86_64-linux/ folder and then the extension did load the foreign library (it prints its version number in the log field when it loads), but I get no sound coming out of the speakers. I'm going to work on that to see if it just needs some platform specific adjustments (explicitly indicating the audio driver to use instead of FluidSynth default), might have to add the other libraries that libFluidSynth are dependencies on, like libSndFile, to that code folder too, seems like a waste of space to have to have duplicates of the libFluid library and dependencies in the code folder, on the other hand this makes it highly \"portable\". At least I know I'm on the right track with Builder on Linux.</li>\n</ul>\nTomorrow I plan to add the OXT modded IDE files to a copy  and see how that goes.",
+   "id": 588,
+   "notices": [],
+   "subject": "LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-10-28T21:17:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=588#p588\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 28, 2021 9:17 pm</span></cite>\n[*] The wrapper Extension for FluidSynth which I've tested on macOS and Windows, did not work at first. I had expected it to automatically find the libFluidsynth libraries that were already installed and working with other apps on the machine. Seems like the Builder VM should look for external libraries in their standard Linux locations first to see if the lib is already installed there, but it doesn't. So I dug down from root/ until I found the libFluidsynth library and copied that binary to the LCB extension's /code/X86_64-linux/ folder and then the extension did load the foreign library (it prints its version number in the log field when it loads), but I get no sound coming out of the speakers. I'm going to work on that to see if it just needs some platform specific adjustments (explicitly indicating the audio driver to use instead of FluidSynth default), might have to add the other libraries that libFluidSynth are dependencies on, like libSndFile, to that code folder too, seems like a waste of space to have to have duplicates of the libFluid library and dependencies in the code folder, on the other hand this makes it highly \"portable\". At least I know I'm on the right track with Builder on Linux.\n</div></blockquote>\n\nSo after copying glib libraries and other dependencies of libFluidSynth to the Builder/Code/X86_64-linux/ folder the Extension still wasn't producing any sound. After a little bit of research I found out there's a setting to make that makes FluidSynth auto connect to JACK audio APIs, and the default is auto connect OFF (0). I changed the LCB to set it to ON (1) in the initialize handler and BINGO! I'm Playing virtual piano in OXT on Linux 64bit, yeah! <br>\n<br>\nNow I'm thinking I might be able to remove some of those dependency libs from the \"code\" folder, have to do more testing. However leaving the dependencies ensures they will be present, making it inherently more 'portable', but most of these (the glib libraries at least) are pretty much standard on most desktop Linux distros, and they make the extension much larger (like 30mb larger vs. 1mb). Android is a bit different even though Android is technically Linux underneath, Apps on Android are more like isolated containers. Now this container idea has spread to other Linuxes with things like AppImage becoming popular, so I'm not sure which is the best way to go here?<br>\nMaybe I should just create seperate versions of the Extension for distribution, that way you just grab the ones for the architecture and such that you want? That way I would have one that is \"X86-64bit-Linux with all dependencies\", one that is  \"X86-64bit-Linux minimal dependencies\", one that's  \"ARM7-Linux minimal dependencies\",  \"X86-64bit-mac\",\"X86-64bit-Windows\", etc. etc. and one huge version that has all of them combined that works on any supported platform.<br>\n<br>\nI would like to get some opinions on this, from Linux users preferably, in regards to dependencies.",
+   "id": 591,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-10-29T17:51:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also, it seems by default LCC will launch additional instances of the IDE when I double click a stack file in the file manager (I'm currently using KDE's default Dolphin File Manager), is there a GUI utility or something to change this behavior?<br>\n<br>\n*I just added another list item, in the first post, about Browser widget's CEF framework being expired/outdated.",
+   "id": 592,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-10-29T18:08:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As I wrote earlier, and will reiterate here: LC runs (except for the 'complete and utter bollocks' with the<br>\ndictionary loading in a browser and occluding the whole display) as smoothly for me on Xubuntu 21.10 as it does<br>\non MacOS anything from 10.4 to 12.1.<br>\n<br>\nI cannot commend Xubuntu enough.<br>\n<br>\nYes, you do get multiple instances of the IDE IFF you click on a file to open it;<br>\nso, don't; open it through the IDE.",
+   "id": 602,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-01T09:50:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=602#p602\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 01, 2021 9:50 am</span></cite>\nAs I wrote earlier, and will reiterate here: LC runs (except for the 'complete and utter bollocks' with the<br>\ndictionary loading in a browser and occluding the whole display) as smoothly for me on Xubuntu 21.10 as it does<br>\non MacOS anything from 10.4 to 12.1.<br>\n<br>\nI cannot commend Xubuntu enough.<br>\n<br>\nYes, you do get multiple instances of the IDE IFF you click on a file to open it;<br>\nso, don't; open it through the IDE.\n</div></blockquote>\n\nI'd rather figure out how to make it so it doesn't do those things.",
+   "id": 614,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-02T02:49:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I'd rather figure out how to make it so it doesn't do those things.</div></blockquote>\n\nThe \"thing\" with the dictionary coming up in a browser window says an awful lot about LiveCode's attitude<br>\nto running LC on Linux (well, that, and testing it on Ubuntu 16.10) . . .",
+   "id": 617,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-02T07:55:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=617#p617\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 02, 2021 7:55 am</span></cite>\n<blockquote class=\"uncited\"><div>I'd rather figure out how to make it so it doesn't do those things.</div></blockquote>\n\nThe \"thing\" with the dictionary coming up in a browser window says an awful lot about LiveCode's attitude<br>\nto running LC on Linux (well, that, and testing it on Ubuntu 16.10) . . .\n</div></blockquote>\n\nI was thinking there could be an option to use something like Bernd's tinyDictionary or work on updating the old LCC v.6 Dictionary as a alternative to using the BrowserWidget based dictionary, but I haven't looked into the problem with the BrowserWidget based dictionary with it on Linux yet (which might be the easiest route to go).",
+   "id": 619,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-02T15:31:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have the feeling that the Browser Widget is 'NOT' on Linux.",
+   "id": 624,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-02T16:39:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=624#p624\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 02, 2021 4:39 pm</span></cite>\nI have the feeling that the Browser Widget is 'NOT' on Linux.\n</div></blockquote>\n\nIt is, and it works, but there is a <em class=\"text-italics\">LONG</em> standing (had same problem with v7 when I tried on a a Raspberry Pi) problem with dragging a new instance of it from the Tools palette.<br>\nIf you create a Browser Widget instance from the MenuBar-&gt;Object-&gt;New Widget menu item it creates it fine.<br>\n<br>\nIf you set the URL to a Google run website however, you will get a message about updating to the latest version of Google's Chrome. This message is because the Browser Widget in 9.6.3 and below uses Chromium Embedded Framework (CEF) on Windows and Linux (it used to use CEF back with the revBrowser external on macOS too) and CEF is no longer supported by Google (there is still community builds of CEF) and the CEF build that's included is now an outdated version number.",
+   "id": 625,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-02T18:15:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"Long Standing Problem\"<br>\n<br>\nSeveral:<br>\n<br>\n1. Cannot be arsed to sort out 'trivial' problems that have been present in LiveCode for ages<br>\nbecause it is 'more important' to focus on 'the next big thing'.<br>\n<br>\n2. Marketing.  Those pretty girls on the 'education' page have already developed stable relationships,<br>\ngot married, had babies, won prizes for programming with other languages than LiveCode . . .<br>\n<br>\n3. Education . . . get me started.<br>\n<br>\nThe \"cross-platform\" claim started to look like bollocks when Linux went 'sub' and then<br>\nthe discrepancy people are now noticing between the Windows and the Macintosh versions.<br>\n<br>\nIFF I were very, very rich indeed (fine thing that would be), I'd find a way to buy at least a controlling interest in LiveCode,<br>\nmove in (sleeping bag on the floor) and STOP all further development whatsoever except for a Mac ARM engine.<br>\n<br>\nI would have all their developers retrench to version 8 and work like buggery to sort out ALL the bugs at that point,<br>\ngo through an extremely rigorous bug-testing cycle, and then release THAT as \"LiveCode Reborn\" or something<br>\nequally corny.<br>\n<br>\nI would STOP any attempt at the HTML-web-thing chimaera as, now in its second attempt, <br>\nit seems to be getting nowhere and using up resources that are better employed elsewhere.<br>\n<br>\nI would also buy/steal/borrow a biggish house in the country near Edinburgh and set up FREE<br>\n3-4 day residential courses for Primary and Secondary educators where, at 8 hours a day, they<br>\ncould be dragged (screaming if necessary) into how bloody fantastic LiveCode IS exactly<br>\nfor school children.<br>\n<br>\nIf someone else can manage that, I'll come and run the residential courses for a decent salary!<br>\n-",
+   "id": 641,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-03T07:00:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Getting back to: \"LCC on a regular desktop Linux is kind of bad.<br>\n<br>\nMy simple answer would be, \"It depends what you expect.\"<br>\n<br>\nCertainly, moving from Macintosh across to an Ubuntu-based distro can be a bit disappointing IF<br>\nyou focus on what are, bye-the-bye, what are fairly gratuitous cosmetic effects provided by the<br>\nMacintosh family of systems.<br>\n<br>\nHowever, I'd like to say somethings here in support of Linux, which has been said many, many times before,<br>\nbut possibly not in this context:<br>\n<br>\n1. There is NO Operating System called 'Linux': there are a vast number of Operating Systems running the whole gamut from<br>\n\"bloody marvellous\" to \"out-and-out crap\" that use the Linux kernel as their 'seed' and are then built up from components<br>\na bit like I built houses and so on from LEGO when I was about 8 years old.<br>\n<br>\n2. As the Macintosh system is fairly monolithic and produced and controlled by one company with a benign (gosh, I hope so)<br>\ndictator up the top, it is relatively easy for the folk at LiveCode central to make sure that LC-for-Mac behaves itself, by-and-large,<br>\non the Macintosh OS.<br>\n<br>\n3. Similar things can be stated with regard to MicroSoft Windows.<br>\n<br>\n4. Re Linux . . . well . . .<br>\n<br>\n4.1. LiveCode may be guilty to a certain extent as they seem to test their versions on a single machine running Ubuntu 16.something.<br>\n<br>\n4.2. In mitigation; it is probably expecting \"a bit much\" for LiveCode to have a room full of 50 machines running 50 distros of Linux<br>\nand pay a cohort fo people to do rigorous testing of each LC version on all of them.<br>\n<br>\n  . <br>\n  .<br>\n  .<br>\n<br>\n7685. I have run LC successfully (both as a programming environment, and standalones) on Xubuntu through every version of that<br>\nconfection (Ubuntu &amp; XFCE &amp; twiddly bits) for 15 years (before that I used Ubuntu) with the obvious \"grunts\":<br>\n<br>\n7685.1. Dictionary in web-browser.<br>\n<br>\n7685.2. Forget audio and video.<br>\n<br>\n7685.3. The IDE and standalones will launch multiple times unless (in the case of standalones) you build in code to prevent that, or you<br>\nnail your clicky finger to the floor.<br>\n<br>\n-------------------------<br>\n<br>\nPersonally, I think the \"Dictionary in web-browser\" thing is a shame, but it is NOT fatal: after all, NO Dictionary would be far, far worse.<br>\n<br>\nThe audio-video thing is the greatest weakness.  But I feel that, at present, audio-video is LC's greatest weakness right across all<br>\nthe desktop platforms it is meant to deploy on, as the \"code once, deploy everywhere\" is just not true, as on WIN and MAC audio-video<br>\nhandling is also not the same.<br>\n<br>\nIF the IDE could have an in-built, cross-platform way of handling audio-video so programmers could  \"code once, deploy everywhere\"<br>\nthat would lift things re audio-video out of the slough of despond to a new dimension that would benefit it greatly.<br>\n<br>\n-----------------------<br>\n<br>\n\"Voices in my head\" started whispering 'VLC' a while ago.",
+   "id": 810,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-15T10:11:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "<a href=\"https://www.reddit.com/r/raylib/comments/quealt/raylib_libvlc_to_render_videowebcam_github_link/\" class=\"postlink\" rel=\"nofollow ugc noopener\">VLC you say?</a>",
+   "id": 814,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-15T12:23:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, I dunno very much, but I use VLC on every platform I have to shake a stick at,<br>\nand as it is open source . . . maybe, just maybe, the bits of it that \"do\" could be<br>\nstirred into the soup.<br>\n<br>\n<a href=\"https://www.reddit.com/r/raylib/comments/quealt/raylib_libvlc_to_render_videowebcam_github_link/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.reddit.com/r/raylib/comment ... thub_link/</a><br>\n<br>\nThat looks like a bad case of \"great minds think alike.\"   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 815,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-15T12:26:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=75\" rel=\"nofollow ugc noopener\">xAction</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=814#p814\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 15, 2021 12:23 pm</span></cite>\n<a href=\"https://www.reddit.com/r/raylib/comments/quealt/raylib_libvlc_to_render_videowebcam_github_link/\" class=\"postlink\" rel=\"nofollow ugc noopener\">VLC you say?</a>\n</div></blockquote>\nThat would be my preference, that's been my preference even of macOS for playback for decades now, and you can get it in libVLC form for Builder wrapping and it's been ported to all the desktop and mobile platforms.",
+   "id": 819,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-15T14:49:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=810#p810\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 15, 2021 10:11 am</span></cite>\n<br>\nCertainly, moving from Macintosh across to an Ubuntu-based distro can be a bit disappointing IF<br>\nyou focus on what are, bye-the-bye, what are fairly gratuitous cosmetic effects provided by the<br>\nMacintosh family of systems.<br>\n\n</div></blockquote>\n\nI think that's a common misconception, above the hood it's got some gratuitous cosmetic effects, most if not all of which can be fairly easily mimicked on Linux (MATE w/Compiz or KDE Plasma can give you some great eye candy), but it's the under the hood things that I miss most when jumping over to Linux kernel based OSes (and Windows too). <br>\n<br>\nAnd I'm not just talking about the tight application interoperability that comes with Cocoa (NeXTstep APIs)... take low-latency audio for example, Ubuntu Studio runs in a special low-latency mode, macOS (&gt;OS X) was built with that in mind from the very start. On most Linuxes and Windows there isn't even any MIDI device manager by default as far as I can tell. For inter-application MIDI on Windows I had to go find some 3rd party loopback driver on some dude's website. MacOS comes with an Audio and MIDI Manager pre-installed, has inter-app MIDI <em class=\"text-italics\">AND</em> MIDI over IP, again by default, from the beginning (or at least early on) of Mac OS X.<br>\n<br>\nHere's a question that I don't know the answer to...<br>\nHow do I do an equivalent of \"Reveal in Finder\" with let's say XFCE's file manager? <br>\nReveal in Finder is where it brings up a Finder / FileManger window and select's the file from a provided by a file path parameter.<br>\nI'm not even sure if there's an equivalent with VBAScript on Windows?<br>\nI'm not saying it's not doable on those but I don't know how.<br>\nIt's pretty easy to do on macOS either via AppleScript or even on the Bash command line (there's probably a way to do that with Mac's JavaScript for Automation too).",
+   "id": 842,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-15T23:39:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=842#p842\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 15, 2021 11:39 pm</span></cite>\nHow do I do an equivalent of \"Reveal in Finder\" with let's say XFCE's file manager? \n</div></blockquote>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>launch url \"/home/user/foldername/\"</code></pre></div>\nShould work on all desktop platforms.",
+   "id": 847,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-16T01:23:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=847#p847\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 16, 2021 1:23 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=842#p842\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 15, 2021 11:39 pm</span></cite>\nHow do I do an equivalent of \"Reveal in Finder\" with let's say XFCE's file manager? \n</div></blockquote>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>launch url \"/home/user/foldername/\"</code></pre></div>\nShould work on all desktop platforms.\n</div></blockquote>\nDoesn’t work on macOS 11.6 (Big Sur)<br>\nEdit, it does work if you add the protocol part “file://“<br>\nAnd anyway that’s only halfway, that should open the folder, but then how would you tell XFCE to select a file in that folder?",
+   "id": 848,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-16T03:32:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=848#p848\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 16, 2021 3:32 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=847#p847\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 16, 2021 1:23 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=842#p842\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 15, 2021 11:39 pm</span></cite>\nHow do I do an equivalent of \"Reveal in Finder\" with let's say XFCE's file manager? \n</div></blockquote>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>launch url \"/home/user/foldername/\"</code></pre></div>\nShould work on all desktop platforms.\n</div></blockquote>\n</div></blockquote>\nDoesn’t work on macOS 11.6 (Big Sur)<br>\nEdit, it does work if you add the protocol part “file://“<br>\nso:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> launch URL \"file://\" &amp; the  specialFolderPath of  home &amp; \"/Documents/My OpenXTalk\"</code></pre></div> opens the OXT customization folder on macOS (there's actually a revIDE function that get's that more directly and specific for platform) <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\nBut anyway that’s only halfway there, that should open the folder, but then how would you tell XFCE to select a file in that folder? I don't mean launch it, just highlight it in the directory in the file manager.",
+   "id": 849,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-16T03:41:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>LCC on a regular desktop Linux is kind of bad.</div></blockquote>\n\nOnly if you are looking for fairly tangential features that are not central to what the thing exists for:<br>\n<br>\nWriting programs to run on computers.<br>\n<br>\n Also, at the risk of sounding slightly nasty, my Mac Mini cost on the sunny side of $900 (which, for a Macintosh machine is extremely cheap0,<br>\nwhile I can run  an Linux distro with XFCE or LXDE as a window manager on something I can pick up for $20, or, honestly, have chucled at me<br>\nby anyone glad to find a new home for their \"old tat\".<br>\n<br>\nAt that price difference I do not feel LiveCode users have a leg to stand on complaining that LC does not \"run the same\" on<br>\ntheir \"old, raddled device\" as on an extremely expensive \"courtesan\" produced by Apple.<br>\n<br>\nMy ASUS laptop that cost $400 (mid-range round these parts) and runs Xubuntu 21.10 <br>\n(my choice: not the bloke in the shop who was annoyed he had to reduce the price of the thing by $100 because I did not want OEM Windows 8 installed on it)<br>\ndoes 98% of what it does on MacOS 12 with LC 9.6.3.",
+   "id": 857,
+   "notices": [],
+   "subject": "Re: LCC on a regular desktop Linux is kind of bad.",
+   "time": "2021-11-16T10:47:04+00:00"
+  }
+ ],
+ "title": "LCC on a regular desktop Linux is kind of bad."
+}

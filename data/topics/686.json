@@ -1,0 +1,37 @@
+{
+ "forum": 8,
+ "id": 686,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I added \"Increase\" &amp; \"Decrease Script Text Size\" to the Edit menu in the Script Editor Menus.<br>\n<br>\nI had previously inserted a handler into one of the main revIDE libraries  (can't check the filename at the moment) that (half) implemented the HyperTalk-compatibile IDE property 'the scriptTextSize' (previously non-functional 'compatibility' syntax), you can get the IDE-level property normally but setting it would not save it across launches and since our Engine does recognize 'scriptTextSize' it is currently a reserved word, so in order set it in a way that could get the setting saved into the revPreferences file, I had to make it a command, use it like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>scriptTextSize 16 -- sets script editor windows main texts to 16 pt size \nput the scriptTextSize\n</code></pre></div>\nWhich using that from the message box works fine, open script editor windows do update as expected.<br>\nYou can of course still set the script editor text size from the revPreferencesUI stack too.<br>\n<br>\nHowever, since I may be on a different/new monitor size or in a different resolution. or I may want to go slightly smaller because I need to look at a large amount of the scripts, or I'm trying to figure out just how tired my eyes are, I wanted incrementing menu items to adjust from, just a convenience thing. I was going to add key combos to invoke them, but then realized that's a whole other spaghetti-wire mess of non-common-standards choices of command/control key combos (I don't think I've ever used any of those, why is 'import image...' command and '&gt;' ??? ) and so I didn't give them key combos (for now).<br>\n<br>\nOh and I also updated Graphics-object-selected-context menu item \"Copy as SVG Path\", which can be used to copy the points of selected graphics object(s) as SVG Path strings. It no longer just spits the converted data out to the message box, it actually places it on the clipboard now so that it can immediately be pasted into the iconPath prop of an SVG Icon widget or similar... BUT WAIT, THERE'S MORE!!! In addition to copying the points-&gt;path string as text, it will also copy the string to the clipboard wrapped as SVG file formatted data, so that it can be pasted into a vector drawing app... specifically Adobe Illustrator ( I don't have Inkscape installed currently ). The selected objects must include one or more graphic objects (Poly, roundrects, ovals, rects, freehand) for the menu item to show up. It basically yields a tracing of the pixel data and therefore can  have the 'jaggies', that's easy enough to clean up in a regular vector drawing app. So this sort of enables using the engines graphics controls to build (basic) SVG symbols without leaving the IDE. Although a dedicated vector drawing app is still going to be much better to use, this is at least useful for a quick mock-up glyph.<br>\n<br>\nI'll be pushing these changes up to the Github repo tonight or tomorrow probably.",
+   "id": 6024,
+   "notices": [],
+   "subject": "Script Editor scriptTextSize",
+   "time": "2024-01-26T02:01:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "For those of us without the 'necessaries' to cope with GitHib, is there any chance of a set of builds anytime soon?<br>\n<br>\nCertainly without new builds I, for one, am unable to offer any criticism (constructive or otherwise), and no one can really take advantage of all your work.",
+   "id": 6025,
+   "notices": [],
+   "subject": "Re: Script Editor scriptTextSize",
+   "time": "2024-01-26T02:18:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6025#p6025\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 26, 2024 2:18 am</span></cite>\nFor those of us without the 'necessaries' to cope with GitHib, is there any chance of a set of builds anytime soon?<br>\n<br>\nCertainly without new builds I, for one, am unable to offer any criticism (constructive or otherwise), and no one can really take advantage of all your work.\n</div></blockquote>\n\nI'm trying to get some IDE oriented things wrapped up (at least at a useful point), I'm going to bundle new packages. I know I said I would make that happen over the holidays but life gets in the way sometimes, what can ya do?<br>\nI have a few sub-projects like a New Tools palette with OXT IDE Glyphs icon set that I've been working on a bunch lately.<br>\n<br>\nSome of the stuff I mentioned I believe was at least partially included in that DP4 Mac dmg, if you try 'scriptTextSize 6' in the message box with that and try selecting some graphic objects, there should be 'Copy Graphics as SVG\" menu item in the Object menu.<br>\n<br>\nAfter this stuff I need to do some backing up a few terabytes and move stuff to a new (to me) server, and then I want to set up this server to also compile things, that way I can offload that task from my laptop to a machine better suited for long running tasks.<br>\n<br>\nSee this works but the way I have it the paths are being closed/joined when they paste into Illustrator, so that could be better.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2382\" class=\"postimage\" alt=\"SVGClipboardExperiments.jpg\"></dt>\n\t\t\t\t\t\t<dd>SVGClipboardExperiments.jpg (186.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is what the menu looks like. \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2383\" class=\"postimage\" alt=\"SVGClipboardCopy.jpg\"></dt>\n\t\t\t\t\t\t<dd>SVGClipboardCopy.jpg (87.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nYou can select multiple Graphic controls and it will copy their points as a group of SVG path strings)",
+   "id": 6026,
+   "notices": [],
+   "subject": "Re: Script Editor scriptTextSize",
+   "time": "2024-01-26T05:25:57+00:00"
+  }
+ ],
+ "title": "Script Editor scriptTextSize"
+}

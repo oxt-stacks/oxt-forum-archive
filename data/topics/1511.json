@@ -1,0 +1,149 @@
+{
+ "forum": 3,
+ "id": 1511,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Might be helpful as a checklists for xTalk implimentors:<br>\n<br>\nList of HyperTalk built-in commands <br>\n<a href=\"https://hypercard.org/Pantechnicon/HyperCard/Syntax/Commands.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypercard.org/Pantechnicon/Hype ... mmands.txt</a><br>\nFunctions<br>\n<a href=\"https://hypercard.org/Pantechnicon/HyperCard/Syntax/Functions.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypercard.org/Pantechnicon/Hype ... ctions.txt</a><br>\nEverything else:<br>\n<a href=\"https://hypercard.org/Pantechnicon/HyperCard/Syntax/EverythingElse.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypercard.org/Pantechnicon/Hype ... ngElse.txt</a>",
+   "id": 15659,
+   "notices": [],
+   "subject": "HyperTalk Built-In Syntax Checklists",
+   "time": "2025-07-18T01:52:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm also looking at other xTalk dialects like Oracle MediaTalk to try to find pre-existing xTalk syntax that's been forgotten.<br>\nWhich you can find here:<br>\n<a href=\"https://hypercard.org/mediatalkreference/Media%20Talk%20Reference.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypercard.org/mediatalkreferenc ... rence.html</a><br>\n<br>\nSpecifically I'm looking to build a cross-platform cross-xTalk-interpreter, unified 'Sound' or 'HyperMedia' library, and would like to keep consistent with xTalks past. However I'm finding that there was not a lot of consistency in the past as far as media related xTalk syntax is concerned. Perhaps that's understandable since manipulating media can be quite complicated with many options needing to be set.<br>\n<br>\nFor example the OXT legacy Community Engine used to have 'Answer Record\" syntax for recording sound and/or video but that has been non-functional since Quicktime support was mostly removed in version 8 or 9, and of course that never worked on Linux since Quicktime was never ported to Linux.  <br>\n<br>\nFor playback that has 'play [video | audioClip] [soundfile | soundresourcename]' and then a 'bespoke' player control was added (that's only partially functional on Linux).<br>\nAlso it has a 'record' command (that required QuickTime <strong class=\"text-strong\">Pro</strong> I guess), I never used that myself, hope it's not a 'reserved' keyword in the Engine.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   -- Set recording properties\n   set the recordFormat to \"wave\"\n   set the recordCompression to \"raw \"\n   set the recordSampleSize to 16\n   set the recordRate to 44.1\n   -- Start recording\n   record sound file \"MyRecording.wav\"\n   -- (Add a way to stop recording, like another button or a timer)\nend mouseUp\n\non stopRecordingButton\n   stop recording\nend stopRecordingButton\n</code></pre></div>\nvs. Oracle Media for its players had:<br>\nset the soundFile of &lt;sound&gt; to &lt;pathname&gt;<br>\nset the movieFile of &lt;movie&gt; to &lt;pathname&gt; Applies to movies<br>\nIronically, I don't think Oracle MediaTalk had any media-recording syntax? <br>\n<a href=\"https://hypercard.org/mediatalkreference/Media%20Talk%20Reference-359.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypercard.org/mediatalkreferenc ... e-359.html</a><br>\n<br>\nHyperCard had a Audio recorder/editor palette that came as a stack (with XCMDs/XFCNs I'm sure) but I can't find any syntax for scripting that. I don't think there was any 'Answer Record', at least not built-in. I can't even recall if the Quicktime based 'Movie' XCMD could record or not (I haven't owned an 'AV PowerMac' in more than two decades). I do know that there were 'Enhanced' Quicktime and Sound externals available.",
+   "id": 15661,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-07-19T00:11:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15661#p15661\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 19, 2025 12:11 am</span></cite>\n a 'record' command (that required QuickTime <strong class=\"text-strong\">Pro</strong> I guess), I never used that myself, hope it's not a 'reserved' keyword in the Engine.\n</div></blockquote>\nOf course 'record' is a reserved word, just like 'play'! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":(\" title=\"Sad\"> <br>\nAlso, I can't seem to get edits to the 'Answer Dialog' stack to enable a 'record' option (which should be trigger-able from the same control structure that enables 'information' and 'warning' icons, but maybe the engine overrides it when it sees the 'record' after answer? (Further testing needed).<br>\n<br>\nSo far this library is exposing these commands: <br>\nplaySoundFile [playFile | stop ],&lt;soundAmplification&gt;,&lt;timeInSeconds&gt;<br>\nrecordSoundFile [saveFile], &lt;channelCount&gt;, &lt;timeInSeconds&gt;<br>\nconvertSoundFile [inputFile],[outputFile],&lt;outputFileFormat&gt;<br>\nan the function: soundFileInfo( [inputFile],&lt;brief&gt; )<br>\n<br>\nIt maintains a list of 'open processes' that are 'sound players' and  'sound converters', so those are non-blocking.<br>\n<br>\nOn macOS it's using afplay, afconvert and afinfo commands that have come with macOS since 10.7 (Lion), and OXT-AVAudioRecord extension (Monte's microphone recording external can works on MacOS too).<br>\n<br>\nOn Linux it's using Aplay, and Arecord, which are part of ALSA (Advanced Linux Sound API)<br>\n<br>\nOn Windows, I'm still collecting code, but likely will be using VBScript / Media Control Interface strings.<br>\n<br>\nFFMPEG and FFPlay could also provide this functionality and is available for most platforms, but it's a hefty addition vs using system supplied tools.",
+   "id": 15697,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-07-23T01:34:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Another area where there has been some divergence in xTalk dialects is the &lt;playSentence&gt; parameter of the 'play\" command that HyperTalk had. Some xTalk interpreters, such as the one from LiveCode (and by relation OXT, RunRev, MetaCard) don't have any such a parameter built-in to the play command. That was my first disappointment upon discovering LiveCode.<br>\n<br>\nIn OXT 'heavy' (DPE) I've included 'OpenXTalk General Music\" library which adds in UDI's PlayPMD that provides a HyperTalk compatible  &lt;playSentence&gt; (along with handlers for reading instrument names from DLS &amp; SF2 and a tiny SoundFont of the HyperCard sounds) but this us actually a 'super-set' of &lt;playSentence&gt; that extends the 'ABC' style notation to support more performance data/MIDI features.<br>\n<br>\nHyperTalk &lt;playSentence&gt; allowed for playing only a single notes at a time per channel, up to 8 channels. If you wanted to play a chord, you would have to use a channel for each pitch of the chord. That's <strong class=\"text-strong\">IF</strong> your mac's sound-chip supported enough channels. There were other ways to do music in HyperCard. You could record music and play as a wave sample, and IIRC the 'SND ' sound format did actually supported a basic wave-table synthesis, there were XCMD add-ons that could play 'tracker' .mod files and such, and that allowed scripts to communicate with hardware MIDI Sound modules (there was even a mac edition 'Soundblaster' in late 90s) and of course QuickTime 2.5+ provided MIDI and SoundFonts support.<br>\n<br>\nSuperCard had it's own version of syntax for play 'ABC' notation (I can't remember the specifics, will update) I believe it was ultimately dependent on 'QuickTime Musical Instruments' for playback, at least in the later years. I've included the GPL<br>\n<br>\nThe QT Musical Instruments were simply a basic (and low quality) GM/GS sound-set from Roland as a DLS file (like a SoundFont), and it's basically identical to the Roland sound-set that has also long come with MS Windows / MS Music Synthesizer. Apple later moved the sound set into the CoreAudio framework, but its the same set and still comes with macOS (and Windows).<br>\n<br>\nUDI's 'MakeSMF/PlayPMD, the super-set of play/&lt;playSentence&gt; command likewise was designed around this same set of sounds (basically a reference set for GeneralMIDI/GeneralStandard), the MIDI file data resulting from 'makeSMF' getting passed to the QuickTime player for playback.<br>\n<br>\nOXT FluidSynth wrapper extension includes a GM/GS GPL sound font called FreeFont that is similarly low quality but about the same file size as the DLS by Rolland. Most any GM/GS mapped instrument sound set will do as a replacement for the QuickTime set, and there are some free high quality (and much larger) sets available in various incarnations or as Plug-Ins.<br>\n<br>\nThe point is there's a standard set of instrumentNames that map to instrument program numbers and sounds.<br>\nPiano will always be program 1. Drum-sets will be program numbers 128 and above, and only on MIDI channel 10. In drum kits, '36' will always be a bass drum sound and '38' always a snare drum. etc.<br>\n<br>\nThe syntax formats of the original HyperTalk &lt;playSentence&gt; parameter is as follows:<br>\nplay &lt;soundName&gt;<br>\nplay &lt;soundName&gt; &lt;playSentence&gt;<br>\nplay &lt;soundName&gt; tempo &lt;unsigned&gt; &lt;playSentence&gt;<br>\nplay stop<br>\n<br>\nsoundName parameter (string) : <br>\nThe name of a sound ('SND ') resource in memory, the search starting with the stack's 'resource' fork, 'Home' stack, HyperCard (app/engine), to be pitch-shifted for use as the 'instrument' sound.<br>\n<br>\nplaySentence parameter (string) is like it's own domain-specific language that contains:<br>\n<br>\n<strong class=\"text-strong\">Notes</strong>: A through G, optionally accidentals sharp '#' and 'b' flat, and optionally an octave number with '4' being middle C (pitch number 60). You could also use note numbers instead of note names. The numbers match MIDI (1-127), an 11.5 octave range.<br>\n<br>\n<strong class=\"text-strong\">Durations</strong>: w,h,q,e,s,t,x = Whole Note,Half,Quarter,Eighth,Sixteenth,Thirty-secondths, Sixty-fourths.<br>\n'r' is a rest.<br>\nand duration modifiers:  '.' a single-dot adds half of the duration on to the duration, so 'cq.' would play 'C' for length of a quarter note plus the length of an eighth note, double dotted 'q..' plays for the length of a quarter note + eighth + sixteenth, an lastly a '3' is a 'triplet' for some Reggae mon.<br>\nThe default duration if a duration is not specified is a quarter-note.<br>\nAgain &lt;playSentence&gt; appears to be loosely based on MIDI, which makes sense as MIDI 1.0 was still a new standard in 1987, the 'default' duration in MIDI is a quarter-note, all durations are based on the length of a quarter-note 'beat clock', the time-length of a quarter note is dependent on the current tempo and time signature at the time the quarter note is played. OpenXION additionally has 'o' for One-hundred-Twenty-Eighth Notes.<br>\n <br>\n<strong class=\"text-strong\">Tempo</strong>: the word 'tempo' followed by a space and than a number changes pace of the playback. I'm not sure of the min/max numeric range was, but anything over about 300 just gets blindingly fast and may not even produce distinct notes. Keep in mind HyperCard was designed to run on machines with 0.8 mHz Moto 68000 CPUs, not a lot of timing resolution to work with.<br>\n<br>\nExample:<br>\nPlay Boing \"bb6q3.. rq b\"<br>\nThat breaks down to the note b, next b=flat (same note as 'a#' sharp) on the 6th octave for a quarter note triplet double dotted extended, followed by a quarter note length rest, followed by the note b (still on the 6th octave until changed again, default octave is 4) played for a quarter note length (the duration will stay the same until changed again, default duration is a quarter-note).<br>\n<br>\nJust like with MIDI data. the syntax uses a 'running status\" rule, that is each time the octave is set or the duration is set, the interpreter by default will use what has been explicitly set if the next notation 'word' does not explicitly set them again.<br>\nExample:<br>\nPlay \"c3e f e c rq e\"<br>\nWhich would play three eight-notes in octave 3, and then rest for a quarter note and then play the last 'E' for a quarter-note.<br>\n<br>\nThe default sound In HC I believe was 'Harpsicord\" (it really does NOT sound like a Harpsicord). GM/GS MIDI the default is \"Acoustic Piano\" (Instrument #1).<br>\n<br>\n<strong class=\"text-strong\">Supersets:</strong><br>\n<br>\nRebecca G. Bettencourt's OpenXION has its own super-set of &lt;playSentence&gt;, it uses the '+' character to 'add' notes together in order to form chords.<br>\nThere's also a JavaScript jsPlayCommand version of a playSentence here:<br>\n<a href=\"https://github.com/kreativekorp/openxion/tree/master/main/js/jsPlayCommand\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/kreativekorp/openxio ... layCommand</a><br>\nThere's a demo page for that but it's setup to use WebMIDI (and some MIDI playback back-end) which must be enabled in the browser in order to function properly.<br>\nI'm not sure if there's any difference between the OpenXION implementation and the one in jsPlayCommand. <br>\n<br>\nUDI's PlayPMD...<br>\nUDI's super-set of &lt;playsSentence&gt; uses parenthesis to group notes together in order to produce chords.<br>\nPlayPMD \"ae (c5 e g)\" -- plays 'A' for an eighth-note then a C triad chord in the 5th octave for an eighth-note (duration 'running status').<br>\nUsing parenthesis allows for some interesting combinations, notes inside the chord parens can have different lengths than the duration of the chords itself, so you can arbitrarily sustain individual notes or the chord, or shorten individual notes within the chord, and similar modifications with velocity.<br>\n<br>\nNote <strong class=\"text-strong\">Velocity</strong>'<br>\nIn MIDI data a note has a velocity, in the range is 0-127, with 127 being the hardest 'strike' (usually loudest) and 0 being completely silent, the same as a note-off message. HyperTalk's 'playSentence' did not support velocity values for notes, but PlayPMD and OpenXION's playSentence do. They both allow using 'v' note modifier to set the velocity. OpenXION and the modified PlayPMD included in the OXT General Music Library both support the full MIDI velocity range 0-127, originally UDI's PlayPMD uses a less precise velocity range of 0-10.<br>\nOpenXION additionally allows for a more traditional sheetmusic velocity notation:<br>\nfff\ttriple forte (velocity 127)<br>\nff\tfortissimo (velocity 112)<br>\nf\tforte (velocity 96)<br>\nmff\t(velocity 88)<br>\nmf\tmezzo forte (velocity 80)<br>\nm\t(velocity 72)<br>\nmp\tmezzo piano (velocity 64)<br>\nmpp\t(velocity 56)<br>\np\tpiano (velocity 48)<br>\npp\tpianissimo (velocity 32)<br>\nppp\ttriple piano (velocity 16)<br>\n<br>\nNote <strong class=\"text-strong\">Effects</strong><br>\nOpenXION playSentence has the following 'Effects' tokens that may be attached to notes:<br>\n,\tNote is stopped a few MIDI ticks before it normally would be, creating a stoccato effect.<br>\n*\tNote keeps playing after its duration has passed. This can be used to start a fermata. (This overrides the effect of any , or any preceding !.)<br>\n!\tStops a note previously started by * after the duration has passed. This can be used to end a fermata. If the note is not already playing, this is equivalent to a rest. (This overrides the effect of any preceding *.)<br>\n+\tas mentioned + starts the next note at the same time as this note, use to create chords.<br>\n<br>\nPlayPMD supports all of MIDI 1.0 with additional text tokens, including sustain, pitch bend, mod-wheel, loading programs/patches, mid-sentence tempo changes, continuous controller messages, etc. Here's the original docs for it: <a href=\"https://github.com/OpenXTalk-org/org.openxtalk.library.generalmusic/blob/main/samples/Documents/pmd2E.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/org.op ... /pmd2E.txt</a><br>\nIn short, one could can create a full multi-part MIDI score using only PlayPMD's playSentence notation.<br>\n<br>\n,,, TBC ...",
+   "id": 15749,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-08-02T23:43:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "One differences between SuperTalk syntax versus MC/RR/LC/OXT syntax I've noticed while perusing the SC docs: <br>\n<br>\nSC:  Case/Switch uses 'exit switch' instead of 'break' and an implicit default before the 'end switch' (without the 'default' keyword section).<br>\n<br>\nHyperTalk had no case/switch control structure.",
+   "id": 15941,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T02:59:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I also like that supercard had the \"explain\" qualifier in Answer alert types. I may implement something similar.<br>\nGood luck trying to find anything on \"supercard\" now, unless you want to know about a video-game rom tool or stuff to do with Wrestling, or a SNES emulator...<br>\nIt's like supercard as WE know it never existed!<br>\n<br>\nAnyway, the syntax was something like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer \"Delete this record?\" with \"Yes\" or \"No\" explain \"This action cannot be undone.\"</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7561\" class=\"postimage\" alt=\"explain-keyword.png\"></dt>\n\t\t\t\t\t\t<dd>explain-keyword.png (14.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15943,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T07:13:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder how the end result differed from this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7560\" class=\"postimage\" alt=\"SShot 2025-09-09 at 12.02.02.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-09 at 12.02.02.png (27.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15944,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T09:03:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15944#p15944\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 09, 2025 9:03 am</span></cite>\nI wonder how the end result differed from this:\n</div></blockquote>\n\n(as above)",
+   "id": 15945,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T09:16:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Thanks for the screenshot.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nCertainly that ability to <em class=\"text-italics\"><strong class=\"text-strong\"><span>DIFFERENTIATE</span></strong></em> the first bit from the explanation would be a good thing in <strong class=\"text-strong\"><span>webTalk</span></strong>, AND <strong class=\"text-strong\"><span>OXT Lite</span></strong>.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 15947,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T09:18:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15947#p15947\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 09, 2025 9:18 am</span></cite>\nThanks for the screenshot.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nI was still editing my post when you commented of course. Hard to find anything about Supercard as I say now. As it was seen as the spiritual successor to Hypercard, I do remember a lot of people had a lot of hopes pinned on it at the time.  It's a real pity that it's now gone.<br>\n<br>\nI know you can style alert boxes with &lt;b&gt;<strong class=\"text-strong\">tags</strong>&lt;/b&gt; for example, but it's a bit clunky (and if I wanted to write html markup, then I would - it's not very hypertalk-esque) - so yes, I think the explain keyword needs to make a reappearance.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 15948,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T09:21:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>As it was seen as the spiritual successor to Hypercard</div></blockquote>\n\nIndeed: well <strong class=\"text-strong\"><span>homo neanderthalis</span></strong> was seen as the physical successor to <strong class=\"text-strong\"><span>australopithecus</span></strong>, and then there was <strong class=\"text-strong\"><span>homo habilis</span></strong>, and we did NOT arrive in a straight line from any of those . . .",
+   "id": 15949,
+   "notices": [
+    "Last edited by richmond62 on Tue Sep 09, 2025 3:24 pm, edited 1 time in total."
+   ],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T09:23:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15948#p15948\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 09, 2025 9:21 am</span></cite>\nHard to find anything about Supercard as I say now. As it was seen as the spiritual successor to Hypercard, I do remember a lot of people had a lot of hopes pinned on it at the time.  It's a real pity that it's now gone.</div></blockquote>\nOh, what a saga that was, attempting to make a Windows version of that engine. Such an odd, complex story, some parts of which I came to understand only in the last few years.<br>\n\n<blockquote class=\"uncited\"><div>I know you can style alert boxes with &lt;b&gt;<strong class=\"text-strong\">tags</strong>&lt;/b&gt; for example, but it's a bit clunky (and if I wanted to write html markup, then I would - it's not very hypertalk-esque) - so yes, I think the explain keyword needs to make a reappearance.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">\n</div></blockquote>\nExplain is useful in that one context, but does nothing for all the other places we want styled text. <br>\n<br>\nAny method of serializing the directives for styling text along with the text itself will be cumbersome, the goal being to arrive at a solution less cumbersome than attempting to manage the binary structures they will eventually become. <br>\n<br>\nHtmlText seems a pretty good solution, all things considered. It lets us express every detail of styling info fields support, in a plaintext format that's easily learned.<br>\n<br>\nBonus that the format chosen is based on the most commonly used language for that at the time.<br>\n<br>\nToday's CSS, though it requires more learning, is SO much more powerful that if there was a change at all I'd rather it would be to include that as well. <br>\n<br>\nBut that would be prohibitive for even a small team to implement, let alone a solo dev donating his spare time. <br>\n<br>\nSo at least with HtmlText we have a reasonably good, general purpose styled text serialization method. <br>\n<br>\nThough in most projects these days, when I need to manipulate a lot of styling info, I find using the styledText array more convenient, and often far more performant.",
+   "id": 15952,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T15:16:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You are right I suppose. On second thoughts, \"explain\" is only mimicking a MacOS alert type - and as I'm not specifically pandering to MacOS, I won't worry about it. I suppose it made more sense in Supercard since it was really a MacOS only release. (I never saw a Windows release - I didn't think that had ever seen the light of day?)",
+   "id": 15954,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T20:21:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It looks like 'explain' is a stand-in to the secondary sub-text parameter on modern-OS-like dialogs, and 'Notifications' toast popup windows also have a secondary-text parameter. As mentioned. you can of course use HTMLText with Answer in OXT to achieve a similar appearance, but it's nicer to not have to.",
+   "id": 15955,
+   "notices": [],
+   "subject": "Re: HyperTalk Built-In Syntax Checklists",
+   "time": "2025-09-09T21:44:44+00:00"
+  }
+ ],
+ "title": "HyperTalk Built-In Syntax Checklists"
+}

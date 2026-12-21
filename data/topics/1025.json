@@ -1,0 +1,1235 @@
+{
+ "forum": 8,
+ "id": 1025,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So I'm working on yet another rebuild of the Tools palette. This time I'm working more from the bottom up.<br>\n<br>\nI'm not working entirely from scratch, I'm basically devolving the current tools scripts to better understand how it all works currently and then building back up from there.<br>\nSo...<br>\nEach of these IDE library handlers returns an array of object info / properties:<br>\nrevIDERunEditTools()<br>\nrevIDEClassicControls()<br>\nrevIDEWidgets()<br>\nrevIDEGraphics()<br>\nrevIDEGraphicTools()<br>\nrevIDEPaintTools()<br>\nrevIDEPaintToolControllers()<br>\nYou can take a peek at the contents of these arrays from the message box like so:<br>\nput ArrayToJSON( revIDERunEditTools(), true, true )<br>\nBut it's much easier to look at if you use the Tree View widget (as used by the property inspector).<br>\n<br>\nSo my main goals for this right now are:<br>\n1) separate the button/object types into 4 tabs (card).<br>\n2) Have the palette be resizable and have the icons reflow their positions to fill the size of the palette.<br>\n<br>\nSo I created a test stack, copied the 'classic controls' button group for revTools, embedded the images and relinked the button, wrote scripts to reflow buttons position. After repositioning the stack then snaps to the new rect of the reflowed button grop in a sort of rubber-band effect.<br>\n<br>\nThe only problem I'm having is that I can't 'palette this stack', because (and I just now realized this) stacks in palette mode can not be resized! So I either have to have normal sized titlebar/window decorations, OR I could create my own window controller/decorations and hide the sytsem's window decorations. <br>\n<br>\nThis makes me start thinking about that 'Window Controller' widget I've imagined that adheres to the window of the stack it's placed on to and automatically hides the OS window decorations. We need something like that for the Emscripten version of the engine anyway (The Emscripten Engine has no OS window manager available, all stacks have no decorations).<br>\n<br>\nHere's an little proof of concept preview of the way I wanted the Tools to work, it's only the classic controls but it's functional as a Tools palette:\n <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3309\" rel=\"nofollow ugc noopener\">Tools Redo 3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.38 MiB) Downloaded 549 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3310\" class=\"postimage\" alt=\"UntitledH.png\"></dt>\n\t\t\t\t\t\t<dd>UntitledH.png (72.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3311\" class=\"postimage\" alt=\"Untitled.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled.png (72.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3312\" class=\"postimage\" alt=\"Untitled 2.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled 2.png (69.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3313\" class=\"postimage\" alt=\"Untitled 3.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled 3.png (101.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8217,
+   "notices": [],
+   "subject": "Rebuilding The Tools Palette",
+   "time": "2024-04-24T17:04:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Back to the Future.<br>\n<br>\nI was mucking around with the revTools palette in RunRev 2 when I was in Scotland (about 21 years ago).<br>\n<br>\nNo, you cannot resize a palette.<br>\n<br>\nSo you 'unpalette' your palette just before you resize it, and then, 'quick as a flash', palettise the thing again.<br>\n<br>\nAfter all when you set the revTools palette to go from 2 columns to 4 columns wide that must be what happens.<br>\n<br>\nOn the silly Android phone: give me a couple of minutes to get upstairs to a computer and I'll fling you some code.",
+   "id": 8218,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-24T18:45:51+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3315\" rel=\"nofollow ugc noopener\">Silly Putty.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.27 KiB) Downloaded 376 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: got a bit distracted, but here we are:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3316\" class=\"postimage\" alt=\"Screenshot 2024-04-24 at 22.27.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-04-24 at 22.27.55.png (59.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nnote use of <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>lockScreen</code></pre></div>",
+   "id": 8220,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-24T19:22:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8218#p8218\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 24, 2024 6:45 pm</span></cite>\nBack to the Future.<br>\n<br>\nI was mucking around with the revTools palette in RunRev 2 when I was in Scotland (about 21 years ago).<br>\n<br>\nNo, you cannot resize a palette.<br>\n<br>\nSo you 'unpalette' your palette just before you resize it, and then, 'quick as a flash', palettise the thing again.<br>\n<br>\nAfter all when you set the revTools palette to go from 2 columns to 4 columns wide that must be what happens.<br>\n<br>\nOn the silly Android phone: give me a couple of minutes to get upstairs to a computer and I'll fling you some code.\n</div></blockquote>\n\nOh yeah, that's another option, thanks for the suggestion / stack.<br>\n<br>\nIt would also probably be good to script a little more control over the resizing too, like so that it only changes to sizes that are multiples of the buttons width or heights, and programmatically sets the stacks max width and max heights so the user can't resize the stack to ridiculous large size only for it to snap back to like a 256x512 window. <br>\n<br>\nMaybe add a little animation of transition to the new size if that's not too much more work.<br>\n<br>\nI was also thinking if these were all SVG based images, they would scale much better, then we could allow user to make their tools palette have 'big-buttons' (like those giant TV remotes for old people with failing eye site).",
+   "id": 8224,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T00:52:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8218#p8218\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 24, 2024 6:45 pm</span></cite>\nNo, you cannot resize a palette.\n</div></blockquote>\n\nScratch all of that, the documentation is wrong! Palettes stacks can be resizable. <br>\nI thought I had done that before and I was right, the revSVGGlyphsBrowser stack is a resizable (in one direction) palette.<br>\nThe trick is to set the stacks resizable property <em class=\"text-italics\">after</em> setting the stack's 'style' (mode) property to palette.",
+   "id": 8234,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T14:35:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> the documentation is wrong!</div></blockquote>\n\nWhat? Only about that?<br>\n<br>\nCoo: how much isn't either 'wrong', wrong, WRONG, or off in the left field with the armadillos?<br>\n\n<blockquote class=\"uncited\"><div>The trick is to set the stacks resizable property after setting the stack's 'style' (mode) property to palette.</div></blockquote>\n\nThat's fantastic information: thank you very much.<br>\n<br>\nHOWEVER, I wonder why<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   palette \"Squeeze\"\n   set the resizable of stack \"Squeeze\" to true\nend openStack</code></pre></div>\n\ndoes NOT palettise the stack.",
+   "id": 8235,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T15:00:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of coure what you described works if it is in the script of a button in the stack, but I have never found a way to<br>\nlauch a main stack as a palette.<br>\n<br>\nI set up a button in my stack \"Palettise\" with this code:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   palette \"Squeeze\"\n   set the resizable of stack \"Squeeze\" to true\nend mouseUp\n</code></pre></div>\n\nAnd clicking on that button does what it should.<br>\n<br>\nBut this script in the stack:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   send \"mouseUp\" to btn \"Palettise\"\nend openStack\n</code></pre></div>\n\ndoes not work, nor does:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   send \"mouseUp\" to btn \"Palettise\"\nend openCard\n</code></pre></div>\n\nwhich seems odd.",
+   "id": 8238,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T15:25:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a new version as a resizable palette\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3326\" rel=\"nofollow ugc noopener\">Tools Redo 4.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.38 MiB) Downloaded 341 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nNeeds some behavior work, changing the stack height but not width should snap back to previous size since that should not reflow the icon positions.",
+   "id": 8241,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T18:28:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8235#p8235\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 25, 2024 3:00 pm</span></cite>\n<br>\nHOWEVER, I wonder why<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   palette \"Squeeze\"\n   set the resizable of stack \"Squeeze\" to true\nend openStack</code></pre></div>\n\ndoes NOT palettise the stack.\n</div></blockquote>\n\nshouldn't that line be:<br>\n  palette <strong class=\"text-strong\">stack</strong> \"Squeeze\" <br>\nor <br>\n  palette this stack <br>\nor maybe<br>\n   palette me -- if used in a stack script<br>\n<br>\nAlso you can set the stack's <strong class=\"text-strong\">style property</strong> to \"palette\", I'm not sure if that can be used to a different effect in some way, other than that is a property while the other is a command that sets that property.",
+   "id": 8243,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-25T21:01:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8235#p8235\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 25, 2024 3:00 pm</span></cite>\n<blockquote class=\"uncited\"><div> the documentation is wrong!</div></blockquote>\nWhat? Only about that?<br>\nCoo: how much isn't either 'wrong', wrong, WRONG, or off in the left field with the armadillos?\n</div></blockquote>\n\nWell, I can't get this to work - so I guess that's wrong in the dictionary too?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3349\" class=\"postimage\" alt=\"mergScreenSetBrightness.png\"></dt>\n\t\t\t\t\t\t<dd>mergScreenSetBrightness.png (22.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8272,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-26T13:46:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Since when was LC able to muck around with an operating system's settings?<br>\n<br>\nWhere did you find this?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3351\" class=\"postimage\" alt=\"Screenshot 2024-04-26 at 20.31.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-04-26 at 20.31.28.png (283.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI cannot find ANY reference to mergeScreenSetBrightness anywhere: looked at the OXT Lite Dictionary, looked at the LC 963 Dictionary, searched the internet.",
+   "id": 8275,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-26T17:19:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll elaborate further later this evening, after my kids are asleep, but this is in the \"Quick Dictionary\" which is buried in unused  dictionaries, but links into the same sql dictionary database as the others. <br>\n<br>\nMore on that later...",
+   "id": 8277,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-26T17:38:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here's a list of all Monte Goulding's mergeEXT externals:<br>\n<br>\n<a href=\"https://livecode.com/merging-with-mergext/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/merging-with-mergext/</a><br>\n<br>\nI think you will find that almost all of them are targeted at iOS, and not desktop systems.<br>\n<br>\nThere is no mention of <strong class=\"text-strong\">mergeScreenSetBrightness</strong>.<br>\n<br>\nIf that is something contained in one of the externals mentioned I would hazard a guess it is only functional on iOS.<br>\n<br>\n----<br>\n<br>\nBear in mind several things:<br>\n<br>\n1. It is 2 hours later than Norfolk round these parts.<br>\n<br>\n2. I am 62 and totally shagged out after 9 to 7 at work, so off for what round here counts as an early bed ( 9 pm) and round your parts counts as ludicrous ( 7 pm).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nI'll check back tomorrow.",
+   "id": 8279,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-26T17:48:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8279#p8279\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 26, 2024 5:48 pm</span></cite>\nHere's a list of all Monte Goulding's mergeEXT externals:<br>\n<a href=\"https://livecode.com/merging-with-mergext/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/merging-with-mergext/</a><br>\nI think you will find that almost all of them are targeted at iOS, and not desktop systems.<br>\nThere is no mention of <strong class=\"text-strong\">mergeScreenSetBrightness</strong>.\n</div></blockquote>\nYes, this is targeted at iOS, but my point is what if someone is building a stack on their computer <em class=\"text-italics\">for</em> iOS (I stumbled on this as I was looking at iOS support earlier today).\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8279#p8279\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 26, 2024 5:48 pm</span></cite>\nIf that is something contained in one of the externals mentioned I would hazard a guess it is only functional on iOS.\n</div></blockquote>\nIt doesn't mention it's only available as part of an external, and I don't have those externals installed either.<br>\nHowever, it should still be able to be typed in a script editor without causing an error - it should be ignored silently if the platform isn't iOS, surely? Or should not be in the dictionary if the mergExt isn't present?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8279#p8279\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 26, 2024 5:48 pm</span></cite>\nBear in mind several things:<br>\n1. It is 2 hours later than Norfolk round these parts.<br>\n2. I am 62 and totally shagged out after 9 to 7 at work, so off for what round here counts as an early bed ( 9 pm) and round your parts counts as ludicrous ( 7 pm).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\nI'll check back tomorrow.\n</div></blockquote>\nYeah, there's no rush. We aren't paying for an instant response from a helpdesk or anything.<br>\n<br>\nI did look into this a bit further. Bear in mind that these screenshots will look a bit alien as you won't have this exact quick dictionary (It's something I've been refining in v1.04 of OXT lite), but it's based on TerryL's one:\n<blockquote class=\"uncited\"><div>--Quick Dictionary v1.4, Terry Little, ©10/2022</div></blockquote>\n\nFirst, I wanted to check that it's reading the same sqlite database as the main dictionary does:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3352\" class=\"postimage\" alt=\"check-database-path.png\"></dt>\n\t\t\t\t\t\t<dd>check-database-path.png (245.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(which it is).<br>\n<br>\nAs mentioned, it is indeed an iOS thing - but if I were relying on this developing my stack for iOS, on my computer, I'd at least want it to return something meaningful rather than a script error.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3353\" class=\"postimage\" alt=\"quick-dictionary.png\"></dt>\n\t\t\t\t\t\t<dd>quick-dictionary.png (65.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs an aside, if you are wondering why the over-exaggerated orange shaded area (which I'm guessing you are) - this is like Apple's old \"Spotlight\" shaded menuItem, and is so you can minimise (iconify it of sorts). It tucks itself at the bottom of the revMenubar stack, in the centre of the 'Dictionary' button - wherever that may be.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3354\" class=\"postimage\" alt=\"minimised.png\"></dt>\n\t\t\t\t\t\t<dd>minimised.png (16.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe 'Orange' isn't hard-coded - It uses your tool hilite colour set in the preferences too.",
+   "id": 8282,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-26T19:51:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div> Or should not be in the dictionary if the mergExt isn't present?</div></blockquote>\nAny .lcdoc file in the Docs build folder is parsed and put into that Dictionary sqlite DB, so if it's there it doesn't neccisarily  mean the external should present only means that the .lcdoc file from the external/extension was present when the Dictionary was built.<br>\n<br>\nI thought I removed most of the doc entrees that were only relevant to the Commercial Edition / externals.",
+   "id": 8294,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-27T00:53:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3417\" rel=\"nofollow ugc noopener\">Tools Redo 5.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.49 MiB) Downloaded 330 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nRepresenting the weekends work<br>\n<br>\nJust a little progress.<br>\nThe layout is not set in stone, but currently my idea is this...<br>\n<br>\nThere will be four tools buttons in a section at the top: <br>\n1) paint: brush/spray/etc. 2) graphics: line/rect/circle/etc. 3) Run-Browse 4) Edit-Move<br>\n<br>\nThen a section bellow that that will contain any tools or related tool-controller things in that category, for example for graphics it will have the line draw tool, the drag-droppable shapes (square, circle, round-rect, polygon, etc.), and polygon-sides selector, round-rect corner radius selector, fore/backColor select swatches, etc. I was thinking the selected tool icon in the tool section at top could change for Paint/Graphic to reflect the Tool that is selected in this second section, for example if you change Tool from Brush to Pencil, it would also update/change the tool icon at the top for Paints tools.<br>\n<br>\nAnd lastly an omni-present objects section which would contain one continuous list of ALL available placeable objects, both the Classic Objects (first in list), AND any Widgets that are installed.<br>\n<br>\nI see no reason to keep 'classic' objects in a separate list from widget objects, they're all scriptable objects you can add to your stacks, right?",
+   "id": 8366,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-29T18:40:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like this, and it's certainly coming along really well.<br>\nIt takes a long time to unpick everything from the revTools stack doesn't it.<br>\n<br>\nI don't know if you might want to take anything from my fixed version, but you will be more than welcome to use any bits from the v1.04 of OXT Lite when I release that.<br>\n<br>\nI like the approach of holding the alt key to make stacks editable on open. The only thing I'd suggest is this could perhaps be triggered accidentally (I know we have accessibility readers and software on various computers where I work, which utilise the alt-key for pretty much control of opening windows and such). It's probably a very niche case, and won't affect most users / devs in OXT heavy, but what about a preference in OXT heavy that says something like \"Upon opening stacks, allow them to be edited while holding the alt key.\"<br>\n<br>\nI have a small suggestion re this, perhaps set the cantmodify property too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3422\" class=\"postimage\" alt=\"allow.png\"></dt>\n\t\t\t\t\t\t<dd>allow.png (157.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut yes, I do like it - great work. Certainly an improvement over the mono tools version. It's a shame the widgets aren't shown in colour. Can OXT/LCC not read colour SVGs at all? I thought TerryL revised the drawing library to allow that?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8366#p8366\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 29, 2024 6:40 pm</span></cite>\nI see no reason to keep 'classic' objects in a separate list from widget objects, they're all scriptable objects you can add to your stacks, right?\n</div></blockquote>\n\nI don't know to be honest - I mean, the dictionary and such makes a clear distinction between 'classic controls' and 'widgets' but they are all essentially 'tools'. I think if we put them together in the palette without any distinction, we could just simply refer to them as what they are: 'tools' and the objects they create as 'instances' perhaps?<br>\nBut then everything else, including the inspector, the application browser/project browser, documentation and other bits would also probably need redoing to update the name.",
+   "id": 8376,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-29T22:05:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8376#p8376\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 29, 2024 10:05 pm</span></cite>\nI like the approach of holding the alt key to make stacks editable on open. The only thing I'd suggest is this could perhaps be triggered accidentally (I know we have accessibility readers and software on various computers where I work, which utilise the alt-key for pretty much control of opening windows and such). It's probably a very niche case, and won't affect most users / devs in OXT heavy, but what about a preference in OXT heavy that says something like \"Upon opening stacks, allow them to be edited while holding the alt key.\"<br>\n<br>\nI have a small suggestion re this, perhaps set the cantmodify property too:\n</div></blockquote>\nYes, definitely, it's annoying because that keeps going back to palette mode on its own, I think I had can't modify toggling and in the \"Start Center\" and that SVG Glyphs palette. Ultimately I only put it there for my/our convenience for working on a palettes, and not really meant for end user.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8376#p8376\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 29, 2024 10:05 pm</span></cite>\nIt's a shame the widgets aren't shown in colour. Can OXT/LCC not read colour SVGs at all? I thought TerryL revised the drawing library to allow that?\n</div></blockquote>\nI'm not familiar with any mods Terry has made to the drawing library, but I certainly would be interested in looking at it.<br>\n<br>\nLCC / OXT has had color SVG support integrated into the Image 'classic' control since v9.0 (I think ?, whenever that drawing library was added).<br>\nBefore that was added there was a community made Color SVG widget made that worked in v8. I think that widget version should be added back in too because you can use regular SVG XML tags with that (not just \"d=\" path strings), where as the drawing library 'compiles; SVG into some sort of ready-to-render binary format that I no of no way to de-compile back to SVG.<br>\n<br>\nThe Image control's SVG support, it could be either Cairo or Skia that renders SVG into the image control, both libraries support SVG, so I'm not sure which does the rendering in that context.<br>\n<br>\nImportant to note that the SVG specification is not 100% supported, for example text tags are not rendered, so you have to \"create outlines\" to turn your text into a path string instead.",
+   "id": 8379,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-30T02:55:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>\nI don't know to be honest - I mean, the dictionary and such makes a clear distinction between 'classic controls' and 'widgets' but they are all essentially 'tools'. I think if we put them together in the palette without any distinction, we could just simply refer to them as what they are: 'tools' and the objects they create as 'instances' perhaps?<br>\nBut then everything else, including the inspector, the application browser/project browser, documentation and other bits would also probably need redoing to update the name.\n</div></blockquote>\n\nI tend to think of any of the revTools palette items that invoke the grab cursor and are placed onto a card (vs. being drawn or painted or being a selection tool) and that the engine can reference with the keyword 'control(s)' or the synonym 'part' (which was HyperCard's ambiguous keyword for referencing them) as 'script 'objects'. Incidentally 'scriptObject' is how they're referred to in Extension Builder lang as far as the variable data type.<br>\n<br>\nThe graphics objects currently in the Tools palette are <em class=\"text-italics\">placed as objects</em>, you drag-drop place them, but they could, and maybe should, act like 'tools', like their paint tools equivalent, to be live-rendered while mouse is still down and redraw-updating of the object, sizing in realtime to the users liking. The 'line' tool creates graphic object 'lines' in this \"draw-to-place\" manner ( the 'tool' way). I'd like to implement that same behavior for circles, round-rects, etc. too. and maybe add an additional shape or two.<br>\n<br>\nI wasn't planning to intermingle 'classic' and widget objects, the classics will come first and then the widgets, which is the opposite of the way it is in revTools, but I wasn't planning to insert a divider line either.<br>\n<br>\nAnother option I considered was a toggle button, which would switch between exclusively 'classic' controls, and exclusively widget controls. That matches up to a goal of eventually including a set of substitutes for many of the classic controls (custom check boxes, slider, progressbar, etc.). I was also thinking of using a scrolling list in a group for widgets list, since you could potentially have 1000 widgets (\"by CHRISTMAS!!!\" <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> )<br>\n<br>\nI don't think much of anything in the dictionary would need to be changed for any of this? The 'revTools' palette has evolved several times before. I mean I'm mostly just rearranging the layout and hopefully fixing a few problems while I'm at it.",
+   "id": 8380,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-30T04:58:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "\"Officially\" though, 'The tool' function returns one of the following tool names: <br>\nbrowse, pointer, button, field, scrollbar, graphic, image, player, select, pencil, bucket, brush, eraser, spray can, rectangle, line, round rect, oval, polygon, curve, regular polygon, dropper<br>\n...followed by the word \"tool\"<br>\nNote: as you said, widgets are basically the only items in revTools not listed as a 'tool'.<br>\nThe glossary definition of 'Tool' says this:\n<blockquote class=\"uncited\"><div>A mode that lets you perform specific actions (such as selecting objects or drawing lines) when you click in a stack window. <br>\nAlso, the icon (in a palette of tools) you click to select a tool.\n</div></blockquote>\nLooking up 'control' keyword:\n<blockquote class=\"uncited\"><div>\nUse the control keyword in an object reference.<br>\nA control is any object that can be placed on a card: a button, field, scrollbar, image, graphic, player, EPS object, or group.\n</div></blockquote>\nNote: 'control' entree also has no mention of widgets at all, even though they can be referenced as 'control' (or 'part')<br>\nA quick test with one widget on a card:<br>\nput the name of control 1 of the topstack -- or put the name of part 1 of the topstack<br>\nputs: widget \"SVG Icon\"<br>\nput the kind of part 1 of the topstack<br>\nputs: com.livecode.widget.svgpath<br>\n<br>\nIf we had started from scratch I would've argued that the 'tools' are:<br>\nbrowse, pointer, pencil, bucket, brush, line, eraser, spray can, select, dropper, and the geometric shapes<br>\n(and Hypercard had a bitmap-text paint tool too) ...while the rest are controls/parts/scriptObjects.<br>\n<br>\nI just now realized that the 'line tool', which is the pixel-paint version of the line drawing, is completely missing from the revTools palette. There is presently only the graphic object version of a 'line tool'. <br>\nYou can invoke the missing tool from the message box:<br>\nset the tool to \"line tool\"",
+   "id": 8381,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-30T05:23:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It could be interesting to see how well the image object renders color SVG versions of the classic control icons, if we had any, but currently we only have PNG bitmapped icons. I do like color icons in color.<br>\n<br>\nHowever, I've been developing a set of one-color SVG Icons, loosely based on HyperCard tools icons but as vector paths.<br>\nYou can see, among other things, some of that OXT IDE icon set on card 2 \"Widgets\" of that last stack I posted.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3423\" class=\"postimage\" alt=\"Widgets-Tools.png\"></dt>\n\t\t\t\t\t\t<dd>Widgets-Tools.png (376.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>. <br>\nI was planning of using this set instead of PNG images, even for all of the classic controls icons being SVG paths. One nice thing with using the one-color SVG Icon widgets that is it auto-toggles fore/backColor when system darkMode/lightMode is toggled.",
+   "id": 8383,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-04-30T07:04:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There was an interesting posts I missed (8 years ago) about redesigning the revTools and revMenuBar, it's only mock-ups but looks like they reached the same conclusion about using disclosure triangles to hide sections of revTools to save screen space, and they also show a scrolling group for the widgets section.<br>\n<a href=\"https://forums.livecode.com/download/file.php?id=7136&amp;mode=view\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/download/fi ... &amp;mode=view</a><br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=66&amp;t=28162\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 6e0ce2e811</a><br>\n(The revMenuBar was discussed in another thread here: <a href=\"https://forums.livecode.com/viewtopic.php?f=67&amp;t=28147\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=67&amp;t=28147</a>)<br>\n<br>\nI'm planning on taking that a step further and also having it be like a tabbed palette sort-of, but without actual tabs.<br>\nMy idea is the top section of the palette is choice of one of: Paint, Graphics, Run, or Edit (As seen at the top row of the orange box in previous screenshot) instead of just Run or Edit, The sections bellow these will change to reflect that choice. So if you're on Paint, the 2nd section from the top will be all of the Paint Tools, Color Selectors, etc., followed by a section for the 'Classic Controls' objects, and at the bottom will be the section for Widgets. If 'Graphics' is chosen the 2nd section will be all of the graphics tools and options. On 'browse' mode I was thinking the palette could collapse down to only showing the top section.<br>\n<br>\nFor the Edit Tool, the second section might have some additional controls, possibly duplicating some of property inspector for things like for scaling the rect of selected objects, group/ungrouping objects, maybe the alignment buttons, etc. <br>\n<br>\nSelecting objects within a group should be handled as 'Tool' choice instead of being in the revMenuBar, it should be the 'hollow' or reversed arrow cursor for items, and the regular arrow cursor or something else for selecting the whole group, just like how vector drawing apps have it.<br>\n<br>\nAlso, I found the problem with using the OS's color picker for fore/backColor (on macOS at least), once you've picked colors  in the palette there is no way to reset the penColor or brushColor to default / empty / none, you would have to set it with  script from the message box. So once you've picked a fill color, from then on and until the app quits, every shape you draw will be drawn filled. But again I think these should be separate Tools: a Draw Filled Tool, and a Draw Not-filled Tool. Same goes for the vector Graphic Obj drawing tools. This would make the problem of no-mechanism for reseting fillColor to empty a moot point.",
+   "id": 8559,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-10T02:47:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8559#p8559\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 10, 2024 2:47 am</span></cite>\nAlso, I found the problem with using the OS's color picker for fore/backColor (on macOS at least), once you've picked colors in the palette there is no way to reset the penColor or brushColor to default / empty / none...\n</div></blockquote>\n\nI did find a method for resetting the fill / stroke colours:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on initPaintCol\n   -- default paint colours for when the IDE starts\n   put white into sToolColors[\"paint fill color tool\"]\n   put black into sToolColors[\"paint line color tool\"]\nend initPaintCol</code></pre></div>\n\nI was thinking you could shift-click them to reset or something.<br>\n<br>\nRegarding the tools UI, certainly all interesting ideas.<br>\nI do think it sounds a bit like the Microsoft 'Ribbon' in Word.<br>\nI never got on with that, as the difficulty was remembering in which section header of the ribbon they might be hiding the tool that I want. That, and the fact that it introduced another click to my workflow when looking for an object. I know that doesn't sound like the end of the world, but when you are doubling the number of clicks (or tripling / quadrupling them if you can't find the option), it does end up making a big difference. \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3548\" class=\"postimage\" alt=\"444-3466794605.gif\"></dt>\n\t\t\t\t\t\t<dd>444-3466794605.gif (41.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nEssentially, for all the windowdressing, it's a colourised menu and the menuitems are icons with pictures.<br>\n<br>\nLike anything, I'd probably have to see it / use it before I can get a feel of what it's like in practice. I think it's wise not to dismiss anything though, as all development ideas are encouraged as far as I'm concerned. It's worth trying things, even though I know we can never please everyone.",
+   "id": 8582,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-10T20:12:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "(Moved this post <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8592#p8592\" class=\"postlink\" rel=\"nofollow ugc noopener\">from another topic</a>)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1691\" rel=\"nofollow ugc noopener\">tergolap</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8588#p8588\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 11, 2024 12:05 pm</span></cite>\nThat would be great...I really like programs where I can make use of the full screen height for content and have the sides for the tools...\n</div></blockquote>\n\nHmm, how about this?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3561\" class=\"postimage\" alt=\"side-tabs.gif\"></dt>\n\t\t\t\t\t\t<dd>side-tabs.gif (22.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8594,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T18:38:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That's extremely clever!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 8602,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T20:35:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8602#p8602\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 11, 2024 8:35 pm</span></cite>\nThat's extremely clever!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nTurns out it's not, as it won't work on MacOS. That blend mode is broken.",
+   "id": 8604,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T20:42:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Obviously your love affair with blends/inks should come to a traumatic finish right now.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 8606,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T20:51:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8606#p8606\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 11, 2024 8:51 pm</span></cite>\nObviously your love affair with blends/inks should come to a traumatic finish right now.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">\n</div></blockquote>\n\nI don't know what kind of comment that is supposed to be. A not very helpful one I'd surmise.<br>\n<br>\nOnly because of CrapOS <img src=\"http://www.tsites.co.uk/sites/openxtalk/images/poo-17px.png\" class=\"postimage\" alt=\"Image\"><br>\nOr I just stop releasing OXT Lite for the Mac. Mind you, it's now a bit dead in the water regarding Sonoma again anyway.<br>\n<br>\nNo, blends/inks are there and should work as intended.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">  Now I've got to mess about setting the windowshape property which is a lot slower if I want to make something look half-way decent.",
+   "id": 8607,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T20:53:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>A not very helpful one I'd surmise.</div></blockquote>\n\nYes, they should work, but obviously with MacOS they don't.<br>\n<br>\nOr, let me put things another way: a while back the number of blends available in LC on MacOS was suddenly reduced considerably (I remember that quite well as I was \"into\" blends just exactly when the carpet was yanked from under our feet): and it was NOT LC, it was Apple.<br>\n<br>\nSo, while you may find my comment unhelpful, if you stop and think, and if you want to produce the visual effects you want to produce cross-platform you will probably have to find another way to do things.<br>\n<br>\nPop over to the other thread about funky tabbed windows and see what I have achieved without using blends at all.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nBecause I am so used to using windowShape (first time I used it was in 2001) I automatically assumed that the clever thing you did with the Tool Bar palette was done using windowShape.",
+   "id": 8610,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T21:06:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8610#p8610\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 11, 2024 9:06 pm</span></cite>\na while back the number of blends available in LC on MacOS was suddenly reduced considerably (I remember that quite well as I was \"into\" blends just exactly when the carpet was yanked from under our feet): and it was NOT LC, it was Apple.\n</div></blockquote>\nYes, I think it was something to do with Quartz extreme if memory serves. I suppose I just didn't think we'd still be feeling the after effects of that now though.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8610#p8610\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 11, 2024 9:06 pm</span></cite>\nSo, while you may find my comment unhelpful, if you stop and think, and if you want to produce the visual effects you want to produce cross-platform you will probably have to find another way to do things.\n</div></blockquote>\nI have, and have the mask created dynamically still, (now using windowshape grudgingly) but it's just a bit slower to do so.<br>\nIt's a pain, because using the ink &amp; blend mode - you could adjust window shape in realtime (smoothly) (<a href=\"https://mega.nz/file/xPsjnawY#cJajiDgrbzWv6CcBhmd35XIMTxhx2VPgLq6GyxcJZ8Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo video</a>)<br>\nAnyway, I've put <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8613#p8613\" class=\"postlink\" rel=\"nofollow ugc noopener\">v5 of the tabs on the other post</a> - in case anyone might find it helpful.",
+   "id": 8614,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T22:02:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, I digress. Does everyone like <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8594#p8594\" class=\"postlink\" rel=\"nofollow ugc noopener\">the way that palette minimises into a side-tab</a>?<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=3561\" class=\"postimage\" alt=\"Image\"><br>\nOr, would people rather that it works like a MacOS 9 window, where you can <a href=\"https://www.tsites.co.uk/otherstuff/drag-to-bottom.m4v\" class=\"postlink\" rel=\"nofollow ugc noopener\">drag it to the bottom of the screen</a> (or the sides of the screen in our case) to have it fully 'tabify' itself? - so you only see the tab name rather than a sliver of the window? (The idea of that was that it would indicate the original height of the window before it was 'tabified' so you know not to drag things in the way of it).<br>\n<br>\n<strong class=\"text-strong\">Tabified</strong> - Because that's a 'thing' now?\n<blockquote class=\"uncited\"><div><em class=\"text-italics\">Tabified - verb:<br>\n1. (computing) To reformat (text) by converting spaces into tab characters.<br>\n2. (computing) To turn a window into a smaller minimised version of itself.<br>\n3. (general) The process of becoming a certain type of domestic cat.</em></div></blockquote>\n\nIf people can let me know, I'll build that in as a preference in v1.05 for the tools, the message box, the revised inspector, the revised \"Stack Overview\" (unholy ofspring of the \"Project Browser\" &amp; \"Application Browser\"), and maybe even the horizontal revMenubar across the top as well?<br>\n<br>\nIt'll be something you can turn off and toggle, but before I put more effort into it, I'd want to ensure that the idea 'has legs'.",
+   "id": 8615,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-11T22:13:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Before you worry about that, I am afraid I have some bad news for you about the tool bar (OXT Lite, MacOS 12.7):<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3576\" class=\"postimage\" alt=\"ToolBar.png\"></dt>\n\t\t\t\t\t\t<dd>ToolBar.png (497.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThese snapshots from LEFT to RIGHT go like this:<br>\n<br>\n1. Full-length, 2 column tool bar.<br>\n<br>\n2. Hide Widgets.<br>\n<br>\n3. Hide Classic Controls.<br>\n<br>\n4. Hide Vector Shapes.<br>\n<br>\n5. Hide Vector Tools.<br>\n<br>\n6. Hide Paint Tools.<br>\n<br>\n7. Show Widgets.<br>\n<br>\n8. Show Classic Controls.<br>\n<br>\nattempting to show anything else results in the tool bar NOT lengthening as it should.<br>\n<br>\nOn restarting OXT Lite 1.04 I got this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3577\" class=\"postimage\" alt=\"Screenshot 2024-05-12 at 18.13.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-12 at 18.13.17.png (40.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWith no obvious way to restore the tool bar to what it previously resembled.",
+   "id": 8620,
+   "notices": [
+    "Last edited by richmond62 on Mon May 13, 2024 8:21 am, edited 1 time in total."
+   ],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-12T15:39:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oh, and now the Plugins folder appears to be empty.<br>\n<br>\nAnd all my preferences have been deleted.<br>\n<br>\nCurrently reinstalling OXT Lite 1.04 to see if I can get things to behave themselves.<br>\n<br>\nOK; reinstalled OXT Lite 1.04, and on opening:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3578\" class=\"postimage\" alt=\"Screenshot 2024-05-12 at 18.47.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-12 at 18.47.20.png (95.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nA real problem.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3579\" class=\"postimage\" alt=\"Screenshot 2024-05-12 at 18.50.09.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-12 at 18.50.09.png (522.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nPresumably (?) I'll have to dig around and delete some file down in the 'undergrowth' to get things back.",
+   "id": 8621,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-12T15:42:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So, having had my tea and so on, on reopening OXT Lite 1.04 I get this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3580\" class=\"postimage\" alt=\"Screenshot 2024-05-12 at 22.09.42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-12 at 22.09.42.png (468.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd an empty Plugins menu: so still functionally useless.",
+   "id": 8625,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-12T19:11:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, the first obvious thing that comes to mind (and knowing you've had corrupt preferences before) would be to try resetting the preferences via the preferences dialog.<br>\n<br>\nEdit: I've found the error, and I'll detail more info in a bit as I'm just getting it into a presentable format...<br>\n<br>\nOkay, so first things first - to get your tools back to how they should be:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3581\" class=\"postimage\" alt=\"SEVEN.png\"></dt>\n\t\t\t\t\t\t<dd>SEVEN.png (115.98 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nImmediately after doing that, quit OXT Lite.<br>\nReopen, and the tools should be back to this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3582\" class=\"postimage\" alt=\"EIGHT.png\"></dt>\n\t\t\t\t\t\t<dd>EIGHT.png (85.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhy did that happen? Two reasons:<br>\n<br>\nThe first reason is that I thought I'd covered every possible combination of hiding/showing sections, but I was missing three if statements. I've added those in this replacement revTools stack, so please replace that to banish this error and stop it happening again: (Thank you for finding it by the way)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3583\" rel=\"nofollow ugc noopener\">revtools.livecodescript</a></dt>\n\t\t\t\t\t\t<dd>(64.51 KiB) Downloaded 224 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nSecondly: The popup menu for hiding/showing these sections seems to work when it feels like it (and this was a bug that was seemingly always there - it starts to get unreliable upon hiding / showing 'Graphics objects' and 'Graphics Tools', so this will be one for me to fix. (Again, thanks for finding that). (Sometimes it seems you have to toggle 'Graphics Objects' first before you can toggle 'Graphics Tools'). <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3584\" class=\"postimage\" alt=\"TWELVE.png\"></dt>\n\t\t\t\t\t\t<dd>TWELVE.png (347.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI had to use the following message box commands to reliably hide/show sections in the end to not have to use that menu:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3585\" class=\"postimage\" alt=\"TWO-mb.png\"></dt>\n\t\t\t\t\t\t<dd>TWO-mb.png (30.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWith those steps done (resetting the prefs via the dialog), quitting and replacing that revTools.livecodescript stack, I can confirm that this should indeed work and did the following test:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3586\" class=\"postimage\" alt=\"tools-all.png\"></dt>\n\t\t\t\t\t\t<dd>tools-all.png (304 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI still wouldn't use that menu to hide and show sections, but if you do - be aware you might have to show / hide them multiple times to actually get the sections you want to appear in seemingly random orders. (I will fix that too, as I mention above - but didn't know about that) - so putting my three if statements in resolves this until I get a chance to reliably fix that menu.<br>\n<br>\nedit 2: Just checked out of curiosity and can confirm this weird behaviour of showing/hiding sections via this menu is present in LCC 9.6.3. Obviously the OXT lite section headers aren't there in 9.6.3, so it doesn't get itself into such a twist. It's just that you are telling the tools palette to hide a section, the menu is broken, but then the section shouldn't exist - so the problem is exacerbated when my section names try to populate. Short version: if I fix the menu bug which came over from LCC 9.6.3, it'll ensure that we don't get any weird behaviour like the above again.",
+   "id": 8626,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-12T20:52:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, further to all that. I thought I'd come up with my own alternative popup options for fixing this menu.<br>\nIn theory, I should be able to run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revIDESetPreference \"revTools_columns\", 3</code></pre></div>\nThat should set the columns to a 3 column layout, but instead it immediately quits the IDE without warning. Fixing this menu isn't going to be as simple as I first imagined.<br>\n<br>\nEdit: Just tried this instead:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dispatch \"revIDESetPreference\" to stack \"revseutilities\" with \"revTools_columns\", \"3\"</code></pre></div>\nSeemingly works, but still occasionally crashes the IDE - so not sure what's going on there at the moment.",
+   "id": 8627,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T07:18:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Unfortunately I am at work today,so will not be able to test out your reset suggestions until this evening.<br>\n<br>\nWhat happened was quite alarming.",
+   "id": 8628,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T08:12:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, it had me stumped for a while too. I'm working on a replacement to that menu, but it's being a pain.<br>\n<br>\nedit: on more investigation, I think I know why the menu is getting so confused.<br>\nIt's because the properties it has set are: <span style=\"color:#7F7F7F\">paintcontrols</span>, <span style=\"color:#7F7F7F\">graphictoolscontrols</span>, classic, graphictools, <span style=\"color:#0054FF\">runedit</span>, graphic, paint, widget<br>\n<br>\n* however, the properties in <span style=\"color:#7F7F7F\">grey</span> have no effect (are they legacy leftovers of something I wonder?)<br>\n* the <span style=\"color:#0054FF\">runedit</span> property you can't turn off, and only confuses things further if you do.<br>\n<br>\nHowever, I think because <strong class=\"text-strong\">graphictools</strong>controls will ALWAYS contain the string <strong class=\"text-strong\">graphictools</strong>, these two keywords are named too closely. So when it's searching to see if graphictools is added to the string - if graphictoolscontrols is turned on, it also incorrectly thinks graphictools should be active. (I hope I explained that well enough?). Instead of graphictools, my small floating palette renames it to \"graphic-tools\" so it doesn't get confused.<br>\n<br>\nSo here's a mockup, with perhaps how it could appear off the tools palette when that 'cog' icon is clicked (which is actually a header widget)...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3587\" class=\"postimage\" alt=\"mockup-palette.png\"></dt>\n\t\t\t\t\t\t<dd>mockup-palette.png (54.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou are welcome to try this palette as a separate stack and see if it allows you to turn the respective sections on and off reliably:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3589\" rel=\"nofollow ugc noopener\">toolsPopupOptions.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(8.08 KiB) Downloaded 226 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<span style=\"text-decoration:underline\"><em class=\"text-italics\">Other bits of note (maybe, if anyone is interested)</em></span><br>\nAs I say, my plan would be to anchor that as a popup to the tools palette as per this crude quick mockup image above.<br>\n(Probably also hiding the buttons that are non-functional)<br>\nThe selections you make here are saved, but they won't be reflected in that dodgy widget menu.<br>\nWhy does my tools menu have no close box? Because I was experimenting with the 'tabify' options at the time. Don't worry, this stack won't remove your close box on the tools palette or anything.<br>\nWhy can't I change my number of columns from this palette? - baby steps. At the moment, I'm just bothered in seeing if this works or not. As soon as I change the number of columns, it seems to crash the IDE.",
+   "id": 8629,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T08:16:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A while later...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3592\" class=\"postimage\" alt=\"options-mk2.png\"></dt>\n\t\t\t\t\t\t<dd>options-mk2.png (72.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nDon't worry, I didn't spend all day on it.<br>\n<br>\nThis version should allow you to set column widths as well as the sections properly:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3593\" rel=\"nofollow ugc noopener\">toolsPopupOptions.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(11.96 KiB) Downloaded 219 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 8633,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T17:11:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Quite a while later . . .<br>\n<br>\nSo, let me try to bring my MacOS 12.7 install of OXT Lite 1.04 from its previously documented \"zombie state\" . . .<br>\n<br>\nAs per thy instructions:<br>\n<br>\n1. \"Well, the first obvious thing that comes to mind (and knowing you've had corrupt preferences before) would be to try resetting the preferences via the preferences dialog.\"<br>\n<br>\n(Ooh, there's a groovy chance to slip in a slightly bitchy comment just to make myself feel better.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  Since WHEN did an Englishman spell dialogue 'dialog'?)<br>\n<br>\n<strong class=\"text-strong\"><span>Yes!</span></strong> That worked (even got the cruddy backdrop): but my inevitable question is going to be \"How do I hide 'bits' of the Tool bar I am not interested in?\"<br>\n<br>\nAnd the answer is, \"I ain't.\"<br>\n<br>\nAnd it is real case of 'cheesy feet' resetting all my Preferences as I'm a fussy old fart who likes his IDE 'just so'.<br>\n<br>\nSo to your modded revtools.livecodescript . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3595\" class=\"postimage\" alt=\"Screenshot 2024-05-13 at 21.48.36.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-13 at 21.48.36.png (95.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd now for the proof of the pudding . . .<br>\n<br>\n<strong class=\"text-strong\"><span>100%</span></strong>: Thank You very much indeed!<br>\n<br>\nHOWEVER (and you should know me well enough by now to know that you'll never get away with a 'however'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  ) . . .<br>\n<br>\nIn the Drop Down menu at the Top-Right of the Tool Bar there is a section called 'Graphic Objects' which you have named 'Vector Shapes' in the Tool Bar, and similarly 'Graphic Tools' and 'Vector Tools': this is going to confuse some people, so I suggest you 'jump' one way or the other (personally I prefer your terminology).",
+   "id": 8635,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T18:47:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\na groovy chance to slip in a slightly bitchy comment just to make myself feel better.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  Since WHEN did an Englishman spell dialogue 'dialog'?)\n</div></blockquote>\nWhy is that necessary? Anyway, depends on what kind of dialog. If it's in this context, as an alert window then yes - Dialog. If it's having a conversation with someone, then it's dialogue. The same reason we'd interchange the spellings of program and programme based on context.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nThat worked (even got the cruddy backdrop): but my inevitable question is going to be \"How do I hide 'bits' of the Tool bar I am not interested in?\"\n</div></blockquote>\nWith the stack I've included, which will replace that cr4ppy header widget. (will probably keep the 'cog' icon)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nAnd the answer is, \"I ain't.\"\n</div></blockquote>\nYes you can, please see above.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nAnd it is real case of 'cheesy feet' resetting all my Preferences as I'm a fussy old fart who likes his IDE 'just so'.\n</div></blockquote>\nBut - hang on, do you recall suggesting that I get the MacOS setup script to junk the preferences each time?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nAnd now for the proof of the pudding . . .\n</div></blockquote>\n(Feels like you don't believe me or something?)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nThank You very much indeed!\n</div></blockquote>\nYou are welcome.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nHOWEVER (and you should know me well enough by now to know that you'll never get away with a 'however'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  ) . . .\n</div></blockquote>\nWhat was that above then?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8635#p8635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 6:47 pm</span></cite>\nIn the Drop Down menu at the Top-Right of the Tool Bar there is a section called 'Graphic Objects' which you have named 'Vector Shapes' in the Tool Bar, and similarly 'Graphic Tools' and 'Vector Tools': this is going to confuse some people, so I suggest you 'jump' one way or the other (personally I prefer your terminology).\n</div></blockquote>\nPlease see above, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8633#p8633\" class=\"postlink\" rel=\"nofollow ugc noopener\">and this screenshot</a>. That stack will replace the mouldy widgety menu, (where I've kept to my same terminology) to differentiate between vector and non-vector bitmap paint tools.(\"bitmap paint tools\" would not fit across the tools palette in 2 column mode.)",
+   "id": 8639,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T19:14:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes: Super: BUT . . .<br>\n<br>\nWhere do I put the <span style=\"color:#0000FF\"><strong class=\"text-strong\">toolsPopupOptions.oxtstack</strong></span> (However tempting, don't you dare say . . .) so that it becomes integrated into the IDE?<br>\n<br>\nOh, and can't an 'Alert Windows' just be an alert window . . . I, for one, do not get into dialogues, dialogs, or cosy fireside chats with any of my computers.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 8641,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T19:20:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8641#p8641\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 7:20 pm</span></cite>\nI, for one, do not get into dialogues, dialogs, or cosy fireside chats with any of my computers. \n</div></blockquote>\nWhy not? They usually make more sense than people. <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8641#p8641\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 7:20 pm</span></cite>\nWhere do I put the <span style=\"color:#0000FF\"><strong class=\"text-strong\">toolsPopupOptions.oxtstack</strong></span> (However tempting, don't you dare say . . .) so that it becomes integrated into the IDE?\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nAnywhere you like. It's not part of the IDE yet (it isn't intended to be as yet). I just wanted to ensure it works first. It will eventually attach itself to the tools stack as a substack, so that it can be 'popped up' as needed. At the moment you can open it from anywhere and have a play with it. (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8629#p8629\" class=\"postlink\" rel=\"nofollow ugc noopener\">The popup picture earlier</a> was purely just a mockup of how it <em class=\"text-italics\">could</em> work).<br>\n<br>\nI just realised (only now?) that I've totally gatecrashed this thread of yours Paul. This was supposed to be about your tools palette. My apologies.",
+   "id": 8642,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T19:22:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This recent comments in this thread are confusing to me...<br>\nWhen I think of 'blend modes' I think of 'Ink' blending modes as in the ones that are very similar to Photoshop's paint modes (such as darken, multiply., exclusion, etc.) not the transition effects (such as wipe left, dissolve, etc.).<br>\n<br>\nAs far as I can tell 'Ink' (pixel) blending modes still work fine on macOS.<br>\n<br>\nAnd while its true that LC seemed to have dropped a few of the basic transition effects (at least on macOS), many of those that use Apple's Core Image filters to do transitions (such as neat ripple effects, 3d-page turning, and whatnot), DO in fact still work fine (the IDE includes an OLD demo that still works), but those fancy ones ONLY work on macOS, because those rely on Apple's API.<br>\n<br>\nAnyway, I agree in that I would want to keep clicks to a minimum, My thinking on that was that the Tools 'tab'/view would automatically change based on the selectedObjects context, so that if you have an image control selected then the Tools palette would be showing the pixel paint tools and controls, if it's graphics object(s) selected would show graphic objects and related controls, multiple objects would show the Edit tab (which could contain things like object alignment buttons). Unless a user is using the IDE to do a bunch of artwork (probably not the best tool for the job), most of the time people are probably going to be on the Edit mode tab.<br>\n<br>\nI was also thinking if the 'Tool' is browse/run mode it could maybe show navigation buttons (next card, previous card, recent stacks, a button for 'card images' like 'show all cards' was, plus a window with thumbnails representing open windows that has multi-screen support).",
+   "id": 8652,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T22:38:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OOOOh! Now I see, you were using the ink (pixel) blending modes to make part of a window be transparent to the underlying background (desktop). I wouldn't have thought to use that for shaping a window. Is that blend mode broken on macOS? I don't think I've ever use those ink modes for anything but overlaying two images. I've always used windowShape with an alpha channel mask image.<br>\n<br>\nI know that setting windowShape mask can be quite fast because 'Tactile Media' put out some demo of animated window-shaping a long time ago and it was real-time, no lag at all. Of course trying to create large pixel images to use for window shaping on the fly is going to be a costly operation, probably somewhat laggy if they're not pre-rendered (like if a script is using a graphic object, to make a snapshot image, to use as windowShape)... perhaps a multi-frame GIF-based Image could contain a bunch of different window masks shapes already ready to apply.",
+   "id": 8653,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-13T23:03:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8653#p8653\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 11:03 pm</span></cite>\nOOOOh! Now I see, you were using the ink (pixel) blending modes to make part of a window be transparent to the underlying background (desktop). I wouldn't have thought to use that for shaping a window. <br>\nIs that blend mode broken on macOS? I don't think I've ever use those ink modes for anything but overlaying two images. I've always used windowShape with an alpha channel mask image.\n</div></blockquote>\n\nYes, only because I knew it was smoother and more efficient than using the custom windowShape property. However seems like it's only functional on Linux. I used to use that in Runrev on the mac, so I know it was working at one point. Likewise on Windows, this seems to not be working there either. I'm not sure at what point it became non-functional. I know I've used that ink in the past on Windows, as I had a window that would drip down the screen like water and used this ink to mask the window fluidly (pun intended).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8653#p8653\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 13, 2024 11:03 pm</span></cite>\nI know that setting windowShape mask can be quite fast because 'Tactile Media' put out some demo of animated window-shaping a long time ago and it was real-time, no lag at all. Of course trying to create large pixel images to use for window shaping on the fly is going to be a costly operation, probably somewhat laggy if they're not pre-rendered (like if a script is using a graphic object, to make a snapshot image, to use as windowShape)... perhaps a multi-frame GIF-based Image could contain a bunch of different window masks shapes already ready to apply.\n</div></blockquote>\n\nYes, that's how my current 'tabifier' handler does it. It creates a group, inside that group it creates the desired rectangle. It exports that group directly into the image that I want to use as a mask. It deletes the group (cleans up behind itself), then sets the customWindow to the mask image I just populated. <a href=\"https://mega.nz/folder/5TEUlBAK#BmC0x3udh24pXT8y7kB4og\" class=\"postlink\" rel=\"nofollow ugc noopener\">It's a round-about method</a> when <a href=\"https://mega.nz/file/xPsjnawY#cJajiDgrbzWv6CcBhmd35XIMTxhx2VPgLq6GyxcJZ8Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">you used to be able to simply set an ink that did it</a>, but ho-hum. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3597\" class=\"postimage\" alt=\"roundedwd-v2.gif\"></dt>\n\t\t\t\t\t\t<dd>roundedwd-v2.gif (5.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAnyway, back on all-things-tools:<br>\nI've put together <a href=\"https://www.tsites.co.uk/otherstuff/popup-tools-options-demo.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">a demo of my popup tools in action</a>, and tested it to destruction. It now behaves as any user would expect it to behave. (I'll add the '+' icon back in for triggering the 'add widget' and 'sample stacks' option on the top of the tools palette) - it's just this is currently gone because I'm not using the \"header widget\" anymore. This isn't me being entirely anti-widget by the way, it's just <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8658#p8658\" class=\"postlink\" rel=\"nofollow ugc noopener\">I'm trying to get my head around getting / setting their properties</a>.<br>\n<br>\nEdit: Solved today with the help of Paul.<br>\n<br>\nEdit 2: If you are running OXT Lite 1.04, the fixes to the tools palette (hiding and showing sections) is available via the 'check for updates'.",
+   "id": 8657,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-14T10:41:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "There is still an obvious mismatch:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3628\" class=\"postimage\" alt=\"mismatch.png\"></dt>\n\t\t\t\t\t\t<dd>mismatch.png (676.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8738,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T14:23:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8738#p8738\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 17, 2024 2:23 pm</span></cite>\nThere is still an obvious mismatch:<br>\n-<br>\nmismatch.png\n</div></blockquote>\n\nI'm looking at that screenshot and I can tell you don't have my most recent update.<br>\nDid you run the update from the help menu, or did you swap in various stacks manually?<br>\n<br>\nThis isn't to have a go at you, but I can see by that screenshot it's running an old version of the tools palette.<br>\nPlus, you also don't have the corrected popup dialog at all.<br>\nIf you go \"About\" menu &gt; IDE Information (what's the build number)?<br>\n<br>\nPlease go back and re-read my previous post above.<br>\nAbove your last post, I mention this (<a href=\"https://openxtalk.org/forum/viewtopic.php?p=8657#p8657\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>) - where I also posted a <a href=\"https://www.tsites.co.uk/otherstuff/popup-tools-options-demo.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo video</a>:\n<blockquote class=\"uncited\"><div>Edit 2: If you are running OXT Lite 1.04, the fixes to the tools palette (hiding and showing sections) is available via the 'check for updates'.</div></blockquote>",
+   "id": 8740,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T15:26:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3637\" class=\"postimage\" alt=\"version.png\"></dt>\n\t\t\t\t\t\t<dd>version.png (86.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nand swapped in the new tools stack.",
+   "id": 8744,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T19:12:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, there's the problem.<br>\nThat's an old version. I've changed a lot since then.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3638\" class=\"postimage\" alt=\"difference.png\"></dt>\n\t\t\t\t\t\t<dd>difference.png (123.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThis is the most recent build. You can see how the tools popup icon is different, as is the popup itself.",
+   "id": 8746,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T19:25:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well that's gae funny as I downloaded the thing from your MEGA place just yesterday.",
+   "id": 8749,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T20:18:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not really, since mega does not allow file transfers in that way. They are encrypted. So while the huge releases can sit on there, any updates (over https) come from my site. So even if you download 1.04 from mega now, you'll still need to use the check for update menu. <br>\nI'd have to produce a whole new 400mb+ download after each change otherwise. This is why the update is only about 75kb in comparison, but there are multiple updates. (Because multiple things have changed).",
+   "id": 8751,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T20:25:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK; tomorrow is another day.",
+   "id": 8752,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T20:37:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Indeed. Reality will be summoning me tomorrow, so I thought I'd put a few <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=7840#p7840\" class=\"postlink\" rel=\"nofollow ugc noopener\">videos on the download page</a>, which show a demo of updating OXT Lite under MacOS and Linux. (It might be helpful to everyone).",
+   "id": 8754,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-17T21:27:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8657#p8657\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 10:41 am</span></cite>\nbehave. (I'll add the '+' icon back in for triggering the 'add widget' and 'sample stacks' option on the top of the tools palette) - it's just this is currently gone because I'm not using the \"header widget\" anymore. This isn't me being entirely anti-widget by the way, it's just I'm trying to get my head around getting / setting their properties.\n</div></blockquote>\n\nHah. I'm actually <em class=\"text-italics\">not</em> a fan of that particular widget which they used for the header menus in most of the IDE widows and palettes (its used in the message box stack too for example).<br>\nI think that widget is overly complicated to use, it seems to have been designed specifically for the IDE, not so much as a general use control. <br>\n<br>\nI actually modified the IDE palette-topper widget thing, gave it a quick (bitmapped) icon and made it userVisible=true, so I could play around with it. At one point I used that as a basis to start to working on my own palette/button grid widget.<br>\n<br>\nI tried getting the menu for the column-amount to be sorted numerically and couldn't do it for some reason, the widget or its behavior script wouldn't allow it unless I added leading zeros, so I added them in there anyway as a temporary way to set columns count very high in order to try out a horizontally oriented Tools.<br>\n<br>\nI think it's a great idea to replace that widget in the Tools with a pop-out menu stack like that.<br>\n<br>\nI do tend to have a lot of widgets installed so for my Tools palette I like 6 columns, 9, sometimes more. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\nI'm pretty sure '3' columns worked fine too, so maybe you could look at what I used to do that in my build.<br>\n<br>\nAnyway I really like what you're doing with your Tools, I might just add that to my IDE until my attempt at a rewriting it is further along.",
+   "id": 8761,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-18T02:12:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Saving this here as a quick note to self:<br>\nForce unload a Widget (or any Extension) module on-the-fly with the IDE handler: <br>\nrevIDEExtensionUnload pExtensionID<br>\n<br>\nSo for example you could do this:<br>\nrevIDEExtensionUnload \"com.livecode.widget.treeview\"<br>\nAnd *POOF* the 'Tree View' Widget will unload and disappear from the Tools palette.<br>\nBUT, I don't know if that's such a good idea to do that with that particular widget since it's used as the Property Inspector's Array Data Editor. This only unloads an extension module from memory, when you restart the engine the widget will reappear.",
+   "id": 8762,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-18T02:26:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "WHile fixing the missing Line Tool bug for my Tools palette, in the IDE library (revIDEPaintTools() I decided to play around with the Graphics tools and experiment a little.<br>\nTwo things I got out of this:<br>\n1) the 'Graphics Controls' which are the ones you 'place'  (Oval,RoundRect,RegularPoly,Square) like other controls objects (buttons, fields, widgets, etc.) IMO these should NOT be controls, they should be graphic tools because its so much better to  'draw' them to desired size, rather then place them and then resize (1 step vs 2 steps).<br>\n2) It's possible to add new Graphic Controls that are arbitrarily shaped (polygon control with a preset points list). To prove this point, I added a 'Star' Graphic to the Palette<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3653\" class=\"postimage\" alt=\"StarGraphic.png\"></dt>\n\t\t\t\t\t\t<dd>StarGraphic.png (413.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8789,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-22T17:09:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So . . . we bottom feeders (i.e.me) are slobbering over all the jazzy things you say you are putting into OXT Heavy, but unless you make an <br>\n\"RC 57\" available we have no chance of getting our sweaty paws on them.",
+   "id": 8791,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-22T21:14:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8791#p8791\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 22, 2024 9:14 pm</span></cite>\nSo . . . we bottom feeders (i.e.me) are slobbering over all the jazzy things you say you are putting into OXT Heavy, but unless you make an <br>\n\"RC 57\" available we have no chance of getting our sweaty paws on them.\n</div></blockquote>\n\nI do usually try to put up stacks of what I'm working on so people can try out and explore ideas along with me if they so choose. I didn't for this particular exploration because it involved modifying multiple files in the IDE. This Star' object was sort of a side-trip off the larger goal of building a new more-malleable Tools palette. I hand drew the points so the stars are not even symmetrical.<br>\n<br>\nI can totally explain how to do it, it wasn't at all difficult. <br>\nLots of  graphics objects with custom properties pre-set could be added to the graphics tab of new-Tools palette. <br>\n<br>\nYou can start by making an icon for your new object, you can duplicate an existing icon from the IDE theme to use as template like: com.livecode.interface.classic.OvalGraphic.icon.png copied to:<br>\ncom.livecode.interface.classic.StarGraphic.icon.png<br>\n<br>\nThen copy one of the graphics object's property files from:<br>\n/OXTIDE/Tools/Toolset/resources/supporting_files/property_definitions/<br>\nLike this one: <a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Tools/Toolset/resources/supporting_files/property_definitions/com.livecode.interface.classic.PolygonGraphic.tsv\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... raphic.tsv</a><br>\n<br>\nRename it to com.livecode.interface.classic.StarGraphic.tsv<br>\nThe first line in that file is the column headers like a lot of TSV files have.<br>\n<br>\nThe next two lines have to do with the Tools palette:<br>\n'type' could be a 'graphic tool' or just 'graphic' depending on how you want it to behave in the Tools palette.<br>\n'title' is what new instances of the control will have as their name, and is also what will appear as tooltip &amp; label by default.<br>\n<br>\nChange the row in that file that is its 'points' properties initial value.<br>\nThe trick is, because its a line and tab-delimited file, you have to use \\n in place of 'return' or cr/lf in your points list.<br>\nAs seen in that file where looks like: 0,0\\n100,100 which I replaced with the points of my hand-drawn 'Star'.<br>\n<br>\nYou can change a bunch of other properties in that file too if you like. I was thinking it would be nice to have a Graphic Object that already has a nice gradient fill set on it.<br>\n<br>\nJust be careful not to delete any invisible tab characters in that file. You might be able to use a spreadsheet app to edit it.<br>\nIf it wasn't for those second and third lines, it would've displayed as a table n github, like this one does:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Tools/Toolset/resources/supporting_files/property_definitions/com.livecode.interface.classic.PulldownMenu.tsv\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... wnMenu.tsv</a><br>\n<br>\nAnd that's it! <br>\nRestart the IDE and you will have a 'new-Classic' star object in your tools palette that you can drag-drop into your stacks just like the rounded rect, oval, etc.",
+   "id": 8793,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-23T01:24:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Cool. Thanks for those instructions.<br>\nWorks perfectly.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI'll add this into OXT Lite 1.05<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3658\" class=\"postimage\" alt=\"5pointstar.gif\"></dt>\n\t\t\t\t\t\t<dd>5pointstar.gif (549.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWorks in my new inspector too without having to do anything, so that's encouraging:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3659\" class=\"postimage\" alt=\"new-props.png\"></dt>\n\t\t\t\t\t\t<dd>new-props.png (212.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8794,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-23T19:00:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Glad you like it.<br>\n<br>\nAnd yes it's just a normal Polygon-style Graphic control so there shouldn't be any compatibility issues involved.<br>\n<br>\nI was going to add a pre-made triangle shape, but there's two different ways that could be done: <br>\nAs Polygon with a three-point Points list...<br>\nOr as a 'Regular Polygon' with its polygonSides set to 3.<br>\n<br>\nThey look and behave slightly different in that a 'Regular Polygon' has an angle property you can use to easily rotate the graphic. While the 'Polygon' with a Points list allows for manually editing the points with click+drag (which I've sort of half-fixed the edit mode, it's still wonky, gets controls 'stuck' in edit mode)<br>\n<br>\nI like the plain (non control) style for the 'type'' setting, with that you 'draw' the graphic shape to your preferred size, instead of having it be a static size that you drag drop and subsequently edit.<br>\n<br>\nWorking on this divertion made me want to work more on my Points-to-SVG Paths handlers. If you pass that multiple graphics objects, the handler combines them into one big points list. But then it converts that Points list to an SVGPath string, I'll have to add an option for getting a plain old points list as the result.<br>\n<br>\nIt would also be useful to have a handler that goes in the opposite direction: SVG iconPath to Points list, but the 'Polygon' style Graphics objects can't do curved paths, only straight lines from point to point, so there would be some math involved to convert bezier curves to a bunch of straight line. I know it's doable because a long time ago there was a stack that imported SVGL, converting them to a group of many Graphic controls.<br>\n<br>\nI must admit I never really looked too much into how the Graphics and Paint Tools work in the engine. It has surprisingly good graphics capabilities built-in but the Tools palette has sentenced them to the smallest possible icons in the palette, hidden away or completely misplaced some of the Tools over the years. Misplaced like the Paint-Line tool. The opposite of showcasing these features. I'm not saying it could replace Adobe Illustrator or InkScape, but I will say that its vector-graphics capabilities are at the very least equivalent to 'Mac Draw' or similar.<br>\n<br>\nThe eyedropper tool is another missing Tool, it still works, though it falsely triggers permission request for 'screen recording' when running on newer macOS versions. You can invoke it manually from the message box. BTW, I'm not sure how he did this (yet), but the great Hermann Hoch made an eyedropper tool in his Color Picker Widget that does NOT invoke the 'screen recording' permissions request when it samples pixels anywhere on the screen.",
+   "id": 8797,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-23T21:20:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8797#p8797\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 23, 2024 9:20 pm</span></cite>\nI was going to add a pre-made triangle shape, but there's two different ways that could be done: <br>\nAs Polygon with a three-point Points list...<br>\nOr as a 'Regular Polygon' with its polygonSides set to 3.\n</div></blockquote>\nYes, I've added some more:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3660\" class=\"postimage\" alt=\"shapes.png\"></dt>\n\t\t\t\t\t\t<dd>shapes.png (38.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8797#p8797\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 23, 2024 9:20 pm</span></cite>\nthere would be some math involved to convert bezier curves to a bunch of straight line. I know it's doable because a long time ago there was a stack that imported SVGL, converting them to a group of many Graphic controls.\n</div></blockquote>\nRichmond found that if you rotate a beizer curve in the IDE, even by 1 degree, it'll make points out of it. You could rotate it clockwise 1 degree, then back anticlockwise by 1 degree and you have your points (possibly?) - just a random idea.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8797#p8797\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 23, 2024 9:20 pm</span></cite>\nthe great Hermann Hoch made an eyedropper tool in his Color Picker Widget that does NOT invoke the 'screen recording' permissions request when it samples pixels anywhere on the screen.\n</div></blockquote>\nI'd be interested to know how that works, so I can avoid the MacOS permissions dialog when getting the effective background colour of a stack. I'd perhaps instead use his method to return the colour.",
+   "id": 8799,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-23T22:52:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8799#p8799\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 23, 2024 10:52 pm</span></cite>\n<br>\nRichmond found that if you rotate a beizer curve in the IDE, even by 1 degree, it'll make points out of it. You could rotate it clockwise 1 degree, then back anticlockwise by 1 degree and you have your points (possibly?) - just a random idea.\n</div></blockquote>\nOh I wasn't concerned about getting points from the other styles of graphics controls, I know how to get that and you don't need to rotate either, just do this: <br>\nget the <strong class=\"text-strong\">effective</strong> points of graphic \"My Rounded Rectangle\"<br>\n<br>\nHowever IIRC, using that 'revRotate' does creates a custom property on the graphic control that contains a new version of the points list that has a higher decimal precision (so like 'sub-pixel' values).<br>\n\n<blockquote class=\"uncited\"><div>\n<blockquote class=\"uncited\"><div>the great Hermann Hoch made an eyedropper tool in his Color Picker Widget that does NOT invoke the 'screen recording' permissions request when it samples pixels anywhere on the screen.\n</div></blockquote>\nI'd be interested to know how that works, so I can avoid the MacOS permissions dialog when getting the effective background colour of a stack. I'd perhaps instead use his method to return the colour.\n</div></blockquote>\n\nI only just noticed this detail today, I'll look at the lcb source for his palette (that you HH!) when I get a chance later and get back to you on that. HH did some fantastic work, I certainly miss seeing his stuff. Thankfully he put much of it out as Open Source / MIT License.",
+   "id": 8800,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-24T00:27:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Richmond found that if you rotate a beizer curve in the IDE, even by 1 degree, it'll make points out of it.</div></blockquote>\n\nThat's odd, I have no memory of that.<br>\n<br>\nWhat I do remember is that if one rotates one of the preset vector shapes points 'magically' appear.<br>\n<br>\nAnd if you want to make me very happy indeed, how about the return of the rectangular graphic WITHOUT the rounded corners?",
+   "id": 8801,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-24T19:20:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8801#p8801\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 24, 2024 7:20 pm</span></cite>\nThat's odd, I have no memory of that.\n</div></blockquote>\nI'll try and find it, but it's a pain to find things here sometimes.<br>\nIt's where we were talking about rotating a graphic and the IDE converting bits to points. (You mentioned it on the other forum and caused a stir  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> , where it generated a few comments)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8801#p8801\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 24, 2024 7:20 pm</span></cite>\nWhat I do remember is that if one rotates one of the preset vector shapes points 'magically' appear.\n</div></blockquote>\nThat's about it. That's what I meant.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8801#p8801\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 24, 2024 7:20 pm</span></cite>\nAnd if you want to make me very happy indeed, how about the return of the rectangular graphic WITHOUT the rounded corners?\n</div></blockquote>\nYou mean, having a tool that isn't the square - but a simple rectangle. I thought the rectangle tool always had rounded corners, but I don't remember for definite. I'd normally either just draw a square and stretch it, or I'd set the radius to 0:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3661\" class=\"postimage\" alt=\"rect.png\"></dt>\n\t\t\t\t\t\t<dd>rect.png (60.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI could add a few more shapes easily enough (thanks Paul for the info), but I wondered about maybe having a popup menu with a whole selection of sample shapes.",
+   "id": 8802,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-25T15:44:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As far as I recall the rectangle with rounded corners came in with LC 8, and very nice too: the only problems being that:<br>\n<br>\n1. The 'plain Jane' square vanished.<br>\n<br>\n2. when a rounded rectangle has its corners set to 0, when lined up against other rectangles it can be seen there is a curve; so background coloured spots!",
+   "id": 8803,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-25T18:34:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8803#p8803\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 25, 2024 6:34 pm</span></cite>\nwhen a rounded rectangle has its corners set to 0, when lined up against other rectangles it can be seen there is a curve\n</div></blockquote>\n\nHmm, okay. I never noticed that before. The only reason I'm a bit hesitant to add a specific tool that produces a rectangle is because  it's very similar to the standard square tool. <br>\nIn as much as, you can just draw a square and drag it out to produce the desired rectangle. I wonder if that's why LC got rid of it: maybe they decided it was almost a duplication of the square tool, I don't know. <br>\n<br>\nI'd possibly add more shapes in future, so could add it in a popup or something. I was thinking about the idea of other vector shapes that people might find handy. Things they could just drop in to projects. <br>\nSomething like a few symbols people might use when building an IDE: A lightbulb (to show tips / hints), gearwheel (for settings), (as much as I might dislike them): mobile control icons such as 4 horizontal stacked lines, refresh / round chasing arrows (for indeterminate progress)... but just ideas at the moment.",
+   "id": 8804,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-25T22:32:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm working something different here, I spent some time over the (US) holiday long-weekend working on the Paint tools section (I'm going for kind-of like a 'tabbed' interface, sans tabs).<br>\n<br>\nWhen I get to Vector Graphics card, I'm planning  on having all the basic geometric shapes (square, rect, round rect, triangles, etc.) plus a few more like 'star\" and \"word-balloon(s)\", both as drag and drop objects and also as 'Tools' that user can draw with the selected shape instead of placing it. I dunno though, that may be overkill, maybe just have it be a toggle between the two 'modes'?",
+   "id": 8835,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-28T22:41:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Still chipping away at this, getting closer:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3689\" rel=\"nofollow ugc noopener\">Tools Redo 0.6.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.22 MiB) Downloaded 1808 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 8849,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-05-31T18:13:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is probably an obvious question, but is this designed to work only with your 'full-fat' OXT?<br>\nNot a problem if that's the case, as it's looking for a curve widget that I don't have in OXT lite, so throwing a script error.<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/props.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">Doing some other weird window focus stuff too</a>, but that probably my fault for trying it in non 'full-fat' OXT.",
+   "id": 8852,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-01T14:30:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I will reiterate my plea to have something later than RC3 of  OXT Heavy available for download.",
+   "id": 8853,
+   "notices": [
+    "Last edited by richmond62 on Sat Jun 01, 2024 8:12 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-01T15:10:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8853#p8853\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 01, 2024 3:10 pm</span></cite>\nI will reiterate my plea to have something later that RC3 of  OXT Heavy available for download.\n</div></blockquote>\nI would love to try out the advancements you've made Paul, since RC4, and I see that <a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/releases/download/1.963.1-OXT-RC4/OpenXTalk.1.963.1rc4.dmg\" class=\"postlink\" rel=\"nofollow ugc noopener\">the RC4 mac version</a> was the latest release.<br>\nSo, I thought I'd download the 'tools' folder from github...<br>\n<br>\nHow do I do that?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3690\" class=\"postimage\" alt=\"how.png\"></dt>\n\t\t\t\t\t\t<dd>how.png (104.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThere is no option to download it.<br>\n<br>\nSo, I looked at using <a href=\"https://download-directory.github.io\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://download-directory.github.io</a><br>\nJust to see if I could download it that way, but it gives up (too many files I expect).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3691\" class=\"postimage\" alt=\"Screenshot_2024-06-01_17-10-18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2024-06-01_17-10-18.png (88.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI was going to take the contents of that tools folder, then put them in this barebones linux folder. \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3692\" class=\"postimage\" alt=\"barebones.png\"></dt>\n\t\t\t\t\t\t<dd>barebones.png (29.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe crazy idea I had was to then be able to open the linux engine and see the latest improvements from your github code.<br>\nExcept I can't, because it won't download.<br>\n<br>\nI do not want to install github cli tools (or whatever) on this machine to do it. I just want a download link for that 'tools' directory.<br>\n<br>\nSo, I just tried<br>\n<a href=\"https://downgit.github.io/#/home?url=https:%2F%2Fgithub.com%2FOpenXTalk-org%2FOpenXtalk-IDE-DontPanicEdition%2Ftree%2FOpenXTalk-develop-1.963.1%2FIDE%20Bundle%2FContents\" class=\"postlink\" rel=\"nofollow ugc noopener\">downgit.github.io</a><br>\nbut when it gets to file 675 of 675, all I get is: <img src=\"https://downgit.github.io/res/images/processing.gif\" class=\"postimage\" alt=\"Image\"><br>\nThen eventually:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3693\" class=\"postimage\" alt=\"error.png\"></dt>\n\t\t\t\t\t\t<dd>error.png (4.99 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo the 'Tools' directory is effectively 'stuck' in github it seems. Anyone know how to download it without having to install the cli tools?<br>\n<br>\nEdit: given up expecting there to be a straightforward way to get a folder in github. Because it seems there isn't.<br>\nI would've used svn, but can't even do that as they blocked that in January this year.<br>\nSo, relented and downloading 'everything'.... not sure how long that will be or what the size is as it can't tell me:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3694\" class=\"postimage\" alt=\"Screenshot_2024-06-01_18-38-25.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2024-06-01_18-38-25.png (14.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8854,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-01T16:28:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "After about a 1.4GB download, I finally got the file from github downloaded.<br>\nThen swapped in the files, so I could make my own 'RC4.5?' version.<br>\nIt opens, and works - so I thought I'd try your new tools palette in it.<br>\n<br>\nStill no joy. So is there stuff that isn't in github that this tools palette relies on?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3695\" class=\"postimage\" alt=\"still-no-joy.png\"></dt>\n\t\t\t\t\t\t<dd>still-no-joy.png (246.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen I went fiddling about with it and <a href=\"https://www.tsites.co.uk/otherstuff/rcx-issues.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">found a few issues</a>, but again, this was probably my own fault for building a \"franken-oxt-heavy\" in the first place.<br>\n<br>\nNone of that is intended to rush you Paul, or anything. I just wanted to see if I could build <a href=\"https://www.dropbox.com/scl/fi/rlfdfd26cyd8u8sq3f0t1/openxtalk_heavy.7z?rlkey=sjlow7xjla2utpb614kkr5wi2&amp;st=c7shdefx&amp;dl=0\" class=\"postlink\" rel=\"nofollow ugc noopener\">an OXT-heavy from what's in github</a>, but doesn't seem like it's up to date at the moment.",
+   "id": 8856,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-01T17:49:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh thanks, this was very interesting actually. Its strange I don't have any problem with this stack in my build on MacOS (BigSur), I tested in LC CE 9.6.3 before upload. Now I retest, still no prob for OXT DPE, but errors out on LC CE now? I may have messed something up somewhere in an IDE file I edited? It can be tough to debug IDE files because many times they will fail silently. I'm going to have to investigate this difference further.<br>\n<br>\nAnyway that error was related to the fact that I hadn't renamed the default name of widget \"SVG Icon\" to \"curve\" for that icon yet. 'Curve\" is the little 'peanut' shaped icon (from HyperCard?), I'm going to replace that with a standard 'pen-tool' icon. This is very much work-in-progress, I just started building the 'graphics' section card. If you comment that line out it should be good.<br>\n-- EDIT --  It's supposed to go to 'Graphics' card and then highlight the 'Curve' tool icon (which is a SVG Icon widget), but I also missed a 'break' in the case/switch in the group script of the icons that changes the 'tools' card so it was going to the next case instead. I'll upload again after some more work on the graphics tab is done.<br>\n<br>\nThe video you posted is maybe a different story, I think that is all part of the issues with the Message Box constantly trying to grab focus on Linux. We've already seen this cause problems with other IDE palettes. <br>\n<br>\nThe IDE repo is sadly out dated, I'll try to fix that soon, I've been trying to clean up my messes for the past week or so... lots of little experiments lying around.",
+   "id": 8889,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-03T13:36:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Got a little bit further today, but hit up against some snags....<br>\n<br>\n1) the templateGraphic seems to reset itself after a graphic 'tool' is used, reverting back to \"rectangle\" style (I assume that is the default style' for the 'graphic tool'). This may actually be a conflict with my modified revTools stack. I thought I fixed it, but it came back! I can't seem to track it down. The issue is not present in LC CE 9.6.3 so I know that it's my bug to fix.<br>\n<br>\n2) \"Reshape polygon\" in the main IDE revMenubar and the \"Reshape polygon\" in the contexual menu popup seems to be two separate handlers, I have to toggle them both off separately to get the selectedGraphic back to a non-editMode state. So that needs fixing, but at least it graphics objects no longer get completely stuck in polygon editMode. There is a similar issue where the \"gradient\" editMode used in the Property Inspector gets stuck in edit mode.<br>\n<br>\n3) Due to the above I looked in the dictionary to see how to turn off editMode and there isn't anything in the entry to indicate the correct syntax for that. I found it in the entry on the LC Wiki site! The correct syntax is: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the editMode of graphic \"myGraphic\" to \"none\" </code></pre></div>\nImportant to note that you MUST use the quoted form of \"none\" because non-quoted 'none' is a numeric constant that is equal to 0 (zero) (which is due to 'the way 'the cursor' works).",
+   "id": 8892,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-04T19:22:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Still has some glitches but its getting better:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3753\" rel=\"nofollow ugc noopener\">Tools Redo 0.7.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.22 MiB) Downloaded 1797 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nFor super tall single column view that's taller than the height of screen 1, I think I might try using the stack scaleFactor setting to make it fit on screen. Another option perhaps to add zoom-level controls (magnifying glass +/- Icons, popup menu or something). The palette was woking well and looked fine to me at 75% and 50% scale size, maybe I should allow up to 200% scale for us old people with failing eyesight?<br>\n<br>\nI tested this stack briefly with OXT Lite 1.05 and the 'shape tools' like 'Star' didn't reset back to the default templateGraphic on Lite build which is good, I just need to track down what I messed up. One thing I noticed is the palette window reshaping process isn't quite as smooth as it is on OXT DPE (RC5) for some reason, which is really odd since they're essentially the same, same engine anyway.<br>\n<br>\nThe paint and graphics tools do not use the IDE theme icons and currently it does not use any of the previous revTools handlers. The icons for everything except 'classic' objects. are SVG Path widgets, so that the icons can be easily switched out. I've been trying to build a cohesive OXT set of all of the IDE icons (some of these are vectorized versions HyperCard icons I manually made myself). That isn't as easy as one might think because size and line weights should be close to same for all, but the nice thing with this set-up is that I can easily tweak the paths until I'm satisfied with the set. I may put some more of the previous revTools 'wiring' back in when I'm done with the Graphics tools, that way we can still add or edit edit properties of objects by editing those property files as posted about previously.",
+   "id": 8906,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-05T18:31:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8275#p8275\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 26, 2024 5:19 pm</span></cite>\nSince when was LC able to muck around with an operating system's settings?\n</div></blockquote>\n\nYou could always sort of muck around with an operating system's settings, I've used it for that many times, usually via shell() (for example: defaults write com.apple.finder \"AppleShowAllFiles\" -bool \"false\" &amp;&amp; killall Finder to show invisible files/folders). Of course you may need to be an admin privileged user to muck around with some settings.<br>\nMucking around with OS settings can be also be done more directly by using XBuilder + FFI since v9.x.<br>\n<br>\nSome more examples of using defaults write here:<br>\n<a href=\"https://macos-defaults.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://macos-defaults.com/</a>",
+   "id": 8907,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-05T20:16:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Getting a bit closer still to being a complete tools replacement. Mostly just need to re-add the 'Tool Controls' (Paint Color Selectors, Brush picker, etc.)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3776\" rel=\"nofollow ugc noopener\">Tools Redo 0.8.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.15 MiB) Downloaded 1790 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThis version includes the new-paint-image fix from OXT Lite for now, but I think I might try to change that so it only triggers new 'suitable-image' when user actually clicks while a paint tool is the current tool.<br>\n<br>\nI noticed that because this palette is a resizable window, we get this macOS native behavior for free:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3777\" class=\"postimage\" alt=\"Screen Shot 2024-06-10 at 2.04.18 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-06-10 at 2.04.18 PM.png (115.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8957,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-10T18:08:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8957#p8957\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jun 10, 2024 6:08 pm</span></cite>\nI noticed that because this palette is a resizable window, we get this macOS native behavior for free\n</div></blockquote>\n\nThat is indeed quite handy, but what of Windows and Linux? - or is your intention that OXT 'heavy' is going to be a MacOS-only-build?<br>\n(That's not a dig, even though it might read like one  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  - it's a genuine question). I wondered how we might produce the same menu in Windows or Linux?",
+   "id": 8968,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-11T16:49:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8968#p8968\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 11, 2024 4:49 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8957#p8957\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jun 10, 2024 6:08 pm</span></cite>\nI noticed that because this palette is a resizable window, we get this macOS native behavior for free\n</div></blockquote>\n\nThat is indeed quite handy, but what of Windows and Linux? - or is your intention that OXT 'heavy' is going to be a MacOS-only-build?<br>\n(That's not a dig, even though it might read like one  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  - it's a genuine question). I wondered how we might produce the same menu in Windows or Linux?\n</div></blockquote>\n\nI didn't test this on Linux or Windows but they have their own window managers and I believe most WM will react to a window's zoom button in their own standard way (whatever that may be for a particular window manager). I didn't do any scripting to enable this if that's what you're thinking. I'm not even sure it's possible to intercept and trap \"window zoom button clicked\"(whatever) message before the OS window manager handles it?<br>\n<br>\nEmscripten / web \"platform\" there is no window manager, so I'll have to script a window controller for a tools palette to run work with that. Which is why I've been thinking about making some sort of window manager library or window-controller widget.<br>\n<br>\nScripting the same behavior would be easy, just set palette's width to half of screen 1's width and then send 'DoResize' message to whatever card it's currently on and it will auto-fit to the new width.<br>\n<br>\nI spent most of this morning trying to redo the \"suitable-image\" fix. Dealing with paint tools is a real pain because the paint tools do not send normal mouse messages: mouseDown, mouseUp, etc. I had to resorted to using 'subscribe to ideMouseMove' + check if tool is a paint tool + check topStack has no images + wait until mouse is \"down\" (because 'wait until the mouseClick' doesn't work with paint tools either) and <em class=\"text-italics\">then</em> it will create the \"suitable-image\". But It's only slightly better behavior IMO, it doesn't create an image just by selecting a paint tool, you have move mouse within a stack with no images while a paint tool is in use before it will create an image.",
+   "id": 8969,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-11T19:43:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Changed some icons, added widgets for tool-options although they're not quite functional yet.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3782\" rel=\"nofollow ugc noopener\">Tools Redo 0.9.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.21 MiB) Downloaded 386 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div> Tools redo v.0.9",
+   "id": 8996,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-13T18:22:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's a benefit to doing things like rebuilding the 'Tools' or 'Property Inspector' stacks I think, and that is that it reveals what's being driven by IDE libraries and behavior scripts versus what is actually done by the Engine on it's on, without the IDE's help. And It gives a deeper understanding as to why something was scripted the <em class=\"text-italics\">way</em> that it was scripted, because we're trying to use the same engine to do the same job (but better) of managing the IDE engine and using it's functionality.<br>\n<br>\nSo... now realize the 'WHY!?!?' behind making The Graphic Shapes (Oval, RoundRect, etc.) be drag-drop placeable 'pre-fab' objects, rather than having them act as actual 'tools' that you can <em class=\"text-italics\">draw</em> shapes with. There are other things in the IDE that use 'the templateGraphic' and 'reset the templateGraphic' which cause the 'templateGraphic to reverts back to default state, which is 'Rectangle' style graphic with OS inherited foreground/backgroundColor colors, instead of being locked in to drawing our fancy custom 'Star' graphic for example.<br>\n<br>\nI'm not quite ready to give up on that idea yet...Maybe using a temporary front-script or something could be used to 'fix' this issue while a Graphic Tool is the selected... I don't want to waste too much time on this though, since the existing revTools method works well enough (just a bit more mouse-clicking for 'user').",
+   "id": 9016,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-06-15T01:09:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Just to update, I'm still working on this when I can. In fact I'm now using it as my Tools palette while I'm working on it.<br>\n<br>\nThe graphics tools are annoyingly trickier than one might imagine because the templateGraphic seems to get reset to plain-old rectangle often, or any time properties are set in an order or with values it doesn't like, then it seems to get stuck reseting after a single use of a graphic tool style until the IDE is relaunched.<br>\n<br>\nI've added 'filled' icons to match outline icons for the graphics tools so that you can draw outline/no-fill mode or fill/no-outline mode, but I think what I'm going to do is layer both icons together so they only take up a single slot in the palette. The visible layers will indicate the drawing mode, this is because there should be three options per graphic tool/shape: outline/no-fill mode, fill/no-outline mode, or outline-AND-fill mode.<br>\n<br>\nI haven't done anything for fillPattern or gradient fills, I was thinking it might be better to have fill color/stroke color/pattern/gradients in a pop-up dialog separate from the palette (the way it was in MetaCard IDE). It certainly would be easier to implement that then having layered icons.<br>\n<br>\nOnce I decide on that. I'll do a similar treatment for the pixel painting tools. The paint tools are more limited than I previously had realized. There no way to paint with a transparent 'ink' for example. Still they can be useful, specially when combined with an external image editor (of your choice).<br>\n<br>\nFor the paint tools, I've integrated the 'suitable image' fix more tightly into the ideMouseMove handler that I moved it to. The previous handlers were creating script on the fly, then saving this generated script in a custom property, then setting a flag to decide wether to run that script or not, which all seemed rather unnecessarily complicated. I got it down to two lines and no 'script local' variables or custom properties involved.<br>\n<br>\nI also updated revMenuBar so menu can open the Dictionary (the HTML/JS based one) and go to either API or GUIDES tab as expected (previously 'Guides' would only open up to the Dictionary to the API syntax tab).",
+   "id": 9870,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-25T21:47:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This is still very much a work in progress.<br>\nMore functionality and some SVG icon changes, but most importantly this his version works as a drop-in replacement for revTools, and so will try to replace 'Tools' stack in memory if you open in after the IDE is already opened (might get stuck in that loop).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4237\" rel=\"nofollow ugc noopener\">ToolsRedo0921.rev</a></dt>\n\t\t\t\t\t\t<dd>(1.68 MiB) Downloaded 348 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 9919,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-29T17:44:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Maybe I'm a simple chap (OK, OK, I'm not, I'm a pain in the arse), but is there any chance of an 'RC 5' or somesuch?",
+   "id": 9922,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-29T18:58:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is working well, although I did have to rename it \"revtools.livecodescript\" and temporarily put it where the IDE would expect it to be.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4238\" class=\"postimage\" alt=\"tools-test.png\"></dt>\n\t\t\t\t\t\t<dd>tools-test.png (161.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe only things I can't get to work is the 'btn' - third tool along (the dark grey one before the blue MacOS style button).<br>\nAlso, the paint tools don't work, as it's not creating the 'suitable paintimage', but I guess I'm missing another bit that relies on.<br>\n<br>\nAnyway, I do like the fact that I can resize your tools palette and the tools adjust the columns to suit  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 9923,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-29T19:10:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK, OJ: it's time for a sententious statement from \"that one\":<br>\n<br>\nI do hope that the OXT Lite and the OXT Heavy IDEs are 100% interoperable.<br>\n<br>\nYou have to admit, even if nothing else, that word 'interoperable' is worth quite a bit.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nOr, are they diverging?",
+   "id": 9924,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-29T19:24:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9924#p9924\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 29, 2024 7:24 pm</span></cite>\nI do hope that the OXT Lite and the OXT Heavy IDEs are 100% interoperable.<br>\nOr, are they diverging?\n</div></blockquote>\n\nThey've been diverging for a long while, and that's absolutely fine by me - I want to make that 100% clear.<br>\nPaul and myself both have our own directions we'd like to take this in.<br>\nFrom the <a href=\"https://www.openxtalk.org/OXTDownloads.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">openxtalk download page</a>:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4239\" class=\"postimage\" alt=\"divergence.png\"></dt>\n\t\t\t\t\t\t<dd>divergence.png (112.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote class=\"uncited\"><div>OXT Lite may share some IDE changes, but also may take a differ<strong class=\"text-strong\">[e]</strong>nt approach in some respects. It is being considered as bit of a test bed for changes to the IDE, <strong class=\"text-strong\">some possibly added to OXT DPE at a future time</strong>.</div></blockquote>\n(emphasis mine)<br>\n<br>\nAs has always been posted as a relevant point, I wanted to mention that anyone is welcome to take a fork of this project off in their own direction - and do what they want with it.",
+   "id": 9926,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-29T19:36:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks for testing.<br>\nYou should be able to remove revTools.livecodescript the Palettes/Tools/ folder and drop this in instead and the IDE should find it. The Tools stack filename has changed several times in the past, but as long as the internal stack name property is 'revTools' it should use it.<br>\nI just renamed the old versions .extension so that the IDE would't try to load those.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4241\" class=\"postimage\" alt=\"Screen Shot 2024-07-30 at 1.31.28 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-07-30 at 1.31.28 AM.png (21.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe button labeled \"Btn\" is just that custom classic control, I previously named it something like \"macOSstyleButton\" when initially added it, but I have since renamed it \".FillButton\" since it doesn't really match the macOS UI all that well (somewhat of a moving target).<br>\n<br>\nThere's one more classic button style I want to add (back) in, and that is the beveled rectangle button. This is the style that, along with fore/back color, can also have different color/fill for top bevel and bottom bevels.<br>\n<br>\nThe paint tools should work. Might need to select a fill/strock color before you see anything. It might be drawing in \"white\" on your non-darkmode stack window. <br>\nEDIT: just dropped this into LC 9.6.3 and that was the case: white-on-white, I guess it's not setting inheriting the brushColor/penColor from the effective foreColor/backColor. Maybe Should make that red/blue default or maybe a Prefs setting. The Paint tools definitely need more work, its a work-in-progress. It's a bit annoying that the paint and graphics tools, on the syntax/engine level, share color and lineSize properties. Probably wind up making them a card custom properties on each tool category.<br>\n<br>\n...and now the top tool-category bar is shifting size slightly compared to positioning on the two other cards, harumpf!<br>\n<br>\nThe \"suitable-image\" is now called \"new-paint-image\" and the script is in the 'ideMouseMove' handler.<br>\nI'm not sure why that wouldn't on OXT Lite. Most of the stack is self contained, there's no behavior scripts used or anything like that.",
+   "id": 9928,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-30T05:54:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "One of the problems was that I was using that initPaintColors handler (borrowed from OXT Lite) which I had white/black \"hard coded\" in a way that was fine for darkMode, but appears invisible in light mode (white on white). As I've said before, I'm always in darkMode now days.<br>\n<br>\nCurrently I'm making it so that, if no colors are already chosen, it will pick up the '<strong class=\"text-strong\">effective</strong> foreColor/backColor' from the topStack. The 'effective' form is important here for inheriting the colors, without 'effective' the return value may be empty. These inherited colors <em class=\"text-italics\">should</em> swap themselves when the system darkmode changes on macOS, but I might have to add a darkmode check on 'resumeStack' since once it's set on OpenStack it stays until set again.<br>\n<br>\nIf you option/alt-click on the color swatches (only implimented in \"Graphics\" tab so far) it sets the color to none (empty), hiliteColor of the icon to 20% transparent black, the 'opaque' to false, and/or the lineSize to 0 (no stroke) on the templateGraphic, depending on which swatch. It's actually possible to create completely 'invisible' graphics with this setup, although that's not very practical for drawing.<br>\n<br>\nI'm not sure I like this current set up having icons for drawing outline or filled shapes, there's too many options I'd like to have pre-set. I would wind up with four, five, or more separate tools for each shape (outline, fill, outline + fill, gradient fill, gradient fill + outline, then there's also 'pattern' fills too ), which seems a bit overkill and is also wasted screen real estate. It might be better to have simple check boxes in the palette, or do something like the MetaCard color(s)/patterns picker.",
+   "id": 9937,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-07-30T19:42:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've fixed up palette resizing so that it works correctly on Linux (it was resizing the groups but not always resizing the stack window). The 'Widgets' group should now update when a Widget is installed or uninstalled.<br>\n<br>\nI'll re-upload this Tools palette as soon as I can get a few other issues straightened out...<br>\n<br>\nI still can't get 'Oval' button style to behave like a normal button (but ovular), the engine's code for that style has probably not been changed since the 1990s. I'll leave it added back in as a style option in property inspector, but I'm not sure if I'll include an icon for that style in the Tools palette.<br>\n<br>\nAlso the 'default' button style is not working with Drag-Drop-to-place for some reason.<br>\nAnd, I also need to set up a Preference file property to store its size position between launches.<br>\n<br>\nI find the entire IDE UI is too large on this WXGA 1366x768 screen, which feels very constraining to me now after using 1080p or better screens for a decade or more. Changing the Linux distro's UI resolution from 96 ppi to 72px per inch I think helps a bit, but I also think it would be great to make <em class=\"text-italics\">ALL</em> of the IDE UI stacks have customizable 'scaleFactor' properties as IDE preference(s). That way you can scale the Tools palette to 80% of its normal size. This works well with resolution independent SVG Path based icons, but may not work as well with the PNG pixel based icons of the 'Classic' controls. I may replace those with SVG based ones (I already have made a set of SVG icons based on HyperCard's Tools B&amp;W icons).<br>\n<br>\nICUDK, scaleFactor is a very useful stack preference for scaling a stack for very small or very large resolution screens, but the property is not persistently saved within the stack file for some reason (bug?)  if you want your stack to display at a size other than 100% its scaleFactor must be set every time the stack file is opened. Much like the issue with custom window-shapes in a standalone on newer macOS, it does actually work, but the setting is <em class=\"text-italics\">not</em> persistent stored in the stack file.<br>\n<br>\nThe Linux input 'focus' conflict issues with IDE palettes (Tools, MessageBox, Dictionary search, etc.) has me thinking again about trying to create a sort of xTalk Window Manager, with customizable window frames (rather than the GTK provided widow frames) as a widget you drop into a stack and then it adhere's itself to the stack (using scripts that would be built into it). This could help with Linux and it is something that is very much needed for Emscripten engine (Web Bowsers don't really have any 'Window Manager').",
+   "id": 11729,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-12T03:28:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I wrestled with Window focusing on MX Linux (XFCE4) pretty much all morning.<br>\n<br>\nFor some reason on this Linux my Tools-redo palette will not let go of window keyboard focus. It's even worse when the message box is open the two windows fight it out for window focus when neither of them should be focused at all. I tried different window modes, apparently there's no concept of a 'Palette' window in Linux window managers ( 'systemWindow', the 'always on top' window style does work as expected though). I don't know if I'm going to keep using MX Linux distro, it runs well on my old laptop for most things but the IDE has problems these focus issues I didn't have in other distros, and also my track pad's cursor movements are very jittery (I'm sure that could probably be tweak somewhere).<br>\n<br>\nI think there's a much deeper IDE problem that this gets at. Watching the 'Message Watcher' window with 'ignore IDE stacks' turned off you can see that the IDE sends a lot of messages, even while there's basically nothing happening on the my 'IDE 'user' end of things. It seems to be constantly checking to see if the user is within an IDE stack window, at least while the mouse is moving, rather excessive I think.<br>\n<br>\nI'm going to have to take a good look at the 'IDE palette' behavior scripts. I've also been reading up on a bit on Linux window managers, there's some shell commands that I think could be useful for sorting out issues with various Linux window managers.",
+   "id": 11761,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-12T20:37:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11761#p11761\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 12, 2024 8:37 pm</span></cite>\nI wrestled with Window focusing on MX Linux (XFCE4) pretty much all morning.<br>\n<br>\nFor some reason on this Linux my Tools-redo palette will not let go of window keyboard focus. It's even worse when the message box is open the two windows fight it out for window focus when neither of them should be focused at all. I tried different window modes, apparently there's no concept of a 'Palette' window in Linux window managers ( 'systemWindow', the 'always on top' window style does work as expected though). I don't know if I'm going to keep using MX Linux distro, it runs well on my old laptop for most things but the IDE has problems these focus issues I didn't have in other distros, and also my track pad's cursor movements are very jittery (I'm sure that could probably be tweak somewhere).\n</div></blockquote>\nHave you tried OXT Lite on that machine running MX?<br>\nIt might be related to graphics card, display driver, compositing manager, or even whatever desktop session you are using?<br>\n<br>\nIf it helps, you are welcome to use settings from OXT Lite:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5273\" class=\"postimage\" alt=\"my-opts.png\"></dt>\n\t\t\t\t\t\t<dd>my-opts.png (40.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI don't have any issue with focus in MX, however I DID swap out XFCE for MATE and Thunar for Caja... ( <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> so I guess it's not really MX anymore)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11761#p11761\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 12, 2024 8:37 pm</span></cite>\nI think there's a much deeper IDE problem that this gets at. Watching the 'Message Watcher' window with 'ignore IDE stacks' turned off you can see that the IDE sends a lot of messages, even while there's basically nothing happening on the my 'IDE 'user' end of things. It seems to be constantly checking to see if the user is within an IDE stack window, at least while the mouse is moving, rather excessive I think.\n</div></blockquote>\n\nYes, there is - something we inherited?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5274\" class=\"postimage\" alt=\"mousemove.png\"></dt>\n\t\t\t\t\t\t<dd>mousemove.png (225.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11824,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-14T15:37:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Not inherited, I added that idemouseMove tracking as part of my alternative \"Suitable Image\" fix in the Tools Redo palette.",
+   "id": 11830,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-14T18:15:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh, okay - you've got me wondering if I can minimise the amount of back and forwards of messages in the IDE though. I assume most are generated by revIDELibrary?",
+   "id": 11831,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-14T18:18:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11830#p11830\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 14, 2024 6:15 pm</span></cite>\nNot inherited, I added that idemouseMove tracking as part of my alternative \"Suitable Image\" fix in the Tools Redo palette.\n</div></blockquote>\n\nBut that's not the only thing doing that sort of excessive checking, and OXT Lite 1.08 does it too. Athough I have <em class=\"text-italics\">less</em> focus issues with Lite. I think the GNOME stuff is going to work better. The Linux build based around running Ubuntu (14 or 16) I'm sure.",
+   "id": 11832,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-14T18:22:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just a thought - for linux window focussing problems, the issue really comes to light if you have a new stack open, the tools palette, the message box, then a stack inspector (not an object or card inspector).<br>\nThat's the ultimate combination - if you can open all that, without your CPU usage spiking - then you've nailed the issue.<br>\n<br>\nCheck my frontscripts library, as that's where I'm putting fixes depending on the linux distro type:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5277\" class=\"postimage\" alt=\"conditional-distro.png\"></dt>\n\t\t\t\t\t\t<dd>conditional-distro.png (31.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIt essentially removes specified window types [style] from known IDE stacks that have focus issues. Of course, this is only temporary / transient and doesn't even come into play under MacOS or Windows.<br>\n<br>\nHowever, I know - it needs fixing in-engine rather than dodging the issue here. But, that's outside my scope (&amp; probably ability) at present.<br>\n<br>\nEdit: I've gone off-topic, so might move this post (somewhere?)",
+   "id": 11837,
+   "notices": [],
+   "subject": "Re: A controller thread...",
+   "time": "2024-11-14T20:56:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11837#p11837\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 14, 2024 8:56 pm</span></cite>\nCheck my frontscripts library, as that's where I'm putting fixes depending on the linux distro type:<br>\nconditional-distro.png\n</div></blockquote>\n\nI see your front script checks environmental variables ($DESKTOP_SESSION_WM &amp; $DESKTOP_SESSION) for Window Manger info, that's probably a lot quicker than getting it from a command line tool via shell(), which is what I've done.<br>\n<br>\nI've been thinking either wmctrl &amp; xdotool could be helpful in taking control of window focusing problems, and could also help in manipulating other external windows (like mplayer for example) although I'm not sure how ubiquitously they are preinstalled on Linux distros:<br>\n<a href=\"https://manpages.ubuntu.com/manpages/trusty/man1/xdotool.1.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://manpages.ubuntu.com/manpages/tr ... ool.1.html</a><br>\n<a href=\"https://man.freebsd.org/cgi/man.cgi?query=xdotool&amp;apropos=0&amp;sektion=1&amp;manpath=FreeBSD+8.1-RELEASE+and+Ports&amp;format=html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://man.freebsd.org/cgi/man.cgi?que ... ormat=html</a><br>\n<a href=\"https://linux.die.net/man/1/wmctrl\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://linux.die.net/man/1/wmctrl</a><br>\n<br>\nYou're right that this is drifting off topic for this thread.<br>\n<br>\nI just revived a Dictionary thread where I've written about it a little bit about the revDictionary specific (but probably related in part) focus issue. <a href=\"https://openxtalk.org/forum/viewtopic.php?t=1048\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?t=1048</a><br>\n<br>\nI've started to build a \"Linux Tools\" library, I'll post about it later, which was prompted by looking into these window management related problems. Besides getting a window list, it also gets info like the Theme Name, Preferred Dark/Light mode, Kernel, CPU, etc. I want to expand it to include anything that might be helpful for running on various Linux.",
+   "id": 11841,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-15T00:36:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "OXT Lite 1.09 will contain a lot of window focus fixes, because I've been looking at that a lot recently.<br>\nNamely - something that overclockedmind first drew my attention to.<br>\nIf you click the desktop (or switch to any other program) away from the IDE, the IDE's palettes will stay put, probably overlapping the program you just switched into.<br>\n<br>\nBecause the IDE on linux (the engine) has no concept of certain window types, so I'd found it most compatible to set these to modeless (without any mode) -- so the OS can handle them. I suppose this is using inheritance in a way.<br>\n<br>\nIn the dictionary, it says \"On Mac OS systems, the systemWindow property has no effect.\" -- it seems that Windows is the only platform where all window modes are currently supported.<br>\n<br>\nThe short version of this, is that I've added to the fIDEWindows(\"hide\"|\"show\") function in the revMenubar in OXT Lite.<br>\nI'll give a demo when I've tested this on a few more distros and happy. It now properly deals with hiding and showing all the IDE windows when switching in and out of the application. This function only comes into play in Linux (and in a very small way in MacOS). Under Windows, the function isn't active. (but I could <em class=\"text-italics\">probably</em> make it do it there too) -- <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11868#p11868\" class=\"postlink\" rel=\"nofollow ugc noopener\">see further down</a>.<br>\n<br>\nYou can also turn this off in preferences &gt; compatibility (I renamed the checkbox to be a better description):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5279\" class=\"postimage\" alt=\"amended.png\"></dt>\n\t\t\t\t\t\t<dd>amended.png (19.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(I actually had this working too well, and realised if I hide the revmenubar - wd with horizontal icons on, you have no way of regaining focus to the IDE in linux (nothing to click on if you didn't have a stack open!) -- so I've left that visible. This can be tucked behind other programs in any case.<br>\n<br>\nDemo vids to follow later upon more testing  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 11848,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-15T11:59:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As promised, here's some demo vids.<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/focus-linux.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">Firstly in linux</a>, showing the option turned off and on - when you switch away from the IDE and when you switch into it again (or bring it to the front).<br>\n<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/whatdoes-mac.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">Next in MacOS</a>, showing how IDE windows hide and show properly (they should no longer obscure other applications when the IDE isn't the topmost app). (although that was quite rare on the mac... I'm trying to find the post where that was mentioned).<br>\n<br>\nIf this is a good idea (hiding IDE palettes when the IDE isn't the frontmost app), then I'll work out how to do it for Windows. The only reason I haven't done this for Windows is because there are no issues with IDE Window overlap (at least in Windows 10 - don't know about Windows 11). The IDE's menus stay grouped (so if you open something like notepad, notepad becomes the foreground program without the inspector or tools palette overlapping it).",
+   "id": 11868,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-15T18:22:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>If you click the desktop (or switch to any other program) away from the IDE, the IDE's palettes will stay put, probably overlapping the program you just switched into.</div></blockquote>\n\nNeither on MacOS 12 not MacOS 15 with me.<br>\n<br>\nBUT:<br>\n<br>\nIf I have, for instance, some program open whose window takes up 90% of the monitor, if I switch back into OXT Lite, while the MenuBar and the Tools palette come to the front, any other windows (e.g. a stack window) stay obscured by the other program.",
+   "id": 11877,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-16T08:15:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's a good point.<br>\nHave just checked that and you were right - the IDE's palettes were coming to the front now, but the user's stack (the topstack) was staying underneath the other program (firefox in this case).<br>\nI've just corrected that so now that comes to the front too. (<a href=\"https://www.tsites.co.uk/otherstuff/switching-demo-2.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo video</a>)<br>\n<br>\nI have added an icon on the revMenubar - so between the \"script\" and \"message box\", there's a new toolbox icon to toggle the \"tools\" (revTools) palette.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5300\" class=\"postimage\" alt=\"with-toolbox.png\"></dt>\n\t\t\t\t\t\t<dd>with-toolbox.png (10.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5301\" class=\"postimage\" alt=\"with-toolbox-light.png\"></dt>\n\t\t\t\t\t\t<dd>with-toolbox-light.png (19.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11880,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-16T09:35:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>you were right</div></blockquote>\n\nOccasionally I am.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nThat is marvellous that you have sorted that out.<br>\n<br>\n1.09 presumably?",
+   "id": 11882,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-16T09:57:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11882#p11882\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 16, 2024 9:57 am</span></cite>\nOccasionally I am.\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nYes, in 1.09 as I think there's a lot coming together that should be bundled into a new release. I just want to test a bit more on as many platforms as I can, just to make sure I'm happy with it.",
+   "id": 11883,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-16T11:01:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That toolbox icon is super.",
+   "id": 11884,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-16T11:46:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just ensuring that if the user had chosen to hide palettes when editing scripts, that this setting didn't interfere with the palettes hiding and showing upon suspend and restore.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5311\" class=\"postimage\" alt=\"noconflicts.png\"></dt>\n\t\t\t\t\t\t<dd>noconflicts.png (223.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11890,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-17T08:05:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Very glad to see you working on the window focusing issues on Linux.<br>\nAre you using the engine property raiseWindows or raisePalettes?<br>\nSet the raiseWindows to true<br>\n\n<blockquote class=\"uncited\"><div>Description<br>\nWhen the raiseWindows is set to true, xTalk's windows move as one layer, this means it will not be possible for another application to become interleaved with xTalk's windows, as is possible if the property is set to false.\n</div></blockquote>\n\nSet the raisePalettes to true\n<blockquote class=\"uncited\"><div>\nUse the raisePalettes property to control interleaving of palettes with other windows.<br>\n<br>\nIf the raisePalettes property is true, palettes float in their own layer above standard windows. In other words, all palettes are always in front of editable windows and modeless dialog boxes if this property is set to true.<br>\n<br>\nIf it is set to false, palette windows can be interleaved with standard windows.<br>\nImportant: Setting this property to true may result in window flashing on Unix systems.</div></blockquote>\n\nthere's some other window related syntax in the engine that I've never notice these before:\n<blockquote class=\"uncited\"><div>set the windowBoundingRect to left, top, right, bottom<br>\nsummarySpecifies the rectangle in which windows may open and zoom or maximize.</div></blockquote>\n\n<blockquote class=\"uncited\"><div>set the windowManagerPlace to {true | false}<br>\nSpecifies whether a Unix window manager can automatically place a stack's window when the stack is opened.</div></blockquote>",
+   "id": 12182,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-27T00:43:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12182#p12182\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 27, 2024 12:43 am</span></cite>\nVery glad to see you working on the window focusing issues on Linux.<br>\nAre you using the engine property raiseWindows or raisePalettes?<br>\nSet the raiseWindows to true<br>\nSet the raisePalettes to true\n</div></blockquote>\nHow did I miss those!! I never knew either of those existed.<br>\nThat's a great find. I've added prefs for them and added them to the IDE. Seem to make a noticeable difference (in a good way).<br>\nEverything added as options though, as what might work for me does not work for everybody:<br>\n<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=5456\" class=\"postimage\" alt=\"Image\"><br>\n\n<blockquote class=\"uncited\"><div>\nUse the raisePalettes property to control interleaving of palettes with other windows.<br>\n<br>\nIf the raisePalettes property is true, palettes float in their own layer above standard windows. In other words, all palettes are always in front of editable windows and modeless dialog boxes if this property is set to true.<br>\nIf it is set to false, palette windows can be interleaved with standard windows.<br>\nImportant: Setting this property to true may result in window flashing on <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Unix</span></em></strong> systems.</div></blockquote>\n<blockquote class=\"uncited\"><div>\nset the windowManagerPlace to {true | false}<br>\nSpecifies whether a <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Unix</span></em></strong> window manager can automatically place a stack's window when the stack is opened.\n</div></blockquote>\nEmphasis mine on both of these. I wish they would stop using UNIX as a transposable term for LINUX. They are not the same, but time and time again, the IDE and dictionary is full of erroneous mentions of <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">UNIX</span></em></strong>. (If they mean Unix-like file system, that's different), but I'm not sure the people writing the documentation fully understood it.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <br>\n<br>\nCan we go through the dictionary (your SQL one) and replace all instances of \"<strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Unix</span></em></strong>\" with \"<strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Linux</span></em></strong>\" please. <br>\nI can do the text based one with a built in function which can modify all the entries in a single click. I expect you can do the same by editing an SQL entry too (possibly)?<br>\n<br>\nSpeaking of which, just found this in the dictionary.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5459\" class=\"postimage\" alt=\"geekage-huh.png\"></dt>\n\t\t\t\t\t\t<dd>geekage-huh.png (36.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFor the purposes of documentation, it's important to get it right. It's not about \"geekage\", it's about facts. You wouldn't say \"MacOS is a version of BSD Unix, but for the purposes of this documentation, we refer to MacOS as BSD Unix\"<br>\n<br>\nThe IDE just keeps on giving.   Geekage  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">",
+   "id": 12200,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-27T12:58:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12200#p12200\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 27, 2024 12:58 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12182#p12182\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 27, 2024 12:43 am</span></cite>\nVery glad to see you working on the window focusing issues on Linux.<br>\nAre you using the engine property raiseWindows or raisePalettes?<br>\nSet the raiseWindows to true<br>\nSet the raisePalettes to true\n</div></blockquote>\nHow did I miss those!! I never knew either of those existed.<br>\nThat's a great find. I've added prefs for them and added them to the IDE. Seem to make a noticeable difference (in a good way).<br>\nEverything added as options though, as what might work for me does not work for everybody:\n</div></blockquote>\nI'm glad if it helps, there's a lot of syntax to the engine, some since 1.0 (early 1990s?). <br>\nI forget about a lot of it and I still occasionally find items that I never realized were in there too.<br>\n\n<blockquote class=\"uncited\"><div>\nI wish they would stop using UNIX as a transposable term for LINUX. They are not the same, but time and time again, the IDE and dictionary is full of erroneous mentions of <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">UNIX</span></em></strong>. (If they mean Unix-like file system, that's different), but I'm not sure the people writing the documentation fully understood it.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <br>\n<br>\nCan we go through the dictionary (your SQL one) and replace all instances of \"<strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Unix</span></em></strong>\" with \"<strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">Linux</span></em></strong>\" please. <br>\nI can do the text based one with a built in function which can modify all the entries in a single click. I expect you can do the same by editing an SQL entry too (possibly)?\n</div></blockquote>\n\nYes that annoys me too, but I think it's somewhat understandable when looked at from a historical perspective. This Engine started out <em class=\"text-italics\">only</em> available for UNIX based systems, I'm not even sure if there was any Linux kernel (vers 0.1 was Sept. 1991) at all when the first version of these docs were written? But the docs should've at least been updated when they dropped support for running on any actual UNIXes. As you've said Linux is 'Unix-like' (and much of their FOSS ecosystems tends to be shared), but Linux is NOT UNIX.<br>\n<br>\nI do sometimes wonder how much trouble would it be to get the Engine to compile and run on BSD again (FreeBSD specifically).<br>\n<br>\nI think the docs should definitely be update for clarifying these references. The thing is there actually are some entries that are so old that <em class=\"text-italics\">they do only apply to UNIX systems</em> that MetaCard once ran on exclusively. I'm thinking of things like entries about 'EPS controls' (which strangely are still part of the engine but no longer function properly without Display Postscript rendering back end) glossary terms like 'Display Postscript'. (OT xTalk trivia: the MC 'engine' was once available as an embeddable shared library for UNIX).<br>\n<br>\nSimilarly there are entries about 'Macintosh' that are so old they are actually referring to Macintosh Classic, NOT macOS 10+ or 'Mac OS X' as the docs sometimes specify, a moniker that is also now outdated. I'm sure it must be confusing to people born in <em class=\"text-italics\">this</em> century.<br>\n<br>\nI used to keep a To-Do list of IDE things that I wanted to add, fix, or improve, and there was always specific doc entries on that list. There should be a 'community to-do' list thread I think.",
+   "id": 12215,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T01:05:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So:<br>\n<br>\n1. All entries for 'UNIX' should be changed to either 'Linux' or 'GNU-Linux'.<br>\n<br>\n2. All entries for 'MacOSX' should be changed to 'Macintosh'.<br>\n<br>\nThat might be problematic because of the 'guff' that DOES refer to UNIX, and the 'guff' that refers to MacOS 8 &amp; 9.<br>\n<br>\nSo, the 'joys' of automation aside: it does look as though someone will have to through all the UNIX and even Macintosh entries manually, first, to isolate the ones that 'DO' from the ones that 'DONT'.",
+   "id": 12217,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T07:30:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Arriving at work (and hoping that the main bit of my illness is behind me), and cracking open the 'thing' I came here:<br>\n<br>\nContents/Tools/Documentation  and then things really started to confuse me.<br>\n<br>\nContents/Tools/Documentation/html_viewer/resources/data/ . . . looks interesting<br>\n<br>\nContents/Tools/Documentation/html_viewer/resources/data/api/api.sqlite . . .<br>\n<br>\n<a href=\"https://sqlitebrowser.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sqlitebrowser.org/</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5465\" class=\"postimage\" alt=\"SShot 2024-11-28 at 10.08.17.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-11-28 at 10.08.17.png (245.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNot much good . . .<br>\n<br>\nSo I am obviously looking in the wrong place . . .<br>\n<br>\nTANGENTIALLY:<br>\n<br>\nContents/Tools/Documentation/linked_files/animationEngine6.zip  looks really fascinating . . .<br>\n<br>\nSo why is it tucked away there in a ZIP format?<br>\n\n<blockquote class=\"uncited\"><div>(your SQL one)</div></blockquote>  ???<br>\n\n<blockquote class=\"uncited\"><div>the text based one</div></blockquote> ???<br>\n<br>\nTalking about 'The Road to Hell'.<br>\n<br>\nI am, possibly, naively, looking for either a unified file or a folder of files, that I can work my way through: and probably manually at first to weed out the \"ethnic minorities\" hiding in the woodpile, before doing a universal search-and-replace . . .",
+   "id": 12218,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T08:03:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Text based dictionaries:<br>\nYou'll find them in:<br>\n<strong class=\"text-strong\"><em class=\"text-italics\">[path to your oxt lite install folder]</em></strong>/Documentation/html_viewer/resources/data/api/exports/xtalk/resaved<br>\n<br>\nYou can modify these as you see fit in your preferred text editor, then click the relevant entry in my text-based dictionary and it'll load afresh.<br>\n<br>\nAs far as editing the sql database one, well... that's yet another reason I made my text-based dictionary.",
+   "id": 12220,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T10:26:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I do intend to go through all the posts at some point. It'll take a solid week, because there's so much stuff that just isn't relevant (to anything xTalk - or even computer related - for that matter). All that is time where I could have spent it working on the IDE or fixing something, but instead I have to take time going through removing inane postings. (and now this one too). But yes, it's something I need to do.",
+   "id": 12235,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T21:32:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Coming back 'on topic', I want to revisit <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8615#p8615\" class=\"postlink\" rel=\"nofollow ugc noopener\">this</a>.<br>\nI got sidetracked with other tools issues back then, so the edit never made it into OpenXTalk Lite v1.05 like I had planned.<br>\nShort version, would anyone still like to be able to drag the floating palettes to the sides of the screen, so that they 'dock' to the edges - in a MacOS 9 kind of way.<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=3561\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nA long while ago, I made a '<a href=\"https://mega.nz/folder/xLdzEI4S#onJmswLFWyhdmKJxad5dDA\" class=\"postlink\" rel=\"nofollow ugc noopener\">Tabinator</a>' stack to do that, so I'd like to implement this (as a preference by the way, something you can configure in the prefs but isn't on as default).<br>\n<br>\nIf the answer to that is a resounding \"no\", then <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12209#p12209\" class=\"postlink\" rel=\"nofollow ugc noopener\">I'll go do this instead</a>.",
+   "id": 12240,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-28T23:39:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "From my point of view, as all my development machines have a minimum of 2 large VDUs connected to them I see no need of this.<br>\n<br>\nBUT, for instance, on my school machines with a MAX 1024 × 720 resolution, for teaching purposes it might be a good thing.<br>\n<br>\nAs the vast majority of people who read stuff here on this forum do not seem actively involved taking serious soundings (i.e. not just my opinion) may prove difficult.<br>\n<br>\nHaving made your Tabinator stack, are you 'just' going to make it an integral part of the IDE?",
+   "id": 12245,
+   "notices": [
+    "Last edited by richmond62 on Fri Nov 29, 2024 6:28 am, edited 1 time in total."
+   ],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T06:26:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Tangentially, I would (again) request the capability of users to edit their posts 'for ever'.",
+   "id": 12246,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T06:27:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Something that is a very great pity is that if I type 'UNIX' into the Dictionary search (and variant of the Dictionary) it does NOT bring up ALL the texts that contain UNIX: only functions that contain UNIX within their names.<br>\n<br>\nI assume this (FIND &amp; REPLACE):<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5468\" class=\"postimage\" alt=\"SShot 2024-11-29 at 10.09.47.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-11-29 at 10.09.47.png (268.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nis not working because the stack does not contain those texts, only loads them from external text files.",
+   "id": 12248,
+   "notices": [
+    "Last edited by richmond62 on Fri Nov 29, 2024 10:52 am, edited 1 time in total."
+   ],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T08:11:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12248#p12248\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 29, 2024 8:11 am</span></cite>\nI assume this (FIND &amp; REPLACE) is not working because the stack does not contain those texts, only loads them from external text files.\n</div></blockquote>\nThat's correct. The same as the \"Quick Dictionary\" in that regard. Data pulled in from SQL or text isn't searchable until it's read in. However, I could build a function into the search field to say \"Search within the description (slower)\":<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5469\" class=\"postimage\" alt=\"quick-mockup.png\"></dt>\n\t\t\t\t\t\t<dd>quick-mockup.png (30.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12249,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T10:39:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12245#p12245\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 29, 2024 6:26 am</span></cite>\nFrom my point of view, as all my development machines have a minimum of 2 large VDUs connected to them I see no need of this. [<strong class=\"text-strong\"><em class=\"text-italics\">window tabs</em></strong>]<br>\nHaving made your Tabinator stack, are you 'just' going to make it an integral part of the IDE?\n</div></blockquote>\n\nThat was what I was thinking. It \"should\" be a matter of building a tabify manager so if the preference to 'Tabify' is turned on, and the user drags a palette to say... 10px of the edge of the screen, then it'll tabify the window depending on the edge of the screen it's docked to. (Perhaps without the line showing how long the palette originally was, thinking about it). That was going to be the plan.<br>\n<br>\nThat way you can have as many tabbed palettes as you like, which you click on to restore them. In fact, would be <em class=\"text-italics\">just</em> a matter of making a tabmanager.oxtstack - doesn't necessarily need any other palettes to be modded.<br>\n<br>\nIt's to help people who don't have monitors with 1920x768 display resolutions or better.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12246#p12246\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 29, 2024 6:27 am</span></cite>\nTangentially, I would (again) request the capability of users to edit their posts 'for ever'.\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5471\" class=\"postimage\" alt=\"tangentially.png\"></dt>\n\t\t\t\t\t\t<dd>tangentially.png (9.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIn a directional manner doesn't make much sense, so you mean \"in passing\" I assume?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nYes, I'm sure this is a setting in the forum (somewhere), but then you could get the situation where someone says \"I never said/wrote that\", when they did. But having a longer edit time might be a good idea. There's things this forum does (like logging you out when posting, needing you to double-submit at times, just to get the post to go through). I did notice there was an update for phpBB so that might clear up a few bits? not sure.<br>\n<br>\nDid you like the idea of the \"Search in description\" option in the dictionary, or not? Would you rather a checkbox next to the search field that toggles that instead?",
+   "id": 12254,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T12:22:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No, I didn't, but only because I have been running round the town since then (accountant, bank, tax office, hygiene inspectorate, town all, and on and on), it being the end of November and what-have-you.<br>\n<br>\nTheoretically I have about 60% of tomorrow free . . .<br>\n<br>\n'Tangential' remarks mean ones that are at least partly off-topic. In Cognitive Linguistics this is called Metaphorical Extension.<br>\n<br>\nIt is a major driving force in language development.<br>\n\n<blockquote class=\"uncited\"><div>In a directional manner doesn't make much sense</div></blockquote>\n\nonly if you are stuck in what Piaget calls the 'concrete' thinking stage of mental development.<br>\n<br>\nJean Piaget argued that children develop abstract reasoning skills as part of their last stage of development, known as the formal operational stage. This stage occurs between the ages of 11 and 16.<br>\n<br>\nOne of the reasons why a box of wooden bricks helps teach pre-teens computer programming.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5472\" class=\"postimage\" alt=\"brix.jpg\"></dt>\n\t\t\t\t\t\t<dd>brix.jpg (9.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMy favourite weapon of choice.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12255,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T12:45:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, thanks for the clarification. I just wondered why the repeated use of tangentially throughout your posts. Thought I was missing some kind of joke or reference to an earlier post is all. <br>\n<br>\nWell, I'll continue on the 'collab-mode' side of things with Paul in that case.",
+   "id": 12256,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T13:19:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I will try to pin down all the documents in the Dictionary 'resaved' that mention UNIX, and any that refer to Macintosh in an odd way.<br>\n<br>\nI will then correct those I understand.<br>\n<br>\nThose I have questions about I shall post here.",
+   "id": 12260,
+   "notices": [],
+   "subject": "Re: Rebuilding The Tools Palette",
+   "time": "2024-11-29T16:57:32+00:00"
+  }
+ ],
+ "title": "Rebuilding The Tools Palette"
+}

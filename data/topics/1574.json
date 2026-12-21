@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1574,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I have been having a search for widgets or specifically community widgets.  They seem quite hard to find and a post by the late Hermann Hoch back in 2020 suggests that perhaps Livecode Builder has been left to languish :<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=93&amp;t=28020&amp;start=45\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 0&amp;start=45</a>\n<blockquote class=\"uncited\"><div>Post by [-hh] » Thu Mar 12, 2020 9:35 pm<br>\n<br>\nI am deeply disappointed. I reported several bugs and feature requests related to LCB since 2016.<br>\n<br>\nNow I decided moreover, based on recent answers of the CTO, to stop any bug reporting (or requesting enhancements).<br>\nThat is: I don't think it makes any sense to do bug reporting (or requesting enhancements) because there is no interest in a further development of LCB (also not in further development of HTML5, also not in further development of LCS. The latter except removing the bugs that were introduced with 9.5).<br>\n<br>\nSo it doesn't make sense to list any of these bugs/requests here. Nevertheless thanks for your interest.</div></blockquote>\n\nThe only time I have used LCB is to create a library which does not have any graphical interface.  <br>\n<br>\nToday I had a look for some documentation on widget creation but failed to find very much.  For example I looked at a tutorial which talked of returning a \"paint\" what?  Other commands indicate that a \"canvas\" has or does a paint but further explanation seems thin on the ground.  My understanding is that one advantage is that widgets run in their own thread.  However, I have also read that they are no faster than script.  I guess this is because at some point the widget/library has to communicate with the script.<br>\n<br>\nLooking at my licensed copies of LC 9 and LC 10 I can see that a number of commercial widgets are no longer working.  They seem to have failed because a common library extension will not load.  I was was struck that I have been here in the past when I took over the maintenance of a MSAccess database that used a number of after market add-ons.  Time had passed and the OS had been updated rendering these add-ons non functioning.  It was rather a mess.<br>\n<br>\nI an inclined to give widgets a pass and accept the limitations of \"custom controls\"  but thought I would canvas your thoughts on the matter.<br>\n<br>\nBest wishes<br>\nSimon",
+   "id": 16417,
+   "notices": [],
+   "subject": "Widgets v Custom controls",
+   "time": "2025-10-13T16:06:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Did you search here? Or just 'over there''?<br>\nI've made some efforts here to do a walk through and try to better explain how to do things with LCB / Canvas Drawn Widgets<br>\nI also have links in the download area for bunches of LCB stuff I've done, there's some work from others on GitHub.<br>\n<br>\nIn XCB Canvas terms a 'Paint' Is set of Paint properties, a ARGB (with alpha) fill color (or image pattern), but RGB in canvas they're float numbers not 0-255 like in LCS so. RGB black is still a structure like 0,0,0 but white would be 1.0,1.0,1.0,1.0 instead of 255,255,255. That makes sense to go that when when modern displays can have 'HDR', much higher color fidelity these days (16bits per color channel traditional of 8bits).",
+   "id": 16421,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T00:17:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "My thoughts... I personally like XBuilder and Widgets, I might be one of the few people who ever did.<br>\n<br>\nBut there is certainly a lot you can do with grouped-together 'classic' controls as custom pseudo-objects using Syntax like 'the mouseControl' and 'me' and 'my' with custom props. I have a few grouped-controls saved in my 'Objects' library, that I might occasionally use (like 'HH's rotary 'knob' made from 'graphic' object).<br>\n<br>\nThere's a few things I would say that Widgets / Skia Canvas drawing is faster than doing similar with 'graphic' objects or other classic controls. For one thing, if you something like a grid made from many (1000s) or objects as I have, that sort thing will choke the engine, but if you created the same as a canvas drawn widget, it can handle drawing all of those 'objects' no problem, smoother and even with sub-pixel accuracy, smaller or larger scale, all the path drawing stiff is resolution independent, and can be antialiased on rendering, also you get real curved path drawing capabilities. XBuilder canvas is very similar to Javascript HTML5 Canvas drawing ( it wraps the same libSkia used by major web browser engine).<br>\n<br>\nThe other thing XBuilder that's useful is the Foreign Function Interface stuff, which is sort of a replacement for the old 'Externals' SDK.",
+   "id": 16422,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T00:48:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>My understanding is that one advantage is that widgets run in their own thread. However, I have also read that they are no faster than script. I guess this is because at some point the widget/library has to communicate with the script.</div></blockquote>\nWidgets run in a 'UI' thread, same that renders the stack/card, The script interpreter runs separate in main thread. <br>\nWith XBuilder with Foreign Function Interface a foreign library might create some additional threads to do its work, libFluidSynth in LCB wrapper does that for example. It's possible to run sub processes from LCB (you can also from regular script with shell/open process). You can also use the regular LCS script interpreter from LCB.<br>\n<br>\nAnother advantage is a Canvas drawn widget <em class=\"text-italics\">should</em> look identical on every platform (even the web), that is it, they won't change it's style or become 'incompatible' with future versions of the OS UI toolkit (like 'dark Mode' for example) theme. Although they can still be set up to inherit colors just like classic controls, so they can be set up in a way that's supports dark OS themes.<br>\n<br>\nWhat limitations of which classic controls have you run into?<br>\n<br>\nI did put in some work on creating a widget replacement set for all classic controls. I like the idea of not having to re arrange controls for different platforms. On Linux 'classic' sliders tend to look much different than on macOS for example. in fact on Linux I'd say that 'classic' slider scrollbar controls are kind of broken, depending on the users GNOME/GTK theme selections.",
+   "id": 16423,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T01:02:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's some of what I did as far as a walk-through for building a widget:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1168\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=1168&amp;sid=14f1cddb9a62a2 ... c7989b7cdb</a>",
+   "id": 16424,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T02:14:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "HI Paul,<br>\n<br>\nMany thanks for your comprehensive answers.  I will have a close look at your tutorial and see what I manage to design.  One issue that I found with this forum is that when I searched for \"widgets\" or \"extensions\" the words were rejected from the searches for being to common with the result that I found nothing.  <br>\n<br>\nMid way through your course you ask for someone to basically take the course and report back.  Did this ever happen?  Either way I shall make notes and with your permission would like to publish the course and my results on my own website.  My thinking is that the wider coverage that OpenXtalk gets the better.<br>\n<br>\nGetting back to the question of widgets versus custom controls.  While custom controls can be a little clumsy in use their code is available to modify whereas widgets require more steps to edit or repair.  As I said above wven Livecode Ltd have issues keeping their commercial widgets working with the latest versions of Livecode.<br>\n<br>\nThese days my programming needs are purely for my own entertainment i.e. its a hobby.  Ignoring other languages for the time being OpenXtalk seems <em class=\"text-italics\">almost</em> ideal.  My present plan to overcome the lack of an ARM version is to hold my OS back to a version that includes Rosseta2.  I can do this for as long as Apple support the OS with security patches.  <br>\n<br>\nA backup plan is to use my Intel based 2013 Lap book pro to write code and use a precompiled Arm Launcher application, described by Neville elsewhere on this forum, to run the stacks.  One downside is that any widgets that are used have to be included in the Launcher application which gives the advantage to custom controls given that their code will be entirely in Xtalk script.<br>\n<br>\nI should state that I am hopeful the you experts will manage to compile the Arm engine : it seems to me that its a challenge that niggles and one that Tom keeps coming back to. So I'm keeping my fingers crossed.<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 16425,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T07:41:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I really want to get the arm engine compiled for MacOS - and I'm currently waiting for halloween (when my birthday rolls around) and *hoping* for an ARM mac mini.... anyway, I'm working on it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nTo add to the conversation around Widgets, Paul also put together lots of information on this which you can find in OXT Lite. It's in the \"Help\" menu &gt; Lessons<br>\n(\"Intro to eXTension Builder Widgets\" and \"Make a widget, part 2/3/4\"",
+   "id": 16426,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T07:58:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16426#p16426\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 7:58 am</span></cite>\nYes, I really want to get the arm engine compiled for MacOS - and I'm currently waiting for halloween (when my birthday rolls around) and *hoping* for an ARM mac mini.... anyway, I'm working on it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nTo add to the conversation around Widgets, Paul also put together lots of information on this which you can find in OXT Lite. It's in the \"Help\" menu &gt; Lessons<br>\n(\"Intro to eXTension Builder Widgets\" and \"Make a widget, part 2/3/4\"\n</div></blockquote>\n\nLet me know if there is anything I can do to help : unfortunately I have no knowledge of C or C++ and very limited knowledge of ObjectiveC.<br>\n<br>\nI have just discovered Paul's info in OXTlite - given that I spent quite sometime searching the internet yesterday you may rest assured I gave myself a slap on the forehead - Doh!<br>\n<br>\nSimon",
+   "id": 16428,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T08:32:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Personally I feel that LCB is a half-cock job that was never really finished.<br>\n<br>\nI also recall some stuff about how, in LC 10, there would be ways to build wdgets using LiveCode \"pure-and-simple\": although, like so many things that have been promised that has not, as far as I can tell, come to pass.",
+   "id": 16429,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T08:59:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oh, and . . .<br>\n<br>\n<a href=\"https://gist.github.com/matthewmaier/a803283ffa46a28e27fd\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://gist.github.com/matthewmaier/a8 ... 46a28e27fd</a><br>\n<br>\nWrite a Widget in 8 Steps<br>\n<br>\nThis, obviously, is something that has to be circumvented:<br>\n\n<blockquote class=\"uncited\"><div>It looks like when you declare a widget you need to name it based on your Livecode developer ID. Don't have a Livecode developer ID? Well then you need to go to Livecode's website and create an account. When/if you have an account, log in and register as a developer by getting an ID.</div></blockquote>\n\n<a href=\"https://youtu.be/iZNbPvXAf2c\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/iZNbPvXAf2c</a>",
+   "id": 16430,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T08:59:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16430#p16430\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 8:59 am</span></cite>\n<blockquote class=\"uncited\"><div>When/<strong class=\"text-strong\">if</strong> you have an account</div></blockquote>\n</div></blockquote>\n\nThat part stands out at me. Emphasis mine. Do we know if they even still provide this?",
+   "id": 16432,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T09:25:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "3 minutes in GIMP:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7753\" class=\"postimage\" alt=\"BevelB.png\"></dt>\n\t\t\t\t\t\t<dd>BevelB.png (1.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 16435,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T09:46:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16432#p16432\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 9:25 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16430#p16430\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 8:59 am</span></cite>\n<blockquote class=\"uncited\"><div>When/<strong class=\"text-strong\">if</strong> you have an account</div></blockquote>\n</div></blockquote>\n\nThat part stands out at me. Emphasis mine. Do we know if they even still provide this?\n</div></blockquote>\n\nYes they do but lets not get to excited.  As far as my limited knowledge of widgets and extensions goes the ID just has to be unique and in the reverse domain style as it is used as the name of the \"bundle\".  This is what I find when I look at my Livecode account:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7754\" class=\"postimage\" alt=\"Screenshot 2025-10-14 at 10.43.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-14 at 10.43.53.png (63.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhen I played with the EventsLib I made the following up :<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>*/\nlibrary net.anvic.skids.calendarevents\n\nuse com.livecode.foreign\nuse com.livecode.objc\n\nmetadata title is \"List Calendar Events Library\"\nmetadata author is \"Simon (Skids) Knight\"\nmetadata version is \"1.0.5\"\n\nmetadata dated is \"28th Nov 2022\"</code></pre></div>\n\nSo I think that it is all still open in that widgets and libraries do not have to be blessed by the mother ship.",
+   "id": 16437,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T09:51:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Oh - the \"click here\" just opens a file selector.",
+   "id": 16438,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T09:52:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16425#p16425\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 7:41 am</span></cite>\nOne issue that I found with this forum is that when I searched for \"widgets\" or \"extensions\" the words were rejected from the searches for being to common with the result that I found nothing.  </div></blockquote>\n\nI should look into adjusting that limitation, I've hit that problem myself trying to search things.<br>\n\n<blockquote class=\"uncited\"><div>Mid way through your course you ask for someone to basically take the course and report back.  Did this ever happen?  Either way I shall make notes and with your permission would like to publish the course and my results on my own website.  My thinking is that the wider coverage that OpenXtalk gets the better.</div></blockquote>\nSure, you can do whatever you want with that tutorial. TerryL already collected the posts and cleaned it up for the  'Guides' in OXT Lite. Which is good because reading though it again I see lots of spelling and grammatical mistakes (but the important thing is the example code compiles). I'm not sure that anyone actually tried doing that walk through, if they did then they never told me about out. I'm happy to answer (if I can) any additional questions about writing Extensions.<br>\n\n<blockquote class=\"uncited\"><div>While custom controls can be a little clumsy in use their code is available to modify whereas widgets require more steps to edit or repair.  As I said above wven Livecode Ltd have issues keeping their commercial widgets working with the latest versions of Livecode.</div></blockquote>\n\nI wasn't aware they were having some problem maintaining compatibility with their commercial extensions. Is it with their Extensions or a 3rd Party written extension? It's possible to break compatibility with previous versions of an Extension. Problems can arise when an Extensions author adds, removes, or renames a property of a widget. What happens is that previous instances of that widget, the 'rProperties' data which is an array that gets embedded into a stack when you place an Widget, no longer matches up with the structure of the new version of the widget that's currently installed. The previously placed widget instance will likely be rendered as a gray box instead of the widget's normal rendering. Unfortunately, the only ways I know of to 'fix' this problem is to either downgrade to the previous version of the widget module, or copy any scripts from the previously placed widget instance, and paste them into an instance of the new version of the widget, then reposition and re- set properties to match previous version's instance. <br>\nIf it's not the issue you're talking about then I'm not sure what else could break them.<br>\n\n<blockquote class=\"uncited\"><div>These days my programming needs are purely for my own entertainment i.e. its a hobby.  Ignoring other languages for the time being OpenXtalk seems <em class=\"text-italics\">almost</em> ideal.  My present plan to overcome the lack of an ARM version is to hold my OS back to a version that includes Rosseta2.  I can do this for as long as Apple support the OS with security patches.  \n</div></blockquote>\n\nSame, coding is mostly a hobby for me, for entertainment and to try to do something more productive than 'doom scrolling', and maybe to try to 'pay it forward' a little since in the past I've benefited from xTalk scripting in my career (often mixed with xTalk-ish AppleScript). I'm hopeful there will be an Apple Silicon build of the Engine, specially now that Tom Perry was able to compile the macOS engine from source. <br>\n<br>\nBut long-term my strategy is to move from macOS to Linux full time. The things that keep me on macOS are some proprietary software (for my paying 'day job'), and some Music-creation software on macOS that I haven't quite been able to find equivalents for (a Linux 'GarageBand'/Logic Pro equivalent would be great!)<br>\n\n<blockquote class=\"uncited\"><div>A backup plan is to use my Intel based 2013 Lap book pro to write code and use a precompiled Arm Launcher application, described by Neville elsewhere on this forum, to run the stacks.</div></blockquote>\nI'm not sure what ARM Launcher application Neville described? We don't yet have a AppleSIlicon build of the Engine. If this 'Launcher' uses a commercial build of the Engine then OXT can't (officially) promote or do anything else with that idea.<br>\n\n<blockquote class=\"uncited\"><div>One downside is that any widgets that are used have to be included in the Launcher application which gives the advantage to custom controls given that their code will be entirely in Xtalk script</div></blockquote>\nCustom controls do rely on 'Classic Controls' but those are less likely to change (although it is possible, and we have changed some of those with OXT), and they also depend on the controls remaining in grouped together. <br>\n<br>\nI do know what you mean though and If a custom group-control provides what you need then there's no need to worry about widgets, but widgets can be really great at filling in gap. Like the tree view widget for example is excellent for quickly visually inspecting array data.<br>\n<br>\nI don't think there's as much difference between 'classic controls' and 'widgets' as people think as far as how they are placed and embedded into a stack. I also don't think that including them in a standalone is any big problem. The standalone builder <em class=\"text-italics\">should</em> automatically include any extensions that are used in the stacks, so long as 'search for inclusions' is checked, or you can manually check inclusions. For library extensions, which can also be written in xTalk script (Extensions are not exclusively for xBuilder) this works great for ensuring that a module gets included when it's required by the stack's scripts. I've actually converted some script collections into being  'extension' libraries solely to make them more convenient to reuse.<br>\n<br>\nThere's another trick I've used where I've Base64 encoded the 'lcm' module file and put the encoded module into a script variable, then on preOpenStack I decode the B64 data for the module into a variable which can be loaded with 'loadExtension' command before the stack opens. However that method is only good for widget demo stacks and small library modules, because when widget modules are loaded this way instances of the widget need to be <em class=\"text-italics\">created</em> <em class=\"text-italics\">after</em> the module is loaded into memory, otherwise it will display pre-existing widget instances. placed on a card as gray boxes (just like previous mentioned problem). I suppose this method could also be useful for including a 'module' inside a text-file 'script-only' stack, or for 'lazy loading' a module into memory only when the module's functionality is actually needed.",
+   "id": 16455,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T21:12:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16435#p16435\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 9:46 am</span></cite>\n3 minutes in GIMP:<br>\n-<br>\nBevelB.png<br>\n-\n</div></blockquote>\nNow make one with the same style/colors/bevel depth, etc. but make it have rounded corners ... another three minutes in Gimp, plus re-import /place in stack and copy over scripts from previous version.<br>\n<br>\nI don't know what your point is here? You don''t like 'widgets' controls and think they're not needed because you can make images of buttons in GIMP (widgets ARE used by the IDE)?  No one <em class=\"text-italics\">has</em> to use widgets. You can stick with the classic controls and style buttons using placed images (better make the image gets embedded and it's not a 'reference' image elsewher on disk that could get lost) if they do what you need. But if you want something like a <strong class=\"text-strong\">non-blocking</strong> analog clock displayed in your stack, I'm not sure  that is even possible with classic controls (because again widgets run in the separate UI rendering thread).",
+   "id": 16456,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T21:32:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16429#p16429\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 8:59 am</span></cite>\nPersonally I feel that LCB is a half-cock job that was never really finished.\n</div></blockquote>\nThe nice thing about open source is someone <em class=\"text-italics\">could</em> fully cock the job.  The XBuilder language is extensible.<br>\nWhat aspects of XBuilder do you think are unfinished? Maybe we could add whatever that is.<br>\nI'd eventually like to add a module that collects a bunch of Objective C related handlers Ive written, for object introspection and such things that are useful when working with / debugging Objective C objects for macOS/iOS FFI.\n<blockquote class=\"uncited\"><div>\nI also recall some stuff about how, in LC 10, there would be ways to build wdgets using LiveCode \"pure-and-simple\": although, like so many things that have been promised that has not, as far as I can tell, come to pass.</div></blockquote>\n\nI'm guessing they gave up on that idea? It seemed (from the outside, only having seen user attempts) like it was basically xBuilder syntax, metadata, lcdoc markup, but for using with classic custom controls groups.<br>\n<br>\nI honestly don't know what people are expecting? I highly doubt there is every going to be a way to make custom controls in a way that is 'pure and simple', not complicated. <br>\nTake my piano widget for example... Just a bunch of buttons right? Originally I created a one-octave piano as a control group of graphic objects, there's custom mouseControl tracking behavior, scripts in the (invisible) 'group object' custom, custom properties set, etc. It wasn't at all pure or simple. The widget version took longer to create (mostly working out programmatic/proportional graphic creation) but it can do a LOT more than the orignal version, including create copies of the 'group' within itself, which is how it creates multiple octaves (without copy, paste and modifiying of a classic group).<br>\nA widget is a single object reference. so no chance of it's components getting ungrouped and disappearing.",
+   "id": 16457,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T21:58:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I want to point out (again) that '<em class=\"text-italics\">Extension</em>' is a packaging format.<br>\nExtension <em class=\"text-italics\">Builder</em> is a programming language.<br>\n<br>\nA packaged <strong class=\"text-strong\">Library</strong> Extension <em class=\"text-italics\">module</em> <em class=\"text-italics\">CAN</em> be written in regular xTalk Script,  that's what many of the IDE libraries that get auto-loaded at startup are (like the 'Drawing library' for example).<br>\n<br>\nExtension <em class=\"text-italics\">Builder</em> language is also not 'Widgets'. Widgets are created with Builder and Canvas-drawing module, that is all made possible by Extension Builder wrapper module that xTalk-ifies LibSkia (the same graphics library as used by some web browsers).<br>\n<br>\nDispite the way it was rolled out (widgets first), to me the main feature of builder is that you can wrap foreign code libraries written in C, C++,ObjC, Java,or JS <em class=\"text-italics\">WITHOUT</em> having to learn those languages (at least not in their entirety). The language attempts to look like xTalk script where possible. The thing is that xTalk doesn't have some 'low level' things like explicit variable types, which are <em class=\"text-italics\">required</em> for working with C++ and similar foreign code. The Foreign Function Interace is built on libFFI, which is exactly the same way that Python, FreePASCAL, and other runtimes use dynamic libraries and APIs of the Host OS (in fact the binding strings used in xBuilder are the same format from like JINI/java, if I recall correctly).<br>\n<br>\nFor that aspect of Extension Builder I think it is much more fair to compare Builder to XCMDs/XFCNs / the old 'Externals Development Kit'.",
+   "id": 16458,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-14T22:41:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16458#p16458\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 10:41 pm</span></cite>\nThe thing is that xTalk doesn't have some 'low level' things like explicit variable types, which are <em class=\"text-italics\">required</em> for working with C++ and similar foreign code.\n</div></blockquote>\nThat's it exactly. However this is also what makes xTalk so versatile, that you don't have to define things like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>int age;\nfloat salary;\nchar initial;</code></pre></div>\nSince variables are stateless in xTalk - they can be any of these things without being defined. This pretty much runs inverse to any other programming language out there, but it's also a great feature which makes xTalk/Hypertalk so user friendly.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16458#p16458\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 14, 2025 10:41 pm</span></cite>\nFor that aspect of Extension Builder I think it is much more fair to compare Builder to XCMDs/XFCNs / the old 'Externals Development Kit'.\n</div></blockquote>\n\nYes, like a low-level code bridge almost. Where xTalk is the high-level (more human-readable but doesn't have access to lower level system functions), and Builder is capable of interfacing directly with hardware.<br>\n<br>\nSo coming back full circle, I wondered how difficult or otherwise it would be to make a standard OXT/LCC stack which lays out the groundwork for creating things with Builder. Almost like a \"Wizard\" (to use a Windows analogy) - or think of the \"Setup Assistant\" in MacOS - something that not only guides you through the process, but is capable of creating the bare bones of your builder code for you?",
+   "id": 16459,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-15T07:40:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks for your posts which I will read more carefully next week as I'm about to depart for a few days walking in the Lakes.<br>\nS",
+   "id": 16468,
+   "notices": [],
+   "subject": "Re: Widgets v Custom controls",
+   "time": "2025-10-15T11:44:26+00:00"
+  }
+ ],
+ "title": "Widgets v Custom controls"
+}

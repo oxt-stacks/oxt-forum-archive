@@ -1,0 +1,171 @@
+{
+ "forum": 2,
+ "id": 1963,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Alexander2011",
+   "author_id": 2202,
+   "html": "The rules of the game are simple. You have two hexagons, each divide in 6 triangles that you have to match. There is three ways to math a hexagons with another one: the color of the two triangle is the same, the number is the same or both.<br>\n<br>\nHow I made the game:<br>\n1. I installed two images of hexagons from the Hexago Continue Game<br>\n2. I used Paint3D ro crop each of the hexagons into 6 triangles<br>\n3. I made my stack and made two groups that represent the hexagons<br>\n4. My version of OXT does not support rotation of groups, so I had to snapshot two images from the two groups<br>\n5. I had decided to use custom properties, so I made two for each triangle: uColor(color) and uNumber(number)<br>\n6. I made three buttons: two that rotate the hexagons and one that checks if they match<br>\n<br>\nHere is the code:<br>\n<br>\nCard script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   hide field \"Win\"\n   \n   set the angle of image \"Hexagon1\" to 0\n   set the uAngle of image \"Hexagon1\" to 0\n   set the angle of image \"Hexagon2\" to 0\n   set the uAngle of image \"Hexagon2\" to 0\n   \n   set the uColor of image \"MR1\" to \"blue\"\n   set the uNumber of image \"MR1\" to \"4\"\n   set the uColor of image \"BR1\"to \"purple\"\n   set the uNumber of image \"BR1\"  to \"5\"\n   set the uColor of image \"BL1\"  to \"orange\"\n   set the uNumber of image \"BL1\"  to \"1\"\n   set the uColor of image \"ML1\"  to \"red\"\n   set the uNumber of image \"ML1\"  to \"5\"\n   set the uColor of image \"TL1\"  to \"orange\"\n   set the uNumber of image \"TL1\"  to \"6\"\n   set the uColor of image \"TR1\"  to \"yellow\"\n   set the uNumber of image \"TR1\"  to \"2\"\n   \n   set the uColor of image \"MR2\"  to \"green\"\n   set the uNumber of image \"MR2\"  to \"6\"\n   set the uColor of image \"BR2\" to \"red\"\n   set the uNumber of image \"BR2\"  to \"1\"\n   set the uColor of image \"BL2\" to \"orange\"\n   set the uNumber of image \"BL2\" to \"5\"\n   set the uColor of image \"ML2\"  to \"blue\"\n   set the uNumber of image \"ML2\"  to \"4\" \n   set the uColor of image \"TL2\"  to \"red\"\n   set the uNumber of image \"TL2\"  to \"4\"\n   set the uColor of image \"TR2\"  to \"purple\"\n   set the uNumber of image \"TR2\" to \"3\"\nend openCard\n</code></pre></div>\n\nRotate Button 1:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   lock screen\n   put the uAngle of image \"Hexagon1\" into tAngle\n   add 60 to tAngle\n   if tAngle &gt;= 360 then put 0 into tAngle\n   set the uAngle of image \"Hexagon1\" to tAngle\n   set the resizeQuality of image \"Hexagon1\" to \"best\"\n   set the angle of image \"Hexagon1\" to tAngle\n   \n   put the uColor of image \"MR1\"  into tCol\n   put the uNumber of image \"MR1\"  into tNum\n   \n   set the uColor of image \"MR1\" to the uColor of image \"TR1\" \n   set the uNumber of image \"MR1\" to the uNumber of image \"TR1\" \n   set the uColor of image \"TR1\"  to the uColor of image \"TL1\" \n   set the uNumber of image \"TR1\"  to the uNumber of image \"TL1\" \n   set the uColor of image \"TL1\" to the uColor of image \"ML1\" \n   set the uNumber of image \"TL1\"  to the uNumber of image \"ML1\"\n   set the uColor of image \"ML1\"  to the uColor of image \"BL1\" \n   set the uNumber of image \"ML1\"  to the uNumber of image \"BL1\" \n   set the uColor of image \"BL1\"  to the uColor of image \"BR1\" \n   set the uNumber of image \"BL1\" of  to the uNumber of image \"BR1\"  \n   set the uColor of image \"BR1\" of  to tCol\n   set the uNumber of image \"BR1\" of  to tNum\n   unlock screen\nend mouseUp</code></pre></div>\n\nRotate Button 2:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   lock screen\n   put the uAngle of image \"Hexagon2\" into tAngle\n   add 60 to tAngle\n   if tAngle &gt;= 360 then put 0 into tAngle\n   set the uAngle of image \"Hexagon2\" to tAngle\n   set the resizeQuality of image \"Hexagon2\" to \"best\"\n   set the angle of image \"Hexagon2\" to tAngle\n   \n   put the uColor of image \"MR2\"  into tCol\n   put the uNumber of image \"MR2\"  into tNum\n   \n   set the uColor of image \"MR2\"  to the uColor of image  \"Hexagon2\"\n   set the uNumber of image \"MR2\"  to the uNumber of image \"TR2\"\n   set the uColor of image \"TR2\"  to the uColor of image \"TL2\" \n   set the uNumber of image \"TR2\"  to the uNumber of image \"TL2\"\n   set the uColor of image \"TL2\" to the uColor of image \"ML2\" \n   set the uNumber of image \"TL2\"  to the uNumber of image \"ML2\" \n   set the uColor of image \"ML2\"  to the uColor of image \"BL2\"  \n   set the uNumber of image \"ML2\" of  to the uNumber of image \"BL2\"\n   set the uColor of image \"BL2\" of  to the uColor of image \"BR2\" \n   set the uNumber of image \"BL2\" of  to the uNumber of image \"BR2\" \n   set the uColor of image \"BR2\"  to tCol\n   set the uNumber of image \"BR2\" to tNum\n   unlock screen\nend mouseUp</code></pre></div>\n\nCheck Button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put the uColor of image \"MR1\"  into c1\n   put the uColor of image \"ML2\"  into c2\n   put the uNumber of image \"MR1\"  into n1\n   put the uNumber of image \"ML2\"  into n2\n   \n   if (c1 = c2) or (n1 = n2) then\n      show field \"Win\"\n   else\n      hide field \"Win\"\n      answer \"The hexagons do not match\"\n   end if\nend mouseUp</code></pre></div>\n\nI had some problems with cropping the triangles, so they look a bit funny, but I think I will improve that when I make new games. I also had and idea of making the hexagons randomized. I mean that every triangle has randomized colour and number from the last time you have opened the card.",
+   "id": 21288,
+   "notices": [],
+   "subject": "Hexago Continue",
+   "time": "2026-04-13T15:21:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Please upload the stack and some pictures.",
+   "id": 21289,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-13T16:53:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9875\" rel=\"nofollow ugc noopener\">Hexagon.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.42 MiB) Downloaded 57 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Alexander2011",
+   "author_id": 2202,
+   "html": "I am sorry that I did not provided you with a proper visual explanation of my stack, so I will just upload it here. I have some problems with the rotation. It is weird, and when it rotates, the hexagon skews in size, but I think this happens because the hexagon has a transparent background and it rotates around the border of the backround. I mean the hexagon is something like 50% of the image and the other 50% are just backround.",
+   "id": 21304,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-15T17:12:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK, OK, OK . . .<br>\n<br>\nI'm going to dig out my attempt at this and \"see what I can see\": I do know I didn't have a major problem with image distortion.",
+   "id": 21305,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-15T17:43:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Let's suppose you have a JPEG or a PNG image from somewhere of one of those Hexago cards.<br>\n<br>\n1. Open it up in GIMP and remove the background, and export the result as a PNG image (preserves transparent areas).<br>\n<br>\n2. Import that PNG into a new INKSCAPE document and perform a coloured path trace, and export that as an SVG image.<br>\n<br>\n3. Import your SVG into OXT, and making sure it is NOT locked you can <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the angle</code></pre></div> to your heart's content with no fuzzy-wuzzies.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 21329,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-17T08:57:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Actually, <strong class=\"text-strong\">Inkscape</strong> does NOT entirely cut the mustard as it renders transparency in PNG images as white space in an SVG, as does this:<br>\n<br>\n<a href=\"https://vectormagic.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://vectormagic.com/</a><br>\n<br>\nthis: <a href=\"https://www.vectorizer.io/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.vectorizer.io/</a><br>\n<br>\ncan remove the transparency.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9906\" class=\"postimage\" alt=\"SS 2026-04-18 at 18.04.42.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-04-18 at 18.04.42.png (236.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21365,
+   "notices": [
+    "Last edited by richmond62 on Sat Apr 18, 2026 3:29 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-18T15:06:06+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9910\" rel=\"nofollow ugc noopener\">Hexago Tile.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(22.36 KiB) Downloaded 44 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Unfortunately, while OXT can import SVG files it quite obviously converts them into rasterised/bitmap things internally, so they still go fuzzy on rotation:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9908\" class=\"postimage\" alt=\"SS 2026-04-18 at 18.25.56.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-04-18 at 18.25.56.png (100.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 21367,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-18T15:28:01+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9911\" rel=\"nofollow ugc noopener\">Hexago Bloat.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(280.77 KiB) Downloaded 52 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So . . . after chewing the carpet a bit: here is 'something' using 6 PNG images:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9912\" class=\"postimage\" alt=\"SS 2026-04-18 at 19.03.59.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-04-18 at 19.03.59.png (93.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21368,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-18T16:05:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What this really proves is that the SVG image import capabilities are really a load of old bollocks as there is NO advantage of importing an SVG over a PNG.<br>\n<br>\nI, goofily, had imagined (for a considerable time) that an SVG would be imported as a VECTOR image, not as 'just' another bitmapped thing that goes seriously fuzzy as soon as you try to be clever with it.",
+   "id": 21371,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-18T17:25:45+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9914\" rel=\"nofollow ugc noopener\">Hexagon.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.4 MiB) Downloaded 67 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Alexander2011",
+   "author_id": 2202,
+   "html": "Here is my improved stack:",
+   "id": 21379,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-19T09:16:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well; as far as that goes it is OK: but apart from rotating 2 images of the same tile it has ZERO in common with Hexago Continue.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9916\" class=\"postimage\" alt=\"SS 2026-04-19 at 20.28.44.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-04-19 at 20.28.44.png (183.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThat is NOT a 'win'.<br>\n<br>\nWhat is needed are at least 2 different hexagons that can be drag-n-dropped to see if sides match.<br>\n<br>\nHere's the cover of the box, and a little bit of work with GIMP should yield at least 7 hexagonal tiles.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9917\" class=\"postimage\" alt=\"pic266585.jpg\"></dt>\n\t\t\t\t\t\t<dd>pic266585.jpg (97.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nDownload my 'Hexago Bloat' stack to see about centred rotation controls.<br>\n<br>\nIf a tile and a centred rotation control are <strong class=\"text-strong\"><span>grouped</span></strong> the group should be draggable.",
+   "id": 21382,
+   "notices": [
+    "Last edited by richmond62 on Sun Apr 19, 2026 6:38 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-19T17:35:28+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9920\" rel=\"nofollow ugc noopener\">Hexago Grabber.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(280.89 KiB) Downloaded 48 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Drag-n-Drop . . .",
+   "id": 21385,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-19T17:52:01+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9923\" rel=\"nofollow ugc noopener\">hexago-continuo-51153-gebraucht-g003804660.pdf</a></dt>\n\t\t\t\t\t\t<dd>(342.37 KiB) Downloaded 83 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9921\" rel=\"nofollow ugc noopener\">-booklets-rules-hex-rules_Layout 1.pdf</a></dt>\n\t\t\t\t\t\t<dd>(117.01 KiB) Downloaded 70 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here are the <strong class=\"text-strong\"><span>Hexago Continuo </span></strong>rules so no one has any doubt as to <strong class=\"text-strong\"><span>HOW</span></strong> the game works.",
+   "id": 21386,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-19T18:46:04+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9924\" rel=\"nofollow ugc noopener\">Dead Hexxy.zip</a></dt>\n\t\t\t\t\t\t<dd>(579.82 KiB) Downloaded 60 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://www.usgamesinc.com/hexago-continuo.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.usgamesinc.com/hexago-continuo.html</a><br>\n<br>\nGod bless these people for the images of tiles available for \"grabbams\" . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nMind you . . . WEBP . . . not so good with OXT . . . but a little bit of elbow grease . . .",
+   "id": 21387,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-19T19:00:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Alexander2011",
+   "author_id": 2202,
+   "html": "So, I am thinking of making a main menu for the game, where you can choose the two hexagons you want to match. That means that I have to make a lot of hexagons using Inkscape or make randomized hexagons, that change their colours and numbers on the triangles.",
+   "id": 21389,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-20T12:59:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Use the 9 hexagons I have uploaded in a zip file",
+   "id": 21390,
+   "notices": [],
+   "subject": "Re: Hexago Continue",
+   "time": "2026-04-20T17:21:29+00:00"
+  }
+ ],
+ "title": "Hexago Continue"
+}

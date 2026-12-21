@@ -1,0 +1,77 @@
+{
+ "forum": 8,
+ "id": 1454,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm going to use this thread to store a list of xTalk sort of syntax to JavaScript ES6 / HTML5 Translations, that is JS code translations of past, present or future xTalk syntax, functions, commands properties. I'm trying to keep naming to the naming used in HyperCard (first) and LC / OXT Community (second), any other previous implementation (third), in an effort to have some consistency between dialects.<br>\n<br>\nThese snippets come from <em class=\"text-italics\">either</em> my HC Simulator 'Simscript' additions or from working with the Emscripten port of the community engine. Feel free to use them for anything, no one owes me anything for doing it.<br>\n<br>\nSome of this might be specific to HyperCard Simulator, but the rest of it should generally be useable JS code\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-------------------------------- begin OpenXTalk additions -----------------------------------------------------------------\nfunction openStacks\n  const tstacks = document.getElementsByTagName(\"stack-part\");\n  let myString = \"\";\n   for (const element of tstacks) { myString += \"stack \\\\\"\" + element.name.toString() + \"\\\\\"\\\\n\" ; }\n   return myString;\nend openStacks\nfunction stacksInUse\n  return the openStacks\nend stacksInUse\n\nfunction topstack\n  let theStacks = document.getElementsByTagName('stack-part');\n  const lastElement = theStacks[theStacks.length - 1];\n  return lastElement.toString();\nend topstack\n\nfunction userAgent\n-- full userAgent info:\nreturn window.navigator.userAgent;\nend userAgent\n\nfunction userLanguage\nreturn navigator.language;\nend userLanguage\n\nfunction isOnline\nreturn navigator.onLine;\nend isOnline\n\nfunction platform\nreturn navigator.platform;\nend platform\n\nfunction screenOrientation\nreturn ''+ screen.orientation.type\nend screenOrientation\n\nfunction mobileDeviceOrientation\nreturn the screenOrientation\nend mobileDeviceOrientation\n\nfunction screenDepth\nreturn window.screen.colorDepth;\nend screenDepth\n\nfunction screenPixelScale\nreturn window.devicePixelRatio;\nend screenPixelScale\n\nfunction screenRect\nreturn ''+ screen.left + ',' + screen.top +','+ window.screen.height + ',' + window.screen.width;\nend screenRect\n\nfunction processor\nlet cores = navigator.hardwareConcurrency;\nreturn 'js ' + cores.toString() + ' cores';\nend processor\n\n-- set the fullscreen of stack....\non setFullscreen\ndocument.fullscreenElement;\n//document.requestFullscreen();\ndocument.fullScreen;\nend setFullscreen\n\nfunction fullscreen\nreturn document.fullscreenElement !== null;\nend fullscreen\n\n-- you can get or set properties\non setBackDrop pColor\nresult = document.body.style.background = pColor ;\nend setBackDrop\n\nfunction backDrop\nreturn document.body.style.background;\nend backDrop\n\n\nfunction gamePadAPIAvailable\nreturn ('getGamepads' in navigator);\nend gamePadAPIAvailable\n\nfunction webMIDIAvailable\n-- return ('midi' in navigator);\nif(typeof(window.requestMIDIAccess)!=\"undefined\"){\n     return false\n}else{\n     return true\n}\nend webMIDIAvailable\n\nfunction webMIDIAvailable\n    return ('requestMIDIAccess' in navigator);\nif(typeof(window.requestMIDIAccess)!=\"undefined\"){\n     return false\n}else{\n     return true\n}\nend webMIDIAvailable\n\nfunction tinySynthAvailable\nreturn ('WebAudioTinySynth' in navigator);\n\nif(typeof(window.WebAudioTinySynth)!=\"undefined\"){\n     return false\n}else{\n     return true\n}\nend tinySynthAvailable\n\n\non launchURL pURL\nput char 1 to 8 of pURL into tTemp\nif tTemp contains \"https://\" then\n  var a = document.createElement('a');\n  a.href = encodeURI(pURL);\n  a.click();\nelse\n   put \"https://\" before pURL\n   var a = document.createElement('a');\n   a.href = encodeURI(pURL);\n   a.click();\nend if\nend launchURL\n\nfunction systemAppearance\n-- check for darkMode:\nif the darkMode is true then\n   return \"dark\"\nelse\n   return \"light\"\nend if\nend systemAppearance\n\nfunction darkMode\nreturn window.matchMedia('(prefers-color-scheme:dark)').matches;\nend darkMode\n\nfunction milliseconds\nreturn Date.now();\nend milliseconds\n\nfunction millisecs\nreturn the milliseconds\nend millisecs\n\nfunction cursor\nreturn this.stackOf().style.cursor ;\n-- return document.body.style.cursor ;\nend cursor\n\non setCursor pCursorName\nif pCursorName is in \"alias,all-scroll,auto,cell,context-menu,col-resize,copy,crosshair,default,e-resize,ew-resize,grab,grabbing,help,move,n-resize,ne-resize,nesw-resize,ns-resize,nw-resize,nwse-resize,no-drop,none,not-allowed,pointer,progress,row-resize,s-resize,se-resize,sw-resize,text,auto,vertical-text,w-resize,wait,zoom-in,zoom-out,initial\" then\nresult = this.stackOf().style.cursor = pCursorName ;\nresult = document.body.style.cursor = pCursorName ;\nelse\nexit setCursor\nend if\nend setCursor\n\n-- basic clipboard write access:-- result = navigator.clipboard.writeText(\"Hello Clipboard!\");\n--- get our console-like text area (in the OXT Emscripten Engine wrapper webpage):-- result = document.getElementById('output').value;\n</code></pre></div>\nSyntax like 'screenPixelScale' property is named same as LCS OXT,<br>\nWhile 'isOnline' or the 'userAgent' are syntax that I made up and which only make sense in a web-browser context.",
+   "id": 14876,
+   "notices": [],
+   "subject": "xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2025-05-03T05:26:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's another keyword/property I made up that only makes sense when running in a web browser context:<br>\n'get the currentURL'  --- returns the URL address of the webpage the script is running in:<br>\n<br>\nImplement in HC Sim with this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function currentURL \n  return window.location.href;\nend currentURL\n</code></pre></div>\n\nPlease feel free to suggest alternative naming for the syntax.",
+   "id": 14931,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2025-05-08T03:00:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "BUMPING THIS TOPIC (from a year and a half ago!)<br>\nI'll be revisiting this thread anew. Now we can test these things directly in the IDE running in an HTML5 browsers.<br>\nI'll now be collected the above posts into a library and likely adding more handlers to it, unless it's something already added into the .wasm/js engine under the original syntax keywords already in the engine (I'm thinking of 'the systemAppearance' here).<br>\n<br>\nFor the WebASM engine to evaluate some JS from xT script we need to wrap the JS in a quoted string <br>\nand then use 'do tMyJavascriptString as javascript' to evaluate it, the result of the javascript, if any ,will be in 'the result'.<br>\n<br>\nWhich means these need to be worked on a bit to use them in a library on the WebASM engine...",
+   "id": 25285,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2026-10-22T23:23:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "v. 0.1\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11705\" rel=\"nofollow ugc noopener\">WebBrowserSupport-2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(26.8 KiB) Downloaded 66 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 25317,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2026-10-24T02:57:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's proof that 'do &lt;jsScript&gt; as JavaScript' works on macOS as 'alternativeLanguge'...<br>\non MacOS in the message box paste this to get the time zone, same as web js:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do \"Intl.DateTimeFormat().resolvedOptions().timeZone;\" as javascript; put the result</code></pre></div>\n\nThis works because a long time ago now, Apple added JavaScript for Automation for OS X (JSX) as an OSA scripting language along side AppleScript. It also works only because it doesn't do anything with Web DOM, JSX is not web browser JS.<br>\n<br>\n ...Not sure if that info is useful to anyone. I happened to notice that one line worked when I had web lib open in the Mac desktop IDE.",
+   "id": 25682,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2026-10-30T05:12:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I haven't had a lot of time to improve on this web library but I did put a handful of new tricks into it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12128\" rel=\"nofollow ugc noopener\">WebBrowserSupport-v0.2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(80.49 KiB) Downloaded 21 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 26046,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2026-11-04T15:44:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Small Update:<br>\nbasic webSpeech<br>\ndataURL wrapping<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12182\" rel=\"nofollow ugc noopener\">WebBrowserSupport-v0.3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(85.71 KiB) Downloaded 19 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 26239,
+   "notices": [],
+   "subject": "Re: xTalk <-> JavaScript ES6 / HTML5 Translations",
+   "time": "2026-11-10T19:22:53+00:00"
+  }
+ ],
+ "title": "xTalk <-> JavaScript ES6 / HTML5 Translations"
+}

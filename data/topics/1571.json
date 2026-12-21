@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1571,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15706#p15706\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 24, 2025 11:46 pm</span></cite>\nI've got good broadband, but not everyone does, and if they already have FFMPEG/FFPLAY on their system it's just adding redundant copies (possibly other versions) onto their storage drives. And the IDE is already 1.4GB installed (most of which consumed by copies of Chromium CEF.framework). \n</div></blockquote>\nThat's true. In fact, the CEF stuff is the very thing I'd be interested in stripping out of the 'legacy IDE' if we were looking to save space, and in it's place you have room for any extra libraries you want to add. Compression is key because currently the 1.4GB IDE compresses down with 7z to approx 400MB which is pretty good.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15706#p15706\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 24, 2025 11:46 pm</span></cite>\nIt's the same reason I like the idea of having a web=wrapper.app that uses a System WebView rather than essentially bundling and entire browser engine with the apps. \n</div></blockquote>\n\nYes, although if you use System WebView - you are at the mercy of something being changed in-os and suddenly breaking the IDE. Whereas if you have it all self-contained in a wrapper, it doesn't matter what the rest of the OS does: your IDE will continue to work. That's what I've done with the webtalk wrappers. I view the OS like shifting sand on a beach. Trying to build upon that is next to impossible unless you have a sturdy base. Putting it all in a self-contained wrapper (to keep with the analogy) is like having a 20ft thick concrete platform that is solid and you can build upon.<br>\n<br>\nEven with a 'full fat' wrapper approach like this (where I'm essentially building a copy of the de-googled-chromium QT-browser) - it's approx 270MB and 290MB respectively. That's essentially my \"engine\" if you don't use a system installed browser (otherwise, webtalk is approx 1.9MB now uncompressed or 257KB compressed).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15706#p15706\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 24, 2025 11:46 pm</span></cite>\nIf you only want to record some PCM / WAVE sound samples and then immediately play them back with no compression, filtering or effects involved, then on Linux you only need APlay and ARecord, which may very well likely already be installed in your Linux distro of choice since those are parts of the Linux kernel integrated ALSA API. \n</div></blockquote>\n\nFunny you should mention APlay. I did initially try this for the linux wrapper, but I settled on PipeWire because APlay is scratchy (crackly) and gave me issues with manually having to specify the sampling rate for each sound at every turn. At least that's what I experienced on my hardware here. That won't have necessarily been the case for everyone, and I'm sure it works for different hardware: but ultimately I wasn't happy with it.<br>\n<br>\nI do like the idea of having a kind of 'media-playback-kit' that users can optionally add.<br>\nUltimately as much as possible being abstracted away from the legacy engine binary, so it's easier to update makes sense. That's also why in both the webtalk wrappers, there's a dedicated \"libs\" folder for linux and dlls are loose in the same level as the exe in the windows one (so that if we need to swap out for different versions, we can - without having to recompile each time). <br>\n<br>\nWhile I mention that, I did want to keep the windows wrapper folder structure a bit tidier, but the dlls have to exist in the same folder as the calling exe (I think this is a Windows limitation as far as I've read).",
+   "id": 15707,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-25T08:19:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I understand where you're coming from as far as not wanting OS changes to break things, but If you allow make a 'standalones'' those would also include a full browser engine and that could fill up smaller drives quicker.<br>\nI think its safe to say ES6/HTML5/WebASM stuff will be compatible for a while, so long as one doesn't use something that's non-standard, proprietary to one browser engine and not others ( MS IE was notorious for that in the past).<br>\n<br>\nTauri creates apps that uses system webview, the apps it builds are quite small (depending on selected build options), and it supports all the platforms that Community engine does... but I wasn't able to build an app with it because I was trying to test it with an old (outdated macOS 11) machine, although apps already built with it (like Spotify desktop app) seem to run fine.<br>\n<br>\nFor a web based xTalk engine, one could use the WebAssembly version of FFMPEG for media/formats manipulation:<br>\n<a href=\"https://github.com/ffmpegwasm/ffmpeg.wasm-core/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/ffmpegwasm/ffmpeg.wasm-core/releases</a><br>\nor Emscripten build: <a href=\"https://github.com/Kagami/ffmpeg.js/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Kagami/ffmpeg.js/</a><br>\nWASM build is only 9 MB zip compressed! 25mb uncompressed.<br>\n<a href=\"https://ffmpegwasm.netlify.app/playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ffmpegwasm.netlify.app/playground/</a>",
+   "id": 15708,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-26T02:58:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15708#p15708\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 26, 2025 2:58 am</span></cite>\nTauri creates apps that uses system webview, the apps it builds are quite small (depending on selected build options), and it supports all the platforms that Community engine does...\n</div></blockquote>\nFor the life of me, I couldn't figure out how to get started with Tauri at all.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15708#p15708\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 26, 2025 2:58 am</span></cite>\n...but I wasn't able to build an app with it because I was trying to test it with an old (outdated macOS 11) machine, although apps already built with it (like Spotify desktop app) seem to run fine.\n</div></blockquote>\nThis did make me laugh (and it's probably the issue why I couldn't get it to work either) - MacOS 11 is only 4 versions behind Apple's current version, not really what I'd consider 'old' but there you go. I'm not interested in building a wrapper for MacOS at all though.<br>\nMacOS users can use a browser: because codesigning, stapling, notarizing... folding... god-knows what else. Now, not being funny when I say this, but no thanks Apple. I really do believe Apple have made it as difficult as they can to compile for MacOS. <br>\nWhy do I have to download 12GB of xCode, then another 2GB of command line tools, only to find I need another 4GB download for the QT Toolkit and 4.8GB for shared libraries. <br>\nThen it doesn't even compile because I need a valid developer certificate (can't even do ad-hoc codesigning?)<br>\n<br>\nWhile I'm on that subject, Windows needs a 14 GB download for Visual Studio, then the Visual C runtime and redistributable libraries at another 4GB. <br>\n<br>\nOn linux, I install the GTK compiler (43 MB!) and it compiles. No fuss, no mess, no stress. Why is Linux so easier to compile for than Windows or MacOS?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15708#p15708\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 26, 2025 2:58 am</span></cite>\nFor a web based xTalk engine, one could use the WebAssembly version of FFMPEG for media/formats manipulation:<br>\n<a href=\"https://github.com/ffmpegwasm/ffmpeg.wasm-core/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/ffmpegwasm/ffmpeg.wasm-core/releases</a><br>\nor Emscripten build: <a href=\"https://github.com/Kagami/ffmpeg.js/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Kagami/ffmpeg.js/</a><br>\nWASM build is only 9 MB zip compressed! 25mb uncompressed.<br>\n<a href=\"https://ffmpegwasm.netlify.app/playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ffmpegwasm.netlify.app/playground/</a>\n</div></blockquote>\nI had looked into WASM, but the thing that puts me off is lacking acceleration for certain types of GPU, Does WASM do GPU accelerated rendering? I couldn't find any information on how to utilise it. <br>\n<br>\nReading more into it online, t's far less secure than a QT WebView based browser. There are currently many unpatched exploits for it (use-after-free mem exploits, and lateral movement over networks) which is another reason I've steered clear of it. However, after preliminary (incomplete) testing - by the time I add the MSVCR support, which seems to be a requirement to draw a window frame, and the various runtime libraries into the wrapper, I was coming up to 190MB uncompressed (which 7z'ipped down to about 62MB) - so not a lot in it compared with the QT wrapper which is actively bugfixed. It also runs really slowly (clicks are not responsive).<br>\n<br>\nI may well be doing something wrong. <br>\nIf someone wants to compile a WASM wrapper that runs with GPL acceleration, loads an index.html on startup, and can also expose the shell as a process within itself, please let me know. I may well have missed an important step somewhere. Certainly seemed to be a hard process via WASM.",
+   "id": 15709,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-26T20:33:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "You lost me half way through that, I wasn't talking about a web-desktop-app runtime (Tauri) should be compiled to .WASM, I was just talking about <em class=\"text-italics\">using</em> the already compiled WASM or ASM.js versions of FFMPEG, downloadable from those links (as well as the source) to do things like converting a sound or video file to a different format, and things like that, via its Javascript, the module running inside the same web wrapper, regardless of which wrapper that might be, with xTalk-like wrapping for calls to use FFMPEGs functionality from xTalk script.<br>\n<br>\nOne of those links above was a live demo with info on how to use it and it works in browsers or running as a node module.<br>\n<br>\n--------------<br>\nIf your WebTalk doesn't rely on Qt for things like opening additional windows or creating controls/widgets, and it runs as well in a browser, then one could just drop it into an Electron wrapper, about the same size (190mb) with CEF.framework and Node.js included. Could be usable enough on mac (tested already actually). There's other methods to get web into .app form ( here's one, not FOSS, I just found <a href=\"https://webcatalog.io/en/desktop\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://webcatalog.io/en/desktop</a>). But whatever method used if it's not somehow extensible for doing things outside of a web sandbox then there's not as much point to it being a 'desktop app' for me.<br>\n<br>\nTauri does seem a bit confusing. I couldn't get it working, old version of Rust wouldn't install via HomeBrew. Unlike Electron it seems with Tauri, web app actually compile (Rust) into a binary executable, making the thing rather opaque.<br>\n<br>\nI don't seem to have as much problem running unsigned code or Ad Hoc as you, but I also do a lot of Dev / tinkering on old machines too.<br>\nCode signing, as far as verifying origin of packages/apps, I think will be a necessary evil going forward on all OSes. On Linux there's dpkg-sig for Debian packages &amp; rpmsign for RPM packages, and some things that use GPGP.<br>\n <br>\nI had the same complaint trying to use Qt on mac, huge download.<br>\nQt WebViews if I recall correctly also uses the system WebView on whatever OS, and bundles bunches of Qt Libraries with it.<br>\nDepending on the Linux distro you may already have Qt on the system so that's one Linux advantage, but I can't imagine that the full Qt6 is much smaller in Linuxes (can't check at the moment) version than the Mac version, or that it has great backward compalibilty with old Linux OSes.<br>\n<br>\nIs there an AppImage build for WebTalk for Linux 64? <br>\nI tried the wrapper you linked too on an old install of Ubuntu Studio (22) which isn't that old, and it wouldn't launch because of an old version of GCLIB, so it's not like Apple is the only OS where that's a problem. <br>\nI'm about to full install Ubuntu Studio v24.x. ...",
+   "id": 15710,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T00:41:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's an extremely simple webtalk (or any web app) wrapper for macOS, built with xCode (after allowing it to fix some issues) and it uses macOS native Webview (like Safari), small as hell, and theoretically can access native Cocoa APIs ( not really theoretical since it's already using NSapp stuff). Easy no-compile updates by editing/replacing HTML/JS/CSS in 'public' folder inside the .app bundle:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7435\" rel=\"nofollow ugc noopener\">webtalk_191.app.zip</a></dt>\n\t\t\t\t\t\t<dd>(513.42 KiB) Downloaded 50 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nCompiled on macOS 11 (Big Sur) on x86_64 architecture using the template here: <a href=\"https://github.com/MacGapProject/MacGap2\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/MacGapProject/MacGap2</a><br>\nAccording to the documentation it comes with a small API for doing some macOS native things from JS (like setting the Dock icon Badge and such): <a href=\"https://macgapproject.github.io/documentation/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://macgapproject.github.io/documentation/</a><br>\nHere's an extremely useful app signing tool I've used for some time:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7436\" rel=\"nofollow ugc noopener\">CodeSigner.app.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.43 MiB) Downloaded 55 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 15711,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T04:20:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for that Paul,<br>\nDo you know if this will run on anything earlier than MacOS 11?<br>\nI did try but no luck. I don't have access to anything running \"Big Sur\" at the moment.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7437\" class=\"postimage\" alt=\"Screenshot 2025-07-27 at 07.30.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-27 at 07.30.14.png (448.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThanks for the codesigning app though - that seemingly worked a treat (I pointed it towards OXT Lite v1.12 as a test) It said no errors,",
+   "id": 15712,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T06:32:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15710#p15710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 12:41 am</span></cite>\nIf your WebTalk doesn't rely on Qt for things like opening additional windows or creating controls/widgets, and it runs as well in a browser, then one could just drop it into an Electron wrapper, about the same size (190mb) with CEF.framework and Node.js included. Could be usable enough on mac (tested already actually). There's other methods to get web into .app form ( here's one, not FOSS, I just found <a href=\"https://webcatalog.io/en/desktop\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://webcatalog.io/en/desktop</a>). \n</div></blockquote>\nDo you have that Electron wrapper available so I can test it?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15710#p15710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 12:41 am</span></cite>\nBut whatever method used if it's not somehow extensible for doing things outside of a web sandbox then there's not as much point to it being a 'desktop app' for me.\n</div></blockquote>\nYou know <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15594#p15594\" class=\"postlink\" rel=\"nofollow ugc noopener\">my wrappers both allow for the use of the shell commands</a> and can read / write outside of the web sandbox right?<br>\n<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=7390\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nThat's also why I included that sample hasShell stack <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15696#p15696\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 15713,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T07:29:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I did see that you mentioned the Webtalk wrappers you've made can run Shell() commands breaking out of sandbox, which is great, makes it much more useful as a development environment, but I was unable to get test that on my old Ubuntu Studio Install I had on this laptop becuase it complained about the GCLib version installed. <br>\n<br>\nI replaced it with Lubuntu v24.x (smaller distro) but it didn't recognize my (macOS compatible) Wifi card for some reason, so going to replace Lubuntu 24 with Ubuntu Studio 24.x (Ubuntu Studio has worked well for me on this laptop).<br>\n<br>\nI do have an Electron Wrapper that works the same (drop in your 'public' html folder and launch). I could share on GitHub or MEGA collab or GDrive, too large to post in forum. But again I prefer the idea of tiny apps that use the System WebView and JavaScriptCore.<br>\nHere's an slightly better version of the wrapper I uploaded last night:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7438\" rel=\"nofollow ugc noopener\">webtalk_191redo.app.zip</a></dt>\n\t\t\t\t\t\t<dd>(513.7 KiB) Downloaded 56 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nAnd the XCode project to compile it yourself if you want:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7439\" rel=\"nofollow ugc noopener\">WebTalk macGap wrapper.zip</a></dt>\n\t\t\t\t\t\t<dd>(601.39 KiB) Downloaded 55 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nShould work on newer versions of macOS 11 and beyond (probably older versions too, will test 10.14).<br>\nThat 'damaged app' is apple quarantine doing its thing, try removing that bit in terminal:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>xattr -dr com.apple.quarantine /path/to/application.app</code></pre></div>",
+   "id": 15715,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T14:19:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15715#p15715\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 2:19 pm</span></cite>\nShould work on newer versions of macOS beyond 11 (probably older versions too, will test 10.14).<br>\nThat 'damaged app' is apple quarantine doing its thing, try removing that bit in terminal:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>xattr -dr com.apple.quarantine /path/to/application.app</code></pre></div>\n</div></blockquote>\n\nWell the wrapper itself works on macOS 10.14 (Mohave), with the usual gatekeeper workaround, but WebTalk pops up a dialog saying interpreter not available  for some reason, when I try to go into edit mode. Which is strange since it works fine running in Safari on the same machivne.",
+   "id": 15716,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T15:19:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15716#p15716\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 3:19 pm</span></cite>\nWebTalk pops up a dialog saying interpreter not available  for some reason, when I try to go into edit mode. Which is strange since it works fine running in Safari on the same machivne.\n</div></blockquote>\n\nThat error message is if the interpreter has tried to load a few times, and has been blocked after repeated attempts - it'll eventually give up and show that error. That is strange, but I'd only seen that on Falkon or Opera Mobile.",
+   "id": 15719,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T16:52:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Maybe the macGap wrapper needs to be compiled on 10.14 to link against its JavaScriptCore version.<br>\nAlso for shell() to work interpreter would have to be modified to use the (JS) API in MacGap wrapper:<br>\n<a href=\"https://macgapproject.github.io/documentation/ref/task.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://macgapproject.github.io/documen ... /task.html</a>",
+   "id": 15720,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T17:09:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15720#p15720\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 5:09 pm</span></cite>\nMaybe the macGap wrapper needs to be compiled on 10.14 to link against it's JavaScriptCore version.<br>\nAlso for shell() to work interpreter would have to be modified to use the (JS) API in MacGap wrapper:<br>\n<a href=\"https://macgapproject.github.io/documentation/ref/task.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://macgapproject.github.io/documen ... /task.html</a>\n</div></blockquote>\n\nI just compiled it in Catalina 10.15.7<br>\nWhen I choose the edit tool, I get:<br>\nError: Can't find variable: WebTalkObjects<br>\n<br>\nThere's no console output at all with that wrapper, so it's hard to see at which point it's failing. This normally means that the JS is failing to load, so it can't find the object array script to set up the edit tool switch. (so it can preemptively prepare for the handles around selected objects)<br>\n<br>\nI'll look at the electron build if you can post me a link.",
+   "id": 15721,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T17:19:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15721#p15721\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 5:19 pm</span></cite>\nI'll look at the electron build if you can post me a link.\n</div></blockquote>\n\n<a href=\"https://mega.nz/file/MJcBlZoQ#xWnqMR6nO7St9WwarALioQsT3Gaf69bUjpJ-PqP2yJ0\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mega.nz/file/MJcBlZoQ#xWnqMR6nO ... pJ-PqP2yJ0</a>",
+   "id": 15723,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T18:39:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15723#p15723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 6:39 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15721#p15721\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 5:19 pm</span></cite>\nI'll look at the electron build if you can post me a link.\n</div></blockquote>\n\n<a href=\"https://mega.nz/file/MJcBlZoQ#xWnqMR6nO7St9WwarALioQsT3Gaf69bUjpJ-PqP2yJ0\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mega.nz/file/MJcBlZoQ#xWnqMR6nO ... pJ-PqP2yJ0</a>\n</div></blockquote>\n\nEdit: FYI, I didn't 'compile' a fresh Electron wrapper, I copied the one I made for the OXT web playground a while back and replaced the web parts in the 'lib' subfolder in the bundle with WebTalk (and updated the app Info.plist). I have a newer version of Electron/Natifier builder installed, but did not use.",
+   "id": 15724,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-27T18:45:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "With the Electron wrapper, it sees it as simply a standalone browser instance, not something that exposes the shell command to the interpreter.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7440\" class=\"postimage\" alt=\"Screenshot 2025-07-27 at 20.18.04.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-27 at 20.18.04.png (54.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOkay... you won me over. I'll <strong class=\"text-strong\"><span style=\"text-decoration:underline\">try</span></strong> and create a wrapper for MacOS, like I did windows and Linux, emphasis on the 'Try'.",
+   "id": 15725,
+   "notices": [],
+   "subject": "Cross-platform sound playing and recording",
+   "time": "2025-07-27T19:20:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15725#p15725\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 27, 2025 7:20 pm</span></cite>\nWith the Electron wrapper, it sees it as simply a standalone browser instance, not something that exposes the shell command to the interpreter.\n</div></blockquote>\n\nYou would have to use the JS API that;s built-in to Electron, or the one built into MacGap, to do that instead of whatever you're currently using (some API in Qt I assume). Both Electron and MacGap have built-in API calls for running command line / background processes, as well as for doing other 'native app' things like System Notifications, creating menus including 'Status Menus', dialogues, file system access, etc.<br>\n<br>\nI was thinking maybe multi wrapper-APIs could be supported (see MacGap's simple API for 'tasks'), implemented in a case/switch control structure 'under the hood'? (I have JS code saved somewhere that detects if running in Electron). <br>\nAnd the fall-back option could be regular (sand-boxed) HTML5 fileReader API, which as you know for security requires user interaction, user file select or drag-drop (although that can be 'simulated' interaction in some cases).",
+   "id": 15726,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-28T00:30:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "In Electron, intepreter could use Node to do shell() (or maybe 'do &lt;script&gt; as Shell')<br>\n<br>\nexec: Use for running simpler commands where you want to capture the entire output upon completion.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const { exec } = require('node:child_process');\nexec('ls -la /', (error, stdout, stderr) =&gt; {\n    if (error) {\n        console.error(error);\n        return;\n    }\n    console.log(stdout);\n    console.error(stderr);\n});</code></pre></div>\n\nOn macGap it would use a 'task' object:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>var myTask = MacGap.Task.create('/usr/bin/say');\nmyTask.arguments = ['hello there'];\nmyTask.launch();\n// terminate if running too long\nsetTimeout(function(){\n  if(myTask.isRunning){\n    myTask.terminate();\n  }\n}, 500);\n</code></pre></div>",
+   "id": 15727,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-28T12:13:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Also, if anyone can test the mac <a href=\"https://mega.nz/file/SehBwAoR#sVl2tlsqsszsQ4OO3iMG1WosdWWgz3W60i0NHFSm9Uc\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk wrapper on MacOS Big Sur and above</a>, that would also be appreciated.<br>\nI was trying to keep it compatible with MacOS 10.15 Catalina, but no joy. The libs and dependencies to support the build simply do not exist online anymore.<br>\n<br>\n<strong class=\"text-strong\">EDIT: Don't bother. it crashes under testing on another Mac. More work required.<br>\n</strong><br>\n<span style=\"text-decoration:underline\">Other rantings:</span><br>\nWhat an absolute pain that was to build for MacOS. It's taken me days!<br>\nIn comparison, it took an hour to write it for Linux, 3 mins to compile.<br>\nFor Windows, it took about 4 hours to write, 5 hours to download everything I needed to compile it, then 20 minutes to compile.<br>\n<br>\nFor MacOS, It's taken 2.4 days to write, 12 hours to download everything, and 4 hours to compile! All for a wrapper under 4MB. Ridiculous. That experience under MacOS was NOT fun.<br>\n<br>\nBut it now does at least mean I can get back to implementing new things in Webtalk!",
+   "id": 15730,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-30T19:35:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<span style=\"text-decoration:underline\">Boring geeky bits:</span><br>\nThis is a QT wrapper, based on Chromium (de-googled), and used WebView on MacOS - the system version, which is why it's so small. However, if Apple make a sweeping change in the future, it could easily break.<br>\n<br>\nI'll try and make an arm compile at some point, although nearer the time, I'd like to ask for someone with an Arm mac to test.<br>\n<br>\nAnyway, didn't mean to hijack Paul's post. Please <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15729#p15729\" class=\"postlink\" rel=\"nofollow ugc noopener\">consider his request</a> before mine. (I'm running Big Sur on the mac here, so I can't test - and don't dare upgrade this machine as it's now the mac I'm compiling the mac version of Webtalk wrapper on).<br>\n<br>\nI can confirm it worked a treat for me on Big Sur, but you'd probably already tested in Big Sur:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7443\" class=\"postimage\" alt=\"mac-test.jpg\"></dt>\n\t\t\t\t\t\t<dd>mac-test.jpg (117.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15731,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-30T19:52:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15730#p15730\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 30, 2025 7:35 pm</span></cite>\nAlso, if anyone can test the mac <a href=\"https://mega.nz/file/SehBwAoR#sVl2tlsqsszsQ4OO3iMG1WosdWWgz3W60i0NHFSm9Uc\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk wrapper on MacOS Big Sur and above</a>, that would also be appreciated.<br>\nI was trying to keep it compatible with MacOS 10.15 Catalina, but no joy. The libs and dependencies to support the build simply do not exist online anymore.\n</div></blockquote>\n\nI'll test the wrapper out on BigSur tonight.<br>\n<br>\nThe AVAudioRecord (extension) demo stack I uploaded earlier <em class=\"text-italics\">should</em> run on 10.15, I'll test 10.14 (my preference due to it being the last to support for 32bit software). In fact that should work as far back as macOS 10.9 (maybe even 10.7), I don't think there's been any changes to that part of the AVFoundation in years.<br>\nThe demo stack might take a few seconds to load base64decode and then load the Extension module into memory, that normally wouldn't be the case if the extension was installed into the IDE the proper way.",
+   "id": 15732,
+   "notices": [],
+   "subject": "Re: Cross-platform sound playing",
+   "time": "2025-07-30T20:51:26+00:00"
+  }
+ ],
+ "title": "Webtalk mentions throughout the forum..."
+}

@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 1246,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": ".. not from across the way.<br>\n<br>\nI'm finding a lot more functions that aren't documented anywhere, but yet are really handy.<br>\n<br>\nI didn't know you could do this until a moment ago:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put revRuggedId(cd btn \"button\")</code></pre></div>\nreturns: <br>\n<em class=\"text-italics\">card id 1002 of stack \"Untitled 1\"</em><br>\n(does it all in 'one hit' - which might(will) make creating a revised 'project browser' a lot easier (another one of my future to-do jobs)<br>\n<br>\nI then found you can do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put revLoadedStacks(\"all\")</code></pre></div>\nwhich is <em class=\"text-italics\">really</em> going to help with the above.<br>\n<br>\nAlong with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put macVersionLessThan(\"9.2.2\", \"11.3.1\")</code></pre></div>\n\n9.2.2 being the maximum version of \"classic macOS\" I want to check for, and 11.3.1 in my example being whatever systemversion MacOS is currently returning. Someone has obviously thought about how to reliably deal with the macOS systemversion differencing, but not implemented /documented it.<br>\n<br>\nI actually found these while looking for something else, but thought it might be interesting.<br>\nSorry if this is old news to anyone, but I had no idea these things existed.",
+   "id": 11838,
+   "notices": [],
+   "subject": "Learning from right here #1",
+   "time": "2024-11-14T21:15:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "For sure, and there's also a few useful handlers that come built into the IDE, particularly useful if you're working on the IDE itself like we are, or developing add-ons for it. if you look at the OXT modified version dictionary, <em class=\"text-italics\">some</em> of these IDE handlers were added. Search for 'ide' here: <a href=\"https://openxtalk-org.github.io/OpenXTalk_Syntax_Dictionary/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTa ... ictionary/</a><br>\n<br>\nBut there is more that are completely undocumented, such as 'revRuggedId' which is not in the dictionary.<br>\nAnother is revAvailableHandlers which is an object property (which is in the OXT Dictionary, but not in LC's)<br>\n<br>\nthe [effective] revAvailableHandlers of {scriptObject}\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the effective revAvailableHandlers of stack \"Home\" -- returns IDE handlers available to be called from the home stack\n</code></pre></div>\n\nWhen I first started to really dig into the stacks that make up the IDE I started to make a list of interesting things I'd find along the way so I that wouldn't forget about them, here:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/OpenXTalk-develop-1.963.1/IDE%20Notes/rev%20IDE%20interesting%20handlers%20and%20things.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... things.txt</a><br>\n<br>\nSurprisingly 'revLoadedStacks' <em class=\"text-italics\">is</em> part of the OXT and LC dictionaries. Which I guess that probably means it's a function that's built into the engine. Also similarly obscure to most users, but that are actually documented in both dictionaries, I would think are ones like: revAppVersion() which returns the engine version.<br>\n<br>\nThere is so much syntax available ( I think there's something like 1600+ engine-reserved words or keywords) that I often find things I've never noticed or considered before, like today's find: <br>\nset the pointerFocus to {true | false}  <br>\nWhich is an engine property that is related to window focusing (I haven't had a chance to try it):\n<blockquote class=\"uncited\"><div>\nUse the pointerFocus property to determine how the active window is determined.<br>\n<br>\nOn Unix systems, if the pointerFocus property is false, clicking inside a window makes it the active window. This is the recommended setup.<br>\n<br>\nIf the pointerFocus property is true, moving the mouse pointer into a window makes it the active window. <strong class=\"text-strong\">Set the pointerFocus to true to work around problems in some Unix window managers</strong> (specifically, \"olwm\" and \"fvwm\" ) that prevent active-focus applications such as OpenXTalk from operating correctly.<br>\n<br>\nIf the application is started from a Unix command line, this property can be set to true on startup by using the -pointerfocus option.<br>\n<br>\nCross-platform note: On Mac OS, OS X, and Windows systems, setting the pointerFocus property to false changes window activation in minor ways which are not particularly useful, and has no other effect.\n</div></blockquote>\nI added the emphasis, it says 'Unix' but the docs seem to consider Linuxes to just be a 'religion' of Unix (which I found in the IDE somewhere and contains 'penguin' to denote Linux).",
+   "id": 11842,
+   "notices": [],
+   "subject": "Re: Learning from right here #1",
+   "time": "2024-11-15T03:45:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's a good find. I'll have to try pointerfocus with icewm (as that's the worst culprit for the 'window juggling' / window focus issue).<br>\nJust tried it here on MX, both using the command-line switch and setting it via the message box. Doesn't error, but doesn't seem to visually change anything either. Will have to experiment with a few distros. I'm sure it will be useful on others though. Thanks Paul.<br>\n<br>\nDon't you think it's funny (<em class=\"text-italics\">maddening</em>?) how we are still finding things buried and undocumented - bearing in mind how old some of this underlying IDE code is?",
+   "id": 11843,
+   "notices": [],
+   "subject": "Re: Learning from right here #1",
+   "time": "2024-11-15T05:48:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "When my in-laws died my wife and I inherited a house in a village in the mountains (where we now stay). It was built by my father-in-law and his friends. My father-in-law was a very skilled dentist.<br>\n<br>\nSome 14 years after my father-in-law's death we are still 'paying' for the house.<br>\n<br>\nJust redid the electrics which were mind-blowingly dangerous. Discovered that the 'mortar' between a lot of the bricks was about 20% mortar and 80% sand.<br>\n<br>\nFor 'some odd reason' that situation makes me think of elements of the current OXT situation . . .",
+   "id": 11846,
+   "notices": [],
+   "subject": "Re: Learning from right here #1",
+   "time": "2024-11-15T10:20:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In that case, hopefully we can start putting some cement in the places where it's needed, and we are gradually replacing as much of the dodgy internal wiring as we can get to.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nThat is a good analogy. Think of the engine like the foundations. (okay, on second thoughts probably best not to).",
+   "id": 11847,
+   "notices": [],
+   "subject": "Re: Learning from right here #1",
+   "time": "2024-11-15T11:27:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11847#p11847\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 15, 2024 11:27 am</span></cite>\nIn that case, hopefully we can start putting some cement in the places where it's needed, and we are gradually replacing as much of the dodgy internal wiring as we can get to.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nThat is a good analogy. Think of the engine like the foundations. (okay, on second thoughts probably best not to).\n</div></blockquote>\n\nI think of our inherited engine as <strong class=\"text-strong\">A</strong> foundation for an xTalk/xCard but (like I'm frickin' Issac Asimov) I still imagine a second foundation, and after that maybe a third distinct path ( sorry just reading about season 3  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  )<br>\nI've always wanted OpenXTalk to be about xTalk/xCard, open-source xTalk in particular, but not simply a continuation of LC Community Edition. I'm xTalk 'Engine' agnostic.",
+   "id": 11874,
+   "notices": [],
+   "subject": "Re: Learning from right here #1",
+   "time": "2024-11-16T03:06:04+00:00"
+  }
+ ],
+ "title": "Learning from right here #1"
+}

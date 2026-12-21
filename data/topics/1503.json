@@ -1,0 +1,87 @@
+{
+ "forum": 2,
+ "id": 1503,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7374\" rel=\"nofollow ugc noopener\">Monkey Jump.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(302.5 KiB) Downloaded 41 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So, I introduced the children to the Arrow Keys today (having previously had them control things with the A, W, D, and S keys), and, while we had some fun, we generally got a bit stuck on the arrowKey command \"overdoing things\":<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7372\" class=\"postimage\" alt=\"Screenshot 2025-07-10 at 23.03.16.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-10 at 23.03.16.jpg (176.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7373\" class=\"postimage\" alt=\"Screenshot 2025-07-10 at 23.04.31.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-10 at 23.04.31.jpg (61.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAND I wonder how keeping an arrow key pressed for 20 seconds sends THAT many signals?",
+   "id": 15552,
+   "notices": [],
+   "subject": "Recursion Limits",
+   "time": "2025-07-10T20:11:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Anyone playing with my Monkey Jump stack will see WHY I used the Arrow Keys, but the problem still remains: coming up against the recursion limit.<br>\n<br>\nIn an ideal world, every time the player presses an arrow key a keyDown signal should be sent once.",
+   "id": 15553,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-11T06:47:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not seeing any recursion limit errors here (linux).",
+   "id": 15554,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-11T07:47:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, we all know that when push comes to shove Linux SHOULD make Apple feel embarrassed.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nMy recursion limit screenshot (MacOS 12) was neither A.I. generated, nor 'hand-carved' by me.",
+   "id": 15556,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-11T08:09:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Using your wait command in the arrowKey handler... you make the arrowkey handler <strong class=\"text-strong\">BLOCKING</strong>. This means arrowKey events stack up waiting, and is probably (definitely) why you see the recursion limit.<br>\nThe problem is with your script method. You'd ideally rework the stack to use these key movement events in [x] milliseconds, and check the pendingmessages to see if they were stacking up.<br>\n<br>\nExample of how this is done on <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=7141#p7141\" class=\"postlink\" rel=\"nofollow ugc noopener\">this post</a> (and others in the 'fun &amp; games' section). It's all commented throughout in the stack script.<br>\n<br>\nOr <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1372\" class=\"postlink\" rel=\"nofollow ugc noopener\">perhaps this example</a> is more along the lines of your 'monkey jump' stack. Again, all commented throughout in the card script.<br>\n<br>\nIt shows you how to do non-blocking movements, animations, gravity, collisions, key presses (without them stacking up)... and so on. Despite the title being \"fun &amp; games\" - I didn't <em class=\"text-italics\">JUST</em> provide that for a laugh. The idea was that someone might learn from it, so they don't forever use blocking methods, or script in a way that it locks up the entire IDE.<br>\n<br>\nA good approach would be to start recommending these methods, as they are key to doing this kind of thing reliably. Not using your current approach as in your above stacks.<br>\n<br>\nIf you don't get how to do this kind of thing, that's fine: I can produce a bare-bones example of non-blocking animations. Anything to prevent you creating more blocking stacks.",
+   "id": 15559,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-11T08:33:10+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7380\" rel=\"nofollow ugc noopener\">Monkey Jump 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(302.75 KiB) Downloaded 47 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Funnily enough, having been working with xTalk since 1993, I know what BLOCKING is, and ONLY produce stacks that BLOCK to either introduce tinies to bog-basic stuff, or to prove points . . .<br>\n<br>\nFor instance, on Monday I shall get them to play with \"Monkey Jump\" and \"Monkey Jump 2\" and ask them to comment on any differences they observe (they will say they cannot see any differences at all) . . .<br>\n<br>\n\"Monkey Jump\" uses <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on arrowKey</code></pre></div>\n\nwhile \"Monkey Jump 2\" uses <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyUp</code></pre></div> using the keycodes for the arrow keys.<br>\n<br>\nOh, and one of the very good reasons I don't feel a desperate urge to read any manuals right now is that in 2003 at the Dump of Abertay (err, 'University') where I got a largely useless MSc (well, it does look sexy on my CV), I had to explain to my 'lecturer' in programming (who gave us only Visual Basic 5, and got things wrong repeatedly) what blocking was, and what multithreading was.",
+   "id": 15575,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-11T18:24:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15575#p15575\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 11, 2025 6:24 pm</span></cite>\n\"Monkey Jump 2\" uses <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyUp</code></pre></div> using the keycodes for the arrow keys.\n</div></blockquote>\nUnfortunately \"Monkey Jump 2\" still runs like 20 year old treacle. (Not very well)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15575#p15575\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 11, 2025 6:24 pm</span></cite>\n...one of the very good reasons I don't feel a desperate urge to read any manuals right now is that... I had to explain to my 'lecturer' in programming (who gave us only Visual Basic 5, and got things wrong repeatedly) what blocking was, and what multithreading was.\n</div></blockquote>\nPlease see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15595#p15595\" class=\"postlink\" rel=\"nofollow ugc noopener\">this stack I made in August 2024</a>, when this was all mentioned back then too.",
+   "id": 15596,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-14T16:28:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>you make the arrowkey handler BLOCKING. This means arrowKey events stack up waiting, and is probably (definitely) why you see the recursion limit.\n</div></blockquote>\nYes exactly, and if you have key repeats set to very fast in the system's preferences you're going to stack up a lot of pendingMessages and waiting keyboard signals from the OS.<br>\nYou can delete pendingMessages and line by line or filtered the list, and you can also use flushEvents() to selectively to purge waiting signals from the system, or use flushEvents(\"All\") to purge them all. <br>\n<br>\nI do that on every keystrokes check (a send in x milliseconds run loop) in my virtual-MIDI-bass-guitar thingy and the whole thing is fast enough that I don't feel any latency (aka lag) while realtime playing, while also graphically outlining the virtual 'Fret' position that I'm playing on the QUERTY keyboard (the Nashville Chord system chords are mapped to F1 through F8).<br>\n<a href=\"https://www.youtube.com/watch?v=s_knX8mJg1c&amp;list=PLaui3uicBsPJ5COAgbWAF6j_jfdQtCY7X&amp;index=1\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=s_knX8m ... 7X&amp;index=1</a>",
+   "id": 15655,
+   "notices": [],
+   "subject": "Re: Recursion Limits",
+   "time": "2025-07-16T23:48:08+00:00"
+  }
+ ],
+ "title": "Recursion Limits"
+}

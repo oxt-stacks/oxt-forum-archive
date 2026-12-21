@@ -1,0 +1,57 @@
+{
+ "forum": 8,
+ "id": 998,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Compliments of ChatGPT after I corrected it a couple of times:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function readGIMPColorPaletteFile pFilePath\n   local tPaletteName, tColumns, tColors\n   put empty into tPaletteName\n   put empty into tColumns\n   put empty into tColors\n   \n   -- Read the file contents\n   open file pFilePath for binary read -- added 'Binary' just to be safe, any names should be Unicode\n   read from file pFilePath until eof\n   put it into tFileContent\n   close file pFilePath\n   \n   -- Process each line\n   repeat with each line tLine in tFileContent\n      if tLine starts with \"GIMP Palette\" then\n         -- Header line, skip\n         next repeat\n      else if tLine starts with \"Name: \" then\n         -- Extract palette name\n         put word 2 to -1 of tLine into tPaletteName\n      else if tLine starts with \"Columns: \" then\n         -- Extract number of columns\n         put word 2 of tLine into tColumns\n      else if tLine is not empty and char 1 of tLine is not \"#\" then\n         -- Parse color description line\n         put word 1 of tLine into tRed\n         put word 2 of tLine into tGreen\n         put word 3 of tLine into tBlue\n         put tRed &amp; \",\" &amp; tGreen &amp; \",\" &amp; tBlue into tColorRGB\n         if the number of words of tLine &gt; 3 then\n            -- Extract color name\n            put word 4 to -1 of tLine into tColorName\n            put tColorRGB &amp; tab &amp; tColorName &amp; return after tColors -- use tab to delimit color from any color name\n         else\n            put tColorRGB &amp; return after tColors\n         end if\n      end if\n   end repeat\n   -- Return the extracted data\n   return tPaletteName &amp; return &amp; tColumns &amp; return &amp; tColors\nend readGIMPColorPaletteFile</code></pre></div>\n\n<blockquote class=\"uncited\"><div>This version reads the file content directly into tFileContent using read from file without splitting it into an array. Then, it iterates through each line of tFileContent to extract the palette name, number of columns, and color information as before. The result is returned as a concatenated string.</div></blockquote>\n\nI haven't actually tested this yet but it's not much to read through and it looks correct, based on GIMP's spec for this format here: <a href=\"https://developer.gimp.org/core/standards/gpl/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.gimp.org/core/standards/gpl/</a>",
+   "id": 7654,
+   "notices": [],
+   "subject": "Here's a function that reads GIMP Color Palettes files",
+   "time": "2024-03-27T00:27:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: here's the predictably goofy question:<br>\n<br>\nWhat might you do with the information read from a GIMP colour palette?",
+   "id": 7663,
+   "notices": [],
+   "subject": "Re: Here's a function that reads GIMP Color Palettes files",
+   "time": "2024-03-27T07:59:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Step 1 in reading a gimp .xcf document file (full of layers and such), so that:\n<ol><li>import GIF to gimp as layers</li>\n<li>use  Gimp tools to manipulate animation frame properties</li>\n<li>save .xcf</li>  \n<li>load into OXT</li>\n<li>test</li>\n<li> return to open Gimp document to adjust properties</li> \n<li>repeat until you have the results you want.</li></ol>",
+   "id": 7696,
+   "notices": [],
+   "subject": "Re: Here's a function that reads GIMP Color Palettes files",
+   "time": "2024-03-27T22:19:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7663#p7663\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 7:59 am</span></cite>\nOK: here's the predictably goofy question:<br>\n<br>\nWhat might you do with the information read from a GIMP colour palette?\n</div></blockquote>\n\nWell I've already manually imported a few of these palettes into OXT to use as color sets, such as the Mac II 16 color set available in my Color Swatch palette.<br>\nAnd these sets can be to applied to index color images (so GIF and TIFF), replacing an images index color palette with a different set of colors. For example you can nearly instantly convert a color image to a grayscale, duo-tone, tri-tone, sepiatone, etc. image simply by swapping out the color palette, as demonstrated in the GIF Parser demos I've recently been posting.<br>\nThis script just automates converting GIMP format color lists to the comma separated \"R,G,B\" (as preferred for xTalk scripts) + optional color name lists. I'd like to be able to just dump them into color swatches folder and have the Color Swatch palette read them as needed.<br>\nGIMP's .gpl format is one of the formats available from this site: <a href=\"https://lospec.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lospec.com</a>",
+   "id": 7702,
+   "notices": [],
+   "subject": "Re: Here's a function that reads GIMP Color Palettes files",
+   "time": "2024-03-28T02:53:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Well ChatGPT got a few syntax things wrong as usual (so don't use that first post's script) but changing a few 'keywords' to valid syntax quickly did the trick.<br>\n<br>\nHere's a working demo stack (I put this together in between sipping on boat drinks in the Caribbean last week <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\"> ) that shows all of a color palette's colors as an image (1 pixel per color and then scaled to larger size).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3210\" rel=\"nofollow ugc noopener\">GIMP Color Palette read.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(35.42 KiB) Downloaded 167 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3212\" class=\"postimage\" alt=\"GIMPREAD.jpg\"></dt>\n\t\t\t\t\t\t<dd>GIMPREAD.jpg (73.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAnd here is a zip file containing a few GIMP color palette format files to test it with\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3211\" rel=\"nofollow ugc noopener\">GIMP_Color_Palettes.zip</a></dt>\n\t\t\t\t\t\t<dd>(67.37 KiB) Downloaded 173 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nThat's just a few, but I have a folder that currently some 724 (with a few duplicates) of these color palette files.",
+   "id": 7962,
+   "notices": [],
+   "subject": "Re: Here's a function that reads GIMP Color Palettes files",
+   "time": "2024-04-11T13:28:51+00:00"
+  }
+ ],
+ "title": "Here's a function that reads GIMP Color Palettes files"
+}

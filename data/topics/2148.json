@@ -1,0 +1,37 @@
+{
+ "forum": 21,
+ "id": 2148,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Currently, if the user creates script that somehow leaves the interpreter unstable (as humans seem to find a way, it's their nature to be unpredictable), there's nothing preventing the interpreter from running into a state where it's unstable.<br>\n<br>\nOther than the \"too much recursion\" check, we don't have anything if the user manages to cause an async error.<br>\n<br>\nSo begins my investigation: How user scripts can confuse the interpreter<br>\n<br>\nHere's a summary of the current safety net / crash-helmet:<br>\nThe interpreter has three defensive tactics, and a fourth (partial) one which I'd not properly finished (because other ideas get in the way):<br>\n<br>\n<strong class=\"text-strong\">abort all scripts:</strong> -- clears pendingMessages, increments abortGeneration, sets shouldExitToTop, and resets a handful of stuck-state flags (passMessage, inSwitch, inIf, inTryCatch, etc.).<br>\n<br>\n<strong class=\"text-strong\">abortGeneration</strong> / _currentExecutionGen -- every executeObjectScript / executeHandlerLines captures the script request generation and breaks out of loops if it changes. This is what lets abort all scripts kill suspended wait/wait until and delayed send callbacks.<br>\n<br>\n<strong class=\"text-strong\">Infinite-loop guard</strong> in RepeatHandler -- iterationTimeout (default 10000) throws \"Infinite loop detected\" for forever/while/until/with loops<br>\n<br>\n<strong class=\"text-strong\">wait until recursion limit</strong> -- recursionLimit (default 200000) only warns via console.warn and then falls through; (it does not throw or abort at the moment). So a \"wait until\" whose condition never gets \"true\" (or unquoted) will burn through 200000 loops × recursionDelay and then silently continue to the next line of script!<br>\n<br>\nThere is no onError dialog, no global unhandledrejection handler for the interpreter (I only made one in visual-effects.js, and it only cleans up screen-lock state).",
+   "id": 24017,
+   "notices": [],
+   "subject": "A crash helmet for Webtalk",
+   "time": "2026-08-25T09:28:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<strong class=\"text-strong\">Error conditions a user's script can cause</strong><br>\nSynchronous script that manages to get around executeObjectScript: executeObjectScript which is part of the process the interpreter runs through, as it bundles up executeHandlerLines (a big list of things to execute) in try/catch statements and executeHandlerLines. It wraps each line in a try/catch. Errors are normally either redirected into a try/catch block or re-thrown up to executeObjectScript, which displays them or <strong class=\"text-strong\">re-throws</strong>. But the re-throw is the issue: anything that calls executeObjectScript <em class=\"text-italics\">without</em> catching it will get an silent rejection. (fails silently, leading to instability or things just not running.)",
+   "id": 24018,
+   "notices": [],
+   "subject": "Re: A crash helmet for Webtalk",
+   "time": "2026-08-25T09:34:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, enough boring technical blurb (which means nothing to anyone else)...<br>\nWhat to do about it...<br>\n<br>\nMy plan is to wrap every executing object script or send message call in objects.js and main.js, with a .catch() function.<br>\n<br>\nThis would go through a CrashCatcher function. Without this, any crash-catcher never gets the message.<br>\n<br>\nThen I'll implement a cleanup method on the interpreter that clears idleTimer, mouseWithin/mouseStillDown and so on.., it'll clear up the DOM listeners (a DOM is an internal list Javascript stores, to keep track of everything).<br>\n<br>\nThen I'll add a HyperTalk-style recursion-counter (wish I had the source for HyperCard, but there's plenty of inspiration out there) -- then throw a HyperTalk-style catchable error when it exceeds a limit (e.g. 1000). This makes any JS RangeErrors into a proper catchable error with a dialog.<br>\n<br>\nMake \"wait until\" actually abort, not \"just warn\" -- It should throw or \"exit to top\" when the recursionLimit is hit, instead of console.warn then continue! (stupid of me, but I'm still learning).<br>\n<br>\nThen I'll build in a <strong class=\"text-strong\">crash-catcher.js</strong>: detect crash, prompt the user, call abort all scripts, snapshot the state of everything, destroy the old interpreter in memory, launch a new Interpreter PID, re-attach window.interpreter / window.webTalkApp.interpreter, restore the snapshots, then show a confirm/crash dialog.<br>\n<br>\nA lot of work going on behind the scenes, but this is like an \"unexpectedly quit\" message (to give you a desktop-OS term), except that nothing needs to unexpectedly quit, it's self-regulating. I think the dialog needs to be in place to at least notify the user that all is not well with their script potentially.<br>\n<br>\nAn example of why this is needed:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11118\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 12.24.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 12.24.17.png (380.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm making a test stack of things to confuse Webtalk now. (I suppose it's only right that I should try and see what breaks things).<br>\n<br>\nEdit: now handles this in a nicer GUI manner:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11120\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 13.35.54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 13.35.54.png (75.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24021#p24021\" class=\"postlink\" rel=\"nofollow ugc noopener\">onto the bugs Neville has posted</a>.",
+   "id": 24019,
+   "notices": [],
+   "subject": "Re: A crash helmet for Webtalk",
+   "time": "2026-08-25T09:44:35+00:00"
+  }
+ ],
+ "title": "A crash helmet for Webtalk"
+}

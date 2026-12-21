@@ -1,0 +1,213 @@
+{
+ "forum": 10,
+ "id": 1647,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "This function has been in RunRev/Livecode for ever.  It has or use to have two forms :<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Put the files into tFileList</code></pre></div>\nor \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Put the detailed files into tFileList</code></pre></div>\n\nthis also works but returns the same as detailed\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Put the long files into tFileList</code></pre></div>\n\nLooking at the files entry in the dictionary that comes with OXTLite is not very helpful as it fails to mention the long/detailed form.<br>\nLooking at the files entry in the dictionary that comes with Livecode Community 9.6.3 is far more helpful as it has examples of all forms and gives a list of the information returned by the long/detailed form.\n<blockquote class=\"uncited\"><div>The long form was introduced in version 1.1. The optional targetFolder argument for the function call form was introduced in version 8.1. The detailed-utf8 form was introduced in version 9.6.</div></blockquote>\n\nIt also seems to introduce detailed-utf8 as an \"output\" option:<br>\n\n<blockquote class=\"uncited\"><div>Long form<br>\nthe long files and the detailed files are synonyms. When the files function is called in this form, the return value is a list of files with detailed file attributes.<br>\n<br>\nEach line in the return value is a comma-separated list of file attributes, as follows:<br>\n<br>\nName. The file name is URL-encoded. To reliably obtain the name use the detailed-utf8 outputKind and decode using the URLDecode function followed by textDecode. For example, textDecode(URLDecode(item 1 of tLine), \"utf8\").<br>\nSize, in bytes. On OS X systems, this is the size of the data fork.<br>\nResource fork size, in bytes. (OS X only).<br>\nCreation date, in seconds. (OS X and Windows only).<br>\nLast modification date, in seconds.<br>\nLast access date, in seconds.<br>\nLast backup date, in seconds.<br>\nUser owner. (Linux and OS X only).<br>\nGroup owner. (Linux and OS X only).<br>\nPermissions. (Linux and OS X only; see note).<br>\nCreator and file type. (OS X only).<br>\nAny attribute that is not relevant to the current platform is left empty.<br>\n<br>\nThe access permissions consist of three octal digits, in the same form used for the umask property.<br>\n<br>\nNote: On Windows, the permissions are always reported as \"777\".</div></blockquote>\n\nIs this saying that as of version 9.6 the long /detailed form returns the filename in a URL encoded form?",
+   "id": 17485,
+   "notices": [],
+   "subject": "Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T11:26:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes, well, I went through a bitchy patch re the OXT Lite dictionary a while back, but . . .<br>\n<br>\nSo I do find myself having the LC 9692 IDE open to consult the LC dictionary while I use the OXT Lite IDE.<br>\n<br>\nBut, I also, find that it my friend Ivan's house I have to put one leg in the toilet when I use the shower.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 17486,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T12:52:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It will depend firstly on what the defaultFolder is set to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the defaultFolder to specialFolderPath(\"Documents\")\nput the defaultFolder -- just as a debug output to make sure you are targeting the right folder</code></pre></div>\n\nThen...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the files</code></pre></div>\nreturns:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>AutoSave_Untitled.skp\n.errorcount\nlock-dialog-default.ui</code></pre></div>\n\nand then:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the detailed files</code></pre></div>\nreturns:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>AutoSave_Untitled.skp,124365,,,1698311581,1698311581,,1000,1000,644,\n.errorcount,1,,,1722936275,1722936275,,1000,1000,644,\nlock-dialog-default.ui,23202,,,1697461723,1697461723,,1000,1000,644,</code></pre></div>\n\nEach item returned in commas is as follows:<br>\nName, Size in bytes, Resource fork size -- zero kb as nothing uses resource forks these days, Creation date in seconds (not on linux though), Last modification date in second, Last access date in seconds, Last backup date in seconds, User owner SUID (Linux and MacOS only), Group owner SETUID (Linux and MacOS only), octal permissions (Linux and MacOS only), Creator and file type. (MacOS only).<br>\n<br>\nIf you use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the long files</code></pre></div>\n-- this is just a synonym for detailed, returns the same info.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17485#p17485\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 27, 2025 11:26 am</span></cite>\nIs this saying that as of version 9.6 the long /detailed form returns the filename in a URL encoded form?\n</div></blockquote>\n\nAre you after the long file path (the absolute path) of the files?",
+   "id": 17489,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:21:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ha, Ha, Ha, sidestepping the 'shortages' in the OXT Lite dictionary.",
+   "id": 17490,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:39:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17490#p17490\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 27, 2025 1:39 pm</span></cite>\nHa, Ha, Ha, sidestepping the 'shortages' in the OXT Lite dictionary.\n</div></blockquote>\n\nCan you elaborate - I know most of the info in there seems to have been cobbled together at best, or looks like it was typed after a night on the tiles, but what else are you referring to?<br>\n<br>\nBut whatever you meant, we are sidestepping 'shortages' constantly. Whether that's font handling or whatever Apple want to throw our way next.<br>\n<br>\nThe inconvenient truth is although I've made the engine part boot up on ARM macs, if we are serious about making this all work for the foreseeable future, we need to completely rewrite the IDE from the ground up.",
+   "id": 17491,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:41:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I know most of the info in there</div></blockquote>\n\nWhere is there?<br>\n<br>\nThe LC \"Dick\" or the OXT \"Dick\", because, frankly, I can see no obvious advantages to using the latter: and, Yes, both of them are insufficient.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8273\" class=\"postimage\" alt=\"BRD.jpg\"></dt>\n\t\t\t\t\t\t<dd>BRD.jpg (129.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nPupils in my school often find themselves with their hands on my Big, Red, . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 17492,
+   "notices": [
+    "Last edited by richmond62 on Thu Nov 27, 2025 1:48 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:44:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17492#p17492\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 27, 2025 1:44 pm</span></cite>\nThe LC \"Dick\" or the OXT \"Dick\", because, frankly, I can see no obvious advantages to using the latter: and, Yes, both of them are insufficient.\n</div></blockquote>\n\nI don't know what you mean. You did try and make a version didn't you. Are you going to revisit that?",
+   "id": 17493,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:45:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>You did try and make a version didn't you.</div></blockquote>\n\nI did, and I believed my version was a bit better than your one: but, whether it is your version or mine is not really the problem.<br>\n<br>\nThe problem is the content: a book, just because its bound in half-calf does necessarily make it better than it it is bound in rexine: what matters is its contents, and as the OP has pointed out, the current OXT Lite dictionary seems to be missing some information that is in the LC 963 dictionary.",
+   "id": 17495,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T13:56:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17495#p17495\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 27, 2025 1:56 pm</span></cite>\nI did, and I believed my version was a bit better than your one: but, whether it is your version or mine is not really the problem.\n</div></blockquote>\nNo, it's not the problem - (although, having said that - mine never locked up anyone's computer).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17495#p17495\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 27, 2025 1:56 pm</span></cite>\nThe problem is the content: a book, just because its bound in half-calf does necessarily make it better than it it is bound in rexine: what matters is its contents, and as the OP has pointed out, the current OXT Lite dictionary seems to be missing some information that is in the LC 963 dictionary.\n</div></blockquote>\n\nWell, <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">what</span></em></strong> exactly is missing? I thought you were going through correcting dictionary entries at one point, but that seems to have stopped.<br>\nAny dictionary, whether it's the one that came as part of LCC 9.6.3, my text-based one, the online version, or LCs version - they are all only as good as what the engine either supports, or as accurate as whoever put them together in the first place. The fact is that it still references Resource forks for OSX, shows you how out of date it all is.",
+   "id": 17497,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T14:06:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I thought you were going through correcting dictionary entries at one point</div></blockquote>\n\nI was, and I did . . . but like many, many things, that ran out of steam when I felt I had corrected all that I could correct.<br>\n<br>\nFor the dictionary to be PROPERLY sorted out would require:<br>\n<br>\n1. Someone who had a fairly comprehensive knowledge of LC/OXT.<br>\n<br>\n2. Someone with stamina.<br>\n<br>\n3. Someone with either a private source of income or a sponsor.<br>\n<br>\nOf course the other idea would be to try to get more than the 3 and a half contributors over here to, err, contribute: but, as the LC lot found,<br>\nthe vast majority of people seem to be takers no givers.",
+   "id": 17498,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T14:13:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Are you after the long file path (the absolute path) of the files?</div></blockquote>\n\nNo.  The issue with the \"files\" function is that it returns plain text file names and unfortunately MacOS and possibly other filesystems based on unix allow the use of the linefeed character in filenames.  When \"files\" returns the list of names any with linefeeds in them are split on two or more lines.  These incomplete file names cause havoc in otherwise well behaved code.<br>\n<br>\nThe solution is to store the names in an encoded form only decoding them at the last minute and placing the multi line filename in a variable or decode them into an array.<br>\n<br>\nI don't know how some of my image files ended up containing linefeeds but a hand full did and caused all sorts of issues with my home brew management utilities.<br>\n<br>\nMy question also relates to the later dictionary entry implying to me that \"detailed-utf8\" has been added as a modifier to the list that is returned.  By that I mean the following should be legal <blockquote class=\"uncited\"><div>put the detailed-utf8 files into pFilesList</div></blockquote> but it is not.  So I conclude that what is meant is that as of version 9.6 detailed or long files returns URL encoded filenames plus other information.<br>\n<br>\nAt the moment I am trying to work out a way of testing this idea.  Richard wrote that invisible icon files on Mac often end in a linefeed so I will look there first.<br>\n<br>\nAs to the dictionary I may seek Bernds tinydictionary stack and see if that is applicable to OXTLite.  Lastly do others see text in the community dictionary being drawn reversed?<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 17500,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:32:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Lastly do others see text in the community dictionary being drawn reversed?</div></blockquote>\n\nCan you give us a quick screen shot of that, please?<br>\n<br>\nWe should also meditate on the name given to my Big, Red Dictionary, which considering it was published in 1932 has always struck me as prescient:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8278\" class=\"postimage\" alt=\"SS 2025-11-27 at 17.47.52.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-27 at 17.47.52.jpg (82.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17501,
+   "notices": [
+    "Last edited by richmond62 on Thu Nov 27, 2025 3:51 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:45:34+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8277\" class=\"postimage\" alt=\"Screenshot 2025-11-27 at 15.47.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-27 at 15.47.06.png (93.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "All screen shots are quick <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8276\" class=\"postimage\" alt=\"Screenshot 2025-11-27 at 15.47.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-27 at 15.47.17.png (110.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8276\" class=\"postimage\" alt=\"Screenshot 2025-11-27 at 15.47.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-27 at 15.47.17.png (110.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSeems to clear following a screen redraw such as resizing the window.<br>\n<br>\nS",
+   "id": 17502,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:50:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "They are inverted not reversed.",
+   "id": 17503,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:52:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That isn't happening \"over here\" (LC 963, MacOS 12.7.6, Intel iMac 2015).<br>\n<br>\nand exactly the same \"over there\" (my work machine) (LC 963, MacOS 15.7.3, Intel Mac Mini 2018)<br>\n<br>\nTotally Freaky!",
+   "id": 17504,
+   "notices": [
+    "Last edited by richmond62 on Thu Nov 27, 2025 3:58 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:54:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I would have probably skipped the engine completely and listed this through shell commands.<br>\nIf you are interested, as I happen to be on a windows machine currently:<br>\n<br>\nrunning dir would normally give you a directory listing:<br>\n\n<blockquote class=\"uncited\"><div>dir</div></blockquote>\n\nOutput for example:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>27/11/2025     15:45             0  Fran�ais.xlsx\n27/11/2025     15:44             0  R�sum�.pdf\n27/11/2025     15:45             0  ??????????.docx\n27/11/2025     15:44             0  ?????.txt\n       4 files                        0 bytes\n       0 directories     87,483,203,584 bytes free</code></pre></div>\n\nSo then you change the codepage to UTF compatible with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>chcp 65001\nActive code page: 65001</code></pre></div>\n\nrun dir again:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dir</code></pre></div>\n\nResult now gives you correct names:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>27/11/2025     15:45             0  Français.xlsx\n27/11/2025     15:44             0  Résumé.pdf\n27/11/2025     15:45             0  Здравствуй.docx\n27/11/2025     15:44             0  こんにちは.txt\n       4 files                        0 bytes\n       0 directories     87,483,203,584 bytes free</code></pre></div>\n\nIf you are interested in how to do this on Linux and MacOS, I can run up scripts for those too, later.<br>\nIt seems like you've got bigger issues though with the OS or an OS setting currently.",
+   "id": 17505,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:55:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Totally Freaky!</div></blockquote>\n\nYep.  I've seen it on all versions of 9 and I think 10 running on various versions of Mac OS.",
+   "id": 17506,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:57:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder if all those versions were running on a Mac with an ARM processor.",
+   "id": 17507,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T15:59:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>If you are interested in how to do this on Linux and MacOS, I can run up scripts for those too later.</div></blockquote>\n\nYes I am interested - thanks.<br>\n<br>\nS",
+   "id": 17508,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T16:02:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>I wonder if all those versions were running on a Mac with an ARM processor.</div></blockquote>\n\nNo, it happened when I was developing my dictionary reader extension on my older intel laptop, the extension contains the dictionary entry and was tricky to get the formatting correct (looking nice).<br>\n<br>\nS",
+   "id": 17509,
+   "notices": [],
+   "subject": "Re: Help needed to understand the \"files\" function's dictionary entry",
+   "time": "2025-11-27T16:19:57+00:00"
+  }
+ ],
+ "title": "Help needed to understand the \"files\" function's dictionary entry"
+}

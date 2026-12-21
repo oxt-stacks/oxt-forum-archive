@@ -1,0 +1,27 @@
+{
+ "forum": 25,
+ "id": 1662,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "A variable font is a TrueType or OTF font that creates alternate styles from variables that instruct the glyph renderer on how to modify a base glyph set to achieve additional styles or weights (such as Heavy Oblique, or some more odd-ball names like \"Flower\" or \"Balloon\"). They can modify the base-set by multiple points of reference, including horizontally (like \"Ultra-Wide\") or vertically (like \"Compressed\"). The idea is very similar to Adobe's Multi-Master postscript fonts from the 1990s, which  I recall never really saw very broad adoption outside of Adobe's main Font families such as Helvetica or Times .<br>\n<br>\nThe bottom lines with variable TrueType / OTF and Variable fonts as far as I can tell...<br>\n<br>\nYou can't use them with the Community engine, except for the font's 'default' style. There is currently no way to select to use one of a variable alternate styles from these modification tables.<br>\n<br>\nFor Python there is a FontTools library that can be used to read the individual tables from a font file. So following how that checks if a font is a variable font, we would check if the font file contains \"fvar\" marker string that indicates a table of style font variation (hence 'fvar') variables. That's the only way I've found to tell if a font is formatted like a variable font or not. We might also want a format-checking script to check for the presence of similar tables like an 'hvar' (horizontal variation) table.<br>\n<br>\nMacOS supports variable fonts like these since macOS 10.12 (Sierra), but the mac build OXT engine does not, as there's currently no way to select the styles from these modification tables.<br>\n<br>\nLinux does not have system level support for these fonts as of yet it. You can't for example use a style variation as a theme font for example. <br>\n<br>\nThe Linux builds of OXT use libFreeType which i've read did add some support for these around 2019, but it seems that has not seen a lot of adoption as of yet. The same goes for Color OTF fonts, they are only rendered in black on Linux, but they are in color (with Apple's CoreText) on macOS build of the engine.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8359\" class=\"postimage\" alt=\"Screenshot_20251128_090949.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20251128_090949.png (92.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe latest version of Font Forge and BirdFont can't properly display or convert these style variations. I'm not even sure if any (expensive) commercial font editors such as FontLab (around $500 USD) can handle this font format properly or not?<br>\n<br>\nIn fact the only way I've read that you can convert these font's alternate styles into traditional, standalone TTF fonts is to first convert them to woff2 (web) font format with command line tools that support variable fonts, and then convert the output from that to .ttf format.<br>\n<br>\nWebTalk or any thing running within a Web Browser Engine, can likely use variable fonts easily as these formats (variable-TTF and woff2) were invented specifically for efficient use on the web (a single vector font download instead of one file per each weight or style is much more efficient)<br>\n<br>\nBottom line is you probably want to avoid these fonts for desktop app use.",
+   "id": 17661,
+   "notices": [],
+   "subject": "Variable Fonts like some of those found on Google Fonts",
+   "time": "2025-12-01T16:52:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here is a button script that checks if a font file is a variable font or not, by searching for an 'fvar' table within the font file:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ON MOUSEUP\n   ANSWER file \"Pick a font file to test for variable font tables...\"\n   if it is not empty and it ends with \".ttf\" or it ends with \".otf\" then\n      put it into tFontFile\n      answer \"IS VARIABLE FONT = \" &amp; isVariableFont( tFontFile )\n   end if\nend MOUSEUP\n\nfunction isVariableFont pFontFile\n   if there is a file pFontFile then\n      open file pFontFile for binary read\n      read from file pFontFile until \"fvar\"\n      put byte -4 to -1 of it into tTableTag\n      close file pFontFile\n      if tTableTag contains \"fvar\" then\n         return true\n      else\n         return false\n      end if\n   else \n      return \"File not found\" for error\n   end if\nend isVariableFont\n\n</code></pre></div>\nI've done only limited testing of this script, but it seems to work, correctly flagging 'Honk.ttf' (from Google Fonts) as a variable font, while not flagging non-variable, normal .ttf font files (such as that Atkinson Font).<br>\n<br>\nThe script above could be modified to also detect Color information in OTF (OpenType-SVG) format fonts for platforms where color .otf fonts render in black (Linux, and probably Windows) instead of color. If the OTF font file contains an 'SVG ' (including the trailing space) table marker then it likely contains color information.",
+   "id": 17662,
+   "notices": [],
+   "subject": "Re: Variable Fonts like some of those found on Google Fonts",
+   "time": "2025-12-01T18:06:08+00:00"
+  }
+ ],
+ "title": "Variable Fonts like some of those found on Google Fonts"
+}

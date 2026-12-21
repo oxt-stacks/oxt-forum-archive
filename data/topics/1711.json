@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 1711,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://www.growlybird.com/write/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.growlybird.com/write/index.html</a><br>\n\n<blockquote class=\"uncited\"><div>Write can import Microsoft Word files, and also RTF and its <strong class=\"text-strong\"><span>deranged cousin RTFD</span></strong>.</div></blockquote>\n\nEmphasis is mine.<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Rich_Text_Format_Directory\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Rich_Text ... _Directory</a><br>\n<br>\nI don't just suppose OXT Lite can cope with .rtfd documents . . .<br>\n\n<blockquote class=\"uncited\"><div>Like RTF, RTFD files can be opened on macOS, which supports bundles.</div></blockquote>\n\nAiblins I jalouse OXT does not support bundles.",
+   "id": 18291,
+   "notices": [],
+   "subject": "Handling RTFD documents?",
+   "time": "2025-12-13T18:55:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18291#p18291\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 6:55 pm</span></cite>\n<a href=\"https://www.growlybird.com/write/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.growlybird.com/write/index.html</a><br>\n\n<blockquote class=\"uncited\"><div>Write can import Microsoft Word files, and also RTF and its <strong class=\"text-strong\"><span>deranged cousin RTFD</span></strong>.</div></blockquote>\n\nEmphasis is mine.<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Rich_Text_Format_Directory\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Rich_Text ... _Directory</a><br>\n<br>\nI don't just suppose OXT Lite can cope with .rtfd documents . . .<br>\n\n<blockquote class=\"uncited\"><div>Like RTF, RTFD files can be opened on macOS, which supports bundles.</div></blockquote>\n\nAiblins I jalouse OXT does not support bundles.\n</div></blockquote>\n\nApple's RTFD (the D stands for Directory) is a bundle format, like .pkg, .band, .app, etc.<br>\nA bundle is simply a folder with a known bundle name-extension on the end of the folder's name.<br>\nWhich means we can peek inside of the .rtfd bundle in the Finder by right-clicking and selecting \"Show Package Contents\", where you might see soemthing like this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8683\" class=\"postimage\" alt=\"Screenshot 2025-12-17 at 7.58.05 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-17 at 7.58.05 PM.png (361 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo with xT script 'read from file' (or use 'URL' container), we can go into that folder and read any/all of the regular styled text .rtf file(s) and any other files that might be included inside the bundle (such as images used in the document (or even archive zip file attachments) and bring it into a text field that way. <br>\n<br>\nI'm not sure how regular .RTF format handles embedding images into the styled text, but I doubt 'the RTFText' fld property would know what to do with any embedded images (but I could be wrong about that). With Apples (NeXT) .RTFD bundle format, any images are right there inside the bundle/folder so you can at least import them into image controls separately.",
+   "id": 18451,
+   "notices": [],
+   "subject": "Re: Handling RTFD documents?",
+   "time": "2025-12-18T01:14:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That's a godd and comprehensive reply.<br>\n<br>\nI posted the original guff because of what I read on the Growly website, which interested me largely from a theoretical-only point of view.",
+   "id": 18463,
+   "notices": [],
+   "subject": "Re: Handling RTFD documents?",
+   "time": "2025-12-18T08:23:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "I don't know anything about RTFD format, but \"Over there\" there was a question about adding header and footer data to a document output ready for printing, saving, emailing etc.<br>\n<br>\nA possible solution was proposed and I counter-offered a way to achieve this via the use of \"merge\" with the data collected from the RTFtext of styled fields. It worked in a very basic manner, but Richmond struggled with crashes (throwing a bluey).<br>\n<br>\nThis weekend I've poked into RTF specifications a bit more and made a (still limited, but caters for different colours, fonts, styles in header, body, footer sections). There's quite a bit more involved in managing the fonts and colours than when I thought of this originally (I was basing it on an old (ancient) report writer I made which only had one style and colour to consider). This stack works in OXTLite, in my testing.<br>\n<br>\n@richmond62, open this stack and click the button. If you get a document launched it should show the same content. If so, good and I'll work on a few tweaks (eg choice of letter/A4 paper size, some meta-data such as author etc).<br>\n<br>\nIf not, let me know what's wrong and I'll try and adjust to suit your environment (it works fine here).<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8752\" rel=\"nofollow ugc noopener\">RTF Merge.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(7.98 KiB) Downloaded 39 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 18704,
+   "notices": [],
+   "subject": "Re: Handling RTFD documents?",
+   "time": "2026-01-04T19:05:35+00:00"
+  }
+ ],
+ "title": "Handling RTFD documents?"
+}

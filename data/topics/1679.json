@@ -1,0 +1,177 @@
+{
+ "forum": 8,
+ "id": 1679,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "So having learnt about the colorization settings I have tested my changes and believe them to be good.  There is one minor issue in that the script line count is white on white for the selected row:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8517\" class=\"postimage\" alt=\"Script Lines issue in dark mode\"></dt>\n\t\t\t<dd><em>Script Lines issue in dark mode</em></dd>\t\t\t<dd>Screenshot 2025-12-07 at 16.32.21.png (23.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThis only occurs with the selected row so I can live with it until I find a solution.<br>\n<br>\nThe modifications mean that the Project Browser changes with the change of system appearance i.e. between light and dark.  The before modification is hard to read as it defaults to grey rows with black text.<br>\n<br>\nTo make the changes please follow these instructions:<br>\n<br>\nYou will be modifying two handlers in two different stacks.<br>\n<br>\n1) Make a backup of your copy of OXTLite 114 5/6.<br>\n2) Open OXTLite<br>\n3) Open the Project Browser<br>\n4) Locate stack \"revcore\" in the list.<br>\n5) Expand the details of \"revcore\" to reveal \"revDataViewControl\"<br>\n6) Expand revDataViewControl<br>\n7) Expand card id 1002<br>\n8) Select DataView Behavior<br>\n9) Control click and select edit script from the drop down<br>\n10) Move to the script editor and navigate to command _HiliteControl.<br>\n11) Either edit or replace the command with the updated version below:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>private command _HiliteControl pControl, pBoolean\n   local theRow, theColor\n   \n   --# Added by skids 7 Dec 2025\n   put the SystemAppearance into tAppearance\n   \n   if there is a control \"Background\" of pControl then \n      if pBoolean then\n         set the backgroundColor of control \"Background\" of pControl to _GetHiliteColor()         \n      else\n         set the wholeMatches to true\n         put the dvRow of pControl into theRow\n         if theRow mod 2 is kAlternatingRowModValue then\n         \n         \tIf tAppearance is \"dark\" then\n         \t\tset the backgroundColor of control \"Background\" of pControl to 126,126,126\n         \telse\n            \tset the backgroundColor of control \"Background\" of pControl to _GetEffectiveColor(\"alternate row color\")\n            \t-- tperry 5/10/2025 -- neutral darker view for datagrid background\n            \t--set the backgroundColor of control \"Background\" of pControl to 126,126,126\n            end if\n         else\n         \tIf tAppearance is \"dark\" then\n         \t\tset the backgroundColor of control \"Background\" of pControl to 97,97,97\n         \telse\n         \t\tset the backgroundColor of control \"Background\" of pControl to _GetEffectiveColor(\"row color\")\n            \t-- tperry 5/10/2025 -- neutral darker view for datagrid background\n           \t\t-- set the backgroundColor of control \"Background\" of pControl to 97,97,97\n           \tend if\n         end if            \n      end if\n      \n      put the backgroundColor of control \"Background\" of pControl into theColor\n   else\n      if pBoolean then\n         put _GetHiliteColor() into theColor\n      else\n         put _GetEffectiveColor(\"row color\") into theColor\n      end if\n   end if\n   \n   put the lockMessages into msgsAreLocked\n   unlock messages\n   set the dvHilite [theColor] of pControl to pBoolean\n   set the lockMessages to msgsAreLocked\n   \n   return empty\nend _HiliteControl</code></pre></div> <br>\n<br>\n12) Once complete press the Script Editor  \"Apply\" button.<br>\n13) Move back to the Project Browser pane and ctrl click on stack \"revcore\" and select \"save\" to save the changes<br>\n<br>\nSecond Modification<br>\n14) Again in Project Browser scroll to the entry for revIDELibrary.<br>\n15) ctrl/right click on entry and select the option to edit the script, all 12795 lines of it.<br>\n16) Locate the line with function definition : function revIDEColor pTag (circa line 2511)<br>\n17) Either edit or replace the function to match the script with this code, note all the changes are at the top of the function with nothing changed after the third case clause:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function revIDEColor pTag\n\n   --# Added by skids 7 Dec 2025.\n   put the SystemAppearance into tAppearance\n   --\n   \n   if pTag is \"edition_color\" then\n      return revEnvironmentEditionProperty(\"color\")\n   end if\n   \n    -- Change by Skids, 7 Dec 2025, added colour switching to text based on systemappearance \n   -- which is stored in var tAppearance. First 3 case clauses have been modified with the\n   -- original code commented out.\n   \n   switch pTag\n      --case \"text_1\"\n         --return \"0,0,0\"\n         --break\n      --case \"text_2\"\n         --return \"125,125,125\"\n         --break\n      --case \"text_3\"\n        -- return \"255,255,255\"\n         --break\n         \n         -- Colour switching added by Skids 7 Dec 2025 first 3 clause\n         case \"text_1\"\n      \tif tAppearance is dark then\n      \t\treturn \"255,255,255\"\n      \telse\n      \t\treturn \"0,0,0\"\n        end if\n         break\n      case \"text_2\"\n      \tif tAppearance is dark then\n      \t\treturn \"201,201,201\"\n      \telse\n      \t\treturn \"125,125,125\"\n        end if\n         break\n      case \"text_3\"\n      \tif tAppearance is dark then\n      \t\treturn \"255,255,255\"  --white\n      \telse\n      \t\treturn \"0,0,0\"\n        end if\n         break\n      case \"dataView_rowColor\"\n         return \"255,255,255\"\n         break\n      case \"dataView_rowAlternateColor\"\n         return \"238,238,238\"\n         break\n      case \"dataView_hiliteColor\"\n         return \"48,160,209\"\n         break\n      case \"dataView_alternateHiliteColor\"\n         return \"34,154,206\"\n         break\n      case \"dataView_TextHiliteColor\"\n         return \"255,255,255\"\n         break\n      case \"dataView_scriptBackgroundColor\"\n         return \"34,154,206\"\n         break\n      case \"dataView_scriptErrorBackgroundColor\"\n         return \"255,0,0\"\n         break\n      case \"dataView_disclosureIconColor\"\n         return \"99,99,99\"\n         break         \n      case \"dataView_disclosureIconHiliteColor\"\n         return \"216,216,216\"\n         break \n      case \"palette_background\"\n         if the platform is \"Win32\" then\n            return \"240,240,240\"\n         else\n            return the effective backgroundColor of this stack\n         end if\n         break\n      case \"propertyInspector_multiValueBackground\"\n         return \"200,206,215\"\n         break\n   end switch\n   \n   return ideColorGet(pTag)\nend revIDEColor</code></pre></div>\n\n18) Apply the changes.<br>\n19) Switch back to Project Browser and save the stack \"revIDELibrary\"<br>\n20) Thats it.<br>\n<br>\nPlease note that the Project Browser will switch background and text colour depending on the OS setting on Mac.  However, it only updates when it is resized or scrolled unlike some other elements of the IDE.<br>\n<br>\nbest wishes<br>\nS",
+   "id": 17940,
+   "notices": [],
+   "subject": "Project Manager - modifications take 2",
+   "time": "2025-12-07T17:01:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Brilliant. Well tracked down.<br>\n<br>\n[OXT.app]/Contents/Tools/Toolset/libraries/revidelibrary.8.livecodescript\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8519\" rel=\"nofollow ugc noopener\">revidelibrary.8.livecodescript</a></dt>\n\t\t\t\t\t\t<dd>(441.67 KiB) Downloaded 53 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n[OXT.app]/Contents/Tools/Toolset/palettes/revCore.8.livecode\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8518\" rel=\"nofollow ugc noopener\">revCore.8.livecode</a></dt>\n\t\t\t\t\t\t<dd>(245.54 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAdded into OXT Lite. Many thanks.<br>\n<br>\n<br>\nAlso:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8520\" class=\"postimage\" alt=\"Screenshot 2025-12-07 at 18.00.38.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-07 at 18.00.38.png (108.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nAt least we are seeing the same thing now.",
+   "id": 17946,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-07T18:00:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Over here on MacOS 12 that is a vast improvement: Thank you very much.",
+   "id": 17951,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-07T18:33:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "To fix the hilited count of scriptlines make a further change in revIDEColors<br>\n<br>\nscroll down the case handlers until the line case \"dataview_TextHilitecolor  and change the colour it returns to \"240,200,0\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>case \"dataView_TextHiliteColor\"\n         --return \"255,255,255\" --white\n         -- modified by skids 7 Dec 2025\n            return \"240,200,0\"\n         break</code></pre></div>\n\nThis change how the script lines count is displayed in the project browser on the selected row.<br>\n<br>\nS",
+   "id": 17970,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-07T20:37:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If you were to use this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>case \"dataView_TextHiliteColor\"\n         return the accentColor\n         break\n         </code></pre></div>\nIt would then pick up on the system accentColor, the same as the handlers list currently does on the left of the script editor.",
+   "id": 17972,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-07T21:11:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>return the accentColor</div></blockquote>\nThanks, I will use it in my next update.<br>\n<br>\nI am presently looking through the code of the Project Browser with a view to removing all the hard coded colour definitions and replacing them with calls to revIDEColor.  The advantage will be that all colour settings for the Project Browser will be in one place.<br>\n<br>\nAt the moment a number of the case statements in revIDEColor that return colour codes are never called which leads me to conclude that the developers were in the process of modifying the Project Browser but never finished the task for version 9.6.3.<br>\n<br>\nAlso, reviewing the  Project Browser Template stacks shows a number of commented out lines that refer to colour variables such as \"Theme_5\".  Theme_5 is not in the \"case\" call in function revIDEColor (stack \"revIDELibrary\") but it is in the function IDEColorGet which is defined in stack \"revCore\".<br>\n<br>\nDeep down in the template stacks some colours are being set with calls to revIDEColor and others by calls to IDEColorGet.  Again I conclude that Livecode Ltd were in the process of moving colour setting calls to revIDEColor in stack \"revIDELibrary\" and in the case of the Project Manager did not finish in time for version 9.6.3.<br>\n<br>\nI propose to change all the colour settings made by the Project Browser to calls to revIDEColor.  However, I am new to editing the IDE and wonder if the experts think this is of value to the project?<br>\n<br>\nS",
+   "id": 17983,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T08:11:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the developers were in the process of modifying the Project Browser but never finished the task for version 9.6.3.</div></blockquote>\n\nMy main grouse with 'the developers' was that they were always claiming they were in the process of modifying something when they were not; they were being distracted by the next big thing, and as a result the whole shebang is full of half-completed bits and bobs which are presented as done deals.",
+   "id": 17986,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T08:22:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>they were being distracted by the next big thing, and as a result the whole shebang is full of half-completed bits and bobs which are presented as done deals.</div></blockquote>\n\nYes I think you are correct and lets not forget that this sort of stuff is boring when compared with producing new exciting stuff.  Also they were probably starting to work on the very new Create so LC Community et al went on the back burner.<br>\n<br>\nS",
+   "id": 18008,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T10:39:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "There is sufficient evidence to believe that LiveCode is no longer on the back burner, it is probably out the back of the house with a few curls of smoke as it turns into a carbonised mass.<br>\n<br>\nFor starters: LIveCode is now unobtainable except as a sort of 'pimple' on LC Create mainly for types who want to delay their adaptation to Create as long as possible.<br>\n<br>\nSo any further work on what was LiveCode, as we understand it, rests in our hands, and our hands alone.<br>\n<br>\nI wrote many, many times on the LC forums about LC not sorting out odds and sods before they rushed hell for leather after the next big thing, and got slammed for it many, many times, as well as 2 highly offensive private emails from their boss.",
+   "id": 18011,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T11:48:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18011#p18011\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 08, 2025 11:48 am</span></cite>\nI wrote many, many times on the LC forums about LC not sorting out odds and sods before they rushed hell for leather after the next big thing, and got slammed for it many, many times, as well as 2 highly offensive private emails from their boss.\n</div></blockquote>\n\nThis is why I mentioned new (and old) users alike <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17870#p17870\" class=\"postlink\" rel=\"nofollow ugc noopener\">need to be listened to</a>. When we spot bugs, especially the more annoying ones, we need to have a way of working collaboratively. Currently this forum is the only way that's happening, but because a discussion as to why a change has been made also needs to happen, it needs multiple people to be looking at it.<br>\n<br>\nI know it's certainly felt like it's all been on my shoulders, so with reflection - I'm sorry if some of my comments have come across a bit terse or belligerent at times. It's probably my style of writing - I rarely mean offense, but I do have a very direct way of putting things occasionally.<br>\n<br>\nThe rest of the time I'm rambling.",
+   "id": 18012,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T12:15:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>I wrote many, many times on the LC forums about LC not sorting out odds and sods before they rushed hell for leather after the next big thing, and got slammed for it many, many times, as well as 2 highly offensive private emails from their boss.\n</div></blockquote>\n\n#Richmond  The thing is they had to go for the next big thing because they had to generate money as the company had gone bankrupt and was in special measures or whatever the term is.  I think that the crowd funding kept them going and once they cleared the depts they dropped Livecode in favour of the all new Create.  I also suspect that they have one or two very rich organisations that are willing to pay the per seat license costs.  I may well have jumped to Create but the new licences just would not work for me and added to much friction and costs.  The thing is I don't think Create is delivering as expected and I'm glad I did not stump up for the privilege of being an Alpha/Beta tester.  But then I biased and preaching to the choir.",
+   "id": 18013,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T12:30:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think anyone from the outside looking in (trying to be as neutral as possible) - It's hard to make sense of the licensing, what exact restrictions exist, and the mere fact that standalones connect as a requirement to check for a valid subscription -- that's an instant deal breaker for me. I don't want to be stopped using someone's app because a small developer decided not to pay a bill with LiveCode, suddenly meaning a program I might rely upon is stymied overnight.<br>\n<br>\nI would have liked there to be more competition - Livecode needs Supercard to exist, because competition drives improvements (largely). It's also a huge shame that Supercard isn't seemingly advancing. I would have loved LC-Create and Supercard to be vying for top-spot, and perhaps even for others to step up with their own commercial xTalk IDE offerings.<br>\n<br>\nThe thing is, perhaps it's not profitable: perhaps there's not enough money in it. Perhaps Apple and Microsoft are doing all they can to push their own development IDEs over anything else (competition commission again?), and leaving no room for anyone else's IDE in the mix. <br>\nOr perhaps the issue is greater: that there will be no programmers in future? That everything is 'dumbed down' and perhaps algorithms will get to the 'no code'-drag-and-drop self code writing stage that has been repeatedly promised, but even in LC-Create - I'm guessing you'd have to carefully watch it doesn't go off topic, lose focus etc. 'Hallucinations' of algorithms are still a huge issue for any 'AI' algorithm and any agentic coding tool. Plus they are prone to wander and lose focus continuously. They are also known for deleting vast swathes of code without asking, so if you had a large project, the chances of it remaining intact using one of these tools is fairly slim. <br>\n<br>\nIf linux was the only game in town, I'd still continue to develop for that and the web since those are relative bastions of freedom (at the moment).<br>\n<br>\nBut then I'm not doing any of this for money, it's purely a hobby, and if I never make a penny from it - I frankly don't mind. I'm not a company with staff wages to support and certainly don't want to ever 'be in charge' of anyone.<br>\n<br>\nI don't envy anyone trying to run that as a commercial business.",
+   "id": 18015,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T12:41:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have moved the rest of this discussion into a <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18020#p18020\" class=\"postlink\" rel=\"nofollow ugc noopener\">collaborative efforts topic</a>...",
+   "id": 18021,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T13:12:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Or perhaps the issue is greater: that there will be no programmers in future? That everything is 'dumbed down' and perhaps algorithms will get to the 'no code'-drag-and-drop self code writing stage that has been repeatedly promised, but even in LC-Create - I'm guessing you'd have to carefully watch it doesn't go off topic, lose focus etc. 'Hallucinations' of algorithms are still a huge issue for any 'AI' algorithm and any agentic coding tool. Plus they are prone to wander and lose focus continuously. They are also known for deleting vast swathes of code without asking, so if you had a large project, the chances of it remaining intact using one of these tools is fairly slim.</div></blockquote>\n\nJust have a look at the Christmas Coca-cola advert created AI and hated by humans.  All sorts of issues.  Great lecture from the point of view of a professional product photographer here.  <a href=\"https://www.youtube.com/watch?v=3PfWzHpT_Kw\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=3PfWzHpT_Kw</a> . <br>\n<br>\nIt will be the same for AI created code.  Also my understanding is that AI relies on what is already published to build its Large Language Model so in my mind as more AI rubbish is published the more rubbish AI will become.  I read the the AI bubble may be about to pop.<br>\n<br>\nS",
+   "id": 18022,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T13:21:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I think the best way to understand the whole situation is to look at a painting by Vermeer, and then one produced with A.I., and while you are doing that to try and have a cuddle with a computer.",
+   "id": 18023,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T13:33:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8536\" class=\"postimage\" alt=\"johannes-vermeer.jpg\"></dt>\n\t\t\t\t\t\t<dd>johannes-vermeer.jpg (137.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8537\" class=\"postimage\" alt=\"serverhugger.jpg\"></dt>\n\t\t\t\t\t\t<dd>serverhugger.jpg (16.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18024,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T14:31:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "That Vermeer loved his wall paper <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">",
+   "id": 18025,
+   "notices": [],
+   "subject": "Re: Project Manager - modifications take 2",
+   "time": "2025-12-08T15:33:30+00:00"
+  }
+ ],
+ "title": "Project Manager - modifications take 2"
+}

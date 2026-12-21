@@ -1,0 +1,209 @@
+{
+ "forum": 15,
+ "id": 733,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm in the middle of compiling the MacOS engine.<br>\nIn the \"LCCE_PrebuiltBinaries\", I'm missing the file:<br>\n<br>\nThirdparty-e5e050573c226f60acfbb9107c2b4aea853b0cbe-mac-Universal-PIC.tar.bz2<br>\n<br>\nThere may be more, but that's what it's told me I'm missing so far.<br>\n<br>\nCan anyone help me locate this file as I can't move forward without it.",
+   "id": 6286,
+   "notices": [],
+   "subject": "",
+   "time": "2024-02-03T20:34:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I can help, are we looking thru GitHub(s) here?",
+   "id": 6291,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T03:46:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not so much.<br>\nThose prebuilt libraries were part of the Livecode github, and are required for the builds to succeed. They are needed in the build process to actually create the engine.<br>\n<br>\nSomeone very (very) kindly supplied me a google drive link, which meant I could put all the prebuilt libraries in the right places - and that's how we now have a recompiled LCC 9.7 engine for linux (without the registration requirement), built from source.<br>\n<br>\nI'd like to do the same for MacOS, so I need these files (and probably more that I've not encountered yet). - I need a magical google drive link - please if anyone is reading this and wants to PM me a secret link.<br>\n<br>\nThis is now behind a username and password wall;<br>\n<a href=\"https://downloads.livecode.com/prebuilts\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://downloads.livecode.com/prebuilts</a><br>\n... so nobody will be able to make an updated engine if they do not have these files.<br>\n<br>\nI'm also optimistic that this can be used to generate a native Mac Arm version - Arm support arrived in 9.6.8 (see the release notes here <a href=\"https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf</a>)<br>\nAlthough 'experimental', page 3 lists the option of running the IDE natively on Arm.<br>\nAs this sourcecode on github (that I safely have a copy of now, so if it's pulled from existence, It's no problem) - it's actually the last version posted \"9.7 dp1\" to the community. I'm hoping this has the necessary switches to compile an arm version properly. I'm hopeful.<br>\n<br>\nI also want to see if building the new engine fixes the menus 'properly'.<br>\n<br>\nThere's also other reasons I want to produce a recompile.<br>\nOn page 9 of the 9.6.8 release notes, there's a fix to the systemversion bug properly - so my updated 9.7 DP1 engine code should contain this fix (I hope).<br>\n<br>\nPage 10 of that release notes, goes into more details about all the things that have been fixed:<br>\n<a href=\"https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf</a><br>\n<br>\nI'm also hoping that this 9.7 DP1 source contains fixes for these:<br>\n<br>\nFixes a bug in the windows media player control<br>\n<a href=\"https://github.com/livecode/livecode/pull/7358\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/pull/7358</a><br>\n<br>\nAre HTML5 standalones a valid option now?<br>\n<a href=\"https://github.com/livecode/livecode/pull/7330\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/pull/7330</a><br>\n<br>\nSo, I have very good reasons for wanting the gather all these bits together - with all the files I need collated into one location, the engine can be developed further. Without these prebuilt files, it's kind of dead in the water.<br>\n<br>\n(Also worth noting, the version you download from the Livecode git repo isn't 100% correct - it won't compile the engine with GCC under modern linux.) I've fixed the bash and C++ compiler and linker scripts so you can now build this on modern Linux (ubuntu 22+). I have also been able to pull in all the updated libraries and bug-fixes that this also includes. <img src=\"https://www.tsites.co.uk/sites/openxtalk/images/tick.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nUnder MacOS, the xCode build project that the GYP tool generates, would not succeed as the version on the git repo is tied to earlier versions of xCode (6.2). This stops a modern JDK from being used. I have also fixed this and can now use xCode 11 upwards, the JDK from January 2024 and python 3 libs, (but I need the prebuilt binaries to fully test compilation success). <img src=\"https://www.tsites.co.uk/sites/openxtalk/images/tick.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nBy building new engines (without the registration requirement), it should also bring the following bug fixes along to the party:<br>\n<br>\n<a href=\"https://downloads.livecode.com/livecode/9_6_5/LiveCodeNotes-9_6_5.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://downloads.livecode.com/livecode ... -9_6_5.pdf</a><br>\n<br>\nThe Android engine is now built using version 30 of the Android API, a requirement for new apps submitted to the Google Play store.<br>\nmobilePickContact will now request permission to read contact data<br>\nImprove speed of appending to large strings and encoding large arrays on Windows<br>\nFix long engine exit time when many loaded fonts and objects/paragraphs are still in memory<br>\n<br>\n<a href=\"https://downloads.livecode.com/livecode/9_6_6/LiveCodeNotes-9_6_6.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://downloads.livecode.com/livecode ... -9_6_6.pdf</a><br>\n<br>\nIt is now possible for Android apps to be built with adaptive icons<br>\nIt is now possible for Android apps to specify which other apps are accessible via URL schemes<br>\nA new function iphoneSafeAreaInsets has been added which returns the safe area insets of the current device<br>\nSaving a standalone for iOS 15 or later now works correctly<br>\nOpening HyperCard stacks will no longer cause a crash<br>\nSupport for the system date and the system time has been added on Android<br>\nA stack's rect will no longer become out of sync with its actual position after being moved in the IDE on macOS (BRILLIANT!)<br>\nConversions between global and local co-ordinates are now correct on multi-screen macOS systems. (BRILLIANT - REALLY NEEDED IN OXT)<br>\nThe performance of the script editor while typing has been improved (Excellent - I reported that Windows felt sluggish doing this)<br>\nScripts which run without locking the screen are no longer slower on macOS Big Sur and later<br>\nDefault buttons and progress bars will no longer cause unnecessary CPU usage on macOS 10.10 (Yosemite) or later<br>\nThe byteOffset function will no longer cause incorrect results in some cases nor cause a crash.<br>\nScripts containing accented characters will no longer incorrectly report being externally modified.<br>\nUsing the print link command when printing to PDF on Windows no longer causes a crash.<br>\nA significant memory leak in the browser widget on macOS has been resolved (YESSS!!)<br>\nAudio-only players no longer consume excessive CPU when in Edit Mode on macOS Big Sur.<br>\nWebGL content now displays in the browser widget when running on macOS 12.x (Monterey)<br>\nBuilding iOS apps using Xcode 13.2 with the iOS 15.2 SDK is now supported<br>\nThere is no longer a delay when opening the IDE menus on macOS (<span style=\"color:#ff0000\">THIS, might just be what I'm looking for! - seems to suggest an nsMenu rewrite for the engine under MacOS. I won't know until I test this under Sonoma to be sure</span>)<br>\n<br>\n<a href=\"https://downloads.livecode.com/livecode/9_6_7/LiveCodeNotes-9_6_7.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://downloads.livecode.com/livecode ... -9_6_7.pdf</a><br>\n<br>\nLiveCode (and for our purposes, OXT) will no longer potentially crash if there is an unsupported system date or time format in use on macOS.<br>\nThe time taken to clone a stack when the message box is open has been reduced.<br>\nGradients now print correctly when targetting the system printer on macOS.<br>\nIDE responsiveness will no longer reduce after the message box has been opened and then closed (memory leak bug I think)<br>\nBuilding a standalone for 64-bit Windows no longer includes and loads unnecessary dialog stacks (great!)<br>\nThe engine will no longer crash when attempting to access the camera or microphone on recent version of macOS.<br>\nWindows will no longer redraw incorrectly when another window is running a visual effect.<br>\nThe entries of directory syntax in LCB will no longer crash when used on Windows. (these next 3 might interest you Paul)<br>\nOther processes can now read from a file currently being targetted by the LCB contents of file operation on Windows<br>\nUsing the LCB property chunk to access a custom property will no longer cause a crash<br>\n<br>\n<a href=\"https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://tekkieuni.livecode.com/LiveCodeNotes-9_6_8.pdf</a><br>\n<br>\nOn macOS, the systemVersion will now return the correct value on all operating system versions (mentioned above, but it's cool!)<br>\nAppleScript can now be used to control other applications from both the IDE and standalones on macOS.<br>\nThe minWidth, maxWidth, minHeight and maxHeight properties now work correctly on stacks which have their scaleFactor set.<br>\nThe return value of do as applescript is now formatted correctly when running through Rosetta on Apple architecture macs.<br>\nUsing the image variant of export when the source is not an image object will no longer cause a crash (excellent!)<br>\nUpdating the screen in a tight loop on macOS will no longer cause memory usage to slowly increase.<br>\n<br>\nedit: This next bit is for Paul, for his Fork of the Livecode source:<br>\nThe file: <br>\n<a href=\"https://github.com/livecode/livecode/blob/develop/engine/src/environment/stackbehavior.livecodescript\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/bl ... codescript</a><br>\n<br>\nLine 986, where the 'else' statement begins:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>  else\n      put empty into url (\"file:\" &amp; tFirstRunPath)\n      return false\n\t  -- make the firstrun file anyway (tperry)\n\t  open file tFirstRunPath\n      close file tFirstRunPath\n   end if\nend firstRun</code></pre></div>\n\nThis will always create the first run file, and returns 'false' even if it's not there - false as in 'does the registration window need to be shown? = false'<br>\n<br>\nWhy make the file if it doesn't need it? Because having this firstrun file there will prevent the registration dialog from showing if you open LCC  9.6.x which would normally look for it, so it'll help those builds too (if you have multiple builds on your system at once).<br>\n<br>\nI tried to submit this to your github fork at:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Community-DPE/blob/87c68e366d904eb0c8902a910d2f5199b7b2fc8b/engine/src/environment/stackbehavior.livecodescript#L4\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... escript#L4</a><br>\n<br>\nBut the changes won't 'stick'. So please copy and paste that code in as appropriate.",
+   "id": 6293,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T08:39:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "9.7 existed when LC stopped open source, so that might mean it does NOT have stuff in the 9.6.8 release.",
+   "id": 6298,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T16:41:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6298#p6298\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 4:41 pm</span></cite>\n9.7 existed when LC stopped open source, so that might mean it does NOT have stuff in the 9.6.8 release.\n</div></blockquote>\n\nI don't know. I'm quite hopeful because I've found a rewritten menu code, and plenty of references to arm build targets in there for MacOS. I won't know until I have the missing prebuilts referenced above.",
+   "id": 6299,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T16:42:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6299#p6299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 4:42 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6298#p6298\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 4:41 pm</span></cite>\n9.7 existed when LC stopped open source, so that might mean it does NOT have stuff in the 9.6.8 release.\n</div></blockquote>\n\nI don't know. I'm quite hopeful because I've found a rewritten menu code, and plenty of references to arm build targets in there for MacOS. I won't know until I have the missing prebuilts referenced above.\n</div></blockquote>\n\nSo, I'm firmly on the wrong side of that paywall; just how it is.<br>\nWe are using what's open-source, right? I mean, like this can't come back to bite us in the...",
+   "id": 6303,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T18:21:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6303#p6303\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 6:21 pm</span></cite>\nSo, I'm firmly on the wrong side of that paywall; just how it is.<br>\nWe are using what's open-source, right? I mean, like this can't come back to bite us in the...\n</div></blockquote>\n\nEverything I'm using is/was and should still be in the LC Community GitHub page. The prebuilts were released as part of the LC community github code, and they were in a subfolder, and had their own read me (which is now empty). <br>\n<br>\nI can tell where they should be as the build scripts reference them still. <br>\nI've been supplied the Linux ones already, like I say. Just need the MacOS ones and whatever windows engine build will ask me for. <br>\n<br>\nWithout the prebuilts, which the Engine build requires, the github code is very incomplete.",
+   "id": 6305,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-04T18:52:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "It's... odd, but I forked their entire tree the instant I read the news, right along with a bunch of crap I shouldn't have:<br>\n<br>\n<a href=\"https://github.com/overclockedmind\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/overclockedmind</a><br>\n<br>\nI also renamed the folders, which it warned me not to do. Whoops.<br>\n<br>\nAnd yet, that file isn't in my repo anyplace. This leads me to the assumption that it got moved <strong class=\"text-strong\">after</strong> the news broke of it happening.<br>\n<br>\nOpen source software should NOT be behind some paywall; I agree with you there. Kind of a RedHat/RHEL sort of move, in my opinion. I am just watching our collective tail, if you will.",
+   "id": 6309,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T01:45:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6305#p6305\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 6:52 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6303#p6303\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 04, 2024 6:21 pm</span></cite>\nSo, I'm firmly on the wrong side of that paywall; just how it is.<br>\nWe are using what's open-source, right? I mean, like this can't come back to bite us in the...\n</div></blockquote>\n\nEverything I'm using is/was and should still be in the LC Community GitHub page. The prebuilts were released as part of the LC community github code, and they were in a subfolder, and had their own read me (which is now empty). <br>\n<br>\nI can tell where they should be as the build scripts reference them still. <br>\nI've been supplied the Linux ones already, like I say. Just need the MacOS ones and whatever windows engine build will ask me for. <br>\n<br>\nWithout the prebuilts, which the Engine build requires, the github code is very incomplete.\n</div></blockquote>\n\nOh, I would file that under \"[redacted comment]\"",
+   "id": 6312,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T03:34:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "This, THIS I believe in, is right, and is why really, anyone who produces a pre-built stack and hands it past themselves, or their org/company, needs to also include a link to their actual stack (I don't believe pictures/models/sounds/assets are included, but IANAL) where the code of the stack can be freely downloaded.<br>\n<br>\nThat was not an issue until LCC became GPL licensed. Now, it is.",
+   "id": 6353,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T19:56:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "We might file a request for assistance to <a href=\"https://www.eff.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.eff.org/</a> and/or similar. They might offer their aid.<br>\n<br>\nAn AI once wrote (about two minutes ago) this for me:<br>\n<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\"The Electronic Frontier Foundation (EFF) is a nonprofit organization that defends civil liberties in the digital world. Founded in 1990, the EFF uses policy analysis, technology development, grassroots activism, and impact litigation to champion free expression, user privacy, and innovation.\"</code></pre></div>\n\nEDIT: Referred to a user then immediately referred to elsewhere, negating this part of my post.",
+   "id": 6354,
+   "notices": [
+    "Last edited by overclockedmind on Mon Feb 05, 2024 8:18 pm, edited 2 times in total."
+   ],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T20:00:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, but let's just have it straight.<br>\nAre you here to help, or are you here to hinder?<br>\n<br>\nThat's not an accusation. Myself and others are wondering.",
+   "id": 6359,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T21:22:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You did not answer my question above.",
+   "id": 6361,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T21:34:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6359#p6359\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 05, 2024 9:22 pm</span></cite>\nOkay, but let's just have it straight.<br>\nAre you here to help, or are you here to hinder?<br>\n<br>\nThat's not an accusation. Myself and others are wondering.\n</div></blockquote>\n\"Others\"? Why is this community so prone to secret conversations? The best way to address issues that arise in public discussion is to ask the only person who can answer them.<br>\n<br>\nNow that you've broken the bond of secrecy and asked:<br>\n<br>\nI believe there may be benefit to continuing an open source version of LC's xTalk. I believe the sum of my posts here reflect that.<br>\n<br>\nIf that aligns with your goals, you may consider that helpful.<br>\n<br>\nBut please keep in mind that if I write something you don't personally like, your disposition doesn't change my intention.<br>\n<br>\nThis subthread is tantamount to requiring a loyalty oath, likely off-putting to passersby. I'll leave it to the moderator to determine if it reflects the goals of the project.",
+   "id": 6362,
+   "notices": [],
+   "subject": "Re: Stopping me moving forward with Mac compiling",
+   "time": "2024-02-05T21:40:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "As a side note, I recognize that you'd asked another question in the other thread. My not answering it there is not a matter of choice; the thread has been locked.<br>\n<br>\nIf there's anything I may be able to help with to further the work of this project, I'll do my best to answer it.",
+   "id": 6364,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-05T21:51:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>AppleScript can now be used to control other applications from both the IDE and standalones on macOS.</div></blockquote>\nAh, I remember this one (I think I reported it), this bug was simply that the Engine's AppleScript Dictionary (which only has two entries IIRC) was not being including in the standalone app bundle. If you used an AppleEvent &lt;&lt;symbol&gt;&gt; instead of the corresponding AppleScript keywords then the scripts would still run even without that AppleScript dictionary.<br>\n<br>\nThe thing about .wasm is about precompiling more / optimizing the Emscripten Engine, getting that engine to be smaller and faster, it already did rely on HTML5 / WebAsembly.",
+   "id": 6586,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-09T22:10:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I think everyone that has macOS and Automator needs to open Automator, tell it to record, do a few things, then switch back to Automator, just to understand how powerful AppleScript is. You might want to tweak the code after you get it, but ultimately? It just performed the steps you performed and THEN wrote an AppleScript that makes those things happen.<br>\n<br>\nIt'll automate... well, darn near anything. You just read the supplied dictionaries, and you're golden if you feel the need to tweak the script (to not rely on exact screen coordinates, et cetera.) My only problem is that I go into HyperTalk mode (lol) which is close (they are both natural languages) but they aren't both exactly unique.<br>\n<br>\nAnyway, what's the status of the engines? Still just Linux?",
+   "id": 6591,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-10T00:06:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6591#p6591\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 10, 2024 12:06 am</span></cite>\nAnyway, what's the status of the engines? Still just Linux?\n</div></blockquote>\n\nBeyond updates to IDE scripts an stacks, pretty much yes...<br>\nWe do now have tPerry2x updated compiled '9.7' engine (Thanks!) for Linuxes.<br>\nAnd we also have a patch for the macOS binary that is an important crash bug-fix, which allows the Engine to run on up to macOS 14 (Sonoma), but no rebuilt binaries nor Apple Silicon build. <br>\nI'm not sure if anyone in the community has tried to recompile Windows version of the engine recently (personally Windoze has been my least favorite OS, but it's still the bulk of PC market so...).<br>\n------------<br>\nOK one more time in the muck...<br>\n<br>\nGuys. before anyone starts calling up EFF or FSF asking for legal advice, has anyone just asked anybody who could from 'over there' to grant us some access to the missing files, and then promised to never bother them about it again?<br>\n<br>\nAt the VERY least we need to know what exactly was in that rather generically named archive file, which I'm assuming was simply pre-compiled builds of the open-source libraries in the repo 'third-party' repo: <a href=\"https://github.com/livecode/livecode-thirdparty\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode-thirdparty</a>.<br>\nIt makes perfect sense to have already compiled dependencies libraries to save on recompiling time (which can take hella long time).<br>\n<br>\nIf that is the case, and they needed to modify any of the FOSS code in someway (like to make it work with their xTalk Engine build process), then I believe under the GPL that should've been released. Now many of these libraries have extremely liberal licenses so they might not be obliged to provide anything if they made no source changes. By the same token, if they made no changes to those libraries then we should be able to get those dependent libraries built from source ourselves (and probably automatically using HomeBrew, MacPorts or similar).<br>\n<br>\nIANAL, Richard is probably right in that they are probably not legally obligated to provide those prebuilt files (though I read something somewhere that they might have to for up to 3 years).<br>\n<br>\nRegardless if they do or don't have an obligation, I do think it seems a extremely dickish move to not have the pre-builts available along with the open-source project that needs them in order to be built, with no easy way of knowing exactly what is missing ( it's a rather generic file name). There's no reason that I can think of why they couldn't have been put up on GitHub (release page allows for large binary attachments). Then to top it off they put up a password wall, essentially hobbling the crowd funded open-source version over night. Why should any developer, hobbyist or not, trust such a company after that sort of behavior?<br>\n<br>\nI'm going to keep digging to see if we can figure out how to get past this hurdle on our own. <br>\nI don't want to be made to feel like we're begging for some handout.",
+   "id": 6592,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-10T01:18:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Overclockedmind's fork of the pre-built repo has '.a' files which are compiled code, and the contents of the Mac sub-directory suggest that they did modified OpenSSL in some way.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2500\" class=\"postimage\" alt=\"Screenshot 2024-02-09 at 8.30.00 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-02-09 at 8.30.00 PM.png (227.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI don't know what was in that missing archive, so this might not be helpful with that problem.",
+   "id": 6593,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-10T01:38:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6593#p6593\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 10, 2024 1:38 am</span></cite>\nOverclockedmind's fork of the pre-built repo has '.a' files which are compiled code, and the contents of the Mac sub-directory suggest that they did modified OpenSSL in some way.<br>\nScreenshot 2024-02-09 at 8.30.00 PM.png<br>\nI don't know what was in that missing archive, so this might not be helpful with that problem.\n</div></blockquote>\n\nFrom what tperry2x (boy I hope I did that right) and I have determined, it would appear that they had released those files (the binaries,) but when news broke of the open-sourcing / \"fork it now\" event (I read about it on theregister.co.uk) they had decided to a) delete the binaries, and/or b) put them behind a paywall. They WERE there, from my understanding, but not before my botched fork, for preservation purposes.<br>\n<br>\nBTW I know that renaming certain things \"broke everything\" in a manner of speaking; but from what I understand, the binaries were there before some sly fox deleted them, which would have been even before I jumped in response to TheRegister's announcement.<br>\n<br>\nSomebody correct me if I'm wrong... I'm pretty sure I might (maybe) have some of that goofed.",
+   "id": 6594,
+   "notices": [],
+   "subject": "Re: Stopping anyone compiling the engine",
+   "time": "2024-02-10T02:22:29+00:00"
+  }
+ ],
+ "title": "Stopping anyone compiling the engine"
+}

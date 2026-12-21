@@ -1,0 +1,119 @@
+{
+ "forum": 2,
+ "id": 1558,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "At the moment there is a technical thread running that discusses getting HTML 5 builds working with OXT.  I have never looked at HTML 5 although I believe I have limited access to a paid for license from the other side.  I am curious what the difference is between the version that is included in OXT and the licensed version presently sold by Livecode Ltd.<br>\n<br>\nI have had a quick read of the dictionary in OXT and it seems that setting up HTML 5 on a web page is moderately complex and requires that the page download the 30Mbyte engine file/folder before the code on/of the page can run.<br>\n<br>\nMy main question is along the lines of what is it for?  Are there any examples of web pages that use Xtalk HTML 5 and what can be achieved using a HTML 5 build?<br>\n<br>\nAs an example: if I wanted to create a web page that calculated and displayed depth of field of a lens could I use an HTML5 build to present the user interface and do the calculations?<br>\n<br>\nS",
+   "id": 16241,
+   "notices": [],
+   "subject": "HTML 5 builds - a few non user questions",
+   "time": "2025-10-04T07:37:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have fooled around with HTML5 export from LC 963 and it is effectively useless, and NOT just because 'our friends' in the north have discontinued support for it, as it was useless in 2019.<br>\n<br>\nQuite honestly I am putting my faith in Tom's WebTalk for that sort of thing, in due course.",
+   "id": 16244,
+   "notices": [
+    "Last edited by richmond62 on Sat Oct 04, 2025 1:38 pm, edited 1 time in total."
+   ],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2025-10-04T09:30:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16244#p16244\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 04, 2025 9:30 am</span></cite>\n as it was useless on 2019.\n</div></blockquote>\n\nI guess this was why there was a paid for addition.  I'll forget about HTML five and have a more in depth look at Webtalk.<br>\n<br>\nS",
+   "id": 16245,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2025-10-04T12:43:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16241#p16241\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 04, 2025 7:37 am</span></cite>\n what the difference is between the version that is included in OXT and the licensed version presently sold by Livecode Ltd.\n</div></blockquote>\nI can't really say because I haven't seen what they're currently offering a far as HTML5 deployment in their current commecial products. But they seem to have two things available.<br>\n<br>\n The 'LC Classic' HTML5' which I beleive is the Emscripten port but built as a WebAssmbly module (.asm) instead of ASM.js based build currently in the Community version. I'm not sure that there was ever any advantage to the 'commercial' edition of that older JS build. The assembly version they currently deploy is faster and smaller, about 12mb (less than half the size of the .js version, and I assume it has other optimizations and improvement.<br>\n<br>\nThen there's 'LC Create' which ties deployment to LC's servers apparently. But I don't really know, there's no demo available as far as I know.<br>\n\n<blockquote class=\"uncited\"><div> a quick read of the dictionary in OXT and it seems that setting up HTML 5 on a web page is moderately complex\n</div></blockquote>\nI think setting up the webpage is easy as setting up any other webpage.<br>\n\n<blockquote class=\"uncited\"><div>and requires that the page download the 30Mbyte engine file/folder before the code on/of the page can run.</div></blockquote>\nTrue, it's a large file, need good broadband to download it reasonably fast. Once the engine is loaded into a Browser's cache, then any other web stacks that linked to the same Engine URL should not need to re-download the engine. You can also run it in a Browser from local storage, making it the most platform agnostic of the OXT Engines. You could then wrap that in a Web-App-to desktop app wrapper, theorectially even on BSD Unix or some obscure OS like QNX <br>\n<br>\nIt would be great if someone here could get it to recompile the Emscripten port to the .WebASM target, there is a Guide for building the Emscripten engine from source. Mark Wielder managed to do that, but he never made the .wasm file available here.<br>\n\n<blockquote class=\"uncited\"><div> My main question is along the lines of what is it for?  Are there any examples of web pages that use Xtalk HTML 5 and what can be achieved using a HTML 5 build?</div></blockquote> <br>\nYes, HH's experiments and demos are still online.<br>\nHere's my own demo / collection of experiments here:<br>\n <a href=\"https://openxtalk-org.github.io/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTalk-Playground/</a><br>\nIt contains examples of bilateral communication between the xTalk interpreter and the outer Web / JS interpreter.<br>\nTry the Piano switch in the top left, it's a Widget that communicates with a tinySynth.js library to produce musical sound.\n<blockquote class=\"uncited\"><div>\nAs an example: if I wanted to create a web page that calculated and displayed depth of field of a lens could I use an HTML5 build to present the user interface and do the calculations?\n</div></blockquote>\nIf it's a stack that works in the IDE, and doesn't use Wait command or Send msg in X seconds ' then it should work in the 9.6.3 Emscripten engine OK. There are various workarounds for some of the things that aren't implemented or or are partially implemented in that engine. Some examples are in that Playground stack. For example there's JS script for getting 'darkmode' of the browser /  host OS, since 'systemAppearance' always returns 'light' in the OXT Emscripten engine currently.<br>\nI think little niche utilities as you described are a perfect candidates for deploying on the web. You can use GitHub pages to host open-source web pages for free. (which is what I did with the playground stack).",
+   "id": 16259,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2025-10-05T01:40:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16245#p16245\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 04, 2025 12:43 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16244#p16244\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 04, 2025 9:30 am</span></cite>\n as it was useless on 2019.\n</div></blockquote>\n\nI guess this was why there was a paid for addition.  I'll forget about HTML five and have a more in depth look at Webtalk.<br>\n<br>\nS\n</div></blockquote>\nLike LCB, it wasn't really used by a lot of LC users, but it wasn't and still isn't useless. Bits of it are incomplete compared to Desktop builds. It's like a more advanced (Widgets, SVG support, etc.) version of 'MetaCard' that runs on HTML5 Web instead of on Unix/Mac/Win.<br>\n<br>\nIronically I think Richmond's Sanskrit Unicode app thing could probably work well as a web-app.<br>\n<br>\nIt's open source, it could certainly be improved, probably to a level on par with 'Create'. <br>\nBut that's much the same direction that WebTalk is headed too.<br>\n<br>\nWhen LC still supported Open-Source, I don't think there was any difference between the GPLv3 version and the Commercial Edition as far as the Emscripten engine, not that I could tell. I did have an Indy license for a little while.",
+   "id": 16260,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2025-10-05T01:57:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Just bumping this thread and give a little update here...<br>\n<br>\nNow thanks to Seth, we have a Web Assembly (WASM) build of Engine <strong class=\"text-strong\">AND a Web version of the IDE</strong> so you can load your regular old stacks right into a browser and edit the stack right there too! All the while gaining \"live\" access to HTML5 APIs, javascript libraries, do everything a web page can (and can't) do with JS. <br>\n<br>\nOne <em class=\"text-italics\">could</em> even just use the engine as interpreter, treat stack as a payload for scripts, and those scripts use HTML5 Canvas Drawing to paint whatever into the window, without ever showing any \"stack windows\" at all (I think stacks be canvas elements under the hood with the web engine).<br>\n<br>\nThe WASM engine is much improved over the previous Emscripten ASM.JS based library, and being web assembly it's far less verbose than the old all-javascript version and so the engine is much smaller to download into the browser, the engine's file size is now less than half the file size that it was so it should load much faster then it did in 2025...And it's heating up here now!",
+   "id": 25742,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T01:45:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16241#p16241\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 04, 2025 7:37 am</span></cite>\nMy main question is along the lines of what is it for?  Are there any examples of web pages that use Xtalk HTML 5 and what can be achieved using a HTML 5 build?<br>\n<br>\nAs an example: if I wanted to create a web page that calculated and displayed depth of field of a lens could I use an HTML5 build to present the user interface and do the calculations?<br>\n<br>\nS\n</div></blockquote>\n\nAll of the examples on <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/player/\" class=\"postlink\" rel=\"nofollow ugc noopener\">this page</a> are stacks running in a web browser. You can also test your own stacks there, nothing is uploaded to a server, and the whole thing runs in your browser.",
+   "id": 25743,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T02:02:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm having an absolute blast playing around with it!<br>\nOne liner to make active stack \"window\" glow  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11974\" class=\"postimage\" alt=\"Screenshot 2026-10-30 at 10.37.48 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-30 at 10.37.48 PM.png (129.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 25744,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T02:42:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25743#p25743\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 31, 2026 2:02 am</span></cite>\n<br>\nAll of the examples on <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/player/\" class=\"postlink\" rel=\"nofollow ugc noopener\">this page</a> are stacks running in a web browser. You can also test your own stacks there, nothing is uploaded to a server, and the whole thing runs in your browser.\n</div></blockquote>\n\nI realise that I am being dumb, sorry.  So have I understood correctly, this page is on a server, I point my browser at it and it downloads like any other web page and along comes all that is needed to open and run an Xtalk Stack file.  The stack file can be on my desktop, my phone, on the original or an other server?<br>\n<br>\nWhat has to be saved on the server for all this magic to happen?  I have a web site of sorts and want to have a play.  <br>\n<br>\nTo misquote Jeremy Irons in Margin call, image you are explaining it to your pet labrador.<br>\n<br>\nS, or woof!",
+   "id": 25753,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T09:19:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25753#p25753\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 31, 2026 9:19 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25743#p25743\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 31, 2026 2:02 am</span></cite>\n<br>\nAll of the examples on <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/player/\" class=\"postlink\" rel=\"nofollow ugc noopener\">this page</a> are stacks running in a web browser. You can also test your own stacks there, nothing is uploaded to a server, and the whole thing runs in your browser.\n</div></blockquote>\n\nI realise that I am being dumb, sorry.  So have I understood correctly, this page is on a server, I point my browser at it and it downloads like any other web page and along comes all that is needed to open and run an Xtalk Stack file.  The stack file can be on my desktop, my phone, on the original or an other server?<br>\n<br>\nWhat has to be saved on the server for all this magic to happen?  I have a web site of sorts and want to have a play.  <br>\n<br>\nTo misquote Jeremy Irons in Margin call, image you are explaining it to your pet labrador.<br>\n<br>\nS, or woof!\n</div></blockquote>\n\nYes, you've got it. That page is an ordinary web page on a server. When your browser visits it, it downloads everything needed to open and run an xTalk stack, just like any other page. The stack itself can come from your own computer or phone (you pick the file, and it never leaves your device), or from a web server.<br>\n<br>\nTo put your own stack on your website:<br>\n1. Open your stack in OXT-Beyond and build a web standalone (choose the HTML5/web target in Standalone Application Settings).<br>\n2. Upload all the files the build creates to a folder on your site, and keep them together.<br>\n3. Visit that folder's .html page in a browser. That's it.<br>\n<br>\nLabrador version: the server holds the dog bowl, the browser fetches it, and your stack is the dinner. Woof!",
+   "id": 25775,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T14:40:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks for the confirmation.",
+   "id": 25822,
+   "notices": [],
+   "subject": "Re: HTML 5 builds - a few non user questions",
+   "time": "2026-10-31T19:48:09+00:00"
+  }
+ ],
+ "title": "HTML 5 builds - a few non user questions"
+}

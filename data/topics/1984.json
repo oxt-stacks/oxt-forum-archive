@@ -1,0 +1,77 @@
+{
+ "forum": 27,
+ "id": 1984,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "alangreen",
+   "author_id": 2231,
+   "html": "To perform some date range calculations I rearrange ISO dates into USA date format then convert the date to seconds. This only appears to work for future dates up to 31 December 2034. In LC this worked up to 2038 (possibly further). Can this be adjusted in OXT Lite so that future dates (or durations) can be calculated? (Up to 2069 would be good as the date function doesn’t let you go back before Jan 1 1970 anyway).  You can try this in message box using the code below:<br>\n<br>\nPut “12/31/34” into tValue; convert tValue to date; convert tValue to seconds; put tValue<br>\n<br>\nReturns 2051136000<br>\n<br>\nPut “1/1/35” into tValue; convert tValue to date; convert tValue to seconds; put tValue<br>\n<br>\nReturns 1/1/35<br>\n<br>\n<br>\nThanks, Al.",
+   "id": 21641,
+   "notices": [],
+   "subject": "Date conversion & handling",
+   "time": "2026-04-27T08:16:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please try using dateItems instead:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"12/31/2097\" into tValue\n   convert tValue to dateItems\n   put tValue -- outputs \"2097,12,31,0,0,0,1\"\n   add 3 to item 1 of tValue\n   put tValue into myUSDate -- for a bit further down...\n   convert tValue to long date\n   put tValue -- outputs \"Friday, December 31, 2100\"\n   \n   -- output in American date format:\n   put item 2 of myUSDate &amp; \",\" &amp; item 3 of myUSDate &amp; \",\" &amp; item 1 of myUSDate\nend mousedown</code></pre></div>",
+   "id": 21650,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-04-27T13:11:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2231\" rel=\"nofollow ugc noopener\">alangreen</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21641#p21641\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 8:16 am</span></cite>\nTo perform some date range calculations I rearrange ISO dates into USA date format then convert the date to seconds. This only appears to work for future dates up to 31 December 2034. In LC this worked up to 2038 (possibly further). Can this be adjusted in OXT Lite so that future dates (or durations) can be calculated? (Up to 2069 would be good as the date function doesn’t let you go back before Jan 1 1970 anyway).  You can try this in message box using the code below:<br>\n<br>\nPut “12/31/34” into tValue; convert tValue to date; convert tValue to seconds; put tValue<br>\n<br>\nReturns 2051136000<br>\n<br>\nPut “1/1/35” into tValue; convert tValue to date; convert tValue to seconds; put tValue<br>\n<br>\nReturns 1/1/35<br>\n<br>\n<br>\nThanks, Al.\n</div></blockquote>\n\nThe year 2038 problem (also known as Y2038,[1] Y2K38, Y2K38 superbug, or the Epochalypse[2][3]) is a time computing problem that leaves some computer systems unable to represent times after 03:14:07 UTC on 19 January 2038. <br>\n<a href=\"https://en.wikipedia.org/wiki/Year_2038_problem\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Year_2038_problem</a>",
+   "id": 21660,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-04-28T08:35:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "alangreen",
+   "author_id": 2231,
+   "html": "As there was/is a 2034 / 2038 date limit I ended up just writing an iso2date function to calculate the value for any given date. I figured I can just extend it from date to date time to add hours, minutes and seconds so i can check the duration between date time stamps (e.g. 2025-11-19 08:15:27 and 2031-07-01 23:49:48) nice and easily too.",
+   "id": 21669,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-04-28T12:26:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So 2038 is end of life for our PowerPCs and other 32bit systems ( <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\nI wonder why it's 2034 (not 2038) for the engine... also wonder why the engine was not previously updated to use 64bit to store Unix epoch times.  Apple patched the problem in macOS 0.11 (El Cap).",
+   "id": 21678,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-04-28T21:05:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I mentioned all of this, <a href=\"https://mega.nz/folder/xHN1RYaD#EleoBMsmZHc--YJmOU-BGA\" class=\"postlink\" rel=\"nofollow ugc noopener\">back in september 2025</a>. Getting the \"date\" or \"long date\" can be a problem in LCC/OXT, but I've always favoured the dateitems because it returns a predictable string (irrespective of OS and regional settings). The dateitems (at least in tests here) seem unnafected by that problem.",
+   "id": 21684,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-04-29T06:36:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21684#p21684\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 29, 2026 6:36 am</span></cite>\nI mentioned all of this, <a href=\"https://mega.nz/folder/xHN1RYaD#EleoBMsmZHc--YJmOU-BGA\" class=\"postlink\" rel=\"nofollow ugc noopener\">back in september 2025</a>. Getting the \"date\" or \"long date\" can be a problem in LCC/OXT, but I've always favoured the dateitems because it returns a predictable string (irrespective of OS and regional settings). The dateitems (at least in tests here) seem unnafected by that problem.\n</div></blockquote>\nThanks for the dateitems tip. I've never worked with date calculations (probably not since the HyperCard days). <br>\n<br>\nI've added your test stack to example stacks (test stacks, stack ideas, etc.). I've recently added stacks as a resource type for the listings for 'ResDepotRepo' here: <a href=\"https://github.com/OpenXTalk-org/OXT_Resource_Depot_Repo\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OXT_Re ... Depot_Repo</a> <br>\n<br>\nThe idea of that repo being to replace of Sample Stacks, that are both locally added (via a folder or from 'samples' folder of installed Extensions) and remote stack repos (such as those from previous 'RevOnline'), allowing for multiple sources for stacks, along with extensions,  libraries, or any other xTalk related resources we can think of (future resource types might include assets like relevant-URLs, Info-PDFs, UI Icons, etc.)<br>\n<br>\nAccording to Marvin:<br>\n\"The OpenXTalk-org/OXT_Resource_Depot_Repo on GitHub acts as a community repository for resources, tools, and shared components related to the OpenXTalk project. It supports the open-source xTalk scripting language ecosystem (similar to HyperCard/LiveCode), offering various community-contributed materials, as seen in the OpenXTalk.org GitHub organization\"",
+   "id": 21707,
+   "notices": [],
+   "subject": "Re: Date conversion & handling",
+   "time": "2026-05-01T01:07:00+00:00"
+  }
+ ],
+ "title": "Date conversion & handling"
+}

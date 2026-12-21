@@ -1,0 +1,87 @@
+{
+ "forum": 3,
+ "id": 2224,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "I asked claude to build a map<br>\n<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11841\" class=\"postimage\" alt=\"Screenshot 2026-10-25 192303.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-25 192303.png (624.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\n<br>\n<a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/map/#overview\" class=\"postlink\" rel=\"nofollow ugc noopener\">HERE IT IS<br>\n</a><br>\n<br>\n<br>\nIt covers the engine, all 733 IDE and library scripts, the build and CI, and the web IDE, with a history from when it was dropped to today. It rebuilds itself with every release, with the current state.<br>\n<br>\nIf you spot any problems or inaccuarcies, please post them here.",
+   "id": 25413,
+   "notices": [],
+   "subject": "The interconnectedness of all things",
+   "time": "2026-10-25T23:24:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "That is so cool to see.  So much information there, will take a while to review.  That will be a good resource when looking to make changes.<br>\n<br>\nThe report mentions that scripts were extracted from binary stacks.  Have you considered doing something like my BST or scriptTracker to track changes to the code inside binary stacks?  Instead of scriptifying stacks, just export their scripts with names that link them back to their origin.  The commit check would ensure that a binary stack change would also include the script exports.  The exports would be used for tracking code changes and making searching for things in an external editor easier.  The dump method that you use works well for detecting changes, but wouldn't be as useful in the repository itself since it is one big file for each stack.  Here's my repo for HXT up through the last release as an example:<br>\n<a href=\"https://github.com/Milby-Computer/hxt-bst\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Milby-Computer/hxt-bst</a><br>\n<br>\nI will also comment that reviewing the binary stack changes to HXT makes me realize that it is best to do most edits outside of the IDE.  Your method for most changes does that.  Your comment to include a dump diff when changes can't be made by the patches or scripts could end up with unneeded changes due to how the IDE operates.  There are a number of stacks that have ancient data saved inside that could stand to be cleaned.  Some include data that really doesn't need to be there since it is not relevant (thinking things like font lists, the script being edited, other data that changes or is bound to the user session).  I would suggest that cleanup be done as a separate commit on each file before doing changes.",
+   "id": 25418,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-26T01:41:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Excellent, useful, pretty and slightly worrying.<br>\n<br>\nI am struggling at the moment to understand how the dictionary gets built and I wonder if Claude could help.  What was the prompt that you used and did you grant it access to files on your computer or point it towards GitHub?<br>\n<br>\nSkids",
+   "id": 25489,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-27T10:03:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25489#p25489\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 27, 2026 10:03 am</span></cite>\nExcellent, useful, pretty and slightly worrying.<br>\n<br>\nI am struggling at the moment to understand how the dictionary gets built and I wonder if Claude could help.  What was the prompt that you used and did you grant it access to files on your computer or point it towards GitHub?<br>\n<br>\nSkids\n</div></blockquote>\n\nMy claude setup has full access to the github repo, a windows machine and a linux machine, both with the current version of Beyond installed and connected via MCP. All of the OXT beyond work sits in a Claude Code \"project\" with dozens of threads and billions of tokens used (so far)<br>\n<br>\nThe prompt was basically just: \"we need to be very sure, due to the interconnectedness of this codebase, that we aren't breaking things. Would it be possible to create a full map of the codebase that can be viewed?\" After that I asked for it as a single page I could host, accurate and pretty, with the history in it.<br>\n<br>\n It wrote a script, <em class=\"text-italics\">tools/codebase-map/build_map.py</em>, that reads the code as text and builds the page, so the map gets rebuilt whenever the site does (on every update).<br>\n<br>\nThe dictionary comes from <em class=\"text-italics\">tools/ci/build_docs.sh</em>. It runs LiveCode's own docs builder over the .lcdoc files in <em class=\"text-italics\">docs/dictionary</em> and the doc comments in the LCB modules, adds the extensions from their doc comments, and writes the data the Dictionary reads (an <em class=\"text-italics\">api.sqlite</em> and some JSON). Only the sources are in Git, so to change an entry you edit its .lcdoc or its doc comment. The Documentation section of BUILDING.md has the details.",
+   "id": 25495,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-27T13:15:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not sure anyone has touched on this at the moment, Seth. I haven't really dipped my toe in the AI-waters as yet, however, I do know that compute credits aren't cheap. Especially for high end LLMs like some of the Claude upper-tier models. Um... not telling you how to spend your hard-earned readies, but it must be costing quite a bit?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 25500,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-27T14:17:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "If you're foolish enough, like me,  to subscribe to the most expensive monthly subscription, anthropic is generous with their allowances. If I had been using regularly priced  API tokens, the actual spend would be eye watering. I'm hoping local models can catch up in the next couple years, so a monthly subscription will no longer be needed, but we're not there yet, IMO.<br>\n<br>\nEDIT: <a href=\"https://docs.github.com/en/actions/concepts/runners/github-hosted-runners\" class=\"postlink\" rel=\"nofollow ugc noopener\">GitHub's Hosted Runners</a> are also key to my workflow, thankfully they are entirely free for open source projects. Otherwise, I'd probably have already racked up thousands or tens of thousands of dollars in usage over the last six months.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 25501,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-27T14:23:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div> Otherwise, I'd probably have already racked up thousands or tens of thousands of dollars in usage over the last six months.</div></blockquote>\n\nYikes!<br>\n<br>\nThanks for the explanation above - its a brave new world.",
+   "id": 25568,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-28T19:28:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is indeed a brave new world: the other day I was invited (here in Bulgaria) to attend a workshop on how to use data projectors . . .<br>\n<br>\nI replied with an explanatory image that I knew all about data projectors:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11906\" class=\"postimage\" alt=\"SS 2026-10-28 at 21.38.01.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-10-28 at 21.38.01.jpg (240.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n[Look carefully, there's a data projector screen on the wall]<br>\n<br>\nbecause those silly people (here in Bulgaria), had I pointed out that I used one for the first time in 1976 (they were called 'overhead projectors' then), and one connected to a computer in 1993, would have said I was lying.",
+   "id": 25570,
+   "notices": [],
+   "subject": "Re: The interconnectedness of all things",
+   "time": "2026-10-28T19:44:03+00:00"
+  }
+ ],
+ "title": "The interconnectedness of all things"
+}

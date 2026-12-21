@@ -1,0 +1,107 @@
+{
+ "forum": 2,
+ "id": 1033,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3441\" rel=\"nofollow ugc noopener\">Cursor demo.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.16 KiB) Downloaded 760 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In all probability somewhere between the two extremes.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAnyway, as someone \"in a universe far, far away\" was asking a question re bespoke cursors, and as I put about 15 minutes of my time into my contribution, I thought I would share it here as well.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3440\" class=\"postimage\" alt=\"Screenshot 2024-05-02 at 16.09.07.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-05-02 at 16.09.07.png (62.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nScript in the field:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseEnter\n   set the lockCursor to true\n   set the cursor to 1004\nend mouseEnter \n\non mouseLeave\n   set the cursor to empty\n   set the lockCursor to false\nend mouseLeave\n</code></pre></div>\n\nHaving written that in LiveCode and checked that it worked, when I opened the stack in OXT Lite is behaved rather differently insofar as it made the OXT Lite cursor vanish completely!",
+   "id": 8415,
+   "notices": [],
+   "subject": "Cursed or Blessed",
+   "time": "2024-05-02T13:14:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Seems to work here, (<a href=\"https://www.tsites.co.uk/otherstuff/cursor-test.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">resulting test video</a>), but:<br>\nRather than using 'Set the cursor to empty' - which (at least to my mind) would make the cursor blank, it might be better to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Set the cursor to 0</code></pre></div>\n\nI'm not sure why the LCC one works, and the the OXT one didn't for you (although it did for me in OXT) - however, according to the dictionary:<br>\n\n<blockquote class=\"uncited\"><div>set the cursor to none: Hides the cursor</div></blockquote>\n(so if 'empty' is also regarded as 'none', then this makes sense).<br>\n<br>\nThe dictionary also says you can use:<br>\n\n<blockquote class=\"uncited\"><div>* none: Hides the cursor<br>\n* busy: Use repeatedly during a long handler<br>\n* watch: Use during a moderately long handler<br>\n* arrow: Use for select|selecting objects<br>\n* cross: Use for painting, drawing, or select|selecting a point or small area<br>\n* hand: Use for clicking hypertext links<br>\n* iBeam: Use for select|selecting text in a field<br>\n* plus: Use for select|selecting items such as spreadsheet cells <br>\n* help: Use for getting online help</div></blockquote>\n\nIt also says further down:\n<blockquote class=\"uncited\"><div>You can also set the cursor property to the ID of an image</div></blockquote>\n\nWhich is where my: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Set the cursor to 0</code></pre></div>\nsuggestion comes from.<br>\n<br>\nIn that demo video, you'll also see an issue with using the mouseEnter and mouseLeave handlers to control cursors.<br>\nWhen the cursor passes over 'another object' inside the square, it counts as a mouseleave and sets the cursor back incorrectly. You could perhaps consider checking if the cursor is within a given rect instead.",
+   "id": 8416,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T13:39:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>You could perhaps consider checking if the cursor is within a given rect instead.</div></blockquote>\n\nThis:<br>\n<br>\nIn the card script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseMove\n   if mouseLoc() is within the rect of fld \"f1\" then\n      set the lockCursor to true\n      set the cursor to 1004\n   else\n      set the cursor to 0\n      set the lockCursor to false\n   end if\nend mouseMove\n</code></pre></div>\n\nThrows a 'real bluey' insofar one has to wiggle the mouse around quite a bit to get the 'paw' to show, and exiting the field the cursor vanishes completely.<br>\n<br>\nIn the original stack, inwith LiveCode 963 the 'paw' shows inwith the field, and the cursor reverts to the normal Mac cursor on exiting the field.<br>\n<br>\nThat script has been lifted directly from my Devawriter Pro where I have used a bespoke cursor for text fields for at least 12 years without a hitch.<br>\n<br>\nAnd my second attempt (see code above) also functions 100% in LC 963, but not in OXT Lite.",
+   "id": 8417,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T13:45:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Your method works, (as does your code above in OXT lite for me), but you are constantly polling the mouse position, so it flickers like mad here - which sends no end of recurring messages to the card.<br>\n<br>\nThat's the problem with recurring checks like 'on mousemove' as it's doing it all the time.<br>\n<br>\nWhy not use something like this - better yet, set it on the field instead of the card?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseenter\n   if not (the pendingmessages contains \"tCheckMouse\") then send tCheckMouse to me\nend mouseenter\n\non mouseleave\n   if not (the pendingmessages contains \"tCheckMouse\") then send tCheckMouse to me\nend mouseleave\n\non tCheckMouse\n   if the mouseloc is within the rect of fld \"f1\" then\n      set the lockCursor to true\n      set the cursor to the id of image \"PAW.png\"\n   else\n      set the cursor to 0\n      set the lockCursor to false\n   end if\nend tCheckMouse</code></pre></div>\n\nAlso, after I did the video - I made a small change: instead of having a hardcoded ID for your image, I referenced the image name to get the ID.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/mouse-2.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo video here</a>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3446\" rel=\"nofollow ugc noopener\">mouse-revised.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3.29 KiB) Downloaded 828 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nEdit, I've added one which sets the default cursor <a href=\"https://mega.nz/folder/AGlj3AbB#2gOlDFcgTioDH30Bf2n6sw\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\nEdit 2: Topic along the same lines <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=8579#p8579\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> (just to tie all these posts together).",
+   "id": 8419,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T14:30:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8417#p8417\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 02, 2024 1:45 pm</span></cite>\nThat script has been lifted directly from my Devawriter Pro where I have used a bespoke cursor for text fields for at least 12 years without a hitch\n</div></blockquote>\n\nSpeaking of that, did you note in the demo vids of Devawriter I did, how much the window jumps around?<br>\n(<a href=\"https://www.tsites.co.uk/otherstuff/devawriter-monday.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo on OSX 10.9</a>), (<a href=\"https://www.tsites.co.uk/otherstuff/devawriter-monday-catalina.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo on MacOS 10.15</a>), (<a href=\"https://www.tsites.co.uk/otherstuff/devawriter-monday-sonoma.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo on MacOS 12</a>)<br>\n<br>\nI haven't looked into any of the script, as I was only testing for images appearing correctly. Is there something that reaffirms / repositions the stack window on opencard or something - as it seems to be applying to each and every time the card is changed.",
+   "id": 8420,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T14:33:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>how much the window jumps around?</div></blockquote>\n\nNo, to be honest, as I did not have the opportunity to watch your \"vid\".<br>\n<br>\nThe jumping around is something to do with keeping the app's position on the screen, and now that you have pointed that out I really do need to get that to stop.<br>\n<br>\nThank you very much for pointing that out.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 8421,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T14:41:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8421#p8421\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 02, 2024 2:41 pm</span></cite>\n<blockquote class=\"uncited\"><div>how much the window jumps around?</div></blockquote>\n\nNo, to be honest, as I did not have the opportunity to watch your \"vid\".<br>\n<br>\nThe jumping around is something to do with keeping the app's position on the screen, and now that you have pointed that out I really do need to get that to stop.<br>\n<br>\nThank you very much for pointing that out.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nNo problem. Those videos also show that I was able to get the images to load without problems, which was the point of all that testing.",
+   "id": 8422,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T14:42:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Using the defaultCursor global property instead of lockCursor may provide a better UX for many types of apps, as it allows the cursor to change automatically to the I-beam when in text.",
+   "id": 8427,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-02T15:54:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8427#p8427\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 02, 2024 3:54 pm</span></cite>\nUsing the defaultCursor global property instead of lockCursor may provide a better UX for many types of apps, as it allows the cursor to change automatically to the I-beam when in text.\n</div></blockquote>\n\nSetting defaultCursor has an effect of replacing the Run/'Browse' cursor in memory, the custom cursor can then change when mouse is over text as the Engine needs it to but then goes back to the cursor you've set when the mouse leaves that text area.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8416#p8416\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 02, 2024 1:39 pm</span></cite>\nSeems to work here, (<a href=\"https://www.tsites.co.uk/otherstuff/cursor-test.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">resulting test video</a>), but:<br>\nRather than using 'Set the cursor to empty' - which (at least to my mind) would make the cursor blank, it might be better to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Set the cursor to 0</code></pre></div>\n\nI'm not sure why the LCC one works, and the the OXT one didn't for you (although it did for me in OXT) - however, according to the dictionary:<br>\n\n<blockquote class=\"uncited\"><div>set the cursor to none: Hides the cursor</div></blockquote>\n(so if 'empty' is also regarded as 'none', then this makes sense).<br>\n<br>\nThe dictionary also says you can use:<br>\n\n<blockquote class=\"uncited\"><div>* none: Hides the cursor<br>\n* busy: Use repeatedly during a long handler<br>\n* watch: Use during a moderately long handler<br>\n* arrow: Use for select|selecting objects<br>\n* cross: Use for painting, drawing, or select|selecting a point or small area<br>\n* hand: Use for clicking hypertext links<br>\n* iBeam: Use for select|selecting text in a field<br>\n* plus: Use for select|selecting items such as spreadsheet cells <br>\n* help: Use for getting online help</div></blockquote>\n\nIt also says further down:\n<blockquote class=\"uncited\"><div>You can also set the cursor property to the ID of an image</div></blockquote>\n\nWhich is where my: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Set the cursor to 0</code></pre></div>\nsuggestion comes from.<br>\n<br>\nIn that demo video, you'll also see an issue with using the mouseEnter and mouseLeave handlers to control cursors.<br>\nWhen the cursor passes over 'another object' inside the square, it counts as a mouseleave and sets the cursor back incorrectly. You could perhaps consider checking if the cursor is within a given rect instead.\n</div></blockquote>\nThere's no need for different threads about the same 'cursors' topic, I wish these discussions could organize themselves, but I guess it's all interconnected to some degree. I try to use search to find the topics. But I know my stream of consciousness dumping jumps around a lot, one topic will often inspire thoughts about some loosely related topic. That's not necessarily a bad thing.<br>\n<br>\nAnyway, I think Richmond had his cursor locking coming before his setting the cursor, which is the opposite of what you'd want. You set the cursor and THEN lock it so that it doesn't change back to the defaultCursor when the handler exits.<br>\n<br>\nHiding the cursor (set to 0, or empty, or 'none' which is a constant with numeric value of 0) doesn't really work well when I just tested those, the cursor hides but reappears flickering back and forth between hidden and visible as the mouse is moved. I think I remember it working properly to hide cursor (sans-flicker) in the past but maybe I'm wrong. I haven't attempted a 'kiosk' or presentation/slideshow sort of thing in a long time.<br>\n<br>\n...<br>\nStream of consciousness dump:<br>\n<br>\nI wonder if we can't add more to the base set of cursors that are available to with additional global constants, <br>\nwhich is what the cursor names are. The 'busy' constant contains a list of number 16 to 23 then I guess?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put iBeam + 1 -- = result of 9</code></pre></div>\nThe fact that the keywords are actually numeric constants really tripped me up when I had a Widget posting virtual keyDown/Up messages back to the engine from my Alpha-Numeric OnScreenKeyboard widget, because it was somehow being evaluated as number when the widget would 'post 'keyDown\"  &amp;&amp; \"plus\", the receiving handler in the widget script was recieving 'keyDown 13' (FYI 'post' is a bit like the Widget/Extension Builder keyword equivalent of 'send').<br>\n<br>\nOne additional cursor I'd like to have available a 'pentool' cursor that looks like the common vector drawing sort of cursor, not a pencil or a brush. Because currently the graphics tools all use the same cross cursor. I also want there to be two separate select cursors for when 'select grouped' is on or off. And also want some sort of cursor to indicate cloning/copying of some object (The Arrow with a Plus sign inside circle).<br>\n<br>\nrevCursors (or revMacCursors, or whatever) actually has cursors 1 - 40, including each frame of 'busy', and only 9 of them are named with a keyword. Really we can have an unlimited amount of cursors.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown pButtonNumber\n   repeat with x = 1 to 40\n      set the cursor to x\n      lock cursor\n      wait 0.5 second\n      unlock cursor\n   end repeat   \nend mouseDown\n</code></pre></div>\nDidn't 'wait' (the clock or hourglass cursor) also used to be an animated cursor like 'busy'? And the counting hand was one in HyperCard too. I think they all came as 'CURS' resources in HyperCard (or from the Macintosh Toolbox ROM).<br>\n<br>\nModern MacOS AppKit comes with 59 cursors (which does NOT including animated cursor frames).<br>\n<br>\nWeb browsers standardized on these cursor names:<br>\n[ auto | default | none | context-menu | help | pointer | progress | wait | cell | crosshair | text | vertical-text | alias | copy | move | no-drop | not-allowed | grab | grabbing | e-resize | n-resize | ne-resize | nw-resize | s-resize | se-resize | sw-resize | w-resize | ew-resize | ns-resize | nesw-resize | nwse-resize | col-resize | row-resize | all-scroll | zoom-in | zoom-out ]  <br>\n<br>\nCould use cursors assets from Linux World, Gimp, InkScape.",
+   "id": 8590,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-11T14:13:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "On macOS AppKit has application presentation modes for things like Kiosks/slideshows where the cursor can be truly hidden, along with the menubar and dock:<br>\n<br>\n<a href=\"https://developer.apple.com/documentation/appkit/nsapplication/presentationoptions\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... ionoptions</a>",
+   "id": 8591,
+   "notices": [],
+   "subject": "Re: Cursed or Blessed",
+   "time": "2024-05-11T14:59:13+00:00"
+  }
+ ],
+ "title": "Cursed or Blessed"
+}

@@ -1,0 +1,117 @@
+{
+ "forum": 28,
+ "id": 2160,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom: I thought globals variables had been sorted out - and I have been using them in Bisley liberally and everything seems to work there - but something is still amiss:<br>\n<br>\nMake a new stack. Clear the cache!<br>\nIn the card script, install the following script\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>global gMode\non setMode pMode\n   put pMode into gMode\n   put \"set\" &amp;&amp; gMode\nend setMode\nfunction getMode\n   put gMode into tVal\n   put \"get\" &amp;&amp; tVal\n   return tVal\nend getMode\n</code></pre></div>\nSo we have a global, and a setter and getter.<br>\n<br>\nIn the message box execute the following\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setMode \"hello\"\nput getMode()\n</code></pre></div>\nThe result is\n<blockquote class=\"uncited\"><div>\nset hello<br>\nget <br>\n\n</div></blockquote>\nie, the global was set in setMode, but getMode got an empty result. Bug!<br>\n<br>\nNote that script locals work correctly<br>\nChange the declaration of the variable to a script local\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local gMode\n</code></pre></div>\nand execute the same message box command; the result is now\n<blockquote class=\"uncited\"><div>\nset hello<br>\nget hello<br>\nhello\n</div></blockquote>\n\nWhich should mean my Bisley stack shouldn't be working, because it relies on globals. But it does work.",
+   "id": 24252,
+   "notices": [],
+   "subject": "globals again",
+   "time": "2026-09-04T13:13:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So believe it or not, the issue doesn't seem to be globals (again).<br>\nIt's actually to do with message handler registration.<br>\n<br>\nI mapped it out to make sense of it:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11267\" class=\"postimage\" alt=\"flow.png\"></dt>\n\t\t\t\t\t\t<dd>flow.png (187.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe card script was being stored under two different points in memory, depending on context:<br>\n<br>\nScript editor saves it under the card's \"dataset.name\"  for example, this would be \"card-1\"<br>\n<br>\nHowever, the message path looks it up under the card's element ID \"card\"<br>\n<br>\nSo on a fresh newly created stack, the script editor writes the script to \"card-1\", but when a button calls setMode, the message path searches \"card\" — which is empty. The handler isn't found, and it fails with an empty return variable.<br>\n<br>\nSaving and reloading the stack made it work. However, this only masked the bug because the load code in \"file-operations.js\" writes card scripts under the element \"card\". This means that after you then reload the stack, both keys agree and it actually works!<br>\n<br>\nI've since fixed this, so the handler lookup is being referenced correctly. It's not as simple as a variable scoping issue here.",
+   "id": 24257,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-04T17:11:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah ha<br>\n<br>\nActually I noted that if the stack was saved, locals DID work as expected, explaining why my Bisley stack was working.<br>\n<br>\nThough there was one small glitch even then (which perhaps no longer exists since your fix..)<br>\n<br>\nIn the saved and reloaded stack, if I use the message box as above to set the global to zzz, and then again to set to hhh I get\n<blockquote class=\"uncited\"><div>\nset hhh<br>\nzzz<br>\nget hhh<br>\nhhh\n</div></blockquote>\nThe setMode handler is outputting an extra line, apparently writing the older value of the global. My guess is that this from a debug line left in your code when a global was changed. Haven't yet checked if this still happens after your fix..",
+   "id": 24276,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-04T23:24:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nlocals DID work..\n</div></blockquote>\nthat was meant to be GLOBALS did work, when the stack was reloaded after a Save.",
+   "id": 24277,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-05T00:29:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I'm still getting the same error with globals - your fix perhaps didn't make it into v264",
+   "id": 24302,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-06T12:53:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24302#p24302\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 06, 2026 12:53 pm</span></cite>\nI'm still getting the same error with globals - your fix perhaps didn't make it into v264\n</div></blockquote>\n\nCan you replicate the issue / distill into a small test stack so I can isolate the issue?<br>\nYes, the fix would have beem in v264 and the rolling-release now.<br>\nAs I say, it's not globals per-se, it's the handler registration affecting the way globals are referenced.",
+   "id": 24313,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-07T05:36:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Understood, I just called it the globals problem as a reference point. I'll see what I can do about isolating it, at the moment it's happening in the Bisley stack, which is a small monster. When I try it in a simple stack it works correctly except for that one small oddity:<br>\n<br>\ncard script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>global gMode\non setMode pMode\n   put pMode into gMode\n   put \"set:\" &amp;&amp; gMode &amp;&amp; \"was set\"\nend setMode\n\n</code></pre></div>\n\nin the message box, execute\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setMode \"foo\"\n</code></pre></div>\n--&gt;<br>\nset: foo was set<br>\njjj<br>\n[that is, there is an extra line output. What you see the first time is probably an empty line]<br>\nRepeat, with different value:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setMode \"ribbit\"\n</code></pre></div>\n--&gt;<br>\nset: ribbit was set<br>\nfoo<br>\n<br>\nThus the extra line is the old value of the global. This only happens in the message box, I don't think it happens if the command is executed in an object script. It is a bug, but unlikely I think to be the cause of my getMode function not working.",
+   "id": 24314,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-07T07:25:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I just made a test stack, with the card script as you suggested.<br>\nSeems to be working fine here. I did:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setMode(\"foo\")</code></pre></div>\nthen\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setMode(\"foo2\")</code></pre></div>\n\nNot seeing any stray output, and can see the global variable being set in the variables palette.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11288\" class=\"postimage\" alt=\"2026-09-07-10-01-14.png\"></dt>\n\t\t\t\t\t\t<dd>2026-09-07-10-01-14.png (66.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24315,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-07T09:03:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hmm that is odd. What on earth could be causing the extra output?<br>\n<br>\nOK doesn't seem to happen in Chrome. Clearly something must be wrong with webtalk in Chrome.",
+   "id": 24337,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-08T00:28:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24337#p24337\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 08, 2026 12:28 am</span></cite>\nOK doesn't seem to happen in Chrome. Clearly something must be wrong with webtalk in Chrome.\n</div></blockquote>\nYou mean in Safari?<br>\nI don't have a machine that can run Safari at the moment. (I have Windows and Linux machines in front of me today: no macs). When I get home though, I'll test on Safari and see if I can recreate the bug.",
+   "id": 24338,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-08T07:27:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As promised, tested on Safari.<br>\nSeems to work fine. Can't replicate the bug\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11298\" class=\"postimage\" alt=\"Screenshot 2026-09-08 at 20.18.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-09-08 at 20.18.43.png (155.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: same in Chrome. No double output\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11299\" class=\"postimage\" alt=\"Screenshot 2026-09-08 at 20.22.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-09-08 at 20.22.43.png (169.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24346,
+   "notices": [],
+   "subject": "Re: globals again",
+   "time": "2026-09-08T19:20:51+00:00"
+  }
+ ],
+ "title": "globals again"
+}

@@ -1,0 +1,37 @@
+{
+ "forum": 10,
+ "id": 1739,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<a href=\"https://github.com/emily-elizabeth/SMTPSocket_OXT\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/emily-elizabeth/SMTPSocket_OXT</a><br>\n<br>\nSends email through SMTP. No documentation right now, but thought I'd put it out incase anyone needed it.",
+   "id": 18601,
+   "notices": [],
+   "subject": "SMTPSocket",
+   "time": "2025-12-26T16:47:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "A small example of how to use the socket. This example uses the EmailMessage library as well.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on MouseUp\n   try\n      local emailMessageInstance\n      put NewEmailMessage() into emailMessageInstance\n      set the headers[\"From\"] of emailMessageInstance to \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\"\n      \n      local smtpInstance\n      put NewSMTPSocket() into smtpInstance\n      set the ServerAddress of smtpInstance to \"smtp.example.org\"\n      set the ServerPort of smtpInstance to 587\n      set the MailFrom of smtpInstance to \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\"\n      set the EncodedMessage of smtpInstance to (the EncodedMessage of emailMessageInstance)\n      \n      SMTPSend smtpInstance\n      \n      DeleteEmailMessage emailMessageInstance\n   catch err\n      put err\n   end try\nend MouseUp\n\n\nfunction SMTPRequestAuthenticationMethod socketPointer, authenticationMethods\n   if (\"LOGIN\" is among the words of authenticationMethods) then\n      return \"LOGIN\" &amp;&amp; base64encode(\"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\")\n   else if (\"PLAIN\" is among the words of authenticationMethods) then\n      return \"PLAIN\" &amp;&amp; base64encode(numToChar(0) &amp; \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\" &amp; numToChar(0) &amp; \"mySecret\" &amp; numToChar(0))      \n   end if\nend SMTPRequestAuthenticationMethod\n\n\nfunction SMTPRequestAuthenticationMethodGetPassword socketPointer\n   return base64encode(\"mySecret\")\nend SMTPRequestAuthenticationMethodGetPassword\n   \n   \n   local currentRecipient\nfunction SMTPRequestRecipient socketPointer\n   if (currentRecipient is EMPTY) then\n      put \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a>\" into currentRecipient\n      return currentRecipient\n   else\n      put EMPTY into currentRecipient\n      return FALSE\n   end if\nend SMTPRequestRecipient\n\n\ncommand SMTPDisconnected socketInstance\n   DeleteSMTPSocket socketInstance\nend SMTPDisconnected\n\n\non SocketError err\n   put err\nend SocketError\n</code></pre></div>",
+   "id": 18602,
+   "notices": [],
+   "subject": "Re: SMTPSocket",
+   "time": "2025-12-26T16:50:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "COMMANDS<br>\n* NewSMTPSocket()<br>\n* DeleteSMTPSocket instance<br>\n* SMTPSend instance<br>\n<br>\nPROPERTIES<br>\n* ServerAddress<br>\n* ServerPort<br>\n* MailFrom<br>\n* EncodedMessage<br>\n<br>\nCALLBACKS<br>\n* SocketError socketPointer, message<br>\n* SMTPMessage socketPointer, message<br>\n* SMTPConnected socketPointer, message<br>\n* SMTPDisconnected instance<br>\n* SMTPLoggedIn socketPointer<br>\n* SMTPRequestAuthenticationMethod(socketPointer, authenticationMethods)<br>\n* SMTPMessageSent socketPointer<br>\n* SMTPInvalidRecipient socketPointer, message<br>\n* SMTPRequestAuthenticationMethodGetPassword socketPointer<br>\n* SMTPError socketPointer, message<br>\n* SMTPRequestRecipient(socketPointer)",
+   "id": 18607,
+   "notices": [],
+   "subject": "Re: SMTPSocket",
+   "time": "2025-12-26T19:23:58+00:00"
+  }
+ ],
+ "title": "SMTPSocket"
+}

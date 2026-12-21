@@ -1,0 +1,67 @@
+{
+ "forum": 8,
+ "id": 1765,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm trying to set up new AppleSilicon Mac for compiling the macOS Community engine. <br>\nFor starters, the way it currently is set up to build, it still needs an officially defunct version of Python (2.7.10), so that means I need a way to compile Python 2.x for mac-ARM64 architecture. Brew or MacPorts can automate that process. <br>\n<br>\nBrew has long been my go-to (MacPorts for when I've needed to build an older version of something) because the devs have made it super-easy to setup and use from the terminal. Long ago I added a line to my 'Home' stack script to include the user posix 'local' package directory (/usr/local) in the IDE's $PATH paths, which is where 'brew' packages have traditionally gotten symbolic-link'd into (they would actually get installed into /usr/local/Cellar). That way I can install a brew package and then immediately be able to tinker with whatever-package's CLI interface from scripts using the shell() command. That has worked flawlessly in the IDE for over a decade. However...<br>\n<br>\nDue to the advent of AppleSilicon and Rosetta 2 Intel-&gt;Arm translation compatibility layer, at some point Hombrew was changed to allow for both ARM and X8_64 builds of packages (which makes me wonder how packagers managed that in the PowerPC/Intel Rossetta 1 days).<br>\nI found the relevant answer here:<br>\n<a href=\"https://stackoverflow.com/questions/70983104/brew-installs-not-appearing-in-usr-local-bin\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://stackoverflow.com/questions/709 ... -local-bin</a>\n<blockquote class=\"uncited\"><div>\nSince Homebrew v3.0.0, the default prefix is different depending on the chip architecture. The defaults are the following:<br>\n<br>\n/opt/homebrew on Apple silicon<br>\n/usr/local on Intel<br>\nThe main reason for this change was for Rosetta 2 compatibility.<br>\n<br>\nIt appears that you're trying to transition from an Intel machine to an Apple Silicon one. The simplest way to do this might be to reinstall all the formulae again via brew bundle. This shouldn't take very long thanks to the use of pre-built binaries.<br>\n<br>\nAlternatively, you can always manually add /opt/homebrew/bin to your PATH (/usr/local is already in path).\n</div></blockquote>\n\nBottom line is from now on I'll be adding \"/opt/homebrew/bin\" to the IDE's $PATH directories now, in addition to \"/usr/local/bin\" which I already add in the \"Home\" stack script.",
+   "id": 18829,
+   "notices": [],
+   "subject": "Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-10T17:33:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I included python 2.7 for MacOS in the build script:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8818\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.20.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.20.20.png (119.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8819\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.19.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.19.59.png (19.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(I DON'T build any of this through xCode, the IDE. I build and compile it ALL through the command line tools), using this script (screenshot is the bash script open in TextMate).<br>\n<br>\nYou'll also see I switched to homebrew in my amended build script.<br>\nYou'll need the JNI headers, which are called in via homebrew:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8822\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.57.50.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.57.50.png (229.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe java headers are quite small, so I included those as well:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8823\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 21.00.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 21.00.55.png (68.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(I'm attempting to make this all fully-linked, so if a website or plugin 'goes away' (or behind a login/password dialog  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> ), that we still have access to it all.",
+   "id": 18855,
+   "notices": [],
+   "subject": "Re: Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-10T20:20:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "But this is only part of the story.<br>\nThere's an Apple change to the way they handled depreciated C+ code in xCode.<br>\nBecause the Livecode engine is written in an older C standard, xCode needs patching to enable this again - otherwise it'll never build. I'll try and find the post where I mentioned that.... please bear with me...<br>\n<br>\nEdit: here we go, found it. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16450#p16450\" class=\"postlink\" rel=\"nofollow ugc noopener\">This is where I mentioned it</a>.<br>\n<br>\nThe short version is Apple dropped the C89 C standard in xCode at some point. I had to modify the xCode SDK to enable that again.<br>\nI included it in the /thirdparty/ folder. It's called \"MacOSX12.1.sdk\":\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8820\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.36.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.36.17.png (26.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm currently compiling OXT Lite (Arm and Intel with xCode 15.3 on MacOS Sonoma, if that helps (M1 mac).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8821\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.37.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.37.27.png (105.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16238#p16238\" class=\"postlink\" rel=\"nofollow ugc noopener\">Here's the gist on where it has to go, and the process for MacOS</a> (to fight Apple's xCode depreciations)<br>\n<br>\nCopied and pasted from the other post, just in case it gets lost (it's a vital step - I tried to tag you in initlally back then, but this forum doesn't understand @mentions):<br>\n<br>\n<br>\n<strong class=\"text-strong\">@OpenXTalkPaul</strong><br>\nI posted the source to my update mac build the other day: please ignore this as I've discovered a few things after my MacOS system crash - which I then restored from a backup.<br>\n(Time machine doesn't back things up in /tmp or the homebrew folders) (Grrr)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_evil.gif\" width=\"15\" height=\"17\" alt=\":evil:\" title=\"Evil or Very Mad\"> <br>\n<br>\nI'll backtrack a bit: As we know, the engine source is really old. It's C standard is C89 -- which is circa 1989 (logically enough) - however as you'd expect, a LOT has changed since then.<br>\nNow, xCode in MacOS STILL supported this standard (up to and including xCode 12.1). With my enforced upgrade (thanks Apple), this means I can't run that version of xCode anymore. xCode 15 is the Sonoma version.<br>\nxCode 15 DOESN'T SUPPORT C89! (Great!) - the oldest is C99 (1999 standard) Again, thanks Apple!<br>\nxCode 12.1 won't run on Sonoma, neither will the command line build tools. BUT, it's important I stay on Sonoma because that's where I'm testing menu fixes, systemversion, and other important engine fixes for MacOS.<br>\nBut there's a workaround - I modified the source to do two important things today:<br>\n\n<ul><li>The gyp build project uses Python 2. (I can still get hold of Python 2.7.18 through homebrew - but it's very clear this will be gone soon)... so, what to do? - well, I've included Python 2.7.18 in the thirdparty folder and my build script can install from there (so even if it disappears tomorrow, we are covered there). (as I did with the Linux one incidentally)</li></ul>\n\n<ul><li>The C89 standard doesn't sound like a big deal, but I want to get this compiling in modern versions of xCode. Now, to do that - I'd painstakingly have to go through rewriting thousands of lines of C headers and functions... Is there a better way?</li></ul>\nYes. There is. I set this in the xCode project:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>GCC_C_LANGUAGE_STANDARD = c89;</code></pre></div>\nSo great, I forced the build to use C89 standard for C compilation. What I've been wrestling with today is how to get xCode 15 to adhere to C89 standards again. I've done it, and it was a simple plist change in the \"MacOSX12.1.sdk\" file. (The very fact you can turn this mode back on, just makes it seem like Apple are being difficult for no reason).",
+   "id": 18856,
+   "notices": [],
+   "subject": "Re: Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-10T20:26:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK thanks, I didn't see that post before (or I didn't have time to read it when I did)<br>\n<br>\nI was mostly posting to make note of needed $PATH change/addition for Homebrew in Home stack.<br>\n<br>\nWow, thanks for all the background. I did see that you've included Python source to build from (you did a nice job packaging it, thanks), and the JNI headers (which BTW I'm pretty sure that xBuilder FFI binding strings are based on Java JNI). But didn't know about the modification for C89. <br>\n<br>\nI thought I read LCMark note in the Engine source for the team to <em class=\"text-italics\">try</em> to stick to C<strong class=\"text-strong\">99</strong> compatible code (versus something 'modern' like C2011 or C2017). Same with C++ and Objective C. Which means, among other things, no 'ARC' automatic memory management (Objective C v2.0, circa Leopard) in the engine.<br>\n<br>\nEven trying to stick to 1999 version of C Standard seems like an extreme level of effort in maintaining backwards compatibility, but maintaining 'MetaCard era' code probably also makes the core Engine much easier to port to other platforms (such as Emscripten). C89 though, that's ancient plain 'ANSI C'!<br>\n<br>\nMaybe can set the GCC C standard to C99 (or C11 even?) instead of C89 and then see if it builds with X-Code or from your build script? That way <em class=\"text-italics\">maybe</em> we'll be able to figure out from the errors which exact bits of C code need to be updated to work with the newer standards, if anything? I would think that newer versions of the C standard make <em class=\"text-italics\">some</em> effort to maintain syntax compatibility with very old C code and and definitive 'ANSI C'. C++ and Objective C themselves are built on top of plain 'C' underneath (and ObjC originally came about around 1989 iirc)",
+   "id": 18939,
+   "notices": [],
+   "subject": "Re: Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-13T02:27:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I guess I could always run an old version macOS ARM in virtualized / VM in order to compile mac ARM, if need be. I don't think the M4 in my new mac would boot Sonoma natively.",
+   "id": 18940,
+   "notices": [],
+   "subject": "Re: Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-13T02:52:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, apparently it won't boot Sonoma because it'll lack the kext drivers for an M4 chipset. But <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18722#p18722\" class=\"postlink\" rel=\"nofollow ugc noopener\">as mentioned</a>, an emulator should have no problem.",
+   "id": 18949,
+   "notices": [],
+   "subject": "Re: Homebrew ...ing on macOS Apple Silicon",
+   "time": "2026-01-13T14:38:53+00:00"
+  }
+ ],
+ "title": "Homebrew ...ing on macOS Apple Silicon"
+}

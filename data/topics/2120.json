@@ -1,0 +1,207 @@
+{
+ "forum": 30,
+ "id": 2120,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23594#p23594\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 06, 2026 3:10 pm</span></cite>\nI cannot help feeling that this has subsequently less utility than a LC/OXT stack importer.\n</div></blockquote>\n\nProbably. That might be a pending project, but it will need to come with a warning that it's a \"rescue operation\" rather than a conversion. The good thing is I have the source code in front of me of the engine, so it should be possible to work out the stack format. I had already made in-roads into that previously... it is a huge task though. The LCC format is a lot more complex than Hypercard's is.<br>\n<br>\nEdit: I found the stack format, buried somewhat. Interesting finds in objects.cpp and pickle.cpp<br>\nIt's very complicated. VERY. (almost like they never wanted anyone to read it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_mad.gif\" width=\"15\" height=\"17\" alt=\":x\" title=\"Mad\">)<br>\nI'm going to email Graham, my 'serious coder', and see if he is willing to take a look at this. It's going to be beyond me. That's going to depend what he's doing and if he can find time from overseeing a data center. He's what you'd call a \"Full Stack Developer\" (and I don't mean stack in the same way as you might think of a <em class=\"text-italics\">stack</em> here). He's a coding genius, quite frankly. I have no other words for what he's capable of. (He helped with the ARM-ification of our current OXT engine, as I may have mentioned at the time).",
+   "id": 23600,
+   "notices": [],
+   "subject": "Re: Pie in the sky-HC-import",
+   "time": "2026-08-06T19:26:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, 2 and a half hours later, I've received an email back and he's willing to take a look.<br>\nI've sent him a link to the source in Mega. He's emailed back 15 minutes later with a list of files, and he has already found the stack format spread across these files:<br>\n\n<blockquote class=\"uncited\"><div>livecode/engine/src/<br>\nstackfileformat.cpp, object.cpp, stack3.cpp, card.cpp, button.cpp, field.cpp, image.cpp, graphic.cpp, group.cpp,mcio.cpp, objectpropsets.cpp, fonttable.cpp, paragraf.cpp, block.cpp</div></blockquote>\n\nHe's on it!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_mrgreen.gif\" width=\"15\" height=\"17\" alt=\":mrgreen:\" title=\"Mr. Green\">",
+   "id": 23601,
+   "notices": [],
+   "subject": "Re: Pie in the sky-HC-import",
+   "time": "2026-08-06T20:47:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "While Graham looks at that, I'm going to change my:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ask hypercardstack</code></pre></div>\nto\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import hypercardstack</code></pre></div>\n\nMind you, if he's where he said, I don't expect him to be working on it now.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_razz.gif\" width=\"15\" height=\"17\" alt=\":P\" title=\"Razz\">",
+   "id": 23602,
+   "notices": [],
+   "subject": "Re: Pie in the sky-HC-import",
+   "time": "2026-08-06T22:13:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "OMG, I was wrong. He <strong class=\"text-strong\"><em class=\"text-italics\">was</em></strong> working on it.<br>\nHe's sent me an email with some instructions... more on this tomorrow at some point.",
+   "id": 23609,
+   "notices": [],
+   "subject": "Re: Pie in the sky-HC-import",
+   "time": "2026-08-06T23:19:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm just wading through his incredibly detailed email now.<br>\nHe has told me that he's used a certain version of Claude to assist him. Claude Mythos to be exact, as he has access to this LLM. He's given me instructions on how I could implement his changes, (looking through the code, it definitely fries my noggin).",
+   "id": 23616,
+   "notices": [],
+   "subject": "LCC & OXT importer",
+   "time": "2026-08-07T07:39:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "He has mentioned that the conversion will not be 1:1 accurate.<br>\nI knew this already since we are going from a desktop app program to a web implementation, and something has to give somewhere. They are different beasts in themselves.<br>\nSo the conversion is going to be a \"best effort\" scenario. Graham has told me it'll import cards, but he sees no ways in which I could ever have multiple \"stacks\" in Webtalk (or any web-based HyperTalk interpreter) -- I'd have to load one stack at a time. This is due to the security nature of how browsers are designed to keep data between each tab and each window private. The only way he said that could work is via POST commands, but that could only work when being run as a server instance. (I knew that was coming).<br>\nSo the converter will dump substacks into named groups, they can then be called by using the \"answer group [group name] draggable\" -- which is the closest analogy to a multi-window setup in Webtalk. Mythos spotted that straight away he said.<br>\n<br>\nEdit: reading his comments, Mythos took less than 30 seconds to analyse the LCC stack format and build the js converter!<br>\nThat underscores to me just how fast LLMs and AI models are now, and the pace at which they are moving forward. If anyone thinks they can ever compete with them *ahem* LC-Create *cough*, then I think they are seriously mistaken. That horse has since left the stable and is already in the next county.<br>\n<br>\nDo LLMs like Mythos make a mockery of human-typed code? Ask me that question yesterday morning, and I would have fallen on the human-side of the argument. <br>\n<br>\nHowever, I've been making mistakes with Webtalk. Am I a n00b still? In the opinion of Mythos, definitely. I have leant on ChatGPT for the 2D engine, and other people's already-produced-efforts for the 3D one in Webtalk. I couldn't have done any of that myself (as I mentioned).<br>\n<br>\nDoes this make a mockery of our hand typed coding.... that's a much bigger discussion. Do all AIs and LLMs promise the world and ultimately underdeliver? -- possibly that too.<br>\nBut what it has produced, and what I'm now splicing in (in the form of a JS plugin) would have taken me months/years to produce. That fact I can't get away from.<br>\n<br>\nAs scary as AIs are, (<a href=\"https://www.youtube.com/watch?v=_g4l7YkDQwA&amp;t=795s\" class=\"postlink\" rel=\"nofollow ugc noopener\">when you actually think about them</a>), that genie is well and truly out of the lamp and it's not going back in. Human nature is to always take the easiest route, rather than the longer path. Does it really make any difference if the AI has made a coding error or if a person has? <a href=\"https://www.youtube.com/watch?v=D8RtMHuFsUw\" class=\"postlink\" rel=\"nofollow ugc noopener\">Only when it begins to affect us all</a>.",
+   "id": 23618,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T07:53:10+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10913\" rel=\"nofollow ugc noopener\">Sesha.json.tar.gz</a></dt>\n\t\t\t\t\t\t<dd>(25.54 KiB) Downloaded 12 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10912\" rel=\"nofollow ugc noopener\">Sesha.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(35.2 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, that's all a deeper question. (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23619#p23619\" class=\"postlink\" rel=\"nofollow ugc noopener\">see topic on AI</a>).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10911\" class=\"postimage\" alt=\"converted.png\"></dt>\n\t\t\t\t\t\t<dd>converted.png (200.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe conversion does nothing to deal with the differences between OXT Lite and Webtalk. (In BOTH directions. Things missing from the Webtalk JS engine, things missing from the OXT C engine), so adjustment of scripts are necessary.",
+   "id": 23620,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T13:01:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Firefox, Brave, and so on and so forth can have more than one window open at the same time . . .<br>\n<br>\nMight it not be possible to have multiple browser windows containing webTalk 'stacks' communicating with each other as either a main stack + substacks, or several main stacks?",
+   "id": 23622,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T14:10:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23622#p23622\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 2:10 pm</span></cite>\nFirefox, Brave, and so on and so forth can have more than one window open at the same time . . .<br>\n<br>\nMight it not be possible to have multiple browser windows containing webTalk 'stacks' communicating with each other as either a main stack + substacks, or several main stacks?\n</div></blockquote>\n\nNo, please try and understand what I mean above, what a very VERY skilled programmer is telling me, and what Claude Mythos is also pointing to: a browser cannot share information between tabs and windows without being run on a server and posting information back (permanent internet connection involved).",
+   "id": 23624,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T14:21:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> a browser cannot share information between tabs and windows without being run on a server and posting information back (permanent internet connection involved).</div></blockquote>\n\nGot you, loud and clear.<br>\n<br>\nWhat that does, in effect mean, is that, to a certain extent at least, webTalk may resemble a technicolor HyperCard rather than LC/OXT.",
+   "id": 23627,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T15:31:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23624#p23624\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 2:21 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23622#p23622\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 2:10 pm</span></cite>\nFirefox, Brave, and so on and so forth can have more than one window open at the same time . . .<br>\n<br>\nMight it not be possible to have multiple browser windows containing webTalk 'stacks' communicating with each other as either a main stack + substacks, or several main stacks?\n</div></blockquote>\n\nNo, please try and understand what I mean above, what a very VERY skilled programmer is telling me, and what Claude Mythos is also pointing to: a browser cannot share information between tabs and windows without being run on a server and posting information back (permanent internet connection involved).\n</div></blockquote>\n\nHello,<br>\nI might be thinking out of the box here, but I’m used to, in my Raspberry Pi app, generating a Python script that launches a mini HTML server on the fly, just to have a feedback stream on a web page accessible to the entire Raspberry Pi’s local network, and the server shuts down when the stream stops. <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=10916&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10916&amp;t=1\" class=\"postimage\" alt=\"ExPythonServer.png\" title=\"ExPythonServer.png (2.39 MiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nOK, this server is extremely basic, but who knows:<br>\n<a href=\"https://www.digitalocean.com/community/tutorials/python-simplehttpserver-http-server\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.digitalocean.com/community/ ... ttp-server</a><br>\n<br>\n<a href=\"https://medium.com/the-pythonworld/python-has-a-built-in-web-server-heres-how-to-use-it-02fe7f5783db\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://medium.com/the-pythonworld/pyth ... fe7f5783db</a><br>\n<br>\nWith the Wrappers versions or a companion app, might there be a way to pull the devil’s tail?",
+   "id": 23628,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T15:33:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is actually what Webtalk already has. It already has a server mode, where it can be run in this context:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cd /home/username/webtalk\npython3 -m http.server --cgi 8000</code></pre></div>\n\nThen in a browser:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>http://localhost:8000/</code></pre></div>\n\nHowever, that only works because you are setting up a localhost server (your computer is taking the role of a server, with potential GET/POST options). This -would- allow the option of multiple tabs being able to communicate, and even multiple windows being able to communicate and share data between them. <br>\n<br>\nHowever, the only other way to have a genuine multi-window approach outside of that is to use a conventional compiled GUI program, where you then have to create the entire GUI rendering system from the ground up. (Or you use an existing browser framework and strip out the restrictions). Both approaches would work. Both approaches have their drawbacks and advantages.<br>\n<br>\nFor example, Webtalk is sandboxed by the browser in this way (by design of the browser). This means that you know nothing can actually harm your computer when running scripts in it. Because of CORS restrictions, you have no worries about the script in a buried handler anywhere doing something nefarious. You don't have that level of guarantees in LCC/OXT or in ANY other program which isn't sandboxed. (I'm not meaning to single out just LCC/OXT/HXT here: I mean any program what's running as an executable). This is the huge positive about running in a browser.<br>\nThe bad parts are where you come up against people wanting to use multiple windows. The obvious answer if you don't want to forego that level of sandboxing and security is to design the interface where multiple windows aren't used. This is what I mean about it not ever being a straight conversion. Works fine for single window stacks (even multi-card ones), but won't deal with stacks that use substacks/multiple windows. But I knew that, not being funny.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23628#p23628\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 3:33 pm</span></cite>\nWith the Wrappers versions or a companion app, might there be a way to pull the devil’s tail?\n</div></blockquote>\n\nYou are absolutely right about the wrapper approach. This is why when you use:<br>\nset the allowShell to true -- works in a wrapper. Can't work elsewhere because of CORS browser security restrictions (by browser design). That's not a restriction I'VE placed on anything: that's a requirement browsers have. Just because otherwise, you could go to a website and that website could be doing who-knows-what behind the scenes of a nice shiny interface.<br>\n<br>\n(\"Click on this picture of cats\", while in the background, while unknown to the user, we run grep commands in your documents folders recursively and all connected drives, looking for signs of any possible passwords, account details, and go through exfiltrating your stored email for later analysis on a remote machine)... for example. You can imagine.",
+   "id": 23629,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T16:18:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, I'm getting off topic -- the point is that the converter exists, and it'll be best suited for single-window stacks (in theory as many cards as you like). It'll error on scripts it doesn't understand, just as LCC/OXT will choke as soon as it sees the command \"clear message box\" from Webtalk.<br>\n<br>\n(But then I was never out to make a verbatim LiveCode copy).",
+   "id": 23631,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T16:49:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Well, I was definitely ‘out of the box’ – I hadn’t realised the server mode was there… <br>\nI must say I’m finding it hard to keep up with your latest developments; it’s bordering on Stakhanovism. <br>\nAt first I wrote that you were onto something with Webtalk, and I believe that even more now, but given my focus on the Pi and Linux ARM, it’s remained out of use for me for the time being...",
+   "id": 23632,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T17:07:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23632#p23632\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 5:07 pm</span></cite>\n...given my focus on the Pi and Linux ARM, it’s remained out of use for me for the time being...\n</div></blockquote>\n\nIf you can run a browser, you should be able to run it. I've even run it on Haiku and PowerPC macs (via PowerFox) -- both completely unsupported platforms in the mainstream.",
+   "id": 23633,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T17:16:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23633#p23633\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 5:16 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23632#p23632\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 5:07 pm</span></cite>\n...given my focus on the Pi and Linux ARM, it’s remained out of use for me for the time being...\n</div></blockquote>\n\nIf you can run a browser, you should be able to run it. I've even run it on Haiku and PowerPC macs (via PowerFox) -- both completely unsupported platforms in the mainstream.\n</div></blockquote>\n\nThe problem is that my system is still running the old camera libraries under Buster, and in that case using the browser isn’t a good idea.<br>\nI need to work on an upgrade to the current Pi systems and the new libraries, and in that case Webtalk is a possibility since the browser has been optimised for it (LC 7.04 also runs in 32-bit mode)… But that’s for later. I’m retiring at the start of next year and I want to leave my lab with something that works as it is (i.e. a dedicated Pi system image ready to go, or turnkey as they say)<br>\nI’ll continue working on the Pi, more likely on a freelance basis, as well as on Mac and Windows. So I’ll be able to test all your solutions. I would still have liked an OXTalk Lite version for Linux ARM (that’s the present and future there too), but then again, nobody’s supposed to do the impossible!",
+   "id": 23634,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T17:38:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23634#p23634\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 5:38 pm</span></cite>\nI would still have liked an OXTalk Lite version for Linux ARM (that’s the present and future there too), but then again, nobody’s supposed to do the impossible!\n</div></blockquote>\n\nI'd like that too, and the hooks for it already exist in the engine. I'm sure that's absolutely doable given enough time.<br>\nI recreated the LCC 7.1.8 engine for ARM macs, but LCC 9.x is a lot more bloated and resource hungry. It's certainly not as lean as 7 (I won't win any fans for saying that), but it's the case.",
+   "id": 23635,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T17:58:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "To be honest, when it comes to the Raspberry Pi, there’s a gap in the market for interface builders – there’s absolutely nothing as easy to use and versatile as Fraser Gordon’s LC 7.04, despite two odd bugs, so an update to a 7.XX version of this generation for 64-bit ARM Linux would be welcome… Especially as using it on a Pi might even obviate the need to create standalone applications for other systems (Mac, Windows), as the Pi’s use is more specific to the maker community, with specialised peripherals that aren’t relevant to more office-based or home systems. And what an opportunity to steer young, fresh talent towards XTALK… Imagine an updated version stable enough to convince the Pi Foundation to include it by default in the distribution...<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10920\" class=\"postimage\" alt=\"Capture d’écran 2026-08-07 à 22.25.52.png\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-08-07 à 22.25.52.png (533.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23638,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T20:41:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23627#p23627\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 3:31 pm</span></cite>\nGot you, loud and clear.<br>\nWhat that does, in effect mean, is that, to a certain extent at least, webTalk may resemble a technicolor HyperCard rather than LC/OXT.\n</div></blockquote>\n\nLet's try a thought experiment with you. Would you class this as a window:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10921\" class=\"postimage\" alt=\"Screenshot 2026-08-07 at 22.14.16.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-07 at 22.14.16.png (185.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23639,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T21:16:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23638#p23638\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 07, 2026 8:41 pm</span></cite>\nImagine an updated version stable enough to convince the Pi Foundation to include it by default in the distribution...\n</div></blockquote>\n\nThat would be very cool. Undeniably so.<br>\nOf course, if I thought it would be included in a major distro, I'd want it to be OXT-branded and not LiveCode branded.<br>\nSo there would be work to do there. I mention that LCC 9.6.3 / and therefore OXT Lite v1.15 is heavier on resources than LCC 7.1.8, but I also wonder if the pi could run it. The recommendation for Linux is 1Ghz processor and 1GB of free ram, 2GB preferred. Do you know if that's realistic to try and run it?<br>\n<br>\nIf not, then I'll stick to trying to get a pi-specific version of LCC 7.1.8 Engine and IDE up and running.",
+   "id": 23640,
+   "notices": [],
+   "subject": "Re: LCC & OXT importer",
+   "time": "2026-08-07T21:21:30+00:00"
+  }
+ ],
+ "title": "LCC & OXT importer"
+}

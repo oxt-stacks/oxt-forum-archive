@@ -1,0 +1,209 @@
+{
+ "forum": 2,
+ "id": 1287,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "When a new stack is saved for the first time its filename is created with a save-as dialog. Most people would expect this to become the stack name too, but it has always remained \"Untitled 1\". This small code addition fixes that. The stack name can always be changed to something different with the stack's inspector or in msg box: set the name of this stack to \"MyNewStackName\". Is there a shorter method to extract the name from the filepath? Works in Win10 as expected.<br>\n<br>\nThere's a problem though. File &gt; Save As changes the original stack name back to \"Untitled 1\" and leaves the new top stack with the original stack name. The respective filenames are correct. I thought this might be fixed in revIDESaveStackAs or revIDEActionSaveStackAs but I don't see where. The solution escapes me and needs more work. Terry<br>\n<br>\n1) edit the script of stack \"RevIDELibrary\" at about line 7597, in Toolset &gt; Libraries:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code># Check if the stack has a filename. IF not, redirect to save as\n   if the effective filename of stack tStackName is empty then\n      revIDEActionSaveStackAs the long ID of stack tStackName\n--add the following code--------------\n      set the itemDel to slash\n      get item -1 of the effective filename of stack tStackName  --short name.extention\n      if it &lt;&gt; empty then  --user entered a name\n         set the itemDel to \".\"\n         set the name of stack tStackName to item 1 of it  --short name\n      end if\n--end add---------------------\n      exit revIDESaveStack\n   end if\n</code></pre></div>",
+   "id": 12618,
+   "notices": [],
+   "subject": "Make Stack Name = New Stack FileName",
+   "time": "2024-12-16T21:40:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This would be a nice addition if can get kinks worked out.<br>\n<br>\nAlso, there's a fix for same stack-name in memory loop bug, that should also be added (if Tom didn't already fix  it in OXT Lite).",
+   "id": 12625,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-17T03:03:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Sorry, there is no problem. I mixed up the stacks during testing. After further testing and reflection the Save As menuItem is fine the way it is if using for version control or backup, where a copy of a stack with a different filename (save as MyStack 1,2...n) is created. They just can't be open at the same time because they all have the same stack name.<br>\n<br>\nI still suggest changing the Save menuItem.",
+   "id": 12635,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-18T17:49:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've often thought that when a user makes a new stack there should be a dialog box that asks user to give the new stack a name before the engine actually creates the new stack. I think that simple addition would help avoid the problem of having LOTs and LOTs of stacks that have an internal name property of Untitled, which then conflict with each other when trying to open such stacks at the same time. The way I tend to work I often wind up having multiple experimental stacks to test out specific ideas so this is often a annoyance for me when I want to merge these test stacks into the main stack that I'm working on.",
+   "id": 12636,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-18T22:51:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That certainly seems a very good idea.",
+   "id": 12637,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-19T01:04:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "o Preference DestroyStack True.<br>\nRelated to Save and Save As, I suggest the preference \"destroyStack property is set to true for new stacks\" be check-marked as default. I think it's better checked on, especially for new users who may be frightened by the word \"destroyStack\".<br>\n<br>\nI found this quote from Jacque on the other forum: \"The default preference [destroyStack off] for new stacks is to keep them in RAM when you close them. You can change that in prefs so that all new stacks will be completely removed when closed. You can set existing stacks to use that behavior by setting its destroystack property to true in the stack property inspector. I always work with destroystack true to avoid problems. On the few occasions when I don't want the stack cleared from memory I set the property for the stack to false manually [in the stack's Inspector].\"",
+   "id": 12664,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-20T18:13:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I had thought the phrase \"destroyStack\" might make new users think their stack was going to be destroyed without warning, so I added this a while ago. When the user chooses \"Close and remove from memory\" from the \"File\" menu, if this option is turned on - it won't prompt for an \"are you sure\" confirmation:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5689\" class=\"postimage\" alt=\"close.png\"></dt>\n\t\t\t\t\t\t<dd>close.png (26.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12666,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-20T20:11:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "My two suggestions remain. Any strong comment for/against? Terry",
+   "id": 12789,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-23T18:51:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12789#p12789\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 23, 2024 6:51 pm</span></cite>\nMy two suggestions remain. Any strong comment for/against? Terry\n</div></blockquote>\n\nI like the idea of being prompted for a unique name when making a new stack, so this is now done and is live - if you check for updates. Version: 1.09 , Build: 202412231952<br>\n(Thank you TerryL and Paul for the suggestion).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5776\" class=\"postimage\" alt=\"unique-name.png\"></dt>\n\t\t\t\t\t\t<dd>unique-name.png (31.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you choose \"Cancel\" or pick a name that already exists (or don't bother to change the name), you'll be asked again...and again... and again until you choose a unique one.",
+   "id": 12790,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-23T20:00:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "How about, on cancel, some sort of numbered generic name such as 'stack 27', the number being determind on the basis of a counter in the IDE.<br>\n<br>\nOr use a timestamp: 'stack 2311-23-12-2824'.",
+   "id": 12791,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-23T21:12:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5784\" class=\"postimage\" alt=\"Screenshot 2024-12-24 at 12.47.22.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-24 at 12.47.22.jpg (52.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nVery nifty!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nStill would like my stack to be given \"stack\" &amp; date as its name if I hit cancel.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12798,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-24T10:49:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12798#p12798\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 24, 2024 10:49 am</span></cite>\nStill would like my stack to be given \"stack\" &amp; date as its name if I hit cancel.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nOkay, thinking about this - not sure why you'd want the random name to show up only if you hit \"Cancel\", so it now suggests a random name for the stack when the dialog(dialogue/popup/alert - whatever you want to call it) is shown:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5789\" class=\"postimage\" alt=\"rand-names.png\"></dt>\n\t\t\t\t\t\t<dd>rand-names.png (22.34 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThis will ensure you don't end up with two stacks of the same name.<br>\n<br>\nIf you check for updates and redownload last update, it'll be the new version.<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/btn-redownload.png\" class=\"postimage\" alt=\"Image\">",
+   "id": 12801,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-24T15:39:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It's probably time to go and stuff some socks with tangerines, walnuts and chocolate.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nHave a Happy Christmas.",
+   "id": 12803,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-24T16:49:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Happy Christmas to you, and to everyone who might read this.<br>\n<br>\nMay your Santa always remain inflated.",
+   "id": 12804,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-24T17:00:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This is just plain silly:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5806\" class=\"postimage\" alt=\"Screenshot 2024-12-28 at 12.52.25.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-28 at 12.52.25.png (51.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n1. What is the point of it at all if it instructs the user to name their stack \"Untitled 1\"?<br>\n<br>\n2. It should just say 'Please name your stack:'<br>\n<br>\n3. In the event the user leaves the field empty or hits cancel, the stack should be named something like:<br>\n<br>\nStack_2024_12_28_12_56<br>\n<br>\nwhere the numbers are a date stamp.",
+   "id": 12834,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T10:56:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12834#p12834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 10:56 am</span></cite>\nThis is just plain silly\n</div></blockquote>\nNot really. Not when you think about it.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12834#p12834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 10:56 am</span></cite>\n1. What is the point of it at all if it instructs the user to name their stack \"Untitled 1\"?\n</div></blockquote>\nIn that screenshot, the stack is freshly created. It has been given the name \"Untitled 1\" by the engine.<br>\nThat dialog is asking you to rename it <strong class=\"text-strong\"><em class=\"text-italics\">FROM</em></strong> \"Untitled 1\" to something else.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12834#p12834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 10:56 am</span></cite>\n2. It should just say 'Please name your stack:'\n</div></blockquote>\nUm... that's exactly what it does. The stack already has a name, so just leaving it as \"Please name your stack:\" is also misleading.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12834#p12834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 10:56 am</span></cite>\n3. In the event the user leaves the field empty or hits cancel, the stack should be named something like:<br>\nStack_2024_12_28_12_56\n</div></blockquote>\nThat would be just as annoying. Currently it'll pick a name \"Stack\" and the day of the month, then a random string. This serves it's purpose - the purpose being that you don't end up with an identical stack name.<br>\n<br>\nIt's all a bit of a moot point anyway, because why people don't name their stacks something unique anyway when making a new stack is over my head. Anyway, doing the old 'trying to please everyone' thing here...",
+   "id": 12838,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T16:13:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Crack out a wonky old Mac running something semi-civilised such as MacOS 9, and run MetaCard: it pre-named stacks!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nOh, even though there seem to be quite a number of observers, re keeping everybody happy: neither Thee nor Me have much of an idea what will keep people happy as very few people indeed are actively taking part.<br>\n<br>\nIt would be lovely if these 'lurkers' would start giving OXT the feedback it badly needs.",
+   "id": 12842,
+   "notices": [
+    "Last edited by richmond62 on Sat Dec 28, 2024 4:29 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T16:18:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12842#p12842\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 4:18 pm</span></cite>\nIt would be lovely if these 'lurkers' would start giving OXT the feedback it badly needs.\n</div></blockquote>\n\nUntil then, the best I can do is make it a preference, so people can adjust the new naming scheme to their own tastes.",
+   "id": 12843,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T16:28:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Blue cheese with apples.<br>\n<br>\nOh, and I always drink a cup of hot Carob, demerera sugar, and garam masala at bedtime. Did you think of that one?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nThere is NO way you are going to keep up with everyone's tastes.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12845,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T16:31:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12842#p12842\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 4:18 pm</span></cite>\nCrack out a wonky old Mac running something semi-civilised such as MacOS 9, and run MetaCard: it pre-named stacks!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nBut this is not Metacard. Metacard does some good things, but some equally annoying things too. They each have their strong points. I don't want to compare OXT to Metacard, in the same way as I don't want to compare OXT to Supercard. Ultimately, both Metacard and Supercard are no more.<br>\n<br>\n<img src=\"https://www.tsites.co.uk/sites/openxtalk/images/hyper-graves-1024.png\" class=\"postimage\" alt=\"Image\"><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12845#p12845\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 4:31 pm</span></cite>\nThere is NO way you are going to keep up with everyone's tastes.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nHow about a compromise then?:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5811\" class=\"postimage\" alt=\"compromise.png\"></dt>\n\t\t\t\t\t\t<dd>compromise.png (59.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12847,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T17:03:47+00:00"
+  }
+ ],
+ "title": "Make Stack Name = New Stack FileName"
+}

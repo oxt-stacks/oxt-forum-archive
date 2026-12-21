@@ -1,0 +1,57 @@
+{
+ "forum": 36,
+ "id": 2268,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "In testing, we've gone from the ancient CEF 74 all the way to <strong class=\"text-strong\">CEF 156</strong> on Windows and Linux. Modern sites, current security and up-to-date web features all just work, and your existing stacks behave exactly like before.<br>\n<br>\nIt's merged and will be in <strong class=\"text-strong\">0.2.8-dp.2</strong>, due Friday the 20th. <br>\n<br>\nAlso hopefully coming in dp.2: a new curl wrapper with tsNet compatibility, and more.",
+   "id": 26361,
+   "notices": [],
+   "subject": "Long overdue browser widget update",
+   "time": "2026-11-14T21:11:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<strong class=\"text-strong\">Also already merged for 0.2.8-dp.2</strong>\n<ul>\n<li><strong class=\"text-strong\">CEF 156 browser</strong> on Windows and Linux (up from CEF 74)</li>\n<li><strong class=\"text-strong\">Animated GIFs:</strong> decoding fixes, plus new <em class=\"text-italics\">playRate</em> and <em class=\"text-italics\">frameDurations</em> properties</li>\n<li><strong class=\"text-strong\">Android:</strong> <em class=\"text-italics\">the dnsServers</em> now works</li>\n<li><strong class=\"text-strong\">Stability fixes:</strong> Mac kill crash, deleting the default stack, Mac targets in Standalone Settings, dark-mode padlock icons and the Windows Sampler crash</li>\n<li><strong class=\"text-strong\">IDE fixes:</strong> plugin settings for all-users installs and clearer errors when Java won't load</li>\n<li><strong class=\"text-strong\">HyperCard externals:</strong> WriteToFile, FieldToFile, FileToField, TextDialog and Textoid</li>\n<li><strong class=\"text-strong\">File &gt; Share Stack...</strong> more on this later</li>\n<li><strong class=\"text-strong\">MCP Bridge upgrade</strong> that keeps itself current</li>\n<li><strong class=\"text-strong\">Standalone builder fix</strong> for the bug tperry2x reported, plus a new automated check that builds and runs a standalone</li>\n<li><strong class=\"text-strong\">Platformer demo</strong> in the web player</li>\n</ul>",
+   "id": 26362,
+   "notices": [],
+   "subject": "Re: Long overdue browser widget update",
+   "time": "2026-11-14T21:35:42+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12218\" rel=\"nofollow ugc noopener\">curlxtShowcase.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(17.94 KiB) Downloaded 10 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<strong class=\"text-strong\">Developer preview...preview?</strong><br>\n<br>\ncurlxt wraps libcurl 8.22.0 (libssh2 1.11.1). Protocols: HTTP/HTTPS, FTP/FTPS, SFTP/SCP, SMTP. Platforms: Windows, macOS, Linux. Includes a tsNet-compatible layer (1.4.5), so existing tsNet scripts run unchanged. Demo stack attached: <strong class=\"text-strong\">curlxt Showcase</strong>.<br>\n<br>\n<strong class=\"text-strong\">Preview builds</strong> (GitHub login required, untested, back up your stacks):\n<ul>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/43656801676/artifacts/14138958945\" class=\"postlink\" rel=\"nofollow ugc noopener\">Windows installer</a></li>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/43656801676/artifacts/14139265489\" class=\"postlink\" rel=\"nofollow ugc noopener\">Windows, no installer</a></li>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/43660678539/artifacts/14143006080\" class=\"postlink\" rel=\"nofollow ugc noopener\">Linux x86-64</a> (glibc 2.29+)</li>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/43660678539/artifacts/14141217832\" class=\"postlink\" rel=\"nofollow ugc noopener\">Linux arm64</a> (glibc 2.29+)</li>\n<li><a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/43668929298/artifacts/14144882686\" class=\"postlink\" rel=\"nofollow ugc noopener\">macOS universal</a></li>\n</ul>\n\n<strong class=\"text-strong\">Sync request</strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put cuRequestSync(\"GET\", \"https://example.com/\", empty, empty, empty, 10000) into tReq\nput cuResponse(tReq) into tAnswer -- [\"ok\"], [\"responseCode\"], [\"headers\"], [\"body\"]\nget cuFree(tReq)</code></pre></div>\n\n<strong class=\"text-strong\">Async request</strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get cuRequestAsync(\"GET\", \"https://example.com/\", empty, empty, empty, the long id of me, \"done\")\n\non done pReq\n   local tAnswer\n   put cuResponse(pReq) into tAnswer\n   put tAnswer[\"responseCode\"]\n   get cuFree(pReq)\nend done</code></pre></div>\n\n<strong class=\"text-strong\">tsNet</strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put tsNetGetSync(\"https://example.com\", tH, tOutH, tStatus, tBytes) into tData</code></pre></div>\n\nTested on Windows 11: sync/async GET, JSON POST, headers, redirects, cancel, parallel requests, TLS errors, streamed download. Reports wanted for macOS, Linux, FTP, SFTP and SMTP.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12219\" class=\"postimage\" alt=\"Screenshot 2026-11-14 235039.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-11-14 235039.png (61.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 26364,
+   "notices": [],
+   "subject": "Re: Long overdue browser widget update",
+   "time": "2026-11-15T04:44:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "The curlxt addition is really cool.  Now in free versions we can have more than one asynchronous download going in parallel.",
+   "id": 26474,
+   "notices": [],
+   "subject": "Re: Long overdue browser widget update",
+   "time": "2026-11-17T20:22:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26474#p26474\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 17, 2026 8:22 pm</span></cite>\nThe curlxt addition is really cool.  Now in free versions we can have more than one asynchronous download going in parallel.\n</div></blockquote>\n\nGlad you like it. I'm going to continue trying to make Beyond as featureful as possible.",
+   "id": 26482,
+   "notices": [],
+   "subject": "Re: Long overdue browser widget update",
+   "time": "2026-11-17T22:16:03+00:00"
+  }
+ ],
+ "title": "Long overdue browser widget update"
+}

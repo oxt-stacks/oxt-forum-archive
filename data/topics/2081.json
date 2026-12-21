@@ -1,0 +1,77 @@
+{
+ "forum": 21,
+ "id": 2081,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10646\" rel=\"nofollow ugc noopener\">messagePathBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.24 KiB) Downloaded 22 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nThere is a problem with the parser not following the message path when trying to find a function...<br>\n<br>\nin the attached stack button 2 makes a call to a function myCall. The function is not defined in the script of the button, nor is it defined in the message path from button 2 -- which should be the card, then the stack, then the backscript, then the engine. So the call SHOULD fail.<br>\n<br>\nHowever myCall is defined in the script for button 1, and also in button 3. Clicking on button 2 results in myCall being found in button 1. This is wrong. Button 1 is not in the message path from button 2.  If the parser just goes off trying to find the function in every possible control before going to the card, the user has no idea which particular handler will be reached, it could change when new controls are added.",
+   "id": 23153,
+   "notices": [],
+   "subject": "message path bug",
+   "time": "2026-07-10T11:48:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This has taken me a while to work out, but I want to check that I have this correct.<br>\nPlease refresh caches, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/messagePath.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">and try this stack</a>.<br>\nI expect \"New button 2\" to fail (as per HyperCard/LCC) since it doesn't include that function.<br>\nPlease test. <br>\n<br>\nNow, I wasn't entirely sure that it's 100% correct (I may have misunderstood completely), so I've kept the old version of the live demo (just in case), and can revert to that if needed.",
+   "id": 23170,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-10T19:40:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "that seems to have fixed it - certainly for this particular example anyway, so it seems likely you found the source of the problem",
+   "id": 23190,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-11T00:13:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23190#p23190\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 11, 2026 12:13 am</span></cite>\nthat seems to have fixed it - certainly for this particular example anyway, so it seems likely you found the source of the problem\n</div></blockquote>\n\nThat's good news. Now I can move forward with other requests, instead of worrying about having to revert to an older version. Yes, I do keep backups of various stages:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10654\" class=\"postimage\" alt=\"Screenshot 2026-07-11 at 07.46.10.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-11 at 07.46.10.png (61.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you, or anyone is interested:<br>\nI previously had all handlers from all buttons registered globally (so that they could ALL be found by the message path). This is the wrong approach, (and again is a misunderstanding by me). I checked how this works in LCC and HyperCard because I was mixing things up with the send command (which can be explicitly told to go off and run a handler in something -- that has to work differently of course).<br>\n<br>\nThat was in the setScript function, so when you load in a saved stack, it previously registered handlers globally for card, stack, backscripts <span style=\"text-decoration:underline\">AND controls</span>. I changed it so that it doesn't regiser handlers used in controls globally.<br>\n<br>\nIf myCall was defined in the card script or stack script, (or the backscript), it would be found. If defined in button 2's own script, it would also be found. This is the same as HyperTalk's message path: object &gt; card &gt; stack &gt; backscripts &gt; (not forgetting any internal engine functions) if I have the right end of the stick. Not having HyperCard source to look at, I've had to look at how LiveCode Community does it, and interpret their code (more interpretation on my side). I do generally try to keep a \"clean-room\" approach as much as possible, even though I do look at existing code for inspiration. It's working out how they've got around an existing problem, and interpreting my own solution...<br>\n<br>\nSo you see what I mean, I first have to interpret what people mean with their requests.<br>\nThen I have to interpret how anything which already exists works.<br>\nThen I have to think about how to implement it in an entirely different context.<br>\nThen I have to work around restrictions, (although graphical rendering is a lot easier in-browser).<br>\nThen try it, test it, see if I can break it.<br>\nGet people to test it.<br>\nFind out it's wrong and I've got the wrong end of the stick. Go back to the start and repeat.<br>\n<br>\nSo <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23192#p23192\" class=\"postlink\" rel=\"nofollow ugc noopener\">you may think it's frustrating</a> to tell me things \"over and over\" again, but think how frustrating it can be to actually put this together -- well, I'm sure you know full well. I get the feeling none of this you are a stranger to. Also, I'm still learning. I wouldn't call myself a \"pro\" coder, but I think I'm getting better slowly.",
+   "id": 23195,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-11T06:49:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I completely understand, if you don't get what I am trying to convey then the fault is at least partly mine. Personally I have a tendency to skim read anything people send me, and too often jump to conclusions or otherwise get it wrong, as you will have noted from a few of my posts ;-(<br>\n<br>\nLet me tell you (over and over again) you are doing a fantastic job. Particular with all the stuff I and others are continually throwing at you!",
+   "id": 23317,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-15T11:11:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23317#p23317\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 15, 2026 11:11 am</span></cite>\nI completely understand, if you don't get what I am trying to convey then the fault is at least partly mine. Personally I have a tendency to skim read anything people send me, and too often jump to conclusions or otherwise get it wrong, as you will have noted from a few of my posts ;-(\n</div></blockquote>\nIf a post is too long, or ambiguous (or I've lost focus) -- since that's the way I'm wired, I may just mentally label it as TLDR and move on. That says more about me though.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23317#p23317\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 15, 2026 11:11 am</span></cite>\nLet me tell you (over and over again) you are doing a fantastic job. Particular with all the stuff I and others are continually throwing at you!\n</div></blockquote>\n\nWell, thank you. I'm being incredibly 'dense' at times (like <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23327#p23327\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>).<br>\nI sometimes just can't get my head around what people mean.<br>\n<br>\nThis is not a reflection or a criticism of you, and more a critique of me.<br>\nComputers have always made more sense to me than people.",
+   "id": 23328,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-15T13:26:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom, most of the bugs reported are squashed ... except one:<br>\n<br>\n. click on the card does now trigger the mouse <br>\n      and it passes the message on to the stack, which correctly reports the target as the card<br>\n<br>\n. if the card does not have a mouseup handler, clicking on the card does invoke the mouse handler in the stack, and again with the correct target<br>\n<br>\n. clinking on the button does work as expected <br>\n<br>\n. BUT strangely clicking on the image (which does not have a mouseup handler) produces \n<blockquote class=\"uncited\"><div>\nfrom stack: target: image \"Image 2\"<br>\nfrom card: target: card \"card-1\"<br>\nfrom stack: target: card \"card-1\"\n</div></blockquote>\nwhich is very odd indeed<br>\n... the first line indicates the mouseup message is first going to the stack (reporting the correct target)<br>\n... the second line indicates that the card is ALSO getting the mouseup somehow, but with target being the card<br>\nThis is incorrect, the message should just go the card.<br>\n<br>\nIn summary, pass works but the message path is still a bit wrong.",
+   "id": 23354,
+   "notices": [],
+   "subject": "Re: message path bug",
+   "time": "2026-07-16T02:15:58+00:00"
+  }
+ ],
+ "title": "message path bug"
+}

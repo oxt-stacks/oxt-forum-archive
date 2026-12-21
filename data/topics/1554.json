@@ -1,0 +1,57 @@
+{
+ "forum": 2,
+ "id": 1554,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "After using, and stopping, screen sharing my Mac to a TV, the revMenuBar in OxTLite launches to an incorrect position, some way down the screen; it should be just below the Mac menubar. Which means subsequent stacks also launch way down the screen, as stacks are launched relative to the revMenubar stack.<br>\n<br>\nMy guess is this is caused by a bug in the MacOS not resetting some screen parameter correctly after stopping screen sharing. I can fix it for the current OxtLite session by executing<br>\n<br>\nset the top of stack \"revMenuBar\" to 22.<br>\n<br>\nBUT the stack doesn't remember this correct position on relaunch of OxTLite, even after a cold reboot of the Mac (which would certainly have fixed its screen parameters), so I have to reset the top of the stack every time I launch OxT. The preferences stack must be remembering the window position but not updating it when I execute the msg box code; I presume it would update the preference if the revmenubar stack was dragged into position rather than changed programmatically, but the stack is not draggable.<br>\n<br>\nSo how do I fix this permanently, without throwing away the preferences stack after every use of screen sharing?<br>\n<br>\nWhile I am asking, there is an annoying thing about the script editor. The text selection colour in the list of handlers in the script editor is a dark blue, rather than my system preferred light blue - which works correctly in the code section of the script editor. The text for the handler list is grey, which is totally unreadable against the dark blue selection background. Again I can change the selection colour with (this took some detective work!)<br>\n<br>\nset the hiliteColor of fld \"handlers\" of group \"Left Bar\" of stack \"revNewScriptEditor 1\" of stack \"revNewScriptEditor\" to 206,255,247<br>\n<br>\nBUT this has to be done every time I launch the script editor, even with the same OxT session. How can I make this change permanent? <br>\nActually it would be nice if the handler field honoured the default system text selection colour.",
+   "id": 16191,
+   "notices": [],
+   "subject": "revMenuBar position",
+   "time": "2025-09-30T01:05:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16191#p16191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 30, 2025 1:05 am</span></cite>\nAfter using, and stopping, screen sharing my Mac to a TV, the revMenuBar in OxTLite launches to an incorrect position<br>\n...the stack doesn't remember this correct position on relaunch of OxTLite<br>\nSo how do I fix this permanently, without throwing away the preferences stack after every use of screen sharing?\n</div></blockquote>\nIf you turn on the \"Show the toolbar as a standard window\", you can drag the toolbar (revMenubar) around however you want:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7670\" class=\"postimage\" alt=\"Screenshot 2025-09-30 at 06.50.21.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-30 at 06.50.21.png (36.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7671\" class=\"postimage\" alt=\"Screenshot 2025-09-30 at 06.52.03.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-30 at 06.52.03.png (20.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou can also adjust the placement for each OXT Lite launch of this stack here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7672\" class=\"postimage\" alt=\"Screenshot 2025-09-30 at 06.53.26.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-30 at 06.53.26.png (54.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16191#p16191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 30, 2025 1:05 am</span></cite>\nWhile I am asking, there is an annoying thing about the script editor. The text selection colour in the list of handlers in the script editor is a dark blue...<br>\nI can change the selection colour with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the hiliteColor of fld \"handlers\" of group \"Left Bar\" of stack \"revNewScriptEditor 1\" of stack \"revNewScriptEditor\" to 206,255,247</code></pre></div>\n\nBUT this has to be done every time I launch the script editor, even with the same OxT session. How can I make this change permanent? <br>\nActually it would be nice if the handler field honoured the default system text selection colour.\n</div></blockquote>\n\nThat's a good point - I could make that a preference.<br>\nIn the meantime, you could do the following.<br>\n<br>\nOpen a script editor once (anything, even an empty button script).<br>\nClose the script editor. (This causes the revseutilities to load at least once).<br>\n<br>\nNow in a message box run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of stack \"revseutilities\"</code></pre></div>\n\nFind the <strong class=\"text-strong\">on pFixupMacElements</strong> handler.<br>\nAdd this as you suggest:\n<blockquote class=\"uncited\"><div> -- tperry 13-09-2025<br>\n   -- we should check the appearance of a few things<br>\n-- now your addition<br>\n   set the hiliteColor of fld \"handlers\" of group \"Left Bar\" of stack \"revNewScriptEditor 1\" of stack \"revNewScriptEditor\" to 206,255,247</div></blockquote>\nBefore you close that script editor, file menu &gt; Apply, then file menu &gt; Save<br>\nThen all subsequent script editor sessions will keep that change.",
+   "id": 16192,
+   "notices": [],
+   "subject": "Re: revMenuBar position",
+   "time": "2025-09-30T06:01:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have had a similar thing where the revMenuBar keeps moving down the screen, about its own thickness each time.<br>\n<br>\nI have also noticed that settings for LC 963 tend to interfere with settings for OXT Lite.",
+   "id": 16193,
+   "notices": [],
+   "subject": "Re: revMenuBar position",
+   "time": "2025-09-30T07:20:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16193#p16193\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 30, 2025 7:20 am</span></cite>\nI have had a similar thing where the revMenuBar keeps moving down the screen, about its own thickness each time.\n</div></blockquote>\nNot seen that one yet. (I'm assuming only on a mac?) - certainly I've spent a lot of time in the IDE and have never seen it on Windows or Linux. I'm going to assume it's on a mac, just because I don't spend as much time comparatively in that OS.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16193#p16193\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 30, 2025 7:20 am</span></cite>\nI have also noticed that settings for LC 963 tend to interfere with settings for OXT Lite.\n</div></blockquote>\n\nThat wouldn't surprise me - both preferences files share the same name and use the same file.",
+   "id": 16206,
+   "notices": [],
+   "subject": "Re: revMenuBar position",
+   "time": "2025-09-30T14:27:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom, just what I needed.  Looked at all the other preference options and dismissed Compatibility as a likely choice! <br>\nThe pFixMacElements tip is extremely useful.",
+   "id": 16212,
+   "notices": [],
+   "subject": "Re: revMenuBar position",
+   "time": "2025-09-30T22:15:02+00:00"
+  }
+ ],
+ "title": "revMenuBar position"
+}

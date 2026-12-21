@@ -1,0 +1,207 @@
+{
+ "forum": 28,
+ "id": 2174,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "This has just suddenly started happening .. <br>\n<br>\nI have a button \"Find move\"<br>\n<br>\nThe mouseUp script calls a handler \"displayMoves\" which is in the same script.<br>\n<br>\nBut suddenly the interpreter can't find it (it used to work. Broken since Tom did something? or since my other script changes?). I just get fatal error in mouseUp, couldn't understand displayMoves<br>\n<br>\nBut if I execute<br>\n<br>\nsend displayMoves to btn \"Find move\"<br>\n<br>\nit works! So there is nothing wrong with the code, and \"displayMove\" is registered as a handler for some object in the message path (the card??) Which brings up ...<br>\n<br>\nThe related(?) oddity is that me is not defined. Within displayMoves<br>\nput me<br>\njust reports empty. Which is a bug. Is it the same bug?<br>\n<br>\nReloading stack, emptying caches all done<br>\n<br>\nIt's part of Bisley of course, so I'm hoping Tom can have an insight into what is happening from this this description without having to upload the whole shebang again, it is in a transitional state.",
+   "id": 24451,
+   "notices": [],
+   "subject": "handler problem",
+   "time": "2026-09-16T11:27:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Further: even though<br>\nsend displayMoves to btn \"Find move\"<br>\nexecute it code, it does not recognise the script locals of btn \"Find move\", it is off in its pwn world.",
+   "id": 24452,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-16T11:44:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I only have <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/bisley5.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">bisley5 to go on</a>, but I can tell you it's working there with the latest version (code change as of 5:20pm 16-9-2026) -- just about to upload an official build of v265.<br>\n<br>\nThen I'm going to have a week off.<br>\n<br>\nNo errors with bisley5 and WT-v.265 that I can see (I found the handler you mean, but all executes fine)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11374\" class=\"postimage\" alt=\"no-errors-bisley.png\"></dt>\n\t\t\t\t\t\t<dd>no-errors-bisley.png (427.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24468,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-16T21:34:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes it WAS working. I then made some changes to other code, and it suddenly started to NOT work. I'll do some more investigation since my code changes must be involved somehow but it worries me that <br>\nsend<br>\nfinds the handler<br>\nand <br>\nme <br>\nreturns empty<br>\n<br>\nSurely the me variable for a handler should always return the object containing the script, and that would be set up when the handler is registered? So if the code works at all, me should return a value.<br>\n<br>\nRe another thread ... if you (or I) had chatGPT or Claude set up to know about the webtalk environment, and I sent it this bug report with code, I guess it would respond immediately with \"your code has an error at ... and here is how to fix it ... and BTW I have fixed up the crappy code at ...\" OR \"yes there is a bug in the engine at .. and it is now fixed in version 265\". Which is ... magic ... and quite disheartening. The elephant in the room is a party-pooper. But it seems I should become an elephant trainer. I suppose elephant training might be as much fun as coding.",
+   "id": 24471,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T01:01:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11375\" rel=\"nofollow ugc noopener\">BisleyNewLocal.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(600.43 KiB) Downloaded 15 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK I can't see any errors in my code, so here is the problem stack<br>\n<br>\nWhen you open the stack, click the Info button and then check the \"Edit mode\" button - this will enable you to use the message box and script editor etc.<br>\n<br>\nTo see the bug:<br>\n<br>\nClick the ? button which Finds the legal moves. Crash - cannot find the refreshAllMoves handler - actually the refreshAllMoves is OK it is the call from there to displayMoves which is failing. <br>\n<br>\ndisplayMoves doesn't even execute its first line, so it is not being found by the interpreter.<br>\n<br>\nThe code up to that call executes correctly - the  message box shows the JSON output for the script local moves array sMoves which has just been calculated. It was a change to the code which computed the moves array which seems to have triggered this crash - it was working before. But since the code works correctly, and in fact the script which computes the array is not even in the Find move button script, I don't see how it could cause the error. And even if it did it is a strange error that the interpreter cannot find the handler. Sonething being overwritten??",
+   "id": 24473,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T03:21:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, the first thing that jumps out at me is the \"fld fld\" typo.<br>\nI'll have a look at more of it on my lunch break if I get a moment<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11376\" class=\"postimage\" alt=\"Screenshot 2026-09-17 at 06.56.58.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-09-17 at 06.56.58.png (34.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: yes, my lunchtime is unpaid, so I'm 'off the clock' and it's my own time.<br>\nSo, after wolfing down a couple of sandwiches...<br>\nI think the issue is that it's getting confused by a malformed property.<br>\nYou had this in the formattingCommands of your tab group control that I see you added.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textfont of field \"segmentlabel1\" to \"</code></pre></div>\n\n(unmatched quote). This was throwing everything off. I see you added the segmentedControl between the Bisley stack you first gave me, and the latest one, so this makes perfect sense.<br>\n<br>\nIn theory, importing that segmentedControl would cause the issue wherever it's used if it has this malformed property saved in the template.<br>\n<br>\nI've uploaded a corrected version of <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/bisley6.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Bisley6 here</a>, which works fine as far as I can tell.",
+   "id": 24474,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T05:58:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Interesting.<br>\nExtraordinary detective work tracking down a couple of stupid syntax errors, which apparently are completely unrelated to the symptoms displayed. [the flf fld  typo is a good one, yet it seems to work anyway!] But I guess  data could get overwritten if one has missing endquotes, and seemingly random behaviour or crashes can result if that  happens. <br>\n<br>\nI ***could*** respond that the interpreter should have picked up such simple syntax errors, but that would be petty. What the hell, let me be a bit petty: Bug report: It would be useful if the interpreter cold pick up missing closing quotes and unexpected tokens?<br>\n<br>\nAnyway as I forecast, the \"AI\" has responded by fixing my crapppy code. I look forward to testing it.<br>\n<br>\nBTW the new stuff in Bisley is intended to add an alternative mode of playing the game, where the player just taps the cards to select and move rather than dragging the images. This should be more suitable for mobile use (until the day when webtalk becomes more mobile friendly). I can't actually proceed to implement this until the promised fix for mouseclicks-on-images bubbling gets to be available. Bisley users; please don't use Tom's Bisley6, it is very much a work in progress.",
+   "id": 24478,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T12:46:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24478#p24478\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 17, 2026 12:46 pm</span></cite>\nAnyway as I forecast, the \"AI\" has responded by fixing my crapppy code. I look forward to testing it.\n</div></blockquote>\n\nIs AI writing your bisley stack?<br>\n<br>\nAs mentioned, I'm now going to take a break from things here for a week. Partly for my sanity, partly to address my lack of sleep issues, and partly to spend time with the family (and my dog).",
+   "id": 24479,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T13:11:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Fixing those syntax errors does seem to have fixed the strange crashes- thank you, And I note the fix for a click on an image causing a card click bug has now been uploaded, so all speed ahead.<br>\n<br>\nI will need to post an update to the segmentedButton extension. An odd error that one - a malformed line in the formattedCommands property, something which I would not have directly created (but must have indirectly). Actually it isn't a missing closing quote, there is no opening quote either, it somehow became<br>\nset the textFont to   <br>\n<br>\nBTW how on earth did you pick up that?? There is nothing in webtalk which indicates that there is something wrong when the object is loaded.. Is there a javascript console message??",
+   "id": 24480,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T13:26:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24480#p24480\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 17, 2026 1:26 pm</span></cite>\nBTW how on earth did you pick up that?? There is nothing in webtalk which indicates that there is something wrong when the object is loaded.. Is there a javascript console message??\n</div></blockquote>\nYes, I inserted javascript debug [DEBG] messages, then I can see those in the browser console (F12) -- then it's easy to trace what path a handler and code may take. The same as I'd do in OXT/LCC with the put command essentially. Then I can simply clean them up when I'm done (which makes it nice and quick again).",
+   "id": 24481,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-17T13:30:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nRe another thread ... if you (or I) had chatGPT or Claude set up to know about the webtalk environment, and I sent it this bug report with code, it would ....\n</div></blockquote>\n\nWell I have tentatively put my toe in the water, mostly to learn how to use AI seriously, instead of the one-offs I have been doing so far. I have dropped webtalk into the ChatGPT environment and asked it find the bugs in webtalk, after first asking it to create a factorial function. <br>\n<br>\n[This feels a bit 'off' - am I violating your IP by a sort of reverse engineering? - or am I potentially helping us brin something beautiful and perfect into the world? - or something else in-between?]<br>\n<br>\nSo the first bug it found was that negative indices don't work correctly - item -1 of \"a,b,c\" would return b.<br>\n<br>\nUm, no I said, it correctly returns c<br>\n<br>\nOh sorry, yes you are right, I was looking at the wrong bit of code in isolation (or some such excuse). That's not a bug<br>\n<br>\nBug 2. Critical. Recursion won't work because return values are discarded. <br>\n<br>\nWait a minute I said, you have used an \"on\" handler instead of a function handler. <br>\n<br>\nOh, sorry, that's right, so the recursion function will work, not a bug. In future I shall do the audit properly, and only report bugs I can demonstrate. However Chat has now paused as you have run out of your free time; try again tomorrow or upgrade now.<br>\n<br>\nElephant training is harder than I thought. Instead of finding bugs in webtalk, so far I seem to be just finding bugs in ChatGPT - and (maybe) paying for it",
+   "id": 24493,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-20T14:18:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So in the second session the elephant is starting to find its way.<br>\n<br>\nIt found a bug in which an exit statement within an if then statement could lead to code being executed incorrectly.<br>\n<br>\nThis is not actually a current bug. But it was once. The AI was mislead because it found some old (hopefully orphaned) code,  but hadn't followed the execution path sufficiently to see that code had been superceded.<br>\n<br>\nSo it is still making mistakes. But I get the feeling it may soon provide some actually useful information.",
+   "id": 24500,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T04:25:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24493#p24493\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 20, 2026 2:18 pm</span></cite>\n[This feels a bit 'off' - am I violating your IP by a sort of reverse engineering? - or am I potentially helping us brin something beautiful and perfect into the world? - or something else in-between?]\n</div></blockquote>\n\nAlthough I suppose it was only a matter of time before someone chucked the entirety of Webtalk at an AI, it would have been nice if I was at least consulted first.<br>\n<br>\nI'm very much not over the moon at this. Mainly because these LLMs have absolutely no respect over people's property and it will not have read and understood the licensing on the last page of the documentation.<br>\n<br>\nI won't be taking any of it's findings seriously I'm afraid. It's already proven to get it wrong multiple times, and any 'fixes' it might produce are likely to completely mess something up in the interpreter and the parsers.<br>\n<br>\nThere's a certain school of thought that goes something like; if you've not encountered a show stopping bug, during your <strong class=\"text-strong\"><em class=\"text-italics\">rigorous</em></strong> testing of Webtalk, then maybe there aren't any show-stopping bugs presently? Or even if they are, they don't get in your way daily so how earth-shattering are they? Enough to let an AI scrape Webtalk for it's code?<br>\n<br>\nEdit: yes, it seems through your \"elephant training\", the cat is very much out of the bag:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11384\" class=\"postimage\" alt=\"out-of-the-bag.png\"></dt>\n\t\t\t\t\t\t<dd>out-of-the-bag.png (347.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIncidentally, that script it uses in the example (of it's own fabrication), would already fail.<br>\nThere's no differentiation between \"card\" button and \"background\" button: just button. So this is what I mean. It's already demonstrated it doesn't have a grasp of what Webtalk is so far.<br>\nI really don't want an AI/LLM to try 'fixing' anything when it has absolutely no clue about what it's doing in the first place.<br>\n<br>\nI have already politely asked people not to create a fork of Webtalk to subvert the license agreement. If you want to create an AI-inspired / LLM-Developed interpreter, feel free to make your own using AI or whatever agentic tool you see fit, but don't use Webtalk as the basis please.",
+   "id": 24502,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T07:11:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yeah well, as i said I was a bit uneasy about it, ... and i sorta did warn you in a way ...  <br>\n<br>\nbut as for <br>\n\n<blockquote class=\"uncited\"><div>\nit seems through your \"elephant training\", the cat is very much out of the bag:\n</div></blockquote>\n\nno, that stuff it already knew about webtalk before I started messing with it. After all it could get that much just from scraping the website in a millisecond or so.<br>\n<br>\nI shall cease and desist this experiment. <br>\n<br>\nCan't help feeling it is, or could be, a useful tool. Just that, a tool, like lint or any other such tool. But it is your prerogative to decide to use it or not, so I abide by your decision.",
+   "id": 24507,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T12:39:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24507#p24507\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 21, 2026 12:39 pm</span></cite>\nCan't help feeling it is, or could be, a useful tool. Just that, a tool, like lint or any other such tool. But it is your prerogative to decide to use it or not, so I abide by your decision.\n</div></blockquote>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24502#p24502\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 21, 2026 7:11 am</span></cite>\nIf you want to create an AI-inspired / LLM-Developed interpreter, feel free to make your own using AI or whatever agentic tool you see fit, but don't use Webtalk as the basis please.\n</div></blockquote>",
+   "id": 24508,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T13:24:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nIf you want to create an AI-inspired / LLM-Developed interpreter, feel free to make your own using AI or whatever agentic tool you see fit, but don't use Webtalk as the basis please. \n</div></blockquote>\n\nI had no intention of using the AI to do any such thing!!!!!!!!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_exclaim.gif\" width=\"15\" height=\"17\" alt=\":!:\" title=\"Exclamation\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_exclaim.gif\" width=\"15\" height=\"17\" alt=\":!:\" title=\"Exclamation\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_exclaim.gif\" width=\"15\" height=\"17\" alt=\":!:\" title=\"Exclamation\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_exclaim.gif\" width=\"15\" height=\"17\" alt=\":!:\" title=\"Exclamation\"> <br>\n<br>\nOr any desire to do so - I am only interested in using webtalk. And if I did I would ask it to do create it from scratch, not using anything except the principles of xtalk as a basis.<br>\n<br>\nOn the contrary, I was intending only to explore the use of AI to help you track down bugs in webtalk, as a tool for improving webtalk. <br>\n<br>\nOnce trained (!) the AI should be able to pinpoint the source of bugs very quickly (no it wouldn't \"understand\" the code but so what - although the Turing test of what \"understanding\" is has become very much moot) Like you I probably wouldn't trust it to actually make the corrections, otherwise we would then not understand the code. But rather than spending all your time wrestling with reported bugs, wouldn't you rather spend it implementing new features?<br>\n<br>\nWe ignore the way of the future at our peril. But your call.",
+   "id": 24513,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T22:47:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I get that. If you always do what you always did, you'll always get what you always got.<br>\n(you never move on).<br>\n<br>\nWhat new features are there to add? I'm actually running out of ideas now.<br>\n<br>\nI guess what I'm asking for are \"Feature Requests\" for webtalk.<br>\nThen I'll see if I can work out how to do it. Some things are prohibited by the browser, as ChatGPT alluded to above. Stuff I've mentioned myself previously, mainly CORS restrictions. However, it's not as restrictive as the Apple-desktop-codesigning mess, so I'm happy to work in the confines of a browser. Wrappers can be used to step outside of CORS restrictions entirely of course, but then you encounter the codesigning mess on MacOS.",
+   "id": 24514,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-21T22:50:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I'll put the finishing touches on Bisley and then go on to a new project which will surely call for some feature requests.<br>\n<br>\nIn the meantime ... the hide group bug, which remains outstanding?<br>\n<br>\nwhich prompts the thought ... nested groups??<br>\n<br>\nOh, something I just ran across: one can have an image in a field, using the runrev trick of using a sourceimage in place of a character, so that it behaves like text. But currently it is very limited: it does not adjust its size if the textSize is changed. A \"feature completion\" request if you like.<br>\n<br>\nSomething that probably won't interest you, but I believe javascript does support client-side sqlite databases. Which reminds me I have completed my external mysql serverside library.",
+   "id": 24584,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-26T01:12:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24584#p24584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 26, 2026 1:12 am</span></cite>\nIn the meantime ... the hide group bug, which remains outstanding?\n</div></blockquote>\n\nAgain, thought I fixed this (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24540#p24540\" class=\"postlink\" rel=\"nofollow ugc noopener\">but perhaps it got missed</a>)<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/groups-saved-hidden.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please test</a>.",
+   "id": 24585,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-26T06:22:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24584#p24584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 26, 2026 1:12 am</span></cite>\nOh, something I just ran across: one can have an image in a field, using the runrev trick of using a sourceimage in place of a character, so that it behaves like text...\n</div></blockquote>\n(Yes, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/imageSource.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">added back in v251</a>)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24584#p24584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 26, 2026 1:12 am</span></cite>\n...But currently it is very limited: it does not adjust its size if the textSize is changed. \n</div></blockquote>\n\nDoes it in LCC/OXT? I didn't think it resized there either...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11408\" rel=\"nofollow ugc noopener\">imagesource-test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(79.71 KiB) Downloaded 11 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nOh yeah, I stand corrected (or sit corrected), you are right.<br>\n<br>\nI'd not got into auto-sizing (resizing), because that's a lot (a LOT) more complex as we then have to watch for lineHeights on each line, have a listener for when the lineHeight is changed to directly modify the affected imageSource character...<br>\n<br>\nI'd left it so the user needs to simply set a new imageSource (or decide what size they are going to use in the first place).<br>\nIt's possible, but it's a pain to do.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24584#p24584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 26, 2026 1:12 am</span></cite>\nSomething that probably won't interest you, but I believe javascript does support client-side sqlite databases. Which reminds me I have completed my external mysql serverside library.\n</div></blockquote>\n\nYou almost have this already with imageGrids (visually), but I've now thought of an alternative method for <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2183\" class=\"postlink\" rel=\"nofollow ugc noopener\">disk-file utils</a>, so a database (if-you-must) is feasible for a <a href=\"https://www.openxtalk.org/forum/viewforum.php?f=31\" class=\"postlink\" rel=\"nofollow ugc noopener\">feature request</a>.<br>\n<br>\nWhy the push on disk-file-utils? (Richmond got me thinking about \"utilities\" by using that word, but in <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24580#p24580\" class=\"postlink\" rel=\"nofollow ugc noopener\">a context I wasn't familar with</a>).",
+   "id": 24586,
+   "notices": [],
+   "subject": "Re: handler problem",
+   "time": "2026-09-26T06:28:49+00:00"
+  }
+ ],
+ "title": "handler problem"
+}

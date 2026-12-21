@@ -1,0 +1,209 @@
+{
+ "forum": 24,
+ "id": 1575,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<strong class=\"text-strong\">v205</strong><br>\n<br>\nIt turns out that making a calculator is a very good way to debug a few things in the interpreter! As a result of making one, I've discovered:<br>\n\n<ul><li>There was a nasty bug with the <strong class=\"text-strong\">try</strong>/<strong class=\"text-strong\">catch</strong> statement, so have fixed this.</li></ul>\n<ul><li>Also, it became clear the <strong class=\"text-strong\">sum()</strong> function did not support variables (also fixed)</li></ul>\n<ul><li>I added a new function called <strong class=\"text-strong\">perc()</strong> to mimic how a calculator works out percentages.</li></ul>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put perc(87,12) -- 87 is our base number (total),\n\t-- and 12 is our amount, so this returns 10.44\n\t-- (12% of 87 = 10.44)</code></pre></div>\n\nThis was worth doing for that try/catch fix alone.<br>\n<img src=\"https://www.tsites.co.uk/sites/webtalk/images/calc.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/redirect-calculator.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">Live demo here</a>.<br>\n<br>\nAs always, other updates on the main site <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 16419,
+   "notices": [],
+   "subject": "",
+   "time": "2025-10-13T18:46:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "This is looking really good! Great progress, for sure.<br>\n<br>\nA bit of feedback on the perc() function, does your implementation support function name aliases? For example, percentage()? I'm a fan of full names for functions/commands as opposed to abbreviations. I find them to be easier to remember, but I can see the draw of abbreviated names too.<br>\n<br>\nFor debugging purposes, when I rapidly click digits, nothing registers beyond the first click. For example: if I wanted to enter \"1000\", I can rapidly click \"1\", then \"0\", but any additional clicks of \"0\" results in nothing being registered. Alternatively, I can click 1-9 rapidly (as fast as I can move mouse) and each digit registers quickly. (Firefox 143.0.3, Linux Mint 21.2)<br>\n<br>\nHope that helps <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\">",
+   "id": 16484,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-16T23:54:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16484#p16484\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 16, 2025 11:54 pm</span></cite>\nThis is looking really good! Great progress, for sure.<br>\n<br>\nA bit of feedback on the perc() function, does your implementation support function name aliases? For example, percentage()? I'm a fan of full names for functions/commands as opposed to abbreviations. I find them to be easier to remember, but I can see the draw of abbreviated names too.\n</div></blockquote>\nCertainly - I can add percentage() as a synonym for perc() -- or the other way around, fairly easily.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16484#p16484\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 16, 2025 11:54 pm</span></cite>\nFor debugging purposes, when I rapidly click digits, nothing registers beyond the first click. For example: if I wanted to enter \"1000\", I can rapidly click \"1\", then \"0\", but any additional clicks of \"0\" results in nothing being registered. Alternatively, I can click 1-9 rapidly (as fast as I can move mouse) and each digit registers quickly. (Firefox 143.0.3, Linux Mint 21.2)\n</div></blockquote>\n\nThis is my fault - I'd put in a timer to stop overloads of clicks, I just need to adjust the timing. Thank you for reminding me. That's the case on all button presses, but is just a number change on the delay setting.",
+   "id": 16486,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-17T08:13:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> I'd put in a timer to stop overloads of clicks</div></blockquote>\n\nA very good idea indeed: I have a lot of children who suffer from TFS (probably incurable): Twitchy Finger Syndrome . . . well, I suppose it is between than the PWS (Perpetual W . . . Syndrome) where teenage boys always had their hands below the table in class . . . ROFL.",
+   "id": 16491,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-17T09:51:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why do I feel <strong class=\"text-strong\"><span><span style=\"color:#004000\">myBase</span></span></strong> might cause some confusion with <strong class=\"text-strong\"><span><span style=\"color:#004000\">Base</span></span></strong> (as in 'Base 16')?<br>\n<br>\nIt certainly took me 2 minutes to work out that that meant, and I assume that myBase is meant to be the larger number of which the smaller number (myAmount) is meant to be converted to a percentage of myBase . . . but as 'bas' to me, at least, means how many fingers you are counting on, it does not seem very clear to me.<br>\n<br>\nAnd wonder whether it might be better to change it to something like <strong class=\"text-strong\"><span><span style=\"color:#004000\">myRange</span></span></strong> ?",
+   "id": 16501,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-17T12:44:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16501#p16501\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 17, 2025 12:44 pm</span></cite>\nWhy do I feel myBase might cause some confusion with Base (as in 'Base 16')?<br>\n<br>\nIt certainly took me 2 minutes to work out that that meant, and I assume that myBase is meant to be the larger number of which the smaller number (myAmount) is meant to be converted to a percentage of myBase . . . but as 'bas' to me, at least, means how many fingers you are counting on, it does not seem very clear to me.<br>\n<br>\nAnd wonder whether it might be better to change it to something like myRange?\n</div></blockquote>\n\nThose are just variable names, so you could of course use anything you want:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 88 into fish\nput 16 into fingers\nput perc(fish,fingers)</code></pre></div>",
+   "id": 16507,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-17T13:26:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Those are just variable names, so you could of course use anything you want: </div></blockquote>\n\nOf course: just an unfortunate example.",
+   "id": 16508,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-10-17T14:04:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom Wrote <blockquote class=\"uncited\"><div>I implemented the line continuation character for multi-line scripts (¬) so you can do things like:<br>\n answer \"This is my stack.\" &amp; return &amp;¬<br>\n \"There are many like it, but this one is mine.\"</div></blockquote>\n\nAs I remember, I think the keyboard combo for \"¬\" was cmd+shift+returnKey? On Windows it's much more complicated, Alt+0172 on a numeric keypad with NumLock key on.<br>\n<br>\nCould the more familiar \"\\\" character (backslash) be a synonym?",
+   "id": 16825,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-03T22:09:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16825#p16825\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 03, 2025 10:09 pm</span></cite>\nAs I remember, I think the keyboard combo for \"¬\" was cmd+shift+returnKey? On Windows it's much more complicated, Alt+0172 on a numeric keypad with NumLock key on.<br>\n<br>\nCould the more familiar \"\\\" character (backslash) be a synonym?\n</div></blockquote>\n\nOn MacOS, I know the ¬ character simply as ALT &amp; L<br>\nOn Windows / Linux, there's a specific key - just hold shift (although not sure how this looks on other regional keyboards in other countries). <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7908\" class=\"postimage\" alt=\"char-uk.png\"></dt>\n\t\t\t\t\t\t<dd>char-uk.png (48.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nI hadn't used backslash (which I actually can't seem to type on a Mac UK keyboard! - so I had to copy your \\ character).<br>\nThe reason I'd not used it is because I plan to extend the shell commands. On Windows, you'd use C:\\ as a drive letter, so the backslash is used here rather than a line continuation. That could get very confusing to use the \\ character, and the ¬ is used historically in Hypercard too.",
+   "id": 16826,
+   "notices": [],
+   "subject": "Re: [old] version: Webtalk v205",
+   "time": "2025-11-03T22:52:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Checked again and verified, this works on Windows in the script editor. Can't manage to get the other symbol. And my keyboard shows a tilde \"~\" at that location.<br>\n<br>\non mouseUp<br>\n   answer \"This is one line,\" &amp;&amp;\\<br>\n         \"and this is the continuation of it.\" with \"OK\"<br>\nend mouseUp",
+   "id": 16827,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-03T23:03:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I definitely couldn't be a touch typist in another country - not without bringing a uk keyboard along with me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 16828,
+   "notices": [],
+   "subject": "Re: [old] version: Webtalk v205",
+   "time": "2025-11-03T23:14:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "\"¬\" vs \"\\\".<br>\nI think this was LC's compromise for Mac vs Win/Linux. I found the \"\\\" entry in both the online syntax dictionary and quick dictionary: Online Syntax Dictionary: <a href=\"https://openxtalk-org.github.io/OpenXTalk_Syntax_Dictionary/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTa ... ictionary/</a><br>\n<br>\n\"If a line is too long to fit conveniently in the script window, use the \\ character to break it into two (or more) lines for viewing. A line that is split with \\ is shown in the script editor as more than one line, but when it's executed, it is treated as a single line of code. The script editor automatically indents continued lines, as shown in the example above. A \\ character which is used within a literal string does not break the line, because the \\ is treated as part of the quoted string instead of being treated as a line continuation.\"<br>\n<br>\nMaybe you could tie a synonym of \"¬\" to \"&amp;\\\" and \"&amp; \\\" to avoid conflicts?  There's no way I can type \"¬\", I have to paste it.<br>\nAnd bing search for typing \"¬\" on Mac = option+L. But alt+L works for Mac too?",
+   "id": 16870,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T19:32:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> There's no way I can type the backslash on a mac, whereas ¬ (alt + L) on a mac is easy. I'll do both with the backslash as a synoym for ¬<br>\nThat way everyone should be happy.",
+   "id": 16872,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T19:36:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "You must have a bloody funny keyboard:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7923\" class=\"postimage\" alt=\"SS 2025-11-04 at 21.48.21.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-04 at 21.48.21.png (58.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis should help:<br>\n<br>\n<a href=\"https://apple.stackexchange.com/questions/335400/how-switch-mac-uk-pc-keyboard-layout-backslash-and-backtick-to-match-normal\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://apple.stackexchange.com/questio ... tch-normal</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7924\" class=\"postimage\" alt=\"SS 2025-11-04 at 21.54.10.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-04 at 21.54.10.png (114.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nTo the left of the 'Zee'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 16876,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T19:51:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yeah, mine looks like that. The backslash key um... doesn't  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nIt prints # and « when used with alt. When used with shift I get ~ <br>\nAh, the tilde key prints \\ FOUND IT! Purely by process of elimination and guesswork.<br>\nSorry - I was going by the symbols printed on the keys! Silly silly silly!!!<br>\n<br>\nMind you, Apple can't put the \" and @ in the right places either. - those seem to always be wrong.<br>\n<br>\nI'll just plug in a USB keyboard to make it useable.",
+   "id": 16878,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T19:57:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Apple can't put the \" and @ in the right places either.</div></blockquote>\n\nThe \"right places\": how subjective can you get?<br>\n<br>\nPersonally, as I 'graduated' from BBC Micros to Macintosh computers in Illinois, to me a @ is ALWAYS above the 2, and \" is always above the '.<br>\n<br>\nNow I happen to know that they are reversed in 'British' keyboards.<br>\n<br>\nPersonally my problem is where to find the Scots з in anyone's keyboard (as in capercailзie) . . . or layout.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7925\" class=\"postimage\" alt=\"azerty.jpeg\"></dt>\n\t\t\t\t\t\t<dd>azerty.jpeg (13.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7926\" class=\"postimage\" alt=\"BG.jpeg\"></dt>\n\t\t\t\t\t\t<dd>BG.jpeg (12.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16879,
+   "notices": [
+    "Last edited by richmond62 on Tue Nov 04, 2025 8:06 pm, edited 1 time in total."
+   ],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T20:01:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16879#p16879\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 04, 2025 8:01 pm</span></cite>\nThe \"right places\": how subjective can you get?\n</div></blockquote>\n\nOh, very. I can get VERY subjective. The right places as far as I'm concerned that is.",
+   "id": 16880,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T20:03:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have no patience with moral relativism, but when it comes to keyboard layouts . . . <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nGin<br>\nTonic<br>\n3 green stuffed olives<br>\n6 drops of Louisiana hot sauce<br>\n<br>\n'Tis that time of the night.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 16882,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T20:08:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>AND:</span></strong><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7927\" class=\"postimage\" alt=\"SS 2025-11-04 at 22.10.32.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-04 at 22.10.32.png (45.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nStops me getting confuseled when I switch from Linux and Haiku to Mac.",
+   "id": 16883,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T20:12:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16872#p16872\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 04, 2025 7:36 pm</span></cite>\n<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> There's no way I can type the backslash on a mac, whereas ¬ (alt + L) on a mac is easy. I'll do both with the backslash as a synoym for ¬<br>\nThat way everyone should be happy.\n</div></blockquote>\n\nAwesome<br>\n¬ was used in HyperCard for line continuation<br>\n \\ backslash as synonym was added to MetaCard/RR/LC/OXT dialect (and maybe others?)<br>\n<br>\nBackslash is right above the return key on the two full size Mac Keyboards sitting around me, one from Apple one from third-party 'Matias', not sure. about those mini Mac-Keyboards, I have bunch of alpha numeric keyboards at home from various generations of computing I can check (I have Commodore Vic=20 lol ), but I don't think I ever had a problem finding the backslash key on Mac keyboards.<br>\n<br>\nSort-of related:<br>\nSince getting into the MC/LC/OXT dialect I've become a big fan of using 'cr' in place of 'return' (the key constant), but if that''s not recognized by the interpreter (it isn't in OpenXION) then you can do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>global cr\nput return into cr</code></pre></div>",
+   "id": 16888,
+   "notices": [],
+   "subject": "Re: New version: Webtalk v205",
+   "time": "2025-11-04T22:22:15+00:00"
+  }
+ ],
+ "title": "New version: Webtalk v205"
+}

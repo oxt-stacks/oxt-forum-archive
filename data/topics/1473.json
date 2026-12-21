@@ -1,0 +1,37 @@
+{
+ "forum": 8,
+ "id": 1473,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm working on 'Universal\" (unifying) libraries to include in OXT UltraHeavy Edition (RC6...final?)<br>\n<br>\nI've come to prefer Script-libraries that are set up as Extensions for a few reasons, but the main advantages are they can automatically load when the xTalk engine starts up and they can be automatically included when building the standalone as they appear in the manual-selected Include list in the Standalone Builder.<br>\n<br>\nWhenever I've wanted to do this, I always seem to have a problem setting up an xTalk <em class=\"text-italics\">SCRIPT</em> based library as an extension.It's a bit different from the way one would make an xBuilder Library Extension. The Extension Builder is very particular about the way the 'metadata' (which are specially formatted multi-line comments in script-extensions) is set in the file. So I figured I'd make an example/template empty library that can be used to make (or convert existing) script libraries, so I can always refer to as needed, and post it here so other people can use if they want.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>script \"org.openxtalk.library.myxtalklib\"\n\non extensionInitialize\n   if the target is not me then\n      pass extensionInitialize\n   end if\n   insert the script of me into back\n   if the environment contains \"development\" then\n      set the _ideoverride of me to true\n   end if\n   __Initialize\nend extensionInitialize\n\non extensionFinalize\n   if the target is not me then\n      pass extensionFinalize\n   end if\n   remove the script of me from back\nend extensionFinalize\n\n/**\nTitle: Script Extension Library Template\n\nVersion: 0.0.1\n\nAuthor: OpenXTalk.org\n\nDescription:\nThis library is only an template that demonstates a basic set-up for \nan xTalk-Script based extension library (as opposed to being xBuilder language)\n*/\n\n/**\nName: getMyXTScriptLibVersion\n\nType: function\n\nSyntax: getMyXTScriptLibVersion()\n\nSummary: Get the library version number.\n\nIntroduced: 1.0\n\nOS: mac,win,linux,ios,android,html5\n\nPlatforms: desktop,mobile\n\nExample:\nput \"Version:\" &amp;&amp; getMyXTScriptLibVersion()\n\nReturns: The version number of the library.\n\nDescription:\nUse the &lt;getMyXTScriptLibVersion&gt; function get the version number of the library.\n\nTags: Extension, Script, Library\n\n*/\nfunction getMyXTScriptLibVersion\n   return \"0.0.1\"\nend getMyXTScriptLibVersion\n\nprivate command __Initialize\n   -- initialize library here\nend __Initialize\n</code></pre></div>\n\nI suppose you could change the initialize handler to have the library load as 'front script in the message path but I haven't had a need for that so I haven't tried it. Probably useful for things like trapping mouse messages.",
+   "id": 15094,
+   "notices": [],
+   "subject": "[How-to] Make a Script Library as an Extension",
+   "time": "2025-06-05T16:04:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Is there an intermediate release somewhere between RC 3/5 and RC 6/FinalVinyl of OXT Godzilla that we bottom feeders can use?",
+   "id": 15095,
+   "notices": [],
+   "subject": "Re: [How-to] Make a Script Library as an Extension",
+   "time": "2025-06-05T17:40:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15095#p15095\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 05, 2025 5:40 pm</span></cite>\nIs there an intermediate release somewhere between RC 3/5 and RC 6/FinalVinyl of OXT Godzilla that we bottom feeders can use?\n</div></blockquote>\n\nThere was that 'lameodition\" that was labeled RC5 but I tested it out on a &gt; Sonoma Mac recently and realized it was prior to various changes (Sonoma/Menu crash fix) which I thought I had included but didn't. I've also added some other fixes and  things borrowed from OXT Lite since then. I want to have an archive worthy release available online, if nothing else just for my own convenience. But since that was labeled RC5 and my current working copy is still labeled RC5, I'm upping it to RC6 to differentiate. IIRC with RC4 I only made a macOS dmg (check GitHub release page). No est. timeline for when though, I'm very busy with other things ( (like paying work) at the moment.",
+   "id": 15096,
+   "notices": [],
+   "subject": "Re: [How-to] Make a Script Library as an Extension",
+   "time": "2025-06-05T21:34:37+00:00"
+  }
+ ],
+ "title": "[How-to] Make a Script Library as an Extension"
+}

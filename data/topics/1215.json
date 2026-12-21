@@ -1,0 +1,57 @@
+{
+ "forum": 2,
+ "id": 1215,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "On MacOS is slightly ridiculous:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4966\" class=\"postimage\" alt=\"Screenshot 2024-10-13 at 20.55.05.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-10-13 at 20.55.05.png (183.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nas the exported snapshot ends up INSIDE the MacOS OXT Lite app folder:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4967\" class=\"postimage\" alt=\"Screenshot 2024-10-13 at 20.58.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-10-13 at 20.58.02.png (84.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIs there a way that they could default to ending up in a user's Home folder?",
+   "id": 11315,
+   "notices": [],
+   "subject": "Exporting snapshots",
+   "time": "2024-10-13T17:57:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11315#p11315\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 5:57 pm</span></cite>\nIs there a way that they could default to ending up in a user's Home folder?\n</div></blockquote>\n\nYes, you could:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the defaultfolder to (specialfolderpath(\"home\"))</code></pre></div>\nThen do your exporting...<br>\n<br>\nor you could:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put specialfolderpath(\"home\") &amp; slash &amp; \"temp.png\" into tTempPngFile\nexport snapshot from img \"keyBax50.png\" to file tTempPngFile as PNG</code></pre></div>",
+   "id": 11316,
+   "notices": [],
+   "subject": "Re: Exporting snapshots",
+   "time": "2024-10-13T18:28:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes, I could . . .<br>\n<br>\nBut could that not be set as the default location for OXT Lite 'straight out of the box'?",
+   "id": 11319,
+   "notices": [],
+   "subject": "Re: Exporting snapshots",
+   "time": "2024-10-13T18:40:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11319#p11319\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 6:40 pm</span></cite>\nYes, I could . . .<br>\nBut could that not be set as the default location for OXT Lite 'straight out of the box'?\n</div></blockquote>\nNo, because then you risk breaking compatibility with anyone else's stack, who assumes that the default location is going to be the engine. If you want it saved in a particular location, best to set that variable yourself as you intend it.<br>\n<br>\nThis is the thing - not to assume a variable is set a certain way. If you rely on something being set to look, save or behave a particular way, always best to set it yourself in my opinion.<br>\n<br>\nFrom the dictionary, [emphasis mine]\n<blockquote class=\"uncited\"><div>When a OpenXTalk application starts up, the defaultFolder initially contains whatever the working directory was at the time the application was launched. <strong class=\"text-strong\">Typically this is the folder that the application resides in, however this is not always the case and shouldn't be relied on. It is best always to set the defaultFolder before using relative paths</strong>.</div></blockquote>\n\nBecause you are using a relative path, by not specifying the absolute (full) file path, then that's where defaultfolder is coming in.<br>\nAs I say above, you could get around this by using:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put specialfolderpath(\"home\") &amp; slash &amp; \"temp.png\" into tTempPngFile\nexport snapshot from img \"keyBax50.png\" to file tTempPngFile as PNG</code></pre></div>\n\nThis means that tTempPngFile would in effect be:<br>\n<strong class=\"text-strong\">/Users/yourusername/temp.png</strong> on MacOS<br>\n<br>\nYou could simplify it further too, by doing:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export snapshot from img \"keyBax50.png\" to file (specialfolderpath(\"home\") &amp; slash &amp; \"temp.png\") as PNG</code></pre></div>",
+   "id": 11320,
+   "notices": [],
+   "subject": "Re: Exporting snapshots",
+   "time": "2024-10-13T19:38:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11320#p11320\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 7:38 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11319#p11319\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 6:40 pm</span></cite>\nYes, I could . . .<br>\nBut could that not be set as the default location for OXT Lite 'straight out of the box'?\n</div></blockquote>\nNo, because then you risk breaking compatibility with anyone else's stack, who assumes that...<br>\n\n<blockquote class=\"uncited\"><div><strong class=\"text-strong\">Typically this is the folder that the application resides in, however this is not always the case and shouldn't be relied on. It is best always to set the defaultFolder before using relative paths</strong>.</div></blockquote>\n</div></blockquote>\n\nNo, because this is normal standard behavior on POSIX systems for executables, at app launch time the working directory (defaultFolder) is the same as the directory the binary is in. I can't think of a situation where it wouldn't be, but I'll assume they inserted that comment in the docs for a valid reason.<br>\n<br>\nI believe you can use the tilde+slash \"~/\" for a path and the system <em class=\"text-italics\">should</em> resolve it to the user's directory.<br>\n<br>\nIf we changed it to set it to 'user' directory during IDE startup, I can't think of how that could break any exiting scripts. <br>\n<br>\nI do agree with the advice of always explicitly setting the directory anyway.",
+   "id": 11389,
+   "notices": [],
+   "subject": "Re: Exporting snapshots",
+   "time": "2024-10-18T21:14:39+00:00"
+  }
+ ],
+ "title": "Exporting snapshots"
+}

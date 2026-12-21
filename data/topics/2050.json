@@ -1,0 +1,137 @@
+{
+ "forum": 8,
+ "id": 2050,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\nI have just blown the dust off a LCB library file that allows an application to read calendar events from the users calendar.  Unfortunately while the library works there is a problem using it within the IDE on recent Mac OS.<br>\n<br>\nI won't bore you with the details as you can get a good idea from the bug report that I submitted years ago : <a href=\"https://quality.livecode.com/show_bug.cgi?id=24054\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://quality.livecode.com/show_bug.cgi?id=24054</a><br>\n<br>\nPlease include the following lines in the info.plist files that come with the OXT IDE<br>\n\n<blockquote class=\"uncited\"><div>&lt;key&gt;NSCalendarsUsageDescription&lt;/key&gt;<br>\n\t&lt;string&gt;Xtalk requires permission to access your Calendars&lt;/string&gt;<br>\n\t&lt;key&gt;NSCalendarsFullAccessUsageDescription&lt;/key&gt;<br>\n\t&lt;string&gt;Xtalk wants to read your calendar events&lt;/string&gt;</div></blockquote> <br>\n<br>\nI believe that only the last key is needed on recent Mac OSs but I have not tested this.  The &lt;key&gt; is required to allow the OS request permission process that allows user access the calendar events to fully complete and add OXT to the Privacy Pane.  Note that adding the &lt;keys&gt; manually to the plist files does work but requires that the computer be restarted and then the modified IDE code signed :\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>codesign --force --deep -s - /path/to/app</code></pre></div>\n\n<br>\nThe plist files are within the package at :\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10425\" class=\"postimage\" alt=\"Screenshot 2026-06-23 at 22.00.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-23 at 22.00.28.png (17.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nand those in the build templates e.g.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10426\" class=\"postimage\" alt=\"Screenshot 2026-06-23 at 22.03.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-23 at 22.03.51.png (9.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nA side question is that having read my bug report does the sentinel code sign these templates before signing the IDE ?<br>\n<br>\nbest wishes <br>\nS",
+   "id": 22772,
+   "notices": [],
+   "subject": "Issues with the two (or more) info.plist files",
+   "time": "2026-06-23T21:14:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<img alt=\"🤷\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f937.svg\"> I genuinely wish I knew. I'll defer to anyone who actually understands MacOS codesigning and plist editing. Whenever I've tried, I've managed to completely corrupt the application, so I don't edit it now. I changed the version string in xCode by filling out it's various build sheet fields, and let it take care of it. I've not changed anything and dare not change anything manually. Mostly, the compile process sets the build info for me anyway.<br>\n<br>\nIn fact, anyone who's reading this who wants to codesign OXT Lite, and adjust the plist -- feel free. I'll likely ask for your subsequent help each time there's an engine change, which requires it be rebuilt, on MacOS.",
+   "id": 22778,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-23T22:53:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22778#p22778\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 10:53 pm</span></cite>\nI changed the version string in xCode by filling out it's various build sheet fields, and let it take care of it.\n</div></blockquote>\n\nYou can also edit the `version` file in the repo",
+   "id": 22779,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T00:04:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Yes its all a bit of a confusing nightmare and one that I prod with a long stick to see what happens.  Yesterday I spent a lot of time going around in circles because I made the mistake of editing the info.plist files and expecting the changes to take immediate effect.  Unfortunately they are ignored until the next restart on Mac OS.  When restarting you discover that changing the info.plist has broken the code signing and Mac OS just offers the option of putting the app in the bin.<br>\n<br>\nI have just checked and the plist key that refers to the Calendar and is present in all versions of Xtalk and Livecode has been depreciated and as far as I can tell serves no purpose.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10430\" class=\"postimage\" alt=\"Screenshot 2026-06-24 at 07.16.18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-24 at 07.16.18.png (113.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe bad news is that wrong or missing keys introduce errors that are hard to find and are complete show stoppers.  For example without the new key in the info.plist file the requesting user permission to access the calendar just returns \"False\" without presenting the user with a dialog and there is no other method of granting permission to an application.<br>\n<br>\nIt is also worth noting that access permissions are granted by application bundle ID so for example Livecode uses com.runrev.livecode for all versions of LC classic.  The upshot is that once any version of Livecode has been blessed then all versions are blessed which again is confusing if you are not ready for it and are attempting to test the permission granting process.<br>\n<br>\nOne thing that I am curious about is while none of the Xtalk options, except DPE, ran correctly in their respective IDEs before the proper &lt;key&gt;s were added, Livecode, HyperXtalk both built applications that do work yet don't have the key in place.  I suspect that this may be down to the bundle ID having been already blessed.<br>\n<br>\nWhen I submitted my bug report to RunRev I expected them to update the info.plist files on the next issue.  This has not happened which is curious as well as annoying as forcing users to manually edit the info.plist file and then go to the terminal and codesign the updated package is hardly friendly.<br>\n<br>\nS",
+   "id": 22782,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T07:05:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "With so many versions of Xtalk it is quite a challenge to work out what is happening.  For example OpenXtalkDPE has no reference to the calendar in its info.plist file yet my library works.  I've edited the info.plist that comes with  OpenXtalkLite that I'm not sure if it references the calendar as a default.  I think it does using the depreciated call listed above.<br>\n<br>\nOne thing I have noted with OpenXtalkLite is that it is still using a bundle ID of \n<blockquote class=\"uncited\"><div>&lt;key&gt;CFBundleIdentifier&lt;/key&gt;<br>\n\t&lt;string&gt;com.runrev.livecode&lt;/string&gt;</div></blockquote>\n\nOpenXtalk DPE uses\n<blockquote class=\"uncited\"><div>&lt;key&gt;CFBundleIdentifier&lt;/key&gt;<br>\n\t&lt;string&gt;org.openxtalk&lt;/string&gt;</div></blockquote>\n\nand <br>\nHyperXtalk uses \n<blockquote class=\"uncited\"><div>&lt;key&gt;CFBundleIdentifier&lt;/key&gt;<br>\n\t&lt;string&gt;com.hyperxtalk.hyperxtalk&lt;/string&gt;</div></blockquote>\n\nThis is probably not important but who knows with apple but when I code sign the Light version code signing reports an issue:\n<blockquote class=\"uncited\"><div>/Applications/OpenXTalk-Lite-ARM.app: replacing existing signature<br>\n/Applications/OpenXTalk-Lite-ARM.app: resource fork, Finder information, or similar detritus not allowed</div></blockquote>\n\nWhat is \"similar detritus\" ?<br>\n<br>\nS",
+   "id": 22783,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T09:10:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22783#p22783\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 24, 2026 9:10 am</span></cite>\nWhat is \"similar detritus\" ?\n</div></blockquote>\n\nLikely all the crap \".somehing\" files that MacOS incessantly creates, but also can be something Apple terms \"extended attributes\".<br>\n<br>\nYou can clear all that in the terminal by using:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>xattr -cr [path to the application .app package]</code></pre></div>\n\nThis may/may not break something else though. Who knows. It all seems very fragile.",
+   "id": 22784,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T09:29:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks, I tried using Ditto with this command that removes the resource fork:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ditto --norsrc /Applications/OpenXTalk-Lite-ARM.app  /Applications/OpenXTalk-Lite-ARM-NilRsRC.app </code></pre></div>\n\nI modified the info.plist file in OXTLite adding the calendar and I changed the bundle Identifier which was causing me some confusion.<br>\n<br>\nI now have various versions of Xtalk all with access to the calendar:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10433\" class=\"postimage\" alt=\"Screenshot 2026-06-24 at 10.58.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-24 at 10.58.17.png (67.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIts worth noting that while the list displays applications by name under the hood they are listed by bundle identifier.  I suspect that this means the OS which may see different versions of the same app keeps a record of the information stored in all the plists for a single bundleID and that it does not clear the list when a new instance/version is run.  Whatever the OS does, not all modifications to the info.plist come into immediate effect and a computer restart is advised.<br>\n<br>\nMy modified version of OXTLite is accessing the calendar in both the IDE and in the ARM builds.  The info.plist of the built application does not include the line that I previously added to the template info.plist yet the application still works.  I think that I may have seem the DPE version working as well without reference to calendar in its info.plist.<br>\n<br>\nMore tests required!<br>\n<br>\nS",
+   "id": 22785,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T10:20:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The IDEs all require that the calendar key be in their respective info.plist files.  Why the built application does not require the key is a mystery.<br>\n<br>\nS",
+   "id": 22786,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T10:37:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22783#p22783\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 24, 2026 9:10 am</span></cite>\nWith so many versions of Xtalk it is quite a challenge to work out what is happening...\n</div></blockquote>\n\nThat is a fair comment, and not just related to this plist topic (although I know you meant it in that context).<br>\nIt could be quite confusing for anyone new to Openxtalk.org as there's quite a few options now.<br>\n<br>\nWe have (in no particular order):<br>\n<br>\n1. <a href=\"https://www.newlivecode.info/downloads/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Livecode Community 9.6.3</a> (<a href=\"https://mega.nz/file/QHEHBLhT#OBirwaTikqbbCx2yxP1HlWr1ngZy6vPIYQKAgKsUAe0\" class=\"postlink\" rel=\"nofollow ugc noopener\">&amp; patched one which allows for use on MacOS Sonoma+</a>)<br>\n2. <a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">OpenXTalk DPE/Heavy</a><br>\n3. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10998#p10998\" class=\"postlink\" rel=\"nofollow ugc noopener\">OpenXTalk Lite</a><br>\n4. <a href=\"https://github.com/emily-elizabeth/HyperXTalk/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">HyperXTalk</a><br>\n5. <a href=\"https://www.tsites.co.uk/sites/webtalk/#download\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk</a><br>\n<br>\nWhatever your preference, I think we are in a good place with alternatives to provide to people to fit muliple use cases. Lots of choice and alternatives to recommend can only be a good thing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 22787,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T13:25:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Has OpenXTalk DPE progressed beyond '4'?<br>\n<br>\nIf it has it'd be nice to know where to download it from.",
+   "id": 22788,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-24T14:43:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22788#p22788\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 24, 2026 2:43 pm</span></cite>\n...it'd be nice to know where to download it from.\n</div></blockquote>\n\nPaul posted some <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22888#p22888\" class=\"postlink\" rel=\"nofollow ugc noopener\">links to an upload today</a>.",
+   "id": 22894,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-30T17:25:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Rocky or what?<br>\n<br>\nFinally, after a right bugger of a 3 month period, I'll be 'back in the saddle' come this Thursday, and gradely excited anent the new OXT 'heavy'.",
+   "id": 22895,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-06-30T18:05:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "In the standalone builder IDE stack, you can provide a custom info.plist to use <em class=\"text-italics\">instead</em> of the default one from it's 'runtime' folder, a custom info.plist to which you should be able to add whatever special key/values that your calendar extension requires.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10647\" class=\"postimage\" alt=\"Screenshot 2026-07-10 at 1.12.22 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-10 at 1.12.22 PM.png (160 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23166,
+   "notices": [],
+   "subject": "Re: Issues with the two (or more) info.plist files",
+   "time": "2026-07-10T17:16:30+00:00"
+  }
+ ],
+ "title": "Issues with the two (or more) info.plist files"
+}

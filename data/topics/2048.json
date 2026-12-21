@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 2048,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nthe Custom extensions thread was getting overloaded with ideas, but I wanted to single out something which I think is important .. but which may raise old antagonisms ... the matter of parentheses in xtalk<br>\n<br>\nYou have said you have rarely used them in OxT. But of course you do in mathematical expression and logic<br>\n<br>\n.... parenthesising changes the order of evaluation of an expression : (a+b)*c   is different from a+b*c<br>\n      (A OR B) AND C is different from A OR B AND C<br>\n<br>\nBut this is also the case in Oxt for parsing *any* kind of expression, and the user can use parentheses anywhere to ensure the order of evaluation or just to make the code more readable - just as Terry notes in his dictionary entry, and from the OxT Dictionary:<br>\n\n<blockquote class=\"uncited\"><div>\nExample usage:<br>\nlocal quantity, priceEach, shippingCost<br>\nget (quantity * priceEach) + shippingCost<br>\n(\"a\" is within field 1) or (\"b\" is within field 2)<br>\n23 * ((4 / 17) + 60) + (- 7)<br>\n<br>\nDescription:<br>\nUse parentheses ( ) to group operands together in order to control the order operations are performed in, or to make the control structure of a complex expression clearer.<br>\n<br>\nWhen OpenXTalk evaluates an expression, operations enclosed within parentheses are performed first. If parentheses are nested, the expression within the innermost set of parentheses is evaluated first.<br>\n<br>\nFor example, the sin function is evaluated before the / operator, so `the sin of 1/4` means \"take the sine of one, then divide by four\". To obtain the sine of 1/4, use parentheses to force the division to be done first, as in this expression: `the sin of (1/4)`.<br>\n<br>\nEven when they are not needed to change operator precedence, parentheses are useful in making complex expressions more readable. For example,       (quantity * priceEach) + (shippingCost * weight)   evaluates to the same number as       quantity * priceEach + shippingCost * weight  But the first example is easier to understand, because the parentheses  break down the expression logically for the reader.\n</div></blockquote>\n\n.. in particular they are sometimes necessary in string construction for example to avoid errors<br>\n<br>\nput url (\"file://\" &amp; tFilename)<br>\n<br>\nso that the parser does not try to get url \"file://\"  and then append the string tFileName, which would cause a run-time error.<br>\n<br>\nCurrently in wt I think you are handling parentheses on a case by case basis in interpreting commands - at least that is what seems to be true from the examples of bugs that have come up:<br>\n<br>\nput word 1 of (quote &amp; \"     ab cd\" &amp; quote &amp; \"   efg\")<br>\n<br>\ngiving a different result (a recursion error) from<br>\n<br>\nput word 1 of quote &amp; \"     ab cd\" &amp; quote &amp; \"   efg\"<br>\n<br>\nThis is creating a cross for your back, and in the end you cannot cover all cases that way. They really have to be handled at the base level in the parser/interpreter, as described in the dictionary quote above. If that had been  true, the preceding two put commands would have produced the same result without any special treatment.",
+   "id": 22740,
+   "notices": [],
+   "subject": "parentheses in wt",
+   "time": "2026-06-22T23:34:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, point taken. But, this is going to take an entire week to sort through.<br>\nPlease don't give me anything else in the meantime, or don't expect it to be looked at.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 22744,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T06:15:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, please don't give me anything else for a moment (as I think my head will pop). <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22742#p22742\" class=\"postlink\" rel=\"nofollow ugc noopener\">I'm currently looking at referencing groups specifically</a> (and optionally), then I'll look at parentheses / brackets.<br>\n<br>\nEdit: things to go on the back-burner: (hang on with requests for a moment!)<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Neville's to-do list:</span></strong><br>\n<br>\n1. Get custom extensions working (mainly so it can stop being <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22694#p22694\" class=\"postlink\" rel=\"nofollow ugc noopener\">6 pages long</a> and a dumping ground for everything else!) <strong class=\"text-strong\"><span style=\"color:#ff9100\">(done... I think?)</span></strong> <br>\n    -- demo to follow later during the week.<br>\n2. implement \"<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22742#p22742\" class=\"postlink\" rel=\"nofollow ugc noopener\">of group</a>\" <strong class=\"text-strong\"><span style=\"color:#1AC300\">(done)</span></strong><br>\n3. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22747#p22747\" class=\"postlink\" rel=\"nofollow ugc noopener\">control names</a>. (directly related to point 2) <strong class=\"text-strong\"><span style=\"color:#1AC300\">(done)</span></strong><br>\n4. Parentheses (brackets) -- <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22740#p22740\" class=\"postlink\" rel=\"nofollow ugc noopener\">this post</a>. <strong class=\"text-strong\"><span style=\"color:#FF0000\">(not ready)</span></strong> -- the big request that pushed me over the edge earlier. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22760#p22760\" class=\"postlink\" rel=\"nofollow ugc noopener\">See further down</a>.",
+   "id": 22746,
+   "notices": [],
+   "subject": "Webtalk To-do-list",
+   "time": "2026-06-23T09:00:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Understood. Very much understood!<br>\n<br>\nI do have a couple more lined up ...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> - but they probably wouldn't ask you to rewrite the parser again. <br>\n<br>\nI will be as silent and patient as my dog Gidget until next week",
+   "id": 22752,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T14:00:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can help, I just didn't want anything added to the list just yet (just trying to step through things logically).<br>\nSpeaking of logically:<br>\n<br>\nI'm putting a few tests together to test parentheses (brackets)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put word 1 of (quote &amp; \" ab cd\" &amp; quote &amp; \" efg\")</code></pre></div>\nI would have expected this to chunk together:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\" ab cd\" efg </code></pre></div>\nfirst, then word 1 of it would be:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ab</code></pre></div>\n(would it not?)<br>\n<br>\nBut both Hypercard and Livecode spit out:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\" ab cd\"</code></pre></div>\n\nI'm failing to see why. (But then I am fried because it's too damn hot).",
+   "id": 22754,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T15:01:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Still failing to see why it isn't as I'd expect in HyperCard and Livecode, but I've matched it with the parser logic.<br>\nI'm sure this will be the gift that keeps on giving.<br>\n<br>\nI'm matching HyperCard's behaviour where quoted strings seem to be treated as complete units for word chunking.<br>\n<br>\nParentheses -- one of those words that the more you type it, the more it looks wrong. I still prefer \"round brackets\".",
+   "id": 22755,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T16:18:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Parentheses</div></blockquote>\n\nYup: I fell foul of those during my Masters degree in the USA: mainly because I'd never heard of the things . . .<br>\n<br>\nThese: ( ) are brackets to me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 22758,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T17:57:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22758#p22758\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 5:57 pm</span></cite>\nThese: ( ) are brackets to me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nExactly. I've gone with the status quo (no, not the band), and kept it Americanised (Americanized).<br>\n<br>\nHave come up with a few test cases and compared it to what OXT lite and Webtalk are doing.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10421\" rel=\"nofollow ugc noopener\">Parentheses test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.58 KiB) Downloaded 8 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10422\" class=\"postimage\" alt=\"Screenshot 2026-06-23 at 19.03.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-23 at 19.03.20.png (160.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThey are very similar -- there's a difference in rounding, but otherwise do the same in my dev version of Webtalk. I've not yet uploaded it anywhere.<br>\n<br>\nDoes anyone have any more bracketed test cases I can try?",
+   "id": 22760,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T18:05:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22752#p22752\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 2:00 pm</span></cite>\nUnderstood. Very much understood!\n</div></blockquote>\nThat wasn't me having a go, well -- not really. All those requests just came at once.<br>\nI would have gone for a walk with the dog, however it's that hot, I thnk it's not fair on him or me. He'll get a walk at midnight when it's probably still 36ºC (96.8 Fahrenheit)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22752#p22752\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 2:00 pm</span></cite>\nI do have a couple more lined up ...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> - but they probably wouldn't ask you to rewrite the parser again. \n</div></blockquote>\nI haven't had to rewrite the parser, only an additon for it thankfully.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22752#p22752\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 2:00 pm</span></cite>\nI will be as silent and patient as my dog Gidget until next week\n</div></blockquote>\nAh, I was looking for <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22750#p22750\" class=\"postlink\" rel=\"nofollow ugc noopener\">a better name for Widgets</a>. Hmm: Gidget. (Cross between a Widget and a Gadget?).",
+   "id": 22766,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T18:40:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Hmm: Gidget. (Cross between a Widget and a Gadget?).</div></blockquote>\n\nWow: you are getting desperate.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\n'Wadget'?<br>\n<br>\nOver-used, and over-abused.<br>\n<br>\nBetter think up somme completely new term.",
+   "id": 22768,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T18:52:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22768#p22768\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 6:52 pm</span></cite>\nBetter think up somme completely new term.\n</div></blockquote>\n\nWhat about all the ones I mentioned <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22750#p22750\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>?",
+   "id": 22770,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T18:56:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, coming back on topic (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22746#p22746\" class=\"postlink\" rel=\"nofollow ugc noopener\">original focus was back here</a>), I'll upload what I have done so far... (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a>) and <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">live demo</a>.<br>\n<br>\nI've not finished with round brackets / parentheses at all, but what I have is a start. (updated <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing-page2.html</a>).",
+   "id": 22774,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T21:46:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah, if you will allow me to break my silence, then of course I will ...<br>\n<br>\nParentheses - well yes I usually call them brackets, but the term brackets is ambiguous, so I was trying to be absolutely clear. Technically brackets are the square ones [ ] (which in English/Australian/nonUS English are called - surprise - square brackets to distinguish  them from the other ones we call round brackets but which really aren't brackets). Which is news to me because I thought brackets were the curly ones { }, whose proper name is braces, but which I usually call - surprise - curly brackets. And of course there are chevrons &lt; &gt; ...  surprise ... angle brackets.<br>\n<br>\nOn words: quoted strings are supposed to be treated as single words (including the quotes). <br>\n<br>\nThe reason I think is because that's the most useful interpretation for parsing text, ie treat it as an unbreakable literal, mostly I guess to be able to include white space in the parsed \"word\". In ordinary English a \"word\" would normally be just alphabetic characters, no punctuation, grudgingly perhaps allowing alphanumeric, with considerable confusion about whether to allow apostrophes; but here IT usage and English are definitely not the same.<br>\n<br>\nBut to the rescue there are trueWords\n<blockquote class=\"uncited\"><div>\nA trueWord is a word chunk, delimited by Unicode word breaks, as determined by the ICU Library. When there are no alphabetic or numeric characters between two word breaks, that string is not considered by OpenXTalk to be a trueWord.<br>\n<br>\n&lt;my edit: the last sentence is ambiguous about \"word break\", but just confirms there is no empty or NULL trueWord, just as there is no empty or NULL ordinary word: the number of words in the string space &amp; space is 0 although it has 1 item and 1 line and 2 characters&gt;\n</div></blockquote>\n\nTom: NOT suggesting you add trueWord to the todo list (yet). Never had the need for them myself.",
+   "id": 22776,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T22:34:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22776#p22776\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 23, 2026 10:34 pm</span></cite>\n...Never had the need for them myself.\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> Well, this has been my argument for a few things, and just because I don't use them.... yeah, I know.<br>\n<br>\nSee, to the untrained/uninitiated (and I count myself within that number), I'd logcally have thought that:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put QUOTE &amp; \"a wise wizard\" &amp; QUOTE &amp;&amp; \"A grey man\" into myPhrase\nput word 1 of myPhrase</code></pre></div>\n\nI would have genuinely expected to get back:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>a</code></pre></div>\n\nI did not know that something between quotes was considered as one word. (It really isn't is it!, not logically). And although I'm sticking to HyperCard/LiveCode on this, I still think it's hugely misleading for users who aren't aware of this.<br>\n<br>\nBut then there's been a few things along the way so far that I don't really agree with, and don't sit right with me.<br>\nA small part of me wants to rip that up and make it logical, (okay, a large part of me wants to do that), but I've refrained.<br>\n<br>\nHaving said that, I'm pretty sure you can use the word colour throughout now instead of color, and highlight instead of hilite  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nAs far as I understood it:<br>\n( and ) = round brackets<br>\n[ and ] = square brackets<br>\n{ and } = curly braces<br>\n&lt; and &gt; = less than / greater than (chevrons... at a push)<br>\n&lt;&lt; and &gt;&gt; == I think of these as chevrons<br>\n<br>\nBut then we could sit and discuss the quirks of language and the current idiosyncrasies of English (and US English) all day.<br>\nAs long as we all know what we mean, then it's all good.",
+   "id": 22777,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-23T22:40:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I thought I had found an example of parenthetical expressions (there you are, not such a strange word in English English - they are not bracketed expressions) which you might have got wrong, but in fact OxT agrees with you. Took a a little while to see why the outputs were actually correct...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of (255,128),32,0\n</code></pre></div>\n--&gt;<br>\n255,32,0<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of ((255,128),32,0)\n</code></pre></div>\n--&gt;<br>\n255",
+   "id": 22780,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-24T01:55:18+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10432\" rel=\"nofollow ugc noopener\">Parentheses test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(9.96 KiB) Downloaded 10 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, that's a great example.<br>\nShouldn't logically return what it does... but it does.<br>\n<br>\nWhen something in Webtalk doesn't return what Livecode or HyperCard does, it's more that there's no interpretation path for it in the tokenizer (like the singular quote mark handling). Probably because I've not thought of it, and also likely I'm not aware of it. Every day I'm learning more little nuances and niche cases, so not surprising that Webtalk (which is in beta) is playing catchup to however many decades old our engine from yesteryear is now.<br>\n<br>\nHave added those examples to my OXTLite/Webtalk comparison stack\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10431\" class=\"postimage\" alt=\"Parentheses test.png\"></dt>\n\t\t\t\t\t\t<dd>Parentheses test.png (211.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 22781,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-24T06:12:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI did not know that something between quotes was considered as one word. (It really isn't is it!, not logically). And although I'm sticking to HyperCard/LiveCode on this, I still think it's hugely misleading for users who aren't aware of this.<br>\n<br>\nBut then there's been a few things along the way so far that I don't really agree with, and don't sit right with me.<br>\nA small part of me wants to rip that up and make it logical, (okay, a large part of me wants to do that), but I've refrained.\n</div></blockquote>\n\nAs I said, English (or logical/common sense) usage and IT usage differ in this, and for the same reason - usage is determined by what is useful in real life practice. For coding the parsing of text (rather than discussing the grammar and syntax of the English language) the term word in IT has come to mean something different from its ordinary usage. I don't know if it exists in other languages, but OxT uses trueWord for the \"common sense\" meaning - which of course would also be very useful for the parsing of text - so go ahead and implement trueWords! Although deciding exactly what is an alphanumeric character in Unicode is an interesting problem which is left to \"according to the ICU library\" whatever that is. I would have thought the definition depends on the language.<br>\n<br>\nI can think of a couple of IT parsing examples where the quoted string usage is useful:<br>\n•   text searches: search boxes are often set up to search for <br>\n hello how are you<br>\n    being interpreted as search for any of the individual words \"hello\", \"how\", \"are\",\"you\"<br>\n \"hello how are you\"<br>\n     interpreted as search for the whole string as a single entity<br>\n•  consider a text line for translation in another language<br>\n     I said to him \"Hello how are you?\"<br>\n   you might want to consider the bit in quotes as a literal, not to be translated<br>\n<br>\nNot entirely convincing examples but maybe another more knowledgeable reader (Richard?) can supply the reasoning behind it all. \"Bit\" means something different in coding too.<br>\n<br>\n[Related bit of trivia: a quite distinguished public figure - a Bishop as I recall - once seriously declared that nuclear fission was nonsense because \"atom\" means \"indivisible\" so an atom could not possibly be split. English, Greek and Physics are different languages.] <br>\n<br>\nHave you come to the conclusion that \"wordDelimiter\" has to be deleted from the wt language as a settable variable? I can't see that wordDelimiter can be given a string value. And whatever you could do with the command<br>\nset the wordDelimiter to \"foo\"<br>\nyou could do with<br>\nset the itemDelimiter to \"foo\"",
+   "id": 22789,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-25T00:06:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I found this parentheses example in my notes. Off to test in WT online...yes it works as expected. Nice.<br>\n<br>\nrepeat with i = 1 to 3  --parentheses needed<br>\n  set the lockText of fld (\"Content\" &amp; i) to \"true\"<br>\nend repeat",
+   "id": 22796,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-25T17:42:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22789#p22789\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 25, 2026 12:06 am</span></cite>\nHave you come to the conclusion that \"wordDelimiter\" has to be deleted from the wt language as a settable variable? I can't see that wordDelimiter can be given a string value.\n</div></blockquote>\n\nNo, I'd not come to that conclusion.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"grapesNOTorangesNOTApplesNotSatsumas\" into myFruit\n   set the wordDelimiter to \"NOT\"\n   put word 2 of myFruit -- would output \"oranges\"\nend mousedown</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22789#p22789\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 25, 2026 12:06 am</span></cite>\n And whatever you could do with the command<br>\nset the wordDelimiter to \"foo\"<br>\nyou could do with<br>\nset the itemDelimiter to \"foo\"\n</div></blockquote>\n\nTrue, but then synonyms because a user might be fixated on looking for wordDelimiter rather than itemDelimiter.",
+   "id": 22798,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-25T17:50:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22789#p22789\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 25, 2026 12:06 am</span></cite>\n...but OxT uses trueWord for the \"common sense\" meaning - which of course would also be very useful for the parsing of text - so go ahead and implement trueWords!...\n</div></blockquote>\n\nI've never ever used trueWords in an OXT / LCC context.<br>\nI'll just keep it simple. This is only muddying the waters, something else I don't think I'd like to implement -- not in that form.<br>\n<br>\nIf I was going to try for a logical version of:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put word 1 of (quote &amp; \" ab cd\" &amp; quote &amp; \"efg\")</code></pre></div>\nwhich outputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\" ab cd\"</code></pre></div>\n\nI think I'd go for a modification on the command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put logical word 1 of (quote &amp; \" ab cd\" &amp; quote &amp; \"efg\")</code></pre></div>\nwhich would output:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ab</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22789#p22789\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 25, 2026 12:06 am</span></cite>\nAlthough deciding exactly what is an alphanumeric character in Unicode is an interesting problem which is left to \"according to the ICU library\" whatever that is. I would have thought the definition depends on the language.\n</div></blockquote>\nThe ICE Library is concerned with the Unicode-aware text handling in LiveCode Community and OXT.",
+   "id": 22800,
+   "notices": [],
+   "subject": "Re: parentheses in wt",
+   "time": "2026-06-25T20:44:07+00:00"
+  }
+ ],
+ "title": "parentheses in wt"
+}

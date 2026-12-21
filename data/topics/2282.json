@@ -1,0 +1,207 @@
+{
+ "forum": 28,
+ "id": 2282,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12238\" rel=\"nofollow ugc noopener\">constantBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.31 KiB) Downloaded 6 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\n1. constant bug<br>\nIt appears the name of a constant must have an alphabetic char after the initial k<br>\nIn the attached stack the constant k0 is not recognised, though kMyConst is<br>\n<br>\n2. resizeControl<br>\nI suppose this qualifies as a feature request: resizeControl does not work for the card. Which is a rather large gap ... I want to adjust the interface when the user resizes the browser window",
+   "id": 26484,
+   "notices": [],
+   "subject": "two bugs",
+   "time": "2026-11-17T23:09:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Neville,<br>\nThanks for letting me know about the constant [k] bugs. I'll look into that when I get a chance later.<br>\nFor the resize window, this is already implemented a while ago.<br>\nPlease see the script of the card <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/responsive-layout2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">in this example</a>. (or click the button labelled 'prefs' in that stack)",
+   "id": 26490,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T06:49:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ahh, it's resizeStack !!!",
+   "id": 26493,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T11:30:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "according to the dictionary, it's resizeStack<br>\n<br>\naccording to your stack it's resizeWindow<br>\n<br>\nright now I can't get anything to work because the browser insists on running a script I changed minute ago! sigh! time to relaunch the browser",
+   "id": 26494,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T11:44:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I'm getting <br>\nresizeWindow<br>\ntwice, when I resize the stack",
+   "id": 26495,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T12:24:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26495#p26495\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 18, 2026 12:24 pm</span></cite>\nI'm getting <br>\nresizeWindow<br>\ntwice, when I resize the stack\n</div></blockquote>\nCould you post your script please?<br>\n<br>\nI assume you are using Safari? I can't test on that right now.<br>\n<br>\nIf you do a test:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>global resizecount\n\non resizeWindow\n   clear message box\n   add 1 to resizecount\n   put the milliseconds &amp; \",\" &amp;&amp; resizecount\nend resizeWindow</code></pre></div>\n\nDoes that simplistic test run as expected?<br>\n<br>\nI added in the resizecount, so you can see how often this is being called. This is called <strong class=\"text-strong\"><em class=\"text-italics\">during</em></strong> resize, not after a resize. Is that what you are looking for (when the user lets go of the window -- do you require a \"didresize \" message event for the window?)",
+   "id": 26496,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T12:26:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes safari<br>\n<br>\nI appear to be getting an immediate two messages - I will run your test later, it's getting late here <br>\n<br>\nA didResize might be useful anyway, as my gui re-organisation operation is a bit slow, although acceptable.<br>\n<br>\nBut my immediate problem is ... I am getting a resizeWindow call in my stack when I toggle the Edit mode control (my checkbox) which shows/hides the message box, scripts etc. It appears to be trying to draw the messagebox after my window has resized so it is no longer attached to its tab. This then crashes the stack because the context is wrong for my gui re-organisation code. I don't think I should be getting a resizeWindow message (with target my card). That may or may not make sense to you - but it's too late to package it all up and post the stack, will get back to this tomorrow.",
+   "id": 26497,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T13:08:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I think what's happening is that the window is being redrawn and the browser is seeing the toggling of the message box as being a cue that the window geometry has changed, which is then in turn causing the resizeWindow event to trigger.<br>\n<br>\nYou could probably use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 3 of the rect of this stack into myOldWidth</code></pre></div>\n-- this would give you a constant width of the stack window to work with.<br>\n<br>\nThen, in whatever function you are calling, have:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 3 of the rect of this stack into myWidthNow\nif myWidthNow is not myOldWidth then -- do something</code></pre></div>\n\nJust because there's not much which will change the width of the stack (with the exception of nesting the tools palette vertically), but it's more likely the user might toggle the message box at some point.<br>\n<br>\nBut, ultimately a didResize, resizeDone, or userHasStoppedPullingTheWindowAbout message is probably the better thing to add.",
+   "id": 26498,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T13:27:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have fixed the constants [k] to accept a number.<br>\nI've added resizeStack as a synonym to resizeWindow.<br>\nI've also implemented \"didResizeStack\" as a message event.<br>\n<br>\nSee <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/responsive-layout3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this test</a>. As you might imagine, there's a restriction being in a browser (of course there is!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> ): the browser doesn't actually allow me to monitor for mouseup events when the cursor isn't inside the window content area. When you are resizing the frame/edge of a window, it's blind to it.<br>\n<br>\nSo, what happens is when the window changes size, Webtalk thinks: AH! is the user resizing my window? -- checks if the mouse is down. If the mouse is not inside the window, then the user must be resizing the frame (see how much I've had to work around this?)<br>\n<br>\nThen it monitors for when you release the mouse. Because Webtalk is denied the ability to listen to the mouseup when the mouse is outside of the window content area, it has to wait until the mouse goes back into the window -- then fires off the didResizeStack<br>\n<br>\nBrowsers can be a pain, which is why I'm not concentrating my efforts there currently. Nuff' said.<br>\n<br>\nSorry it took a while, I can't compete with AI. Pointless trying (makes a mockery of all human efforts), so these things will take longer as a result.",
+   "id": 26515,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T19:18:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nYes, I think what's happening is that the window is being redrawn and the browser is seeing the toggling of the message box as being a cue that the window geometry has changed, which is then in turn causing the resizeWindow event to trigger.\n</div></blockquote>\n\nand I was already testing for a change in the width (to avoid the double call to resizeWindow - which I yet to send you an example of), but still got the crash - maybe the tab for messages  was causing a small change. Maybe I can also test for the mouseControl or something to filter out such calls. But at least I now understand why I am getting the message.<br>\n<br>\nThanks for the didResizeStack message<br>\n<br>\nBTW the dictionary says resizeWindow sends two parameters newW,newH. It doesn't.<br>\n<br>\nAlso completely BTW just came across another bug: evidently one cannot set a custom property for a group.<br>\n<br>\nAnd while on unrelated bugs I fear you have overlooked the rather nasty script locals/globals bug exhibited in Bisley 2.1.4 TEST discussed in the relevant (Solitaire) thread. I know you have been busy with \"other things\". Yet to catch up on that development and Paul's Claude back-to-the-drawing-board and Seth's work, all of which look fantastic ideas - but everyone dashing off in different directions - again!<br>\n<br>\n(although all I *really* want is an OxT which includes <br>\n. a compliant tsnet library<br>\n. an sqlite library which implements maths and regex<br>\n. your nicest OxT Lite *coloured* icons as IDE GUI <br>\n. a full-featured script editor <br>\n... and another universe in which iOS standalones work without going through Apple's hoops)",
+   "id": 26521,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T23:16:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26521#p26521\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 18, 2026 11:16 pm</span></cite>\n. a compliant tsnet library\n</div></blockquote>\n\n<a href=\"https://github.com/SethMorrowSoftware/curlxt\" class=\"postlink\" rel=\"nofollow ugc noopener\">CurlXT</a> has a <a href=\"https://github.com/SethMorrowSoftware/curlXT/blob/main/docs/tsnet-compat.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">tsNet compatibility</a> layer, so most stacks should just work. These will be built in to Beyond moving forward, starting with the release of 0.2.8-dp2 on Friday.",
+   "id": 26522,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-18T23:23:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26522#p26522\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 18, 2026 11:23 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26521#p26521\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 18, 2026 11:16 pm</span></cite>\n. a compliant tsnet library\n</div></blockquote>\n\n<a href=\"https://github.com/SethMorrowSoftware/curlxt\" class=\"postlink\" rel=\"nofollow ugc noopener\">CurlXT</a> has a <a href=\"https://github.com/SethMorrowSoftware/curlXT/blob/main/docs/tsnet-compat.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">tsNet compatibility</a> layer, so most stacks should just work. These will be built in to Beyond moving forward, starting with the release of 0.2.8-dp2 on Friday.\n</div></blockquote>\nExcellent! Will this use WebSockets in the WASM build? Can we 'go stack url tMyStackURL' when running in the web? CORs/same-origin concerns would need to be dealt with the normal web browser ways I assume. I know that CURL has been compiled to .wasm by others already, so I imagine those concerns needed sorting out to avoid any 'gotchas'.",
+   "id": 26531,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-19T15:23:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26521#p26521\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 18, 2026 11:16 pm</span></cite>\n... and another universe in which iOS standalones work without going through Apple's hoops)\n</div></blockquote>\n\nNot likely to ever happen except maybe in an alternate-history timeline universe.<br>\n<br>\n<em class=\"text-italics\">HOWEVER</em>, we can do <strong class=\"text-strong\">PWAs</strong> (Persistent Web Apps) on iOS without too much interference from Apple, there is an \"Add to Homescreen\"  (which might be buried deep in the Safari UI, depending on iOS version) that turns any web app/page into a launch able-app icon, which runs onto of Safari's Mobile WebKit but separately from Safari.app, with it's own persistent storage for your web apps. Web apps of course are still limited by Apple's webkit's sandboxing, but you can still do a lot in that context by using HTML5 APIs and the plethora of publicly available JS libraries. Personally I think it's fantastic to be able to run the IDE, sandbox or not, on my old iPads and on the go on my iPhone.",
+   "id": 26532,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-19T15:38:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Not on the web, no. curlXT is a native library, and there's no wasm build of it, so the tsNet calls are desktop (and Android) only. A browser can't open raw TCP anyway, so curl-in-wasm ends up going through the browser's fetch or a WebSocket proxy regardless.<br>\n<br>\nThe web engine already covers most of it though:\n<ul>\n<li>get url / post / put / load url go through the browser's own HTTP requests</li>\n<li>open socket to \"wss://...\" opens a real WebSocket (new in 0.2.8-dp1)</li>\n<li><strong class=\"text-strong\">go stack url</strong> works! I just tried it in the dp1 web IDE and it opened the 2048 stack straight off GitHub:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>go stack url \"https://raw.githubusercontent.com/sethmorrowsoftware/oxt-community-stacks/main/stacks/2048/1.0/2048.oxtstack\"</code></pre></div></li>\n</ul>\n\nAnd yeah, CORS is the normal browser way. That works because GitHub's raw server sends Access-Control-Allow-Origin. A server that doesn't send it gets blocked, and the result tells you the request failed. So if you host your own stacks, just add that header.",
+   "id": 26534,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-19T16:10:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So I can't AI-magic an alternative-universe switch app. Sigh. <br>\n<br>\nThe iOS thing explains why I have been so interested in webtalk, I really want my stacks to run on iPads. Tom hasn't given much attention to iOS yet, but actually mostly webtalk already works pretty well on iOS(from a custom server, at least).  From the WASM mentions above I gather Beyond will be (is?) another way to do this?<br>\n<br>\nRe sqlite: The CE we have inherited had an old sqlite library, which did not do math functions or regex WHERE expressions. I believe turning on maths functions is simply a matter of compiling sqlite with the math flag turned on. Regex is bit more complex: the relevant compile flag does need to be turned on, but it still needs a regex library; I believe there are a couple of third-party opensource versions of sqlite which do the whole thing.<br>\n<br>\nAnd as for the IDE look and feel, Paul's grand enterprise will allow for plug-and-play  IDE and editors, yes?",
+   "id": 26638,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-21T09:54:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "On iPads: Beyond's engine also builds to WASM, so stacks can run in a web browser through the web Stack Player or web standalone. On SQLite: Beyond already ships the latest version (3.54.1), but math functions and REGEXP weren't switched on. I'm adding both now, thanks for the tip! Should be available in next Friday's release.",
+   "id": 26639,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-21T10:10:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "Neville<br>\n<br>\nTry the BrickBreaker demo on the iPad. It shows that normal stacks can work on desktop and web now.<br>\n<br>\nTom is not going to be able to do anything with iOS because of the walled garden. Using the browser allows him to go under (or over) the wall and ignore Apple and all rules directly - at the cost of inheriting the existing rules of the browser and CORS. On the desktop you can get around the browser rules by running in a player, but that doesn't work on iOS because Apple would have to bless the player and that isn't in their rule book. <br>\n<br>\nSo there are lots of adaptations and ways around depending on which set of rules you are willing to live within.",
+   "id": 26680,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-21T22:09:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks kdjanz, I will try it out. Yes I am familiar with the iPad problems - I used to develop for iOS, and the hoops to  jump through eventually made it just too much work.<br>\n<br>\nSeth: great news about sqlite. But please do check the regexp situation - I am pretty sure it needs more than just setting the compile flag, I think that just enables the hooks. Maybe they wanted to allow people to choose a flavour of regex to install (POSIX compliant or not etc). Maybe since Beyond already has a regex library, that can be used, I wouldn't know.",
+   "id": 26934,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-25T08:07:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26934#p26934\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 25, 2026 8:07 am</span></cite>\nThanks kdjanz, I will try it out. Yes I am familiar with the iPad problems - I used to develop for iOS, and the hoops to  jump through eventually made it just too much work.<br>\n<br>\nSeth: great news about sqlite. But please do check the regexp situation - I am pretty sure it needs more than just setting the compile flag, I think that just enables the hooks. Maybe they wanted to allow people to choose a flavour of regex to install (POSIX compliant or not etc). Maybe since Beyond already has a regex library, that can be used, I wouldn't know.\n</div></blockquote>\n\nIt's not just the flag. Beyond compiles in SQLite's own regexp extension and registers regexp() and regexpi() on every connection, so REGEXP works on desktop, web and Android. It's POSIX-extended style, not PCRE, so no backreferences or lookarounds. Use matchText if you need those.",
+   "id": 26942,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-25T15:29:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "excellent!",
+   "id": 26986,
+   "notices": [],
+   "subject": "Re: two bugs",
+   "time": "2026-11-27T02:42:35+00:00"
+  }
+ ],
+ "title": "two bugs"
+}

@@ -1,0 +1,137 @@
+{
+ "forum": 28,
+ "id": 2151,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom. I've noticed a few things in WT 262, Win11/Edge.<br>\n1) Paste a line list of text into a wt field and the 2nd line is appended after 1st line of text, sometimes the last line is empty if there's a vertical scrollbar. I think this was happening before 262. Putting the list into a field by code has expected behavior.<br>\n2) How to delete a tab set? The tab set object (a button?) won't select in edit mode, can't resize/delete. The 'Remove tab set' button in palette has confusing 'cancelok' dialog button.<br>\n3) How to make a marquee work?<br>\n4) Is there a way to detect if the speaker is off (mute)? put the speakerVolume?",
+   "id": 24114,
+   "notices": [],
+   "subject": "Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-27T17:51:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24114#p24114\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 5:51 pm</span></cite>\nHi Tom. I've noticed a few things in WT 262, Win11/Edge.<br>\n1) Paste a line list of text into a wt field and the 2nd line is appended after 1st line of text, sometimes the last line is empty if there's a vertical scrollbar. I think this was happening before 262. Putting the list into a field by code has expected behavior.\n</div></blockquote>\nI try that <a href=\"https://www.openxtalk.net/forum-support-files/pasting-into-field.mov\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. Can't replicate at the moment.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24114#p24114\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 5:51 pm</span></cite>\n2) How to delete a tab set? The tab set object (a button?) won't select in edit mode, can't resize/delete. The 'Remove tab set' button in palette has confusing 'cancelok' dialog button.\n</div></blockquote>\nI modified this in the online demo, and rolling release, but you should be able to:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11179\" class=\"postimage\" alt=\"Screenshot 2026-08-27 at 20.18.21.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-27 at 20.18.21.png (20.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe button blunder is mine. I mistyped a comma. Uploading a fix shortly...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11180\" class=\"postimage\" alt=\"Screenshot 2026-08-27 at 20.18.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-27 at 20.18.27.png (11.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24114#p24114\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 5:51 pm</span></cite>\n3) How to make a marquee work?\n</div></blockquote>\nDo you mean marqueeText?<br>\nDoes the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/marqueeText.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo here</a> not work for you?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24114#p24114\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 5:51 pm</span></cite>\n4) Is there a way to detect if the speaker is off (mute)? put the speakerVolume?\n</div></blockquote>\n\nNo, there isn't currently.<br>\nThe reason is privacy in browsers. Device sound level can be used for fingerprinting/tracking a user: System volume level is a unique-enough thing, combined with other hardware specs, the argument is that it helps identify and track users across sessions (even without cookies that they might have declined). Browser creators put a stop to any API/method that leaks hardware-specific information.<br>\n<br>\nIf you could, you could ascertain whether they're in a quiet environment, using headphones/speakers, or have accessibility needs. Browsers treat ambient environmental background audio as private. (I think this was after a data breach if memory serves) -- I know it sounds silly, but there was an air-gapped computer (no network). It contained sensitive information, and they were able to get info off it simply by listening to the fan speeds (setting low/high = 0/1 which is binary, so data could be gleaned!). I know it's extreme, but stuff like this is why. (also the reason I can't get the current fan speed!)<br>\n<br>\nFor audio playback, there's a webAudio API -- that only lets us tweak our own audio output (audio volume of the playing object). Knowing the system OS master volume isn't an included feature in the API, and they probably see it as just leaking information. So it's not an exposed thing I can tap into.",
+   "id": 24116,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-27T19:29:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please can you try the '<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a>' and/or the '<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Live demo</a>', and see if I've fixed most/any of this?",
+   "id": 24121,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-27T20:35:53+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11204\" class=\"postimage\" alt=\"PasteList.jpg\"></dt>\n\t\t\t\t\t\t<dd>PasteList.jpg (11.54 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11203\" class=\"postimage\" alt=\"Marquee.jpg\"></dt>\n\t\t\t\t\t\t<dd>Marquee.jpg (27.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom, thanks for checking these out.<br>\nPaste line list. Attached jpg. No idea why it's doing this. WT-online, win11,edge.<br>\n<br>\nTab set. I meant how to delete the entire object, not just one of the tabs. I can't get the object to select in edit mode.<br>\n<br>\nMarque. I tried your demo, yes it works now. It seems setting marqueeLoop to true from the inspector turns it on or off, and throws a major error dialog. A thing like this can be very annoying to people. There could be a more obvious way to turn it on/off, both on the object and by script. set the marqueeLoop of canvas \"Canvas 2\" to false  --true/false works without error (be sure to include the double 'ee'), although doesn't actually turn it 'off' just cuts the loop.<br>\nThen I try on my own with a new marquee, and again I get nothing, marqueeLoop true/false no help. Ideas?<br>\n<br>\nSpeaker volume. Thanks for the info. I'll use a generic dialog or msg box to \"turn on speaker for text-to-speech\".",
+   "id": 24155,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-29T17:54:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll fire up Windows 11 and Edge at some point and see what's going on...<br>\n<br>\nEdit: all seems to work fine. <a href=\"https://www.openxtalk.net/forum-support-files/edge-win11-marquee.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">Sorry about quality of video</a> -- was trying to do it while holding a phone in one hand, and a netbook running windows 11 and edge in another (no decent video capture utility on Windows 11 built in? -- one that actually works that isn't adware?)<br>\n<br>\nBTW: I see from that screenshot you are still living with your cursed edge decimal places issue.<br>\nDoes ctrl + and ctrl - affect it?<br>\n<br>\nEdit: <a href=\"https://tsites.co.uk/otherstuff/Marqueetext-Edge.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">here we go, a better video -- actually using a screen recorder I can trust</a>",
+   "id": 24157,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-29T18:07:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've also re-jigged the tab right-click menu to make more sense, that will be in next version (or when I'm finished with my other current edits to the rolling-release):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11208\" class=\"postimage\" alt=\"tab-menu.gif\"></dt>\n\t\t\t\t\t\t<dd>tab-menu.gif (29.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI can't replicate any odd behaviour in Edge at the moment in Windows 11 -- paste is working as I'd expect a standard text editor to work.<br>\n<br>\nI have updated the \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a>\" with my latest fixes.",
+   "id": 24164,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-30T08:36:03+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11232\" class=\"postimage\" alt=\"ThreeD.jpg\"></dt>\n\t\t\t\t\t\t<dd>ThreeD.jpg (17.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom. Thanks for checking these.<br>\n1) marquee. On a hunch I set the backgroundColor of the marquee to grey: yep, there's the scrolling white text in a loop. I suppose there could be a light/dark mode detector. Turning off marqueeloop in the inspector still throws that parser recovery error.<br>\n2) paste list. I tried with text from text editor, no difference. I tried pasting after existing text and it pasted correctly if that is a clue. This is strange that your win11/edge doesn't replicate, so it must be something on my end. Thanks for trying.<br>\n3) borderWidth decimal. No, ctrl+ and ctrl- do change the browser % but no effect on borderWidth decimal. If I set it to 2 it stays at 1, so I'm satisfied.<br>\n4) tab set. The new menuItem 'delete tab control' works great. Nice.<br>\n<br>\nSorry, two more things...<br>\n5) drawLines. Throws recovery error when a drawLines connected object uses 'drag me' in a mouseDown handler.<br>\n6) threeD. Button name has unusual shadow effect, intentional? Field threeD looks nice.",
+   "id": 24191,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-31T18:10:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\nHi Tom. Thanks for checking these.<br>\n1) marquee. On a hunch I set the backgroundColor of the marquee to grey: yep, there's the scrolling white text in a loop. I suppose there could be a light/dark mode detector. Turning off marqueeloop in the inspector still throws that parser recovery error.\n</div></blockquote>\nI've made the canvas a neutral grey as default.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\n2) paste list. I tried with text from text editor, no difference. I tried pasting after existing text and it pasted correctly if that is a clue. This is strange that your win11/edge doesn't replicate, so it must be something on my end. Thanks for trying.\n</div></blockquote>\nThat's going to be one for the long-term list.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\n3) borderWidth decimal. No, ctrl+ and ctrl- do change the browser % but no effect on borderWidth decimal. If I set it to 2 it stays at 1, so I'm satisfied.\n</div></blockquote>\nAbsolutely bizarre: and I've tried on every machine at my disposal (lots) and I just can't replicate it.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\n4) tab set. The new menuItem 'delete tab control' works great. Nice.\n</div></blockquote>\nGood, glad it's working. Thanks for confirming.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\nSorry, two more things...<br>\n5) drawLines. Throws recovery error when a drawLines connected object uses 'drag me' in a mouseDown handler.\n</div></blockquote>\nThere's no \"drag me\", please try \"grab me\" and \"grab me relative\" (for grabbing relative to mouse cursor)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\n6) threeD. Button name has unusual shadow effect, intentional? Field threeD looks nice.\n</div></blockquote>\nI was kind of thinking the text should have a shadow too, now I'm not sure though.",
+   "id": 24192,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-31T19:41:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24191#p24191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 6:10 pm</span></cite>\n6) threeD. Button name has unusual shadow effect, intentional? Field threeD looks nice.\n</div></blockquote>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24192#p24192\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 7:41 pm</span></cite>\nI was kind of thinking the text should have a shadow too, now I'm not sure though.\n</div></blockquote>\n\nYeah, actually, changed my mind. You are right. I've removed the shadow for the threeD property on buttons. It <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/in-v263.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">does look better without it</a>:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11233\" class=\"postimage\" alt=\"Screenshot 2026-08-31 at 20.54.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-31 at 20.54.20.png (5.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24194,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-08-31T19:54:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom.<br>\ndraw lines. Of course it's 'grab me' to drag an object. My goof. Thanks.<br>\ntab set. The label of the button below the tab set is difficult to change in the Inspector, no problems by code. Maybe it should be 'control' instead of 'button' in the label's text.<br>\n<br>\nThe tab set control has some clever programming. Adding a new control to a tab's group auto-hides/shows it, and the width of the tab set bar auto-expands/contracts horizontally as a group object is repositioned. The grouped control closest to the tab set auto-positions to the bottom of the tab set bar. The included first grouped button (the one with the label) can eventually be deleted, or it's label changed to a 'space' to hide the label. (buttons don't have a 'show name' property). You have to play around with it some to get an idea what a tab set can do. An interesting invention Tom.",
+   "id": 24238,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-09-03T17:31:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you.<br>\nI'm currently writing something else, based on the same idea. Hopefully will come to fruition by the weekend/early next week for the next version.<br>\nI'm making new modules based on existing controls and groups, which seems to work well.<br>\nThere are also a few interface improvements, UI fixes, and a few new commands I'm mulling over too.<br>\nThat is giving me some headaches currently, but will be worth it if I can get it working how I want.",
+   "id": 24240,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-09-03T18:33:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm also adding a tabAlign setting (rather than always being hard-set to left), and I'm also tweaking the previously-only-green underscore (bottom border) of the active tab so it can be set to any colour the user chooses:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11257\" class=\"postimage\" alt=\"Screenshot 2026-09-03 at 20.06.32.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-09-03 at 20.06.32.png (18.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24243,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-09-03T19:08:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24238#p24238\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 03, 2026 5:31 pm</span></cite>\ntab set. The label of the button below the tab set is difficult to change in the Inspector, no problems by code. Maybe it should be 'control' instead of 'button' in the label's text.\n</div></blockquote>\n\nThat's a good suggestion, have changed their label to \"controls\" instead of buttons (because you can put any control in the group, so makes more sense).<br>\nI've also hopefully made it easy to change the button below each tabset, as there was a focus bug.",
+   "id": 24244,
+   "notices": [],
+   "subject": "Re: Paste Line List, Tab Set, & Marquee",
+   "time": "2026-09-03T19:35:51+00:00"
+  }
+ ],
+ "title": "Paste Line List, Tab Set, & Marquee"
+}

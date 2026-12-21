@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1085,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In both <strong class=\"text-strong\">OXT Lite </strong>and the common legacy IDE the term:<br>\n<br>\n<span style=\"color:#FF8000\"><strong class=\"text-strong\">shiftKey()</strong></span> is very useful in this sort of script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on keyDown\n   if shiftKey() is down then \n      set the backGroundColor of this stack to red\n   else\n      set the backGroundColor of this stack to green\n      end if\n   end keyDown\n</code></pre></div>\n\nBUT the terms <span style=\"color:#FF8000\"><strong class=\"text-strong\">enterKey() </strong></span>and <span style=\"color:#FF8000\"><strong class=\"text-strong\">returnKey() </strong></span>do not exist, which makes it extremely awkward for a stack to detect if an end-user has either the <strong class=\"text-strong\">ENTER</strong> or the <strong class=\"text-strong\">RETURN </strong>key depressed.<br>\n<br>\nWould it be possible to implement <span style=\"color:#FF8000\"><strong class=\"text-strong\">enterKey() </strong></span>and <span style=\"color:#FF8000\"><strong class=\"text-strong\">returnKey() </strong></span> in <strong class=\"text-strong\">OXT</strong>?<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=39161\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=7&amp;t=39161</a><br>\n<br>\nThat would put LiveCode at a pip.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9106,
+   "notices": [],
+   "subject": "ENTER and RETURN",
+   "time": "2024-06-19T13:15:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The lack of these terms makes <strong class=\"text-strong\">xTalk</strong> look a bit inconsistent.<br>\n<br>\nPushing things a bit further . . .<br>\n<br>\nthere would seem to be a similar problem with <strong class=\"text-strong\">functionKey </strong>as one cannot do the same sort of thing as <span style=\"color:#FF8000\"><strong class=\"text-strong\">shiftKey()</strong></span>, <span style=\"color:#FF8000\"><strong class=\"text-strong\">altKey()</strong></span>, or<span style=\"color:#FF8000\"> <strong class=\"text-strong\">optionKey()</strong></span>, and that is further complicated by the number of '<strong class=\"text-strong\"><span style=\"color:#0040FF\">F</span></strong>' keys available on a user's keyboard.",
+   "id": 9107,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T13:47:27+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3835\" rel=\"nofollow ugc noopener\">test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(426 Bytes) Downloaded 145 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This should already exist in a slightly different form:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on enterkey\n   set the backGroundColor of this stack to red\nend enterkey\n\non returnkey\n   set the backGroundColor of this stack to green\nend returnkey</code></pre></div>",
+   "id": 9108,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T14:23:58+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3836\" rel=\"nofollow ugc noopener\">test 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.32 KiB) Downloaded 119 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You could also customise this further with alt, opt and function keys.<br>\nThe function key doesn't generate a message by itself - it's a modifier, but you can detect if it's down then customise further if you want:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on enterkey\n   set the backGroundColor of this stack to red\nend enterkey\n\non returnkey\n   set the backGroundColor of this stack to green\nend returnkey\n\non rawKeyDown theKey\n   if theKey is 65505 or theKey is 65506 then -- left or right shift\n      set the backGroundColor of this stack to yellow\n   end if\n   if theKey is 65513 or theKey is 65514 then -- left or right alt\n      set the backGroundColor of this stack to orange\n   end if\n   if theKey is among the items of \"65470,65471,65472,65473,65474,65475,65476,65477,65478,65479,65480,65481\" then\n      set the backGroundColor of this stack to purple\n       -- tFunctionKey theKey -- or you could customise this further\n   end if\n   \n   pass rawKeyDown\nend rawKeyDown\n\ncommand tFunctionKey theKey\n   put theKey\n   -- 65470  -- F1 key\n   -- 65471 -- F2 key\n   -- 65472 -- F3 key\n   -- 65473 -- F4 key\n   -- 65474 -- F5 key\n   -- 65475 -- F6 key\n   -- 65476 -- F7 key\n   -- 65477 -- F8 key\n   -- 65478 -- F9 key\n   -- 65479 -- F10 key\n   -- 65480 -- F11 key\n   -- 65481 -- F12 key\nend tFunctionKey</code></pre></div>",
+   "id": 9109,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T14:58:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have played around with keyDowns and keyUps for nigh on 20 years (c.f. My Devawriter Pro), but the RETURN and the ENTER keys . . .<br>\n<br>\non enterKey<br>\n<br>\nand<br>\n<br>\non returnKey<br>\n<br>\nare all very well and good, what is extremely difficult with both the RETURN and the ENTER key is best explained by this script involving shiftKey():<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on keyDown\nif shiftKey() is down then\n  --do something\n  else\n  --do something else\n  end if\n  end keyDown</code></pre></div>\n\nas returnKey() and enterKey() do not exist this sort of script is not really possible.",
+   "id": 9110,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T15:00:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You don't need the () at all because you aren't sending any arguments as functions to them.<br>\nYou can handle the enterkey and returnkey directly as in my example, or did I miss something?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyDown theKey\nif theKey is 65505 or theKey is 65506 then -- left or right shift\n      set the backGroundColor of this stack to yellow\n      put \"Shift is down\" into cd fld \"text\"\n   else\n      -- do something else\n      put \"Shift is not down\" into cd fld \"text\"\n end if\n   pass rawKeyDown\nend rawKeyDown\n   </code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3837\" rel=\"nofollow ugc noopener\">test 3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.69 KiB) Downloaded 144 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 9111,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T15:06:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Presumably you obtained 65505 and 65506 on Linux as LC/OXT will not deliver rawKeyCodes for ENTER or RETURN on MacOS.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9112,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T15:14:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "But of course  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nWhat happens if you put this in a card script?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyDown theKey\n   put theKey\n   pass rawKeyDown\nend rawKeyDown\n</code></pre></div>\n\nWhen you press the function keys then, do you get anything in the message box?<br>\n<br>\nAnyway, you can handle enter and return directly.",
+   "id": 9113,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T15:16:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Tested on MacOS and works (enter and return)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3838\" class=\"postimage\" alt=\"osx-test.png\"></dt>\n\t\t\t\t\t\t<dd>osx-test.png (96.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3839\" rel=\"nofollow ugc noopener\">test4.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(687 Bytes) Downloaded 134 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 9114,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T16:18:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Old Hat.<br>\n<br>\nNuffin for ENTER or RETURN.<br>\n<br>\nMacOS 12",
+   "id": 9115,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T16:36:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9115#p9115\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 19, 2024 4:36 pm</span></cite>\nOld Hat.<br>\nNuffin for ENTER or RETURN.<br>\nMacOS 12\n</div></blockquote>\n\nSlightly less old-hat (MacOS 10.15) - Works there too (enter, return, function keys)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3840\" class=\"postimage\" alt=\"less-old-hat.png\"></dt>\n\t\t\t\t\t\t<dd>less-old-hat.png (75.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWill test on MacOS (11+ something) when I get a chance tomorrow.",
+   "id": 9116,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T16:45:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yup: just fine for finding the rawKeyCodes for every button EXCEPT for the RETURN and ENTER keys.",
+   "id": 9117,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T18:13:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "How weird. Before I jump to conclusions that it's a MacOS incompatibility, - could you humor me and try plugging in a non-apple keyboard, just to see if that works? If it does, obviously that's not ideal - but I'm just trying to rule things out.<br>\n<br>\nI'm also using what I'd call a UK keyboard, rather than a US or european one - don't know if that makes any difference.<br>\nThis just perhaps raised another issue. I spent a good while looking on google and duckduckgo for what I'd call a 'normal uk' keyboard. Full size with number pad.<br>\nTheir idea of what a standard 'uk english layout' is, is decidedly strange. Anyway, this is what I'm using (had to resort to taking a picture of the keyboard in question) and what OXT / LCC detects all the keypresses on. (Tried on MacOS machines, &amp; Linux and works fine). The only thing I've not tried this on is Windows, which I may do in a moment. This keyboard layout is what I have on 5 computers here, (and over 146 in the school)... and it's what I'd consider 'standard'.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3842\" class=\"postimage\" alt=\"20240619_203201.jpg\"></dt>\n\t\t\t\t\t\t<dd>20240619_203201.jpg (717.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9118,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T19:26:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Jump to Conclusions as much as you like: it's at the very least a Mac 'incongruity' with other operating systems.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3844\" class=\"postimage\" alt=\"Screenshot 2024-06-19 at 22.39.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-06-19 at 22.39.28.png (1.12 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMind you: do you know any recent systems or machines that have a SHIFT LOCK?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3843\" class=\"postimage\" alt=\"sob.png\"></dt>\n\t\t\t\t\t\t<dd>sob.png (2.73 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9119,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T19:31:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm obviously lacking when it comes to my 'keyboard knowledge'  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nWe could probably have a thread just on keyboards. Thing is, surely return should be return wherever you type it?<br>\nAnyway, all I do know for sure is that I didn't like the Apple ones, so they have long since been either sold, gotten rid of, found new homes for, or have found uses as a dedicated crumb and dust collector elsewhere.<br>\n<br>\nThat doesn't help much though, as most Mac users I'd assume are using some type of Apple keyboard, so I'd wonder why this isn't detected. (If that is indeed the case). More testing required...",
+   "id": 9120,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T19:44:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9119#p9119\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 19, 2024 7:31 pm</span></cite>\nMind you: do you know any recent systems or machines that have a SHIFT LOCK?\n</div></blockquote>\nOnly one, a Lenovo keyboard I have at work. I think it came off a gaming PC - but yeah, that says 'shift-lock' instead of 'Caps Lock'. There's also one that says 'Hard-lock' too, which does the same thing. Think that was an HP one.<br>\n<br>\nActually, you jogged my memory back to the Acorn and BBC computers. They had a shift lock key too, but I'm drifting off topic. (is that where your profile pic came from?)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3845\" class=\"postimage\" alt=\"acorn-bbc.png\"></dt>\n\t\t\t\t\t\t<dd>acorn-bbc.png (296.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nGoing to go and try an experiment on Windows now with the same keyboard... then maybe find an Apple one somewhere and see if it <em class=\"text-italics\">doesn't</em> work on various Macs with OXT / LCC. Otherwise, it's potentially a MacOS system-version(jumping to conclusions)-thing...<br>\n<br>\nEdit: Over in Microsoft-land, works in Windows with this keyboard, (in OXT Lite and LCC):<br>\n(keys pressed were return, enter, then F1 to F12 keys).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3846\" class=\"postimage\" alt=\"win-test.png\"></dt>\n\t\t\t\t\t\t<dd>win-test.png (37.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nAnd just for the 'full set' of tests, here it is in Linux too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3847\" class=\"postimage\" alt=\"linux-too.png\"></dt>\n\t\t\t\t\t\t<dd>linux-too.png (30.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAt least the keycodes are consistent (I pressed Enter, then return on the mac test - oops, wrong way around). Anyway, the keycodes match up as I'd expect them to.<br>\n<br>\nSo, where does that leave me? - with more questions unfortunately.<br>\nI'll test on Sonoma (or Big Sur) or whatever I can lay my hands on regarding 'recent' MacOS. (I'll try with this keyboard and see if that works as a control test). If it does, then great... except not really as then it might mean it's an Apple keyboard issue.<br>\n<br>\nIf it doesn't work, then that leaves me with an OS issue possibly.<br>\n<br>\nEither that, or a third possibility - although unlikely(?) - that perhaps LCC was never built with Mac users using a Mac keyboard in mind? I think this is unlikely as you mentioned they were using iMacs (and supposedly Apple keyboards) in their offices during LCC development(?)<br>\n<br>\nOr a 4th possibility: Are you using some weird keyboard that perhaps OXT and LCC have taken an issue with? (Does your layout differ substantially from <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=9118#p9118\" class=\"postlink\" rel=\"nofollow ugc noopener\">the keyboard pic I posted further up this page</a>?) If you have a keyboard like mine, could you plug that in and test please.<br>\n<br>\nA 5th possibility: Is this specific to your Mac? Could you test on any others please.<br>\n<br>\nI'm just trying to rule out all possibilities, so as I say - please humor me. I think it'd be good to find out why it's not working. At the moment, I can't reproduce your error because it's just working like it should.",
+   "id": 9121,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-19T19:47:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The engine does send rawKey keycodes for Enter, Return, and a lot more on macOS, just the same as always regardless of platform. These numbers are embedded in the Engine itself. They are based on 1980s Unix key codes (we went over this 'over-there' not that long ago).<br>\nThe only ones that don't send a key and rawKey code all on their own are the special modifier keys like (command/control, meta/hyperkey, option/alt), as I proved in that other thread even the capsLock key has a key-code.<br>\n<br>\nCurrently in my defaultsScripts for 'card' objects I have an 'on rawKeyDown' handler with super-long case-switch that handles just about every non-modifier key I think. In my musical toy stacks I've packed these all into arrays for fast-as-possible key code matching.<br>\n<br>\nYou can check<strong class=\"text-strong\"> 'the keysDown' </strong>in any handler, which allows for keyboard chording, so you <em class=\"text-italics\">could</em> set up key combos like \"Control+Command+Option+Shift+O+X+T\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\n<br>\nSo that makes it easy to roll your own version as a function:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function isReturnKeyDown\n  if \"65293\" is among the items of the keysDown then\n      return true\n  else \n     return false \n   end if\nend isReturnKeyDown\n\nfunction isEnterKeyDown\n  if \"65421\" is among the items of the keysDown then\n      return true\n  else \n     return false \n   end if\nend isEnterKeyDown\n</code></pre></div>\n\nOf course using numbers instead of human understandable keyboard keyNames is very un-xTalk-ish, but the engine was first built in the early 1990s so that's the way it's been for over three decades (before Unicode even existed).",
+   "id": 9132,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T00:50:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, just tested on MacOS 12 Monterey - same keyboard.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3848\" class=\"postimage\" alt=\"macos-12-test.png\"></dt>\n\t\t\t\t\t\t<dd>macos-12-test.png (296.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat's as far MacOS-wise that I can test. All I can tell you is that the Returnkey and enterkey messages seem to be working as expected.",
+   "id": 9133,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T06:37:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9106#p9106\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 19, 2024 1:15 pm</span></cite>\nWould it be possible to implement <span style=\"color:#FF8000\"><strong class=\"text-strong\">enterKey() </strong></span>and <span style=\"color:#FF8000\"><strong class=\"text-strong\">returnKey() </strong></span> in <strong class=\"text-strong\">OXT</strong>?<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=39161\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=7&amp;t=39161</a><br>\n<br>\nThat would put LiveCode at a pip.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nThat thread exhibits a common pattern of that community: someone has a question, the question needs clarification to understand more precisely the intended use, one person asked for that clarification, everyone else just guesses and spawns pages of subthreads with adventurous speculation, and the OP hasn't returned to clarify the use case.<br>\n<br>\nIn this case the clarification may be especially useful, because the initial description rests on a desire to use the Enter key in a way that runs counter to half a century of ingrained user expectations. The non-obviousness of a ready solution emerges from that, where xTalk messaging conventions, and the OS APIs on which they're based, reflect that most common, ingrained usage pattern.<br>\n<br>\nWe can see that even game designers, whose interaction models tend to be among those who have good reason to deviate from established convention, use other keys for prolonged input messaging, and tend to follow the ordinary path of leaving the Enter key for use as an instant trigger.<br>\n<br>\nSo until we learn why that OP wants to use the Enter key for the specified unusual purpose, the importance of revising the behavior of that key remains equal to the number of times that request has appeared in any xTalk community since HyperCard premiered in 1987. Anecdotally, from having read an uncommonly large percentage of communications across those communities and having worked with the dev teams of half of them, that number is one.<br>\n<br>\nI hope expending resources on attempting to satisfy an undefined use case that AFAIK is unique in 35 years of xTalk for the purpose of putting anyone \"at a pip\" does not become an operational priority here. <br>\n<br>\nIn the other hand, if you have a specific need for something you're working on please share it.<br>\n<br>\nRe priorities:<br>\n<br>\nI recently spoke with a qualified developer about the possibility of addressing the need for recompilation for Apple's m-series processors. He passed, but AFAIK the need remains, yes? <br>\n<br>\nFor future discussions like that, which thread here offers the clearest description of the problem and remaining challenges?<br>\n<br>\nI agree with Paul's assessment that, given Apple's history with architectural change, at this point we likely have somewhere between 18 and 36 months before any Intel-dependent engine will no longer run on the one OS where xTalks have ever had a foothold.<br>\n<br>\nSo we have time, and the sooner that challenge is addressed the more confidence folks can have in investing in building GPL software on this platform.",
+   "id": 9144,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T16:17:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9144#p9144\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 4:17 pm</span></cite>\nI recently spoke with a qualified developer about the possibility of addressing the need for recompilation for Apple's m-series processors. He passed, but AFAIK the need remains, yes? <br>\n<br>\nFor future discussions like that, which thread here offers the clearest description of the problem and remaining challenges?<br>\n<br>\nI agree with Paul's assessment that, given Apple's history with architectural change, at this point we likely have somewhere between 18 and 36 months before any Intel-dependent engine will no longer run on the one OS where xTalks have ever had a foothold.<br>\n<br>\nSo we have time, and the sooner that challenge is addressed the more confidence folks can have in investing in building GPL software on this platform.\n</div></blockquote>\n\nHaving worked with keyDown/rawKeyDown plenty, trying for realtime input responsiveness (as mentioned like the way one would for using keyboard as game controller). I've had similar thoughts in regards to syntax inconsistency (another example: 'keysDown' message param will contain a character, but the key<strong class=\"text-strong\">s</strong>Down contains rawKey code numbers and not characters). There's definitely been times I've thought it would be good to have the ability check using something like optionKeyDown() or returnKeyDown(). Like recently when I was building that On-Screen-Keyboard widget which is setup in a way to respond to both 'keyChar /keyNames and rawKey numbers that match the engines/XLib's numbers, which includes a default script that matches message (characters or names for non-printable char) OR rawKeyNumbers. But again it isn't like it's a lot of work to roll your own function for that (use 'the key<strong class=\"text-strong\">s</strong>Down'), so I'd just do something like that and move on, never mentioning it in any forum anywhere.<br>\n<br>\nI don't think the amount of use-cases people asked about in the last 35 years is a good measure of whether or not some syntax merits discussion, there could for example have been people with a desire to do some keyboard input tracking and didn't find an easy, sensible way to do it (using key code-numbers isn't sensible in an xTalk way, IMO) and so gave up. My biggest hope for OXT is that it enables someone to implement some app concept that no one has ever thought of before or implements an idea that has little to no common use-case commercial value but fills someone's unfulfilled need or desire.<br>\n<br>\nApple/M-series:<br>\n<br>\nI figure Apple will be forced to support intel CPUs on the longer-side, more like 36 months rather than 12, and maybe longer with security patches. I'm at the point where I don't really care for Apple much anymore (which makes me a little sad, because I still prefer macOS over any other OS).<br>\n<br>\nYes, recompiling the  OXT Mac engine as an Apple M-series native binary is still something OXT needs.<br>\nI was thinking maybe this could be crowd-funded and outsourced. I was also considering renting a M-series Mac cloud-computer, but I don't have the time (or really a need) to try to do all of that for myself.",
+   "id": 9157,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T21:35:29+00:00"
+  }
+ ],
+ "title": "ENTER and RETURN"
+}

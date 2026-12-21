@@ -1,0 +1,47 @@
+{
+ "forum": 8,
+ "id": 2201,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "This is to alert users of a recently exposed problem/bug in the url library, present in all versions up to LC 10.x.x and so definitely in the Oxt engine (not sure if LC are aware of the problem yet!).<br>\n<br>\nThe problem is with the url POST using a multipart form. This call will now fail on servers which have implemented the latest security updates.<br>\n<br>\nThe source of the problem is that after the url library created the headers and part identifiers (which are OK) the actual post command inserts extra CR characters after each line - possibly for compatibility with the window's version of LC Server or something - before it sends the data to the server. Up until June 2026 this was OK because the apache server security validator which checks incoming data for malicious code ignored all line endings - but this created an opportunity for attacks. The June security now enforces the strict multipart form definition; which breaks our code: a \"Page Not Found\" error is returned before the form even reaches LCServer (or whatever code you are using to process the form).<br>\n<br>\nThe workaround is to use curl, being careful with quotes if sending from a Windows platform, with something like ....\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>      -- ... construct the form tForm using the current urlLibrary methods, but instead of send with post ...\n      put specialFolderPath(\"temporary\") &amp; \"/upload.bin\" into tTempFile\n      put tForm into url (\"binfile:\" &amp; tTempFile)\n\n      if the platform is \"Win32\" then\n         -- Windows curl.exe needs double quotes (\\\") for *all* arguments\n         put tTempFile into tWindowsTemp\n         replace \"/\" with \"\\\" in tWindowsTemp\n         put \"curl.exe -X POST %1 -H %2 --data-binary @%3 --silent --show-error\" into tCommand  \n         replace \"%1\" with quote &amp; \"https://&lt;your server url&gt;/myFormAction.lc\" &amp; quote in tCommand\n         replace \"%2\" with quote &amp; tHeaders &amp; quote in tCommand\n         replace \"%3\" with quote &amp; tWindowsTemp &amp; quote in tCommand\n      else\n         put \"curl -X POST %1 -H %2 --data-binary @%3 --silent --show-error\" into tCommand\n         replace \"%1\" with \"https://&lt;your server url&gt;/myFormAction.lc\" in tCommand\n         replace \"%2\" with quote &amp; tHeaders &amp; quote in tCommand\n         replace \"%3\" with tTempFile in tCommand\n      end if\n      \n      put shell(tCommand) into tResult\n      \n      -- Clean up the temporary file\n      if there is a file tTempFile then delete file tTempFile\n      set the httpHeaders to empty\n</code></pre></div>",
+   "id": 24897,
+   "notices": [],
+   "subject": "url problem",
+   "time": "2026-10-09T00:47:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24897#p24897\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 09, 2026 12:47 am</span></cite>\n(not sure if LC are aware of the problem yet!).\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11587\" class=\"postimage\" alt=\"tumbleweed.gif\"></dt>\n\t\t\t\t\t\t<dd>tumbleweed.gif (196.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24908,
+   "notices": [],
+   "subject": "Re: url problem",
+   "time": "2026-10-09T11:26:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Are we meant to care about what LC are or are not aware about?<br>\n<br>\nPerhaps they should listen to their customers.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 24910,
+   "notices": [],
+   "subject": "Re: url problem",
+   "time": "2026-10-09T11:31:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Yeah, I've had other problems with that URL library, which I believe in Community engine that's just a wrapper around cURL anyway. Trying to use it with files on GitHub was wonky, there was a test file on a remote site that produced a similar result as yours as well. The last few times I needed a script to retrieve a file from a web server I skipped libURL and used cURL, non-blocking, via the 'Open Process' instead.<br>\n<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1879\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtopic.php?t=1879</a>",
+   "id": 24926,
+   "notices": [],
+   "subject": "Re: url problem",
+   "time": "2026-10-09T18:06:11+00:00"
+  }
+ ],
+ "title": "url problem"
+}

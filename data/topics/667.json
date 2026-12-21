@@ -1,0 +1,207 @@
+{
+ "forum": 9,
+ "id": 667,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<img src=\"https://tsites.co.uk/otherstuff/bughunt.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nI'm bug hunting.<br>\nApart from the issue experienced by Richmond that seems to sporadically freeze his copy of OXT Lite (can anyone else reproduce this same error)<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5651#p5651\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtop ... 5651#p5651</a><br>\n<br>\nI'm also going through looking at historical bugs that I now hope are fixed.<br>\nSo, there will probably be a list appear here... here we go.",
+   "id": 5714,
+   "notices": [],
+   "subject": "Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-01-11T13:32:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If anyone can test this on MacOS Big Sur:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2236\" class=\"postimage\" alt=\"as-sheet.png\"></dt>\n\t\t\t\t\t\t<dd>as-sheet.png (58.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMake a new stack, a field (called \"field1\" in this example), and put some text inside.<br>\nThen, in the message box, try:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer cd fld \"field1\" as sheet</code></pre></div>\nYou should indeed get the alert displayed as a sheet, attached to the top of the Window on MacOS.<br>\n<br>\nOn Big Sur, this might not work. Can someone confirm?<br>\n<br>\n<strong class=\"text-strong\"><em class=\"text-italics\">EDIT: Confirmed working in Sonoma by Richmond 2/2/24</em></strong>",
+   "id": 5715,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-01-11T13:32:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Bug with pasting this into a field:<br>\n<br>\nIf you copy this text:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&gt;&gt;&gt; ⁨⁩⁩ &lt;&lt;&lt;</code></pre></div>\n...and paste into a field on a new card, the IDE will unexpectedly quit",
+   "id": 5716,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-01-11T13:49:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Community widgets (non com.livecode ones)<br>\nAny widgets not developed by Livecode may struggle to load in revidelibrary.8.livecodescript, because of this line:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2237\" class=\"postimage\" alt=\"revIDE.png\"></dt>\n\t\t\t\t\t\t<dd>revIDE.png (48.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nCan simply be commented out to allow widgets to load that don't include com.livecode in their name.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Fixed in v1.0 of OXT Lite</span></strong>",
+   "id": 5717,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-01-11T14:09:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "[cleaned up a few spurious posts, my earlier one included]",
+   "id": 5747,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-01-12T15:42:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=5717#p5717\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 11, 2024 2:09 pm</span></cite>\nCommunity widgets (non com.livecode ones)<br>\nAny widgets not developed by Livecode may struggle to load in revidelibrary.8.livecodescript, because of this line:<br>\nrevIDE.png<br>\nCan simply be commented out to allow widgets to load that don't include com.livecode in their name.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Fixed in v1.0 of OXT Lite</span></strong>\n</div></blockquote>\nI may have patched that at some point? Or I may have left it since most of the modules use that identifier (and it helps me see, what's what and by whom)? I'll have to check. I've searched all of the IDE for instances of the 'livecode' many times, I still find a stray one lurking in a custom property or something like that now and again. But I'm not aware of ever having a problem loading widget or library modules with org.openxtalk.* or community.* What problems have you seen?<br>\n<br>\nEDIT: I didn't patch that in my IDE files, I did now, but just added to what's there:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   if not pObjectTypeID begins with \"com.livecode\" or not pObjectTypeID begins with \"org.openxtalk\" then return __revIDEError(\"No such object type ID: \" &amp;&amp; pTarget)\n</code></pre></div>\nI really dislike how non-natural-language many of these scripts reads, but that's the hand we've been dealt.<br>\n<br>\nAnyway, with that edit should enable having mix identifiers, the old com.livecode.. classic 'classic' controls AND new org.openxtalk 'classic' controls. For example we could have a 'classic' control called 'org.openxtalk.classic.GrayFillButton'. I had already added one like that, but I just named it 'com.livecode.interface.classic.FilledButton' (it was mostly an experiment in adding a 'classic' control).<br>\n<br>\nSo revIDECreateObject looks like it mostly applies to classic controls and datagrids, but if we were to add our own 'classic' controls then we might need some edits there. there is some bits about the mapkit widget only being available in macOS 10.9+ towards the end of that handler, we could take that out since that mapkit widget was one of their commercial edition things (although It might not be too difficult to build our own mapkit widget).",
+   "id": 6597,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T05:15:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It sounds like you want to go for the eventual full renaming of the IDE reverse dns identifiers through out. Personally it seems like a lot of work, and I was only considering doing that if we made significant changes to one of those.<br>\n<br>\nBUT if we <em class=\"text-italics\">are</em> going there at all, we would need to make some more changes like the one you mentioned.<br>\n<br>\nHere's another edit I just now made towards that end...<br>\nrevcommonlibrary.livecodescript @ line 462:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function revStackNameIsIDEStack pStackName\n   if there is a stack pStackName and the _ideoverride of stack pStackName then\n      return true\n   else if pStackName is among the items of \"message box,answer dialog,ask dialog,home\" then\n      return true\n   else if pStackName begins with \"com.livecode.\" or pStackName begins with \"org.openxtalk.\" then\n      return true\n   else if pStackName is among the lines of revInternal__ListLoadedLibraries() then\n      return true\n   else if pStackName begins with \"oxt\" then\n      return true\n   else\n      return pStackName begins with \"rev\"\n   end if\nend revStackNameIsIDEStack\n</code></pre></div>",
+   "id": 6599,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T06:36:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Only in as much as one of the original goals I think we had set ourselves, were to remove all the livecode branding from the IDE. While this has largely been done, you just have to look at the filenames and the internal stack names to see that it was once a livecode product. <br>\n<br>\nI'm aware that's a large task though as you rightly say, but I think if we are serious at making a go of this, it probably needs to happen at some point. <br>\n<br>\nIt may well initially break a few things as well, but I think it's still worth doing?",
+   "id": 6602,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T14:23:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, just as any Livecode files don't have a .mc suffix, nor should OXT ones have .rev, .livecode, or .lcb on their ends.",
+   "id": 6603,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T14:49:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6603#p6603\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 10, 2024 2:49 pm</span></cite>\nWell, just as any Livecode files don't have a .mc suffix, nor should OXT ones have .rev, .livecode, or .lcb on their ends.\n</div></blockquote>\nLC can recognize and open .mc .rev .livecode  .livecodescript, OXT already recognizes those and a few more.<br>\nI think it should still be able to recognize the former file extensions, but use our filename extensions when moving forward.<br>\n<br>\n.lcb should probably have a corresponding .xb or .eb or .exb (EXtension Builder) too. .lc (for the php-like 'server' engine) should probably get a corresponding .xts (?)<br>\n<br>\nI wasn't going to worry about any things not visible within the IDE like those filenames. After all, this <em class=\"text-italics\">WAS</em> once a LiveCode/Community sponsored project (If it was our project from inception we would've made different choices). I don't see any point in pretending it wasn't, we just need to differntiate from their commercial product. Debranding, removing references their commercial externals and extensions, adding our own things like darkMode, playSentence support, etc. I think is enough. I've been using our own identifiers for anything newly added.",
+   "id": 6604,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T17:20:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If we changed identifiers on built-in Extension Builder modules, EVERY extension would have to be recompiled with Extension Builder stack, because that's how it finds any dependent Extension modules (with the 'use' keyword). That alone is a lot. And would break compatibility with any existing extensions out in the wild (although I think there still isn't that many of those).",
+   "id": 6605,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-10T17:29:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I wanted to mention this bug that has long been present (including in LC):<br>\nUsing any of the IDE's image transforms (rotate, flip) on an Image Control that has animated GIF data, destroys all of the other frames of animation that were not currently visible. IIRC I've seen this bug-reported elsewhere, and the answer was something like 'these are just convenience image functions that only work in dev mode in the IDE' (so you don't need an image editor app I guess), but I think that's garbage. At the very least the IDE scripts could warn the user, that if they're trying to rotate or flip an animated GIF they're going to wreck their animated GIF if they do it in the IDE.<br>\nTo check animated I guess that would be any image that has a frameCount property &gt; 1",
+   "id": 6952,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-02-28T02:47:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6952#p6952\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 28, 2024 2:47 am</span></cite>\nI wanted to mention this bug that has long been present (including in LC):<br>\nUsing any of the IDE's image transforms (rotate, flip) on an Image Control that has animated GIF data, destroys all of the other frames of animation that were not currently visible. IIRC I've seen this bug-reported elsewhere, [...] At the very least the IDE scripts could warn the user, that if they're trying to rotate or flip an animated GIF they're going to wreck their animated GIF if they do it in the IDE.<br>\nTo check animated I guess that would be any image that has a frameCount property &gt; 1\n</div></blockquote>\n\nThanks for reporting this Paul. I've only just stumbled on it.<br>\nI've tested this and perhaps my solution is a bit of a harsh approach, I don't know.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3174\" class=\"postimage\" alt=\"disabled-flip-for-gif.png\"></dt>\n\t\t\t\t\t\t<dd>disabled-flip-for-gif.png (244.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIf you have a gif image selected, then upon trying to select the 'flip' or 'rotate' options, they are now disabled.<br>\nThis does stop someone wrecking their gif. Ideally, I'd like it to be able to flip / rotate the gif and keep the animation frames, rather than wrecking it though.",
+   "id": 7849,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T09:59:04+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3176\" rel=\"nofollow ugc noopener\">ezgif-1-26dd8d293e-gif-im.zip</a></dt>\n\t\t\t<dd><em>Split frames</em></dd>\t\t\t<dd>(225.78 KiB) Downloaded 471 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Presumably your use-case refers to <span style=\"color:#FF0000\"><strong class=\"text-strong\">animated</strong></span> GIF images, as for <strong class=\"text-strong\"><span style=\"color:#008000\">static</span></strong> GIF images all one really needs to do is this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import snapshot from img \"myGIFimage.gif\"\nset the name of the last img to \"xyz\"\nflip img \"xyz\" horizontal\n</code></pre></div>\n\nHaving fallen foul of \"flipping\" animated GIF images I have found the only really adequate (and tedious) way of dealing with them IFF you want to retain a flipped animated GIF is to open them up in GIMP, flip each frame, and then reassemble as a new GIF.<br>\n<br>\nFrankly this has seemed like more trouble than it is worth; so tend to export GIF frames as PNG images which I can then use as backGroundPatterns for graphic rectangles . . .<br>\n<br>\n(<a href=\"https://ezgif.com/split\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ezgif.com/split</a>)<br>\n<br>\n(or: <a href=\"https://onlinegiftools.com/flip-gif\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://onlinegiftools.com/flip-gif</a>)<br>\n<br>\n. . . AND, Yes, I know the repeatedly rehearsed objections to my method (heavy stacks, slower stacks), but as I no longer try to make animations for my BBC Master Compact (96 KB RAM), that doesn't not faze me much.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nAn animated GIF that weighed in at 209 KB, split by that online service I referred to above delivered the constituent frames as static GIF images at a collective weight of 228 KB: frankly not worth losing any sleep over that size increase, and, ultimately a lot easier to manipulate than fram-rates and so forth in animated GIF images.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3175\" class=\"postimage\" alt=\"icegif-380.gif\"></dt>\n\t\t\t\t\t\t<dd>icegif-380.gif (203.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 7850,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T10:30:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7850#p7850\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Apr 07, 2024 10:30 am</span></cite>\n. . . AND, Yes, I know the repeatedly rehearsed objections to my method (heavy stacks, slower stacks), but as I no longer try to make animations for my BBC Master Compact (96 KB RAM), that doesn't not faze me much.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nI think the only objections is that someone is going to open one of these stacks and think \"Is that what OXT/OXT Lite is like - it's slow/sluggish (makes my fans on the computer come on). It can't be very efficient\".<br>\n<br>\nAnd when looking for a potential IDE and coding environment, something that seems sluggish and slow is a huge negative point in anyone's book.<br>\n<br>\nWhy not aim for efficiency in stacks where at all possible? Especially if those stacks are supposed to be showcasing what OXT is capable of.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7850#p7850\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Apr 07, 2024 10:30 am</span></cite>\nAn animated GIF that weighed in at 209 KB, split by that online service I referred to above delivered the constituent frames as static GIF images at a collective weight of 228 KB: frankly not worth losing any sleep over that size increase, and, ultimately a lot easier to manipulate than fram-rates and so forth in animated GIF images.<br>\n-<br>\nicegif-380.gif\n</div></blockquote>\n\nI'm not sure what those online services are embedding in their gifs, but they always come out huge compared to the same thing saved locally by an image-handling program you might have installed on your computer.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3179\" class=\"postimage\" alt=\"icegif-380-resaved.gif\"></dt>\n\t\t\t\t\t\t<dd>icegif-380-resaved.gif (157.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 7869,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T17:46:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>an image-handling program you might have installed on your computer</div></blockquote>\n\nOh, I am quite sure you are correct: just was running back and forth between some cooking in the kitchen (downstairs) that needed attention every 10 minutes, a critical-thinking diagram for my wife's lectures at the Uni' tomorrow: she's a bloody good lecturer and thinker, but not all that good with making 'funny' diagrams on computers: especially using OXT Lite.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3181\" class=\"postimage\" alt=\"diagram.png\"></dt>\n\t\t\t\t\t\t<dd>diagram.png (294.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe ONLY problem was that 7-pointed thing: I had to import an externally resourced SVG image.<br>\n<br>\nSo really CBA when it came to faffing around with GIMP.",
+   "id": 7874,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T18:25:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Funny thing is, you could have done all that within oxt by setting the number of polygon sides.",
+   "id": 7877,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T18:40:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I did that whole thing in OXT except for the 7-pointed thingy.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nVery easy indeed.",
+   "id": 7879,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T18:46:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I could've sworn you could do a 7 pointed star in OXT. Must have been my imagination...<br>\nI mean, you can make it in inkscape and bring it in as an SVG...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3182\" class=\"postimage\" alt=\"star.png\"></dt>\n\t\t\t\t\t\t<dd>star.png (8.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3183\" rel=\"nofollow ugc noopener\">star.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(631 Bytes) Downloaded 462 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nSo then of course, I'm wondering about a popup menu on the tools palette to show a variety of shapes, such as stars and such. Perhaps an assortment that you can pick from a popup menu, and just drag into the stack.",
+   "id": 7882,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T22:01:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, leading on from that - I also discovered another weird thing that needs fixing.<br>\nOval graphic, with a 10px border. Nothing out of the ordinary...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3184\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (57.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever, then I rotate that graphic 90 degrees counterclockwise...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3185\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (73.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt converts the oval graphic to points, so now they are angular and no longer a circle: (side-by-side for comparison)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3186\" class=\"postimage\" alt=\"c.png\"></dt>\n\t\t\t\t\t\t<dd>c.png (131.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhy does that matter - and why would I want to rotate a circle?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3187\" class=\"postimage\" alt=\"d.png\"></dt>\n\t\t\t\t\t\t<dd>d.png (64.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nBecause you can set an arc and simulate a circular progress bar, but it's always facing the wrong way - so I thought I could simply rotate it, and then found this bug.",
+   "id": 7883,
+   "notices": [],
+   "subject": "Re: Hunting for bugs in OXT 0.98 and above",
+   "time": "2024-04-07T22:12:58+00:00"
+  }
+ ],
+ "title": "Hunting for bugs in OXT 0.98 and above"
+}

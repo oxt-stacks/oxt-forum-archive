@@ -1,0 +1,97 @@
+{
+ "forum": 21,
+ "id": 1683,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "About segments of text<br>\nCan we find a way to define a segment other than with quotes?<br>\n<br>\nAs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"One\" &amp;&amp; \"Two\" &amp;&amp; \"Three and Four\" into myString\nput segment 3 of myString -- would output \"Three and Four\"</code></pre></div>\n\nThanks",
+   "id": 18035,
+   "notices": [],
+   "subject": "About segments of text",
+   "time": "2025-12-09T07:19:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "chunk?",
+   "id": 18036,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T07:50:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "I would like to be able to assign style, color, size, etc. properties to a portion of text (segment for example). But maybe that's just an illusion... <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> For example:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textcolor of segment N of fld F to \"blue\" -- which would colorize the whole chunk(segment N)</code></pre></div>",
+   "id": 18037,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T08:25:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Why this example don't work?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\nput \"This is a simple example.\"   into fld \"champ\"\n   set the textcolor of char 9 to 17 of fld \"champ\" to \"blue\"\n   local nChars\n   put the number of chars of fld \"champ\" into nChars\n   put empty into fld \"output\"\n   repeat with C = 1 to nChars\n      if the textcolor of char C of fld \"champ\"  is \"blue\" then put char C of fld \"champ\" after fld \"output\"\n   end repeat\nend mouseup</code></pre></div>\nThis script return nothing but when I code <strong class=\"text-strong\">is not</strong> \"blue\", then it returns the entire text!!! The textstyle gets lost along the way..",
+   "id": 18038,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T09:09:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, just looking into this now.<br>\nI had implemented 'segments' - as in you can 'get' a segment of [something].<br>\nI was going by what was in the dictionary, so emphasis mine here:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8539\" class=\"postimage\" alt=\"dict.png\"></dt>\n\t\t\t\t\t\t<dd>dict.png (84.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\"enclosed by double quotes\"<br>\n<br>\nIf it's not got double quotes, then it doesn't understand what part of the string should be treated as each segment chunk. How would it differentiate different chunks otherwise?<br>\n<br>\nFor example, if I had:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"this is\" &amp;&amp; \"a\" &amp;&amp; \"test\" into myVar\nput segment 2 of myVar -- it would output \"is\". </code></pre></div>\n\nEach one of those is a segment, as far as that string is concerned, because it's all combined together as a single variable.<br>\n<br>\nThis is what LCC/OXT does too.<br>\n<br>\nYou can get it to identify segment chunks by using the double quotes.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put quote &amp; \"first segment\" &amp; quote &amp;&amp; quote &amp; \"and\" &amp; quote &amp;&amp; quote &amp; \"third segment\" &amp; quote into tText\n   put segment 3 of tText -- Output: \"third segment\"\nend mousedown</code></pre></div>\n\nIn webtalk, it's actually a bit more forgiving - you can ALSO do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put \"\"first segment\"\" &amp;&amp; \"\"and\"\" &amp;&amp; \"\"third segment\"\" &amp; quote into tText\n   put segment 3 of tText -- Output: \"third segment\"\nend mousedown</code></pre></div>\n\nSo, quickly put this together in webtalk:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8542\" class=\"postimage\" alt=\"Screenshot at 2025-12-09 11-17-30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2025-12-09 11-17-30.png (4.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nScript of the \"test\" button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   -- reset everything\n   set the htmltext of field \"champ\" to false\n   clear message box\n   put \"This is a simple example.\" into fld \"champ\"\n   --\n   set the textcolor of char 9 to 17 of fld \"champ\" to \"cyan\"\n   local nChars\n   put the number of chars of fld \"champ\" into nChars\n   put empty into fld \"output\"\n   repeat with C = 1 to nChars\n      put the textcolor of char C of fld \"champ\" -- output our list of colours for each character\n      -- if the textcolor of char C of fld \"champ\" is \"blue\" then put char C of fld \"champ\" after fld \"output\" -- commented out for the moment\n   end repeat\nend mouseup</code></pre></div>\n\nSo as you might imagine, this dumps a slew of RGB colour references (each character) so we can debug that the textcolor of char C of fld \"champ\" is being returned correctly:<br>\n\n<blockquote class=\"uncited\"><div>255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n<strong class=\"text-strong\">0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255<br>\n0,255,255</strong><br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255<br>\n255,255,255</div></blockquote>\n\nemphasis mine, we can see where the cyan characters fall in this output.",
+   "id": 18040,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T11:16:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So looking at your original script, I think the issue is within the repeat loop.<br>\nSpecifically the \"if\" check. As you surrounded the colour name with \" (quotes), it might be thinking that it's a quoted string (that you actually mean the word blue, not the colour blue).<br>\n<br>\nI modified this to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   -- reset everything\n   set the htmltext of field \"champ\" to false\n   clear message box\n   put \"This is a simple example.\" into fld \"champ\"\n   --\n   set the textcolor of char 9 to 17 of fld \"champ\" to \"cyan\"\n   local nChars\n   put the number of chars of fld \"champ\" into nChars\n   put empty into fld \"output\"\n   repeat with C = 1 to nChars\n      if the textcolor of char C of fld \"champ\" is \"0,255,255\" then put char C of fld \"champ\" after fld \"output\" -- commented out for the moment\n   end repeat\nend mouseup</code></pre></div>\n\nSo I'm instead checking for a specific colour lookup reference (0,255,255 in this case).<br>\n<br>\nAs expected, that puts this into the \"output\" field:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8543\" class=\"postimage\" alt=\"Screenshot at 2025-12-09 11-27-54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2025-12-09 11-27-54.png (6.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18042,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T11:28:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thank you Tom for this brilliant demonstration.",
+   "id": 18049,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T12:17:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "A crazy idea <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> :<br>\nPlace the unicode character 65532 between two words to form a segment made up of the two words.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"This\" &amp;&amp; \"is\" &amp;&amp; \"a\" &amp;&amp; \"simple\" &amp; numtoCodePoint(65532) &amp; \"example.\" into tText\nput segment 4 of tText -- output \"simple example.\"</code></pre></div>",
+   "id": 18096,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-09T21:47:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like that idea, however under Windows, seems that it doesn't understand that unicode character (or can't show it properly).<br>\nWebtalk does identify the chunk correctly, so that's cool.<br>\nBut <strong class=\"text-strong\">uni</strong>code.... isn't <strong class=\"text-strong\">uni</strong>versally the same.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8566\" class=\"postimage\" alt=\"hmm.png\"></dt>\n\t\t\t\t\t\t<dd>hmm.png (3.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18110,
+   "notices": [],
+   "subject": "Re: About segments of text",
+   "time": "2025-12-10T10:18:19+00:00"
+  }
+ ],
+ "title": "About segments of text"
+}

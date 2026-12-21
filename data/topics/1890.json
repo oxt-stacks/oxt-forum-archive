@@ -1,0 +1,37 @@
+{
+ "forum": 21,
+ "id": 1890,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9558\" rel=\"nofollow ugc noopener\">numberer.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(5.15 KiB) Downloaded 24 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My main use of xTalk is NOT, oddly enough, writing funky programs for digitising dead languages, but making programs for \"Content delivery and reinforcement\" for my EFL school (that's a fancy way of saying, 'get the kiddos off my back for 20 minutes so I can make myself a cup of tea'  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  ), and those are generally multi-card stacks that feature, among all the other gubbins, card numbers.<br>\n<br>\nTo make image numbers I depend on 3 aspects of xTalk:<br>\n<br>\n1. <span style=\"color:#008000\"><span><strong class=\"text-strong\">group</strong></span></span><br>\n<br>\n2. <span style=\"color:#008000\"><span><strong class=\"text-strong\">set the name</strong></span></span><br>\n<br>\n3. <span style=\"color:#008000\"><span><strong class=\"text-strong\">import screensnap</strong></span></span><br>\n<br>\nHere's my latest OXT Lite stack to do this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9557\" class=\"postimage\" alt=\"SS 2026-03-03 at 19.50.31.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-03 at 19.50.31.png (198.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put 1 into CYCLE\n   repeat until CYCLE &gt; 30\n      put CYCLE into fld \"ff\"\n      import snapshot from group \"gg\"\n      set the name of the last image to (\"b\" &amp; CYCLE)\n      set the top of the last image to 200\n      set the left of the last image to ((CYCLE * 60) - 50 )\n      add 1 to CYCLE\n   end repeat\nend mouseup\n</code></pre></div>\n\nObviously if I am going to \"move on\" to WebTalk  (more theoretical than probable) I should like to have that capabilty inwith WebTalk.",
+   "id": 20441,
+   "notices": [],
+   "subject": "3 things I'd like right now.",
+   "time": "2026-03-03T18:10:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20441#p20441\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 03, 2026 6:10 pm</span></cite>\nTo make image numbers I depend on 3 aspects of xTalk:<br>\n1. group<br>\n2. set the name<br>\n3. import screensnap\n</div></blockquote>\n\nWe kind of have all of this already.<br>\nOkay, I've not implemented \"import screensnap\" (or import snapshot), because I have my own version.<br>\n<br>\nPlease <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/richmond-btns.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">see this demo I just put together</a>.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9559\" class=\"postimage\" alt=\"Screenshot 2026-03-03 at 18.45.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-03 at 18.45.55.png (72.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20442,
+   "notices": [],
+   "subject": "Re: 3 things I'd like right now.",
+   "time": "2026-03-03T18:44:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just been testing this.<br>\nI spotted an issue. Because everything in Webtalk is non-blocking by default, we actually have to wait for each export to complete before we can move onto the next export. (I have to introduce an artificial wait).<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/richmond-btns2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I've created a second version</a>, and commented throughout so you can follow my logic.<br>\n<br>\n(this is animated, as if you were dealing out playing cards) - the reason is just while we wait for the browser to export and import each image (javascript isn't as quick as C+ when it comes to this).<br>\n<br>\nThen, just because I was bored, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/richmond-btns3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I made a version that stacks 30 of the tiles into 3 layers of 10 each</a>. This version also puts the tiles into a group when they are created.",
+   "id": 20444,
+   "notices": [],
+   "subject": "Re: 3 things I'd like right now.",
+   "time": "2026-03-03T19:07:39+00:00"
+  }
+ ],
+ "title": "3 things I'd like right now."
+}

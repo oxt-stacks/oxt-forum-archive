@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1982,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nA few things you might consider (came up while putting together a \"segmentedButton\" custom control to use as a test case for an extension...)<br>\n<br>\n1. disabled objects in webtalk capture mouse clicks<br>\n      they don't in OxT (and I don't think they do in html pages - or is that transparent objects?). I'm thinking of labels for example: I needed a name label on top of a graphic, but wanted the graphic to get the mouse events (at least clicks, mouse enter..). I can set the script of the label to pass on the message but that is extra coding which should not be necessary. A \"passthrough\" (or \"ignore clicks\") property would be an alternative (probably better, rather than overloading \"disabled\" or \"transparent\" which are about the appearance of the object)<br>\n<br>\n2. speaking of labels, should they not by default be<br>\n       transparent<br>\n       locktext<br>\n       disabled (cannot even set the disabled for field objects which is odd???) (or better passthrough)<br>\nthey don't usually (by default) respond to user events<br>\n<br>\n3. objects don't get a \"resize\" event notification<br>\ndon't see an easy work-around for that. Case: my custom control consists of a number of components - resize something (preferably the containing group, but that is not an object -yet? - so currently a transparent button covering the whole shebang) should cascade to resize all components<br>\n<br>\n4. Do you envisage groups becoming first-class objects at some point<br>\n     with scripts, in the message path after the contained objects and before the containing group/card<br>\n     with properties",
+   "id": 21635,
+   "notices": [],
+   "subject": "transparent objects, resize, labels, groups",
+   "time": "2026-04-27T03:49:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "forgot one - [the Spanish Inquisition exits left and reenters unexpectedly...]<br>\n<br>\n5. the target [as a global like me and this in a handler] is not implemented.<br>\n    useful when messages get passes pop the message path and via send",
+   "id": 21636,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T03:59:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "\"passes pop???\" the Inquisition have been drinking ...<br>\n<br>\npassed up",
+   "id": 21637,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T04:01:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A lot to work through here, (but I asked for it!)<br>\nI haven't changed anything yet, but as far as I'm aware (and can remember back when I set these up), the only mouseevents that should fire when a button is disabled is the mousewithin and mouseleave<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/mouse-events-tester.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo here</a>)",
+   "id": 21639,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T07:50:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not entirely sure what you mean by labels (sorry if I'm being dense). I did implement <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/balloon-help.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">balloon help tooltips</a> a while ago. Would that suffice, or is this not what you mean?",
+   "id": 21642,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T08:27:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21635#p21635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 3:49 am</span></cite>\n(cannot even set the disabled for field objects which is odd???) (or better passthrough)\n</div></blockquote>\nI've not implemented that yet. I've only implemented lockText for fields so far. Right now though, I'm in the process of supporting camelCase properties for the inspector, which means that all hell is breaking loose with it and it's in a state of flux.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21635#p21635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 3:49 am</span></cite>\nthey don't usually (by default) respond to user events\n</div></blockquote>\n\nFields currently support mouseDown, mouseUp, mouseStillDown, mouseUpOutside, mouseEnter, mouseLeave, mouseWithin, scroll, scrollbarDrag",
+   "id": 21643,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T09:01:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21635#p21635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 3:49 am</span></cite>\n objects don't get a \"resize\" event notification\n</div></blockquote>\n\nThey should do, try this in button/field scripts:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on resizeControl\n   put \"resizing:\" &amp;&amp; the name of me\nend resizeControl</code></pre></div>\n\nHowever the resizeControl event I've currently set to only fire when the control is released.<br>\nIt doesn't fire continuously -- could get a bit laggy.<br>\nHowevever, there are times where you'd probably want it to send this message continuously. I propose firing it at the start of the resize (once) and then again when the mouse is released.<br>\nThat way, the user can set up a recurring loop in script if they wanted to. I might experiment with this and see just how laggy it gets. It depends on the object being resized too.",
+   "id": 21644,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T09:32:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21635#p21635\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 3:49 am</span></cite>\n4. Do you envisage groups becoming first-class objects at some point<br>\n     with scripts, in the message path after the contained objects and before the containing group/card<br>\n     with properties\n</div></blockquote>\n\nyes and no. You can already use commands like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the left of group \"myGroup\" to 200</code></pre></div>\nor\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>move group \"myGroup\" to 300,400</code></pre></div>\n\nBut, I've intentionally left them as a meta-property at the moment (don't really exist, only in a nebulous kind of way).<br>\n<br>\nI was thinking about this, but then you get into the annoying thing that LCC had where you had to toggle the edit tool to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the selectGroupedControls to true -- or false</code></pre></div>\nWhich doesn't sound like a huge hardship, but then you need an extra button on the toolbar or some way of toggling between that mode when the edit tool is chosen. (perhaps shift-clicking the edit tool which changes the icon on the tools palette?) -- it's getting away from my keep-it-simple approach which I'm trying to stick to, but I get what you are saying.",
+   "id": 21645,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T09:48:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re groups : yes the GUI editor for groups is painful in OxT and I would go there if I were you; but having them as objects, so having scripts in the message path is *really* useful, providing default handlers for all the objects they contain. <br>\n<br>\nRe disabled: label fields really should be not receive events by default, they get in the way and complicate codingl.  But I think they wanted to have a \"ignore mouse events\" property for labels, but couldn't use the not \"opaque\" = transparent property because of course the label would normally be visible; in html, *and* webtalk I note , transparent objects do not get mouse events so they get passed through to the object below. So they decided to use the \"disabled\" property - which means something different for buttons (=greyed out appearance, no mouse events, no keyboard focus). Blending level also affects whether mouse events are passed through (less than 95% as I recall), also confusing matters.  <br>\n<br>\nSeems to me there really should be 3 different properties: disabled, transparent, passthrough. OxT overloads disabled, html overloads transparent<br>\n   --- it is useful to have transparent objects which DO receive events, and also ones which DONT<br>\n <br>\nBTW there is bug with labels, presumably for fields in general: I set the locktext to true. But if the stack is saved, then reloaded, the recreated label fields have lockText false. Very annoying.<br>\n<br>\nI am also having problems with the send command. If I have a handler which takes a parameter<br>\non myHandler pParameter<br>\nI can't get either<br>\nsend \"myHandler 123\" to myObject<br>\nOR<br>\nsend \"myHandler(123)\" to myObject<br>\nto work.<br>\n<br>\nOh and thanks for <br>\nresizeControl<br>\n(I couldn't see any reference to resize in the doc) Not too fussed that it is not realtime but I do note<br>\nit doesn't pass the old and new size of the control.",
+   "id": 21646,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T12:18:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Sorry one more thing (the Spanish Inquisition again)<br>\n<br>\nCan I delete a custom property of an object?<br>\nset the bar of btn \"foo\" to 17<br>\ndelete the bar of btn \"foo\" <br>\n? that doesn't work but is there a way to do this ???",
+   "id": 21647,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T12:26:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21646#p21646\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 12:18 pm</span></cite>\nBTW there is bug with labels, presumably for fields in general: I set the locktext to true. But if the stack is saved, then reloaded, the recreated label fields have lockText false. Very annoying.\n</div></blockquote>\nYes, as mentioned above -- I'm currently pulling the inspector about, so it's going to be a bit unstable while I do that.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21646#p21646\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 12:18 pm</span></cite>\nI am also having problems with the send command. If I have a handler which takes a parameter<br>\non myHandler pParameter<br>\nI can't get either<br>\nsend \"myHandler 123\" to myObject<br>\nOR<br>\nsend \"myHandler(123)\" to myObject<br>\nto work.\n</div></blockquote>\nTry:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   send myHandler(\"123\") to button \"continuous\"\nend mousedown</code></pre></div>\n\nAnd in the button called \"continuous\":<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on myHandler pParameter\n   put \"received:\" &amp;&amp; pParameter\nend myHandler</code></pre></div>",
+   "id": 21648,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T12:31:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21647#p21647\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 27, 2026 12:26 pm</span></cite>\nCan I delete a custom property of an object?<br>\nset the bar of btn \"foo\" to 17<br>\ndelete the bar of btn \"foo\" <br>\n? that doesn't work but is there a way to do this ???\n</div></blockquote>\n\nYes, you can:<br>\n<br>\nsetting a nonsense custom property:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the myBlah of button \"New button 3\" to \"Something\"</code></pre></div>\n\nClearing that property:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>clear property \"myBlah\" of button \"New button 3\"</code></pre></div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=124\" class=\"postlink\" rel=\"nofollow ugc noopener\">page 124 of the documentation</a>.",
+   "id": 21649,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T12:35:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Unlike OXT or LCC, transparent objects (even if 100% transparent) in webtalk DO intercept clicks. They would block/cover whatever is underneath them. You can dynamically change their layer to suit though.<br>\nThere's no ambiguity: if it's there, it will intercept a click. If it's in front of something, it will intercept a click. You can pass the mouseup/mousedown via script to anything underneath if you so wish, but I could have a \"mousePassthrough\" property which you can toggle to allow this. Then that might be clearer and more obvious to everyone.<br>\n<br>\nI've finished messing around with the inspector for the moment, and properties should respond/save/load correctly. You may have to refresh (lots) to get it to realise. I'm just going through looking at properties/variables and case conversion at the moment, but I'll keep my modifications to myself until I'm happy with them.<br>\n<br>\nI've just put in a case-catcher, which might seem a bit annoying at first, but it's already helped me find inconsistencies when I was very obviously tired and attempting to code.<br>\n<br>\nIn the next release, if you were to make a button with this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"3\" into myVariable\n   add 1 to myvariable\nend mousedown</code></pre></div>\n\nBecause we use myVariable then myvariable, it'll make a suggestion:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10039\" class=\"postimage\" alt=\"Screenshot 2026-04-27 at 17.37.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-27 at 17.37.20.png (16.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've already caught myself out with this and corrected a couple of errors in the process, so I think it's handy to have. I thought about it while driving home this evening. It's all related to the property inspector inconsistency I coded back when I first put the inspector together a year ago.",
+   "id": 21651,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-27T15:47:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\ncase-catcher\n</div></blockquote>\n\nYep, caught me many times. As I have said before, I think case-sensitive languages waste more time than they add in name-space expanding convenience (which is the only advantage as far as I know).<br>\n<br>\nIn fact I was about to report another one -- more to come, the guys in red cassocks are at the door - a graphic object adds two properties <br>\nlinesize<br>\nand<br>\nlineSize<br>\nThe inspector gets confused about which of the two to set, and my segmentedButton uses a different one when it loads the saved stack from JSON.",
+   "id": 21652,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T01:57:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "on transparency... I think we might both be a bit confused, certainly I am but that's normal\n<blockquote class=\"uncited\"><div>\nUnlike OXT or LCC, transparent objects (even if 100% transparent) in webtalk DO intercept clicks. They would block/cover whatever is underneath them. You can dynamically change their layer to suit though.\n</div></blockquote>\nIn OxT \"not opaque\" (which is one interpretation of transparent at least as far as background is concerned) does capture clicks. Blend level 100%, another interpretation, also seems to capture clicks, although I was certain it didn't, down to 95%. And in webtalk I had unlocked \"visible\" and had confused that with \"transparent\"; duh!<br>\nWhat I \"really\" want is an invisible object on top of my group which doesn't capture browser clicks but does capture edit mode clicks - so that<br>\n1. you can actually select the thing<br>\n2. resizing it will send me a resizeControl message which I can then use to modify the sizes of the other components to fit the new overall size<br>\nin OxT you would do this by resizing the *group* of the custom control.",
+   "id": 21653,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T02:30:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ok here I am in my red cassock ...<br>\n<br>\nBefore I forget, can we have a isArray function, or \"is an array\"?<br>\n<br>\noh and \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[1][2]\nput aa[1] into bb\nput bb[2]\n</code></pre></div>\nnow works as expected --&gt;foo<br>\n<br>\nbut \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[1][2]\nput the keys of aa[1]\n</code></pre></div>\ngives an error<br>\n<br>\nNow on properties.<br>\n<br>\nI would like to save some complex custom properties as an array<br>\n<br>\nput \"foo\" into aa[1]<br>\nset the bar of btn \"myButton\" to aa<br>\n<br>\nand even nested ones<br>\nput \"foo\" into aa[1][2]<br>\nset the bar of btn \"myButton\" to aa<br>\n<br>\nand it all works <br>\n<br>\nBut when I save the stack as a JSON and reload, sometimes the property is set to the JSON string of the array, not the array - or rather the propertArray of btn \"myButton\" seems to get confused When I try this with a simple example as above it worked correctly. But when I try a more complex example didn't.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local aa\n   put the propertyArray of btn \"segmentedButtonController\" into aa\n      if char 1 of aa is \"{\" then\n      put \"propertyArray read JSON instead of array for aa in mouseUp\"\n      put JSONTOArray(aa) into aa\n   else\n      put \"propertyArray read JSON  aa correctly\"\n   end if\n\n   set the hilitedSegment of btn \"segmentedButtonController\" to aa[\"clickedSegment\"]\n   redraw \"hilite\"\nend mouseUp\n\non redraw pWhich\n   local aa,aaa\n   if pWhich is empty then\n      put \"all\" into pWhich\n   end if\n   put the propertyArray of btn \"segmentedButtonController\" into aa\n   put aa[\"segmentProperties\"] into aaa\n   if char 1 of aaa is \"{\" then\n      put \"propertyArray read JSON instead of array for aaa in redraw\"\n      put JSONTOArray(aaa) into aaa\n   else\n      put \"propertyArray read JSON  aaa correctly\"\n   end if\n   switch pWhich\n   ..... etc\n</code></pre></div>\n--&gt;<br>\npropertyArray read JSON  aa correctly<br>\npropertyArray read JSON instead of array for aaa in redraw<br>\n<br>\nin the mouseUp handler the propertyArray is a true array<br>\nin redraw, I try to get the property \"segmentProperties\" which is supposed itself to be an array, but I gets its JSON instead<br>\n<br>\nI suppose  I could live with that, if subarrays were read in as JSONs and had to be converted. But I think there may be another problem: sometimes - and I can't reproduce this, so it may just have been something I was doing wrong -when I try to save the stack as a JSON , the JSON for the subarray gets converted to a JSON for the JSON - or something is corrupted.",
+   "id": 21654,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T03:02:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll work on the click-through option.<br>\nDo you envisage this passing <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/mouse-events-tester.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">ALL mouseEvents</a> through to the underlying object in browse mode?<br>\n<br>\nIf you could produce an example of your array and JSON testing (preferably commented so I can follow along) as a demo stack, I can work out from there what I've done wrong with arrays. Sounds like it's almost there, but I need to refine it further.",
+   "id": 21656,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T05:38:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Great, I think clickThrough would be a good feature. All mouse events. <br>\n<br>\n I'll send the segmentedButton stack shortly, I'll get a few bits and pieces completed first and make sure it is reasonably stable. Or mock up a simpler example of the property as array issue if I can.",
+   "id": 21658,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T06:28:16+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10042\" rel=\"nofollow ugc noopener\">arrayPropertyExample.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.49 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here is an example. The script of the button explains the output of the button<br>\n<br>\nThe problem comes from accessing the property delta via the propertyArray rather than directly as<br>\nthe delta of graphic \"segment1\" <br>\nwhich itself seems to be correct<br>\n<br>\nThe propertyArray value for delta is the JSON for delta. <br>\n<br>\nLooks to me like it converts the js object to an array by getting the propertyNames first, then converting that to an array; from that the value of delta would look like a string. I think instead it should just convert the whole js object directly to an array - if it isn't one already???.",
+   "id": 21659,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T07:10:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21658#p21658\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 28, 2026 6:28 am</span></cite>\nGreat, I think clickThrough would be a good feature. All mouse events. \n</div></blockquote>\n\nHmm, clickthrough or clickThrough?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nAt the moment, I've gone with clickthrough -- (should have maybe/probably gone with clickThrough-- can be changed easily). <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/clickthrough.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">can you test it out</a>, and tell me what you think?",
+   "id": 21661,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T09:02:54+00:00"
+  }
+ ],
+ "title": "transparent objects, resize, labels, groups"
+}

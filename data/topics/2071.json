@@ -1,0 +1,77 @@
+{
+ "forum": 43,
+ "id": 2071,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10520\" rel=\"nofollow ugc noopener\">SodiumXT.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.07 MiB) Downloaded 17 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "SodiumXT, a binding that brings modern, authenticated cryptography toOXT It wraps the libsodium library behind a thin, friendly layer, so you can finally drop the hand-rolled crypto and just call sx*.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10519\" class=\"postimage\" alt=\"sodiumdemo.png\"></dt>\n\t\t\t\t\t\t<dd>sodiumdemo.png (105.54 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis enables:<br>\n<br>\nAuthenticated encryption (secretbox + AEAD) that fails closed: flip a byte or use the wrong key and it rejects the message, it never hands you back garbage<br>\n<br>\nArgon2id password hashing<br>\n<br>\nA streaming cipher for large files, encrypted chunk-by-chunk in C so the bytes never have to sit in a variable<br>\n<br>\nX25519 public-key boxes, plus sealed (anonymous-sender) boxes<br>\n<br>\ned25519 digital signatures<br>\n<br>\nBLAKE2b hashing<br>\n<br>\nKey derivation and key exchange<br>\n<br>\nDeterministic keypairs from a passphrase (your passphrase is your identity, nothing to back up)<br>\nA real CSPRNG (don;t use random() for anything that actually needs to be secret!)<br>\n<br>\nThe attached zip has everything you need: the LCB library, the demo stack, and the code folder with the native libs prebuilt for every platform (Windows, macOS, and Linux, both 32 and 64-bit, although I have no way of testing the Mac .dylib). Install the extension, open the demo, and poke around. The whole point is that little green/red status line: watch tampering and wrong keys get turned away.<br>\n<br>\nI've replaced the encryption in the DHT Channels and quickshare demos of TorrentXT to use this  library as well (these are in the TorrentXT repo, the basic client demo does not require this)<br>\n<br>\n<a href=\"https://github.com/SethMorrowSoftware/SodiumXT\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/SodiumXT</a>",
+   "id": 22943,
+   "notices": [],
+   "subject": "Another day, another demo: SodiumXT",
+   "time": "2026-07-01T22:45:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Surelly using this will break OXT's open source licence.",
+   "id": 22944,
+   "notices": [],
+   "subject": "Re: Another day, another demo: SodiumXT",
+   "time": "2026-07-02T03:24:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22944#p22944\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 02, 2026 3:24 am</span></cite>\nSurelly using this will break OXT's open source licence.\n</div></blockquote>\n\nHow? Access to modern cryptography and open source are not incompatible AFAIK. Sure you *could* misuse it to intentionally subvert the terms of the GPL, but it is not inherently against the terms of the licence as I understand them.....",
+   "id": 22955,
+   "notices": [],
+   "subject": "Re: Another day, another demo: SodiumXT",
+   "time": "2026-07-02T11:05:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Here's something made possible now that we have modern crypto:<br>\n<br>\nYou can now connect to the Tor network and run a live v3 onion service ALL from within OXT. No server, no port forwarding,  your computer is just reachable at a .onion. The demo does no crypto of its own. SodiumXT makes the whole thing work: its HMAC-SHA256 handles the secure control-port auth (no auth = no onion services), and its ed25519 expansion gives you deterministic addresses (same seed = same .onion, every time).<br>\n<br>\n<a href=\"https://www.youtube.com/watch?v=FsXaETVZZOo\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=FsXaETVZZOo</a>",
+   "id": 22971,
+   "notices": [],
+   "subject": "Re: Another day, another demo: SodiumXT",
+   "time": "2026-07-02T19:38:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Here's a preview of the latest version of QuickShare. It lets you send files a few different ways, with no server, no account, and nobody in the middle.<br>\n<br>\nShare code (BitTorrent): peer to peer and resumable, and you can flip on modern encryption if you want. Your friend just pastes the code into QuickShare to grab the file.<br>\n<br>\nPrivate (Tor): the transfer goes over a Tor onion service, so both your IP and theirs stay hidden. And if you want, a single file can still be encrypted with a passphrase, so it's anonymous AND encrypted.<br>\n<br>\nWeb link: a plain link that opens in any browser, so the person on the other end doesn't even need the app.<br>\n<br>\nYou can also host a folder, or even a little web app, either as a Tor onion service or as a regular website, right from your own machine. It opens the router port for you automatically, so there's no port forwarding or network junk to fiddle with.<br>\n<br>\nNo servers, no trackers, no accounts. Just you and whoever you're sharing with.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10538\" class=\"postimage\" alt=\"JULY4QUICKSHARE.png\"></dt>\n\t\t\t\t\t\t<dd>JULY4QUICKSHARE.png (177.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23003,
+   "notices": [],
+   "subject": "Re: Another day, another demo: SodiumXT",
+   "time": "2026-07-04T22:38:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "This is so cool.  Years ago I had downloaded Sodium and played around with it.  Only got a handful of the functions working and didn't have time to do more.  This is a great contribution to the community!",
+   "id": 23818,
+   "notices": [],
+   "subject": "",
+   "time": "2026-08-15T16:40:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22955#p22955\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 02, 2026 11:05 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22944#p22944\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 02, 2026 3:24 am</span></cite>\nSurelly using this will break OXT's open source licence.\n</div></blockquote>\n\nHow? Access to modern cryptography and open source are not incompatible AFAIK. Sure you *could* misuse it to intentionally subvert the terms of the GPL, but it is not inherently against the terms of the licence as I understand them.....\n</div></blockquote>\n\nSeth is using MIT license and the library itself is essentially the same (actually more permissive).  The way it is licensed, it can be used with any OSS version of the LiveCode sourced code and the commercial versions as well.",
+   "id": 23819,
+   "notices": [],
+   "subject": "Re: Another day, another demo: SodiumXT",
+   "time": "2026-08-15T16:43:54+00:00"
+  }
+ ],
+ "title": "Another day, another demo: SodiumXT"
+}

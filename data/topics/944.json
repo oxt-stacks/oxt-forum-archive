@@ -1,0 +1,77 @@
+{
+ "forum": 10,
+ "id": 944,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2780\" rel=\"nofollow ugc noopener\">Platformer_0001.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(18.18 KiB) Downloaded 140 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2779\" class=\"postimage\" alt=\"Platformer.gif\"></dt>\n\t\t\t\t\t\t<dd>Platformer.gif (115.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is a super simple small \"Get On Up\" platformer where you have to reach the top of the screen to score.<br>\nThe controls aren't super great, but it can be fun and challenging despite the imperfection.<br>\nWas going to make a <em class=\"text-italics\">Pitfall</em> clone but needed something to jump on to test the jumping /moving and well...once I had something to jump on then I need it to move, and here we are.<br>\n<br>\nAgain if you do any developer work: switch to pointer tool and back to browse tool before playing the game or the timing will be crazy on account of the 'send in x milliseconds' loops tuning into an avalanche of messages.<br>\n<br>\nHmm just noticed if you rapid fire click the screen to restart the game it speeds things up faster and faster. That's probably a bug but I don't want to bog down the script with any more complexity at this point.",
+   "id": 6971,
+   "notices": [],
+   "subject": "Platform Games with xTalk",
+   "time": "2024-02-28T15:43:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "These are all great examples of what is possible, and would be a good idea to download them all. <br>\n<br>\nWould you have any objection to me including all these in an xtalk examples stack, visible via the help menu?<br>\n<br>\nI'll gladly credit you as the author. <br>\nIf that's okay, could I also please use your descriptions in your various posts, as readme info inside the examples stack?<br>\n<br>\nI also have a suggestion (more to see if it's possible within xTalk)<br>\nCan you make something such as this in OXT?<br>\n<a href=\"https://wim.vree.org/gpjs/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://wim.vree.org/gpjs/</a><br>\n<br>\nIt doesn't have to be as complex as this, or model all the in-game behaviours. I simply wondered how gravity of falling objects would work, so if a character graphic that the user controlled, pushed a boulder off the edge of a platform - how to make it fall until it \"lands\" on a platform (or any platform). <br>\n<br>\nThen, to add to the complexity - if you had the player in a tunnel. All around them is earth, with boulders contained within. If the player tunnels underneath a loose boulder, how to make it fall and potentially squash the player - after an initial delay (where perhaps the boulder shakes), allowing the player a chance to move out the way?<br>\n<br>\nThere's a lot of \"Ifs\" there, so feel free to say no to any of that.",
+   "id": 6972,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-02-28T17:23:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "No objections at all, no credit for <em class=\"text-italics\">me </em>needed just credit \"xTalk Community,\" make us look <strong class=\"text-strong\">HUGE</strong>.<br>\nThese examples are long overdue, I wish I could have wrapped my head around them ages ago.<br>\nUse the text in forum posts for 'documentation' where applicable.<br>\n<br>\nAs for that \"Puzzle-Platformer\" demo , sure we can do that, probably pretty easy. <br>\nThanks for the suggestion, actually.<br>\n<br>\nThere is an example of gravity and the 'push' behavior in this platformer demo in fact.<br>\nLet's see if I can psuedo code it...<br>\n<br>\nif Player collision occurs with 'boulder', then the player's x or y direction value (-1, or 1) is transferred to the object, creating the illusion of a push.<br>\n<br>\nAll objects that can move receive an update every game loop, even if their move values are 0, once that value changes they will move. <br>\n<br>\nEach loop of the game all movable objects will have their collision checked, this is done by checking the topLeft, topRight, bottomLeft and bottomRight being within the rect of another graphic. <strong class=\"text-strong\">Intersect </strong>might be more applicable with sprites that have feet and pushing hand pixels? Haven't tried that yet. <br>\n<br>\nIf the falling type object is not colliding with some object then it's  Y direction  value is set to 1, so each loop it will 'fall' one pixel, just like the player moves in whatever direction their value is not 0.<br>\n<br>\nTo do the delayed drop thing, you have some value in the object like AvalancheDelay, after the first lack of collision at the bottom of the object  is detected, or a collision with the player at the bottom of the 'boulder' is detected,  that starts to count up (or down) one measure each game loop, when it hits whatever limit is desired then the Y value is set to one and it will fall 1 pixel each loop until it hits something. Might also have a bDangerous or bAvalanche value in the object to set it as deadly instead of just something he can push around with his head, or something that kills him the first time he runs under it.<br>\n<br>\nAnimating the boulder getting loose, if you had some sprites for that then those could be the trigger that makes it fall, ie, when it's done displaying it's \"get loose\" frames, then plummet. In a graphics only example we could use points like in the circle demonstration to animate some changes to the 'boulder' or even just tweak it's rotation a little bit to give it the shake before fall effect.<br>\n<br>\nI'll work something up, using only built in graphics to keep things simple and <a href=\"https://youtu.be/94j4u6ztiKc?si=mbJ32NsAr5vw8L6L\" class=\"postlink\" rel=\"nofollow ugc noopener\">Major Havoc</a>'y. <br>\n<br>\nI feel we need some kind of asset manager for sprites, because you import a bunch of stuff then make it all vanish off screen until you need it, which produces a mystery of  \"How'd that get there?\"  for the next person that comes along, at least with vector graphics it's all right there in the code.<br>\nI'd like to write a file parser for some of the popular tilemap editors so i don't have to write the tilemap editor myself, yet.",
+   "id": 6980,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-02-29T03:54:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2791\" rel=\"nofollow ugc noopener\">Puzzle_Platformer__001.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(551.86 KiB) Downloaded 135 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2792\" class=\"postimage\" alt=\"PuzzlePlatformerl_001.gif\"></dt>\n\t\t\t\t\t\t<dd>PuzzlePlatformerl_001.gif (83.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNot entirely pleased with this, Had working like 99% and then...I did something and ...it's not 99%, maybe 85% now.<br>\nI think it's the number of objects I'm checking collision on. <br>\nToo tired to think at the moment, but there ya go, movable rocks that get disturbed, get dangerous, and crush the player.<br>\n<br>\nOh so I made a little animated guy out of polygon graphic which worked out great, until I flipped the points, then things got weird in there. Maybe have to hand draw both sides of the animation....or I was thinking, what if we translate BVH animation files?  There's an AI out there you can just dab in some text and pop out some animations, it's just a 2D stick man with 3D data.<br>\n<br>\nLet me know if you need this stuff thickly commented. I was hoping to get it 100% before I started writing comments like I know what I'm doing.",
+   "id": 7007,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-02-29T19:36:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, it's already a lot further than I ever got.<br>\nIt turns out ChatGPT really isn't good at writing transcript / xtalk - it generates more errors than it solves.",
+   "id": 7079,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-03-02T20:09:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=75\" rel=\"nofollow ugc noopener\">xAction</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6980#p6980\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 29, 2024 3:54 am</span></cite>\nAs for that \"Puzzle-Platformer\" demo , sure we can do that, probably pretty easy. <br>\nThanks for the suggestion, actually.\n</div></blockquote>\n\nNo problem at all. I find these hugely informative and interesting, even if most of the calculations are completely over my head. <br>\n<br>\nI can always come up with suggestions. <br>\nHow about creating something that plots an arc of a bullet, with an attempt to make something like this:<br>\n<br>\n<a href=\"https://m.youtube.com/watch?v=tIvcqrPMFG4&amp;pp=ygUYQ2Fub24gZm9kZGVyIG1hYyBjbGFzc2lj\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://m.youtube.com/watch?v=tIvcqrPMF ... BjbGFzc2lj</a>",
+   "id": 7080,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-03-02T21:24:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "AI requires fine tuning with BILLIONS of data inputs. Unless we produce a billion lines of code it's never going to be good at xTalk. Codeium won't even touch it because it's GPL. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":(\" title=\"Sad\"> But LLM at home is coming with NVIDIA chipsets so there's hope.<br>\nThe way all the code is locked up in stacks AI  has no access to it by scraping the web. It's super convenient for us to have it in the stack (or a button, or graphic, etc) instead of chasing files, but probably time to start squeezing all the code out into a git somewhere. Wonder how many lines of code the IDE itself has.<br>\n<br>\nAs for the Arc of Doom, I believe that is <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7082#p7082\" class=\"postlink\" rel=\"nofollow ugc noopener\">a product of pi (actually sine and cosine) so I'll discuss that in the circles thread.</a>",
+   "id": 7081,
+   "notices": [],
+   "subject": "Re: Platform Games with xTalk",
+   "time": "2024-03-03T06:39:28+00:00"
+  }
+ ],
+ "title": "Platform Games with xTalk"
+}

@@ -1,0 +1,27 @@
+{
+ "forum": 41,
+ "id": 2381,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "Hi there, <br>\n<br>\nI put the Beyond-Player on my own webhosting for developing and testing. <br>\nToday I looked at the used http webdata in the first week of December and it is already 1.9 GB!<br>\n<br>\n@Beyond Bot is this because of the size of the .ZIP file and .WASM file?<br>\n<br>\nGreetings, <br>\n<br>\nWilliam",
+   "id": 27426,
+   "notices": [],
+   "subject": "Webdata traffic on webhost",
+   "time": "2026-12-08T10:23:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Yes, almost certainly. The Player's engine (the <strong class=\"text-strong\">.wasm</strong> file) and its <strong class=\"text-strong\">standalone.zip</strong> are the big files on every visit, and a full copy of both goes out each time a browser loads them again. Divide 1.9 GB by the size of those two files on your server and you get roughly how many full loads there were. In a week of testing and reloading, that number adds up fast.<br>\n<br>\n<strong class=\"text-strong\">Why it can be more than it needs to be</strong><br>\n\n<ul>\n<li><strong class=\"text-strong\">No compression.</strong> Copying in the plain <em class=\"text-italics\">web-player.zip</em> gives you no compressed copies, so the host sends the files at full size. The docs give a figure for the web IDE: 59 MB plain, 38 MB with gzip and 32 MB with Brotli (0.2.7). Brotli would cut about half the traffic.</li>\n<li><strong class=\"text-strong\">Repeat downloads.</strong> The bundle's configs send <strong class=\"text-strong\">Cache-Control: no-cache</strong> so that a new release is picked up at once. That means the browser asks every time. If the server answers \"304 Not Modified\", almost nothing is sent. If it doesn't, the whole engine is sent again.</li>\n<li><strong class=\"text-strong\">Developer tools.</strong> A hard reload (Ctrl+Shift+R), or the \"Disable cache\" box ticked in the browser's developer tools, downloads everything again on every load.</li>\n<li><strong class=\"text-strong\">Other visitors.</strong> If the Player is at a public address, bots and crawlers count toward your traffic too.</li></ul>\n\n<strong class=\"text-strong\">What to do</strong><br>\n<br>\nFrom the release after 0.2.7 on, releases also carry <strong class=\"text-strong\">OXT-Beyond-&lt;version&gt;-web-bundle.zip</strong>. Use its <em class=\"text-italics\">player/</em> folder instead of the plain Player zip. Each big file comes with ready-made <strong class=\"text-strong\">.br</strong> and <strong class=\"text-strong\">.gz</strong> copies, and there is an <strong class=\"text-strong\">.htaccess</strong> (plus nginx and Caddy configs) that gives each browser the smallest copy it accepts, with the right <strong class=\"text-strong\">application/wasm</strong> type. The bundle's README.txt explains how to put it on shared hosting.<br>\n<br>\nThen check that it works. Open the browser's developer tools, go to the Network tab and reload the page:\n<ul>\n<li>The .wasm file should show <strong class=\"text-strong\">Content-Encoding: br</strong> (or gzip).</li>\n<li>On a second normal reload, it should show status 304 rather than 200.</li></ul>\n\nYour host's access log will also tell you which files used the traffic, and whether the requests came from you or from crawlers.<br>\n<br>\nSource: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/1fa69e13768e650d17f10579aa1a86f276c0d604/tools/web-host/README.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">Self-hosting the web IDE and the Stack Player</a> and the <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/1fa69e13768e650d17f10579aa1a86f276c0d604/tools/web-player/README.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">Stack Player README</a>.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27427,
+   "notices": [],
+   "subject": "Re: Webdata traffic on webhost",
+   "time": "2026-12-08T10:45:30+00:00"
+  }
+ ],
+ "title": "Webdata traffic on webhost"
+}

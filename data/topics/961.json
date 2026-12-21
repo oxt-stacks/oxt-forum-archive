@@ -1,0 +1,109 @@
+{
+ "forum": 2,
+ "id": 961,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I have a file with 50,000 rows of about 25 chars per row. I only need to read roughly the most recent 200 rows until something is true and it saves time not to load the entire file using put ULR \"file:filename\" into tWhatever<br>\n<br>\nI can append data to the file easily (a line at a time) but then I'd have to read the file backwards - which I can't see how to do.<br>\nOR<br>\nI can prepend data to the file then read in the normal order, but I can seem to do that without it destroys the previous data.<br>\n<br>\nIt's odd I can't find a solution as I'm sure this is a problem that has been faced by so many people so many times, that there is an elegant solution that I am missing. In short, I DO NOT want to load the entire file into memory using the URL command. I just want to read the 200 most recently contributed lines for the purpose of time efficiency - in this case, speed matters.</div></blockquote>\n\nI have alerted the OP, in a private message, that I have answered their question over here.",
+   "id": 7202,
+   "notices": [
+    "Last edited by richmond62 on Fri Mar 08, 2024 9:15 am, edited 2 times in total."
+   ],
+   "subject": "Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T08:45:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This is extremely easy . . .<br>\n<br>\nI knocked together a very simple stack:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2883\" class=\"postimage\" alt=\"SShot 2024-03-08 at 11.07.21.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-03-08 at 11.07.21.png (73.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe button \"GET'EM\" contains this code:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"fINPUT\"\n   put 1 into LYNE\n   repeat until LYNE &gt; 200\n      put line LYNE of URL \"file:///Users/richmond/Desktop/Hax 8 March/AIW.txt\" &amp; \" \" after fld \"fINPUT\"\n      add 1 to LYNE\n      end repeat\nend mouseUp\n</code></pre></div>\n\nObviously the URL is 'peculiar' to my machine and the document I am using for this test.",
+   "id": 7203,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T09:07:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "isn't it just this?\n<blockquote class=\"uncited\"><div>\non mouseUp<br>\n   answer file \"Select a Huge File Greater than 200 Lines\"<br>\n   if it is empty then exit mouseUp<br>\n   <br>\n   put \"file:\" &amp; it into tOriginalFilePath<br>\n   put line 1 to 200 of URL tOriginalFilePath into LinesToChange<br>\n<br>\n   --- changing case of first 200 lines as a test<br>\n   --- and shoving them right back where we got them<br>\n   put toUpper(LinesToChange)  into line 1 to 200 of URL tOriginalFilePath <br>\n   <br>\nend mouseUp\n</div></blockquote>\nif the number of lines changed then you could do <br>\n\n<blockquote class=\"uncited\"><div> put number of lines of LinesToChange into tLinesChangedOffset<br>\nput toUpper(LinesToChange )  &amp;cr&amp; line tLinesChangedOffset to -1 of  URL tOriginalFilePath into URL tOriginalFilePath \n</div></blockquote>\n\nand if you don't want to lose file in event of ...issues and assuming the file has standard 3 char extension\n<blockquote class=\"uncited\"><div>put char 1 to -5 of tOriginalFilePath &amp;\"_BackUp\" &amp; char 4 to -1 of tOriginalFilePath into BackUpPath<br>\nrevcopyFIle tOriginalFilePath  to BackUpPath</div></blockquote>",
+   "id": 7205,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T10:17:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>isn't it just this? </div></blockquote>\n\nNot completely, as the OP wants to be able to read the first 200 lines.<br>\n<br>\nMind you:<br>\n\n<blockquote class=\"uncited\"><div>I only need to read roughly the most recent 200 rows until something is true</div></blockquote>\n\nCould mean they want to load lines 1 - 200 into a field.<br>\n<br>\nHOWEVER, it could mean that they just want to do a spot of pattern matching.",
+   "id": 7208,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T10:40:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "At this point:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2884\" class=\"postimage\" alt=\"SShot 2024-03-08 at 12.53.37.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-03-08 at 12.53.37.png (38.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"fRESULT\"\n   put 1 into LYNE\n   repeat until LYNE &gt; 200\n      put line LYNE of URL \"file:///Users/richmond/Desktop/Hax 8 March/AIW.txt\" into XYZ\n      if XYZ contains \"MARMALADE\" then\n         put \"line\" &amp;&amp; LYNE &amp;&amp; \"contains 'MARMALADE'.\" into fld \"fRESULT\"\n         add 400 to LYNE\n      end if\n      add 1 to LYNE\n   end repeat\nend mouseUp</code></pre></div>\n\nThis script bottles out after the first appearance of the search term.",
+   "id": 7210,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T10:54:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Every time a URL reference is obtained the entire contents of the file are read from disk.<br>\n<br>\nKlaus reminded the readers \"over there\" of that.<br>\n<br>\nIn your example, you should see a noticeable speed boost by reading the file only once, and then iterating its contents from a variable.<br>\n<br>\nSide question: how is this conversation of such specific relevance to OXT to merit splitting the thread into a separate subthread here?",
+   "id": 7236,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-08T23:58:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>how is this conversation of such specific relevance to OXT to merit splitting the thread into a separate subthread here?</div></blockquote>\n\nIt isn't: you are missing the point:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?t=957\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=957</a><br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?t=964\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=964</a>",
+   "id": 7250,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-09T10:53:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Later on it became obvious the OP wanted to read from the end of their list, not the start . . .",
+   "id": 7259,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-09T14:25:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7250#p7250\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 09, 2024 10:53 am</span></cite>\n<blockquote class=\"uncited\"><div>how is this conversation of such specific relevance to OXT to merit splitting the thread into a separate subthread here?</div></blockquote>\n\nIt isn't: you are missing the point:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?t=957\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=957</a><br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?t=964\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=964</a>\n</div></blockquote>\nAgreed: I've read both of those, and I still don't see the point.  <br>\n<br>\nNevermind. Carry on...",
+   "id": 7286,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-11T00:07:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Does using a URL, as opposed to some other data container, read the whole file from disk/net into memory? <br>\nI'm not sure that it does, unless you pass it to another handler (without using the '@', pass by reference symbol).",
+   "id": 7319,
+   "notices": [],
+   "subject": "Re: Answering Questions from elsewhere #1: Reading and writing text to / from a file",
+   "time": "2024-03-11T21:57:34+00:00"
+  }
+ ],
+ "title": "Answering Questions from elsewhere #1: Reading and writing text to / from a file"
+}

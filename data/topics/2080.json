@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 2080,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10625\" rel=\"nofollow ugc noopener\">segmentedButton.wte.zip</a></dt>\n\t\t\t\t\t\t<dd>(5.95 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10624\" rel=\"nofollow ugc noopener\">segmentedButtonGroup.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(9.32 KiB) Downloaded 25 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have started a new thread rather than continuing with \"custom extensions\" now that import and export group are built-ins.<br>\n<br>\nNow that a number of bugs have been fixed I have been able to complete my segmentedButton extensions, as a complex test case, the major problem I was trying to solve being implicit referencing of controls within the scripts of the group. But it doesn't work, because Tom is being too clever....<br>\n<br>\n For those who came in late: <br>\n<br>\nWhen a user imports an \"external group\" to a target stack, the controls have to be created and given names which will not conflict with existing controls, including possibly those in another instance of the imported group. It does this by appending a copy number if necessary, that works fine. But it must also change any internal reference to those controls.<br>\n<br>\nThis version of Import works well if all internal references are explicit :\n<blockquote class=\"uncited\"><div>\nset the hilite of btn \"myButton\" to true\n</div></blockquote>\nis converted to\n<blockquote class=\"uncited\"><div>\nset the hilite of btn \"myButton 2\" to true\n</div></blockquote>\n\nBut if the reference is implicit \n<blockquote class=\"uncited\"><div>\nput \"myButton\" into tName<br>\nset the hilite of btn tName to true\n</div></blockquote>\nthings get murky. And implicit references may not always be avoidable.<br>\n<br>\nThe current version of import is trying to second-guess the code by changing *all\" references to anything that looks like the name of a control...\n<blockquote class=\"uncited\"><div>\nput \"myButton\" into tName<br>\nset the hilite of btn tName to true\n</div></blockquote>\nis converted to\n<blockquote class=\"uncited\"><div>\nput \"myButton 2\" into tName<br>\nset the hilite of btn tName to true\n</div></blockquote>\n\nBut this is a bad idea... apart from the fact the literal may not be referring to a control at all ...<br>\noriginal code\n<blockquote class=\"uncited\"><div>\nput \"myButton\" &amp;&amp; \"3\" into tName<br>\nset the hilite of btn tName to true\n</div></blockquote>\nwill be converted to\n<blockquote class=\"uncited\"><div>\nput \"myButton 2\" &amp;&amp; \"3\" into tName<br>\nset the hilite of btn tName to true\n</div></blockquote>\nwhich will get entirely the wrong name.<br>\n<br>\nI don't believe it is possible to cover all possible cases of implicit referencing, or even worth the effort to try. My segmentedButton was supposed to illustrate the viability of another approach: Leave it up to the group designer to work around the problem<br>\na) import would ONLY change explicit references, that is &lt;controlType&gt; \"&lt;literalName&gt;\"<br>\nb) if implicit referencing was required, the group designer would deal with it, BEFORE export, by<br>\n    1. each control to be supplied with a custom property \"originalName\"<br>\n    2. a function to be included which converts original names to newnames (which it discovers on first run)<br>\n    3. all implicit references to be written as  &lt;controlType\" newNameFunction(&lt;originalName)&gt;<br>\n<br>\nThe script for btn \"controller\" in the attached stack gives a template for the function, there designated \"sbControl\". <br>\nOn first run in the source stack, sbcontrol ensures each control has the originalName property, and sbControl(&lt;originalName&gt;) returns &lt;originalName&gt; so that the scripts work in the original stack. <br>\nOn first run in the target stack, it loops through all the controls in the group, and sets up a lookup array which it uses to return the new name<br>\nsbControl(&lt;originalName&gt;) = &lt;newName&gt;.<br>\n<br>\nWhich would work I believe - it certainly does work on the very first import of the group if no name conversion is done. BUT to work for subsequent imports I need: <br>\na) import should ONLY change explicit references &lt;controlType&gt; \"&lt;literalName&gt;\"<br>\n<br>\n[Hmm, I haven't looked at what import does with ID references<br>\n&lt;controlType&gt; ID &lt;integer&gt;<br>\n-- does it change to referencing by name : &lt;controlType&gt; \"&lt;newName&gt;\"<br>\n-- and trying to convert implicit references to ID's would *really* be impossible! Surely best left to a  warning in the dictionary entry to avoid ID references when exporting a group.]<br>\n<br>\n------<br>\n<br>\nThere also remains the question of what suffix to use for group extensions. import currently looks for \".wte\". This conflicts with the current usage for this suffix, which is for backscript extensions (load extension). The suffix could do double-duty I suppose, but seems a bad idea. I suggest \".wtex\" for the exported group extensions.",
+   "id": 23134,
+   "notices": [],
+   "subject": "export/import group",
+   "time": "2026-07-10T03:51:34+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10644\" rel=\"nofollow ugc noopener\">groupcbox-wtg.zip</a></dt>\n\t\t\t\t\t\t<dd>(984 Bytes) Downloaded 19 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23134#p23134\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 10, 2026 3:51 am</span></cite>\n...but it doesn't work, because Tom is being too clever....\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\"> <br>\nHmm... okaay.<br>\n<br>\n<br>\nAnyway, your wish is my command, so you now have:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import group</code></pre></div>\n\nThis won't try to rename anything. If you import the same group twice, you'll receive multiple errors for each object with the same name. Webtalk will step in so the DOM doesn't get confused and rename each one. Because otherwise it'll crash the interpreter with duplicate names.<br>\n<br>\nThen, for those who <em class=\"text-italics\">don't</em> think I'm being too clever (was only trying to help, because you seem to be going round-and-round in ever decreasing circles and over-complicating things), you have:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import group using autorename</code></pre></div>\n\nWill still import the group in the same way, but will create a new group with a new name, and auto rename all the controls which exist, along with the scripts (to make them unique).<br>\n<br>\nWill change the extension for importing and exporting groups to \"wtg\" to save confusion between \"wte (webtalk extension)\" files.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23134#p23134\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 10, 2026 3:51 am</span></cite>\nFor those who came in late: \n</div></blockquote>\n\nNobody else seems to have any input  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <br>\n<br>\nAnyway, I've taken the above comment as a \"feature request\" in a round-about kind of way. Even if the way you asked for it is a little 'off', by referencing me in the third person. (You could have just asked me to modify it).<br>\n<br>\nWhile I'm there, I also added an option to delete the group (thereby clearing all controls within that group at the same time).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10643\" class=\"postimage\" alt=\"del-group.png\"></dt>\n\t\t\t\t\t\t<dd>del-group.png (30.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23145,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-10T08:07:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "No no Tom you misread my post, or I wasn't clear enough ...<br>\n<br>\nimport renaming explicitly referenced controls is GREAT , works FINE, please do NOT remove it!!!<br>\n<br>\nthat is to say<br>\n<br>\nbtn \"hello\"<br>\n<br>\nSHOULD be renamed to<br>\n<br>\nbtn \"hello 2\" <br>\n<br>\nas necessary. But ONLY when it is quite explicitly in that form, preceded by a control type.<br>\n<br>\nWhat should NOT happen is converting *every* occurrence of the literal \"hello\" wherever it occurs to \"hello 2\" in the hope that this will solve all implicit references. Because it won't! (as shown in the example in my post, it will result in an incorrect name). And moreover the occurrence of that literal may have nothing to do with any control, just happens to have the same name as a control.<br>\n<br>\nI would expect many imported groups would not have implicit references anyway.",
+   "id": 23151,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-10T11:26:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I see what you are saying, but then that's ultimately a scripting problem for the user to solve (in my view). For example, if they use the variable \"doughnuts\" but also have a button called \"doughnuts\", then this would likely cause issues sooner or later anyway when they invariably get things mixed up in their script.<br>\n<br>\nEven if they called the variable pDoughnuts, that's enough just to seperate it.<br>\nMy renamer code looks for things in quotes, then looks for control names (the name \"control\", then control types: button/field/scrollbar/graphic/image/player etc). Better to have unique names for your controls (ones that people aren't going to use -- because buttons can have visible lables of course, so you can call the button something unique). \"pHedgePig012_b_blah-01\" and other such random names. (Is anyone else likely to have that control name?)<br>\n<br>\nMy point is, it's perfectly possible to design the group, before exporting, with uniquely named controls.<br>\n<br>\nEdit:<br>\nSomething like this scenario wouldn't catch the rename:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"mySegmentA\" into myControlName\nset the width of button myControlName to the width of this stack /40\n-- ... and other-such script referencing myControlName</code></pre></div>\n\nThe group import renamer would likely miss the myControlName (It's already got it's own mini-parser to try and catch things!) but I'm sure it is perfectly possible to design a script to fool it. (I can't design it to catch every possible permutation).<br>\n<br>\nThe main issue comes into play when you import the exact same group twice in a row: that's when you will get the full demo of the issues.<br>\n<br>\nPerhaps there's a middle-ground where there's a \"importConflict\" message we could run. Perhaps I could have something like this set on a control:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on importConflict\n   -- this could be sent to the control when there's an object with the same name.\n   -- this would give the user an opportunity to handle any conflicts in script themselves\nend importConflict</code></pre></div>\n\nWhat do you think to that idea?",
+   "id": 23152,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-10T11:37:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nif they use the variable \"doughnuts\" but also have a button called \"doughnuts\" ...\n</div></blockquote>\n\nno problems that I can see. I have lots of buttons \"OK\". No reason there should be interference with a variable OK although I would use tOK for a variable. And definitely no problem about using the literal \"OK\" somewhere - in fact I am almost certain to use<br>\n<br>\nif it is \"OK\" then ...<br>\n<br>\nor to<br>\n<br>\nput \"OK\" into tOK<br>\n<br>\nI most certainly do not want either \"OK\" to be translated to \"OK 2\" by Import !!!<br>\n<br>\nAnd No it is not enough to just use strange random names for controls to solve the problem. That might solve the problem of name conflicts for existing controls on first import, but it is no help whatsoever for the second import. And it is irrelevant to solving the problem of implicit references in scripts. <br>\n<br>\nAs far as I am concerned you *have* neatly solved the problem of name conflicts. But *not* the implicit references in scripts problem. <br>\n<br>\nIf you restrict the script translation in Import to just translating explicit references, as I suggested, then that will work fine any exported groups which do not make any implicit references. Yes, it will indeed be up to the user to work around implicit references, but I see no way around that, and I have suggestions about how she can achieve that. But if import continues to change *all quoted text which happens to be name of a control* then implicit references still won't work in general, other parts of scripts may fail, and any user attempt to work around the problem will also fail.",
+   "id": 23156,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-10T12:15:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nWill change the extension for importing and exporting groups to \"wtg\" to save confusion between \"wte (webtalk extension)\" files.\n</div></blockquote>\n\n.wtg = \"WITGET\"<br>\n<br>\n(was that a groan or a \"yay\" I just heard?)",
+   "id": 23191,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-11T00:30:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nimport conflict\n</div></blockquote>\n\nNot a good idea, and name conflict is not the issue.<br>\n<br>\nSorry if I appear to \"going around in circles\" and repeating myself, but I don't seem to be able to get you to understand the real problem here, that is, the script rewriting as currently implement in the import command.<br>\n<br>\nSo once more unto the breach ..<br>\n<br>\nThe current import deals with control name conflicts perfectly well; that should definitely NOT be changed. It is absolutely necessary, because if the user imports multiple instances of the witget there will be name conflicts.<br>\n<br>\nSince the control names may differ from the original names, internal script references, either explicit or implicit, will be then be broken. The current method in Import to fix this *does not work*. It would fix explicit references, but will fail for implicit references, and moreover may break the scripts in other ways by changing unrelated literals. It does break my segmentedButton example!<br>\n<br>\nI suggested a way that this could be fixed for explicit references. That fix would not work for implicit references, which I believe have to be accounted for at the designer end. Maybe it was this you found \"overcomplicated\". So let me suggest another method, which is simpler and on reflection may have its own advantages.<br>\n<br>\n1. Import changes control names but does NO script rewriting.<br>\n---witgets with NO internal control references will work with no problems. Witgets which have *any* internal references, will not work for multiple instances however, and I would expect most reasonably sized widgets to have at least explicit internal references.<br>\n<br>\n2.a)  A new way of referencing controls be introduced: by label  in addition to by name or by ID<br>\n btn label &lt;labelname&gt; of group &lt;groupname&gt;<br>\n--- noting that labels do not have to be unique, as opposed to ID or name!<br>\n<br>\n2b) a new way of referencing a group be introduced<br>\nthis group<br>\nreturning the group of the object containing the current handler (perhaps ignored if no group, or error - not sure)<br>\n<br>\n3.a) Designers of widgets needing  an internal reference must refer to it by label <br>\n-- noting the label does not change when imported, although the group does!<br>\nset the textColor of fld label &lt;myname&gt; of this group<br>\n<br>\n3b) and ensure all controls in the group have non-empty labels, unique within the group<br>\n  -- a function to set labels for all controls within a group (if not already set) would be easy to write or even build-in<br>\n--  important note: in a witget you would NOT want a button to appear with its rewritten name, but with its original label! Solving another problem we hadn't thought of (only an issue for buttons of course, where the label is displayed)",
+   "id": 23192,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-11T01:51:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23191#p23191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 11, 2026 12:30 am</span></cite>\n.wtg = \"WITGET\"<br>\n(was that a groan or a \"yay\" I just heard?)\n</div></blockquote>\n\nA groan. A definite groan.<br>\nI almost stopped reading altogether  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\"> <br>\n<br>\nwtg was intended to be a <span style=\"text-decoration:underline\"><span>W</span></span>eb<span style=\"text-decoration:underline\"><span>T</span></span>alk <span style=\"text-decoration:underline\"><span>G</span></span>roup -- to signify that it's an exported <span style=\"text-decoration:underline\"><span>group</span></span>.<br>\nwte was intended to be a <span style=\"text-decoration:underline\"><span>W</span></span>eb<span style=\"text-decoration:underline\"><span>T</span></span>alk <span style=\"text-decoration:underline\"><span>E</span></span>xtension -- to show that it's an <span style=\"text-decoration:underline\"><span>extension</span></span>. (<em class=\"text-italics\">no x on the end or nuffin' like that neither)</em>.<br>\n<br>\nI really hate the term Widget. I despise it. I would have even preferred \"Module\".<br>\n<br>\nSorry, rant over...<br>\nLet me work out all the points you've raised. It's not just understanding what you mean, but it's working out how to actually implement all this. That's what everyone forgets: it's not just the request and communicating the idea across -- it's then me trying to put something together that hopefully works the way people want.<br>\n<br>\n... and if I get it wrong, you'll have to draw me a picture!! (no, I'm not joking - an if-then diagram) -- as otherwise we'll both go around in circles  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 23193,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-11T06:23:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nA groan. A definite groan.\n</div></blockquote>\n\nfair enough <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> . \"exGroup\"??<br>\n<br>\nThe more I think about it, having a reference via label<br>\n<br>\ncontrol label \"myLabel\" [of group \"myGroup\"]<br>\n<br>\nwould be useful in other circumstances. Always assuming, as you say, that it is not too complex to implement. Actually It would not be too hard to implement in wt as a wte extension, but a fast built-in would clearly be better.<br>\n<br>\nAs to \"this group\" I guess it is just \"the group of me\", or \"the group of the target\", according to context, so would not need its own implementation.<br>\n<br>\n[Wouldn't have to be the particular property label of course, but it seems to be a natural choice.]",
+   "id": 23220,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-12T01:20:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is an elegant solution, I like it.<br>\n<br>\nThere was no way to reference something specifically \"in a group\" until this point, and this is only experimental.<br>\nThe reason I say it's elegant is because all the commands already exist of course, and the tokenizer likes script that is unique such as \"...of control label...\" because that's not mentioned anywhere else.<br>\n<br>\n...And I only needed a dispatcher, (to work like a signpost), to point the interpreter in a particular direction (rather than adding more code), I can just delegate it down the line to what's already there. This way, I don't have to add loads of extras to each command (and risk potentially breaking something with a sunday morning edit  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ).<br>\n<br>\nSo, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/referencing-by-label.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try this</a>:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10675\" class=\"postimage\" alt=\"Screenshot 2026-07-12 at 09.25.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-12 at 09.25.40.png (17.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt's baby-steps at first, just getting/setting properties of an object by it's label and using 'control', not referencing name (which might change). I'm just working on supporting \"...of this group...\" as well...<br>\n<br>\nedit: added \"this group\" script to the cyan button.<br>\n(This forum is really slow at the moment).",
+   "id": 23222,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-12T08:29:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "looking good!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 23231,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-12T13:28:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have belatedly realised there is a serious flaw in my model for scripting export groups, if we use the label property for referencing controls. The label property of each control must not be changed for the scripts to continue working. But for buttons, the user is very likely to need to change the label. For example in your implementation of a segmentedButton group, the  button \"segment 1\" would certainly be given a new user label after import.<br>\n<br>\nI am not suggesting you throw away the code you have just written for\n<blockquote class=\"uncited\"><div>\ncontrol label &lt;labelValue&gt; [of group &lt;groupName&gt;]\n</div></blockquote>\nI think this is useful in its own right, and should be kept. <br>\n<br>\nBut  for use with export groups we need parallel code using a different property. We could eg have <br>\n<br>\ncontrol exportLabel &lt;labelValue&gt; [of group &lt;groupName&gt;]<br>\n<br>\nwhich would associate with export groups. <br>\n<br>\nOr, and I think I prefer as it suggests a more general usage, the neutral term \"tag\"<br>\n<br>\ncontrol tag &lt;tagValue&gt; [of group &lt;groupName&gt;]<br>\n<br>\nApologies for not thinking this through before!",
+   "id": 23238,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-13T00:09:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23238#p23238\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 13, 2026 12:09 am</span></cite>\nApologies for not thinking this through before!\n</div></blockquote>\n\nNot a problem, it actually makes a lot of sense. I prefer tag too. It's clean.<br>\nAll controls now get a unique tag when they are created. This is only assigned once upon their creation. It \"should\" mean that each tag is truly unique. However, if by some random fluke, two controls ever did end up with the same tag, it won't crash the interpreter (the DOM is not confused by multiple tags of the same value like it is with the name).<br>\n<br>\nI'm just working on wiring this up the same as the label referencing I added (friday/saturday) because it can work the same way, cleanly without touching any other function:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10693\" class=\"postimage\" alt=\"by-tag.png\"></dt>\n\t\t\t\t\t\t<dd>by-tag.png (34.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23245,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-13T08:19:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just been testing with the \"import group\" command, and the \"import group using autorename\" -- making sure that tags can't get changed and always remain constant.<br>\nSo importing multiple copies of the same saved group works this way, however because the tag is the same on both, webtalk finds the first control with the matching tag and targets that.<br>\n<br>\nAs you said, this is why \"of this group\" is handy (actually, vital to target the right control):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the backgroundColor of control tag \"4pg2nqbz308\" of this group to red</code></pre></div>\n\nI'm still testing and tweaking it, but should be able to upload it in a couple of hours.",
+   "id": 23249,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-13T09:20:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That was a long couple of hours! (sorry, real life) -- <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/set-using-tag.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try this demo stack</a>. Doesn't look like much, but should mean tags are working.",
+   "id": 23252,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-13T16:50:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Looking forward to using it!<br>\n<br>\nCould I clarify what Import now does? I see 3 possibilities. I am hoping  case (C) is what actually happens though I could live with (B). I suspect (B) is what you have currently implemented.<br>\n<br>\n(A) Import controls DOES NOT rename controls to avoid conflicts OR rewrite scripts<br>\n Import group using autorename DOES rename controls AND rewrite scripts to attempt to account for the name changes<br>\n<br>\n(B) Import group DOES NOT rename controls OR rewrites scripts;<br>\n Import group using autorename DOES rename controls BUT DOES NOT rewrite scripts<br>\n<br>\n(C) Import group DOES rename controls BUT DOES NOT rewrites scripts;<br>\n Import group using autorename rewrites the scripts to attempt to account for name changes. <br>\n<br>\nMy reasoning:<br>\n<br>\nI think  (A) is no good at all, since it does not give the required flexibility for the user: you have both renaming and rewriting or neither.<br>\n<br>\n(B) the simple command Import group could fail because of name conflicts; and auto - rewriting scripts is not available. I could live with B, because I would only ever use Import group using autorename.<br>\n<br>\n(C) will never fail because of name conflicts. It does allow for auto-rewriting if the user wants it, though I don't think rewriting scripts would work in many case and in some cases could corrupt the script. It would be simplest for me since I would just use the short form import group.<br>\nBut, importantly, in this case the name is wrong - it should be \"Import group using autorewrite\".",
+   "id": 23272,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-14T00:56:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nCould we make the tag property settable please? <br>\n<br>\nIt's nice that it creates a  tag on initial creation of the control (if not preset by the JSON I presume), but to be useable (or at least convenient) the user often needs to be able to set it to something meaningful. BTW why not just use the name of the control as the initial tag, rather than a random string? The name is unique after all. Or the ID. <br>\n<br>\nFor example, in my segmentedButton group, I want to be able to set the tag for each control to be the original name of the control<br>\n  controller --- tag = \"controller\"<br>\n  segment 1 --- tag = \"segment 1\" etc<br>\n<br>\nSo that<br>\na) in the code I can reference controls easily\n <blockquote class=\"uncited\"><div>\nset the width of control tag \"segment 1\" of this group to 90\n</div></blockquote>    <br>\n   rather than\n<blockquote class=\"uncited\"><div>\nset the width of control tag \"avdjqd76\" to 90 -- was that the right random string for this control ??<br>\n-- oops no that's not right, that was segment 2. I'd better set up a function  to convert my names to tags...\n</div></blockquote>\n\nand b) a simple user-interface can be established for customising the imported group\n  <blockquote class=\"uncited\"><div>\nsend setSegmentProperty(\"fillColor\",cyan) to control tag \"controller\" of group \"mySegmentedButtonGroup\"\n</div></blockquote>",
+   "id": 23273,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-14T02:20:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23272#p23272\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 14, 2026 12:56 am</span></cite>\nLooking forward to using it!<br>\n<br>\nCould I clarify what Import now does? I see 3 possibilities...\n</div></blockquote>\n\nCurrently:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Import group</code></pre></div>\nimports the group as is, no renaming of the controls, or the group, or any modification to any scripts<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Import group using autorename</code></pre></div>\nimports the group, checking the names of each nested control and renaming as appropriate. Renaming those references in the script of every control mentioned, also ensuring the group name is renamed if it's also a duplicate.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23272#p23272\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 14, 2026 12:56 am</span></cite>\n(C) will never fail because of name conflicts. It does allow for auto-rewriting if the user wants it, though I don't think rewriting scripts would work in many case and in some cases could corrupt the script. It would be simplest for me since I would just use the short form import group.<br>\nBut, importantly, in this case the name is wrong - it should be \"Import group using autorewrite\".\n</div></blockquote>\n\nautorewrite / autorename -- I would argue autorewrite is also wrong as we are renaming controls  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23311#p23311\" class=\"postlink\" rel=\"nofollow ugc noopener\">Onto the next</a>. (now this site is behaving itself again).",
+   "id": 23310,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-15T09:38:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That isn't going to work!!<br>\n<br>\nWe need the option of renaming controls but not rewriting scripts!<br>\n<br>\nI don't believe rewriting scripts works in the cases I have outlined, but renaming controls is necessary. I don't care if the option of rewriting scripts is available, but the option of NOT rewriting MUST be available.",
+   "id": 23312,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-15T10:40:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23312#p23312\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 15, 2026 10:40 am</span></cite>\nWe need the option of renaming controls but not rewriting scripts!\n</div></blockquote>\n\nDone, controls are now just renamed with the autorename option, and scripts are no longer touched.",
+   "id": 23315,
+   "notices": [],
+   "subject": "Re: export/import group",
+   "time": "2026-07-15T11:03:34+00:00"
+  }
+ ],
+ "title": "export/import group"
+}

@@ -1,0 +1,67 @@
+{
+ "forum": 8,
+ "id": 1021,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm digging around in various functions, to see what might be left over and interesting.<br>\nI stumbled on this. Does anyone have any ideas as to what it's intended to do?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on revVerboseDebug pWhat\n   global gREVVerboseDebug\n   set the cVerboseDebug of stack \"revPreferences\" to pWhat\n   -- setting this 'cause its going to crash, so save now\n   -- MM-2011-03-13: [[ Bug 10073]] Make sure the stack file version is maintained at 2.7 for backwards compatability reasons\n  revInternal__SavePreferences\n   set the cVerboseDebug of stack \"revPreferences\" to pWhat\n   set the messageMessages to pWhat\n   put pWhat into gREVVerboseDebug\n   if pWhat then\n      delete file \"verboseLog.txt\"\n      open file \"verboseLog.txt\" for text write\n   end if\nend revVerboseDebug</code></pre></div>",
+   "id": 8134,
+   "notices": [],
+   "subject": "Digging through functions",
+   "time": "2024-04-21T10:17:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The fact that '2.7' is mentioned suggests that is a fairly ancient bit of code.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>pWhat</code></pre></div>\n\nor rather the role it seems to perform there makes me think of the 5 levels in HyperCard:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3265\" class=\"postimage\" alt=\"HCIntro8.gif\"></dt>\n\t\t\t\t\t\t<dd>HCIntro8.gif (2.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<a href=\"https://vintageapple.org/macprogramming/pdf/HyperCard_Users_Guide_1987.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://vintageapple.org/macprogramming ... e_1987.pdf</a>",
+   "id": 8135,
+   "notices": [],
+   "subject": "Re: Digging through functions",
+   "time": "2024-04-21T10:38:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It was the line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- setting this 'cause its going to crash, so save now</code></pre></div>\nthat got my attention.",
+   "id": 8136,
+   "notices": [],
+   "subject": "Re: Digging through functions",
+   "time": "2024-04-21T11:11:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In the light of that line of code you wonder why the whole thing was left in the IDE and not removed.",
+   "id": 8139,
+   "notices": [],
+   "subject": "Re: Digging through functions",
+   "time": "2024-04-21T12:03:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Presumably . . .<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the cVerboseDebug of stack \"revPreferences\" to pWhat</code></pre></div>\n\npWhat is a variable, so the first thing has to be to find out if verbose debugging can have parameters.<br>\n<br>\n<a href=\"https://livecode.com/topic/debugging/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/topic/debugging/</a><br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Verbose_mode\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Verbose_mode</a><br>\n<br>\nQueer, as as far as I can understand debugging is either verbose or not, and verbose debugging is not something that admits of degree.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3269\" class=\"postimage\" alt=\"Screenshot 2024-04-21 at 16.35.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-04-21 at 16.35.14.png (188.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8140,
+   "notices": [],
+   "subject": "Re: Digging through functions",
+   "time": "2024-04-21T13:28:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8140#p8140\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Apr 21, 2024 1:28 pm</span></cite>\nPresumably . . .\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the cVerboseDebug of stack \"revPreferences\" to pWhat</code></pre></div>\n</div></blockquote>\npWhat is passed either a true or false, <em class=\"text-italics\">on revVerboseDebug pWhat</em> - It's the rest I'm wondering about. Perhaps ties into something in the revPreferences stack or the engine itself.<br>\n<br>\nSeems to dump whatever it would be to a text file. Of course, there are varying levels of verbosity. <br>\n<br>\nI don't know what relevance that image above has to do with anything, but it just means yet more scrolling for someone following along  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\">",
+   "id": 8145,
+   "notices": [],
+   "subject": "Re: Digging through functions",
+   "time": "2024-04-21T17:22:01+00:00"
+  }
+ ],
+ "title": "Digging through functions"
+}

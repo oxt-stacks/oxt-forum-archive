@@ -1,0 +1,37 @@
+{
+ "forum": 10,
+ "id": 1929,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Loadable  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_twisted.gif\" width=\"15\" height=\"17\" alt=\":twisted:\" title=\"Twisted Evil\">  Code Modules (LCM) are what I'm referring to xBuilder .lcm files as now.<br>\nThese are the byte code files that are the product of compiling xBuilder code with lc-compile (in the runtime folder), <br>\nthe byteCode is the 'executable' part of xBuilder extensions packages.<br>\n<br>\nLCM is not the same as a Loadable Code Extension file (.lce) that is the 'package' format, which is a zip compressed file containing the compiled .lcm, and optionally other files like API.lcdoc (dictionary file), code (binaries of any foreign code libraries being wrapped), support (contains icons for the extension, default scripts (for widgets), resources (images, sounds, etc.), etc.<br>\n<br>\nThis demo stack is a variation on a previous idea I had where I used Base64 encode/decode to the binary lcm so that they could be stored in a text-only scriptOnly file (more version control friendly). This method doesn't use B64 encoding, instead it stores the binary data in a custom property set. So it won't work with 'scriptOnly' stack, but on the flip side Base64 adds extra file size.  I'd like to support both methods, eventually. But the idea is a customProperty set that acts as a stand-in for Mac Classic / HyperCard's Resource Fork.<br>\n<br>\nThe TL;DR... this demo loads extension byte code and has a few modules included to demonstrate (which quickly confirms that the module has loaded properly). I put a little extra code in the vector-drawing module demo, fun stuff.<br>\nGive it a spin.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9719\" rel=\"nofollow ugc noopener\">Embed_LCM_in_stack.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(268.38 KiB) Downloaded 72 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAgain this embeds/loads/unloads the byte code module ONLY, no docs, icons, or other data from the original extension package is include in the embedded set. Additionally, all of the ones I included in this stack are 'works in progress' extensions that will likely be changed sooner or later. So this is mostly useful for distribution to people who think loading an external file is too much to ask, ie. making self-contained demo stacks for xBuilder Extensions.<br>\n<br>\nBuilt as a piece of the 'Resource Manager'/Package Manager with User Repos puzzle, zeroing in on that.<br>\nShould work in the same way in LCC 9.x and OXT Lite, created / tested on macOS 15.x / Apple Silicon, the included widgets should work on any OS though (including Emscripten/HTML5).<br>\n<br>\nPlease let me know if something doesn't work, thanks.<br>\nAs always have fun.",
+   "id": 20956,
+   "notices": [],
+   "subject": "Embedded Loadable Code Modules (LCM )",
+   "time": "2026-03-22T00:44:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh I should mention, if anyone is interested, I did some basic reverse engineering of the inherited .lcm bytecode format...<br>\n<br>\n• LCM files begin with two ascii char \"LC\" (because of course they do  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\n<br>\n• Which is followed by 4 bytes (32bits) of ? Maybe a length? that would make sense<br>\n<br>\n• followed by the module id, which is those reverse-dns-styled strings like \"org.openxtalk.oxtslider\" used to identify modules, I assumed these should be all characters within the printable ASCII range (bytes 32 to 127), so I used that to find the end of the string. Null char (0) would pick up extra bytes in multi-byte unicode characters, so avoiding (0) zero (which traditionally delimits text strings in C language), also excluding tab (9), cr &amp; lf too, which in the end seems to work every time for extracting the module ID (only limited testing so far).<br>\n<br>\n• The module ID is followed by identifiers of the dependencies includes from the LCB source 'use' commands, which when viewed in a text editor look like \"com.livecode.objccom.livecode.widgetscom.livecode...\" not sure what delimits those, might be doubled-nulls? ... or something odd like like XOFF (ascii 19) control char...<br>\n<br>\n• If you scroll through the rest of the file, you will see the xBuilder code's symbol/handler names, and references to internal / external symbol names (internal binding names mostly start with MetaCard ''MC' like 'MCStack') which come from the FFI binding (including in canvas drawn widgets, they're \"internal\" bindings because libSKia is included in the Engine) mixed in with occasional other binary stuff and maybe some assembly lang looking junk. <br>\n<br>\nAnyway, that's as far as I went with that. I was only really interested in extracting the module ID from the files header, which I got working (it's a function, it's set up to eventually be moved into a library). Since the OXT Community stuff only deals in Open Source Extensions where we have the LCB that produced the byteCode, and we have the Engine and 'lc-compile's source code too, it seems kind of pointless to try to reverse engineer the file format further than that.",
+   "id": 20957,
+   "notices": [],
+   "subject": "Re: Embedded Loadable Code Modules (LCM )",
+   "time": "2026-03-22T03:19:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's 6 extension modules included in that stack and its file size is only about 275kb! I love it.<br>\n<br>\nI should also mention that when Widgets are temporarily loaded into memory this way, the property inspector isn't going to offer editing for any of the widgets custom properties, because the other files like manifest, and .lci (interface) files from the full extension package (the .lce file) are not installed to inform the IDE of a widgets options, so to use them this way, you have to already know what properties the widget makes available to set. Which again, make this mostly useful for 'try before you install' demo stacks.<br>\n<br>\nlc-compile interestingly seems to include option for emitting 'C' source (a trans-piler?) instead of bytecode, makes think of the idea once stated that eventually the Engine would be built in xBuilder. Like these modules can be strung together into a single executable, then run it with 'lc-run' and a cli -- option which you can pass for the 'main loop' entry point handler (symbol name) to start up with. Dr. Peter Brett wrote some related blog posts on this concept, something like: 'LCB without the LC''(engine). He also did a nice post showing how to call shell command from the std C library 'directly' from xBuilder with FFI binding strings.",
+   "id": 20958,
+   "notices": [],
+   "subject": "Re: Embedded Loadable Code Modules (LCM )",
+   "time": "2026-03-22T03:50:44+00:00"
+  }
+ ],
+ "title": "Embedded Loadable Code Modules (LCM )"
+}

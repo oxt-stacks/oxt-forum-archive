@@ -1,0 +1,207 @@
+{
+ "forum": 10,
+ "id": 997,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "So I wanna slap together the smallest widget that I can that's got the weather, the news, maybe the stock market, possibly Gemini-esque junk (sounds like I can get an API key) and... that's the problem. If this thing interfaces with the Web, which it'd need to do, is the Web bit of OXT Lite (specifically, I am guessing is what I'll use) up for it? Up to date and Chromium and all that jazz?<br>\n<br>\nI seem to remember talk of OXT Lite either going to another simpler lib, or something. Maybe Paul's edition would be the better idea.<br>\n<br>\nSo, instead of having 20 \"apps\" that all do one thing, I wanna make one that does them all. But it has to be able to fetch info from the Web, securely.<br>\n<br>\nHopefully that makes sense  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nInput from tperry2x and OpenXTalkPaul would be appreciated!",
+   "id": 7631,
+   "notices": [],
+   "subject": "Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-26T07:52:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As long as you aren't expecting linux users to use the browser widget, then I'd say you should be fine to use either OXT or OXT Lite.<br>\n<br>\nThis is only because, on OXT and OXT Lite, you'd have problems...<br>\n(or rather, users opening the stack / standalone produced with OXT &amp; OXT Lite) would have problems in Linux.<br>\n<br>\nYou should be all good on Windows and MacOS though as far as I'm aware.<br>\nI'd very much appreciate a tutorial / walkthrough of how to actually do this too.",
+   "id": 7641,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-26T15:38:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7631#p7631\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 26, 2024 7:52 am</span></cite>\nSo I wanna slap together the smallest widget that I can that's got the weather, the news, maybe the stock market, possibly Gemini-esque junk (sounds like I can get an API key) and... that's the problem. If this thing interfaces with the Web, which it'd need to do, is the Web bit of OXT Lite (specifically, I am guessing is what I'll use) up for it? Up to date and Chromium and all that jazz?<br>\n<br>\nI seem to remember talk of OXT Lite either going to another simpler lib, or something. Maybe Paul's edition would be the better idea.<br>\n<br>\nSo, instead of having 20 \"apps\" that all do one thing, I wanna make one that does them all. But it has to be able to fetch info from the Web, securely.<br>\n<br>\nHopefully that makes sense  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nInput from tperry2x and OpenXTalkPaul would be appreciated!\n</div></blockquote>\n\nBy 'Widget', I'm guessing you mean using the Browser Widget, and don't mean writing an Extension Builder Widget module?<br>\n<br>\nI've had the Browser Widget work OK for me on some Linux, but it goes all nutty on others.",
+   "id": 7649,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-26T21:42:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I might have the wrong end of the stick here.<br>\n<br>\nI thought of a way to maybe achieve a floating weather forecast stack (if that's what you wanted). <br>\n<br>\nYou could have this as a regular stack, with a custom window shape - perhaps a mask PNG, with a subtle blur to fade it into your desktop. <br>\n<br>\nIt could read HTTPS data every x minutes from a site that contains open-source weather data. <br>\n<br>\nYou could then write some custom script to translate the data into a format you can use and store in variables etc. <br>\n<br>\nThen, have weather graphics that position themselves via script, depending on the data received. <br>\n<br>\nIf that's not what you mean, and I've got the wrong idea - can I clarify as what you mean by a widget. Do you mean making a widget that appears in the tools palette instead, that users can drop into their stacks?<br>\n<br>\nThere's lots of ways you could get Https data, using commands through the shell function that are common to all OSs (or at least return identical data with slightly varying shell syntax). <br>\nThat way, you don't have to use a browser widget at all. You can also set the hideconsolewindows to true to stop any terminal / shell command windows from popping up.<br>\n<br>\nI wouldn't necessarily advise using the built in URL reading commands included in the IDE as timeouts and things need to be handled. Running the fetch data commands through the shell function takes care of all of that by the OS for you.",
+   "id": 7653,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-26T22:25:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7649#p7649\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 26, 2024 9:42 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7631#p7631\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 26, 2024 7:52 am</span></cite>\nSo I wanna slap together the smallest widget that I can that's got the weather, the news, maybe the stock market, possibly Gemini-esque junk (sounds like I can get an API key) and... that's the problem. If this thing interfaces with the Web, which it'd need to do, is the Web bit of OXT Lite (specifically, I am guessing is what I'll use) up for it? Up to date and Chromium and all that jazz?<br>\n<br>\nI seem to remember talk of OXT Lite either going to another simpler lib, or something. Maybe Paul's edition would be the better idea.<br>\n<br>\nSo, instead of having 20 \"apps\" that all do one thing, I wanna make one that does them all. But it has to be able to fetch info from the Web, securely.<br>\n<br>\nHopefully that makes sense  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nInput from tperry2x and OpenXTalkPaul would be appreciated!\n</div></blockquote>\n\nBy 'Widget', I'm guessing you mean using the Browser Widget, and don't mean writing an Extension Builder Widget module?<br>\n<br>\nI've had the Browser Widget work OK for me on some Linux, but it goes all nutty on others.\n</div></blockquote>\n\nThink a weather forecast getter with a whole lot of other different tabs for notes, all the junk I mentioned... but with a minimalist UI (maybe a tab per thingy)<br>\n<br>\nLike a 90's version that's UI minimalist that doesn't pop fade whiz bang bounce and etc.<br>\n<br>\nBut yes, I do mean the Browser Widget. What's the best way we have for a non-\"nutty\" Browser Widget? Could we at least update the one we've got?",
+   "id": 7656,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T00:57:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7653#p7653\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 26, 2024 10:25 pm</span></cite>\nI might have the wrong end of the stick here.<br>\n<br>\nI thought of a way to maybe achieve a floating weather forecast stack (if that's what you wanted). <br>\n<br>\nYou could have this as a regular stack, with a custom window shape - perhaps a mask PNG, with a subtle blur to fade it into your desktop. <br>\n<br>\nIt could read HTTPS data every x minutes from a site that contains open-source weather data. <br>\n<br>\nYou could then write some custom script to translate the data into a format you can use and store in variables etc. <br>\n<br>\nThen, have weather graphics that position themselves via script, depending on the data received. <br>\n<br>\nIf that's not what you mean, and I've got the wrong idea - can I clarify as what you mean by a widget. Do you mean making a widget that appears in the tools palette instead, that users can drop into their stacks?<br>\n<br>\nThere's lots of ways you could get Https data, using commands through the shell function that are common to all OSs (or at least return identical data with slightly varying shell syntax). <br>\nThat way, you don't have to use a browser widget at all. You can also set the hideconsolewindows to true to stop any terminal / shell command windows from popping up.<br>\n<br>\nI wouldn't necessarily advise using the built in URL reading commands included in the IDE as timeouts and things need to be handled. Running the fetch data commands through the shell function takes care of all of that by the OS for you.\n</div></blockquote>\n\nOoooh, see my post back to Paul, but there's some good stuff in here (do it on the command-line, not the Widget.)<br>\n<br>\nI don't actually mind a bit of visual pizazz, but ALL THE THINGS drives me bonkers; just DO IT FOR CRIPE'S SAKE.<br>\n<br>\nSo we're thinking like wget/curl/something?",
+   "id": 7657,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T01:00:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7656#p7656\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 12:57 am</span></cite>\nWhat's the best way we have for a non-\"nutty\" Browser Widget? Could we at least update the one we've got?\n</div></blockquote>\nIf using a Linux, use 64bit and used a distro that's known to work OK with the Browser Widget. <br>\nIt works well enough for me use using Ubuntu Studio with KDE Plasma UI, it seems to work OK with XFCE Xubuntu builds too. <br>\nOther Linux distros, like ElementaryOS (which I like for its macOS like vibe, but they do a lot of things differently than other distros) it does weird things, seems to have trouble binding rendering to a stack's window. I think some of these problems may be with Wayland (versus the older X-win compositor). We need more testing to narrow these issues down.<br>\n<br>\nI think Tom/OXT Lite may have updated something with the CEF Framework on Linux?<br>\n<br>\nOn macOS (since version 8 IIRC) the Browser Widget uses the macOS WebKit (Safari's engine).<br>\n<br>\nWindows uses the Chromium CEF Framework just like the Linux build, but Windows version doesn't have any of the problems Linux version exhibits.<br>\n<br>\nI don't use OXT for anything that needs to be secure or confidential, but for mixing some HTML /JS embedded within xTalk stack, and for just pulling some weather data available to general public from some site, even a two year old version of CEF Framework should be fine for that sort of thing.<br>\n<br>\nSince you're mostly planning on just pulling data from Web APIs, probably JSON formatted, and then flowing the data into your own UI, you could and you might be better off using libURL or CURL CLI or similar instead of Browser Widget.",
+   "id": 7659,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T01:36:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7659#p7659\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 1:36 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7656#p7656\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 12:57 am</span></cite>\nWhat's the best way we have for a non-\"nutty\" Browser Widget? Could we at least update the one we've got?\n</div></blockquote>\nIf using a Linux, use 64bit and used a distro that's known to work OK with the Browser Widget. <br>\nIt works well enough for me use using Ubuntu Studio with KDE Plasma UI, it seems to work OK with XFCE Xubuntu builds too. <br>\nOther Linux distros, like ElementaryOS (which I like for its macOS like vibe, but they do a lot of things differently than other distros) it does weird things, seems to have trouble binding rendering to a stack's window. I think some of these problems may be with Wayland (versus the older X-win compositor). We need more testing to narrow these issues down.<br>\n<br>\nI think Tom/OXT Lite may have updated something with the CEF Framework on Linux?<br>\n<br>\nOn macOS (since version 8 IIRC) the Browser Widget uses the macOS WebKit (Safari's engine).<br>\n<br>\nWindows uses the Chromium CEF Framework just like the Linux build, but Windows version doesn't have any of the problems Linux version exhibits.<br>\n<br>\nI don't use OXT for anything that needs to be secure or confidential, but for mixing some HTML /JS embedded within xTalk stack, and for just pulling some weather data available to general public from some site, even a two year old version of CEF Framework should be fine for that sort of thing.<br>\n<br>\nI mean, for right now, I'm thinking just for me, so there's little to worry over. But you never can be too sure.<br>\n<br>\nSince you're mostly planning on just pulling data from Web APIs, probably JSON formatted, and then flowing the data into your own UI, you could and you might be better off using libURL or CURL CLI or similar instead of Browser Widget.\n</div></blockquote>\n\nMentioning secure and confidential, I don't roll that way either, but say we wanted to save the app state / prefs outside the app in something like an AES-256 file that's password protected (so we could get \"more\" sensitive.) Any ideas on that kinda nonsense?",
+   "id": 7660,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T01:50:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7660#p7660\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 1:50 am</span></cite>\nMentioning secure and confidential, I don't roll that way either, but say we wanted to save the app state / prefs outside the app in something like an AES-256 file that's password protected (so we could get \"more\" sensitive.) Any ideas on that kinda nonsense?\n</div></blockquote>\n\nYou can use OpenSSL from shell command, a quick search found this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>openssl aes-256-cbc -d -md md5 -in /Users/Desktop/encrypted.txt.enc -out /Users/Desktop/decrypted.txt\n</code></pre></div>",
+   "id": 7661,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T02:13:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7661#p7661\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 2:13 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7660#p7660\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 1:50 am</span></cite>\nMentioning secure and confidential, I don't roll that way either, but say we wanted to save the app state / prefs outside the app in something like an AES-256 file that's password protected (so we could get \"more\" sensitive.) Any ideas on that kinda nonsense?\n</div></blockquote>\n\nYou can use OpenSSL from shell command, a quick search found this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>openssl aes-256-cbc -d -md md5 -in /Users/Desktop/encrypted.txt.enc -out /Users/Desktop/decrypted.txt\n</code></pre></div>\n</div></blockquote>\n\nThanks. I know my way around the command line enough for a home server kinda thing, but every command? Pfft.<br>\nShould've Googled with the idea \"command line\" in mind though, my bad.",
+   "id": 7662,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-27T02:36:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7662#p7662\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 2:36 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7661#p7661\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 2:13 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7660#p7660\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 27, 2024 1:50 am</span></cite>\nMentioning secure and confidential, I don't roll that way either, but say we wanted to save the app state / prefs outside the app in something like an AES-256 file that's password protected (so we could get \"more\" sensitive.) Any ideas on that kinda nonsense?\n</div></blockquote>\n\nYou can use OpenSSL from shell command, a quick search found this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>openssl aes-256-cbc -d -md md5 -in /Users/Desktop/encrypted.txt.enc -out /Users/Desktop/decrypted.txt\n</code></pre></div>\n</div></blockquote>\n\nThanks. I know my way around the command line enough for a home server kinda thing, but every command? Pfft.<br>\nShould've Googled with the idea \"command line\" in mind though, my bad.\n</div></blockquote>\nCool, glad to help. After 24+ years of dealing with Unix(es) (mostly the one underneath macOS) and some Linuxese, I'm still discovering new command lines things on a regular basis. I think I've looked at more command line stuff since getting involved with OXT project then ever before. It seems most things you might want a computer to do can be done from command line, which is great if you like typing lots of text at a command prompt (which I do not).<br>\nFurther reading:<br>\n<a href=\"https://superuser.com/questions/1329658/how-can-i-encrypt-decrypt-aes-256-cbc-with-openssl\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://superuser.com/questions/1329658 ... th-openssl</a>",
+   "id": 7699,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-03-28T01:26:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I had an idea on how we can 'open up' making widgets possible for everyone.<br>\nPlease see post <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=7796#p7796\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtop ... 7796#p7796</a>",
+   "id": 7797,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-06T05:48:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "This isn't flat out *stopping me* from making what I'm thinking of, but I'd sure have it up and running faster. A LOT FASTER.<br>\n<br>\nRe: the thread you sent me to, just so we don't get completely, er, cross-threaded?",
+   "id": 7811,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-06T12:00:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think anything that can help or at least make the process of making widgets easier has to be a good thing. It's only a rough idea at the moment, and nothing may come of it - depends on what Paul thinks. I didn't / wasn't meaning to step on his toes - I mean, he's put pages of info together on LC builder that widgets seem to be constructed in, and I didn't like to say 'sorry, I don't get any of that' (I was trying to be polite, funny really - as I tend to upset people most of the time, unintentionally). <br>\n<br>\nBut not meaning to ruffle anyone's feathers, and I'm sure that LC builder info makes sense to someone. It's just that I was investigating a potential easier / simpler way of doing things.",
+   "id": 7815,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-06T13:34:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "On another forum, there was talk about setting up a way to make 'widgers' using ONLY xTalk, and NOT lcb . . .<br>\n<br>\nOf course, at that point one could stop using the slightly ambiguous term 'widget' and simply call them 'new objects'.<br>\n<br>\n<strong class=\"text-strong\"><br>\n<span style=\"color:#00cc00\">Edit by moderator: made some edits to your post, removing a few phrases that we need to be mindful of.</span><br>\n</strong>",
+   "id": 7822,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-06T13:51:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7822#p7822\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 06, 2024 1:51 pm</span></cite>\nOn another forum, there was talk about setting up a way to make 'widgers' using ONLY xTalk, and NOT lcb . . .<br>\n<br>\nOf course, at that point one could stop using the slightly ambiguous term 'widget' and simply call them 'new objects'.<br>\n<br>\n<strong class=\"text-strong\"><br>\n<span style=\"color:#00cc00\">Edit by moderator: made some edits to your post, removing a few phrases that we need to be mindful of.</span><br>\n</strong>\n</div></blockquote>\nI'm not against the idea of script-object-based 'Widgets' at all, Extension Builder is not the answer to everything and everyone. Most of the widgets I've made, like the Piano Widget, I had previously implemented in regular xTalk (I even had a HyperCard version of the Piano).<br>\nBut we can already make custom controls 'widgets' with just regular xTalk/Grouped Controls, which is exactly what the DataGrid stuff is. I think all we really need to do is make the 'Object Library' into a 'Custom Objects'/User Tools palette so its functionality is more readily accessible.",
+   "id": 7946,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-11T01:49:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "OK. If on another forum...<br>\n<br>\n... call it something else.<br>\n<br>\nHowever, I don't think that in general, we should be comparing notes with... anyone really, unless they clash directly, then we want no such clash.<br>\n<br>\nSo yes, make it like XCMD/XFCN (I just spoke HyperCard 2.x) and give it the properly descriptive name, but not the same name.<br>\n<br>\n<br>\n*I* said widget. What I meant by it is a thing that gives you info you don't want to have to go obtain with a silly app, like Stocks, News, Weather, et al... to death.<br>\n<br>\nI want to combine them all so I don't need twenty-something \"apps\" to tell me what I need to know for the day.",
+   "id": 7968,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-11T17:56:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Certainly the term 'widget' is ambiguous and show GO. 'Widget' is used by MacOS for silly on-screen things that distract you from your work.<br>\n<br>\nhere's a few fairly daft alternatives:<br>\n<br>\n1. Strap-on.<br>\n<br>\n2. Sidecar.<br>\n<br>\n3. Enhancement Package.<br>\n<br>\n4. Outrider.<br>\n<br>\n5. Rinaldi.",
+   "id": 7972,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-11T18:25:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "A widget was also used in the late 1980s and 1990s (in my locale) to describe the thing that a company spit out. Their product.<br>\n<br>\nThat means? OXT is our \"widget.\"<br>\n<br>\nNow, do we have to call it that? No, but it still is.",
+   "id": 7977,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-11T19:23:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Whenever I hear the term widget, I think of the thing that went inside cans of beer (J. Smiths?).",
+   "id": 7981,
+   "notices": [],
+   "subject": "Re: Wanna Make Myself a \"Widget\"... but (OXT Lite)",
+   "time": "2024-04-11T21:04:13+00:00"
+  }
+ ],
+ "title": "Wanna Make Myself a \"Widget\"... but (OXT Lite)"
+}

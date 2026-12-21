@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1458,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://forums.livecode.com/viewtopic.php?p=234010#p234010\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 10#p234010</a><br>\n\n<blockquote class=\"uncited\"><div>Since a long time, you've been able to run javascript in</div></blockquote> xTalk <blockquote class=\"uncited\"><div>by simply calling it through</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do [javascript code] with \"javascript\"</code></pre></div>\n\nThis is also something that needs to be plugged both in the legacy IDE and any upcoming webTalk.",
+   "id": 14910,
+   "notices": [],
+   "subject": "Javascript",
+   "time": "2025-05-07T15:09:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14910#p14910\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 3:09 pm</span></cite>\n<a href=\"https://forums.livecode.com/viewtopic.php?p=234010#p234010\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 10#p234010</a>\n<blockquote class=\"uncited\"><div>Since a long time, you've been able to run javascript in</div></blockquote> xTalk <blockquote class=\"uncited\"><div>by simply calling it through</div></blockquote>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do [javascript code] with \"javascript\"</code></pre></div>\n</div></blockquote>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">What works</span></strong><br>\n\n<ul><li>Standard ECMAScript 5 (ES5) and some ES6+: Basic JavaScript syntax, operators, control flow (if, while, for, etc.), math, strings, arrays, objects.</li></ul>\n\n<ul><li>Math functions, string manipulation, basic array operations.</li></ul>\n\n<ul><li>JSON parsing and stringifying: Useful for exchanging data between LiveCode and JavaScript.</li></ul>\n\n<ul><li>Safe expressions: You can evaluate simple expressions and get results back into LiveCode variables.</li></ul>\n\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Key limitations</span></strong><br>\n\n<ul><li>No access to browser-specific APIs</li></ul>\n\n<ul><li>No access to window, document, DOM, fetch, alert, etc. (no access to the DOM is a deal breaker)</li></ul>\n\n<ul><li>You're not running in a full browser environment — it's not a browser.</li></ul>\n\n<ul><li>Limited JavaScript engine</li></ul>\n\n<ul><li>LiveCode uses a lightweight embedded JS engine.</li></ul>\n\n<ul><li>Some newer ES6+ features (like async/await, Promises, let/const, arrow functions) may not be supported, or behave inconsistently across platforms.</li></ul>\n\n<ul><li>No access to LiveCode variables or context inside JavaScript</li></ul>\n\n<ul><li>The JavaScript you run cannot access LiveCode variables or handlers directly.</li></ul>\n\n<ul><li>You have to manually pass values in and out (e.g., via do ... with ... or the result).</li></ul>\n\n<ul><li>Error handling is basic</li></ul>\n\n<ul><li>JS runtime errors may be returned in the result or as an empty string — debugging is awkward.</li></ul>\n\n<ul><li>Syntax errors or exceptions in JS don't always produce clear LiveCode errors.</li></ul>\n\n<ul><li>Security sandbox</li></ul>\n\n<ul><li>The JS engine is sandboxed — no file access, no network access, no system-level APIs.</li></ul>\n\n<ul><li>No DOM rendering</li></ul>\n\n<ul><li>Even if you return HTML from JS, it won’t render in a browser-like way unless you explicitly use a browser widget or external web view. Note: Browser widget is unsupported in Linux.</li></ul>\n\n<ul><li>Limited performance</li></ul>\n\n<ul><li>It’s fine for short scripts, but long-running or computationally intensive JS might slow down or hang LiveCode.</li></ul>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14910#p14910\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 3:09 pm</span></cite>\nThis is also something that needs to be plugged both in the legacy IDE <strong class=\"text-strong\">and any upcoming webTalk</strong>.\n</div></blockquote>\nEmphasis mine: webtalk is written in javascript, but I haven't implemented the 'do [script] with [\"javascript\"]'. It would be doable, but not the applescript version.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Workaround Techniques</span></strong><br>\n\n<ul><li>Exchange data via JSON:</li></ul>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"JSON.stringify({x: 1, y: 2})\" into tJS\ndo tJS as \"javascript\"\nput the result into tResult</code></pre></div>\n\n<ul><li>Run JavaScript in a browser widget for full DOM/API access if needed. (possible, but not for Linux)</li></ul>\n\n<ul><li>Use revExecuteJavaScript (in browser widgets only) for actual browser-context code execution.</li></ul>",
+   "id": 14911,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T15:55:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>plugging the legacy IDE in webtalk</div></blockquote>\n\nYou misunderstand that one:<br>\n<br>\nPlugging the possibility of using javascript inwith either the IDE or webTalk.<br>\n\n<blockquote class=\"uncited\"><div>DOM</div></blockquote>\n\n<strong class=\"text-strong\">Document Object Model</strong><br>\n<br>\nI love the way people use acronyms assuming that everyone knows what they stand for . . .<br>\n<br>\n<a href=\"https://youtu.be/KShnPYN-voI\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/KShnPYN-voI</a><br>\n<br>\nMBP, MCP, BBG, SSE",
+   "id": 14912,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T16:08:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14912#p14912\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 4:08 pm</span></cite>\n<blockquote class=\"uncited\"><div>plugging the legacy IDE in webtalk</div></blockquote>\n\nYou misunderstand that one:<br>\n<br>\nPlugging the possibility of using javascript inwith either the IDE or webTalk.\n</div></blockquote>\nYes, I re-read your post and see what you mean now. webtalk (being itself created in javascript) has more access to everything in javascript than LC does. The LC version is very limited in what it can achieve. (as above)",
+   "id": 14913,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T16:14:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14912#p14912\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 4:08 pm</span></cite>\n<strong class=\"text-strong\">Document Object Model</strong><br>\nI love the way people use acronyms assuming that everyone knows what they stand for . . .\n</div></blockquote>\nYou asked, that's what it's called. The same as people don't often use the full phrase \"Random Access Memory\" - they use RAM instead.<br>\nI tried to detail all those points in english and non geek-speak as possible.<br>\n<br>\nSorry if you didn't read what you wanted to hear, that somehow the LC implementation of Javascript commands and functions is fully-formed, because it's not.",
+   "id": 14914,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T16:54:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, worth mentioning too that it's:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do \"[javascript]\" as \"JavaScript\"</code></pre></div>\n\n(not 'with')",
+   "id": 14915,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T17:23:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Perhaps you should correct that \"over there\".  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 14916,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T17:24:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14916#p14916\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 5:24 pm</span></cite>\nPerhaps you should correct that \"over there\".  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nThere's not much point, they'd likely want to point me towards using 'create' / zavvi (whatever it's called) and not relying on the legacy IDE and engine... but just worth mentioning that the do [script] as [alternative language] is a handy feature, but not fully-featured (there are things you can still achieve with it if you work around the limitations).<br>\n<br>\nAs I've mentioned before though, I see little point in adding to anything 'over there' when we are striving to gain users 'over here' - and since we are barred from even mentioning this site 'over there', then why go out of our way to add any corrections?<br>\n<br>\nThis is partly the reason I've added specific conditions in my license agreement prohibiting use of my project by anyone affiliated with LC: they can do their thing, we can do ours. They've made that perfectly clear on multiple occasions that this is the way things are now.",
+   "id": 14917,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T17:52:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Personally I see no real harm keeping one foot in the door: but, then, I have not been quite so badly burnt as you have.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 14918,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T18:33:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14918#p14918\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 6:33 pm</span></cite>\nPersonally I see no real harm keeping one foot in the door: but, then, I have not been quite so badly burnt as you have.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nI'd say you have been moreso, with threats you received in the past. I haven't had any of that, but I have been told in no uncertain terms that no further help would be forthcoming.",
+   "id": 14919,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T18:44:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yup: threats and so on . . .<br>\n<br>\nMaybe I'm just a bit thicker-skinned than you are, or dafter: probably a bit of both.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 14920,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T19:01:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14917#p14917\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 5:52 pm</span></cite>\nThis is partly the reason I've added specific conditions in my license agreement prohibiting use of my project by anyone affiliated with LC: they can do their thing, we can do ours. They've made that perfectly clear on multiple occasions that this is the way things are now.\n</div></blockquote>\nWhich project did you use that license with?",
+   "id": 14922,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T20:09:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Some more clarifications I think are needed here:<br>\n<br>\nAs far was I know:<br>\n'Do tJSscript as javascript' <br>\nin LiveCode / OXT Community ONLY works in a web browser context, which effectively means the stack is running either in the Emscripten / (commercial edition) WASM engine, OR the stack is running in the Browser Widget (which could be either Webkit or CEF depending on the platform).<br>\n<br>\nYou absolutely CAN do two way communication between the Emscripten engine and the Bowser Engine it's running in, but some prep is needed as you have to set up the JS handlers you want to expose from the xTalk engine side. <br>\n<br>\nYou do that by setting the javascriptHandlers property.<br>\n<br>\nWhen running in the Emscripten engine:<br>\nset the cJavascriptHandlers of this stack to pHanderList<br>\n(IRC the 'c' is important)<br>\n<br>\nWhen running JS in the browser widget:<br>\nset the javascriptHandlers of widget to pHanderList<br>\n<br>\nPreviously (LC 6.7) with the Browser eXTernal you would use these two commands:<br>\nrevBrowserAddJavaScriptHandler instanceID, handlerName<br>\nrevBrowserRemoveJavaScriptHandler instanceID, handlerName<br>\n<br>\nSo if you go here:<br>\n<a href=\"https://openxtalk-org.github.io/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTalk-Playground/</a><br>\nand paste 'put the script of this stack' into the 'message box'-like text area and then click the bottom-right button in the stack, it's JS that is passing the xTalk script into the Emscripten engine via the handler 'doXTscript' which was exposed to the JS side by setting the cJavascriptHandlers (see OpenStack handler). You can also see some other mixing in that stack script. JS needs to be passed as a string which can use double quotes which need to be 'escaped' by using xTalk 'entities' (constants \"&amp;quote&amp;\" ). That stack contains a bunch of examples of mixing JS and XTalk, including using HTML5 APIs and using an add-in JS library TinySynth.js triggering notes from script in the Piano Widget. There's examples of loading file from local disk (using fileReader API) and saving to disk in there as well.<br>\n<br>\nYou CAN do just about anything that you can do in the browser engine it's running in as far as that Browser Engine supports it. That includes manipulating DOM objects of the page it's running in (again examples in that web playground stack).<br>\n<br>\nThe problem with LC CE / OXT is that on Windows and Linux it uses a Chromium Embedded Framework (CEF) as the browser engine for the browser widget, which is now outdated but should still support ES5 / ES6. Another issue is that the build options they built CEF with doesn't include the whole shebang of what CEF can be built with support for (WebMIDI support for example), a source of frustration for some users (my self included), but still the bulk of CEF (circa 2021) is there (which adds a lot of bulk to the IDE). However when running on macOS/iOS the Browser Widget is using the OS provided WebKit as the browser engine and the Emscripten engine should run in any modern browser that supports HTML5 (which is why I was keen on trying to support the Emscripten engine build).<br>\n<br>\nIn ANY Extension Builder Widget a handler 'OnDo' can be added which enables users to send in sort-of arbitrary text. It's what the Browser Widget uses to accept 'do &lt;javascript&gt; in widget'. <br>\nI use that mechanism to allow for sending 'keydown pKey' to my 'OnScreenKeyboard Widget':<br>\ndo \"keydown' &amp; pKey in widget \"On Screen Keyboard\" <br>\nwhich is then processed by its XB 'OnDo' handler.<br>\n<br>\nOpenXION also has: do &lt;JSscript&gt; as Javascript, which I guess does whatever the JVM does with Javascript, but I haven't really played around with that. It also has 'do &lt;script&gt; as VBScript' (Windows only obviously) and 'do &lt;script&gt; as Python' (which I have tested with Python 3.x on macOS), and of course 'do &lt;script&gt; as AppleScript' on macOS.",
+   "id": 14924,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T20:17:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just to clarify, we were talking about in the LC / OXT legacy engine.<br>\nNot in emscripten or in a browser widget.<br>\nYou can do very basic one-liner javascripts, or things which don't require extensive parsing and functions without a browser widget or anything. A bit like how you can also run applescripts too. (but again, only on MacOS).<br>\n<br>\n(As I mentioned above in my reply, the browser widget does not work on Linux, however out of date that browser widget is now).<br>\n<br>\nIn the emscripten build, I know you can indeed use javascript, but that's a separate thing altogether. What we were on about was using the 'do as alternative language' function in the legacy IDE. Not with any browser widgets, not with the emscripten build, and not with any LCB extensions - but instead with the native legacy IDE alone.<br>\n<br>\nOr at least, that's the entire gist of the OP as I took it to mean. If instead they <em class=\"text-italics\">did</em> indeed mean also using the browser widget, then that's great except it only works on 2 out of 3 platforms, so it a bit of a moot point cross-platform-wise. Without using the browser widget it's very simplistic what you can run, and with the browser widget - there are still a lot of limitations. This is probably the entire reason why the emscripten build exists, but that itself is likely using depreciated APIs if we were to dig through it.",
+   "id": 14925,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T20:37:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14922#p14922\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 8:09 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14917#p14917\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 5:52 pm</span></cite>\nThis is partly the reason I've added specific conditions in my license agreement prohibiting use of my project by anyone affiliated with LC: they can do their thing, we can do ours. They've made that perfectly clear on multiple occasions that this is the way things are now.\n</div></blockquote>\nWhich project did you use that license with?\n</div></blockquote>\nNot any project here. The webtalk project specifically.<br>\n<a href=\"https://www.webtalk.tsites.co.uk\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk.tsites.co.uk</a>",
+   "id": 14926,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-07T20:38:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14926#p14926\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 8:38 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14922#p14922\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 8:09 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14917#p14917\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 5:52 pm</span></cite>\nThis is partly the reason I've added specific conditions in my license agreement prohibiting use of my project by anyone affiliated with LC: they can do their thing, we can do ours. They've made that perfectly clear on multiple occasions that this is the way things are now.\n</div></blockquote>\nWhich project did you use that license with?\n</div></blockquote>\nNot any project here. The webtalk project specifically.<br>\n<a href=\"https://www.webtalk.tsites.co.uk\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk.tsites.co.uk</a>\n</div></blockquote>\nThank you. I like the two column format, very readable.",
+   "id": 14930,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-08T00:31:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14925#p14925\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 07, 2025 8:37 pm</span></cite>\nJust to clarify, we were talking about in the LC / OXT legacy engine.<br>\nNot in emscripten or in a browser widget.<br>\nYou can do very basic one-liner javascripts, or things which don't require extensive parsing and functions without a browser widget or anything. A bit like how you can also run applescripts too. (but again, only on MacOS).\n</div></blockquote>\n<blockquote class=\"uncited\"><div>In the emscripten build, I know you can indeed use javascript, but that's a separate thing altogether. What we were on about was using the 'do as alternative language' function in the legacy IDE. Not with any browser widgets, not with the emscripten build, and not with any LCB extensions - but instead with the native legacy IDE alone.\n</div></blockquote>\nIs that so? IIRC, I tried that at one point, since Apple included JXA (Javascript for automation) along with AppleScript, as a 'OSA' type language I figured that might work, but I got the impression it does not. But maybe it requires newer versions than I tried?\n<blockquote class=\"uncited\"><div>\n(As I mentioned above in my reply, the browser widget does not work on Linux, however out of date that browser widget is now).\n</div></blockquote>\nWell to be accurate, it does 'work' sort of, it just doesn't play well with modern window managers and GTK3/4 where it has off-screen render buffer to view port problems and keyboard focus issues. It's still includes a JS runtime in CEF and can still be useful for non-interactive-web things.<br>\n\n<blockquote class=\"uncited\"><div>probably the entire reason why the emscripten build exists, but that itself is likely using depreciated APIs if we were to dig through it.</div></blockquote>\n\nI think the reason is most likely the same reason that things like Heizer's LiveCard and SuperCard 'Roadster' were created back in the late 1990s, which is to deliver xTalk stack content via a web browser.<br>\n<br>\nThe Emscripten engine build instructions in the repo do call for a now rather old version of the Emscripten Dev Kit, but i'm not aware of any deprecated APIs it uses. I believe it should work fine on modern HTML5+ browsers that support web assembly and should continue to do so indefinitely, theoretically.<br>\n<br>\nI'm off to test this theory of JS as an alternativeScripting language again...",
+   "id": 14940,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-10T04:47:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Let's test this assertion...<br>\n<br>\nFrom the message box on macOS 11.7.10:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put alternateLanguages()\n</code></pre></div>\nResult:<br>\napplescript debugger -- Hmm where this came from? Probably from Pulsar, ScriptDebugger, or other dev tool I have installed.<br>\napplescript<br>\n<strong class=\"text-strong\">javascript</strong> -- BINGO!<br>\nThis is promising, I'm sure that this wasn't the result I got on earlier version I tried this with (probably on macOS 10.10.5).<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do \"console.log('test');\" as javascript ; put the result</code></pre></div>\nResult: undefined -- which is actually GOOD because that's a Javascript error!<br>\nThat must mean there's no console.log() method...<br>\n<br>\nOK try super-simple then:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do \"'test'\" as javascript ; put the result</code></pre></div>\nResult:<br>\n\"test\"<br>\nAWESOME! <br>\nJSX does seem to work as alternateLanguage for scripting, at least on newer macOS it does.<br>\nObviously just simply returning a string isn't a very useful thing but I'm definitely going to want to dig into this further.",
+   "id": 14941,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-10T05:16:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I remember seeing it in the C++ engine source, so I knew it had support for very basic one-liners.<br>\nI will have to take the emscripten source apart at some point, as things like javascript 'keyboard.event' are depreciated.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>KeyboardEvent.keyCode, keyIdentifier</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>document.addEventListener(\"keydown\", function(event) {\n  if (event.keyCode === 13) {\n    console.log(\"Enter key was pressed\");\n  }\n});</code></pre></div>\n\nThat was replaced with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>document.addEventListener(\"keydown\", function(event) {\n  if (event.key === \"Enter\") {\n    console.log(\"Enter key was pressed\");\n  }\n});</code></pre></div>\n\n(event.key instead of event.keyCode) -- doesn't sound like much, but little changes like this in browser support will cause things to break. That's why I'd be interested in looking through the entire emscripten source in it's most recent form.",
+   "id": 14942,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-10T06:47:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No 'buggers' on MacOS 12:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7008\" class=\"postimage\" alt=\"Screenshot 2025-05-10 at 11.44.32.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-05-10 at 11.44.32.png (36.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNot noticeably different on LC 963 CE:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7009\" class=\"postimage\" alt=\"Screenshot 2025-05-10 at 11.46.18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-05-10 at 11.46.18.png (38.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14947,
+   "notices": [],
+   "subject": "Re: Javascript",
+   "time": "2025-05-10T08:42:09+00:00"
+  }
+ ],
+ "title": "Javascript"
+}

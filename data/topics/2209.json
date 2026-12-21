@@ -1,0 +1,147 @@
+{
+ "forum": 36,
+ "id": 2209,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<strong class=\"text-strong\">OpenXTalk-Beyond </strong>(or OXT-Beyond) is the latest fork based on LC Community Engine v9 and IDE that was initiated by Seth Morrow.<br>\n<br>\nThis fork largely picks up from where Tom Perry (and Terry Little's, and others) fork called OpenXTalk-Lite, which has since re-based on the older source from LC Community Version 7 (which is now called \"OXTL7\").<br>\n<br>\nI don't want to speak on Seth' behalf, but I believe the goal with OXT-Beyond fork is: <br>\nContinue to be based on version 9 engine version, while incorporating 'best-of' changes from OXT-Lite, HyperXTalk, or any other xTalk community forks and generaly useful add-ons, and to keep the source for it all available in a singe repo forked off from the original LC base (LC CE 9.7 dev branch), with the automated testing re-enabled using Claude AI.<br>\n<br>\nAs I've mentioned previously, I plan to put all of my own efforts into this new fork (OXT-B). I consider the core of OXT-Don't Panic Edition (aka OXT-DPE or 'OXT Heavy) fork to now be obsolete, so I've retired that fork. (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=415\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtopic.php?t=415</a>). I'm not sure that all extra features that I had added to DPE will make into OXT-Beyond but if not they're mostly easy drop-in add-ins (the OXT-SVG-Glyphs Browser + icons, the Color Swatch palette) or Extensions Modules (AVMIDIPlayer, libFluidSynth). Only the 'Dev Guides' and General Music Lib had benefited from integration with the IDE ( adding revMenuBar menu items or IDE 'or  that work better with 'On Startup' initialization). The 'Dev Guides' library appears to already be integrated into the OXT-B IDE (but it requires a restart of the IDE for some reason).<br>\n<br>\nTom didn't keep his source code on GitHub, but Seth did a great job getting OXTLite (v9 base) source and everything else organized into a single GitHub repo (no easy task) and then re-enabled automated testing suite using Claude AI. Thanks Seth (and of course thanks again to Tom, Terry and everyone else for all the source changes and fixes).<br>\n<br>\nBuild downloads are currently being frequently updated (lastest builds are from 10 hrs ago) in the release tab of the OXT-B Repo, here:...<br>\n<strong class=\"text-strong\">OXT-Beyond Releases</strong>: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/O ... /releases/</a>",
+   "id": 25063,
+   "notices": [],
+   "subject": "OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T15:13:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Paul!<br>\n<br>\n I just merged your pull request, and the new privacy usage strings are a real fix for the microphone crash on macOS 15+.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nI've opened one small follow-up. It removes the NSSupportsSuddenTermination key, because the engine never turns sudden termination off, so macOS could kill the IDE at logout or restart without the normal quit (no save-changes prompt, and unsaved stacks lost). It also fixes a couple typos in the new strings.<br>\n<br>\nOne heads-up on the AppleScript side: the build actually uses engine/rsrc/terminology.sdef rather than terminology.r, so the dictionary in Script Editor will still say LiveCode for now. If you'd like to make the same de-branding edits in the .sdef, I'd be glad to merge that too.",
+   "id": 25067,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T17:10:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25067#p25067\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 16, 2026 5:10 pm</span></cite>\nOne heads-up on the AppleScript side: the build actually uses engine/rsrc/terminology.sdef rather than terminology.r, so the dictionary in Script Editor will still say LiveCode for now. If you'd like to make the same de-branding edits in the .sdef, I'd be glad to merge that too.\n</div></blockquote>\n\nFor sure, I'll try to get to that tonight. Thanks.",
+   "id": 25070,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T17:42:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I also noticed today, it looks like OXT-B incorporated HXT's HyperCard import fix, I was able to open HyperCard 10th anniversary stack and <em class=\"text-italics\">some</em> of it was even functional and rendered correctly. <br>\n<br>\nHowever, it seems like some object references import incorrectly using lowline _ instead of spaces, the engine thinks they're references to external stack files (like HyperCard's \"Button Ideas\" stack) which they might be (HC had HyperLinks' five years before the web was invented!)<br>\n<br>\nBeyond that, the IDE also appears to include the 'On AppleEvent\" handler I added as a stop-gap measure to stop the IDE from crashing when it tried to import HC stack with the previous engines. That handler is supposed to stop the import attempt and then redirect it, passing the file to HypercardPreview.app to open it instead. That handler is obsolete, since HC stack import is working again!<br>\n<br>\nAnother thought...Since HyperCard import is working again, I think it's a feature that should be more easily accessible and visible. Maybe we should add a new IMPORT... File sub-menu item separate from the New/Open menu items. Then other importers (like WebTalk import) could be added to that menu later.",
+   "id": 25074,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T18:02:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25074#p25074\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 16, 2026 6:02 pm</span></cite>\nI also noticed today, it looks like OXT-B incorporated HXT's HyperCard import fix, I was able to open HyperCard 10th anniversary stack and <em class=\"text-italics\">some</em> of it was even functional and rendered correctly. <br>\n<br>\nHowever, it seems like some object references import incorrectly using lowline _ instead of spaces, the engine thinks they're references to external stack files (like HyperCard's \"Button Ideas\" stack) which they might be (HC had HyperLinks' five years before the web was invented!)<br>\n<br>\nBeyond that, the IDE also appears to include the 'On AppleEvent\" handler I added as a stop-gap measure to stop the IDE from crashing when it tried to import HC stack with the previous engines. That handler is supposed to stop the import attempt and then redirect it, passing the file to HypercardPreview.app to open it instead. That handler is obsolete, since HC stack import is working again!<br>\n<br>\nAnother thought...Since HyperCard import is working again, I think it's a feature that should be more easily accessible and visible. Maybe we should add a new IMPORT... File sub-menu item separate from the New/Open menu items. Then other importers (like WebTalk import) could be added to that menu later.\n</div></blockquote>\n\nI'm actually working a bit on HyperCard import as we speak. I even pulled out my extremely musty copy of The Complete HyperCard Handbook by Danny Goodman.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> If you have any HyperCard stacks you could send my way for testing, it would be greatly appreciated. How cool would it be if we could easily import HC stacks and export to web with the <a href=\"https://sethmorrow.com/helloworldwideweb/oxt-web-tour.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">new web export</a>.",
+   "id": 25075,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T18:18:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have loads of Hypercard stacks I can give you (<a href=\"https://mega.nz/folder/QLtwSDDa#jRxMsCjwaNpp-nzTaQAxow\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>).",
+   "id": 25077,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T19:39:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25077#p25077\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 16, 2026 7:39 pm</span></cite>\nI have loads of Hypercard stacks I can give you (<a href=\"https://mega.nz/folder/QLtwSDDa#jRxMsCjwaNpp-nzTaQAxow\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>).\n</div></blockquote>\n\nThank you!",
+   "id": 25079,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T19:49:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Pretty decent result with the first stack I grabbed - HyperBattleship. <br>\n<br>\nI imported into OXT, had Claude look at it via the MCP and fix errors and re-write it to work in OXT, then exported to web. <br>\n<br>\n<a href=\"https://sethmorrow.com/helloworldwideweb/hbs/HyperBattleship!.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sethmorrow.com/helloworldwidewe ... ship!.html</a><br>\n<br>\n<br>\nIf there are any stacks in particular that anyone would like me try, send them this way or pick from Tom's excellent list.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11628\" class=\"postimage\" alt=\"hypercard-stacks.jpg\"></dt>\n\t\t\t\t\t\t<dd>hypercard-stacks.jpg (1.25 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 25080,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T20:47:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also there's over 3,500 Hypercard stacks on Archive.org<br>\n<a href=\"https://blog.archive.org/2017/08/11/hypercard-on-the-archive-celebrating-30-years-of-hypercard/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://blog.archive.org/2017/08/11/hyp ... hypercard/</a><br>\nMost of them come are .sit .hqx file AND also .img so you can try them right in the same page with web based 68k-Mac emulator.<br>\n<br>\nI've got some scripts that I had AI generate quite a while back that might be start of an HC stacks parser written in regula xTalk scripting using binaryDecode. Having read details on Bill Atkinson's crazy, variable length WOMBA Bitmap format, used for background/card backgrounds, it looks like at least the part of the code for the 'BMAP' chunks might work but I never tested that out (so far). But I'm sure it can be done. The reason I was looking into that was because I've never really been satisfied with LC's HC importing mechanism, which was broken anyway from version v6.6 all the way through to 9.6.3. LC CE v6.5.2 was the last LC community build that had working importing, but 6.5.2 will only run on old MacOSX. When it did import, sometimes the bitmaps images would come in mangled, decoded wrong or layered wrong. I think a more accurate <em class=\"text-italics\">and proactive</em> importer could be made. Like one that modifies imported scripts for syntax incompatibilities and converts 'MacRoman' encoded Text to Unicode UTF8 text.<br>\n<br>\nResourceForks too (if the stack file hasn't lost its ResFork). In fact, my very first post ever 'over there' was of a stack that parses Resource Forks: <a href=\"https://forums.livecode.com/viewtopic.php?p=102423&amp;hilit=Resource+Fork#p102423\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... rk#p102423</a> When I wrote that, it hadn't yet dawned on me that there was already syntax built into the engine for working with Resources in classic Mac file Resource Forks (I guess I figured they wouldn't still support that in 2014  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ). The ResFork of HC stack files is where all the real 'goodies' were stored, XCMDs/XFCNs, custom palettes (that contain HyperTalk scripts too), custom dialog boxes, sounds, color PICTs, etc.",
+   "id": 25081,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T21:26:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25075#p25075\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 16, 2026 6:18 pm</span></cite>\nexport to web with the <a href=\"https://sethmorrow.com/helloworldwideweb/oxt-web-tour.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">new web export</a>.\n</div></blockquote>\nWASM ENGINE!!!! WOW!<br>\nI did see signs of WASM build looking through pull requests, but didn't know you've got it working already!<br>\nIt's soooooo much faster and smaller than the previous ASM.js based Emscripten port!<br>\nThis is amazingly fantastic! Many thanks for getting that to build!",
+   "id": 25083,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T21:38:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Maybe Claude could get it to import HyperCard II GS stack files too! Then HCIIGS import would be something unique to the OXT-Beyond fork.<br>\n<br>\nHutchboy built a web xstack (Stackadia) that parses HC IIGS stacks, and can export color bitmaps to PNGs &amp; expose other bits of those stacks:<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?p=237525&amp;hilit=Resource+Fork#p237525\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... rk#p237525</a><br>\n<br>\nOne thing that's crystal clear to me now is that there's absolutely no reason for anyone to panic about the FOSS future for the Community Engine! 'DontPanicEdition' is definitely obsolete!",
+   "id": 25084,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-16T22:58:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "A small whoopsie!\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11629\" class=\"postimage\" alt=\"Screenshot 2026-10-16 at 8.39.55 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-16 at 8.39.55 PM.png (135.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe JavaScript bridging works, great! However, when a line is selected from the List field menu that drops down, it stays put when the outer web page window is resized (which is 'the screen' as far as the web port of engine is concerned). It goes back to where it should be once you click on something else.",
+   "id": 25087,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-17T00:48:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25087#p25087\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 17, 2026 12:48 am</span></cite>\nA small whoopsie!<br>\nScreenshot 2026-10-16 at 8.39.55 PM.png<br>\nThe JavaScript bridging works, great! However, when a line is selected from the List field menu that drops down, it stays put when the outer web page window is resized (which is 'the screen' as far as the web port of engine is concerned). It goes back to where it should be once you click on something else.\n</div></blockquote>\n\nI will fix this asap. 0.2.7-RC2 is already building, so It will be fixed in RC3 probably tomorrow.",
+   "id": 25089,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-17T01:23:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Created updated pull request for de-branded AppleScript dictionary file terminology.<strong class=\"text-strong\">sdef</strong><br>\nIf terminology<strong class=\"text-strong\">.r</strong> isn't used by the build process to generate terminology<strong class=\"text-strong\">.sdef</strong> then can we delete terminology<strong class=\"text-strong\">.r</strong>?",
+   "id": 25091,
+   "notices": [],
+   "subject": "Re: OpenXTalk-Beyond OXT-Beyond (newest fork)",
+   "time": "2026-10-17T02:44:09+00:00"
+  }
+ ],
+ "title": "OpenXTalk-Beyond OXT-Beyond (newest fork)"
+}

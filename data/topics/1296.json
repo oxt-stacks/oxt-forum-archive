@@ -1,0 +1,181 @@
+{
+ "forum": 25,
+ "id": 1296,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5744\" rel=\"nofollow ugc noopener\">Text Problem.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.12 KiB) Downloaded 260 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "If one imports a text file into a field and that text contains  an apostrophe is, say \"You'll\" the whole thing is problematic:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5743\" class=\"postimage\" alt=\"Screenshot 2024-12-22 at 18.30.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-22 at 18.30.34.png (215.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"myTEXT\"\n   answer file \"Choose a TEXT file to import\"\n   if the result = \"cancel\" \n   then exit mouseUp\n   else\n      set the Text of fld \"myTEXT\" to URL (\"file:\" &amp; it)\n   end if\nend mouseUp</code></pre></div>\n\nThat problem is 'there' in LC 963.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_evil.gif\" width=\"15\" height=\"17\" alt=\":evil:\" title=\"Evil or Very Mad\">",
+   "id": 12735,
+   "notices": [
+    "Last edited by richmond62 on Sun Dec 22, 2024 4:35 pm, edited 1 time in total."
+   ],
+   "subject": "Text import slightly screwed",
+   "time": "2024-12-22T16:32:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12733#p12733\" class=\"postlink\" rel=\"nofollow ugc noopener\">as we were just talking about unicode</a>, is this a side effect of the engine being 'helpful' with text encoding?<br>\n<br>\nThis is my other concern about how external editors may mess up script editing.",
+   "id": 12736,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T16:35:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It isn't just a case of \"The Devil's Picture Book\"; I'm afraid that the \"Devil\" seems all-pervasive at the moment.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5745\" class=\"postimage\" alt=\"Screenshot 2024-12-22 at 18.41.42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-22 at 18.41.42.png (173.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12738,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T16:40:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "What about using the old-fashioned method:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"myTEXT\"\n   answer file \"Choose a TEXT file to import\"\n   if it is empty or it is \"cancel\" then exit mouseUp\n   put it into tMyFilename\n   open file tMyFilename\n   read from file tMyFilename until EOF\n   close file tMyFilename\n   put it into tData\n   put tData into fld \"myTEXT\"\nend mouseUp</code></pre></div>",
+   "id": 12739,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T16:42:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>What about using the old-fashioned method</div></blockquote>\n\n1. I'm bloody-minded.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\n2. <a href=\"https://youtu.be/Rs3dPaz9nAo\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/Rs3dPaz9nAo</a>",
+   "id": 12740,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T16:45:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Certainly, text isn't rendered equally in the LCC engine when compared to an external editor:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5746\" class=\"postimage\" alt=\"text-problem.png\"></dt>\n\t\t\t\t\t\t<dd>text-problem.png (236.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHow it should be:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5747\" class=\"postimage\" alt=\"supposed-to-be.png\"></dt>\n\t\t\t\t\t\t<dd>supposed-to-be.png (66.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12743,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T17:06:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "AND this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"myTEXT\"\n   answer file \"Choose a TEXT file to import\"\n   if the result = \"cancel\" \n   then exit mouseUp\n   else\n      put it into tMyFilename\n      open file tMyFilename\n      read from file tMyFilename until EOF\n      close file tMyFilename\n      put it into tData\n      put tData into fld \"myTEXT\"\n   end if\nend mouseUp</code></pre></div>\n\nProduces the same crap:<br>\n\n<blockquote class=\"uncited\"><div>If you‚Äôll just shift slightly to the left you could be a Communist</div></blockquote>",
+   "id": 12745,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:22:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In fact OXT currently interprets <strong class=\"text-strong\"><span>you'</span></strong> as <strong class=\"text-strong\"><span>Äô</span></strong> which is a complete load of @#$%^&amp;<br>\n<br>\nI wonder what other 'eccentricities' lurk unseen.",
+   "id": 12746,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:30:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you attach that \"Communist.txt\" file here, so I can test with it.<br>\nMany thanks.",
+   "id": 12747,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:31:23+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5748\" rel=\"nofollow ugc noopener\">Communist.txt.zip</a></dt>\n\t\t\t\t\t\t<dd>(842 Bytes) Downloaded 252 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "With pleasure.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nI really should NOT have to do this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5751\" class=\"postimage\" alt=\"Screenshot 2024-12-22 at 20.38.15.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-22 at 20.38.15.png (178.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12748,
+   "notices": [
+    "Last edited by richmond62 on Sun Dec 22, 2024 6:39 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:33:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12746#p12746\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 6:30 pm</span></cite>\nIn fact OXT currently interprets <strong class=\"text-strong\"><span>you'</span></strong> as <strong class=\"text-strong\"><span>Äô</span></strong> which is a complete load of @#$%^&amp;\n</div></blockquote>\nSeems to work here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5749\" rel=\"nofollow ugc noopener\">you-text.7z</a></dt>\n\t\t\t\t\t\t<dd>(728 Bytes) Downloaded 257 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5750\" class=\"postimage\" alt=\"you-text.png\"></dt>\n\t\t\t\t\t\t<dd>you-text.png (34.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12746#p12746\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 6:30 pm</span></cite>\nI wonder what other 'eccentricities' lurk unseen.\n</div></blockquote>\nAre you sure the issue isn't with the text file, or the text editor?<br>\n<br>\nFor example, is your ' being turned into a 'smart quote' by MacOS?",
+   "id": 12749,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:38:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>For example, is your ' being turned into a 'smart quote' by MacOS?</div></blockquote>\n\nI feel that is unlikely in a TEXT Editor like BBEdit.<br>\n<br>\nDownload and try my 'Communist' text file.",
+   "id": 12750,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:40:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have done, and I think I know what it is.<br>\nHere's the result of me loading your file in:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5752\" class=\"postimage\" alt=\"communist result.png\"></dt>\n\t\t\t\t\t\t<dd>communist result.png (8.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere's a freshly typed one in linux:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5753\" class=\"postimage\" alt=\"non-os-interference.png\"></dt>\n\t\t\t\t\t\t<dd>non-os-interference.png (8.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere's the difference. Yours from the mac on the left.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5754\" class=\"postimage\" alt=\"difs.png\"></dt>\n\t\t\t\t\t\t<dd>difs.png (21.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is due to MacOS - think it's under some preference (languages if I recall) or keyboard, where it uses 'smart quotes'. This is confusing the engine I think.<br>\n<br>\nSwitching over to the mac, it's here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5758\" class=\"postimage\" alt=\"OS-interference.png\"></dt>\n\t\t\t\t\t\t<dd>OS-interference.png (36.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI mentioned somewhere else, that there's a load of things I turn off on any MacOS install. This is just one of them.<br>\n<br>\nHowever, it's going to make the IDE freak out if anyone is using an external text editor on MacOS with the IDE, as this is on as default.",
+   "id": 12751,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:46:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>This is due to MacOS</div></blockquote>\n\n<a href=\"https://www.macrumors.com/2024/12/19/trashcan-mac-pro-11-years-ago/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.macrumors.com/2024/12/19/tr ... years-ago/</a><br>\n\n<blockquote class=\"uncited\"><div>Apple's Phil Schiller infamously remarked \"Can't innovate anymore, my ass.\"</div></blockquote>\n\nIt seems to me that Phil Schiller &amp; Co. need a good kick in the 'donkey'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nAs 2 companies need to work out:<br>\n<br>\nInnovation is NOT the B-all-and-end-all!<br>\n<br>\nAs to the other company: answers on a postcard to the usual address (behind the bike sheds) . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12752,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T18:56:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12752#p12752\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 6:56 pm</span></cite>\n<blockquote class=\"uncited\"><div>Apple's Phil Schiller infamously remarked \"Can't innovate anymore, my ass.\"</div></blockquote>\nInnovation is NOT the B-all-and-end-all!\n</div></blockquote>\n\nQuite.<br>\nThere's a lot to be said for retaining compatibility. Apple seem to have been making 'changes for changes sake' for a long time. Breaking compatibility is <strong class=\"text-strong\"><em class=\"text-italics\">not</em></strong> innovating.<br>\nPlacing 'smart quotes' into any text editor as default results in code editing being broken on the Mac. I know this has caused people headaches when they get text from MacOS users and open it on Windows and Linux. It makes collaboration with Mac users difficult, until things like these options are turned off.<br>\n<br>\nLikewise, removing ports (headphone, USB, HDMI) does not show \"courage\". It's quite the opposite. It means Mac users have to buy dongles to get back the ports they once had. But that's all ancient history now. It's just laughable how difficult Apple have made their hardware and software.<br>\n<br>\nAnyway, would I be overstepping the mark if I get OXT Lite to disable smart quotes - if the user is intent on using an external text editor with the IDE? I think it would be best to at least put up an alert that says \"To use an external text editor with the IDE, you will need to turn off 'Smart Quotes' to continue.\" with \"Turn Off\" or \"Cancel\".<br>\nIf they choose \"Cancel\" then they are prohibited from using an external text editor and will remain in the IDE for script editing. If they choose 'Turn Off', then I'll get OXT to run a terminal command to turn 'smart quotes' off for them.<br>\n<br>\nEdit: Turning this off <a href=\"https://discussions.apple.com/thread/255453758?sortBy=rank\" class=\"postlink\" rel=\"nofollow ugc noopener\">may not work in Sonoma</a>. (yet to test)",
+   "id": 12757,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-22T19:52:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As far as I can tell, the commands should be:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code># Disable just smart dashes\ndefaults write -g NSAutomaticDashSubstitutionEnabled 0\n\n# Disable just smart quotes\ndefaults write -g NSAutomaticQuoteSubstitutionEnabled 0</code></pre></div>\n\nAs of Big Sur, Apple seem to have changed this again, to:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>defaults write 'Apple Global Domain' NSAutomaticQuoteSubstitutionEnabled 0\ndefaults write 'Apple Global Domain' NSAutomaticDashSubstitutionEnabled 0</code></pre></div>",
+   "id": 12863,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2024-12-29T11:57:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This can also happen with UTF-8, UTF-16, Windows ISO whatever, etc. character encodings because ' is not a the same as the two left/right curved single-quote marks in various encodings (and not just Mac Roman), same goes for other characters outside of the ASCI range (0 - 127) like copyright symbol, register-R, subscript-sized TM trademark symbol, etc. <br>\n<br>\nThis was much more of a common problem for me with cross-platform documents back in the 1990s, when Apple used proprietary 'Mac Roman' encoding (and Win used ISO-890something). Unicode is the attempt to have one common set to rule them all, for every language (and even include silly little pictographs and/or UI icons in fonts).<br>\n<br>\nIf you  'Make Plain Text' in Text Editor or did save as ASCII Text, then this could be a problem with any 'text' file. Believe me, in my 'day job' in the past I've done a helluva lot of 'cleaning up' text files from Windows machines for variable data printing (for direct marketing junk-mail  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ) and things like that.<br>\n<br>\nThere's a thread 'over-there' or maybe on that mailing list where LCMark describes the problem with legacy files. or any malformed Unicode /non-ASCII 'text' files, it can be difficult to detect Unicode if it's not created according to the Unicode standard spec.",
+   "id": 13173,
+   "notices": [],
+   "subject": "Re: Text import slightly screwed",
+   "time": "2025-01-13T23:36:57+00:00"
+  }
+ ],
+ "title": "Text import slightly screwed"
+}

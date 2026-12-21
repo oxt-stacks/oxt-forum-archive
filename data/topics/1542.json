@@ -1,0 +1,211 @@
+{
+ "forum": 14,
+ "id": 1542,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Would anyone like to be a guinea pig?<br>\nSpecifically anyone on a mac?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nI got the Mac engine to compile!<br>\nCan someone (specifically on Sonoma) see if I've fixed the menu bug properly too. (<a href=\"https://mega.nz/file/JP1UQb7Y#0Piy0C2FqfMkRpNw9b748q-_WiBnBjOXeax50iRCwiE\" class=\"postlink\" rel=\"nofollow ugc noopener\">Download link</a>)<br>\n<br>\nHere's a proper rundown of what I know works:<br>\n<br>\nWhat was stopping me dead in my tracks was a java error. The main error was the jni.h ffmpeg headers. I took a copy of these from the Chromium project.<br>\n<br>\nThere was also a missing case statement (kJSTypeSymbol) in libbrowser_osx_webview.mm<br>\n<br>\nThirdly, in deploy_macosx.cpp, there were typedef issues on line 67<br>\nAdded a proper menu fix (hopefully no hex patch required) - file eventqueue.cpp:\n\t<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Fix for menu crash: Check for null stack pointer\n\tif (p_stack == nullptr)\n\t\treturn false;</code></pre></div>\nSystemversion fix:<br>\n2817-2822: Initialization code that sets MCmajorosversion, on line 2982-2985 of dskmac.cpp: The GetVersion() method that handles the systemversion, replaced with this change:<br>\n\n   <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> // Fix for systemversion bug: Use sw_vers command instead of deprecated Gestalt\n           FILE *t_pipe = popen(\"sw_vers -productVersion\", \"r\");\n           if (t_pipe != NULL)\n           {\n               char t_version_str[256];\n               if (fgets(t_version_str, sizeof(t_version_str), t_pipe) != NULL)\n               {\n                   // Remove newline and return the version string directly (e.g., \"11.7.10\")\n                   t_version_str[strcspn(t_version_str, \"\\n\")] = 0;\n                   pclose(t_pipe);\n                   return MCStringCreateWithCString(t_version_str, r_version);\n               }\n               pclose(t_pipe);\n           }</code></pre></div>\n\t\t<br>\nI also removed the firstrun.lcf requirement (no more \"read me first\" required)<br>\nAnd lastly, I fixed over 68 memory buffer overflow errors too!",
+   "id": 16047,
+   "notices": [],
+   "subject": "Guinea pigs required...",
+   "time": "2025-09-18T21:32:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, well - I've tested on another completely unrelated machine:<br>\nSeems to be behaving itself nicely as far as I can tell.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7607\" class=\"postimage\" alt=\"Screenshot 2025-09-19 at 07.52.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-19 at 07.52.06.png (394.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16048,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T06:56:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Obviously, re your screen shots, it runs without problems on MacOS 12 Monterey.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nI have a machine running 'Sequoia\", but NOT 'Sonoma': will see what I see with MacOS 15.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7609\" class=\"postimage\" alt=\"SShot 2025-09-19 at 10.14.54.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-19 at 10.14.54.png (30.88 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nCrikey: the download says it's 750 MB: must be chockful of something.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nWow: Futter me with a fishfork: the 'thing' weighs in at 1.64 GB.<br>\n<br>\nOof:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7608\" class=\"postimage\" alt=\"SShot 2025-09-19 at 10.14.31.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-19 at 10.14.31.png (42.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16049,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:07:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you right click and choose Open?<br>\nFile sizes wise, yes - it's been this way for a long time. LCC 9.6.3 on a mac is that size too.<br>\n(The recompiled version is actually a bit smaller than the old engine)<br>\n<br>\nOld engine (9.6.3 based)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7610\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (9.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nRecompile:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7611\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (9.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nedit: yes, the file sizes on the mac should not come as any surprise, as after all:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7613\" class=\"postimage\" alt=\"Screenshot 2025-09-19 at 08.34.45.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-19 at 08.34.45.png (199.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16050,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:19:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Can you right click and choose Open?</div></blockquote>\n\nYes, I can, and I will:<br>\n<br>\nSame old 'socks', I'm afraid.<br>\n<br>\nMind you, I have just had exactly the same situation with 'normal' 1.13.<br>\n<br>\n1.12 is running as it should.<br>\n<br>\nPerhaps a good thing I cannot upgrade this machine to MacOS \"Right Hoe\" as I would not be able to resist the temptation . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7612\" class=\"postimage\" alt=\"GP.jpg\"></dt>\n\t\t\t\t\t\t<dd>GP.jpg (6.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOh, and by-the-way: Guinea Pigs need quite a bit of Vitamin C in their diet or they die.",
+   "id": 16051,
+   "notices": [
+    "Last edited by richmond62 on Fri Sep 19, 2025 7:39 am, edited 1 time in total."
+   ],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:27:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I may have to ask Paul <span style=\"color:#A600D0\"><strong class=\"text-strong\">#OpenXTalkPaul</strong></span> nicely if he can codesign this damn thing for me.",
+   "id": 16052,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:38:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the file sizes on the mac should not come as any surprise, as after all</div></blockquote>\n\nOn reflection they don't.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAs you are already aware MacOS X-and-counting is big on cruft.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nFunnily enough I read a rather silly journalistic squib the other day about MicroSoft's jump from Windows 8 to 10, and a load of nonsense about MicroSoft being unable to count: turns out it was by some Mac-groupie . . .<br>\n<br>\n. . . I wonder how they feel about MacOS 9, MacOS 10.0, MacOS 10.1, . . . MacOS 10.14, 11, 12, 13, 14, 15 . . . um . . . 26!",
+   "id": 16053,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:43:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16051#p16051\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 19, 2025 7:27 am</span></cite>\n<blockquote class=\"uncited\"><div>Can you right click and choose Open?</div></blockquote>\nOh, and by-the-way: Guinea Pigs need quite a bit of Vitamin C in their diet or they die.\n</div></blockquote>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7614\" class=\"postimage\" alt=\"IMG_20250916_175951_316.jpg\"></dt>\n\t\t\t\t\t\t<dd>IMG_20250916_175951_316.jpg (173.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nYes - and we have 4 of them. Unfortunately they weren't much help as beta testers for the mac recompile.",
+   "id": 16054,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T07:56:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wayback in my 'Yoof' I discovered they love Sow Thistles (which grow everywhere in Britain).<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Sonchus\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Sonchus</a><br>\n<br>\nOh, there we go again: prickles.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI am perfectly prepared to carry on being your Guinea pig re OXT Lite and WebTalk: however if you start shipping me bulk sow thistles I shall stop.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 16055,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T08:01:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16055#p16055\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 19, 2025 8:01 am</span></cite>\nOh, there we go again: prickles.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\nI think you have a knack of completely misinterpreting my comments. All I was mentioning is that we have a few of these guinea pigs (I call them 'the rats') but the kids like them. I wasn't being snarky or anything.<br>\n<br>\nI don't know why you take this approach, but anyway - sorry to post a picture of the guinea pigs I'd already asked and attempt to make a slight joke about <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16057#p16057\" class=\"postlink\" rel=\"nofollow ugc noopener\">needing more beta testers</a>. Never mind.",
+   "id": 16056,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T08:04:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Sow thistles</span></strong> are <strong class=\"text-strong\"><span>prickly</span></strong>: and that is ALL I meant.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nBut your guinea pigs will forgive you everything if you start feeding them sow thistles.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7615\" class=\"postimage\" alt=\"danger.jpg\"></dt>\n\t\t\t\t\t\t<dd>danger.jpg (15.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16058,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T08:49:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The grey and white one on the left of that picture (Scrumpy) is permanently grumpy. The others are absolutely fine most of the time. Grumpy Scrumpy has nothing to be grumpy about: she hasn't been banging her head against the wall most of this week battling with an OS that wants to fight, and (ex)ancient codebase that refused to compile.<br>\n<br>\nWhen it all gets too much, I can always go and talk to the dog - although he's next to useless as a beta tester.",
+   "id": 16060,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T08:56:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oddly enough my cats are not a great help either.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nBut, going for a roll on the floor with a cat sure beats the crap out of a 'sour' Switch statement.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n\n<blockquote class=\"uncited\"><div>The grey and white one on the left of that picture (Scrumpy) is permanently grumpy.</div></blockquote>\n\nDon't get too anthropomorphic! Scrumpy loves you really, but <strong class=\"text-strong\"><span>IS</span></strong> worried about the amount of time you spend in front of the computer.",
+   "id": 16061,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T09:01:30+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7617\" rel=\"nofollow ugc noopener\">Crash_Bang_Wallop.rtf.zip</a></dt>\n\t\t\t<dd><em>Crash report</em></dd>\t\t\t<dd>(11.86 KiB) Downloaded 76 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder about that codesigning, after all, you did something that was not codesigning so that 1.13 'normal' ran on my Monterey iMac alright on Sunday . . .<br>\n<br>\nAm I going down a cul-de-sac?<br>\n<br>\n<a href=\"https://iboysoft.com/tips/how-to-disable-gatekeeper-macos-sequoia.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://iboysoft.com/tips/how-to-disabl ... quoia.html</a><br>\n<br>\nWell, in for a penny, in for a Euro:<br>\n<br>\n{Bloody hell, the money I had to spend to convert my cash machine in the school over, first to register both Leva (Bulgarian 'native' currency) and Euros, then, this January, to Euros only - admittedly having the Euro will be far, far better economically for the country. Many of my children tell me they cannot understand prices in Euros: to which I ask if they are capable of dividing and multiplying by 2 (1 Euro = 2 Leva)]<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7616\" class=\"postimage\" alt=\"SShot 2025-09-19 at 12.10.52.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-19 at 12.10.52.png (6.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe odd thing was I thought that had been enabled . . .<br>\n<br>\nWell, the modded ( . . . 9.7) version got a bit further, and then crashed, but it left this which I will attach:",
+   "id": 16062,
+   "notices": [
+    "Last edited by richmond62 on Fri Sep 19, 2025 9:23 am, edited 1 time in total."
+   ],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T09:04:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This now works:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7618\" class=\"postimage\" alt=\"SShot 2025-09-19 at 12.19.39.jpg\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-19 at 12.19.39.jpg (150.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nSo you can chalk 'that one' up to my stupidity in NOT disabling the Gatekeeper (which you need to explicitly state in your documentation).",
+   "id": 16063,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T09:22:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm glad you got the old 9.6.3 version running, so that's good.<br>\n<br>\nRegarding the crash dump with the recompile, that's actually quite helpful. The crash happens right after \"NSWindow\" tries to become focussed, which is the part to do with updating menus and the menu bar. I think this is due to notification center possibly getting in the way after the app finishes launching, then calling its own menu-drawing routine - but something there is not loaded, leading to a \"null pointer dereference error\"<br>\n<br>\nIn that crash dump (thanks for providing that), there's a repeated back-and-forth call (memory address 0x10a6c78a0 &gt; 0x10a6c7a32 and back again most annoyingly). That's a recursive loop: one function calling another that ends up calling the first again. (it's the equivalent of the xTalk \"too much recursion\" error, but in C++)<br>\n<br>\nThe other part: [NSWindow becomeKeyWindow] - Somewhere in there, a nullptr menu item pointer is dereferenced. (that gives me a clue)<br>\nThe crash dump shows: rax = 0x0 at the moment of the crash, instruction [8b]08 (mov ecx, [rax]).<br>\nThat means the app tried to read from a \"null pointer\", i.e., a missing menu object.<br>\nMost likely I think this is a menu (or menuitem) was expected. Perhaps one of the standard “File/Edit/Help”), but wasn’t initialized in time before the app asked for it. Resulting in the crash.<br>\n<br>\nOn macOS 15 Sequoia, the engine's old Cocoa bridge is brittle (yes, it's still Cocoa - that is STILL around in the old LCC source and has never been properly updated) — Apple tightened up menu handling, so uninitialized or recursive menus crash first.<br>\n<br>\nI should completely rewrite the menu bridge to not use Cocoa, but that leads to more problems. It would be easiest if I can just prevent this recursion loop.",
+   "id": 16064,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T09:45:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What obvious advantages are there in using engine 970 over 963 (especially since our 'chums in the north' didn't appear to use 970)?",
+   "id": 16067,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T17:11:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16067#p16067\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 19, 2025 5:11 pm</span></cite>\nWhat obvious advantages are there in using engine 970 over 963 (especially since our 'chums in the north' didn't appear to use 970)?\n</div></blockquote>\n\nThere are a few fixes worth having, from the github notes:<br>\n<br>\n    If lots of fonts are loaded into memory, the time to quit the IDE has been improved.<br>\n<br>\n    If an engine runtime error occurs, an error dialog will be displayed rather than failing silently.<br>\n<br>\n    While typing in the script editor, performance has been improved.<br>\n<br>\n    If you open and close the message box, the IDE used to get slower. Fixed.<br>\n<br>\nBut there's more than that. The 9.7.0-dp1 source has the neccessary minimal beginnings of arm support, and 9.6.3 does not.<br>\nTo put it bluntly, 9.7.0 gives me an \"in\"....possibly. We shall see.",
+   "id": 16068,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T18:20:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I know I said the weekend, but turns out I'm going to have a full-on weekend of house-fixing and doing stuff in the garden.<br>\nStill, a promise is a promise - and I was thinking about the exact code I'd have to use while driving home tonight from work.<br>\n(Am I obsessed? I hope not).<br>\n<br>\nSo, please find OXT Lite 1.13 Mod Engine Version 2 (what a mouthful) for testing.<br>\nThis should now run on Sonoma and above with no menu patching required, as well as my previous fixes.<br>\n<br>\n(you can <a href=\"https://mega.nz/file/sb8QwLxa#gY5uByQCNHkUytwR6yMKiLU83I_veULtt-TS9Op9MRQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">download that here</a>).<br>\nI also included the \"Read this first(app)\" which can assist with turning \"Allow apps downloaded from anywhere\" option on as normal.<br>\n<br>\nHere's a screenshot of me testing this on Sonoma:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7620\" class=\"postimage\" alt=\"Screenshot 2025-09-19 at 20.46.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-19 at 20.46.14.png (623.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<span style=\"text-decoration:underline\">A note to anyone else who might be crazy like me:</span><br>\nIf you'd also like to put yourself through the torture that is compiling this on MacOS, you can grab the amended menu fix files, together with a full explanation of what I changed and why, from <a href=\"https://mega.nz/folder/cfF0CbCR#bqASfLBGmNftAP_iYlW7CQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nIf you just want the compiled engines, without all the IDE chaff, you can get those from <a href=\"https://mega.nz/folder/8Xk3UKbD#-Evu_uTucCp9AScyfH-GIQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nBefore I forget - I also updated the running <a href=\"https://www.openxtalk.org/forum/viewtopic.php?f=8&amp;t=610\" class=\"postlink\" rel=\"nofollow ugc noopener\">to-do-list</a> of jobs for OXT Lite.<br>\n<br>\nIf you can't register on this forum, but would like to pass on any feedback to me, you can do that <a href=\"https://tsites.co.uk/sites/feedback/\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> too.<br>\n<br>\nI think that about wraps it up for OXT Lite at the moment, I'm going back to working on <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk</a> next week.",
+   "id": 16069,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-19T19:52:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7626\" class=\"postimage\" alt=\"SS 2025-09-20 at 10.29.11.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-09-20 at 10.29.11.jpg (212.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHappy to tell you there are no obvious problems round these parts.<br>\n<br>\n<strong class=\"text-strong\"><span>Mod 1</span></strong>",
+   "id": 16073,
+   "notices": [],
+   "subject": "Re: Guinea pigs required...",
+   "time": "2025-09-20T07:32:04+00:00"
+  }
+ ],
+ "title": "Guinea pigs required..."
+}

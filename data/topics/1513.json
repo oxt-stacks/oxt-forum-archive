@@ -1,0 +1,107 @@
+{
+ "forum": 2,
+ "id": 1513,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "o Tom, would you re-visit tSystemVersion in stack \"Home\" (line 1637) before the Lite 1.13 update? Put the systemVersion --still returns \"NT 10.0\" for Win11 so it's broken too and can't be fixed. Put tSystemVersion --your replacement (without 'the') returns \"Win32 10.0.26100\" for Win11, which confused me until I realized this is the build number.<br>\n<br>\nI would argue that to maintain consistency, tSystemVersion should return \"NT 10.0\" for Win10, \"NT 11.0\" for Win11, and \"NT 12.0\" for Win12, using the build numbers from wikipedia. What do you think?<br>\n<br>\nWin10: 10.0.10240 to 10.0.19045, Win11: 10.0.22000 to 10.0.26200, Win12: &gt; 10.0.26200.<br>\nset the itemDel to \".\"<br>\nif item 3 of tBuild &gt;= \"10240\" and item 3 of tBuild &lt;= \"19045\" then put \"NT 10.0\" into tVersion  --win10<br>\nelse if item 3 of tBuild &gt;= \"22000\" and item 3 of tBuild &lt;= \"26200\" then put \"NT 11.0\" into tVersion  --win11<br>\nelse if item 3 of tBuild &gt; \"26200\" then put \"NT 12.0\" into tVersion  --win12<br>\n<br>\no I suppose it's too late to make this thing a custom function instead of a global. (There's quite a lag time I can't explain, maybe the shell function?)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put sysVersion()  --corrected systemVersion() for mac &amp; win\nend mouseUp\n\nfunction sysVersion  --custom function to replace systemVersion()\n   local tShellCmd, tSystemVersionNumber, tBuild\n   set hideConsoleWindows to \"true\"\n   if the platform contains \"linux\" then put \"lsb_release -r |cut -f2\" into tShellCmd\n   if the platform contains \"mac\" then put \"sw_vers -productVersion\" into tShellCmd\n   if the platform contains \"win\" then put \"systeminfo | findstr /C:\" &amp; QUOTE &amp; \"OS Version\" &amp; QUOTE into tShellCmd\n   put shell(tShellCmd) into tSystemVersionNumber\n   if the platform contains \"win\" then  --cleanup\n      put last word of line 1 of tSystemVersionNumber into tBuild\n      if tBuild &gt;= \"10240\" and tBuild &lt;= \"19045\" then return \"NT 10.0\"  --win10\n      else if tBuild &gt;= \"22000\" and tBuild &lt;= \"26200\" then return \"NT 11.0\" --win11\n      else if tBuild &gt; \"26200\" then\n         return \"NT 12.0\" --win12\n      end if\n   else return the platform &amp;&amp; tSystemVersionNumber\nend sysVersion\n</code></pre></div>",
+   "id": 15758,
+   "notices": [],
+   "subject": "Re-Visit tSystemVersion",
+   "time": "2025-08-07T17:19:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Personally I don't like the 't' in tSystemVersion, it looks like the 't' commonly used to indicate a temporary variable like tMyVar<br>\nHow about changing it to something like 'osVersion'()? I think I used macOSVersion() in OXT Mac Native tools library, OpenXION uses systemVersion but also system(), operatingSystem() and opSys() (<a href=\"https://openxtalk-org.github.io/OpenXION_Syntax_Dictionary/vr/operatingsystem.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXIO ... ystem.html</a>) as well as others like javaVersion and vmVersion",
+   "id": 15760,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-08T02:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15760#p15760\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 08, 2025 2:43 am</span></cite>\nPersonally I don't like the 't' in tSystemVersion, it looks like the 't' commonly used to indicate a temporary variable like tMyVar<br>\nHow about changing it to something like 'osVersion'()? I think I used macOSVersion() in OXT Mac Native tools library, OpenXION uses systemVersion but also system(), operatingSystem() and opSys() (<a href=\"https://openxtalk-org.github.io/OpenXION_Syntax_Dictionary/vr/operatingsystem.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXIO ... ystem.html</a>) as well as others like javaVersion and vmVersion\n</div></blockquote>\n\nIf I recall, as it's been a while, you should already be able to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put osversion()</code></pre></div>\n\nThis is called from the plugin:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>community.openxtalk.plugin.oxtlite</code></pre></div>\n\nLook at the stack script, the function is called:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function OSVersion withplat</code></pre></div>\n\nThat probably needs changing there, but is all doable.",
+   "id": 15762,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-08T04:17:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Right, I forgot about osVersion() function. On Win11 it also returns the build number, and could be updated too as I indicated.<br>\nput osVersion()  --returns '10.0.26100' on win11, instead of 'NT 11.0'<br>\n<br>\nDo you think the shell() function is the cause of the 2-3sec lag? I was wondering if the lag occurs during every startup whether someone uses tSystemVersion or not? Maybe this is something that should be stored as yet another preference with a nearby button to refresh/reset at user's discretion, thereby saving a few seconds of startup time?",
+   "id": 15764,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-08T20:25:51+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7449\" rel=\"nofollow ugc noopener\">Systemversion-delays.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(5.4 KiB) Downloaded 47 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's interesting, I don't see any 2-3 second lag at all here. I wonder if that's OS specific. On my testing on Windows and Linux, there's no lag. However on MacOS, any startup lag could well be to do with gatekeeper verification and unsigned app checks by the OS (because there's quite a littany of tests an unisgned app is put through before it runs on MacOS) - so that's my initial guess (however it is just a guess at this point).<br>\n<br>\nEdit:<br>\nI also quickly knocked this stack up, so you can see the resultant delays from getting systemversion, tsystemversion, and osversion:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7448\" class=\"postimage\" alt=\"delays.png\"></dt>\n\t\t\t\t\t\t<dd>delays.png (15.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit 2:<br>\nOkay, significantly slower on MacOS 11 \"Big Sur\".\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7450\" class=\"postimage\" alt=\"macos-test.png\"></dt>\n\t\t\t\t\t\t<dd>macos-test.png (63.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI assume this gets slower and slower / more laggy to query as MacOS versions increase?<br>\n<br>\nIf I thought macOS was bad, just tested in Windows 10 - that's an insane delay!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7451\" class=\"postimage\" alt=\"win-test.png\"></dt>\n\t\t\t\t\t\t<dd>win-test.png (20.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAlso, this is an x64 bit installation of Wndows 10 Pro - the engine always reports as win32 on Windows - even when running as a 64bit process.",
+   "id": 15766,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-08T22:52:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15762#p15762\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 08, 2025 4:17 am</span></cite>\nIf I recall, as it's been a while, you should already be able to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put osversion()</code></pre></div>\n\nThis is called from the plugin:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>community.openxtalk.plugin.oxtlite</code></pre></div>\n\nLook at the stack script, the function is called:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function OSVersion withplat</code></pre></div>\n\nThat probably needs changing there, but is all doable.\n</div></blockquote>\n\nOh excellent, I'll take a look at that, thanks. Might be good to add the OpenXION ones like javaVersion() or the handler to enable user installed cli path(s) to the Environmental variable for that as well. Good to keep the stuff like that modular when possible for easy inclusion in 'standalone' projects.",
+   "id": 15769,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-12T14:04:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Why does startup even need to check OS version on macOS? <br>\nI'm wondering because the only thing I'm using that requires newer than macOS 10.9 (minimum compatible version) is the dark mode stuff which needs 10.14+, but I have that wrapped in a try/end try so it should just keep starting up if that's not available and it fails (I could be wrong about that, should test it).<br>\nI just noticed some bad lagging when set the raisePallettes to true on macOS 11 BigSur.",
+   "id": 15770,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-13T00:25:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15770#p15770\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 13, 2025 12:25 am</span></cite>\nWhy does startup even need to check OS version on macOS? \n</div></blockquote>\n\nWell, because of a bug in the engine, which means when you use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the systemversion</code></pre></div>\n-- anything above MacOS Catalina (10.15) which should report as 11, would come back as 10.16, which is incorrect.<br>\nSo we have these commands to get the proper macOS version and store it in a variable or call a function to get it properly. Due to the fact I can't get the macOS engine to compile, the bug remains in there, so that's why we are working around it in the IDE currently.",
+   "id": 15772,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-13T07:20:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15772#p15772\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 13, 2025 7:20 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15770#p15770\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 13, 2025 12:25 am</span></cite>\nWhy does startup even need to check OS version on macOS? \n</div></blockquote>\n\nWell, because of a bug in the engine, which means when you use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the systemversion</code></pre></div>\n-- anything above MacOS Catalina (10.15) which should report as 11, would come back as 10.16, which is incorrect.\n</div></blockquote>\nI'm aware of this bug. it's not exclusively an LC CE / OXT Engine bug, it's Apple's bug, Web/JavaScript and other languages were affected.<br>\n<br>\nBut what I'm asking this: Is there any need for this alternative methods to be called at 'on startup' of the IDE?<br>\n<br>\nThese alternatives methods can exist in a library module, which is where I included it ( macOS Native Tools). That way it runs its shell() function only when someone actually needs the info. And modules can be easily included with standalone at build time.<br>\n<br>\nThe cases where one might need an accurate version number are when a script needs to check for something was removed or added to the OS in a specific version on macOS 11 and above. Eleven (11) was Big Sur not Catalina which <em class=\"text-italics\">IS</em> macOS 10.15. So if systemVersion returns 10.16 we know that's not going to be an accurate version, then we call macOSVersion() (or whichever method). I just can't think of a reason to do it during startup.<br>\n<br>\nOf course I haven't ever had a problem with it taking a long time to return from shell() though, And if you really want it to be memory resident in a global variable, then having the method deferred until called later is not an option.",
+   "id": 15774,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-13T20:48:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I was looking for a faster alternative shell() command for Windows. This one seems faster.<br>\nget shell(\"wmic os get BuildNumber\")  --BuildNumber 26100<br>\nput last word of it  --26100",
+   "id": 15850,
+   "notices": [],
+   "subject": "Re: Re-Visit tSystemVersion",
+   "time": "2025-08-25T18:05:05+00:00"
+  }
+ ],
+ "title": "Re-Visit tSystemVersion"
+}

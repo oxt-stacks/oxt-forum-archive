@@ -1,0 +1,57 @@
+{
+ "forum": 8,
+ "id": 1149,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\n<br>\nTask 4 of a list of ideas for a helper stack published on this forum is :\n<blockquote class=\"uncited\"><div>4) Handler that can take a stack name or a list of controls / objects references, and then iterate through all the controls and the text of any controls that removes any color styling on any text fields and/or text chunks color settings, making the textColor, foreGroundColor, backGroundColor, etc. 'empty', but on 'button' controls it would set all to none except for the foreground to black. Such a handler would be very helpful for quickly making pre-existing stacks more macOS native-darkMode compatible.</div></blockquote>\n\nI have written a stack that I hope is meeting half the requirement: I have not implemented the parsing of a list of controls yet but want to see if I am heading in the write direction.  I will try and attach the stack and a dummy test stack to this post.  The test stack contains sub-stacks and cards populated with colourful controls.  Please try the stack and let me know of the changes that are needed.<br>\n<br>\nThe list of stacks is built using a handler in the main stack but other handlers are stored on the card.<br>\n<br>\nSimon<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4334\" rel=\"nofollow ugc noopener\">TestStack.oxtstack</a></dt>\n\t\t\t<dd><em>Stack of colourful controls</em></dd>\t\t\t<dd>(7.83 KiB) Downloaded 360 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4333\" rel=\"nofollow ugc noopener\">ResetColoursOfControls.oxtstack</a></dt>\n\t\t\t<dd><em>Utility stack</em></dd>\t\t\t<dd>(42.76 KiB) Downloaded 355 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 10273,
+   "notices": [],
+   "subject": "Utility to reset control colours",
+   "time": "2024-08-13T13:37:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>list of controls / objects references</div></blockquote>\nSome example lists would be really useful.<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 10274,
+   "notices": [],
+   "subject": "Re: Utility to reset control colours",
+   "time": "2024-08-13T13:58:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10274#p10274\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 13, 2024 1:58 pm</span></cite>\n<blockquote class=\"uncited\"><div>list of controls / objects references</div></blockquote>\nSome example lists would be really useful.\n</div></blockquote>\n\nWhat I meant by object list/text chunks list was the sort of list you' might get from checking the selectedObjects or the selectedChunks properties while multiple things are selected:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>widget id 1903 of card id 1002 of stack \"/Users/paul/Desktop/CommunityWidgets.oxtstack\"\ngroup id 2563 of card id 1002 of stack \"/Users/paul/Desktop/CommunityWidgets.oxtstack\"\n-- chunk expression\nline 1 to 3 of fld 2 of card id 1002 of stack \"/Users/paul/Desktop/CommunityWidgets.oxtstack\"\nchar 15 to 21 of field 3 of card id 1002 of stack \"/Users/paul/Desktop/CommunityWidgets.oxtstack\"\n</code></pre></div>\nI'm not sure if chunk expression processing is really even needed, as this produces the desired effect.<br>\nAnyway I already have a handler that strips Styled Text RTGText and HTMLText from the selectedChunk of text to make 'Plain Text' default font / inherit ('Use Owner's...\" in revMenuBar)<br>\n<br>\nSo I think you got it, it should probably ignore Styled Text within a field as it does. I tested on a few stacks I had that didn't look OK in macOS darkMode due to back/forground colors set on objects an this did the trick on them nicely.<br>\n<br>\nThanks!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4351\" class=\"postimage\" alt=\"Screen Shot 2024-08-14 at 3.06.24 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-14 at 3.06.24 AM.png (261.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4352\" class=\"postimage\" alt=\"Screen Shot 2024-08-14 at 3.12.38 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-14 at 3.12.38 AM.png (278.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10303,
+   "notices": [],
+   "subject": "Re: Utility to reset control colours",
+   "time": "2024-08-14T07:36:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Your welcome.<br>\n<br>\nSimon",
+   "id": 10307,
+   "notices": [],
+   "subject": "Re: Utility to reset control colours",
+   "time": "2024-08-14T11:39:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I just wanted to 'bump' this thread, as a reminder, I want to add this functionality to the IDE text menu, because currently selecting 'Plain' for text style in the Text menu does not strip all formatting from text. Which I suppose is really a 'Bug'.<br>\n<br>\nIt can be particularly annoying when you paste in styled text that was copied from a Web page, in certain situations individual word chunks or lines of text will have a 'background fill color', the fills are of the text-chunks bounding rectangles, not the text field's rectangle, and that cannot be removed by simply selecting the text and then selecting 'Plain' from the IDE's text menu (which was the original reason why I started building my 'Text palette'). You have to instead re-paste the text but use 'Paste Unformatted' menu to paste.",
+   "id": 11334,
+   "notices": [],
+   "subject": "Re: Utility to reset control colours",
+   "time": "2024-10-14T16:17:31+00:00"
+  }
+ ],
+ "title": "Utility to reset control colours"
+}

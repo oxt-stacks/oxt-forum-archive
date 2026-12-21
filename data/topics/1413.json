@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1413,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I build a Mac standalone (Sequoia 15.3.2). The stack has a splash stack, and numerous substacks. On launch it creates a working stack in the _Macos/ directory from a template substack of the splash stack - this works ( the Mac OS asks for permission to access the file system as expected, and then a console debug line says the stack was cloned, and also that both the substack and newly created working stack were listed in the openstacks). The working stack is then saved to the _MacOS/ directory and is as expected.  The handler then updates an sqlite database in _MacOS/Resources/ - this works.<br>\n <br>\nBut then next thing the openStack handler does is try to open a substack of the splash stack - crash .  I can list the substacks of the splash stack before the crash line, and they are all there.<br>\n<br>\nIf I build with LiveCode 9.6.13 instead of OXTLite, the handler gets 3 lines further - one of the substacks does apparently open (it is not visible and probably crucially its openstack handler does nothing) , I get an answer dialog I expected, and then the working stack opens. But after that  trying to do anything with the working stack which would open another substack of the splash stack - crash. <br>\n<br>\nI have an on errorDialog in the splash stack but it is not currently working either so I cannot see the LiveCode error ID.<br>\n<br>\nSince the substacks can be found my guess is I must be running in to a permissions problem. But they are substacks of the splash stack file which clearly is executable. Any ideas?<br>\n<br>\n[Is it necessary to copy all the substacks to separate files in the standalone settings, and then set the permissions of the Resources directory to executable??  I have never needed to do this before! Stacks don't need to be executable anyway just readable surely, it is the engine which is executing.]<br>\n<br>\nOh woe, I thought I was so close to finishing this project.",
+   "id": 14495,
+   "notices": [],
+   "subject": "Mac standalone woes",
+   "time": "2025-04-02T05:17:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So I fixed the errorDialog handler so it now works, which gives me more data.<br>\n<br>\nBuilding under OxTLite still crashes on the first attempt to open a substack of the main splash stack (which is the current stack at the time).<br>\n<br>\nBuilding under LC 9.6.13 however, does not crash, but goes to the error dialog when attempting to open a substack of the splash stack from a handler in the new workstack. The error reported is \"stack not found\" which is weird - it implies the splash stack is no longer in memory. <br>\n<br>\nI guess it has to be due to an error in my code somewhere rather than an engine bug. I'm not sure however about the difference in behaviour under LC and OxTLite: of course LC is a later engine version (and builds at least 5 times faster than OxT) but the point at which the two builds fail is a surprise to me.",
+   "id": 14497,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-02T08:53:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have refactored my code which evidently eliminated my coding errors, but still no joy. <br>\n<br>\nIt now produces a working Mac standalone under LC 9.6.13, but a standalone built in OxTLite opens the splash stack then crashes, as before. There is nothing in the stacks that use LC features after the Community Edition - it was entirely written in OxtLite.<br>\n<br>\nI will try find the offending line using console output and report back.",
+   "id": 14516,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T00:39:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "If anyone is following this saga (I hope so, because I am flummoxed at the moment...)<br>\n<br>\nThe Mac standalone crashes between the preopenstack and openstack handlers.<br>\n<br>\nExplicitly the splash stack opens correctly, finds the working stack and the database in the Resources special folder, and sets some globals. All that works. It then calls<br>\n open stack &lt;working stack&gt; <br>\nAt this point the openstacks is<br>\n&lt;my splash stack&gt;<br>\n&lt;working stack&gt;<br>\n<br>\nThe working stack is found and it inherits the globals, preopenstack is called and works, but then crash (without calling errordialog), evidently before the openstack  message is sent  because  the first line of that handler never fires. So what happens between preopenstack and openstack??<br>\n<br>\nAnd just to repeat, the standalone built with LC 9.6.13 works correctly.",
+   "id": 14519,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T05:26:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and another thing: a standalone built for Windows 10 works! So it would appear this is an OxTlite problem<br>\n<br>\nI hadn't built a Windows version up to this point because to test it I have to fire up a simulator. While the  Windows version does open the stacks correctly and menus etc all seem to be OK there is one problem: a dragImage is not shown. When I start dragging a control I create the dragimage with import snapshot. The drag starts, and drops the control correctly, but the dragimage is not shown. Any one seen this?",
+   "id": 14520,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T06:11:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Neville.<br>\njust a thought, have you tried with LCC 9.6.3 (as opposed to 9.6.13), as that would be closer to the underpinnings of OXT Lite.<br>\nWhat fires between preoopenstack and openstack? The only thing I can think of is \"before openstack\".",
+   "id": 14523,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T07:43:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I haven't got LC 9.6.3 loaded, but I may have to do that I suppose; it may only tell me that there was something in the engine<br>\n\"before openstack\" which got broken in Mac Sequoia but not what. At this point I fear I may be looking at a deal-breaker",
+   "id": 14524,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T09:55:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I thought I would try building a standalone under OpenXTalk DPE. But unfortunately OpenXTalk DPE 1.963 rc4 crashes under macOS Sequoia on launch (the splash screen running banner gets as far as loading the menubar). <br>\n<br>\nSo the OxTLite Mac engine was fixed for the Sonoma menu problem but not the DPE version?",
+   "id": 14526,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T11:25:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OXT DPE RC4 has 'sat like that' for over 2 years.",
+   "id": 14527,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T11:52:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Not much point in trying LC 9.6.3 I realise as it won't work under Sequoia because of the Sonoma menu bug , right?<br>\n<br>\nI will try running the standalone in a previous MacOs, I think I can boot an old High Sierra Mac. <br>\n<br>\nStill trying to think what reason there could be  for the standalone to crash in the engine (rather than my code) when it runs fine in the IDE. The library inclusions all seem to be correct.<br>\n<br>\nAnd the dragImage not showing in Windows story is rather extraordinary ... Bug 21562 in the LC QC list reported this bug, it was introduced in LC 8, was still present in LC 9.6.3 and evidently has *still* not been fixed!!! I would have thought this was pretty basic to any games. Looks like one has to \"roll-your own\" which ought to be possible using move control, but what a pain; anyone have any code already?",
+   "id": 14537,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-04T23:28:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Aha!<br>\n<br>\nMac standalone works fine under High Sierra.<br>\n<br>\nSo the engine that is installed in the standalone is not the same as the engine used in the IDE? (Using engine in the sense of whatever combination of packages make up whatever is not in the developer's code)<br>\n<br>\nFixable?",
+   "id": 14538,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T00:04:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14538#p14538\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 05, 2025 12:04 am</span></cite>\nAha!<br>\nMac standalone works fine under High Sierra.\n</div></blockquote>\nThat's good. So the issue lies somewhere between MacOS 10.14 and MacOS 15.<br>\nHappy to test if you want to send me the stack over, I can try it on MacOS 12.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14538#p14538\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 05, 2025 12:04 am</span></cite>\nSo the engine that is installed in the standalone is not the same as the engine used in the IDE? (Using engine in the sense of whatever combination of packages make up whatever is not in the developer's code)\n</div></blockquote>\nThe IDE's 'engine' if you like is the compiled IDE itself. The bit I can't get to compile. The thing that's generating over 200+ errors in xCode. When you build the IDE from any available github (or wherever) source, it also assembles and builds the templates for the standalones at the same time.<br>\nThe IDE's engine, as such, is the actual MacOS binary in:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6797\" class=\"postimage\" alt=\"mac-ide-engine.png\"></dt>\n\t\t\t\t\t\t<dd>mac-ide-engine.png (25.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhereas the standalones compiled at the same time the engine is compiled, go here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6798\" class=\"postimage\" alt=\"mac-standalone-engine.png\"></dt>\n\t\t\t\t\t\t<dd>mac-standalone-engine.png (83.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14538#p14538\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 05, 2025 12:04 am</span></cite>\nFixable?\n</div></blockquote>\nThe Mac source won't compile due to a multitude of xCode errors, but more seriously, memory allocation warnings.<br>\nUnless anyone has made progress in sorting that, or getting a mac compile to work, then no. If they have got it to work, and have incorporated various fixes for \"Big Sur\" + onward, then I'd love to know.<br>\nI did expect to see various MacOS incompatibilities. <br>\nIn the <a href=\"https://mega.nz/file/lb0i2CTD#rinUkU5Z2I1glgBJV8MxDOv3bnLMg6W6_cncudclUp0\" class=\"postlink\" rel=\"nofollow ugc noopener\">Livecode 9.6.3 release notes</a> (which OXT Lite inherits the source from) - well actually 9.7.0-dp1 - but they never did a 'release notes' for that, so this is as close as I have...<br>\nOn page 5, you'll see they only list up to Big Sur as being compatible. I'd not rely on anything working in the engine in MacOS past big sur.<br>\n<br>\nBut then, if you look at any of the files source code that make up the engine (<a href=\"https://mega.nz/file/JacGBJJQ#udW3EjdSLWWQo40yJNIIJ-nKt3krtXyFV5barxtgqkc\" class=\"postlink\" rel=\"nofollow ugc noopener\">one picked at random</a>), you'll see they have this get-out-clause - essentially nothing is guaranteed to work.<br>\n\n<blockquote class=\"uncited\"><div>...distributed in the hope that it will be useful, but WITHOUT ANY<br>\nWARRANTY; without even the implied warranty of MERCHANTABILITY or<br>\nFITNESS FOR A PARTICULAR PURPOSE...</div></blockquote>\n\nThe fact that it even opens past Big Sur, I've always regarded as a bonus, but I'd expect it to crash spontaneously on MacOS Sonoma+ at any time without warning on MacOS 13 Ventura and above.",
+   "id": 14539,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T04:16:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Understood<br>\n<br>\nI guess I was hoping that the 'engine' in the standalone was a module which could be just substituted for - well which I guess it is, looking at your second listing - but we don't have a replacement, the binary in the IDE is not going to work (I presume).<br>\nStrange that they are so out of sync though.<br>\n<br>\nI'm not really interested in what is the last version of macOS for which my stack will work, if it doesn't work on the latest (Intel anyway). Will just have to wait until a white knight comes along with the magic incantations to recompile (or we pay for it, which I have suggested before).<br>\n<br>\nThe stack itself I will be releasing publicly soon, I was hoping that I could have the standalones ready at the same time. But I something to occupy my time fixing that darned dragimage Windows problem",
+   "id": 14540,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T06:04:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have been running LCC 963 on Sonoma and now Sequoia without any obvious problems [Mac Min 2018 INTEL]: just make sure you don't muck around with the mac menu bar.",
+   "id": 14541,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T06:46:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "in what specific way \"not muck around with\"?",
+   "id": 14542,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T06:50:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "If you try to make a bespoke menu with LCC 963 your standalone will not work properly.<br>\n<br>\nHowever I have built a standalone for Mac from my Devawriter Pro code with LCC 963 that runs without any problems as it it not menu-driven: everything is controlled with images-as-buttons inwith the stack itself.",
+   "id": 14543,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T07:00:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14526#p14526\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 04, 2025 11:25 am</span></cite>\nI thought I would try building a standalone under OpenXTalk DPE. But unfortunately OpenXTalk DPE 1.963 rc4 crashes under macOS Sequoia on launch (the splash screen running banner gets as far as loading the menubar). <br>\n<br>\nSo the OxTLite Mac engine was fixed for the Sonoma menu problem but not the DPE version?\n</div></blockquote>\n\nI thought OpenXTalk DPE 1.963 rc4 had that menu patch but now I think not. I did test it with Sonoma at one point, but maybe I never uploaded that patched package. The version for mac I have now is labeled RC5, but I couldn't get some of my mods (like Tools palette) to work as well on the Linux version, and I haven't had as much time to work on things since, and to be honest I no longer have any desire to work on that legacy. I don't have a mac that's running Sequoia nor an AppleSilicon CPU to test it on.<br>\n<br>\nI suppose I could release the RC5 version that I'm currently using on mac (mostly tested on macOS 11/12, Intel CPUs only), if anyone is interested in having a copy? I believe I did apply that binary menubar patch to both the IDE engine and the mac x86_64 bit standlone engine (but not the 32bit standalone which doesn't need it). I also think my ad-hoc certificate I code-signed RC4 with is expiring this August so I should probably update that (or remove the code-signing altogether).",
+   "id": 14544,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T09:02:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>So the engine that is installed in the standalone is not the same as the engine used in the IDE? (Using engine in the sense of whatever combination of packages make up whatever is not in the developer's code)</div></blockquote>\nLike tPerry said, they are two different 'engines', the IDE has a binary 'engine' and the macOS standalone have their own 'engines' (Intel 32bit or 64bit or Fat/ both). <br>\nThe same binary patch that fixed the menu bug in the IDE engine with Sonoma+, if I remember correctly (and I might not be), could also be applied to the standalone binary. The only problem I was aware of with that patch for standalones is there were report of certain compressed images not being rendered properly (but a workaround may be to use the syntax 'prepare image' with the problem images), but it sounds like that patch has not been applied to mac standalone binary in OXT Lite. I vaguely recall Tom saying he removed the patch from OXT Lite stand-alones due to that image rendering problem.<br>\n<br>\nI'm fairly certain your standalone woes are due to the mac Sonoma+ menubar problem. If you have a valid license file for LC 9.6.13 then I would use that to build your standalones .apps on mac, because that is a properly patched and recompiled build from the ex-mothership.<br>\n<br>\nThe big problem with macOS is the engine source building is its designed to build for mac OS 10.9, which is like 12 yrs old now, I'm pretty sure in the state it was left to us, the thing needs to be built on nothing-newer than 10.12 (low Sierra) with added back-in macSDK for 10.9 or you'll get lots of compile errors.",
+   "id": 14546,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T10:00:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Richmond: I just downloaded LiveCode Community Edition 9.6.3. (build 15543)  It crashes on launch on my Mac Air running Sequoia 15.3.2.",
+   "id": 14547,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T11:58:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wow! I am sorry to hear that.",
+   "id": 14548,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T12:03:29+00:00"
+  }
+ ],
+ "title": "Mac standalone woes"
+}

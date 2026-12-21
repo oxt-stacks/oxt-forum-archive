@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 567,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Today, 'over there', I found out that everything does not inherit everything, and even amongst the mages of the language there is some confusion.<br>\n<br>\nIt might be a good thing to work out which objects inherit what from what, and then document that.<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=38670\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=7&amp;t=38670</a>",
+   "id": 4067,
+   "notices": [],
+   "subject": "Inheritance",
+   "time": "2023-10-16T14:07:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "\"Everything\" is broad enough that the statement can only be true. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nBut in the case of fields, the default favors readability, with the backgroundColor of the object set to provide a light color against what is usually dark text. <br>\n<br>\nClear that backgroundColor property and see what happens once it's no longer overriding the inheritance for that property.",
+   "id": 4071,
+   "notices": [],
+   "subject": "Re: Inheritance",
+   "time": "2023-10-16T15:22:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4071#p4071\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 16, 2023 3:22 pm</span></cite>\n\"Everything\" is broad enough that the statement can only be true. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nBut in the case of fields, the default favors readability, with the backgroundColor of the object set to provide a light color against what is usually dark text. <br>\n<br>\nClear that backgroundColor property and see what happens once it's no longer overriding the inheritance for that property.\n</div></blockquote>\n\nText Fields (both the Engines and of course the macOS 'native' fld widget) and some other controls/parts, at least on macOS (and it seems on some Linux(es)) with v9.6.3, if they are not set or they are set to empty (or 'use owners color' in the IDE menus), will inherit their foreColor and backColor properties all the way up the chain, group, card, stack, app (engine), and then <strong class=\"text-strong\">even from the operating system</strong>. This includes builder Widgets <em class=\"text-italics\">IF</em> they are set up in a particular way; by shadowing one of the standard color property names (for example in extension builder: 'my background paint' = backColor ) and using it as a fill in a drawing operation. You can see this with the SVGPath widget which will toggle a glyphs fill fore/back colors on darkMode mode change just like text fields do.<br>\n<br>\nIf you toggle OpenXTalk DPE's darkMode preference or change modes in the macOS control panel, it toggles the native darkMode/light-normal modes effecting the IDE on the NSApplication level, which effects all open or newly opened Stack windows (NSWindow objs) that don't explicitly have dark/light mode individually set... so with this you can see the effects, exactly what inherits what color wise, instantly. In regular fields darkMode automatically changes un-styled text to white and background fill to black for. Other things that have had no properties set, such as the card background color may also automatically change from light/dark (grey) fills. Additionally with macOS native darkMode there may be 'vibrancy' (whatever that means) added, which seems to add a bit of contrast to some objects.<br>\n<br>\nTo make matters tricky, macOS changes from version to version. The macOS selection color global property in newer macOS can have transparency (RGBA) in like a 'color only' or 'darken only' paint mode, and it doesn't seem to auto-change it based on the light/dark mode, which has thrown me off... if it's set to a light highlight color in darkMode, the highlighting basically disappears. This is a macOS bug I guess, but easy to fix by changing the highlight color in the macOS control panels.<br>\n<br>\nColor inheritance generally works fine for plain text fields but NOT for buttons, those do not seem to behave the same way. A standard button will inherit it's foreColor (textColor), but NOT change anything about the backColor fill for you and so in darkMode you wind up with White text on a light background and becomes unreadable. You need to set the textColor to black, and for 'Tabs' Buttons you need to set the backColor to black to achieve readability. My (hopefully temporary) fix for these has been to change the default button textColor property to be Black (which the IDE pulls in from tab-separate-values files) and also creating an new 'classic' control that is White Text on Grey (simply by adding some rows to those tab-separate-values files and making an icon for it).",
+   "id": 4076,
+   "notices": [],
+   "subject": "Re: Inheritance",
+   "time": "2023-10-18T01:40:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That's an interesting read.<br>\n<br>\nI have never really taken inheritance seriously before EXCEPT with regard to buttons and their fonts going wonky on end-users' machines.<br>\n<br>\nBecause of this concern my Devawriter Pro contains NO buttons at all, only images made of buttons I have set up to look the way I want them.<br>\n<br>\nSimilarly, the standalone requires my bespoke font to be installed to guarantee how things appear in text fields.<br>\n<br>\nThe fact that 'bog normal' buttons will go wonky if a Mac end-user has dark mode on (I have had dark mode on since the day I installed Mac Catalina) is a real pain in the bum.<br>\n<br>\nOf course LC 963's GUI does not react at all to Mac dark mode (stays the same as ever).<br>\n<br>\nObviously your decision to implement dark mode in your variant of OXT has much farther ramifications than I had realised.",
+   "id": 4078,
+   "notices": [],
+   "subject": "Re: Inheritance",
+   "time": "2023-10-18T08:28:03+00:00"
+  }
+ ],
+ "title": "Inheritance"
+}

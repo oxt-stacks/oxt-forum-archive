@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1992,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10097\" rel=\"nofollow ugc noopener\">sampleText-3.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.62 KiB) Downloaded 22 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom - a batch of goodies for you<br>\n<br>\n1. A bug\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"123\" into tText\nput \"abc\" after tText;\nput tText\n</code></pre></div>\n--&gt;<br>\n123<br>\n<br>\nand yet sometimes after works correctly <br>\n(this after  declaring local tText which appeared to fix after for all variables in the messagebox!)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"123\" into tA\nput \"abc\" after tA\nput tA\n</code></pre></div>\n---&gt;<br>\n123abc<br>\n<br>\n2. But in my stack attached, after works in one line (adding a random character after tLine) but not in another (put tLIne &amp; return after tText). <br>\nThe generate button is suppose to generate 10 lines each of 6 random characters, then put the resulting 10 lines into the field. What actually happens is it appends just 1 line to the text generated the previous time the script was run - ie treating tText as a script global declared outside the mouse handler, whereas it is declared inside??? If I initialise by setting tText to empty it generates just 1 line (which is wrong!) but at least does not append to the previous text - good programming style to initialise all variables but not HyperTalk style and I didn't think necessary in webtalk. So there are two strange things going on here.<br>\n<br>\n3. A  big bug\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put line 1 of fld \"SampleText\"\n</code></pre></div>\n--&gt; <br>\nError: this.getFieldLine is not a function. (In 'this.getFieldLine(field, parseInt(lineNum))', 'this.getFieldLine' is undefined)<br>\n<br>\n4. An observation<br>\nI wanted to generate 10000 lines of such text (for some benchmarking). A field with a large amount of text gives webtalk indigestion. It saves OK, but takes a very long time to load. Probably not much one can do about this (but there may be a workaround since loading a large image doesn't seem to be a problem? The bottleneck may be in converting the JSON to text).<br>\n<br>\n5. Buttons:  suggestions and 2 bugs<br>\n    on creation a button should I think have autohilite=true as a default<br>\n    currently on mousenter the cursor does not change to the select (hand) cursor; in fact when it is over the label of the button it changes to the field entry cursor which is even wronger<br>\n   click on an autohilite button now hilites it (yay!!); but mouseDown, then drag the mouse out of the button, hilites but does not unhilite the button<br>\n   currently a right click on an object in browser mode brings up the Edit script pop menu. That is very convenient for developing, but when actually using the stack you are not wanting to edit when you are in browser mode. For example this wouldn't be suitable in a standalone where you don't want the user seeing the backroom stuff. Perhaps there could be a command to turn this off.",
+   "id": 21773,
+   "notices": [],
+   "subject": "after bug and other stuff",
+   "time": "2026-05-04T04:38:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n1. A bug\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"123\" into tText\nput \"abc\" after tText;\nput tText\n</code></pre></div>\nresult:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>123\n</code></pre></div>\n</div></blockquote>\nThe error there is in your trailing ; it seems. If you remove that, it works as it should<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n...and yet sometimes after works correctly <br>\n(this after  declaring local tText which appeared to fix after for all variables in the messagebox!)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"123\" into tA\nput \"abc\" after tA\nput tA\n</code></pre></div>\nresult:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>123abc\n</code></pre></div>\n</div></blockquote>\nThis seems to work all the time, simply because there's no trailing \";\". I didn't have to declare local tText variables. (more on this in a moment)...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n2. But in my stack attached, after works in one line (adding a random character after tLine) but not in another (put tLIne &amp; return after tText). <br>\nThe generate button is suppose to generate 10 lines each of 6 random characters, then put the resulting 10 lines into the field. What actually happens is it appends just 1 line to the text generated the previous time the script was run - ie treating tText as a script global declared outside the mouse handler, whereas it is declared inside??? If I initialise by setting tText to empty it generates just 1 line (which is wrong!) but at least does not append to the previous text - good programming style to initialise all variables but not HyperTalk style and I didn't think necessary in webtalk. So there are two strange things going on here.\n</div></blockquote>\n\nIf you define local variables each time in the mouseup handler, you define them each time (essentially clearing them on each click):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local tText\n   local tLine\n   put the milliseconds into T\n   put \"123ABC\" into tStr\n   repeat with i=1 to 10--10000\n      put empty into tLine\n      repeat with j=1 to 6\n         put random(6) into x\n         put char x of tStr after tLine\n      end repeat\n      put tLine &amp; return after tText\n   end repeat\n   put tText into fld \"SampleText\"\n   put \"generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"seconds\"\nend mouseUp</code></pre></div>\n\nBut you are right, if you define them ABOVE your mouseup handler, then they should be local variables to that button -- and not global.<br>\nSo, for example, if I had this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local tText\nlocal tLine\n\non mouseUp\n   put the milliseconds into T\n   put \"123ABC\" into tStr\n   repeat with i=1 to 10--10000\n      put empty into tLine\n      repeat with j=1 to 6\n         put random(6) into x\n         put char x of tStr after tLine\n      end repeat\n      put tLine &amp; return after tText\n   end repeat\n   put tText into fld \"SampleText\"\n   put \"generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"seconds\"\nend mouseUp</code></pre></div>\n\nI should expect an output of \"tText\" -- as that string, since the variable SHOULD be undefined globally. If I ran this in the message box afterwards:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put tText</code></pre></div>\nShould be:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tText</code></pre></div>\nNot, whatever tText was in the local scope (shouldn't have broken out of the button), so yes -- that is a bug.",
+   "id": 21774,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T06:09:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n3. A  big bug\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put line 1 of fld \"SampleText\"\n</code></pre></div>\n--&gt; <br>\nError: this.getFieldLine is not a function. (In 'this.getFieldLine(field, parseInt(lineNum))', 'this.getFieldLine' is undefined)\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"> red face time. Ooops. I'm an idiot.<br>\nBelieve it or not, I just hadn't implemented getting a line from a field! (I know... like I said), I honestly don't think I added it.<br>\nLooking at my interpreter classes, I just plain forgot about it!<br>\nAdded:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>getFieldLine(fieldElement, lineNum) {\n        if (!fieldElement) return '';\n        const content = this.getFieldTextContent(fieldElement);\n        if (!content) return '';\n        const lines = content.split('\\n');\n        const index = parseInt(lineNum, 10);\n        if (isNaN(index) || index &lt; 1 || index &gt; lines.length) return '';\n        return lines[index - 1];\n    }</code></pre></div>",
+   "id": 21775,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T06:20:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n4. An observation<br>\nI wanted to generate 10000 lines of such text (for some benchmarking). A field with a large amount of text gives webtalk indigestion. It saves OK, but takes a very long time to load. Probably not much one can do about this (but there may be a workaround since loading a large image doesn't seem to be a problem? The bottleneck may be in converting the JSON to text).\n</div></blockquote>\nYes, I would assume the same thing, that the bottleneck is to do with converting JSON.<br>\nThis works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"\" into myString\n   clear message box\n   put the milliseconds into myTimeThen\n   repeat 1000\n      put randomstring(6) &amp; return after myString\n   end repeat\n   -- now myString should be large\n   put myString into field \"biglist\"\n   put \"took: \" &amp; the milliseconds - myTimeThen &amp; \" milliseconds\"\nend mousedown</code></pre></div>\n\noutput is lots of random lines in the field \"biglist\", and time taken is 84 milliseconds here.<br>\nSo I think any large delays must be due to JSON parsing.<br>\n<br>\nThere is a delay when involving field objects, but changing this script so it puts into a variable, not a field -- only shows a difference of 5 milliseconds over a 1000 repeats, so it's not huge. Must be something to do with the JSON.",
+   "id": 21776,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T06:43:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\nButtons:  suggestions and 2 bugs<br>\n    on creation a button should I think have autohilite=true as a default\n</div></blockquote>\nI can add that fairly easily. It's a one-liner.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n    currently on mousenter the cursor does not change to the select (hand) cursor; in fact when it is over the label of the button it changes to the field entry cursor which is even wronger\n</div></blockquote>\nWill look into that too...<br>\nEdit: is this a mac thing? Seems to be fine on linux.... more testing to follow....<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n   click on an autohilite button now hilites it (yay!!); but mouseDown, then drag the mouse out of the button, hilites but does not unhilite the button\n</div></blockquote>\nI have a handler for this (mouseUpOutside) since this is a longstanding bug in LCC/OXT and I didn't want to replicate it. I forgot to wire this up for the autoHighlight -- which I'll do.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21773#p21773\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 4:38 am</span></cite>\n   currently a right click on an object in browser mode brings up the Edit script pop menu. That is very convenient for developing, but when actually using the stack you are not wanting to edit when you are in browser mode. For example this wouldn't be suitable in a standalone where you don't want the user seeing the backroom stuff. Perhaps there could be a command to turn this off.\n</div></blockquote>\nGood point. Okay, I'll have a think about how to do that. Perhaps intentionally have that hidden if the tools palette and/or message box is also hidden? What do you think?",
+   "id": 21777,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T06:47:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The thing about the right-click is similar to some modifier keys not being available to WebTalk as they are trapped by the browser.",
+   "id": 21778,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T07:12:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21778#p21778\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 7:12 am</span></cite>\nThe thing about the right-click is similar to some modifier keys not being available to WebTalk as they are trapped by the browser.\n</div></blockquote>\n\nNot just the browser in some cases, by the OS itself.<br>\nWhich is why you can trigger an errant start menu / windows menu popup in Windows with just the win key alone. (but that's every program  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> )<br>\nIt would be nice if I could override cmd T / ctrl T, cmd R / ctrl R and others, but as you say -- that's browser level and it's verboten.<br>\n<br>\nBack on the highlight thing, I know how to fix it, just having time to sit down and write it. I also want to change the autohighlight so that it properly uses the system's theme highlight colour (like the command \"put the highlightColour\" currently already does).<br>\n(with synonyms already added):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the highlightColor</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the hiliteColor</code></pre></div>",
+   "id": 21779,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T07:25:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThe error there is in your trailing ; \n</div></blockquote>\nGood grief. Yep didn't notice it.<br>\nThough ending a line with ; is OK in OxT so maybe it just was invisible to me.<br>\n<br>\nTrailing ; is pretty common in other languages too, and even necessary in some. Ignoring it webtalk might be an option? But if it causes the line to be not executed, then I think it should be flagged as a syntax error. Never heard of a \"postfix\" comment character before <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nSo anyway that is explained, thank  you. But in the code of that button in my stack there is no trailing semicolon. So why does it produce only a single line of output (the first iteration of the i loop BTW).<br>\n<br>\nThe local variable behaving as a script variable is a bug but it can be worked around by initialising (your description seemed to have the two ideas reversed but I am rather tired and emotional at the moment say may be misreading - any way you know it is a bug). The bigger problem for me is the loop not working, that one is rather weird.",
+   "id": 21780,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T12:27:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re the right click popup\n<blockquote class=\"uncited\"><div>\nPerhaps intentionally have that hidden if the tools palette and/or message box is also hidden? What do you think?\n</div></blockquote>\n That's rather like a hidden easter egg.<br>\n<br>\nWhy not a menu item you can turn off and on with a command.<br>\nshow rightclickonanobjecttoshowtheeditscriptpopupmenu<br>\n(you might be able to think of a snappier name)<br>\nwhich the user can disable for a standalone<br>\n<br>\nOr a user preference (do saved user preferences exist) - then true if not set, but auto set to false in a standalone",
+   "id": 21781,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T12:41:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21781#p21781\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 12:41 pm</span></cite>\nRe the right click popup\n<blockquote class=\"uncited\"><div>\nPerhaps intentionally have that hidden if the tools palette and/or message box is also hidden? What do you think?\n</div></blockquote>\n That's rather like a hidden easter egg.<br>\n<br>\nWhy not a menu item you can turn off and on with a command.<br>\nshow rightclickonanobjecttoshowtheeditscriptpopupmenu<br>\n(you might be able to think of a snappier name)<br>\nwhich the user can disable for a standalone\n</div></blockquote>\nPerhaps we could use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the hideScriptEditing to true</code></pre></div>\nThat would hide/show the script editor option in the menu. That would be easier.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21781#p21781\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 12:41 pm</span></cite>\nOr a user preference (do saved user preferences exist) - then true if not set, but auto set to false in a standalone\n</div></blockquote>\nThey kind of do... kind of don't.<br>\nI'll explain. You've no doubt noticed the tools remember where they are positioned, as well as their orientation? This doesn't write a file anywhere to store that (because it would need a dialog asking you where to save and load -- browser CORS again), and that would be annoying.<br>\nSo, I'd wired this to use browserStorage -- however, there's situations where these settings get lost:<br>\nwhen you change the location of webtalk folder (perhaps you move it, rename it, or move the folder to your desktop... something like that) -- it would see this as a new instance and lose it's browserStorage saved properties.<br>\nSo although it's a handy method of storage, survives restarts of the browser ,and restarts of the computer -- it's not as permanent as writing a prefs file. Yes, I can do this using a wrapper or the locally-hosted method, but without going to those extremes, browserStorage is the only other option I've thought of so far.<br>\n<br>\n(that was a long-winded way of saying 'maybe' wasn't it!?)",
+   "id": 21785,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T14:37:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, have implemented the command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the hideScriptEditing to true</code></pre></div>",
+   "id": 21789,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T15:35:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21780#p21780\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 12:27 pm</span></cite>\nThe local variable behaving as a script variable is a bug but it can be worked around by initialising (your description seemed to have the two ideas reversed but I am rather tired and emotional at the moment say may be misreading - any way you know it is a bug). The bigger problem for me is the loop not working, that one is rather weird.\n</div></blockquote>\n\nI believe I have this correct, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/variable-scoping-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">but please test here</a>. This should test between local, global, (and constants). <br>\nHowever I'd have to ponder your exact stack scripts further since it might be doing something else that I'm not aware of.",
+   "id": 21791,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T15:42:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Something very odd about nested repeats, which must be the source of the bug I am seeing in the sampleText stack<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 17 into x\nrepeat with i=1 to 2\nrepeat with j=1 to 6\nput j after x\nend repeat\nend repeat\nput x\n</code></pre></div>\n--&gt;50<br>\n<br>\nI get 50 no matter what values I use for 17,2 or 6. I'm guessing you will get a different, but constant, value for 50.",
+   "id": 21795,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T22:15:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nput the highlightColour\n</div></blockquote>\n\nBTW, how do I set a property back to \"inherit from parent\"<br>\n<br>\nAa I recall I tried setting the value of something to empty (forget whether it was textFont or textColor) which would be the OxT way to do it, but the interpreter objected.<br>\n<br>\nand indeed setting to the System value rather than that inheriting from the card or stack if they don't inherit from the System value.<br>\n<br>\nOh which brings up another question..<br>\nif a property is inherited I think you show it's inherited value in the inspector - what in OxT would be the \"effective\" property - which is on the one hand more informative, but on the other hand not technically correct [if a user wants to set a theme they might want to check whether an object inherits or has a fixed property] Or did I see a - before the property value?",
+   "id": 21796,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-04T22:42:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21795#p21795\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 10:15 pm</span></cite>\nSomething very odd about nested repeats, which must be the source of the bug I am seeing in the sampleText stack<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 17 into x\nrepeat with i=1 to 2\nrepeat with j=1 to 6\nput j after x\nend repeat\nend repeat\nput x\n</code></pre></div>\n--&gt;50<br>\n<br>\nI get 50 no matter what values I use for 17,2 or 6. I'm guessing you will get a different, but constant, value for 50.\n</div></blockquote>\n\nAh, it's not the repeat as such - it's a type coercion bug. As default, unless specifically asked, JavaScript performs  addition on numeric values instead of string concatenation (because both operands are numbers).<br>\n<br>\nEssentially changing:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>this.setVariable(target, value + currentValue);</code></pre></div>\nto this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>this.setVariable(target, String(value) + String(currentValue));</code></pre></div>\n\nand this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>this.setVariable(target, currentValue + value);</code></pre></div>\nto this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>this.setVariable(target, String(currentValue) + String(value));</code></pre></div>\n\nWhen I run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 17 into x\n   repeat with i=1 to 2\n      repeat with j=1 to 6\n         put j after x\n      end repeat\n   end repeat\n   put x\nend mousedown</code></pre></div>\n\nI now get:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>17123456123456</code></pre></div>\n\nThat makes sense as we start with 17, then we add \"123456\" twice to that string, giving 17123456123456",
+   "id": 21798,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T07:02:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21796#p21796\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 10:42 pm</span></cite>\n<blockquote class=\"uncited\"><div>\nput the highlightColour\n</div></blockquote>\n\nBTW, how do I set a property back to \"inherit from parent\"\n</div></blockquote>\n\nThis should do it, generally speaking:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textColor of btn \"New button 1\" to \"\"</code></pre></div>\n\nHowever, there are some nuances:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the backgroundColor of btn \"New button 1\" to \"Red\"</code></pre></div>\n\nThen later:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the backgroundColor of btn \"New button 1\" to \"\"</code></pre></div>\n\nRemoves the backgroundColor but doesn't apply the dark mode calculation like it does when you create a button via the tools palette.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21796#p21796\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 10:42 pm</span></cite>\nAa I recall I tried setting the value of something to empty (forget whether it was textFont or textColor) which would be the OxT way to do it, but the interpreter objected.\n</div></blockquote>\n\nI'll work on adding this to the parser.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21796#p21796\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 10:42 pm</span></cite>\nand indeed setting to the System value rather than that inheriting from the card or stack if they don't inherit from the System value.\n</div></blockquote>\n\nOnly what the browser allows to be exposed, which isn't a lot. There was a lot of cajoling needed to be done to get the browser to return the system highlight colour.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21796#p21796\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 10:42 pm</span></cite>\nOh which brings up another question..<br>\nif a property is inherited I think you show it's inherited value in the inspector - what in OxT would be the \"effective\" property - which is on the one hand more informative, but on the other hand not technically correct [if a user wants to set a theme they might want to check whether an object inherits or has a fixed property] Or did I see a - before the property value?\n</div></blockquote>\n\nNo, I don't think you would have seen a \"-\" in the property value. At least, nothing I've added. Unless somehow something ended up being set in there via a stack script you had been testing. The \"effective\" property was a bit of a mixed bag in LCC/OXT -- sometimes it worked, sometimes it didn't, and it's effectiveness varies greatly between platforms. I was actually quite keen to avoid the effective keyword altogether. It kinds of overcomplicates matters somewhat.",
+   "id": 21799,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T07:12:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n I was actually quite keen to avoid the effective keyword altogether. It kinds of overcomplicates matters somewhat.\n</div></blockquote>\nI know what you mean. <br>\n<br>\nOne property which did not accept empty as a value to indicate it was to be inherited was textAlign - would only accept left centre right or full. (And maybe textStyle?)",
+   "id": 21806,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T12:05:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Is this possible:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textColor of btn \"kop\" to empty</code></pre></div>\n\n?",
+   "id": 21807,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T12:06:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, (try it)<br>\n-- make sure you have the latest rolling-release version though;<br>\nAs well as:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textColor of btn \"kop\" to empty</code></pre></div>\nyou could do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textColor of btn \"kop\" to \"Red\"</code></pre></div>\nor even 'go wild' with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textColor of control \"kop\" to green</code></pre></div>\n\nOr, even something else:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the borderWidth of me to 6\n   set the height of me to 40\n   set the outerGlow of me to \"0,0,10,black\"\n   set the dropShadow of me to \"2,2,8,black\"\n   put \"1,#000000,0%,0,0\" &amp; return &amp; \"2,#B5B5B5,15%,0,0\" &amp; return &amp; \"3,#7B7B7B,85%,0,0\" &amp; return &amp; \"4,#B3B3B3,90%,0,0\" &amp; return &amp; \"5,#414141,100%,0,0\" into myGrad\n   set the gradientFill of me to myGrad\n   put \"1,#B5B5B5,0%,0,0\" &amp; return &amp; \"2,#484848,80%,0,0\" &amp; return &amp; \"4,#2D2D2D,100%,0,0\" into myGrad\n   set the gradientBorder of me to myGrad\nend mousedown\n</code></pre></div>",
+   "id": 21809,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T12:27:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That's good news about that particular nested repeat loop now working -- but it isn't the drone I was looking for - sorry - it isn't the bug I was concerned about!<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local tText\n   local tLine\n   put empty into tText\n   put empty into tLine\n   put the milliseconds into T\n   put \"123ABC\" into tStr\n   repeat with i=1 to 10\n      put empty into tLine\n      repeat with j=1 to 6\n         put random(6) into x\n         put char x of tStr after tLine\n      end repeat\n      put tLine &amp; return after tText\n   end repeat\n   put tText --into fld \"SampleText\"\n   put \"generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"seconds\"\nend mouseUp\n</code></pre></div>\n\nis supposed to output 10 lines, each being a random string of 6 characters.<br>\n<br>\nBut it only outputs 1 line, it's as if the end repeat for the inner loop is taken to be the end of the first loop (or it exits on some silent error??)<br>\n<br>\nThis is running on the online version of webtalk from your website, not from my localhost web server, and after clearing caches and source refreshing.<br>\n<br>\n[And BTW it is in a button I created in that copy webtalk in which I get the cursor being a pointer not a small hand when it enters the button, changing to the I-beam over the button label.The cursor is the expected small hand over any of the buttons in the palettes or the msgbox Run button. Does that make any sense?]",
+   "id": 21810,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T12:49:23+00:00"
+  }
+ ],
+ "title": "after bug and other stuff"
+}

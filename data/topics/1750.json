@@ -1,0 +1,77 @@
+{
+ "forum": 21,
+ "id": 1750,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nIs there a way to programmatically save the HTML form of a styled text to ensure style persistence?",
+   "id": 18681,
+   "notices": [],
+   "subject": "Save HTML form of a field?",
+   "time": "2026-01-03T09:23:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, it simply should be persistent: when you format a field, that formatting is stored in the formattingCommands, which is essentially an array in the inspector.<br>\n<br>\nFor example, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/text-formatting-2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">see here</a> and click the green \"output FormattingCommands\" button.<br>\n<br>\nWould output this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textcolor of word 1 of field \"text\" to Red\nset the textcolour of word 2 of field \"text\" to yellow\nset the textcolor of word 3 of field \"text\" to green\nset the textcolour of word 4 of field \"text\" to 0,0,255\nset the textcolour of word 5 of field \"text\" to 0,120,120\nset the textcolour of word 6 of field \"text\" to #ff8200\nset the textStyle of word 2 of field \"text\" to bold\nset the textsize of char 1 to 3 of field \"text\" to 43</code></pre></div>\n\nIf you then subsequently change the name of that field, not to worry as it *should* be smart enough to update the array automatically. For example, if I rename the field \"text\" to \"newname\", then run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the arraydata(\"formattingCommands\") of fld \"newname\" </code></pre></div>\n\nYou'd then get:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textcolor of word 1 of field \"newname\" to Red\nset the textcolour of word 2 of field \"newname\" to yellow\nset the textcolor of word 3 of field \"newname\" to green\nset the textcolour of word 4 of field \"newname\" to 0,0,255\nset the textcolour of word 5 of field \"newname\" to 0,120,120\nset the textcolour of word 6 of field \"newname\" to #ff8200\nset the textStyle of word 2 of field \"newname\" to bold\nset the textsize of char 1 to 3 of field \"newname\" to 43</code></pre></div>\n\nOr if you have formatting on a field, you can use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> put the arraydata(\"formattingCommands\") of fld \"theField\" into myVar\n put myVar</code></pre></div>\n\nIf you wanted a text file of this generated, you could then do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>save textfile(\"webtalk-saved-text.txt\",myVar)</code></pre></div>\n\nOr you can write things to browserStorage with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"Hello World\" into myData\nwrite myData to browserStorage\n-- Stores a variable \"mydata\" with the value \"Hello World\"</code></pre></div>\nand retrieve things from browserStorage:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>read myData from browserStorage\nput myData -- would output \"Hello World\" from whenever you last had the stack running.</code></pre></div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/browserStorage.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo here of using browserStorage </a> if you wanted to use that method.<br>\n<br>\nMy next question is, do you find that some formatting isn't persistent? - please tell me what's not working and I'll see if I can reproduce the issue here.",
+   "id": 18682,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T09:30:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Okay, I'm having fun! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <br>\nI'm trying to reproduce the pointer behavior on hyperlinks in WebTalk. If I add the &lt;a href=\"\"&gt; and &lt;/a&gt; tags in the HTML form, they do not persist if I go to another card and come back.<br>\nOtherwise the style persists perfectly. No problem.<br>\nSo I would like to save the html tags of links. Unless in the future you create the \"link\" textstyle <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI'll try with your last script 'save textfile'.<br>\nThank you for your help.",
+   "id": 18683,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T09:56:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No problem.<br>\nI think the issue is that upon stack open, it assumes that text fields don't have hyperlinks.<br>\n(hyperlinks aren't part of the formattingCommands, so this is completely different from the issues above).<br>\n<br>\nFor hyperlinks to reappear, I have to toggle the styledText property - <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/link-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">see here</a><br>\n<br>\nI'll add that to the fixes for the next version.",
+   "id": 18684,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T10:14:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "THANKS. Problem solved for me.",
+   "id": 18685,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T11:58:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As of version 224, it will properly write the HTML link tags and restore them on open.<br>\n<br>\nNow, you might be thinking - that's great, but I don't want to have to save and reopen my stack just so my field's links show correctly.<br>\n<br>\nAlso, what about field content where it's populated by script and the \"&lt;a href=\" is dropped in that way? You don't want to have to save and reopen. That wouldn't work.<br>\n<br>\nSo, I've come up with a solution.<br>\nIn v224 (when it's ready), you'll be able to do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- prepare our HTML\nput \"&lt;a href='https://webtalk.tsites.co.uk'&gt; test &lt;/a&gt;\" into myHTML\nreplace \"'\" with QUOTE in myHTML\n</code></pre></div>\n\nNow the new bit:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- now we apply the HTML as if we'd typed it in the HTML editor for that field.\nset the rawHTML of field \"text\" to myHTML\nset the locktext of field \"text\" to true\n</code></pre></div>\n\n(You'd just need to remember to set the locktext of the field to true, so your links are clickable!)<br>\n<br>\nYou'll also be able to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the rawHTML of field \"text\" </code></pre></div>\n-- returns the complete HTML for the field (like what you get if you switch to edit mode, right click and choose \"edit html\" -- this just makes it scriptable.<br>\n<br>\nOnly took about 3 hours to think about how to do that in an xTalk'ish way.",
+   "id": 18687,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T15:09:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "I've said it before: You're awesome!<br>\nIn french : \"tu es génial !\"<br>\n<br>\nThanks again",
+   "id": 18688,
+   "notices": [],
+   "subject": "Re: Save HTML form of a field?",
+   "time": "2026-01-03T15:27:53+00:00"
+  }
+ ],
+ "title": "Save HTML form of a field?"
+}

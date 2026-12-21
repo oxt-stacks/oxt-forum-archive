@@ -1,0 +1,67 @@
+{
+ "forum": 27,
+ "id": 1876,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "While doing a compare-and-contrast, I noticed passing parameters in OXT/LCC can be a little....odd.<br>\n<br>\nPlease consider this example:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9514\" class=\"postimage\" alt=\"Screenshot 2026-02-24 at 18.01.16.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-24 at 18.01.16.png (35.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9515\" class=\"postimage\" alt=\"Screenshot 2026-02-24 at 18.01.05.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-24 at 18.01.05.png (9.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe myBtn custom handler works fine, and the values are passed to it.<br>\nGreat.<br>\n<br>\nBut, when we try with numbers on the secondTest and specifically adding those together, the interpreter can't handle it.<br>\n<br>\nShould be doing this:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=9516\" class=\"postimage\" alt=\"Image\">",
+   "id": 20304,
+   "notices": [],
+   "subject": "[BUG][NOT BUG] passing parameters, OXT/LCC",
+   "time": "2026-02-24T18:03:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20304#p20304\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 6:03 pm</span></cite>\nWhile doing a compare-and-contrast, I noticed passing parameters in OXT/LCC can be a little....odd.<br>\nPlease consider this example:\n</div></blockquote>\n\nThe second test's handler is formatted as a command ('on'/action) but you're calling it as if it were a function handler (which <em class=\"text-italics\">should</em> probably return a value). Removing the parenthesis from 'secondTest<strong class=\"text-strong\">(</strong>1,2<strong class=\"text-strong\">)</strong>' <em class=\"text-italics\">might</em> fix it? However, if that <em class=\"text-italics\">were</em> the case, then it should not-work in the other 'myBtn' test as well? Some inconsistency there perhaps. A difference between passing integer param versus passing strings maybe?<br>\n<br>\nIt might help if the error reporting was better. I'm pretty sure I've run into the same sort of errors that left me scratching my head for a while.",
+   "id": 20318,
+   "notices": [],
+   "subject": "Re: bug: passing parameters, OXT/LCC",
+   "time": "2026-02-26T01:21:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "This is not a bug, OxT  is behaving correctly.<br>\n<br>\nSorry Tom but we are indeed full circle. And this time you have provided a clearer example than I did of the difference between Oxt and webtalk notions of commands versus functions<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on myBtn varA,varB\n   put varA &amp;&amp; varB\nend myBtn\n\non secondTest pA,PB\n   put pA + pB\nend secondTest\n\non mouseUp pOpt\n   if pOpt=1 then\n      myBtn(\"first\",\"second\")\n      -- outputs \"first,second\" NOT \"first second\" which has a space\n      -- which is correct because there is only one parameter\n      -- which is the string first,second\n   else\n      secondtest(1,2)\n      -- syntax error \n      -- because you cannot add the string \"1,2\" to the empty string (the second missing parameter)\n   end if\nend mouseUp\n</code></pre></div>\n\nIf the handlers were functions, not commands, you would get the outputs<br>\nmyBtn(\"first\",\"second\") --&gt; first second [Note the space between the two parameters; cf the comma as commands]<br>\nsecondTest(1,2) --&gt; 3<br>\nfor the two functions, which I believe is what you were expecting (and webTalk produces I presume)<br>\n<br>\nOxT is interpreting the parentheses as a grouping around two tokens separated by a comma, which constructs a single string --- just as \"put a,b\" outputs a,b not a space b, and just as print does in other languages<br>\nLikewise to create an RGB you can use <br>\nput 255,255,255 into tRGB<br>\nrather than having to say \"255\" &amp; comma &amp; \"255 &amp; comma &amp; \"255\";  or put 255 into item 1 of tRGB etc<br>\n<br>\nIf myBtn was <br>\nput varA,varB<br>\ninstead you would really have been confused because you would get the output<br>\nfirst,second <br>\nwhich *looks* like it is getting two separate parameters - but it isn't<br>\nvarA is first,second<br>\nand varB is empty",
+   "id": 20389,
+   "notices": [],
+   "subject": "Re: bug: passing parameters, OXT/LCC",
+   "time": "2026-03-01T20:46:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, Webtalk supports many forms - so I'll just leave it at that - that Webtalk should support all the forms that OXT does, and more.",
+   "id": 20395,
+   "notices": [],
+   "subject": "Re: bug: passing parameters, OXT/LCC",
+   "time": "2026-03-02T00:14:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think that what neville is saying is an important distinction to look out for.<br>\nThat is the fact that the engine treats 'comma' as a joining token for strings in a way similar to '&amp;&amp;', by joining string(s) with a comma instead of a space before processing the next chunk of script.<br>\n<br>\nI think it's one that might be specific to OXT engine while being handled differently in other dialects like HyperTalk? I can't remember if I ever used comma to join strings before using LC/OXT regularly, but now I use that mechanism often to log multi-variables while debugging. I know that there are some syntax things handled differently in HyperTalk.<br>\n<br>\nAnyway I finally actually tested this script in OXT, and there's definitely a difference between handling of parameters/tokens in a command versus a function, because these both work as expected when I change the first two handlers to be functions:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function myBtn varA,varB\n   put varA &amp;&amp; varB\n   return -- good practice to 'return', but not really needed here as not returning a value\nend myBtn\n\nfunction secondTest pA,PB\n   put pA + pB\n   return -- good practice to 'return', but not really needed here as not returning a value\nend secondTest\n\non mouseUp pOpt\n   if pOpt=1 then\n      get myBtn(\"first\",\"second\")\n   else\n      get secondtest(1,2)\n    end if\nend mouseUp\n</code></pre></div>",
+   "id": 20407,
+   "notices": [],
+   "subject": "Re: bug: passing parameters, OXT/LCC",
+   "time": "2026-03-02T14:14:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Not *just* the comma as a string constructor - other languages do have that - and it was always there for RGB, rect values surely; this is important but a bit of a distraction from the main point. The point I was trying to make is the difference between how parameters are specified for commands and functions. OxT was not behaving incorrectly or even oddly.<br>\n<br>\nMaybe it is true that most languages do not have commands as well as, and  distinct from, functions (eg ? javascript). From that mindset the behaviour looked odd. But if you observed what is returned in varA and varB in myBtn when it is called via<br>\n     myBtn 1,2 --&gt; 1 2<br>\nversus<br>\n     myBtn (1,2) -- 1,2<br>\nit becomes quite apparent what is happening. [To make it even clearer, delete the varB parameter in the myBtn declaration and code altogether, in which case the output will be 1 and 1,2 respectively ]<br>\n<br>\nPerhaps Tom is wanting webtalk to be more like javascript. And so allow \"on\" and \"command\" as handler designations but treat them as functions which don't happen to explicitly return a value. Which is nice. The danger here is that it looks like OxT syntax. But it isn't (quite). Which is OK as long as users know about the (small) difference.<br>\n<br>\n[Another one would be that if myBtn is a function then both<br>\n   myBtn 1,2<br>\nand<br>\n   myBtn(1,2)<br>\nwould be syntax errors in OxT; the second one because the value is not used]",
+   "id": 20426,
+   "notices": [],
+   "subject": "Re: bug: passing parameters, OXT/LCC",
+   "time": "2026-03-02T22:46:35+00:00"
+  }
+ ],
+ "title": "[BUG][NOT BUG] passing parameters, OXT/LCC"
+}

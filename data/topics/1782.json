@@ -1,0 +1,87 @@
+{
+ "forum": 8,
+ "id": 1782,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I just noticed that there's no Mac ARM64 build of the externals by Monte that came with the IDE, which includes JSONEncode/JSONDecode, potentially quite useful for storing 'objects' (JSON stands for JavaScript <strong class=\"text-strong\">Object</strong> Notation after all)&gt;. That External is also used by the script library handlers ArrayToJSON and JSONtoArray, which I've used quite a bit for inspecting any array variables.<br>\n<br>\nSince Externals (in my opinion) are 'deprecated' in favor of xBuilder Extensions, if this JSON external can't be re-compile for ARM64, then there's at least a couple of other options available to 'Community' that can replace it's functionality and so It would not be the end of the world if it doesn't.<br>\n<br>\nI recall Monte kept the source code for. his externals on GitLab or somewhere other than the LC GitHub repo, but this one is in his GitHub repos now. So I was going to take a crack at recompiling it for ARM64. For that you need the C++ 'glue code' for 'Externals' (also based on HyperCard's, similar to XCMD/XFCN glue). That lead me to reading the comments on the C++ header file for that: Livecode.h<br>\n<br>\n<a href=\"https://github.com/livecode/livecode/blob/4606a10ea10b16d5071d0f9f263ccdd7ede8b31d/lcidlc/include/LiveCode.h#L181\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/bl ... ode.h#L181</a><br>\n<br>\nThat begins with \"LiveCode engine runs on a pair of threads and care has to be taken to. ...\" It's the best technical information I've found so far about the engine's threading, it's two threads ( 'main' thread like any normal app, and the other 'the engine's thread is where scripting happens), and it sheds some light on what 'safe/unsafe' contexts are. Now I <em class=\"text-italics\">finally</em> have <em class=\"text-italics\">some</em> understanding of what the 'safe/unsafe' keywords in xBuilder language are for.<br>\n\n<blockquote class=\"uncited\"><div>\nThe LiveCode API specifies three different 'contexts' in which calls can be made. <br>\nThese are (from most restrictive to least):<br>\n   Native context (any thread)<br>\n   Dispatch context (engine thread only)<br>\n   Handler context (engine thread only)</div></blockquote>\n\nThis has me thinking it would be helpful to take a little time for mapping-out in as great of technical detail as available (preferably translated to 'normal human' speak, if possible) of 'the Engine(s)' as well as the IDE parts, so that the information might help would-be contributors understand exactly how everything works (or how its  <em class=\"text-italics\">supposed</em> to work). <br>\n<br>\nA wiki probably would be a good way for everyone to contribute, build it up over time, until there are no more mysteries about any of it .",
+   "id": 19079,
+   "notices": [],
+   "subject": "Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-17T01:56:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9108\" class=\"postimage\" alt=\"MessagePath.png\"></dt>\n\t\t\t\t\t\t<dd>MessagePath.png (339.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19456,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T05:53:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Speaking of documentation, I just now put the markdown/html/js based 'Guides'  file into the OXT Online-Syntax Dictionary repo, so now you can peruse these 'guides' online from a web browser if you point it here: <br>\n<br>\n<a href=\"https://openxtalk-org.github.io/OpenXTalk_Syntax_Dictionary/guide.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTa ... guide.html</a><br>\n<br>\nThese are from the modified Documentation, the Docs Cache from OXT Don't Panic Edition ('Heavy'), so it <em class=\"text-italics\">should</em> be thoroughly 'debranded' (I even retouched some of the screenshot images) and includes some additions like OXT libSVGIcons, and guides for building the Engine(s) (although those are very outdated now).",
+   "id": 19457,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T06:05:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course one of the ways to accelerate a wiki would be to \"lift\" (and modify) pages from the LC fan wiki.",
+   "id": 19458,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T06:08:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19458#p19458\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 29, 2026 6:08 am</span></cite>\nOf course one of the ways to accelerate a wiki would be to \"lift\" (and modify) pages from the LC fan wiki.\n</div></blockquote>\n\nI agree. That LC Fandom-Wiki you're talking about (<a href=\"https://livecode.fandom.com/wiki/Livecode_Wiki\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/Livecode_Wiki</a>) appears to have been mostly based on the <em class=\"text-italics\">OLD</em> pre-HTML/JS version of the Dictionary, which included some helpful user submitted comments on various entries that all got left behind when they rebuilt the Dictionary. Plus whatever else was added / commented on that site.<br>\n<br>\nI've used that LC Fan Wiki on occasion, but that Fandom-wiki site itself is <em class=\"text-italics\">REALLY</em> terrible as far as advertisements junk, so I think it would be a good thing to 'liberate' it. <br>\n<br>\nNot sure what software we should use for building a 'Wiki', there's at least one Wiki package available to install from the C-Panel for this site, but I'm sure there are other wiki framework packages that could be used instead. Should probably read some reviews.",
+   "id": 19481,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T13:19:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>all got left behind</div></blockquote>\n\nWhy on earth would you expect \"that lot\" to listen to anyone or anything outside their own cave?",
+   "id": 19482,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T13:35:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19481#p19481\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 29, 2026 1:19 pm</span></cite>\nNot sure what software we should use for building a 'Wiki', there's at least one Wiki package available to install from the C-Panel for this site, but I'm sure there are other wiki framework packages that could be used instead. Should probably read some reviews.\n</div></blockquote>\nMediaWiki powers Wikipedia, and is free, open, and should be available through CPanel for a one-click install via Softaculous.<br>\n<br>\n<a href=\"https://www.mediawiki.org/wiki/MediaWiki\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.mediawiki.org/wiki/MediaWiki</a>",
+   "id": 19483,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T17:18:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19483#p19483\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 29, 2026 5:18 pm</span></cite>\nMediaWiki powers Wikipedia, and is free, open, and should be available through CPanel for a one-click install via Softaculous.<br>\n<br>\n<a href=\"https://www.mediawiki.org/wiki/MediaWiki\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.mediawiki.org/wiki/MediaWiki</a>\n</div></blockquote>\n\nI'm sure that's the most commonly used. It appears to be exactly what fandom .com is using. Since Wikipedia/MediaWiki started its life as a HyperCard stack, it seems fitting for a site about xTalk to use that.",
+   "id": 19484,
+   "notices": [],
+   "subject": "Re: Detailed documentation of OXT Community IDE parts and 'the Engine'",
+   "time": "2026-01-29T17:34:22+00:00"
+  }
+ ],
+ "title": "Detailed documentation of OXT Community IDE parts and 'the Engine'"
+}

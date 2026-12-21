@@ -1,0 +1,107 @@
+{
+ "forum": 14,
+ "id": 538,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks to sleuthing from you guys was able to reenable macOS 32bit building from bits of the 9.6.1 Standalone Builder files/scripts.<br>\n<br>\nUnfortunately now its ONLY building 32bit, I might have to backtrack some.<br>\nI'm trying to make it do separate builds for 32 and 64bit (no fat building) but it would probably be easier to just let it do its lipo 'slicing' thing from the 9.6.1 standalone 32/64-fat binary, and build 64bit from 9.6.3 standalone 64-fat binary.<br>\n<br>\nNow that I'm thinking about it, I'm not even sure if there is even any difference in the 64bit Standalone binary data between these two versions. Will have to use a HEX or binary DIFF with a DIFF utility that can handle binary files.<br>\n<br>\nBut at least I was able to build 32bit standalone from my OXT 0.963, and tested on BigSur+ (building) and ran on my old, old rig running Yosemite 10.10.5. I'll try test running on 10.6 and 10.14 (last 32bit compatible macOS) once I get the 32/64 separation sorted, but it should work.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1121\" class=\"postimage\" alt=\"mac32bitBuilding.png\"></dt>\n\t\t\t\t\t\t<dd>mac32bitBuilding.png (193.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nUnfortunately the time I can use to work on OXT has suddenly been cut (even further) for the foreseeable future.",
+   "id": 3595,
+   "notices": [],
+   "subject": "macOS 32bit building reenabled",
+   "time": "2023-09-21T15:09:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Still working on this (when I have time).<br>\n<br>\nCurrently, in my current build for 32bit or 32+64bit the SB uses the 'fat' standalone runtime app from 9.6.1<br>\nIf you're building for macOS 64bit only, it will use the 64bit only standalone runtime app from 9.6.3.<br>\n<br>\nNot sure how much this is really worth putting time and effort into. I believe all but the earliest Intel Macs run the 64bit kernel. I tested a 32 bit build on Snow Leopard (10.6) but the app wouldn't launch, this probably only helps if you're still running a Mac with Lion (10.7) in 32 bit mode for some reason (perhaps because the Mac has only 32bit driver for iGPU (GMA X3100).",
+   "id": 3706,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-29T07:16:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I don't know why you cannot apply ALL your transforms to the code base of 961 instead of 963 . . .",
+   "id": 3708,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-29T09:26:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What is the objection to 'fat' builds? Is it that MacOS 11 'Big Slur' takes umbrage at apps that contain any non-64-bit code?<br>\n<br>\nWhile it would be lovely to have 32 &amp; 64 Mac builds, as per Linux, fatties might have to suffice.",
+   "id": 3710,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-29T09:41:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, I've been messing about and I've created something which seems to work.<br>\nI've just taken all the mods from OpenXTalk Lite 0.91 - based on the Livecode Community 9.6.1, and applied them to a build of OpenXTalk Lite 0.91 based on Livecode Community 9.6.3 instead (I may call it 0.92 for clarity).<br>\n<br>\nWhy?<br>\nWell, because I wanted all the bug fixes between 9.6.1 and 9.6.3 (as far as I can go with all the changes they made in the community versions).<br>\n<br>\nThe nice thing about this, is that it may be 9.6.3 under the surface, but it builds Mac standalones for 64-bit and 32-bit.<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/963.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nSo, even though I've just built these apps on Linux, I wanted to test them on MacOS X, and they do indeed work:<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/build.png\" class=\"postimage\" alt=\"Image\"><br>\n(Please note I've shown the 'kind' column in Activity Monitor, so I could see if they were running in 32-bit or 64-bit mode.<br>\n<br>\nSuccess?<br>\nSo I'm now thinking that I can base my future builds on 9.6.3 instead. Also, these aren't 'Fat' binaries (universal), they are architecture-specific, which is nice.<br>\n<br>\nFunny really, as I started poking around with this today in the hope of reducing the standalone sizes, but I went off on a tangent.",
+   "id": 3713,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-29T20:44:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "It is really nice that you have taken over where Terry left of, tperry2x (as I understand it)<br>\n<br>\nThanks<br>\nMic",
+   "id": 3714,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-29T20:50:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3710#p3710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 29, 2023 9:41 am</span></cite>\nWhat is the objection to 'fat' builds? Is it that MacOS 11 'Big Slur' takes umbrage at apps that contain any non-64-bit code?<br>\n<br>\nWhile it would be lovely to have 32 &amp; 64 Mac builds, as per Linux, fatties might have to suffice.\n</div></blockquote>\n\nYes exactly, IFAIK from macOS versions after 10.14 Mohave it's a no-no to have any 32bit code in your binary executables (apps and plugin binaries which killed off some favorite old synth plugins). No 32bit compiled stuff runs on macOS 10.15+.<br>\n<br>\nWhile I could likely fairly easily back-port all the IDE changes from OXT 9.6.3 to LCC 9.6.1, it's like Terry said, I wouldn't want to loose any of the Engine(s) (there's like 10 or so 'Engines' involved) changes and fixes between 9.6.1 and 9.6.3. Continuing on from 9.6.3, at least for the main OXT project, just makes the most sense to me.<br>\n<br>\nThat said, because I'm being forced to clean out my garage and therefore go through the various older computer rigs I have out there, the last week or so I have been playing around on those boxes (after getting some up and running again) with LCC 6.6.5,6.6.7,7.x,and 8.1.5 on SnowLeo macOS 10.6.8. Why? Because there are retro-computing people out there (including me) that still like to run stuff on old systems like PowerPC. I still have a MDD G4 that works better then ever, maxed to 1.5GB RAM and SSD (but no G5 to test PPC64...was there ever even a PPC64 LCC build?)<br>\n<br>\nLCC 6.6.5 it seems was the last version that could convert HyperCard stacks without crashing the IDE engine and could run on 10.4 Tiger &amp; PowerPC Macs. I did some brief experimenting with building a FAT (x86-32bit &amp; PPC 32bit) standalone HC stack converter that tries to auto-edit the script differences between HyperTalk and LCS, there's probably too many cases where scripts need to be edited to make automating the process, but I was able to open 'Beyond HyperCard\" from Cyan with it to do a save as tFilename &amp; \".livecode\"... In OXT x86-64bit 0.963.1 an early change was adding script to catch attempts to open HyperCard stacks on macOS (open stack... or If 'WILD' .stack files are associated with OXT and then are double-clicked in the Finder) and redirects the 'open stack' request to 'HyperCardPreview.app' if it's installed. <br>\n<br>\nLCC 7.x was the last Mac version that included Chromium (CEF) for revBrowser on macOS (Win/Linux still did until last LCC version), which is a completely different JavaScript engine then WebKit (Safari) that later Mac versions use. I'm pretty sure there's newer builds of CEF that could work on 32bit Mac? This revBrowser CEF could use web plugins installed on the system and I know this because I was using JZZMIDI web plug-in for MIDI out from LCC 7.<br>\n<br>\n8.1.10 works well on Snow 10.6.8 and has LCB widgets but no FFI, which makes me sad. I was able to back-port some newer widgets, and started to wonder if it would be possible to recompile just the 'toolchain' LCB stuff in order to back-port the FFI stuff to work on 8.x, but it's probably too tied to changes in the engine to be that easy? Much of LCB is built as LCB modules (the plan at one point was to bootstrap the entire IDE and Engines to be built with 'Infinite Livecodes' or some such lofty stretchy goal), so perhaps at some point I'll see if I can use Extension Builder to recompile any of the newer FFI language modules to possibly work on v8 (and therefore Snow Leo).<br>\n<br>\nDecker HTML builds run quite well on SnowLeo in some community built modern-is web based browser that people still running Snow have built. Emscripten HTML5 OXT at least tries to run on some of these browsers too but it's painful. I was thinking Electron wrapper, but Electron didn't exist until macOS 10.10.x.<br>\n<br>\nIt would be good to compile a list of what got dropped or adopted in which version. I had assumed that 32bit building had been dropped with 9.0 alpha/betas but now we know that stayed in until 9.6.1.",
+   "id": 3723,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-09-30T15:55:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3723#p3723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 30, 2023 3:55 pm</span></cite>\nThat said, because I'm being forced to clean out my garage and therefore go through the various older computer rigs I have out there, the last week or so I have been playing around on those boxes (after getting some up and running again) with LCC 6.6.5,6.6.7,7.x,and 8.1.5 on SnowLeo macOS 10.6.8. Why? Because there are retro-computing people out there (including me) that still like to run stuff on old systems like PowerPC. I still have a MDD G4 that works better then ever, maxed to 1.5GB RAM and SSD (<strong class=\"text-strong\">but no G5 to test PPC64</strong>...was there ever even a PPC64 LCC build?)\n</div></blockquote>\n\nI can't answer your question about a PPC64 LCC build, but I do have an iMac G5 that's all yours (Free) just to further your ambitions. That is, if you're okay with \"adding\" to the garage you just cleaned out!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nPrivate message me if you're interested and I'll ship. Here's the specs: <a href=\"https://everymac.com/systems/apple/imac/specs/imac_g5_1.8_17_als.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://everymac.com/systems/apple/imac ... 7_als.html</a>",
+   "id": 4640,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-11-21T19:22:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4640#p4640\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 21, 2023 7:22 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3723#p3723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 30, 2023 3:55 pm</span></cite>\nThat said, because I'm being forced to clean out my garage and therefore go through the various older computer rigs I have out there, the last week or so I have been playing around on those boxes (after getting some up and running again) with LCC 6.6.5,6.6.7,7.x,and 8.1.5 on SnowLeo macOS 10.6.8. Why? Because there are retro-computing people out there (including me) that still like to run stuff on old systems like PowerPC. I still have a MDD G4 that works better then ever, maxed to 1.5GB RAM and SSD (<strong class=\"text-strong\">but no G5 to test PPC64</strong>...was there ever even a PPC64 LCC build?)\n</div></blockquote>\n\nI can't answer your question about a PPC64 LCC build, but I do have an iMac G5 that's all yours (Free) just to further your ambitions. That is, if you're okay with \"adding\" to the garage you just cleaned out!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nPrivate message me if you're interested and I'll ship. Here's the specs: <a href=\"https://everymac.com/systems/apple/imac/specs/imac_g5_1.8_17_als.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://everymac.com/systems/apple/imac ... 7_als.html</a>\n</div></blockquote>\n\nThanks for the offer, and it probably would be fun to try to max out a Dual G5 tower and test it's limits, but for OpenXTalk it's much more of a concerned for me to compile support for certain present day hardware (ARM64 / AppleSilicon), and I really don't want to fill my garage back up, It's not even entirely cleaned out as it is, but I can actually use it as a garage now, like for a car! ...or maybe start a real garage band with actual people, lol.<br>\n<br>\nI was more or less thinking out loud, I don't think that there <em class=\"text-italics\">was</em> ever a PPC64 build done but I could be wrong. There wasn't a Intel 64bit build until LC CE 8 (32/64 universal) for Mac, and not until LC CE 9.x for a Win64 engine.<br>\n<br>\nAnyway LC Community 8.x runs quite well on the old LGA775 Snow Leopard hack (SSD upgrade really helps a lot). There are several retro-use advantages to some of those older versions (like a PPC Standalone engine) and so I may, someday, try to back port (or maybe 'forward port'?) the relevant things from LC CE past and OXT to make this theoretical 'OXT Retro'. LC CE 8.x engines did support widgets but did not have a useable Foreign Function Interface... still there were some nice widget enhancements made for 8, including color SVG graphics widget.",
+   "id": 4644,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-11-21T22:46:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4644#p4644\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 21, 2023 10:46 pm</span></cite>\n ...or maybe start a real garage band with actual people, lol.\n</div></blockquote>\n\nI managed to clock about 50 hours in Rocksmith, let my guitar sit for a few years, then gave the lot to my nephews. I'll let you know if they fare any better <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 4645,
+   "notices": [],
+   "subject": "Re: macOS 32bit building reenabled",
+   "time": "2023-11-21T23:38:20+00:00"
+  }
+ ],
+ "title": "macOS 32bit building reenabled"
+}

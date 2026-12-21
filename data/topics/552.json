@@ -1,0 +1,209 @@
+{
+ "forum": 2,
+ "id": 552,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "There is a way to bring a stack to the front of a series of stacks using <strong class=\"text-strong\">topLevel</strong>, but there is no apparent way of ending a stack to the back, behind all other open stacks ['<strong class=\"text-strong\">bottomLevel</strong>'].<br>\n<br>\nAs <strong class=\"text-strong\">topLevel</strong> is NOT really a way of bringing a stack to the front, just a way of making it the currently editable stack, a '<strong class=\"text-strong\">bottomLevel'</strong> is just a fantasy.<br>\n<br>\nI wonder if stacks can be assigned <strong class=\"text-strong\">layers</strong> exactly like other objects inwith OXT?",
+   "id": 3693,
+   "notices": [],
+   "subject": "Toplevel",
+   "time": "2023-09-27T20:51:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not sure. I've never found any documented function to trigger that. <br>\n<br>\nThe only way I can think of doing it is:<br>\n<br>\nLocking the screen,<br>\nGet the number of currently open windows<br>\nRepeating for however many there are <br>\nOpen each window (even though they are already open) which effectively moves them to the top<br>\nEnd repeat loop<br>\nOpen the window you want at the frontmost level<br>\nUnlock the screen<br>\n<br>\n<br>\nSorry this is in sudo-code. <br>\nI'm trying to type this on a phone currently, so don't have the benefit of OXT to hand.",
+   "id": 3694,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-28T05:01:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Maybe one way to keep everything in front of one particular stack is to palettise them, and then unpalletise them?",
+   "id": 3696,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-28T07:05:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not sure.<br>\nPerhaps Paul can comment on this, as I think he has first-hand knowledge of what I'm about to allude to.<br>\n(I say that as I think he fixed it in the RC3 version of OpenXTalk).<br>\n<br>\nUnder Xubuntu, running XFCE, you get this weird effect that I can only describe as \"Window focus Juggling\".<br>\nIt only occurs when both the message box is shown and also the inspector palette at the same time. They both continuously try to fight to palettise themselves and flicker continuously. Meanwhile the CPU usage goes through the roof. (like a race condition).<br>\n<br>\nI'll see if I can get a demo of this happening when I'm back at that test machine tomorrow.<br>\nI'd like to understand why / how this happens, and why it only seems to affect some distros. Never seen it happen on Windows or Mac (or even on MX-Linux, my main daily use machine). It only seems to happen on XFCE &amp; Ubuntu-based distros as far as I can tell.<br>\n<br>\nThis doesn't happen in the RC3 version, so I'm assuming Paul found a way to squash this bug? (I'd love to know how).<br>\nThis is the reason I think making palettes and top-leveling every stack might have strange effects on some systems.",
+   "id": 3697,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-28T07:59:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3697#p3697\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 28, 2023 7:59 am</span></cite>\nI'm not sure.<br>\nPerhaps Paul can comment on this, as I think he has first-hand knowledge of what I'm about to allude to.<br>\n(I say that as I think he fixed it in the RC3 version of OpenXTalk).<br>\n<br>\nUnder Xubuntu, running XFCE, you get this weird effect that I can only describe as \"Window focus Juggling\".<br>\nIt only occurs when both the message box is shown and also the inspector palette at the same time. They both continuously try to fight to palettise themselves and flicker continuously. Meanwhile the CPU usage goes through the roof. (like a race condition).<br>\n<br>\nI'll see if I can get a demo of this happening when I'm back at that test machine tomorrow.<br>\nI'd like to understand why / how this happens, and why it only seems to affect some distros. Never seen it happen on Windows or Mac (or even on MX-Linux, my main daily use machine). It only seems to happen on XFCE &amp; Ubuntu-based distros as far as I can tell.<br>\n<br>\nThis doesn't happen in the RC3 version, so I'm assuming Paul found a way to squash this bug? (I'd love to know how).<br>\nThis is the reason I think making palettes and top-leveling every stack might have strange effects on some systems.\n</div></blockquote>\n\nDamn, I remember working on that issue, but I can't really remember what I did in there to fix it, but yes the problems do seem to be related to certain stack window modes meets certain Linux window managers. I believe it's something in one of the behavior scripts? <br>\nIIRC around the same time I was also trying to resolve some problems on macOS where the tools and message box move themselves to try not to obscure the revMenuBar ( I changed it so they can overlap now, let the user put windows wherever they want), the main issue was sometimes it wouldn't prevent overlapping window but it did offset the mouse pointer position by like 22 pixels (what the height of the MenuBar was) so you clicked at one button but the IDE selected a different button. <br>\nOn the Linux side I was using XFCN / Xubuntu at the time, but I went back to Ubuntu Studio with KDE Plasma (which the Dictionary stack works just fine with). I had much wierdness on Elementary OS (Pantheon) where I'd get these fantom windows when an extension (Browser Widget) overlays its drawing over top of the stack window. The Dictionary Stack would do this but the Extension 'Store' (OXT Extension Repo) tab of Extension Manager was better behaved, so that could be a clue. It probably is related to which compositor that a Window Manger is using. X org seems to be on its way out (after decades), and I was thinking maybe this is Wayland that's the root of the issue as many Linux devs move to using that in their WMs? <br>\nIt would be good make a collection of issues with various Linux Distros/Window Managers looking for commonalities between the ones with the problems, and also a list distros/wms that are known to be compatible. We could use a test stack that puts stack windows into all the different possible modes (Modeless, Modal, etc.).",
+   "id": 3704,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-29T06:48:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3693#p3693\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 27, 2023 8:51 pm</span></cite>\nThere is a way to bring a stack to the front of a series of stacks using <strong class=\"text-strong\">topLevel</strong>, but there is no apparent way of ending a stack to the back, behind all other open stacks ['<strong class=\"text-strong\">bottomLevel</strong>'].<br>\n<br>\nAs <strong class=\"text-strong\">topLevel</strong> is NOT really a way of bringing a stack to the front, just a way of making it the currently editable stack, a '<strong class=\"text-strong\">bottomLevel'</strong> is just a fantasy.<br>\n<br>\nI wonder if stacks can be assigned <strong class=\"text-strong\">layers</strong> exactly like other objects inwith OXT?\n</div></blockquote>\n\nThis is typically the job of the OS's window manager. On macOS objC cocoa you can do all sorts of manipulating windows and window collections (like list even windows opened in other apps or minimize all windows). In fact the OXT macOS native tools library does some of that already. That's how darkMode can change the a windows frame on an individual window basis. That only helps if you're on macOS. I'm sure on Windows and Linux Gnome have similar APIs that could be tapped into.",
+   "id": 3705,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-29T07:02:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This is a right pain in the bum.<br>\n<br>\nIf there were a way to work out a series of stacks' \"layers\" one could bring them forward and send them backward in all sorts of very useful ways.<br>\n<br>\nI wonder, however, if, while this may not be possible with a few free-standing stacks, if it might be possible with a main stack and its substacks?",
+   "id": 3709,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-09-29T09:39:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3704#p3704\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 29, 2023 6:48 am</span></cite>\nDamn, I remember working on that issue, but I can't really remember what I did in there to fix it, but yes the problems do seem to be related to certain stack window modes meets certain Linux window managers. I believe it's something in one of the behavior scripts? <br>\nIIRC around the same time I was also trying to resolve some problems on macOS where the tools and message box move themselves to try not to obscure the revMenuBar ( I changed it so they can overlap now....<br>\n...It probably is related to which compositor that a Window Manger is using.\n</div></blockquote>\n\nThis is using the XFCE window manager, with Xubuntu desktop. Compositing turned on.<br>\nI have observed two issues.<br>\n<br>\nThe first is if you have a new stack window open, then open the inspector, you can't bring window focus on anything except the inspector window (clicking on the main window immediately switches window focus back to the stack inspector):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1202\" class=\"postimage\" alt=\"cant-click-wd-with-inspector-open.gif\"></dt>\n\t\t\t\t\t\t<dd>cant-click-wd-with-inspector-open.gif (126.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever, I've noticed this is ONLY if the stack inspector is shown. If the card inspector or button inspector is shown, then the issue doesn't occur.<br>\n<br>\nThe second issue:<br>\nWith the inspector palette open, inspecting the stack, AND the message box open:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1203\" class=\"postimage\" alt=\"window-juggling.gif\"></dt>\n\t\t\t\t\t\t<dd>window-juggling.gif (73.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is what I referred to as 'Window juggling' where it continuously tries to gain focus on the stack inspector window. This is perhaps the most annoying bug, because the CPU use goes through the roof (fans come on).<br>\nAgain, if the inspector is switched over to inspecting a card or a button, then this doesn't happen. So I'm thinking it's something to do with the stack inspector behaviour? Why it's only apparent on this combination of distro is anyone's guess.<br>\n<br>\nThese issues I can only replicate under this combination of distro and window managers. It seems fine under Caja window manager and MX-Linux.<br>\n<br>\nI'll check through the various behaviours to see what might be causing the issue, but it's a hard bug to squash. This happens on both my OXT Lite 0.91 and OXT Lite 0.92 builds. It also occurs in a fresh (unedited) install of Livecode community 9.6.1 and 9.6.3, so I think it's a problem that has always existed - not something I've introduced in my edits.<br>\n<br>\nIt would be excellent if you could point me more in the direction of what you'd edited Paul, that would be highly appreciated, so I can work that into a fix before releasing OXT Lite 0.92, which I planned to do mid-week. This is one of the biggest roadblocks to that at the moment (as Ubuntu-based linuxes with XFCE are an often used combination)<br>\n<br>\nJust to confirm, the exact same application (copied from Xubuntu that has the problem) and running on MX-Linux does not show the issue (all windows can be focused as you'd expect, and nothing 'fights' to gain focus with the stack inspector and message box open). The CPU use is also barely ticking over:<br>\n<a href=\"https://youtu.be/ww2P4nodm9M\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/ww2P4nodm9M</a>",
+   "id": 3727,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T07:04:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Perhaps it is good to remember that the Linux 'offerings' of 'that company in Edinburgh' have always been second-class goods compared with the Macintosh and Windows versions.<br>\n<br>\nSeveral long-time contributors to the LC forums have nagged, and nagged, and nagged about getting the Linux versions up to par, with little obvious movement, and never a sensible response.<br>\n<br>\nHaving written that, I should point out, with the notable exception of the Dictionary, I have never had any obvious problems with LC and Xubuntu or Debian + XFCE, beyond, in 32-bit Debian 12 + XFCE, the messageBox being 'ungettable at'.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1204\" class=\"postimage\" alt=\"Screen Shot 2023-10-01 at 12.18.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2023-10-01 at 12.18.53.png (235.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<blockquote class=\"uncited\"><div>will gracefully degrade in feature set</div></blockquote>\n\napart from the fact that whoever wrote that has crappy grammar:<br>\n<br>\n'will gracefully degrade <strong class=\"text-strong\">its</strong> feature set' [which tells us buckets about their sloppy attitude towards a lot of things]<br>\n<br>\n'gracefully' . . . LOL<br>\n<br>\nAnd, although my screenshot is from the LC 963 documentation, exactly the same paragraph is 'there' in the LC8.1.10 Dox: and, frankly, I cannot be bothered to check further back.<br>\n<br>\nWhat is signal about the documentation is that it carefully sidesteps mentioning by name any distro that LC Linux WILL work on 100% satisfactorily: and they even expect people to pay money for software with that disingenuous behaviour!<br>\n<br>\nLast time anyone bothered to check, LC central were performing \"quality control\" for Linux on Ubuntu 16.04 which is the same vintage<br>\nas MacOS 10.12 'Sierra'.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1205\" class=\"postimage\" alt=\"wcfields.jpg\"></dt>\n\t\t\t\t\t\t<dd>wcfields.jpg (16.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 3728,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T09:13:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "LC's Linux command-line app, LC Server, is reasonably well maintained, as it's needed for their build system and their OnRev hosting service. Changes made there generally also show up in the Linux desktop build.<br>\n<br>\nBut I can't recall the last time I saw work on Linux-specific GUI issues, at least not since their two strongest internal Linux advocates, Frazier Gordon and Dr Peter Brett, left the company several years ago.<br>\n<br>\nAs the list of known issues with LC on Linux desktop systems grows, personally I've come to regard it as \"unofficially deprecated\". I use it where it works, and have no expectations where it doesn't.<br>\n<br>\nOf course I'd love to be proven wrong with a strong update that addresses issues with more recent Linux distro versions. But until I see that, I only see what I see, and plan accordingly.<br>\n<br>\nFully (and at those point irrevocably) committed to a proprietary-only business model, I can't really blame them. <br>\n<br>\nMost LC direct revenue comes from Mac folks, and most downstream end-user revenue comes from Windows.<br>\n<br>\nLinux users famously and strongly prefer software that is both free of proprietary encumbrance and also free of cost.<br>\n<br>\nExclusively-proprietary dev tools are a rarity everywhere these days, more so every year since the '90s, before FOSS took over the dev landscape, back when proprietary tools like HyperCard, Director, Toolbook, and Flash were the norm.<br>\n<br>\nTrying to make a living selling a proprietary dev tool in 2023 is an uphill battle. The results are observable.<br>\n<br>\nI consider the low prioritization of Linux GUI fixes an understandable business triage.<br>\n<br>\n--<br>\n<br>\nThis is a part of why web-native dev tools have become an ever bigger part of my workday. Add in how much work browser vendors do for us to handle the ever-increasing requirements for app packaging, and the unparalleled ease of deployment needing nothing more than a URL, I've come to see the web as the 21st century fulfilment of HyperCard's 1987 promise.<br>\n<br>\nThere is only one scripting language preinstalled on all GUI devices: JavaScript. It ain't going away. Even LC devs increasingly rely on it; see the widgets like Charts that are JS libraries requiring an embedded browser instance.<br>\n<br>\nFree. Open. Standard. Ubiquitous.<br>\n<br>\nAs the years have progressed, every reason I'd come up with to avoid putting JS front and center in my workflow have fallen away.",
+   "id": 3729,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T15:18:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>\"unofficially deprecated\"</div></blockquote>\n\nI feel very sorry for anyone who shells out 338 Euros for something that is that shaky; especially as LC don't bother to point that out.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1206\" class=\"postimage\" alt=\"Screen Shot 2023-10-01 at 18.32.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2023-10-01 at 18.32.51.png (167.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIf, as you claim, most of LC's revenue come from Macintosh and Windows users, surely it might be more<span style=\"color:#FF0000\"> <strong class=\"text-strong\">honest</strong> </span>to just remove the Linux option altogether?<br>\n<br>\nMind you, LiveCode is a company from whom, unfortunately, I have come to regard as fairly dishonest, or at the very least of making claims which they are not capable of fulfilling:<br>\n\n<blockquote class=\"uncited\"><div>The latter represents an initial start towards a sustained effort to create a next-generation visual editor.<br>\n<br>\nI can confirm that this first open source version will carry the 6.0 version number.</div></blockquote>\n\n<a href=\"https://web.archive.org/web/20130609134740/http://livecode.com/about/blog/livecode-open-source-release-progress/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://web.archive.org/web/20130609134 ... -progress/</a><br>\n<br>\n10 years later they are still BANGING ON about \"a next-generation visual editor\": and, funnily enough, I, for one, donated money to their Open Source Kickstarter in the expectation of 'a next-generation visual editor' inwith, say, 6 months.<br>\n<br>\nSo: having, frankly, written all sorts of stuff for the 2103 Kickstarter (most of which did not manifest), why anyone should trust them in respect of any other claims [c.f. A.I.], I just don't know.<br>\n<br>\nIt would be interesting to know why Frazier Gordon and Dr Peter Brett left the compnay [although LC still deploy the 'ghost' of Frazier Gordon on their website:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1207\" class=\"postimage\" alt=\"Screen Shot 2023-10-01 at 18.55.41.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2023-10-01 at 18.55.41.png (1.06 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<a href=\"https://livecode.com/services/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/services/</a>",
+   "id": 3730,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T15:34:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3730#p3730\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 01, 2023 3:34 pm</span></cite>\n<blockquote class=\"uncited\"><div>\"unofficially deprecated\"</div></blockquote>\nI feel very sorry for anyone who shells out 338 Euros for something that is that shaky; especially as LC don't bother to point that out.</div></blockquote>\nWhy should they be obligated to present the personal opinion of one user?<br>\n\n<blockquote class=\"uncited\"><div>If, as you claim, most of LC's revenue come from Macintosh and Windows users, surely it might be more<span style=\"color:#FF0000\"> <strong class=\"text-strong\">honest</strong> </span>to just remove the Linux option altogether?</div></blockquote>\nBecause it runs well enough that many of us continue to use it daily.<br>\n<br>\nNone of the platforms have complete feature parity in LC, and all software from all vendors always has bugs.<br>\n<br>\nAnyone using their time productively will evaluate any tool from any vendor, and adopt it into their workflow where it fits their particular needs.<br>\n<br>\nI use LC where it's a good fit. I use other things where they're a better fit.<br>\n<br>\nThe only audience I see expecting a single language to be the best at all possible things is the one that stopped learning new languages 35 years ago when HyperCard premiered.<br>\n<br>\nMost devs I meet under 50 are polyglots who freely move from tool to tool as project requirements dictate.<br>\n\n<blockquote class=\"uncited\"><div>So: having, frankly, written all sorts of stuff for the 2103 Kickstarter (most of which did not manifest), why anyone should trust them in respect of any other claims [c.f. A.I.], I just don't know.\n</div></blockquote>\nYet despite the vast universe of options the entire rest of the world has been using to drive the 21st century's software revolution, you've chosen to remain dependent on their work a decade later.<br>\n<br>\nMy own life became much simpler after adopting a rule suggested years ago by a friend: Do not complain about anything to which you need not subject yourself.<br>\n<br>\nYMMV",
+   "id": 3731,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T16:12:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>you've chosen to remain dependent on their work a decade later</div></blockquote>\n\nFunny.<br>\n<br>\nI just have never bothered to mention my work with HyperNext, Visual BASIC, or any of the other things I have recourse to from time to time.<br>\n<br>\nMy 'Devawriter Pro' no-longer remains dependent on LiveCode for the simple reason that there are what we could call \"one-and-a-half\" OXT versions thanks to the very hard work of 3 developers.<br>\n<br>\nIt is ONLY dependent on xTalk in the sense that to 'port' it to another programming language would be far, far more trouble than it is worth.<br>\n<br>\nI am dependent on LiveCode for my EFL programs I make for my 2 language schools: but as LC 8.1.10 provides ALL that I will ever require there, it is really not relevant to this discussion.<br>\n<br>\nI am over 50: but, unlike some over-50 year olds, I am not inflexible to the extent that I cannot flex when it is required. At present my software requirements require no flexing whatsoever: but, being aware of possible future flexing requirement I devote a large part of my 2 month Summer holiday each year to exploring the basics of other programming arrangements than xTalk so I can get up to a moderate speed when and if.<br>\n<br>\nAND if LC or OXT, or both of them, were to vanish of the face of the earth tomorrow it would not bother me at all, as the existing versions of LC and OXT I have access to fulfil almost all my needs at present: just as, paradoxically, BBC BASIC from 1983 fulfils another of my requirements.<br>\n\n<blockquote class=\"uncited\"><div>Because it runs well enough that many of us continue to use it daily.</div></blockquote>\n\nIndeed, as do I.<br>\n<br>\nBUT what I wrote was NOT about who is, or who isn't, or who might be using a Linux version of LiveCode; it was about the company's behaviour over the last 10-odd years in respect of its customers and donors: including it pushing a Linux version which, last time it was mentioned, they were checking against a 2016 version of Ubuntu, which is:<br>\n<br>\n1. Extremely out of date.<br>\n<br>\n2. Only one variant of one of the 4 dominant types of GNU-Linux (Debian).<br>\n<br>\nI wonder, for the sake of argument, what sort of noise from LC central there would have been if someone had pointed out that LiveCode crashes on Red Hat <em class=\"text-italics\">; probably very little compared with the stuff about Sonoma.</em>",
+   "id": 3732,
+   "notices": [
+    "Last edited by richmond62 on Sun Oct 01, 2023 4:56 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T16:29:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Hello, Richard.<br>\n<br>\nHere's a really odd 'syndrome': it is where 2 characters have a conversation that takes place on 2 different forums at the same time <br>\nwith bits of it on either one or the other, and the real puzzle is to know which bits to fit to which other bits. . .<br>\n<br>\nI do hope you are having at least as relaxing a weekend as I am having.<br>\n<br>\nBest, Richmond.",
+   "id": 3733,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T16:48:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3733#p3733\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 01, 2023 4:48 pm</span></cite>\nI do hope you are having at least as relaxing a weekend as I am having.\n</div></blockquote>\nThank you. Yesterday was board game design, today is software design. A rainy day in Los Angeles lends itself well to monkish tasks.<br>\n<br>\nAt some point we might trade notes about board games. Are you a member on BoardGameGeek.com?<br>\n<br>\nMay the remainder of your weekend continue well...",
+   "id": 3735,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T18:21:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The second layout for Hexagonal chess, after Glinski's, was worked out by me in 1978: I do not know who mentioned it in the Wikipedia article.<br>\n<br>\nCurrently looking for a way to market a game that is a modified Hnefatafl: most of it, in various incarnations, is 'there' on Boardgamegeek.<br>\n<br>\nAlso; subjecting a slew of 11-12 year olds to 'Bigamy chess', thought up by me after a sleepless night about a month ago. The \"poor darlings\" now have to write a compare &amp; contrast essay between it and standard European chess.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1210\" class=\"postimage\" alt=\"BigamyChess.png\"></dt>\n\t\t\t\t\t\t<dd>BigamyChess.png (64.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNote as it uses a 9x9 board the Knight and the Bishop are exchanged on one side.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1211\" class=\"postimage\" alt=\"Elephant.png\"></dt>\n\t\t\t\t\t\t<dd>Elephant.png (27.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1212\" class=\"postimage\" alt=\"Queen.png\"></dt>\n\t\t\t\t\t\t<dd>Queen.png (14.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe 2 Queens have restricted moves.<br>\n<br>\nPawns can ONLY move 1 square in their first move: they promote at the back line.  Castling is permitted.",
+   "id": 3736,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-01T18:50:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Getting back on topic, I'd hoped to observe the fixes in RC3 (linux) to this problem on Ubuntu.<br>\nUnfortunately, it's not fixed in RC3 either:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1213\" class=\"postimage\" alt=\"RC3_notfixed_A.gif\"></dt>\n\t\t\t\t\t\t<dd>RC3_notfixed_A.gif (244.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(With just the inspector open, trying to click the empty new stack).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1214\" class=\"postimage\" alt=\"RC3_notfixed_B.gif\"></dt>\n\t\t\t\t\t\t<dd>RC3_notfixed_B.gif (260.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(With the message box and inspector open, the error is even worse).<br>\n<br>\nSo, back to the drawing board for anyone trying to find a fix.<br>\n(Just thought I'd post that if anyone else was looking inside the RC3 for help and a fix)",
+   "id": 3737,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-02T07:12:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "'Getting back on topic' . . . And just why, forbye, would a body speir eftir that?<br>\n<br>\nAnd, the topic is to do with layering stacks on a desktop.<br>\n<br>\nWindow focus is not the original topic, though it is connected, and a problem.<br>\n<br>\nAs I know that LC 963 and Xubuntu DO work together I would suggest you use Xubuntu as your target system as with the enormous 'eco-system' that is the GNU-Linux world you need to conquer it one hill at a time.<br>\n<br>\nRan LC 963 on Xubuntu 23.10 beta last night: I didn't see any obvious problems there.",
+   "id": 3738,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-02T07:24:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3738#p3738\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 02, 2023 7:24 am</span></cite>\n...I would suggest you use Xubuntu as your target system...\n</div></blockquote>\nThe glitching behaviour shown above <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">IS</span></em></strong> using Xubuntu.<br>\nIf you have the inspector open, and the message box, and a new project - try clicking between all three and see if you are getting that juggling behaviour...<br>\nAnyway, I've fixed it and will post an update in my changes list soon.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1215\" class=\"postimage\" alt=\"05_fixed_window_juggling.gif\"></dt>\n\t\t\t\t\t\t<dd>05_fixed_window_juggling.gif (121.98 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 3739,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-02T14:12:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>The glitching behaviour shown above IS using Xubuntu.</div></blockquote>\n\nBlast.",
+   "id": 3740,
+   "notices": [],
+   "subject": "Re: Toplevel",
+   "time": "2023-10-02T15:36:50+00:00"
+  }
+ ],
+ "title": "Toplevel"
+}

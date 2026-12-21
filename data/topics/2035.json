@@ -1,0 +1,191 @@
+{
+ "forum": 2,
+ "id": 2035,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10331\" rel=\"nofollow ugc noopener\">Number game.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(21.56 KiB) Downloaded 25 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10329\" class=\"postimage\" alt=\"images.jpg\"></dt>\n\t\t\t\t\t\t<dd>images.jpg (12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOne of my pupils has a goofy exercise in C# at school (which they have spent 4 classes on so far): so I mocked up the thing in 10 minutes:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10330\" class=\"postimage\" alt=\"SShot 2026-06-09 at 11.58.07.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2026-06-09 at 11.58.07.png (47.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNow the top button has this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put fld \"SX\" into SXX\n   put random(SXX) into fld \"machine\"\n   put fld \"guess\" into GUESS\n   put fld \"machine\" into MACHINEX\n   put (GUESS - MACHINEX) into REZ\n   if REZ = \"0\" then\n      put \"W\" into fld \"sign\"\n   end if\n   if REZ &gt; \"0\" then \n      put \"&lt;\" into fld \"sign\"\n   end if\n   if REZ &lt; \"0\" then\n      put \"&gt;\" into fld \"sign\"\n   end if\nend mouseUp\n</code></pre></div>\n\nWhich works.<br>\n<br>\nThe lower button has this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\nput fld \"SX\" into SXX\nput random(SXX) into fld \"machine\"\nput fld \"guess\" into GUESS\nput fld \"machine\" into MACHINEX\nput (GUESS - MACHINEX) into REZ\nswitch REZ\n   case 0\n      put \"W\" into fld \"sign\"\n      break\n   case (REZ &lt; 0)\n      put \"&gt;\" into fld \"sign\"\n      break\n   case (REZ &gt; 0)\n      put \"&lt;\" into fld \"sign\"\n      break\nend switch\nend mouseUp</code></pre></div>\n\nWhich throws no errors, but does not work.",
+   "id": 22475,
+   "notices": [
+    "Last edited by richmond62 on Tue Jun 09, 2026 9:41 am, edited 1 time in total."
+   ],
+   "subject": "Switch B*tch",
+   "time": "2026-06-09T09:02:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Seems to work fine here. The lower \"Go\" button also seems to work fine.<br>\nThe only issue seems to be how the \"Settings\" button is scripted.<br>\nThere's currently no check for a number, meaning the field \"SX\" can be empty or can be something that's not a number -- which will cause the other scripts to fail.<br>\n<br>\nChange the \"Settings\" button to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   ask \"What upper limit number do you want to choose?\"\n   if it is empty or it is cancel then exit mouseUp\n   if isNumber(it) then\n      put it into fld \"SX\"\n   else\n      answer \"Must be a number!\"\n   end if\nend mouseUp</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10334\" class=\"postimage\" alt=\"Screenshot at 2026-06-09 10-16-29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-06-09 10-16-29.png (18.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 22477,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T09:18:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "There should ONLY be a 'W' if the two numbers are the same.",
+   "id": 22479,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T09:41:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22479#p22479\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 9:41 am</span></cite>\nThere should ONLY be a 'W' if the two numbers are the same.\n</div></blockquote>\n\nAh, thank you for clarifying. In that case, the stray content of the \"sign\" (the result field) is that it's left over from a previous click of the \"go\" buttons.<br>\n<br>\nIn both your \"go\" buttons, change the start of the mouseup handler:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"\" into field \"sign\"\n   .... rest of your script ....</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10335\" rel=\"nofollow ugc noopener\">Number game.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3 KiB) Downloaded 21 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 22480,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T10:45:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Using to top \"GO\" button will put \"W\", \"&lt;\", or \"&gt;\" into fld \"sign\".<br>\n<br>\nThe bottom \"GO\" button does not do that because is does not like: <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>case (REX &gt;0)</code></pre></div>\n\nmeaning, presumably, xTalk does not allow variable values and/or equations like that in Switch statements.",
+   "id": 22482,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T11:16:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22482#p22482\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 11:16 am</span></cite>\nUsing to top \"GO\" button will put \"W\", \"&lt;\", or \"&gt;\" into fld \"sign\".<br>\n<br>\nThe bottom \"GO\" button does not do that because is does not like: <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>case (REX &gt;0)</code></pre></div>\n\nmeaning, presumably, xTalk does not allow variable values and/or equations like that in Switch statements.\n</div></blockquote>\n\nI assume you mean: REZ &gt; 0<br>\n<br>\nI added this debug line:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>case (REZ &gt; 0)\n         put \"TRIGGERED REZ &gt; 0\" -- my debug\n         put \"&lt;\" into fld \"sign\"\n         break</code></pre></div>\n\nI would concur, as can't get it to output the debug line.<br>\n<br>\nYet as soon as I replace with if statements:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"\" into field \"sign\"\n   put fld \"SX\" into SXX\n   put random(SXX) into fld \"machine\"\n   put fld \"guess\" into GUESS\n   put fld \"machine\" into MACHINEX\n   put (GUESS - MACHINEX) into REZ\n   if REZ is 0 then\n      put \"W\" into fld \"sign\"\n   end if\n   if REZ &lt; 0 then\n      put \"&gt;\" into fld \"sign\"\n   end if\n   if REZ &gt; 0 then\n      put \"&lt;\" into fld \"sign\"\n   end if\nend mouseUp</code></pre></div>\n\nThen it works fine.<br>\nI notice you used if statements on the top \"Go\" button. I'd probably be incined to use if statements for both buttons if it were me.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10336\" rel=\"nofollow ugc noopener\">Number game.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(2.96 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 22484,
+   "notices": [],
+   "subject": "Re: if instead",
+   "time": "2026-06-09T11:30:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ha, ha, ha: if I were NOT trying out a SWITCH statement I'd have only had one button.",
+   "id": 22487,
+   "notices": [
+    "Last edited by richmond62 on Tue Jun 09, 2026 2:08 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T13:35:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So using this eval first (which is a bit hacky):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"\" into field \"sign\"\n   put fld \"SX\" into SXX\n   put random(SXX) into fld \"machine\"\n   put fld \"guess\" into GUESS\n   put fld \"machine\" into MACHINEX\n   put (GUESS - MACHINEX) into REZ\n   -- hack since case can't eval?\n   if REZ&lt;0 then put 1 into REZ\n   if REZ&gt;1 then put 2 into REZ\n   --\n   switch REZ\n      case 0\n         put \"W\" into fld \"sign\"\n         break\n      case 1\n         put \"&gt;\" into fld \"sign\"\n         break\n      case 2\n         put \"&lt;\" into fld \"sign\"\n         break\n   end switch\nend mouseUp</code></pre></div>\n\nThis works, essentially doing all the evaluation above the switch statement. You either end up with a simple 0, 1, 2 in the switch REZ so it's easy for it to figure out.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10338\" rel=\"nofollow ugc noopener\">Number game.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3.07 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAh, got it -- I was being dense, but I've also learnt something this afternoon.<br>\n<br>\nWhen you want to use a case with an evaluation statement, like the ones here in brackets, you've just got to use switch on it's own:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"\" into field \"sign\"\n   put fld \"SX\" into SXX\n   put random(SXX) into fld \"machine\"\n   put fld \"guess\" into GUESS\n   put fld \"machine\" into MACHINEX\n   put (GUESS - MACHINEX) into REZ\n   switch\n      case (REZ =0)\n         put \"W\" into fld \"sign\"\n         break\n      case (REZ &lt; 0)\n         put \"&gt;\" into fld \"sign\"\n         break\n      case (REZ &gt; 0)\n         put \"&lt;\" into fld \"sign\"\n         break\n   end switch\nend mouseUp</code></pre></div>\n\nThis then works perfectly.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10339\" rel=\"nofollow ugc noopener\">Number game2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3.01 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<blockquote class=\"uncited\"><div>The case keyword can be used in two forms. The first form is used when the switch statement includes an expression : the case is executed if the value after the word case is equal to the expression in the switch control structure.</div></blockquote>\n\nClear as mud, which is why I didn't spot it",
+   "id": 22489,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T13:52:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ah: SWITCH on its own.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nHow the FF did you work that out?<br>\n<br>\nReally needs to be adequately documented.",
+   "id": 22492,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T15:00:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22492#p22492\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 3:00 pm</span></cite>\nHow the FF did you work that out?\n</div></blockquote>\nLots of head scratching. Plus I went to stare at the engine code, to see how it tracked case statements.",
+   "id": 22496,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-09T16:06:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You have highlighted an issue though.<br>\nIt never really occured to me to do condition evaluators in a case statement, so something like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"My secret number is 4\" into myPhrase\n   put the last word of myPhrase into myNum\n   switch myNum\n      case (myNum &gt; 2)\n      put \"Your secret number is more than 2\"\n      break\n   end switch\nend mousedown</code></pre></div>\n\nThis hadn't been implemented in Webtalk (because I didn't think of it). It's now supported for things like this, although I'm sure you can still trip it up.<br>\n<br>\nYou'll notice that in Webtalk, you can leave myStr in place on the switch statement. That's the expected form, so why have two forms -- one where you must use it and one where you must not? Just adds confusion. This is where it's going to differ from the legacy/classic/inherited engine once again.",
+   "id": 22511,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-10T07:38:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "WebTalk increasingly looks like a dialect of xTalk that is distinct from the 'canonical' version (mind you, that would make the noses of the SuperCard people wrinkle), and that is NOT a bad thing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nIs it possible to implement 'that' in OXT Lite as well?",
+   "id": 22513,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-10T07:44:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22513#p22513\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 10, 2026 7:44 am</span></cite>\nIs it possible to implement 'that' in OXT Lite as well?\n</div></blockquote>\n\nAnd risk another <a href=\"https://forums.livecode.com/viewtopic.php?f=4&amp;t=40687\" class=\"postlink\" rel=\"nofollow ugc noopener\">backlash from \"over there\"</a> -- not that it has anything to do with that lot anymore.<br>\nYou <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22337#p22337\" class=\"postlink\" rel=\"nofollow ugc noopener\">asked me who I'd likely offend</a>: well, there's your answer. (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22509#p22509\" class=\"postlink\" rel=\"nofollow ugc noopener\">I made sure that OXT supports both</a> -- didn't take their precious regex out!) Should I care? Probably not.",
+   "id": 22514,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-10T08:06:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have never liked REGEX and have never understood what is so marvellous about it.",
+   "id": 22517,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-10T11:30:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Frankly, in the light of quite a number of 'backlashes', or certainly 'kneejerk reflexes' I have been on the end of throughout my life, I would count any sort of 'backlash' re modifications to xTalk as:<br>\n<br>\n1. Something to think about.<br>\n<br>\n2. NOT, automatically, to react against, nor<br>\n<br>\n3. Something to automatically make you dry up and abandon something.<br>\n<br>\n<strong class=\"text-strong\"><span>xTalk is NOT the property of any particular commercial company, nor a set of uses/devotees/acolytes.</span></strong><br>\n<br>\nMy school teacher in 1969 who objected to my best friend using AIN'T did not stop him using it, and she had no right to punish him for using it, as AIN'T serves a purpose that is distinct from AMN'T and I'M NOT.<br>\n<br>\nOr as my Granny from Norfolk would say: \"I bain't bothered by Mrs Lancashire, but I am mazed by she.\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\n[Mrs Lancashire being my class teacher in 1969].<br>\n<br>\nAnd I'd be tempted to tell those types to put their REGEX in their pipes and smoke it.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 22523,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-10T13:35:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "HOWEVER . . . <br>\n<br>\nYour number checker allows me to enter a negative number.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   ask \"What upper limit number do you want to choose?\"\n   if it is empty or it is cancel then exit mouseUp\n   if isNumber(it) then\n      if it &lt; 1 then\n         put \"No negative numbers!\"\n      else\n         put it into fld \"SX\"\n      end if\n   else\n      answer \"Must be a number!\"\n   end if\nend mouseUp\n</code></pre></div>",
+   "id": 22563,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-12T07:04:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Robot:<br>\n\n<blockquote class=\"uncited\"><div>Python does not include a traditional switch statement, unlike many other programming languages, because it prioritizes simplicity and readability. The language's design philosophy emphasizes having one clear way to perform tasks, and the if-elif-else construct serves this purpose well.</div></blockquote>\n\nAnd there I was, being 'clever' downloading Python 3.14.6 to see how SWITCH was implemented.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 22569,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-12T09:38:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22563#p22563\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 12, 2026 7:04 am</span></cite>\nHOWEVER . . . <br>\nYour number checker allows me to enter a negative number.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\n<br>\nGood catch. Oh the fun of unpredictable humans:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   ask \"What upper limit number do you want to choose?\"\n   if it is empty or it is cancel then exit mouseUp\n   if isNumber(it) then\n      if it &lt; 1 then\n         answer \"No negative numbers!\" with \"naughty user!\"\n      else\n         put it into fld \"SX\"\n      end if\n   else\n      answer \"Must be a number!\"\n   end if\nend mouseUp</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22569#p22569\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 12, 2026 9:38 am</span></cite>\nRobot:\n<blockquote class=\"uncited\"><div>Python...language's design philosophy emphasizes having one clear way to perform tasks, and the if-elif-else construct serves this purpose well.</div></blockquote>\n</div></blockquote>\n\nSounds like a good philosophy.",
+   "id": 22575,
+   "notices": [],
+   "subject": "Re: Switch B*tch",
+   "time": "2026-06-12T13:24:37+00:00"
+  }
+ ],
+ "title": "Switch B*tch"
+}

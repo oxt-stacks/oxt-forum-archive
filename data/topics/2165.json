@@ -1,0 +1,127 @@
+{
+ "forum": 28,
+ "id": 2165,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "mouseDoubleUp works for buttons, but not images or even fields. Haven't tested other kinds of controls.",
+   "id": 24317,
+   "notices": [],
+   "subject": "mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T09:21:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, if memory serves, you only requested it for buttons.",
+   "id": 24318,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T10:25:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "At the risk of looking stupid . . .<br>\n<br>\nHOW do you perform a 'double up' with your mouse?",
+   "id": 24319,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T10:44:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A mouseDoubleDown is when the mouse button is down twice (a doubleDown).<br>\nSo, a mouseDoubleUp is when the mouse button is released twice in quick succession on a control.<br>\n<br>\nI'm implementing it now, even though it was only originally requested for buttons.<br>\nI just have to change objects.js -- <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/mousedouble-messages.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">no huge bother to add it</a>.",
+   "id": 24320,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T10:55:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Erm, but; doesn't that mean there's a mouseDown BETWEEN the 2 ups?<br>\n<br>\nSorry for being a bit obtuse, but it occurs to me a script 'higher up the food chain' (object heirarchy) could contain a mouseUp that might block the mouseDoubleUp?",
+   "id": 24321,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T11:45:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My favourite mice have 5 buttons . . .<br>\n<br>\npButtonNumber ?",
+   "id": 24322,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T11:54:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24321#p24321\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 07, 2026 11:45 am</span></cite>\nErm, but; doesn't that mean there's a mouseDown BETWEEN the 2 ups?</div></blockquote>\nyes.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24321#p24321\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 07, 2026 11:45 am</span></cite>\nSorry for being a bit obtuse, but it occurs to me a script 'higher up the food chain' (object heirarchy) could contain a mouseUp that might block the mouseDoubleUp?\n</div></blockquote>\nIt shouldn't block, they all execute:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11289\" class=\"postimage\" alt=\"events.png\"></dt>\n\t\t\t\t\t\t<dd>events.png (43.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOutput is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>mousedown 1 on button \"New button 1\"\nmouseup 1 on button \"New button 1\"\nmousedoubledown 1 on button \"New button 1\"\nmousedoubleup 1 on button \"New button 1\"\nmouseup 1 on button \"New button 1\"</code></pre></div>\n\nThat's all in one button though. If you had this in a card script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedoubleDown\n   put \"double on card\"\nend mousedoubleDown</code></pre></div>\n\nand this in a button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedoubleDown\n   put \"double on button\"\nend mousedoubleDown</code></pre></div>\n\nYou'd get:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>double on button\ndouble on card</code></pre></div>\n\n(they wouldn't block eachother)",
+   "id": 24323,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T12:09:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24322#p24322\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 07, 2026 11:54 am</span></cite>\nMy favourite mice have 5 buttons . . .\n</div></blockquote>\nThat's just greedy!<br>\nBrowsers can support 5 buttons, and they commonly see any others as \"back\" or \"forward\", so you may actually navigate off the page losing your changes if you use one of those mice, but you'd likely do that anywhere. I can't prevent that.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24322#p24322\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 07, 2026 11:54 am</span></cite>\npButtonNumber ?\n</div></blockquote>\n\nYes, already supported:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown pbtn\n   put the executingHandler &amp;&amp; pbtn &amp;&amp; \"on\" &amp;&amp; QUOTE &amp; the name of me &amp; QUOTE\nend mousedown</code></pre></div>",
+   "id": 24324,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T12:10:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Haven't had time to get near a computer for a few days  but I have to to see if buttons 4 and 5 generate rawKey codes in xTalk, and browsers.<br>\n<br>\nAnd greedy is as greedy does when it comes to non-keyboard driven interfaces for physically disabled people and gamers (there is of course a school of thought that places those 2 groups in one category . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ).",
+   "id": 24325,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T12:34:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24325#p24325\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 07, 2026 12:34 pm</span></cite>\nHaven't had time to get near a computer for a few days  but I have to to see if buttons 4 and 5 generate rawKey codes in xTalk.\n</div></blockquote>\n\nThey likely won't. Depends if the browser sees them. That will likely vary by browser too. It also depends how it sends it's signals, so if it's seen as a HIDinterface device, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/gamepads.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk can also support gamepads</a>.",
+   "id": 24326,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T12:39:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nyou only requested it  [mouseDoubleUp] for buttons.\n</div></blockquote>\n\nOh did  I request it -  I think I just assumed it would be there as a standard event <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <br>\nBut anyway thank you!",
+   "id": 24333,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T21:35:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I seem to remember we talked about it, and I/we got as far as making it work for buttons, but then went off on a different tangent with adding/fixing something else. But that was so many changes ago, I've honestly forgotten.",
+   "id": 24334,
+   "notices": [],
+   "subject": "Re: mouseDoubleUp not implemented for controls",
+   "time": "2026-09-07T22:10:28+00:00"
+  }
+ ],
+ "title": "mouseDoubleUp not implemented for controls"
+}

@@ -1,0 +1,177 @@
+{
+ "forum": 8,
+ "id": 1596,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The version of CEF the engine uses is currently 3.1650.1562 - This is based on Chromium 39 from around 2014-2015.<br>\nThis is extremely outdated.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Known Security Vulnerabilities</span></strong><br>\nChromium 39 has hundreds of critical security vulnerabilities including:<br>\n<br>\nCVE-2015-1212 - Multiple memory corruption issues<br>\nCVE-2015-1213 - Use-after-free in V8 JavaScript engine<br>\nCVE-2015-1214 - Out-of-bounds write in V8<br>\nCVE-2015-1215 - Multiple origin bypass vulnerabilities<br>\nCVE-2015-1216 - Use-after-free in DOM<br>\nCVE-2015-1217 - Type confusion in V8<br>\nCVE-2015-1218 - Use-after-free in DOM<br>\nCVE-2015-1219 - Integer overflow in WebGL<br>\nCVE-2015-1220 - Use-after-free in GIF decoder<br>\nCVE-2015-1221 - Use-after-free in Web databases<br>\n<br>\nAnd literally hundreds more from 2015-2025. Using this in production is a severe security risk.<br>\n<br>\nI'm replacing this with something else (as yet undecided) in the linux engine.",
+   "id": 16689,
+   "notices": [],
+   "subject": "We need to talk about CEF",
+   "time": "2025-10-28T20:04:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just another demonstration of exactly how slack and complacent the legacy developers became.<br>\n<br>\nI am still angry with myself for reading the tatty brown sofa for what it should have told me.",
+   "id": 16691,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-28T21:40:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16689#p16689\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 28, 2025 8:04 pm</span></cite>\nThe version of CEF the engine uses is currently 3.1650.1562 - This is based on Chromium 39 from around 2014-2015.<br>\nThis is extremely outdated.<br>\n---- SNIP ----<br>\nAnd literally hundreds more from 2015-2025. Using this in production is a severe security risk.<br>\n<br>\nI'm replacing this with something else (as yet undecided) in the linux engine.\n</div></blockquote>\nYES, like just about everything in the build setup it is now extremely outdated, like the CEF build packaged with the Linux and Windows IDEs. <br>\n<br>\nI have to check, but the CEF that was in Mark's Linux alpha 4 build I believe is a newer build of CEF.  I tested it as a drop-in replacement into my DPE install and that worked fine, maybe even a little bit quicker to boot.<br>\n<br>\nOn macOS Browser Widget uses the WebKit instead of CEF, dynamically linked to OS API ( its same as Safari browser 'engine', originally based on KHTML in KDE's Konquerer). Webkit is open source and it's port \"WebKit2Webview\" (sp?) I think is also the default included browser engine in recent *buntu(s), however....<br>\nYou won't be able to use the WebKit2Webview (GTK3), specially not if you're statically linking GTK2 into the Engine. That made me get frustrated when looking into replacements.<br>\n<br>\nThen there's FireFox Gecko Engine... AFAIK there's no Embedded Gecko framework and there is nothing like the \"Electron\" wrapper apps that using Gecko instead of CEF. I could be wrong about that.<br>\n<br>\nThey're the three most popular, well supported, open source browser engines around. Not sure about Opera's engine or any others.",
+   "id": 16692,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T01:05:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16692#p16692\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 1:05 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16689#p16689\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 28, 2025 8:04 pm</span></cite>\nThe version of CEF the engine uses is currently 3.1650.1562 - This is based on Chromium 39 from around 2014-2015.<br>\nThis is extremely outdated.\n</div></blockquote>\n\n<blockquote class=\"uncited\"><div>I have to check, but the CEF that was in Mark's Linux alpha 4 build I believe is a newer build of CEF.  I tested it as a drop-in replacement into my DPE install and that worked fine, maybe even a little bit quicker to boot.\n</div></blockquote>\n</div></blockquote>\nI checked, here's a screen shot of OXT Heavy running the Web Playground stack from GitHub repo in a browser widget (I linked that into the old 'Snippets' tab of the Extension Manager Stack long ago, it's useful for testing) with CEF from Mark's build used as a dropped in replacement:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7856\" class=\"postimage\" alt=\"Screenshot_20251029_085250.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20251029_085250.png (94.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nChromium has changed underneath quite a bit between v39 and v74, it's reporting it's using WebKit (is that part of the newer 'Blink' engine?).<br>\nThe Browser Widget still has Linux-keyboard-input-focus problem (which probably needs to be fixed in the Engine), but the updated CEF appears to be working just well as the build did (if not slightly faster).",
+   "id": 16703,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T13:13:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a screen shot of OXT Heavy</div></blockquote>\n\nWere you to make a version available for public consumption, some of us might be able to provide you with useful feedback.",
+   "id": 16705,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T13:16:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16703#p16703\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 1:13 pm</span></cite>\n...with CEF from Mark's build used as a dropped in replacement:Screenshot_20251029_085250.png<br>\nChromium has changed underneath quite a bit between v39 and v74\n</div></blockquote>\n\nHowever, how far behind is v74 of Chromium? - Chromium 142 is current on my distro as I write this.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7869\" class=\"postimage\" alt=\"chromium.png\"></dt>\n\t\t\t\t\t\t<dd>chromium.png (34.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16711,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T13:42:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7872\" class=\"postimage\" alt=\"SS 2025-10-29 at 15.45.28.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-10-29 at 15.45.28.png (36.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMind you <strong class=\"text-strong\"><span>Mac OS 10.15.7</span></strong> looks odd as my computer is running <strong class=\"text-strong\"><span>MacOS 12</span></strong>.",
+   "id": 16714,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T13:46:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16714#p16714\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 1:46 pm</span></cite>\nSS 2025-10-29 at 15.45.28.png<br>\n-<br>\nMind you <strong class=\"text-strong\"><span>Mac OS 10.15.7</span></strong> looks odd as my computer is running <strong class=\"text-strong\"><span>MacOS 12</span></strong>.\n</div></blockquote>\n\nThat's not a WebTalk bug, it's an Apple Bug.",
+   "id": 16715,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T15:32:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16711#p16711\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 1:42 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16703#p16703\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 1:13 pm</span></cite>\n...with CEF from Mark's build used as a dropped in replacement:Screenshot_20251029_085250.png<br>\nChromium has changed underneath quite a bit between v39 and v74\n</div></blockquote>\nHowever, how far behind is v74 of Chromium? - Chromium 142 is current on my distro as I write this.\n</div></blockquote>\n\nGreat point, I just looked it up and it's 5 years newer than v39, that puts it at 2019 release.<br>\n<br>\nGoogle AI Overview:\n<blockquote class=\"uncited\"><div>Version 74 of Chromium is based on the<br>\nBlink rendering engine, which was forked by Google from the WebKit project in 2013. <br>\nKey details for Chromium 74<br>\n<br>\n    Release date: The stable version of Chrome 74, based on Chromium 74, was released on April 23, 2019.<br>\n    Core technologies:<br>\n        Rendering engine: The Blink engine, which is used by Chromium and all other Chromium-based browsers, handles rendering web content.<br>\n        JavaScript engine: Blink relies on the V8 JavaScript engine to execute JavaScript code.<br>\n    Key features in Chrome 74:<br>\n        Dark mode: It was the first version of Chrome to support a Dark Mode for Windows users.<br>\n        Reduced motion: It introduced a feature to respect users' preferences for reduced motion in the operating system.<br>\n        Developer features: It added new features for developers, such as a JavaScript API for Feature Policy and support for CSS Transition events. </div></blockquote>\n\nWhich probably would've been close to a version of CEF that was around when the last LC changes to the source repo were made (guessing here).<br>\n<br>\nChromium Embedded Framework is still actively maintained.<br>\nBinary distributions are regularly made available on the CEF Automated Builds site (cef-builds.spotifycdn.com).<br>\nI wonder if this might've been a factor as far as sticking to older CEF? :\n<blockquote class=\"uncited\"><div>CEF Version 3 is the active version: The currently developed version is CEF 3, which is a multi-process implementation. Development on the older, <strong class=\"text-strong\"> single-process CEF 1 has been discontinued</strong></div></blockquote>. (emphasis mine) Where is the version of CEF, I mean not the Browser engine version but the CEFramework itself, typically found?<br>\nAPI stabilty may be another factor? <br>\n<br>\nI don't think the Browser Widget  or CEF were ever meant to be the basis for building a web browser, what I mean is one could build a web browser with the open source web engines without the 'embedded' part. Personally, I've mainly used Browser Widget to play with JavaScript code, poly-glot scripting xTalk + JS. I've never trusted nor recommended using Browser Widget for security crucial things like online banking, at least not on Windows or Linux (but again on macOS MCBrowserFactory uses macOS-included webkit instead of CEF).<br>\n<br>\nHere's the proper URL for the current automated CEF builds:<br>\n<a href=\"https://cef-builds.spotifycdn.com/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://cef-builds.spotifycdn.com/index.html</a><br>\nCEF Docs: <a href=\"https://cef-builds.spotifycdn.com/docs/142.0/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://cef-builds.spotifycdn.com/docs/142.0/index.html</a>",
+   "id": 16716,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T15:33:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16715#p16715\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 29, 2025 3:32 pm</span></cite>\nThat's not a WebTalk bug, it's an Apple Bug.\n</div></blockquote>\n\nIt's very similar to the issues the \"systemVersion\" showed in our classic IDE. (The IDE formerly known as...)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7873\" class=\"postimage\" alt=\"Screenshot 2025-10-29 at 16.20.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-29 at 16.20.40.png (39.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16717,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T16:23:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Um:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7874\" class=\"postimage\" alt=\"SS 2025-10-29 at 19.28.22.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-10-29 at 19.28.22.png (57.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nso where is 'useragent' getting its nonsense?<br>\n<br>\nAre you not sure that is something 'blippy' in Javascript?<br>\n<br>\nYup: just checked:<span style=\"color:#008000\"><span> <strong class=\"text-strong\">useragent</strong></span></span> is <strong class=\"text-strong\"><span>Javascript</span></strong>.<br>\n<br>\n<a href=\"https://tecadmin.net/javascript-detect-os/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://tecadmin.net/javascript-detect-os/</a><br>\n<br>\n<a href=\"https://daily-dev-tips.com/posts/vanilla-javascript-detecting-the-operating-system/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://daily-dev-tips.com/posts/vanill ... ng-system/</a><br>\n<br>\nThis is hilarious as it features this code:<br>\n-<br>\n<strong class=\"text-strong\"><span>NOT xTalk</span></strong>:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// 5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.183 Safari/537.36</code></pre></div>",
+   "id": 16718,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T17:29:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not that it really matters about system version on macOS. <br>\nI mean, we jump to MacOS 26 soon from.... Who-knows-what, versioning of MacOS doesn't make sense at the best of times. There's not much point javscript trying to get the system version as it's always a guess (browsers don't allow that information through), so it's not really JavaScripts fault - it's modern browser restrictions.<br>\nThe browser version is the important aspect here, since that will define what can and can't run. For example, old Firefox and Chrome versions have different API's. - Stuff that is depreciated or just eliminated altogether from modern browsers.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Reasons Why JavaScript May Return Incorrect macOS System Versions</span></strong><br>\n<br>\nJavaScript retrieves system information mainly through the navigator.userAgent string. For macOS, there are several reasons it can return an incorrect version.<br>\n<br>\nDifferent browsers format the user-agent string uniquely. Safari, Chrome, and Firefox might have variations as to what they return for macOS versions.<br>\n<br>\nSome modern browsers include privacy features that restrict what can be gleaned from the user-agent string. This is apparently to protect user information. (if you had a webpage that could find the system version, you might be able to maliciously edit your page to perform a specific known exploit attack - that's the thinking as to why not - apparently.)<br>\n<br>\n<strong class=\"text-strong\">Chromium 121 MacOS:</strong><br>\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36<br>\n<br>\n<strong class=\"text-strong\">Firefox 144 MacOS:</strong><br>\nMozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:144.0) Gecko/20100101 Firefox/144.0<br>\n<br>\nSafari 15.6.1 MacOS:<br>\n<span style=\"color:#FF0000\">Error: Can't find variable: WebTalkObjects</span> -- not playing<br>\n<br>\nSee how we get underscores between the MacOS version in Chromium, and fullstops under Firefox - this is a browser thing.",
+   "id": 16719,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T19:55:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The funny thing is that on macOS, the JS is getting it from Apple's <em class=\"text-italics\">own</em> Safari / WebKit framework, that's what I meant by it's an Apple Bug, not a WebTalk bug. You could assume that if the browser reports Mac OS X 10_15_7 or 10.16, that it may actually be running on macOS 11 or higher (and then look into making a more accurate guess from there, perhaps based on the Safari version). It's not ideal but Apple isn't going back to change it. And like Tom said as far as compatibility in web context, the Browser version is more important to know. JS running in a wrapper app framework like Electron could use shell commands to get an accurate OS version.<br>\n<br>\nHere's an interesting thread I came across, talking about some issues with CEF (8 years ago):<br>\n<a href=\"https://use-livecode.runrev.narkive.com/Ion4j3GR/debugging-a-cef-browser-instance\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://use-livecode.runrev.narkive.com ... r-instance</a><br>\nParticularly MW reply about the CEF Widget problems on <em class=\"text-italics\">some</em> (I'd say most) Linux distributions. He seems to be touching on the idea of being able to update CEF component simply by dropping in updated pre-built binaries from Spotify's CEF build server, but I've tried it and that doesn't work, perhaps something in the MCBrowserFactory that it won't dynamically link to them,",
+   "id": 16720,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T20:52:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Perhaps I'll fire up my 64-bit Haiku machine tomorrow and see what that gives me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 16721,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-29T21:34:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Found some interesting related Git commits while I was browsing the Engine repo:<br>\n<br>\nBrowser/Widget keyboard-input-focus issue related:<br>\n<a href=\"https://github.com/livecode/livecode/pull/6357\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/pull/6357</a><br>\n<br>\nThis one I wish I knew about back when LC 8 first came out, but it doesn't look as though it ever merged into main branch anyway.<br>\nThe idea here is a browserType property would allow to select from multiple Browser Engines available on the platform for use as the browser back-end. It would've only applied to macOS at the time (2015). Back in LC CE v7 CEF was used for creating embedded Browser ( pre-widget revBrowser external ) on macOS as well, then at some point they switched it over to use macOS Webkit instead.<br>\nSo this would've let you select whether the widget used either CEF <em class=\"text-italics\">or</em> the macOS included Webkit WebView (the revBrowser CEF external version was dropped completely after widget version arrived).<br>\n<a href=\"https://github.com/livecode/livecode/commit/2b55a887b07aa027d9c799a98f018da73549bd8e\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/co ... a73549bd8e</a>",
+   "id": 16722,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-30T02:59:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As promised, with unintended hilarity:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7875\" class=\"postimage\" alt=\"screenshot1.png\"></dt>\n\t\t\t\t\t\t<dd>screenshot1.png (120.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nReturns 'Linux' on Haiku OS.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nAnd 'Firefox' for LibreWolf.",
+   "id": 16730,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-30T15:31:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16730#p16730\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 30, 2025 3:31 pm</span></cite>\nReturns 'Linux' on Haiku OS.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\nAnd 'Firefox' for LibreWolf.\n</div></blockquote>\n\nYes, as that's the closest match, rather than returning 'null'.<br>\nIt also makes sense LibreWolf returns Firefox since that's what it identities as.<br>\nBut again, this is Javascript identifiers - not xTalk or the webtalk interpreter.",
+   "id": 16732,
+   "notices": [],
+   "subject": "Re: We need to talk about CEF",
+   "time": "2025-10-30T16:45:02+00:00"
+  }
+ ],
+ "title": "We need to talk about CEF"
+}

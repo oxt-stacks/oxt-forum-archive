@@ -1,0 +1,207 @@
+{
+ "forum": 12,
+ "id": 2146,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11117\" rel=\"nofollow ugc noopener\">SSE.livecode.zip</a></dt>\n\t\t\t<dd><em>Simple Stack Editor</em></dd>\t\t\t<dd>(6.08 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Not too long ago Tom posted a thread about getting LC 7.1.4 compiled for a very wide range of platforms - including the new ARM Macs.  He also posted a folder of updated stacks for the IDE (Toolset).  I found a bug in home that prevented it from working well on my new Mac (Externals would not load due to a path issue).  I ended up going down a rabbit hole and here we are.  I created a repo on Codeberg for this project:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/main\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/branch/main</a><br>\nI used the tool I'm working on to export the scripts of the binary stacks (everything will be in the _bst folder).<br>\nNext I uploaded the Toolset changes and did the same export:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/Tom_toolset_updates\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... et_updates</a><br>\nDue to the number of changes, that diff is not really usable on the web site.  Even on a computer the large number of files makes it difficult.  The biggest factor is that when you edit the IDE in the IDE you end up with a bunch of churn in files because they do not clean themselves before saving.  A good example is the script editor.  \"revnewscripteditor 1\" is a clone of the \"revsetemplate\" substack and does not need to be saved.  There are trees and lists as well.  Because of this, I decided to take the original stack files and attempt to bring in the edits posted by Tom but without the churn.  My progress is here:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/Brian_toolset_updates\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... et_updates</a><br>\nI will be doing force pushes to keep each stack file edited in a single commit unless there are a large number of deletions.  If that is the case, I'll do one commit with the deletes and then a second with the actual changes.  You will see that right now there are 2 commits for the update to the script editor stack.  Once complete I'll merge it into main.  I'd like to get the changes necessary to build the engine posted as well eventually.<br>\nThat brings me to the other thing.  Editing IDE stacks in the IDE contributes to the churn.  I created a simple interface that allows me to swap out scripts and make changes from a standalone.  No error checking but it does have a field where you can enter commands and \"do\" them.  The other benefit is that control IDs will be stable which will make comparisons easier (lists/trees can cause quite a bit of churn even though nothing significant has changed).  I'm taking the opportunity to delete some of the unneeded things while doing this edit (externals and stackfiles of home for example).  Creating the tool was a bit easier on 7 since there are no widgets to worry about (but I do leverage the tree view widget).  If doing this on 8+ you would need to ensure the standalone had all of the widgets available so you didn't end up potentially corrupting the stack (I've not tested to see if the loaded widget state info is retained and saved when a widget is missing).",
+   "id": 24006,
+   "notices": [],
+   "subject": "FLC7",
+   "time": "2026-08-25T01:23:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Seems like <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24005#p24005\" class=\"postlink\" rel=\"nofollow ugc noopener\">we are working on the same thing</a>.<br>\nI won't touch github, so each to their own. <br>\n<br>\nLittleNemo <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23995#p23995\" class=\"postlink\" rel=\"nofollow ugc noopener\">was also looking at that toolset folder</a>, for errors that come up during use on a RaspberryPi.<br>\n<br>\nSo potentially, there's at least 3 sets of edits taking place.<br>\nThe idea was going to be that this kind of pulls all the edits together. The last time I <em class=\"text-italics\">tried</em> to use github, I ran into \"upload limits\" (can't remember exactly what the terminology was, and honestly I have no desire to revisit it). I got into a right mess with it, with half of the toolset folder from OXT stuck in there, no way to remove it. Effectively that's locked out and so ended my foray into Github. This is entirely the reason I'm interested in making an alternative collaborative editor.<br>\n<br>\nAlthough I wish you luck on your version too, and hope people find it useful. As I say, each to their own.",
+   "id": 24013,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T08:03:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "This isn't GitHub (but it does use git).  Is your issue with the vendor or the actual protocol?  I wouldn't mind taking a stab at getting your issue resolved (even if only to move stuff elsewhere).<br>\n<br>\nMy goal is mainly to allow others to see the progress on the project and see what has changed.  I don't mind integrating and uploading to a repo to make it visible.  I could download a package from Mega and upload to my repo.<br>\n<br>\nLooking at your screenshot, it seems like your edits are completely offline (you edit the export and then convert it back for use).  Is that accurate?  Mine are in a middle spot - edits are still done in the engine, but without any of the normal IDE code running.  I lock messages when bringing the stack into memory and don't explicitly navigate anywhere to avoid the code running.  There is a bit of overlap in the code that I'm using between BST and SSE.  Last night I realized the cause of the bug I've been seeing (had to quit/reload to get deleted stacks out of the tree) - I forgot to clear the variable holding the array.  I'll get that fixed for my next version.<br>\n<br>\nI'd like to fold in everything that you and LittleNemo have done on the Toolset folder.  The thing that I'm bringing to the table is removal of some of the dead data that isn't needed for the file that is part of the IDE.",
+   "id": 24024,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T14:43:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, I don't edit these offline as the gist of this thing is it's going to be an online collaborative tool.<br>\n<br>\nAny help you can give to de-junk it would be highly appreciated, as I notice what is essentially community code is peppered with trying to get the user to upgrade to 'indy' at every turn (which doesn't even exist now as far as I'm aware).<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=11135\" class=\"postimage\" alt=\"Image\"><br>\n(How can an open-source tool offer closed-source elements and get you to pay for certain features?) Mind you: I never used the password protection aspect of any of this.<br>\n<br>\nNot that it's essentially a strong encryption anyway, and I've outlined simple ram inspection methods for retrieving an entire stack from a memory dump already. (makes a mockery of any password protected stack in LCC). Anyway, that's a different topic that I can't find now.<br>\n<br>\nHow I have it set up is that you visit a page, which prompts you to enter your username and password. No passwords are stored in script, nothing is stored on the page the user visits. Any sensitive details are recorded elsewhere in the server, and are stored as a salted and hashed checksum, so no passwords are directly stored either.<br>\n<br>\nOnce the user logs in, they can browse through the toolset folder online, which everyone logged in can also browse through at the same time.<br>\n<br>\nThe interface shows \"who's online\", what they are currently editing, and there's a chat area too which is instant (and has back-scrolling: in case people are 'late to the party' and need to go back over previous conversation). Chat logs are kept for 30 days, at which point the oldest are deleted.<br>\n<br>\nAs a registered user, you can upload files, download files, download entire directories (it automatically makes a zip file for you), and gives you an inline editor for \".oxtstring\", \".livecodescript\", \".oxtscript\", \".txt\" files.<br>\nMy plan is to allow direct transparent editing of .livecode and .oxtstack files eventually, so the user doesn't have to think about a conversion process, it just happens automatically for them.<br>\n<br>\nMuch the same way that if you open a \".doc\" or \".docx\" file in LibreOffice/Word, you don't have to be a master of the xml heredoc commands.<br>\n<br>\n(It's actually running via Webtalk in an iFrame <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24005#p24005\" class=\"postlink\" rel=\"nofollow ugc noopener\">in that screenshot</a>).<br>\n<br>\nMy issues with github isn't personal disagreements with anyone behind it, (although I'm not sure if Linus Torvalds would be happy with what it is now) - perhaps he is, perhaps he doesn't care as it's not his problem, and perhaps (likely) the issues are all mine. I just can't get on with it.<br>\nWithout this turning into a huge github rant, the ability to download an entire directory would be a start.<br>\n<br>\nSuffice to say, github (for me at least), is akin to this analogy.<br>\nLet's say you have a problem: there's a list of jobs you need to keep track of. You need to cross them off as they get done. Other people can see this list, cross off jobs on that list, add new jobs, and everyone can mark jobs as completed. Sounds logical right?<br>\nGithub makes that list have multiple versions, covers the job list with multiple scribblings-out, won't let you access the list (download), hides some parts of that list behind what seems to be a paid tier?, has limits on how much of that list you can edit (for a set time period?), doesn't let you remove the list (delete), and sticks multiple post-it notes to the list with \".\" dot files. (.gitignore) and such.<br>\nNo, it's just not for me. A 'solution' in search of a problem, or at least a 'solution' which has turned into it's own problem. I tried using it. It slowed my dev work not just by a factor of 10, but to a dead-stop.<br>\n<br>\n90% of my dev stuff is offline. No internet required at all, which Webtalk slots nicely into. Same with OXT lite as up until now, changes have been done locally on a computer. That syncs through a local intranet shared folder, so I can pickup the toolset on Windows and MacOS (as I mainly work on Linux), but that's relatively easy to setup an NTFS share across all three major platforms.<br>\nThe only other 10% is when I'm dipping into pre-made examples online, <a href=\"https://codeshack.io/\" class=\"postlink\" rel=\"nofollow ugc noopener\">such as here</a>, or stackoverview, <a href=\"https://www.freecodeformat.com/css-test.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">css testing</a>, <a href=\"https://floatui.com/components/tabs\" class=\"postlink\" rel=\"nofollow ugc noopener\">or what-have-you</a> for inspiration  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> .",
+   "id": 24025,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T15:27:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24024#p24024\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 25, 2026 2:43 pm</span></cite>\nI'd like to fold in everything that you and LittleNemo have done on the Toolset folder.  The thing that I'm bringing to the table is removal of some of the dead data that isn't needed for the file that is part of the IDE.\n</div></blockquote>\n\nThat would all be very much appreciated. Feel free to keep adding to that table.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI think it would be very very handy to go through and ensure all the stacks in the toolset folder are at least LCC v7 using:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the stackFileVersion to 7.0\nsave stack \"Home\" as \"[path to the output folder]/home.rev\"</code></pre></div>\n\nParticularly as I found a data corruption bug in earlier stack formats (which is resolved in-engine in these builds). Doesn't affect LCC7 stack formats in this engine build.<br>\nThis is why I had to hold off from offering an \"Application overview\" initially, and resave it with a couple of small edits to v7, as otherwise it was actually possible to corrupt the stacks it saved out.",
+   "id": 24028,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T17:11:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I did want to clarify one thing that I said.  When I said \"offline\", I actually meant that editing was being done outside of an xtalk engine and that editing was being done on text representations of it.  You said that webtalk was running behind it, so I guess it could be possible that the file is \"live\", but I think that is part of the issue with editing IDE stacks right now.  It would be better to freeze the stack and make changes without any code running inside of it that makes further updates.  This way we don't end up with the script editor ending up being saved with a \"revscripteditor 1\" substack again.  Incidentally, the SE stack version in LCC7 is 2.4 (MetaCard) but my tool uses 7.0 when saving (standalone built with LC11).  I just repushed my commit with the \"new script editor\" where I deleted a few extra \"cREVGeneral\" property sets that were added.  File size went from 4MB down to 1.4MB due to what I removed so far - and there are probably a bunch of scripts still in it that could be removed (cREVGeneral[\"script\"]) but wanted to test that out when I get some time.<br>\n<br>\nI'm not sure about your GitHub experience.  Mine is quite different, but possibly due to me coming in while LC was still running the Open Source project and there was help getting set up.  I've never had issues cloning an entire repository to my computer.  If you are talking about downloading a subset, then yeah, I know of no way to do that.  As for the other things, we could do a thread and work through them.  I can say that being able to reset to the current branch state has been helpful on more than one occasion (and that is just a local thing, no network needed).",
+   "id": 24029,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T18:28:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Screen shot while viewing the script editor:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11137\" class=\"postimage\" alt=\"SSE screen short\"></dt>\n\t\t\t<dd><em>SSE screen short</em></dd>\t\t\t<dd>Screenshot 2026-08-25 at 2.31.46 PM.png (1.6 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24030,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-08-25T18:33:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Why is there not a public download spot for the latest version worked at? (OTX7 Lite)<br>\n<br>\nMic",
+   "id": 24198,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-01T06:32:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "These 7.1.4. variants DO NEED some sort of (sequential?) numbering (preferably as part of their names) as my xTalk folder is full of daft subfolders, each containing 'LiveCode Community'.",
+   "id": 24200,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-01T07:13:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "The proposal was 7.4.1 which I kind of like.  Once I have Tom's updates and can compile at least one version then I can update the repo to have a buildable version.  I'd merge in the Toolset branch wherever it happens to be at that point but keep it going (or start a fresh branch) to track further updates from Tom's editor.  Going forward the engine changes would probably be much less frequent that fixing the IDE stack stuff.",
+   "id": 24201,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T01:16:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24198#p24198\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 01, 2026 6:32 am</span></cite>\nWhy is there not a public download spot for the latest version worked at? (OTX7 Lite)<br>\nMic\n</div></blockquote>\n\nThere is, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=590\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24200#p24200\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 01, 2026 7:13 am</span></cite>\nThese 7.1.4. variants DO NEED some sort of (sequential?) numbering (preferably as part of their names) as my xTalk folder is full of daft subfolders, each containing 'LiveCode Community'.\n</div></blockquote>\n\nNot sure why you are collecting so many 'daft subfolders'. That's your prerogative.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24201#p24201\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 02, 2026 1:16 am</span></cite>\nThe proposal was 7.4.1 which I kind of like.  Once I have Tom's updates and can compile at least one version then I can update the repo to have a buildable version. \n</div></blockquote>\n\nDo you mean you need <a href=\"https://mega.nz/folder/rG42GCLK#gPIFvKQSOP7QzBGAP1-cSw\" class=\"postlink\" rel=\"nofollow ugc noopener\">the engine source</a>? I have included all pre-built...um prebuilts  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> , but this makes it too large to upload to most places.",
+   "id": 24204,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T11:13:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Not sure why you are collecting so many 'daft subfolders'. That's your prerogative.</div></blockquote>\n\nWell, you try having 7 apps called 'LiveCode Community' in one folder.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nWere their names yo have some number appended that problem would not arise.",
+   "id": 24205,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T11:49:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24205#p24205\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 02, 2026 11:49 am</span></cite>\n<blockquote class=\"uncited\"><div>Not sure why you are collecting so many 'daft subfolders'. That's your prerogative.</div></blockquote>\n\nWell, you try having 7 apps called 'LiveCode Community' in one folder.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nWere their names yo have some number appended that problem would not arise.\n</div></blockquote>\n\nYou could always make subfolders  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11242\" class=\"postimage\" alt=\"folders.png\"></dt>\n\t\t\t\t\t\t<dd>folders.png (15.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOr, if you are of a mac affliction, you could use dmg files (since <a href=\"https://apple.stackexchange.com/questions/477073/many-versions-of-same-app-under-open-with-in-finder-context-menu\" class=\"postlink\" rel=\"nofollow ugc noopener\">MacOS launchservices seems to get easily confused</a>):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11243\" class=\"postimage\" alt=\"Screenshot 2026-09-02 at 14.39.23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-09-02 at 14.39.23.png (24.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe reason I can't put a version number on the end of the app (MacOS) was because of codesigning. However, nothing I do seems to get around that now anyway, so perhaps I shouldn't worry.",
+   "id": 24206,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T13:19:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24204#p24204\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 02, 2026 11:13 am</span></cite>\nDo you mean you need <a href=\"https://mega.nz/folder/rG42GCLK#gPIFvKQSOP7QzBGAP1-cSw\" class=\"postlink\" rel=\"nofollow ugc noopener\">the engine source</a>? I have included all pre-built...um prebuilts  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> , but this makes it too large to upload to most places.\n</div></blockquote>\n\nYes, that's what I was looking for.  GitHub isn't the right place for prebuilt binaries, but I may be able to host them or at least get the process together to pull them down from somewhere.  Code for doing that was already in the repo - just need to change location.  Don't need all the intermediary files - probably not even the debug really.",
+   "id": 24222,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T17:58:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The previous location for prebuilts is now behind a login and password barrier, so all my modded source compiles this locally and creates a prebuilts folder locally. The engine then uses this at compile &amp; build time.",
+   "id": 24226,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T19:31:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Honestly, that is probably fine.  Pretty much the same for HXT.  But, if there were more that wanted to compile from source, it shouldn't be too hard to resurrect the prebuilt bundle process - we'd just need to put them somewhere for download and update the script with the new location.  Wouldn't want to use a VCS since we would have no desire to keep anything but the latest build although we could make a project where we just rewrite history whenever there is an update (to keep the overall size of it down).",
+   "id": 24227,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-02T19:57:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I just pushed a branch to my repo where I removed the backcolor:255,255,255 setting on every control in the project.  Not sure how useful it is, so I'm not putting it all on the editor site, but since it is fairly easy to pull the Toolset folder from the repo, it would be easy to pull it down and test it out.  I looked briefly and did not notice much difference.  There are still hard coded backgrounds in code evidently.  Here is the actual commit:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/commit/9fde3ae5d252b0533d0c381126b45c676aaf7af1\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/commi ... 676aaf7af1</a><br>\nHere is a direct link to the Toolset folder:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/clear_background/ide/Toolset\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... de/Toolset</a>",
+   "id": 24228,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-03T00:08:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "How can I download the Toolset folder as a folder directly onto my desktop?<br>\n<br>\nOK: stupid question . . . done it.",
+   "id": 24232,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-03T11:31:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Not \"stupid\" at all.  Glad you found it (behind the \"...\" icon for others that may be looking).<br>\n<br>\nSide note... I can do a similar thing to any property that would be useful.  I can post the stack, but right now it is manual code edit and it saves regardless of any changes being made (will probably fix that though).  What I did here is set the property to empty which meant that it reverted to the default.  In theory, setting the back color to the stack itself would then flow down to all objects.  I didn't add that to the preopen stack (or card) so making that change may improve things.",
+   "id": 24233,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-03T13:38:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24222#p24222\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 02, 2026 5:58 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24204#p24204\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 02, 2026 11:13 am</span></cite>\nDo you mean you need <a href=\"https://mega.nz/folder/rG42GCLK#gPIFvKQSOP7QzBGAP1-cSw\" class=\"postlink\" rel=\"nofollow ugc noopener\">the engine source</a>? I have included all pre-built...um prebuilts  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> , but this makes it too large to upload to most places.\n</div></blockquote>\n\nYes, that's what I was looking for.  GitHub isn't the right place for prebuilt binaries, but I may be able to host them or at least get the process together to pull them down from somewhere.  Code for doing that was already in the repo - just need to change location.  Don't need all the intermediary files - probably not even the debug really.\n</div></blockquote>\n\nI've got things mostly ready to push.  I did notice that the structure was changed a bit compared to the repo (ide folder items moved to Tools mainly).  I'm restoring the previous organization - at least initially.  Need to get everything updated and in sync before moving anything around.  The code is there to build a packaged app and I'd actually like to get that working properly.  The main thing to address is where to put all of the compiled code that is needed from other platforms.  Pretty much the entire \"Runtime\" folder needs to be covered by the .gitignore (either listed explicitly or moved under somewhere that is covered).  I think the build process downloaded stuff to temp folders and threw it away after completion.  That doesn't seem optimal - especially if you are working everything on a network share.<br>\n<br>\nI'm going to look at the scripts and that may make it obvious, but I did notice that there is some duplication between thirdparty and livecode-thirdparty, not sure why that would be needed.<br>\n<br>\nSomeone on the HXT project updated GYP to Python3.  I plan on pulling those changes over so we don't need to use Python2.  I'm going to commit all the scripts the way you updated/created them before making any changes to move to Python3 though.",
+   "id": 24253,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-04T13:43:23+00:00"
+  }
+ ],
+ "title": "FLC7"
+}

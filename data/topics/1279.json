@@ -1,0 +1,187 @@
+{
+ "forum": 2,
+ "id": 1279,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\nI have been reading many posts on this forum trying to find out what my options are re continuing to write utilities for my own use on a recent Apple computer with an M2 chipset.  This post is a request for a check of my understanding.<br>\n<br>\nLC 9.6.3 was the last community version of Livecode.  It is an intel app and runs on RISC machines (M1-Mn) through Rosetta 2.<br>\n<br>\nOpenXtalk is based on LC 9.6.3 and is also an intel application and requires Rosetta 2 to run on M series of machines.<br>\n<br>\nModifying the \"engine\" in OpenXtalk  to run natively on Apple Silicon is likely to be very difficult and may never happen.<br>\n<br>\nRosetta 2 will be disabled at some point in the near future, probably with the launch of a new OS.  At this time OpenXtalk will no longer run and the same is true of any applications built using OpenXtalk or older versions of LC.<br>\n<br>\nOptions?<br>\n<br>\n<strong class=\"text-strong\">A)</strong> Don't upgrade to the new OS when it is issued.<br>\n<br>\n<strong class=\"text-strong\">B)</strong> Purchase an older intel mac and use that for creating programs.  Store data on remote drives so that it may be processed on this older machine.<br>\n<br>\n<strong class=\"text-strong\">C)</strong> Run an older compatible OS in some form of virtual machine environment.  UTM was suggested (<a href=\"https://mac.getutm.app/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mac.getutm.app/</a>) but I guess Parallels or others could be used.<br>\n<br>\n<strong class=\"text-strong\">D)</strong> I read somewhere that it might be possible to get iOS builds to run on Apple Silicon but did not read if this had been confirmed.<br>\n<br>\n<strong class=\"text-strong\">F)</strong> Learn a different language (gulp).<br>\n<br>\n<strong class=\"text-strong\">G)</strong> Decide that I have had enough of Apple and jump to Linux/Windows.<br>\n<br>\nSo is my summary correct?  <br>\n<br>\nSimon",
+   "id": 12481,
+   "notices": [],
+   "subject": "MacOS state of play Dec 2024",
+   "time": "2024-12-08T19:50:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "I’m having the same concerns.  I just upgraded to an M4 pro Mac mini.<br>\n<br>\nTK",
+   "id": 12483,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-09T00:06:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There are plenty of Mac-Arm bits mentioned in the 9.7.0-dp1 source (which is what Windows and Linux builds of OXT Lite are currently using). I'm getting closer to getting the engine to compile on MacOS, still sorting out memory bugs aplenty - but this is on hold until I can upgrade my mac-dev machine. That may not happen until the new year.<br>\n<br>\nNo guarantee that this will result in an \"Arm-mac engine\" either. (m1/m2) - if I can get the mac version of the engine to compile first, that would be a huge achievement. An ARM version is not going to happen until the compile is at least working and comes back error-free.<br>\n<br>\nAlternatively, your options for running the OXT/LCC 9.6.3 engine on Arm MacOS is either through <a href=\"https://github.com/Whisky-App/Whisky/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">Wiskey</a>, or via an Arm-build of Wine which will allow you to run x86-32 and x86-64 intel Windows binaries under an M1/M2 processor.<br>\n<br>\n(or obviously booting into a complete Windows VM and running in there).<br>\niOS apps run natively on MacOS 10.15 (catalina) and up, however, you'd need to remake the entire IDE as an iOS app - which is no small task. I really meant that's a way of creating Arm-compatible standalones (at a stretch).<br>\n<br>\nI'll quote <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5790#p5790\" class=\"postlink\" rel=\"nofollow ugc noopener\">my previous post (back in January) here</a>.\n<blockquote class=\"uncited\"><div>Of course, people aren't bothered about arm support - until suddenly one day they are. </div></blockquote>",
+   "id": 12485,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-09T08:52:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12481#p12481\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 08, 2024 7:50 pm</span></cite>\nOptions?<br>\n<br>\n<strong class=\"text-strong\">C)</strong> Run an older compatible OS in some form of virtual machine environment.  UTM was suggested (<a href=\"https://mac.getutm.app/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mac.getutm.app/</a>) but I guess Parallels or others could be used.\n</div></blockquote>\nUTM is pretty good, on Intel Macs it can run macOS 9.2.2 (PowerPC emulation), I believe is built on QEMU. <br>\nYou'll want an an Apple Silicon-native version of whatever virtualiation software you're going to use.<br>\nAnd yes some can run virtualize versions of macOS on macOS, so no need to run any Windows OS or WINE Wrapping Windows exes. VirtualBox is a free VM tool, and I think VMWare is now free for personal use.<br>\n\n<blockquote class=\"uncited\"><div><strong class=\"text-strong\">D)</strong> I read somewhere that it might be possible to get iOS builds to run on Apple Silicon but did not read if this had been confirmed.\n</div></blockquote>\nThis may  very well be true, as Tom mention there is Wiskey (<a href=\"https://github.com/Whisky-App/Whisky\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Whisky-App/Whisky</a>) but the problem is <strong class=\"text-strong\"> no one who owns an Apple Silicon mac has tried it out yet</strong> to find out if it works with MacCatalyst (I would think it should). If you look in your System/Library/CoreServices/Applications folder there should be an app called 'iOS App Installer.app', my guess is that app is involved in the process.<br>\n<br>\nNeither Tom nor I own an Apple Silicon Mac at the moment, which is what is required to try that, so if one of you guys who do own one could read up on how to do it, try it out and report back to us, that would be great!<br>\n\n<blockquote class=\"uncited\"><div><strong class=\"text-strong\">G)</strong> Decide that I have had enough of Apple and jump to Linux/Windows.</div></blockquote>\nLinux, that's the way I'm headed, and I had been an Mac-only (if I had a choice) user since 1987.<br>\n\n<blockquote class=\"uncited\"><div>So is my summary correct?  </div></blockquote>\nFor the most part, yeah.<br>\nThere are a few other alternatives that are a bit less ideal, like for example you could wrap an 'Emscripten' standalone or an HTML 'WebStak' (HyperCard simulator 'format') in a Web-to-Desktop wrapper app like Electron, but then you'll probably need to know some HTML &amp; JavaScript stuff to tweak it with to get it to work the way you'd want or expect.<br>\n[/quote]<br>\n<br>\nOf topic but BTW.... Apple also moved the Keychain Access app to /System/Library/CoreServices/Applications/ in a recent macOS update (I really feel like Apple is slowly hiding or removing anything that isn't dumbed down enough).",
+   "id": 12500,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-10T02:54:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks for two detailed replies.  When reading my initial post and replies please note that I do not have anything like the depth of knowledge of what happens under the hood as OpenXtalkPaul or tperry2x obviously do.<br>\n<br>\nI think that I will initially go for a combination of older mac hardware and one of the virtual machine applications.  Hardware wise I'm tempted by Linux although I don't know where to start; is that company that is building laptops that are designed to be upgraded still going and will Linux run on one of them?<br>\n\n<blockquote class=\"uncited\"><div>This may very well be true, as Tom mention there is Wiskey (<a href=\"https://github.com/Whisky-App/Whisky\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Whisky-App/Whisky</a>) but the problem is no one who owns an Apple Silicon mac has tried it out yet to find out if it works with MacCatalyst (I would think it should). If you look in your System/Library/CoreServices/Applications folder there should be an app called 'iOS App Installer.app', my guess is that app is involved in the process.</div></blockquote>\n\nI've just looked and the app is there.  \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5571\" class=\"postimage\" alt=\"screen shot\"></dt>\n\t\t\t<dd><em>screen shot</em></dd>\t\t\t<dd>Screenshot 2024-12-10 at 09.36.58.png (34.99 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSo as a check of understanding the hypothesis is that it should be possible to use OpenXTalk running on an intel Mac (or VM)  to build an iOS application that will run on an Apple Silicon/ARM mac.  I will give it a try and report back.<br>\n\n<blockquote class=\"uncited\"><div>Of topic but BTW.... Apple also moved the Keychain Access app to /System/Library/CoreServices/Applications/ in a recent macOS update (I really feel like Apple is slowly hiding or removing anything that isn't dumbed down enough).</div></blockquote>\n\nI agree, its apparent if you contact Apple Support these days; they basically don't have a clue and if you mention running the odd terminal command they have a fit and behave like using the terminal is almost criminal.  I'm sure that at some point in the future Apple will clamp down on the end users ability to download and run software in the same way as they have a strangle hold over iOS applications : I have two discarded ipads which are fully functional but are crippled because the App store does not allow older versions of applications to be downloaded unless they pre exist in a users account.  <br>\n<br>\nAll of a sudden Linux and Android seem very attractive.<br>\n<br>\nSimon",
+   "id": 12508,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-10T09:58:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>All of a sudden Linux and Android seem very attractive.</div></blockquote>\n\nHmm: that reminds me of the two friends:<br>\n<br>\n1. One married a man who looked like a Gorilla: \"He's an incredibly intelligent, wonderful person, even if I cannot present him at court.\"<br>\n<br>\n2. The other married a man who looked like a right toy boy, muscleman: \"He's as stupid as a pile of bricks, but he turns everyone's heads when we<br>\ngo out for a walk.\"<br>\n<br>\nSo, I would never state \"Linux seems very attractive\" as it it gives a false impression; the impression that, like MacOS and Windows, Linux is a uniform,<br>\nmonolithic system, which Linux is most definitely not.<br>\n<br>\nI will state \"Some Linux versions are extremely attractive.\" I will also state \"Some Linux versions are so awkward and demand such a steep learning curve and time and effort that they are probably not work adopting unless you are a person with a clearly defined niche requirement.\"<br>\n<br>\nAbout 5 years ago I \"had a whirl\" with something called Elementary OS<br>\n<br>\n<a href=\"https://elementary.io/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://elementary.io/</a><br>\n<br>\nwhich, while looking really lovely, made me feel I was trying to ride a bicycle with one hand tied behind my back.<br>\n<br>\nCertainly my personal experience with MC/RR/LC/OXT over the 20 years I have been deploying several Linux variants has been positive with<br>\nEarly Ubuntu (went 'funny' after about 2007), Xubuntu and Debian.<br>\n<br>\nHowever, be a bit careful as others who have at least as much experience as I do with xTalk and Linux disagree with me (in some cases quite strongly), so my advice is to take \"soundings\" from as many people as you can get hold of who deploy LC/OXT in a Linux variant.",
+   "id": 12516,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-10T13:40:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "# Richmond<br>\nThanks for your advice.  I'm not going to take any drastic action for the time being and jumping ship to another OS would be drastic.<br>\n<br>\n# iOS app on Apple M series<br>\nIt is very simple to download an ipad application from the store as it just installs and runs almost like any other application.  I say almost as the window size appears restricted to ipad dimensions.  Next I will try and create a Hello World application  in OXT and to confirm that it works.<br>\n<br>\nSimon",
+   "id": 12523,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-10T19:00:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Unfortunately I have hit a dead end.  I have never tried to build for iOS so this was all new to me.  The issue is that inorder to complete a build the application requires a \"provisioning profile\".  These are issued by the Apple Developer web site via Xcode but Apple requires that the developer is registered and has paid $99 for the privilege.  There are web sites that explain how to get a profile for free and it may be possible but so far I have not found out how its achieved as these sites refer to version 7 of Xcode and OpenXtalk requires version 12.5 and the preferences, where profiles are created, are different.<br>\n<br>\nS",
+   "id": 12554,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-12T17:05:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12554#p12554\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 12, 2024 5:05 pm</span></cite>\nUnfortunately I have hit a dead end.  I have never tried to build for iOS so this was all new to me.  The issue is that inorder to complete a build the application requires a \"provisioning profile\".  These are issued by the Apple Developer web site via Xcode but Apple requires that the developer is registered and has paid $99 for the privilege.  There are web sites that explain how to get a profile for free and it may be possible but so far I have not found out how its achieved as these sites refer to version 7 of Xcode and OpenXtalk requires version 12.5 and the preferences, where profiles are created, are different.<br>\n<br>\nS\n</div></blockquote>\nYou can use an iOS Emulator (I think those are actually 'built-in' to Xcode's app bundle) to test iOS builds without an Apple dev account.<br>\n<br>\nA regular Apple account can be used as <strong class=\"text-strong\">a Free Developer account </strong>(that's what I use) however that limits you to only signing 3 (or is it 5?) .ipa (app) packages at a time and the signature expires after 1 week. You can also use it for 'Swift Playgrounds'. Apple's 99$/year paid dev account allows you to sign like 100 apps and the signature does not expire for a year.<br>\n<br>\nThe provisioning file is all about Sandboxing apps. determines what access permissions your signed app might want to use, IIRC it is a .plist file. You use it while code-signing your package.<br>\n<br>\nHere's one guide to manual provisioning:<br>\n<a href=\"https://learn.microsoft.com/en-us/dotnet/maui/ios/device-provisioning/manual-provisioning?view=net-maui-9.0&amp;tabs=vswin\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://learn.microsoft.com/en-us/dotne ... tabs=vswin</a><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>To create an iOS provisioning profile, you can: \nSign in to your Apple Developer account \nNavigate to Certificates, IDs &amp; Profiles &gt; Identifiers &gt; Provisioning Profiles \nClick the + button to add a new provisioning profile \nSelect App Store and click Continue \nSelect the app ID you created \nSelect the certificate you created \nEnter a name for the profile \nClick Generate \nDownload the provisioning profile\n\nYou can also manually provision an iOS app by:\nSelecting iOS App Development in the Development section\nSelecting the certificates to include in the profile\nSelecting the devices that will install the app \nTo add a device to the iOS Team Provisioning Profile, you can:\nConnect your device to your Mac\nOpen the Devices organizer\nSelect your iOS device\nClick the Use for Development button \n</code></pre></div>\nIF you have an iDevice <strong class=\"text-strong\">that you aren't using for anything important (like banking)</strong> you <em class=\"text-italics\">COULD</em> jailbreak (or semi-jailbreak) most of iDevices fairly easily (particularly if it has an A11 or lower CPU). While your device is in a jailbroken state <strong class=\"text-strong\">you can run un-signed apps</strong>, which really makes iOS app development significantly easier, as well as making an old outdated iPad useful again. Additionally that lets all sorts of emulators run (Apple only recently started to allow <em class=\"text-italics\">some</em> emulators on the AppStore). THEN you might even be able to run an a full-blown xTalk IDE on your device. I've recently started running OXTs ancestor MetaCard v2.2 on Basilisk II (emulating a Quadra 900 Mac) on my iPad. MiniVMac II and Basilisk II are limited to emulating Moto 68K Macs and so only support up to macOS 8.1. However. if you're on iOS 15 or higher you can instead run the SheepShaver build for iOS, which can emulate a PowerPC (604) mac and run MacOS 7.6 to 9.1 and early 'classic'' versions of Runtime Revolution. All three of those emulators support IP networking (but good luck trying to find a web browsers that is even a little bit usable in 2024 beyond certain intentionally retro-sites) and and all three let you transfer files to/from you host iDevice directly from inside the emulated macOS. That means you could develop some scripts on your iPad save it as .rev file to your iCloud and then open it up from there in OXT on your desktop Mac.<br>\n<br>\nDepending on your device model, and which version of iOS you're device is running, you might even be able to run much newer software (including OXT) using <strong class=\"text-strong\">UTM</strong> which is based on QEMU and can emulate M68K, <strong class=\"text-strong\">x86, x86_64</strong>, <strong class=\"text-strong\">PPC</strong>, PPC64, an ARM (maybe even 'virtualized' if your iOS version/CPU allows for a hypervisor). UTM (via QEMU) supports running various Linux distros, Win 10 (ARM and x86_64), Win 7, Android, macOS 9.2.x (PPC), and Mac OS X (so far up to 10.5). inside the emulated environment. I'm working at getting some of that set up on my wife's old iPad (5th gen) now so that I can do some dev stuff on the go (without lugging around laptop).<br>\n<br>\n<a href=\"https://appleinsider.com/inside/macos/tips/how-to-use-utm-to-run-almost-any-version-of-macos----even-very-old-ones\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://appleinsider.com/inside/macos/t ... y-old-ones</a><br>\n<a href=\"https://mac.getutm.app\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mac.getutm.app</a>",
+   "id": 12556,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-12T21:17:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thats quite a lot to be going on with.  As its getting late I'll wait until tomorrow before having another attempt.<br>\nS",
+   "id": 12557,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-12T22:27:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I'm still not getting any further forward.  As I have not paid for an account this is what on see from the Apple Developer website when I attempt to create a certificate and provisioning profile.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5612\" class=\"postimage\" alt=\"AppleDevReject.jpg\"></dt>\n\t\t\t\t\t\t<dd>AppleDevReject.jpg (76.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nUsing Xcode I get so far with the following.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5613\" class=\"postimage\" alt=\"Screenshot 2024-12-13 at 08.44.33.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-13 at 08.44.33.jpg (90.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe gear wheel shows\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5614\" class=\"postimage\" alt=\"Screenshot 2024-12-13 at 08.44.54.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-13 at 08.44.54.jpg (48.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI guess I'm missing the obvious.<br>\n<br>\nS",
+   "id": 12564,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-13T09:03:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The forum did not allow me to add more screen shots in my last post.<br>\n<br>\nThe Manage Certificate button opens the following pane.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5615\" class=\"postimage\" alt=\"Screenshot 2024-12-13 at 08.44.45.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-13 at 08.44.45.jpg (55.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs a reminder all I ma trying to do is build an iOS application to run on mac silicon and this requires that the profile is set in the iOS build settings.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5616\" class=\"postimage\" alt=\"Screenshot 2024-12-13 at 09.06.22.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-13 at 09.06.22.png (23.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI think I may just put some double A's in my Psion5 pda and do my programming on that.  It was certainly much simpler.<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 12565,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-13T09:10:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12565#p12565\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 13, 2024 9:10 am</span></cite>\nI think I may just put some double A's in my Psion5 pda and do my programming on that.  It was certainly much simpler.\n</div></blockquote>\n\nI don't blame you. I steer clear of trying to accomplish anything meaningful on Apple hardware these days. It's too locked down, and all tied up in payware / subscriptions.",
+   "id": 12582,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-14T10:32:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "#tperry2x<br>\n<br>\nWe have lost the ability to create our own programmes on the fly. Thirty plus years ago, when my wife and I were comparing mortgages, I wrote a programme on a Psion 3A that calculated the monthly payments based on interest rate and other variables along with \"what ifs\" such as the rate jumping to 15%.  The mortgage lenders were always shocked when my calculation was within a few pence of theirs  especially when they had had to refer to the back office to get their figures.  Today I guess I would have to use a spreadsheet or download some unknown app.<br>\n<br>\nSimon",
+   "id": 12583,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-14T12:47:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>We have lost the ability to create our own programmes on the fly</div></blockquote>\n\nThat's not quite true.<br>\n<br>\nRe MacOS: You can create standalones that will run, without all that stapling, nailing, hammering and so forth which work 100% on MacOS: just<br>\ndo not try to get it into the App Store.<br>\n<br>\nRe MacOS: you can create stacks that run everywhere just as long as you have OXT or LC installed.<br>\n<br>\niOS: frankly forget it.",
+   "id": 12584,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-14T13:53:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>That's not quite true.</div></blockquote>\n\nYes on Mac, PC and Linux but less so on the mobile devices that replaced the Psion and Palm ranges of PDA.  <br>\n<br>\nWhile Psion and Palm devices had very limited connectivity, a telephone modem in the case of the Psion, this meant that I controlled my data synchronising with other hardware to when I chose to.  These days if I want to write a utility application to carry with me I have to use a desktop computer, a dedicated iOS/Android SDK and be willing to jump through hoops for the privilege.<br>\n<br>\nI guess that the majority are happy with paying big bucks for a tablet and paying again for storing all their private data on some companies server farm - oh sorry \"in the cloud\".<br>\n<br>\nObviously I'm a Luddite <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nS",
+   "id": 12605,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-15T09:50:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>big bucks for a tablet</div></blockquote>\n\nNO: personally I feel that tablets are a waste of space.<br>\n<br>\nI have, foolishly, bought 3 in the past, and they reminded me of a 1930 Fordson tractor I used to drive (in the 1980s!): the thing had 2 gears forward and a reverse: so pulling a harrow or a plough behind the thing was horrible: especially on a hill.<br>\n<br>\nI carry a $300 laptop running Xubuntu Linux with me when I have to.<br>\n<br>\nOh, and my wife runs around with an 8 year old MacBook Air she got lobbed by one of our sons when his employer lobbed him a new one; the battery is \"gef*cked\", so the thing has to be plugged in (one of the many reasons I have a power inverter plugged into the cig-lighter in the car): but it is still 100 times better than a tablet.",
+   "id": 12606,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-15T10:00:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12584#p12584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 14, 2024 1:53 pm</span></cite>\niOS: frankly forget it.\n</div></blockquote>\n\nFor iOS (iPadOS, tvOS, watchOS. etc.) Apple lets <strong class=\"text-strong\">free</strong> account holders dev-sign and install a whopping (sarcasm) three apps you can side-load onto your device, you must log into their developer site (and IIRC sign an agreement) <a href=\"https://openxtalk.org/forum/Sign%20Up%20%28%20hthttps%3A/account.apple.com/account%29\" class=\"postlink\" rel=\"nofollow ugc noopener\"> Sign Up ( hthttps://account.apple.com/account)</a><br>\nBut you could also use KeyChain App to make your own signing certificate for ad-hoc self-signing, which I think should work fine since you aren't installing on an iDevice).<br>\n<br>\nPersonally I recommend jailbreaking iDevices once they're a few years old <em class=\"text-italics\">if you can</em> and if you don't use it for anything sensitive (like don't do your banking on it) otherwise by default it will become worthless eWaste after about 5-7 years or so. With a jailbreak you can install (with dpkg using .deb format) and run as many of your self-built unsigned apps as you'd like.",
+   "id": 12640,
+   "notices": [],
+   "subject": "Re: MacOS state of play Dec 2024",
+   "time": "2024-12-19T03:40:23+00:00"
+  }
+ ],
+ "title": "MacOS state of play Dec 2024"
+}

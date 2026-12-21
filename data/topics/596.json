@@ -1,0 +1,97 @@
+{
+ "forum": 2,
+ "id": 596,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Today, the folks at LC decided to send me more spam.<br>\nAmongst their iOS announcement, they also mention the fillback and penback bug fixes.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1646\" class=\"postimage\" alt=\"Screenshot_20231116-174229_Firefox Focus.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20231116-174229_Firefox Focus.jpg (53.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nWasn't it only a few weeks ago we mentioned that \"over here\"?",
+   "id": 4581,
+   "notices": [],
+   "subject": "\"over there\"",
+   "time": "2023-11-16T17:48:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I mentioned that over here because it was in their guff for a release candidate over there: something to brag about: a bug that has been sorted out after about 12 years.",
+   "id": 4582,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-16T18:23:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I thought about how we could easily fix that 'over here'. <br>\n<br>\nIf fillback is the same as backgroundcolor, and penback is the foregroundcolor, then we should just be able to set (for want of a better word, aliases). So when you run something mentioning fillback, it just returns the backgroundcolor without crashing. <br>\n<br>\nPaul, I'll have to defer to you here - how would this be set up?<br>\nI'd like to set up a few additional fixes in this manner.",
+   "id": 4583,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-16T18:36:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Paul's gone back into another lurking phase.",
+   "id": 4584,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-16T18:43:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I wish I knew how to mention users in these forum posts, because then I could mention his username and he'd presumably get an email. I suppose I'll just private message him, with the link to this post.",
+   "id": 4585,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-16T18:54:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Easier to flag rarely-used synonyms as deprecated.<br>\n<br>\nMost current users will never miss them, and no new user will miss them at all.<br>\n<br>\nAs we see here, synonyms create technical debt for the life of the code base.",
+   "id": 4586,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-16T23:32:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "By flagging sonething as 'deprecated' (not a word in my lexicon), does that mean that it will become as non-functional in xTalk as, say, 'Heffalump'?",
+   "id": 4587,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-17T09:27:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The fact that penback and fillback exist (and more to the point) can cause a spontaneous crash, should be more than enough reason to either remove them altogether so that OXT just returns (nothing) - or, as I suggest, just make the command return the foregroundColor and backgroundColor as appropriate.<br>\n<br>\nBut I would like to know how to make synonyms in the syntax, so one thing refers to another.<br>\nThe reason for this is to deal with other bugs already documented.",
+   "id": 4588,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-17T13:32:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4584#p4584\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 16, 2023 6:43 pm</span></cite>\nPaul's gone back into another lurking phase.\n</div></blockquote>\n\nI'm not lurking, I'm still concentrating on working on things when I can, and/or just busy with other things like family, health, making a living, etc.<br>\n<br>\nI have managed to build an on-screen keyboard widget, adding a little bit each night (without the extension compiler being available while working on it). I really should document the process I used to build it. A lot of the work was done in the vector drawing side, grouping, making compound paths with no primitive shapes such as rect (they're all d=\"...\" SVG Path strings, even the rects). It now properly handles 'do optionKey &amp;&amp; tKey in widget' for extended characters like © ® £ .<br>\n<br>\nYeah, I've never heard of that Syntax 'fillBack' until this topic, so I'm not real concerned about supporting it (sorry, SuperCarders or whatever xTalk used that keyword). There are already synonym for backgroundColor that don't crash the engine, so would look for 'backColor' and treat 'fillBack' the same as that.<br>\n<br>\nI did do some tests with creating the property for a test grc object and trying to catch it with setProp, getProp but it always crashes the engine any time that is called so I'm guessing it's something that would need fixing on the engine/interpreter level. You could try to edit the property text files for default properties and object property files, which are tab delimited values files (so its easy to look at in a spread sheet app) and see if adding it in there could somehow help. IIRC community member did a write up of how to add properties for controls in the property inspector on github, I think I forked it into my repos.<br>\n<br>\nI've not spent a lot of time trying to work around this exact issue, but I did spend a little time trying to override the scriptTextSize property which is one of those non-functional 'for compatibility with' syntax. The best I could come up with strictly using IDE scripting was to make a command with the same name (Easter egg, in my builds of OXT you should be able to do 'scriptTextSize 14' from the Message Box to change the font point size of the scripts in the Script Editor and Message Box). I doubt that trying to do the message trapping higher in the message path hierarchy would help. I did some tests trying to catch 'Play' command in the past (something you can do with some other xTalks, HyperCard, OpenXION). It seems like its not possible to override engine messages, keywords or otherwise reserved words on the script level, it mostly seems that the engines source is where such a thing must be done. Classic Control Properties might be a bit different since those pull properties from the mentioned files..<br>\n<br>\nExtension builder module couldn't help here, unless the classic graphic control was replaced a new graphic widget, you could easily add fillBack as a synonym in a widget version. My 'Vector Drawing Board' widget would be practical place to start if one were to attempt to rebuild the graphic object as a widget.",
+   "id": 4590,
+   "notices": [],
+   "subject": "Re: \"over there\"",
+   "time": "2023-11-17T15:06:13+00:00"
+  }
+ ],
+ "title": "\"over there\""
+}

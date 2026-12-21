@@ -1,0 +1,77 @@
+{
+ "forum": 2,
+ "id": 1201,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have an LC stack I want to bring over to OxT. At one point it uses an asynchronous POST to an LCServer, using the tsnet package installed in the pro version of LC since LCC (it is proprietary; I think it is an implementation of the tailscale Python package, or is ts someones initials??). The liburl package in LCC, so I presume also OxT, only provides synchronous access.<br>\n<br>\nHopefully at some point in the future there will be an asynchronous liburl option in OxT (can I add that as a feature request please?) but in the meantime I am going to have to use sockets. I believe I can dredge up whatever I used to know about sockets if I have to, but just in case ... has anyone on the list got any code I can crib?",
+   "id": 11148,
+   "notices": [],
+   "subject": "Asynchronous POST to a server",
+   "time": "2024-10-07T00:01:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I recently found liburl to be unreliable. (KBs of missing information on https transfers).<br>\nLibURL seems to be LCC's (and therefore OXT's) rebranding of cUrl, but from about 2012. (version 7.27).<br>\n<br>\nAs such, I use cUrl directly from a shell command. The system-installed version you might get in a package manager, via Homebrew (Mac), or via Windows update should be 8.10.1 in comparison. (Last updated Sept 18th 2024)<br>\n<br>\nYou could run these shell commands in a non-blocking way, making them asynchronous. You could also use curl with a POST method, with an accompanying PHP script.",
+   "id": 11198,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-08T16:12:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Callbacks are how LC provides async network I/O.<br>\n<br>\nWith libURL wrapped around tSNet:<br>\npost &lt;data&gt; to url &lt;ur&gt; <em class=\"text-italics\">with message &lt;callbackHandlerName&gt;</em><br>\n<br>\nWith tsNet directly:<br>\n<a href=\"https://lessons.livecode.com/m/4071/l/694071-how-to-use-tsnetpost-to-perform-a-http-post-with-callbacks\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/4071/l/6 ... -callbacks</a><br>\n<br>\nHistory:<br>\n<br>\nlibURL was the first solution for handling HTTP and FTP protocols using the engine's built-in socket handling. <br>\n<br>\nMany years later a third party wrote tsNet, a wrapper around cURL using LC's externals interface.<br>\n<br>\nYears after that tsNet was bundled with LC, and libURL was updated to use tsNet if present, and fall back to its original scripted socket routines if not.<br>\n<br>\n<br>\nTip about missing bytes:<br>\nCheck encoding. LC's encoding defaults differ from most others, a common source of confusion when encountering output of unexpected size.",
+   "id": 11205,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-08T18:53:06+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4872\" rel=\"nofollow ugc noopener\">Download tests.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3.13 KiB) Downloaded 79 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I know of three ways. Perhaps the put binfile is old-skool, but that's the way it used to be done in earlier versions of RunRev.<br>\n<br>\nAll 3 methods produce different download sizes.<br>\nThere should be no text encoding involved as I'm not reading in text, just reading from a URL and writing the output to a binary file. All downloading the same file.<br>\n<br>\nOnly the one using the curl system method is valid and opens.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4871\" class=\"postimage\" alt=\"methods.png\"></dt>\n\t\t\t\t\t\t<dd>methods.png (37.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: Actually, I'll correct myself: To say that the libURL download doesn't work isn't strictly true. The LibURL download method will work 90% of the time, but doesn't seem to be 100% reliable. You'd probably want to do a checksum check of each file downloaded to verify it got it all.<br>\n<br>\nOf course, this only deals with getting things from a server, not posting data to it - so a bit off topic. Sorry Neville.",
+   "id": 11207,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-08T20:45:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "To be clear, cURL has come preinstalled with macOS for a long time now, and still does as of Sonoma macOS v14.6.1 (I just checked it )",
+   "id": 11209,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-08T22:07:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11205#p11205\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 08, 2024 6:53 pm</span></cite>\nCallbacks are how LC provides async network I/O.<br>\n<br>\nWith libURL wrapped around tSNet:<br>\npost &lt;data&gt; to url &lt;ur&gt; <em class=\"text-italics\">with message &lt;callbackHandlerName&gt;</em><br>\n<br>\nWith tsNet directly:<br>\n<a href=\"https://lessons.livecode.com/m/4071/l/694071-how-to-use-tsnetpost-to-perform-a-http-post-with-callbacks\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/4071/l/6 ... -callbacks</a><br>\n<br>\nHistory:<br>\n<br>\nlibURL was the first solution for handling HTTP and FTP protocols using the engine's built-in socket handling. <br>\n<br>\nMany years later a third party wrote tsNet, a wrapper around cURL using LC's externals interface.<br>\n<br>\nTip about missing bytes:<br>\nCheck encoding. LC's encoding defaults differ from most others, a common source of confusion when encountering output of unexpected size.\n</div></blockquote>\nThanks for the Tip.<br>\nThis might have been why I wound up using a 'web app' stack as my 'Resource Depot\" (formerly the 'Extension Store\") to transfer as base64 encoded packages, it was a reliable way I found to get to download from the GitHub repo that serves the packages content. I was having some strange issues trying to transfer the packages using libURL.<br>\n<br>\n<strong class=\"text-strong\">WE</strong> could do a wrapper around libCURL using xBuilder FFI, that <strong class=\"text-strong\">would be a lot of work</strong>, there's a lot to it, although doing a <em class=\"text-italics\">partial</em> wrapper that wraps only the functionality for our most common uses is an option as well.<br>\n<br>\nApple Cocoa frameworks also has NSURL which can be used for some of what one might want to do with cURL, and I already have some of that wrapped. Obviously NSURL is not a very cross-platform solution (although GNUStep does have an 'NSURL' too).<br>\n<br>\nAn alternative could probably be done as an XT-script-based extension library that finds and calls on the OS installed version of cURL command line tool, which in my opinion would be better because if it uses the OS installed cURL we would never need to worry about updating the binary, the OS should.<br>\n<br>\nI like the idea of trying to stick with script-based Extension libraries for things like this for a couple of other reasons. Being in the packaged (.lce) format an Extension means it can easily be included when deploying a standalone that uses it. Being XT script + shell CLI based, could work just as well on LC Community engine Version 7 or 8 (for OXT 'Retro',LCC for RPi, or other non-xBuilder xTalk such as OpenXION).<br>\n<br>\nThe trickiest bits might be hooking it into the revLibURL library although, having looked at the source a bit, it looks like it was set up to allow for alternative back-ends at some point. So maybe it wouldn't be a hassle. I think as a 'how-to' template one might look into how they shoe-horned in revLibURL functionality for Enscripten/HTML5 (it's in a separate file, revLibURL is NOT a single script library file) which uses Javascript in browser to impliment (I guess it could be using an Enscripten / asm.js port of cURL, I'm not sure).",
+   "id": 11210,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-08T23:51:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Personally I've never had any problems with libURL, once I found out about the headers to prevent timeouts (which was perhaps the source of Paul's missing data?)<br>\n<br>\nI'm not suggesting a version of tsnet be implemented in OxT any time soon, but eventually a libURL library which handled async access would be a Good Thing [the latest forum from across the way indicates updating their tsnet to \"handle http/2\" - don't know what the problem is, hasn't impacted me as far as I know  - is still having problems after being promised in 2021, so it seems not to be a trivial matter].<br>\n<br>\nIn the meantime I guess I will be rolling my own async POST equivalent. As I recall the LC sockets thingy was not too difficult.",
+   "id": 11238,
+   "notices": [],
+   "subject": "Re: Asynchronous POST to a server",
+   "time": "2024-10-11T00:03:23+00:00"
+  }
+ ],
+ "title": "Asynchronous POST to a server"
+}

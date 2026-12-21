@@ -1,0 +1,87 @@
+{
+ "forum": 21,
+ "id": 1861,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "This is just fun. If anyone knows how to improve it...<br>\nI hope the French in the text doesn't bother too much! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9405\" rel=\"nofollow ugc noopener\">MyPseudoTreeView.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.1 KiB) Downloaded 49 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nSee opencard script and others...",
+   "id": 20108,
+   "notices": [],
+   "subject": "A test of pseudo TreeView",
+   "time": "2026-02-19T08:57:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like it - treeview for webtalk.<br>\nNow, combined with the use of the allowShell command, and then using simple ls terminal commands, this could be turned into a real functioning treeView stack.<br>\n<br>\nActually, there's a point - I don't think allowShell actually allows shell access when you are running from localhost. I need to check that...",
+   "id": 20114,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T11:56:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nI can't get this script to work!<br>\nIt would help me to contract lines.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> put fld \"tree\" into tText\n   repeat with L = tLine to the number of lines of tText\n      put char 1 of line L of tText into tChar\n      if tChar is \"…\" then\n         delete line L of tText\n      else\n         exit repeat\n      end repeat\n      put tText into fld \"tree\"</code></pre></div>\nIt doesn't work in the \"tree\" fld script nor in a separate button nor in the message box nor using numtocodepoint(8226).<br>\nTHANKS (again)",
+   "id": 20119,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T15:26:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Oh sorry :tLine variable is the clickedline in the tree.",
+   "id": 20120,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T15:28:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, I think I see the issue.<br>\nI've changed it to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put 1 into tLine -- Ignore this, just for this test\n   put fld \"tree\" into tText\n   repeat with L = tLine to the number of lines of tText\n      put char 1 of line L of tText into tChar\n      if tChar is \"…\" then\n         delete line L of tText\n      else\n         exit repeat\n      end if\n   end repeat\n   put tText into fld \"tree\"\n</code></pre></div>\n\nYou were missing an \"end if\" before your end repeat.",
+   "id": 20121,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T15:57:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I hope the above works for you Paolo.<br>\n<br>\nQuoting myself here:\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20114#p20114\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 19, 2026 11:56 am</span></cite>\nActually, there's a point - I don't think allowShell actually allows shell access when you are running from localhost. I need to check that...\n</div></blockquote>\n\nYou made me realise that I'd not opened up the allowShell to even attempt to bypass the browser restrictions when Webtalk was running from localhost.<br>\n<br>\nI'm working on this now.<br>\n<br>\nEssentially, as this script implies:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   -- if this works, we probably don't need wrappers anymore\n   put \"\" into field \"output\"\n   put the baseURL into myURL\n   if myURL contains \"://localhost:\" then\n      set the allowshell to true\n      put shell(\"ls -l /Users/admin/Documents\") into field \"output\"\n   else\n      answer \"This needs to be run as localhost mode. See the script of this button (comments at the bottom if you are unsure)\"\n   end if\nend mousedown\n\n/*\ncomments on how to enable shell mode:\ncd /path-to/webtalk/\npython3 -m http.server --cgi 8000\n-- then in the browser, go to:\nhttp://localhost:8000/\n-- load this stack in, then try this button again!\n*/</code></pre></div>\n\nThe point of this: -- if this works, we probably don't need wrappers anymore",
+   "id": 20122,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T16:43:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Approx 3 hours later...<br>\nThink I have it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9407\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 17.12.57.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 17.12.57.png (50.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere I've done an ls -l command, in webtalk, no wrapper required. Just using the localhost method.<br>\nWill detail this in the upcoming version 232 when It's ready.",
+   "id": 20123,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T17:14:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "\"Formidable !\"<br>\n<br>\nMany thanks Tom",
+   "id": 20124,
+   "notices": [],
+   "subject": "Re: A test of pseudo TreeView",
+   "time": "2026-02-19T17:51:44+00:00"
+  }
+ ],
+ "title": "A test of pseudo TreeView"
+}

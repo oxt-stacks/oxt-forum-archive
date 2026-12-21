@@ -1,0 +1,209 @@
+{
+ "forum": 8,
+ "id": 1253,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As Paul has stated many a time, and I'd absolutely agree - I don't see the long-term future of OXT as continuing with this engine. Far from it, and that's becoming perfectly clear when looking at the difficulties compiling it - and the many many memory errors that are flagged as being show-stoppers in the xcodeproject (mac version).<br>\n<br>\nAs Paul mentions, he's a bit engine-agnostic - Same here. For me as long as the engine has feature-parity (be it a web-app that you run containerised on the desktop) - so walks and talks like a normal program, but is actually more akin to using browser technologies at the core to render to screen and do the heavy-lifting.<br>\nEverything else as far as the xTalk scripting and stacks sits on top of that layer.<br>\n<br>\nI was always just against the idea of having to go to https<span> </span>://some-website-domain/userarea/my-stack-I-can-only-run-online because of the requirement for having it all online and having all the eggs in one basket.<br>\n<br>\nHowever I'd say that the current basket the inherited engine is sat in looks decidedly tatty now.<br>\n<br>\nIf we have a comparable feature set in the web-app-engine, the idea is that you'd be none the wiser.<br>\n<br>\nAnd there lies the issue. Developing a comparable feature set to what we currently have in our inherited engine, using web technologies, is no small task.<br>\nIn fact, it's an absolutely massive task. There are some large hurdles at the moment, such as how the browser restricts the user from actually saving content out. A lot of system calls and such, to interact with the computer hardware, are also heavily restricted.<br>\n<br>\nThe other aspect that would put me off is engine loading times in a browser. Not so bad for everyone with good connection, but I can be sat there waiting for a minute for about 30MB to download, and seeing nothing on screen.<br>\n<br>\nI wondered if it's possible to have the web-playground-oxt version load the bare-bones of what it needs (perhaps just a couple of hundred kb so it can load a basic interface, a welcome screen... just present the user with the basic tools, such as a dialog like \"New stack size\" - which require user input, while it loads the rest of everything else in the background. Thereby making it seem like the program is waiting for you, rather than you waiting for it.<br>\n<br>\nOf course, at the moment, there's no way to load this from the SSD/HD directly as a web-app, and I'm sure that would make loading everything almost instantaneous in comparison.<br>\nLoading OXT Lite as a conventional program takes under 30 seconds even on the slow old 10.9 iMac sat in the corner here. Opening it on even a 6 year old linux pc takes approx 8 seconds, and 20 seconds in windows 11 (but less said about how slow windows 11 is on older hardware the better). Can we have under 10 second launch times for the web-OXT version I wonder?<br>\n<br>\nAlso wondered about how to make it feel more responsive, as there's no getting away from the fact it feels sluggish. And that's with a small subset of capabilities compared to what our inherited engine can do.<br>\n<br>\nAs much as I go on about inherited engine problems, developing \"Create\" (or whatever it is), is a huge task for LC too. The difference there is they have multiple developers to throw at the problem.",
+   "id": 12003,
+   "notices": [],
+   "subject": "Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T12:55:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So with that all said, I'd like to try and gather various bits together here.<br>\nPerhaps I can start by asking Paul if I've got the gist of this right.<br>\n<br>\nWhat are the current challenges?<br>\nAs far as I understand them - it's \n<ul><li>writing to file reliably</li></ul>\n<ul><li>getting hardware properties</li></ul>\n<ul><li>in theory, setting hardware properties too is probably heavily curtailed (such as sound volume).</li></ul>\n<ul><li>There would be no shell function, so querying system properties or anything that requires shell commands is out.</li></ul>\n\nI'm sure I can think of more, but this isn't meant to be a post about \"things the web-containerised version can't do\" - more, what are the challenges and what should I be looking into to make them work?<br>\n<br>\nMy other worry is what if it's decided tomorrow by all the browser creators, that a certain feature \"<strong class=\"text-strong\">OXTUB</strong>\" (<em class=\"text-italics\">oxt using browser-tech</em>) relies upon is now blocked. The whole IDE stops working overnight.",
+   "id": 12004,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T13:00:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "At the moment, this type of browser sandboxing (and lack of access to the terminal) seems like it's going to be the show stopper for a 'full-on' engine replacement.<br>\n<br>\nAs an example, look at <a href=\"https://code.visualstudio.com/docs/editor/vscode-web\" class=\"postlink\" rel=\"nofollow ugc noopener\">Microsoft Visual Studio (Web)</a> - they point people towards using the desktop version if they need to run shell commands. They don't even allow this, and they also make a browser (so could in theory allow that) - but doing so would open a pandora's box of security nightmares.<br>\n\n<blockquote class=\"uncited\"><div>if you need access to a runtime to run, build, or debug your code, you want to use platform features such as a terminal, or you want to run extensions that aren't supported in the web, we recommend moving your work to the desktop application</div></blockquote>\n\nPerhaps what we need is a cut-down (like I'd been saying before), almost Python-iDLE -esque version of OXT for the web, which can save out as oxtscript stacks. They could be runnable online in the web version, but in a very reduced subset. <br>\n<br>\nI think developing a full UI for the web is going to have to come with the proviso that to do more, and access system-level functions, you'll need a desktop version of the IDE.",
+   "id": 12006,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T13:16:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "There has to be a desktop IDE that is not dependent on an internet connexion.",
+   "id": 12008,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T14:15:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, this is what I mention above. It's using web technologies, but the goal would be no web connection necessary.<br>\n<br>\nI'm firmly rooted in desktop-OS, but that's not to say I reject the web technologies - I just don't want to have to login and load the IDE from a server first.<br>\n<br>\nOr worse still, I don't want to have to sign-up &amp; register, then sign in each time before I can write a line of script.<br>\nThat's why the first chance I got, I removed the sign in screens from the Linux and Windows version of the engine.<br>\n<br>\nOXT lite uses no user telemetry tracking. The only check it ever does is to see if updates are available. Even then, it's only transmitting a version string (1.09 for example) and a build number (202411172019 for example). It does these over https, even though there's no user credentials submitted (not sending passwords or sensitive info) - but I also worry about how much information is gathered as far as telemetry goes with an online platform.<br>\n<br>\nThey know you need internet to use it, so if it's running in a standard browser - it's easy to transmit someone's complete search history and access the clipboard through various javascripts and dhtml. Web-apps are sometimes touted as an extra layer of security, but in actual fact, it exposes a machine to the internet and does quite the opposite.<br>\n<br>\nThe idea of web-apps being more secure is not the case, as you've effectively turned any app into a piece of network infrastructure that has to be considered a vulnerability until proven otherwise. Whereas, if you have isolated desktop systems, the worst that anyone can do is look over your shoulder as you type a password in.<br>\n<br>\nIn short, there are advantages and disadvantages to both approaches. I'm not firmly decided about which approach I'd favour, but this isn't about me: it's about what the expectation of users would be and what they perceive as the norm.<br>\n<br>\nWhile Microsoft (with Visual Studio) and Apple (with xCode) continue to offer desktop IDEs for their programming requirements, I'm inclined to go with the desktop paradigm.<br>\n<br>\nHowever, I can't stress how impressed I am with Paul's web-efforts - because even if that does end up being containerised as a web app, these are things we need to think about.",
+   "id": 12009,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T14:16:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This also makes me think about who uses what...<br>\n<br>\nMost people under about 20 years of age, would probably frown that things aren't web-based (or at the very least, don't come in mobile-app-form). Give them a laptop and they roll their eyes. Give them a desktop computer and they look at you like you've just crawled out from under a rock.<br>\n<br>\nThere's no getting away from the fact that proper development will involve a desktop or laptop computer of some description. So I don't think we are at the point where we have to abandon laptop or desktop use yet.<br>\n<br>\nI always said that my approach would be an old-skool one, and I still make no apologies for that. However, just because <strong class=\"text-strong\"><em class=\"text-italics\">I</em></strong> want to do that - that's neither here nor there. It's about what <strong class=\"text-strong\"><em class=\"text-italics\">OTHER</em></strong> people (if we want to see more users and NOT see xTalk fade into obscurity), it's about what they expect.<br>\n<br>\nUltimately, why are we churning out standalones for desktops when the only people coding/scripting using those desktops are targeting web UI and mobile devices.<br>\n<br>\nSo this is why I think having a tablet-app version (even if that's a cut-down version of the IDE) that can save everything in livecodescript form would be good, and I may spend some time looking into this next.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Running this IDE on desktops?</span></strong><br>\nAs ARM macs can run iOS apps on the desktop, as if they were native apps, this would also mean that such a cut-down IDE would run on ARM macOS as well. (I say cut-down, it doesn't <em class=\"text-italics\">have</em> to be - but initially it would be). That can then offer the best of both worlds - filesystem access and saving, while being built for handheld devices.<br>\n<br>\nFor Linux, there's Anbox or Waydroid, which looks promising - essentially allowing you to run the APK on a desktop or laptop linux distro - although some setup is required, this could be fashioned into an automated process.<br>\n<br>\nThis way, we already have an arm platform for Apple and Android devices that we can develop for. We can also target intel x32 and x64 bit platforms for android too as that's already there.<br>\n<br>\nJust thought that perhaps developing via the iOS app and Android APK method might require less reinventing everything from the ground up than a containerised web-app version would.<br>\n<br>\nThis is all just conjecture and ideas at the moment.",
+   "id": 12010,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T15:09:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well I am churning out desktop standalones because I am deploying them to computers that deliberately have no web access in my EFL school.<br>\n<br>\nWeb access in my school (I have 4 other computers with that) has proven a distraction in the past, and neither I, nor my staff, want to be policemen.<br>\n<br>\nThere are plenty of schools in plenty of countries where internet is either not available, or is too expensive for whole classrooms.<br>\n<br>\nThe children who attend those schools should not have to belong to some sort of educational under-class just because their school cannot provide always-on-always-fast internet.<br>\n<br>\nJust to prove that internet-enabled is not always 'the thing' even if Bill Clinton thought it was . . .<br>\n<br>\nI helped a few teenagers a while back with Turbo-PASCAL (felt very unTurbo to me), using several 'heaps of junk' running FreeDOS with OpenGEM.",
+   "id": 12011,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T15:59:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Google are talkjng about the next version of Chrome OS being Android-based.",
+   "id": 12012,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T16:01:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is the thing though, it's not about what you or I may be doing (we'd just continue to use the desktop IDE, probably until I'm old and grey(greyer)..) It's about what other people <strong class=\"text-strong\"><em class=\"text-italics\">are doing</em></strong> and expect.<br>\n<br>\nBut none of what I've talked about essentially needs internet access, other than to initially install it.",
+   "id": 12013,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T16:05:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As Open Source is what it is, it doesn't have be about keeping anybody happy.",
+   "id": 12014,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T16:08:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12014#p12014\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 4:08 pm</span></cite>\nAs Open Source is what it is, it doesn't have be about keeping anybody happy.\n</div></blockquote>\n\nIn that case, I'll carry on with my idea since I don't have to worry about keeping anybody happy.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12016,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T16:53:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just setting up to build iOS apps in the IDE. This is quite interesting. I seem to have all the development profiles from the LC staff:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5373\" class=\"postimage\" alt=\"Screenshot 2024-11-20 at 19.20.00.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-11-20 at 19.20.00.jpg (160.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12019,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T19:44:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I seem to have all the development profiles from the LC staff</div></blockquote>\n\nProbably because that's the 970 code.<br>\n<br>\nFraser bailed out slightly mysteriously about 4 years ago (probably because he was being very helpful to people on the LC Forums . . . ROFL).<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5374\" class=\"postimage\" alt=\"Fraser.jpg\"></dt>\n\t\t\t\t\t\t<dd>Fraser.jpg (6.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHe is a senior C++ Software Engineer at IMAX.<br>\n<br>\nI suspect they are not very useful, unless, or course: erm: when you click on their developer profiles all sorts of interesting and useful stuff you do not know already comes up.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12020,
+   "notices": [
+    "Last edited by richmond62 on Wed Nov 20, 2024 7:54 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T19:46:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12020#p12020\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 7:46 pm</span></cite>\nProbably because that's the 970 code.\n</div></blockquote>\n\nNope. Don't forget, this is on a mac - so it's using the 9.6.3 engine and 9.6.3 IDE files.",
+   "id": 12022,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T19:52:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Aha: well my previous comments stand.<br>\n<br>\nThis is a bit odd:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5376\" class=\"postimage\" alt=\"Screenshot 2024-11-20 at 21.56.59.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-11-20 at 21.56.59.jpg (249.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI cannot either make the Standalone settings stack bigger, or scroll down to the stuff at the bottom.<br>\n<br>\nThe main snag I can see about those profiles being there is that 'naughty' types like myself can pump out standalones pretending to be a member of the LiveCode team: so they definitely have to be removed.",
+   "id": 12023,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T19:55:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12023#p12023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 7:55 pm</span></cite>\nAha: well my previous comments stand.\n</div></blockquote>\nHow so?<br>\nWhat were your previous comments? - oh yes:  <em class=\"text-italics\">Probably because that's the 970 code.</em><br>\nI've just said it's not. It's 9.6.3 code. (didn't come from github). It comes from the publicly available LCC 9.6.3 disk image released to the public. That's been sat there all this time.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12023#p12023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 7:55 pm</span></cite>\nI cannot either make the Standalone settings stack bigger, or scroll down to the stuff at the bottom.\n</div></blockquote>\nThe standalone stack is full of bugs like that from LCC 9.6.3 and I do know about this.<br>\nClick the android tab (that I fixed), then click the iOS tab.<br>\nThat is on my to do list. <br>\nBefore LC made the bug reporting page login-only, I did make a note of that. It's hard to remember all the bugs reported over time by users - just because there are so many.<br>\n<br>\nAnyway, didn't think you cared about mobile builds?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nDoesn't help that I can't see that bug page now because it's behind a login-wall, but it's another D-move by LC, which I'm getting used to expecting.",
+   "id": 12024,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T20:05:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12023#p12023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 7:55 pm</span></cite>\nThe main snag I can see about those profiles being there is that 'naughty' types like myself can pump out standalones pretending to be a member of the LiveCode team: so they definitely have to be removed.\n</div></blockquote>\n\nThat would be a pity wouldn't it.<br>\nWhy am I doing LC's bug-fixing for them?",
+   "id": 12025,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T20:06:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Why am I doing LC's bug-fixing for them?</div></blockquote>\n\nMany, many times I accused LC of running hell-for-leather for the 'next big thang' instead of taking care of a myriad of problems.<br>\n<br>\nI was squished many, many times by both LC staff members and the 'party faithful' on the forums.<br>\n<br>\nMy accusations stand.<br>\n<br>\nIt is unfortunate that you have to do their dirty washing.",
+   "id": 12028,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T20:21:41+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5378\" class=\"postimage\" alt=\"elanor-dev-path.png\"></dt>\n\t\t\t\t\t\t<dd>elanor-dev-path.png (179.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12028#p12028\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 8:21 pm</span></cite>\nIt is unfortunate that you have to do their dirty washing.\n</div></blockquote>\n\nI find that everywhere.<br>\nA good example is the LC team leaving their full profile paths in images, which aside from being a bad move, means that these images won't load and are orphaned.<br>\nThis missing image resides (did reside) at the location I've drawn a red box around. Won't load properly and is the missing image is that way in the \"Project Browser\"<br>\n<br>\nThis also shows that they were using Windows for development. Not solely macs.",
+   "id": 12032,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T21:31:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Electron (and similar) can wrap web apps in 'Native' skin which like any desktop app allows for DIRECT native access to file system (provided it's given permissions to do so), it also provides for using shell, and a lot more (like allowing us to use all of the Node.js and similar of a vast JavaScript ecosystem). I'm guessing that is basically what \"LC Create Native' is.<br>\n<br>\nI've already did some basic testing of wrapping OXT Playground + Emscripten engine as an Electron desktop app. Electron does make for a rather large app (150MB to 200MB) because it's basically including an entire web browser with your app.<br>\n<br>\nEmscripten OXT engine is 28MB I think because it's built on older ASM.js, re-compiling it as WebAssembly could potentially cut the size of it in half. Dan's trans-piling polyglot (JS&amp;XT) HyperCard Sim 'Engine' is around 300K and comes with nearly feature parity to HyperCard 2.4+ (the plus is support for XCMD/XFCN that came with HyperCard ), but it's very easy to modify and add to it's grammar, and it has a bit of an IDE built into it already (albeit somewhat limited and it's CSS-styled to look like HyperCard running on System 6/7). There also  a few other Web based xTalk projects around on GitHub.<br>\n<br>\nEven running sandbox in a web browser, it is already possible to use web APIs to do file-I/O, but it MUST be importing files must be initiated by the browser user (via either drag-drop action or an 'open file' dialog). The biggest problem with I/O is using that to import <em class=\"text-italics\">export</em> a stack. It can create and edit stacks in its virtual filesystem (in the browser's cache) but I haven't figured out a way to get at the raw-binary data of those newly created stack files in memory so that I can export it as a stack file via web APIs. Unless it's a script-only stack in which case it's just a regular text file (the OXT playground already has a demo of export/saving a text file).<br>\n<br>\nModern Web Engines come with a lot of built-in APIs already, from which we can pull in information about the environment it's running on, such as things like  checking the platform, architecture, darkmode, etc. are easy to get from these web engines which would mean less need to use the shell() anyway. Support for multi-media playing, text-to-speech, gamepad input, WebAudio, WebMIDI, SVG animations, and much more already come included with most web frameworks.",
+   "id": 12038,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-20T23:00:56+00:00"
+  }
+ ],
+ "title": "Xtalk in a browser, again... thoughts and issues"
+}

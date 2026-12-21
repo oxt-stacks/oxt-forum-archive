@@ -1,0 +1,207 @@
+{
+ "forum": 45,
+ "id": 2387,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12469\" rel=\"nofollow ugc noopener\">22103 effective texFont bug.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.18 KiB) Downloaded 14 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I am looking at my old bug reports when I have spare time...<br>\n<br>\nHere is a bug which was in LC 7.something and never (AFAIK) fixed [QC bug number 22103]. It is present in Beyond 0.28<br>\n<br>\nThe  \"effective textFont a chunk of a field\" reports the textFont of the field, not the chunk.<br>\n<br>\nSee attached stack",
+   "id": 27542,
+   "notices": [],
+   "subject": "old CE bug",
+   "time": "2026-12-12T00:05:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27542#p27542\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 12, 2026 12:05 am</span></cite>\nI am looking at my old bug reports when I have spare time...<br>\n<br>\nHere is a bug which was in LC 7.something and never (AFAIK) fixed [QC bug number 22103]. It is present in Beyond 0.28<br>\n<br>\nThe  \"effective textFont a chunk of a field\" reports the textFont of the field, not the chunk.<br>\n<br>\nSee attached stack\n</div></blockquote>\n\nThanks neville, this is indeed QC 22103. I had a look: it's still present in 0.2.9 as well <br>\n<br>\nThe good news is it's a small, self-contained engine bug and it's now fixed. <br>\n<br>\nRather than wait for a point release, the fix <strong class=\"text-strong\"><em class=\"text-italics\">should</em></strong> land in tonight's nightly, which will probably land sometime in the next 6-10 hours. If the fix doesn't pass testing, that may slip to tomorrow. Basically, everything that has passed testing and merged by the cutoff gets built and released automatically once a day, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases/tag/nightly\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nGrab a nightly once it's up and give it a whirl against your stack it should report the chunk's font correctly now as long as the testing tonight passes. Thanks again for digging through the old reports; keep them coming.",
+   "id": 27543,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-12T02:21:55+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12470\" rel=\"nofollow ugc noopener\">unicode bug 22651.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.49 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here is another: QC 22651 still present in 0.28:<br>\nThere are multiple bugs in the reporting of codepoints and bytes in Unicode strings.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>byte b or codeunit u of codepoint j of char I of tText\n</code></pre></div>\nreports garbage, and other issues. Ironic that the one discussed below concerns the flag of Scotland.<br>\n<br>\nIn particular, the number of chars of text ought to report the true number of unicode characters, especially since the number of codepoints is not necessarily the number of unicode characters. And the warning \"not to use char x of text (use codepoints) for unicode text\" should be retired, char x of text should reliably return the correct x-th unicode character [did that advice from MW date from a time when the implementation of unicode was new and known to be buggy? or maybe the Saltire bug above was recognised but not able to be fixed?]",
+   "id": 27546,
+   "notices": [],
+   "subject": "Unicode bug",
+   "time": "2026-12-12T11:58:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Where does one access nightly builds?",
+   "id": 27547,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-12T12:51:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"just for fun\" I looked up <strong class=\"text-strong\"><span>codeunit</span></strong> in the <strong class=\"text-strong\"><span>LC 963 Dictionary</span></strong> (and also because I had never, ever heard of that term before). . .<br>\n<br>\nAnd found this:<br>\n\n<blockquote class=\"uncited\"><div>A codeunit is the encoded units in which codepoints are stored (e.g. 16 bit words in UTF-16 or 8-bit bytes in UTF-8). Although the engine currently uses UTF-16 for storage of Unicode text, <strong class=\"text-strong\">this should not be relied upon</strong>. The byte order of the codeunits depends on the platform and it is not guaranteed that the engine will always use UTF-16 for text storage.</div></blockquote>\n\n(emphasis is mine)<br>\n<br>\nand this (which made me laugh fairly manically):<br>\n\n<blockquote class=\"uncited\"><div><em class=\"text-italics\">Note:</em> This chunk type is not of general utility.</div></blockquote>\n\nWhat The Flappedy-Do is that meant to mean?",
+   "id": 27548,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-12T14:15:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27547#p27547\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 12, 2026 12:51 pm</span></cite>\nWhere does one access nightly builds?\n</div></blockquote>\n\nSorry, my link above was wrong. here are the links to the nightly builds:<br>\n\n<ul>\n<li><strong class=\"text-strong\">OXT-Beyond nightlies:</strong> <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases?q=nightly&amp;expanded=true\" class=\"postlink\" rel=\"nofollow ugc noopener\">github.com/SethMorrowSoftware/OpenXTalk-Beyond nightlies</a></li>\n<li><strong class=\"text-strong\">Beyond Experimental nightlies:</strong> <a href=\"https://github.com/SethMorrowSoftware/beyond-experimental/releases?q=nightly&amp;expanded=true\" class=\"postlink\" rel=\"nofollow ugc noopener\">github.com/SethMorrowSoftware/beyond-experimental nightlies</a></li>\n</ul>\n\nThe newest build is at the top of each page. Nightlies are untested snapshots, so keep 0.2.9 around for real work, and please report anything that breaks.",
+   "id": 27550,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-12T16:25:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nNote: This chunk type is not of general utility.\n</div></blockquote>\nWell that''s certainly true!!! Not of any utility at all, currently<br>\n<br>\nBut presumably MW meant that IF LC changed to utf8 or utf16 for unicode text storage internally, then the codepoints and codeunits and bytes reported might be different. They haven't changed, and I don't see that Beyond would ever change (tho' libreTalk is going to use uf8 presumably). Even if it did, the internal storage format isn't necessary relevant for these values - they could continue to report the utf16 values (in the byte order of the users platform); because for as far as I know there is no way to directly use the actual binary string encoding an xTalk text variable, you are always supposed to use a textEncode function. <br>\n<br>\n(Should there be a setting to report the utf8 values, in case anyone wanted to construct utf8 unicode strings from binary strings by hand - a pretty marginal case!)<br>\n<br>\nGiven the above I guess the bugs reported above are of \"not of general utility\" EXCEPT for the incorrect value given for the number of chars, which is bad bug.",
+   "id": 27557,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T00:00:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite>neville wrote:</cite>...the incorrect number of chars, which is a bad bug</div></blockquote>\n\nThanks neville, I agree that one matters most. I checked what 0.2.9 actually counts:<br>\n\n<ul>\n<li>The flag of Scotland is already <strong class=\"text-strong\">one</strong> char (\"the number of chars\" is 1, and with a letter on each side of it, char 2 is the whole flag). It is 7 codepoints, so \"the number of codepoints\" is 7, which is right too.</li>\n<li>Accented letters, skin tones and Korean syllables are one char each, as they should be.</li>\n<li>What is wrong is emoji <strong class=\"text-strong\">joined</strong> with an invisible \"zero width joiner\": a family (man + woman + girl) counts as 5 chars, a rainbow flag or a woman technologist as 3.</li>\n<li>And flags side by side: the UK flag followed by the French flag counts as <strong class=\"text-strong\">one</strong> char, however many flags there are.</li>\n</ul>\n\nBoth come from the rules the engine used to split text into chars, which LiveCode wrote before emoji sequences existed. The fix makes chars follow the same Unicode rules browsers use, so a family emoji is 1 char and each flag is 1 char. It also changes \"offset\", \"repeat for each char\" and how the cursor moves through such emoji in a field. If a stack depends on the old counts, \"set the legacyCharBreaks to true\" brings them back. It should be in a nightly soon, once it passes testing.<br>\n<br>\nOn the \"use codepoints\" advice: with this fix, \"char x of text\" is the x-th character as a reader sees it, which is what most scripts want. Codepoints are still there when you need the pieces.<br>\n\n<blockquote><div><cite>richmond62 wrote:</cite>What The Flappedy-Do is that meant to mean?</div></blockquote>\n\nHa. A codeunit is one storage unit of the engine's text: today 16 bits, because the engine stores text as UTF-16. Most characters are one codeunit, but an emoji is two, and a flag can be many. The dictionary's warning just means \"you almost never want this\": use \"char\" for what you see, \"codepoint\" for Unicode numbers, and \"textEncode\" when you need bytes in a particular encoding.",
+   "id": 27558,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T00:14:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThe flag of Scotland is already one char\n</div></blockquote>\n\nOops, my bad. The stack clearly demonstrated it was the Rainbow flag which counted as 3 chars. My error came about because subconsciously I *so* wanted it to be the Scotland flag they got wrong.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <br>\n<br>\nAnyway, excellent work, another one ticked off.<br>\n<br>\nWhat about the reported codepoint errors? Maybe marginal utility, but currently just plain wrong. <br>\nAnd maybe someone (Richmond?) might want to actual manipulate the codepoints or bytes manually ... I don't know if these chunks are currently read-only, but I wonder if one could allow\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set codepoint 2 of char 17 of tText to numToCodepoint(23456)\nset byte 1 of codeunit 1 of codepoint 2 of char 17 of tText to numToByte(12)\n</code></pre></div>\nwhich *would* entail the commands (though not the internal encoding) being pinned to utf-16.",
+   "id": 27559,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T01:05:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite>neville wrote:</cite>What about the reported codepoint errors? Maybe marginal utility, but currently just plain wrong.</div></blockquote>\n\nI went back through your 22651 stack for those:<br>\n\n<ul>\n<li><strong class=\"text-strong\">Codepoints and codeunits</strong> of a char read correctly in 0.2.9: \"codepoint 2 of char 3\", \"the number of codepoints of char 3\" and \"codeunit 1 of codepoint 2 of char 3\" all give the right values. If one looked wrong in the stack, check whether it went through charToNum: charToNum of half an emoji (a single codeunit) gives 63, the \"?\" it turns into. Use codepointToNum for codepoints.</li>\n<li><strong class=\"text-strong\">A byte of a char or codepoint</strong> was the real bug: it read the byte from the wrong place in the text. That's fixed in tonight's nightly.</li>\n<li><strong class=\"text-strong\">Putting into a byte</strong> of Unicode text was wrong too: the new text went in at the wrong place and could leave half an emoji behind. That's fixed and should be in a nightly in the next day or so.</li>\n</ul>\n\n<blockquote><div><cite>neville wrote:</cite>I don't know if these chunks are currently read-only</div></blockquote>\n\nThey aren't read-only; you write them with put rather than set:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numToCodepoint(23456) into codepoint 2 of char 17 of tText\nput \"Q\" into codeunit 1 of codepoint 2 of char 17 of tText</code></pre></div>\n\nBoth of those work today.<br>\n<br>\nOn bytes being pinned to UTF-16: a byte of text has always meant a byte of its native (single byte) encoding, one byte per char, and lots of existing scripts rely on that, so it will stay that way. \"byte 1 of codeunit 1\" is the native byte of that codeunit (a \"?\" for half an emoji), not half of the UTF-16 unit. If you want to build or take apart UTF-16 or UTF-8 by hand, textEncode(tText, \"UTF-16\") or \"UTF-8\" gives you the real bytes to change, and textDecode turns them back into text. That also covers the UTF-8 setting you mentioned, without the engine needing one.",
+   "id": 27560,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T01:53:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That all sounds good (though not sure about why I was getting misreported every second codepoint as 0, I'll have to think about that; and the byte definition seems very weird - and useless - to me, but it is what it is)<br>\n<br>\nMeanwhile ... here's a beauty<br>\n<br>\ntype<br>\nunion a with b<br>\nin the msg box, and execute. Kaboom! (Don't do this if you have unsaved work in OxT Beyond or OxT)<br>\n<br>\nQC 23415. This was fixed in an LC 9.something later than CE.",
+   "id": 27561,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T05:04:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "This will be fixed in tomorrow's nightly.",
+   "id": 27568,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T14:05:08+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12478\" rel=\"nofollow ugc noopener\">unicode bug 22651.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.59 KiB) Downloaded 4 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re the Unicode bug QC 22651 and latest nightly build:<br>\n<br>\nThe reporting of codepoints is now correct (it no longer incorrectly reports codepoint 0 for every second codepoint). That's good.<br>\n<br>\nHowever the number of chars bug is NOT fixed: it still reports the Rainbow flag <img alt=\"🏳️‍🌈\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f3f3-fe0f-200d-1f308.svg\"> as having 3 characters, and the Union Jack followed by the Tricolore <img alt=\"🇬🇧\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1ec-1f1e7.svg\"><img alt=\"🇫🇷\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1eb-1f1f7.svg\"> as being a single character - and this not just a cosmetic reporting, they are treated internally as such - the rainbow flag takes 3 backspaces to delete it, a single backspace deletes both olde-enemies flags. These flags are each treated as single characters by other apps (eg this editor - test it! <img alt=\"🏳️‍🌈\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f3f3-fe0f-200d-1f308.svg\"><img alt=\"🇬🇧\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1ec-1f1e7.svg\"><img alt=\"🇫🇷\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f1eb-1f1f7.svg\">), so this is definitely a bug which needs fixing.<br>\n<br>\nFor completeness I attach an updated stack exposing the bug, with references to the bytes of codeunits ripped out. I eventually remembered one can display a string representation of a codeunit using\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>codepointToNum(codeunit x of codepoint y of tText)\n</code></pre></div>  <br>\nso one can actually see the bytes of each code unit, which is what I had intended. <br>\n<br>\nThe curmudgeon in me still grumbles - like Horton, I believe one should  say what you mean, and mean what you say\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>byte i of codeunit j of codepoint k of char c of tText\n</code></pre></div>\ndoes neither. And if you really wanted the native encoding of a unicode character you should textEncode to native, so what is <em class=\"text-italics\">meant</em> is an unnecessary \"feature\" which is \"not of general utility\". But it is what it is and unfortunately in this case not another thing.",
+   "id": 27603,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T23:14:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks neville, and thanks for the updated stack!<br>\n<br>\nI think you caught an older build. I ran your stack on Windows, first on 0.2.8-experimental.6 and then on the <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases/tag/nightly-2026-12-13-0635\" class=\"postlink\" rel=\"nofollow ugc noopener\">OXT-Beyond nightly 2026-12-13</a>. The old build gives 10 chars, the same as yours. The nightly gets it right:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12483\" class=\"postimage\" alt=\"backspace-windows-nightly.png\"></dt>\n\t\t\t\t\t\t<dd>backspace-windows-nightly.png (64.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYour \"expected\" block counts 7 chars for the text before the Union Jack and Tricolore were added. On the nightly, that text gives exactly your 7 chars, 17 codepoints and 29 codeunits. The two flags add one char each, so the full field is 9:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12484\" class=\"postimage\" alt=\"windows-7-and-9.png\"></dt>\n\t\t\t\t\t\t<dd>windows-7-and-9.png (69.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBackspace follows the same rules now. One press after the Rainbow flag deletes the whole flag, and one press at the end deletes only the Tricolore:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12485\" class=\"postimage\" alt=\"windows-before-after.png\"></dt>\n\t\t\t\t\t\t<dd>windows-before-after.png (73.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(The Experimental nightly from the same night doesn't have the fix yet. Tonight's will.)<br>\n<br>\nThe byte count is unchanged, since that's long-standing behaviour and changing it would break old stacks.<br>\n<br>\nGive it a try on your Mac and let me know if anything still misbehaves. If an older stack depends on the old counting, you can switch it back with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the legacyCharBreaks to true</code></pre></div>\n\n<br>\nEDITED: The original screenshots I posted were the wrong ones.",
+   "id": 27604,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-13T23:38:49+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12491\" rel=\"nofollow ugc noopener\">QC24321 sort bug.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(1009 Bytes) Downloaded 4 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thx Seth, will test against later versions, but I'm sure you've caught everything.<br>\n<br>\n\"Old stacks using the &lt;byte behavior&gt;\"?? I would be pretty confident they could be counted on the fingers of 0 hands. But it matters not one whit (vale Bernard Cribbins), the number of stacks using the feature in the future will be countable on the same hand.<br>\n<br>\nMy next old bug is QC 24321\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sort container by myVal(each)\n</code></pre></div>\nwill fail (ie do nothing) without throwing an error if there is a runtime error in the myVal function<br>\nQC said\n<blockquote class=\"uncited\"><div>\nConfirmed ... even if you put the sort inside a try loop it still does not catch the exception. This has been in LC for a very long time...\n</div></blockquote>\n... while I have a db of the QC bug reports it doesn't store the example stacks ...let's throw something together..yep, the bug is present in Beyond",
+   "id": 27608,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-14T11:56:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "I could reproduce it. The sort does stop with an error, but the error is empty, so a try catches nothing you can see, and it looks like nothing happened. Some sorts with a failing key carry on with no error at all, and that's how it has always worked.<br>\n<br>\nThere's a fix in progress: when the sort ends in an error, it will now say which function failed and on which line. Everything else about how sort behaves stays the same, so old stacks aren't affected. If it lands today, it'll be in tomorrow's nightly, and I'll let you know when it's there.",
+   "id": 27611,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-14T13:05:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "good stuff<br>\n<br>\nI think that brings me to the end of the bugs I had reported to QC, except for some url and server issues which might be harder to reproduce. I'll keep trawling the database.",
+   "id": 27633,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-15T10:22:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It never ceases to amaze me how cavalier Kev and Co's approach to bugs and bug reports was.<br>\n<br>\nLater on, one of the supposed reasons they dumped the 'Community' version of LC was that those people who used that version had not contributed to LC's continuing development. Perhaps Kev couldn't cope with huge amount of negative flak from the mountain of bug reports. Many of us contributed, but obviously not in a way that was always massaging someone's ego about a great product, but in a way that said the number of bugs was enormous, and how sick to death we were trying to find 'work arounds' because of those bugs.<br>\n<br>\nWhatever else OXT +/- may be, Seth's ongoing effort to purge the rootstock of those bugs is incredibly valuable.",
+   "id": 27634,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-15T10:44:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27557#p27557\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 13, 2026 12:00 am</span></cite>\n(tho' libreTalk is going to use uf8 presumably). Even if it did, the internal storage format isn't necessary relevant for these values.\n</div></blockquote>\nlibreXT is <em class=\"text-italics\">storing</em> as data with UTF-8, aka 8-bit bytes, for disk space and transmition efficiency. Text is stored in Rust's String type, which use the least amount of bytes needed to store a given text encoding, so you can use UTF-16 or UTF-32 encoded text in those, and it would use 16 or 32 bits per character as needed, while UTF-8, plain old ASCII, or some other old encoding like 'MacRoman' text would still only use 8bits per character.",
+   "id": 27663,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-16T02:27:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@neville As promised, the QC 24321 sort fix is in every nightly since 14 Dec. A sort by a function that errors now stops with that function's error and line, so a try actually catches it. Also, the Server zip has its own link on every Downloads tab now.",
+   "id": 27706,
+   "notices": [],
+   "subject": "Re: old CE bug",
+   "time": "2026-12-17T23:21:20+00:00"
+  }
+ ],
+ "title": "old CE bug"
+}

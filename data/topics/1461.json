@@ -1,0 +1,87 @@
+{
+ "forum": 2,
+ "id": 1461,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7024&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7024&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-05-14 at 16.39.31.png\" title=\"Screenshot 2025-05-14 at 16.39.31.png (176.7 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI wonder why this removes the commas.",
+   "id": 14977,
+   "notices": [],
+   "subject": "Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-14T13:42:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "HyperCard established a weird definition for \"word\" being anything in between spaces, then making it weirder by adding an exception where everything in between double quotes is a single word, regardless how many words are between the quotes.<br>\n<br>\nSeveral years ago Mark Waddingham created another chuck type to allow us to parse true words. I suggested we name the chunk type trueWord, and he ran with that. <br>\n<br>\nSo replacing \"word\" with \"trueWord\" there may do what you want.",
+   "id": 14978,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-14T15:02:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a weird definition for \"word\"</div></blockquote>\n\nindeed.<br>\n<br>\nThank you very much for your suggestion(s) (1. The one to Mark, and 2. The one to me, re 'trueword'.)<br>\n<br>\nHowever:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put empty into fld \"f2\"\n   put the number of trueWords in fld \"f1\" into NDICK\n   put 1 into KOUNT\n   repeat until KOUNT &gt; NDICK\n      if trueWord KOUNT of fld \"f1\" contains \"|\" then\n         put trueWord KOUNT of fld \"f1\" into DIX\n         set the itemDelimiter to \"|\"\n         put item 1 of DIX into DUX\n         put \" \" &amp; DUX after fld \"f2\"\n      else\n         put \" \" &amp; trueWord KOUNT of fld \"f1\" after fld \"f2\"\n      end if\n      add 1 to KOUNT\n      end repeat\n   end mouseup</code></pre></div>\n\nDoes NOT work in this context as it treats the itemDelimiter \"|\" as something dividing 2 trueWords.<br>\n<br>\nThis works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put empty into fld \"f2\"\n   put the number of words in fld \"f1\" into NDICK\n   put 1 into KOUNT\n   repeat until KOUNT &gt; NDICK\n      if word KOUNT of fld \"f1\" contains \"|\" then\n         put word KOUNT of fld \"f1\" into DIX\n         set the itemDelimiter to \"|\"\n         put item 1 of DIX into DUX\n         if item 2 of DIX contains \",\" then\n            put \",\" after DUX\n         end if\n         put \" \" &amp; DUX after fld \"f2\"\n      else\n         put \" \" &amp; word KOUNT of fld \"f1\" after fld \"f2\"\n      end if\n      add 1 to KOUNT\n      end repeat\n   end mouseup\n</code></pre></div>",
+   "id": 14979,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-14T15:20:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "That example still uses the word chunk type. Try trueWord.",
+   "id": 14990,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-16T04:41:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes, it does use word as trueWord does not help with my need to use | as an itemDelimiter.<br>\n<br>\nIn a perfect world  cheese,  would be treated as 2 tokens . . .<br>\n<br>\nBut this would probably play merry hell with words such as  won't, o'clock and hairy-yak.",
+   "id": 14992,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-16T05:34:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "\"number of words\" will be less in this case than \"number of true words\".",
+   "id": 14995,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-16T15:24:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Although I appreciate Richard' reminder that truWords was added as a chunk type, I don't think I've ever used it ...<br>\nWhy not just check if the last char of item 2 of \"word1|word2,\" is a comma and then store that info as a boolean like tHasComma, then you can add it back in when outputting the text to the other container.",
+   "id": 15010,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-17T14:21:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That is what I did, as you will see if you read my bit of code that worked.<br>\n<br>\nTo be honest I did not find  <strong class=\"text-strong\">trueWord</strong>  useful.",
+   "id": 15011,
+   "notices": [],
+   "subject": "Re: Ripping 'sugar' out of my punctuation.",
+   "time": "2025-05-17T15:58:27+00:00"
+  }
+ ],
+ "title": "Ripping 'sugar' out of my punctuation."
+}

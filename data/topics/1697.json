@@ -1,0 +1,57 @@
+{
+ "forum": 21,
+ "id": 1697,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<blockquote class=\"uncited\"><div>itemdelimiters are different to how segment chunks work. <strong class=\"text-strong\">There's no segmentDelimiter (perhaps there should be</strong>)</div></blockquote>\nemphasis is mine<br>\nThe 'segmentDelimiter' is precisely what I would like.<br>\nTo tell you the truth, I group words in a text to make hyperlinks. These are sometimes better than a single word. But perhaps there will be the 'link' property in the future vocabulary. Of course all this could be done with html but we are in a webtalk program! Which would induce a new command 'mousesegment' and the possibility of processing the style of a segment, but that's another story, right?<br>\nThank you for your answers.",
+   "id": 18188,
+   "notices": [],
+   "subject": "segmentDelimiter",
+   "time": "2025-12-11T13:05:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've added segmentDelimiter -- please try <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/segmentDelimiters.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this test</a>.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the segmentDelimiter to QUOTE\n   clear message box\n   put QUOTE &amp; \"this is a \" &amp; QUOTE &amp;&amp; QUOTE &amp; \"string of text\" &amp; QUOTE into myString\n   put segment 1 of myString\n   put segment 2 of myString\nend mousedown</code></pre></div>\n\nand...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the segmentDelimiter to \"\\\"   \n   clear message box\n   put \"\\here is another\\ \\string of text using different delimiters\\\" into myString\n   put segment 1 of myString\n   put segment 2 of myString\nend mousedown</code></pre></div>",
+   "id": 18195,
+   "notices": [],
+   "subject": "Re: segmentDelimiter",
+   "time": "2025-12-11T15:39:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "And I discover that if we delete the delimiters the segments remain valid!\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown--on new field \"champ\"\n   set the segmentDelimiter to \"\\\"   \n   clear message box\n   put \"\\here is another\\ \\string of text using different delimiters\\\" into myString\n   put  replace(myString, \"\\\", \"\") into fld \"champ\"\n   put return &amp; segment 1 of myString after fld \"champ\"\nend mousedown</code></pre></div>\nreturn :<br>\nhere is another string of text using different delimiters<br>\nhere is another",
+   "id": 18200,
+   "notices": [],
+   "subject": "Re: segmentDelimiter",
+   "time": "2025-12-11T16:48:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18200#p18200\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 11, 2025 4:48 pm</span></cite>\nAnd I discover that if we delete the delimiters the segments remain valid!\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put  replace(myString, \"\\\", \"\") into fld \"champ\"\n  </code></pre></div>\n</div></blockquote>\nThat's because you aren't actually replacing it back into the myString variable with that code.<br>\nYou are simply putting the replaced result into fld \"champ\", so the original variable remains untouched. Hence why the delimiters still work, because myString is the same.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   --on new field \"champ\"\n   set the segmentDelimiter to \"\\\"\n   clear message box\n   put \"\\here is another\\ \\string of text using different delimiters\\\" into myString\n   put myString -- test debug out\n   put replace(myString, \"\\\", \"\") into fld \"champ\"\n   put myString -- test debug out after replace (they are the same)\n   put return &amp; segment 1 of myString after fld \"champ\"\n   \n   -- but field \"champ\" is:\n   -- here is another string of text using different delimiters\n   -- here is another\nend mousedown</code></pre></div>",
+   "id": 18205,
+   "notices": [],
+   "subject": "Re: segmentDelimiter",
+   "time": "2025-12-11T17:34:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Perfect. This is what I expected.",
+   "id": 18210,
+   "notices": [],
+   "subject": "Re: segmentDelimiter",
+   "time": "2025-12-11T18:15:20+00:00"
+  }
+ ],
+ "title": "segmentDelimiter"
+}

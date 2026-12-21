@@ -1,0 +1,97 @@
+{
+ "forum": 25,
+ "id": 1603,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have a text document (in BBEdit):<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7895\" class=\"postimage\" alt=\"SS 2025-11-02 at 10.04.47.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-02 at 10.04.47.png (110.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhich, as you can see, contains information in a variety of alphabets.<br>\n-<br>\nOn doing this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer file \"Choose a TEXT file to import\"\n   if the result = \"cancel\" then\n      exit mouseUp\n   else\n      set the useUnicode to true\n      set the Text of fld \"OOT\" to URL (\"file:\" &amp; it)\n   end if\nend mouseUp</code></pre></div>\n\nTHIS is what ends up in field \"OOT\":<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7896\" class=\"postimage\" alt=\"SS 2025-11-02 at 10.05.43.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-02 at 10.05.43.png (132.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhich is fairly unsatisfactory.",
+   "id": 16784,
+   "notices": [],
+   "subject": "Text Import?",
+   "time": "2025-11-02T08:09:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Possibly . . .<br>\n<br>\n<a href=\"https://livecode.byu.edu/unicode/unicodeInRev.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.byu.edu/unicode/unicodeInRev.php</a><br>\n<br>\n\"Big in Utah\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nOh, hang on a mo': that's out-of-date as it is 'pre' <strong class=\"text-strong\"><span>numToCodePoint</span></strong>.",
+   "id": 16785,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T08:17:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My \"problem\" is that exporting RTFtext from my white-on-black fields results in RTF documents that have white-on-white text, which is a load of bollo.<br>\n<br>\nIt is easy to sort THAT out by using an intermediate field:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put the text of fld \"OOT\" of this card into fld \"OOT\" of card \"LAST\"\n   set the backGroundColor of fld \"OOT\" of card \"LAST\" to white\n   set the textColor of fld \"OOT\" of card \"LAST\" to black\n   ask file \"Choose where you wish to export your text\"\n   if the result = \"cancel\" then\n   exit mouseUp\n   else\n   put the RTFtext of fld \"OOT\"of card \"LAST\" into url(\"file:\" &amp; it &amp; \".rtf\")\n   get the longFilePath of it\n   set the itemDelimiter to slash\n   set the defaultFolder to item 1 to -2 of the longFilePath of it\n   end if\nend mouseUp</code></pre></div>\n\nI suppose the way to avoid similar problems with <strong class=\"text-strong\"><span>IMPORT</span></strong> is also to use an intermediate field.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"><br>\n<br>\nYup! That works, but it spoilt my Sunday morning a bit . . . I think I owe a cockerel to Aesclepius.",
+   "id": 16786,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T08:22:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "AND, the inevitable question is . . .<br>\n<br>\nIf my stack were \"system native\" (i.e. getting its Dark mode from the underlying OS rather than from my work) would I have this same sort of problem?",
+   "id": 16790,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T09:48:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, I'll take the bait:<br>\nI don't know what native colour inheritance has to do with text being imported into a field?<br>\nDo you have a copy of the stack? - the easiest way is to test it, but as you've specifically set those colours in your script, then they will remain no matter what system theme you have running. If you <em class=\"text-italics\">didn't</em> set any colours (if reset to default), they'll go with what the OS is using. The way every app using NSControls on MacOS does, the way that every GTK app on Linux does, the way that every dotNet or msVisualC program on Windows does...<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7899\" class=\"postimage\" alt=\"default.png\"></dt>\n\t\t\t\t\t\t<dd>default.png (21.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nRTF format (Rich Text Format) has more to do with styled HTML than it does with pure text, so using RTF you are introducing formatting markup to the document - which then isn't surprising that other programs are having issues with it. Another fun aspect to that is Apple also use their own RTF standard with extra tags, which isn't supported under Windows and Linux. RTF import in the IDE under MacOS has always been a little 'off'.",
+   "id": 16791,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T11:39:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>so using RTF you are introducing formatting markup to the document - which then isn't surprising that other programs are having issues with it.</div></blockquote>\n\nI know that oddly enough, BUT as <strong class=\"text-strong\"><span>text </span></strong>export screws up Unicode big-time, one is stuck with RTF and/or HTML, and academics wanting to import their funky stuff into LibreOffice or MIcroSoft Office documents are going to feel comfier with an RTF document than an HTML one.",
+   "id": 16794,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T12:40:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Some Fekking Idiots are advertising AI as \"Frictionless Learning\" . . .<br>\n<br>\n. . . and anyone who stops to think for the blink of an eye will realise that anything that does not involve friction will not make anyone learn anything.<br>\n<br>\nAs far as I can see 'Frictionless Learning' is merely either cheating or getting someone else to do your dirty work.<br>\n<br>\nToday, after one hell of a lot of FRICTION I finally arrived at the stage I had wanted to arrive at about 12 weeks ago . . .<br>\n<br>\nAnyway here's proof using an extremely crappy commie-style library card:<br>\n<br>\n<a href=\"http://gorazd.org/kartoteka/?envLang=en\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://gorazd.org/kartoteka/?envLang=en</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7900\" class=\"postimage\" alt=\"crud.jpg\"></dt>\n\t\t\t\t\t\t<dd>crud.jpg (55.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nand the same stuff transcribed in my PISMO, and the exported RTF version:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7901\" class=\"postimage\" alt=\"transcribe.jpg\"></dt>\n\t\t\t\t\t\t<dd>transcribe.jpg (317.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMy cunning plan to put all the bearded ladies who haunt the dusty corridors of Bulgarian libraries out of a job is gathering ammunition.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 16795,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-02T12:43:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16784#p16784\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 02, 2025 8:09 am</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer file \"Choose a TEXT file to import\"\n   if the result = \"cancel\" then\n      exit mouseUp\n   else\n      set the useUnicode to true\n      set the Text of fld \"OOT\" to URL (\"file:\" &amp; it)\n   end if\nend mouseUp</code></pre></div>\n</div></blockquote>\n\nTry this instead:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   answer file \"Choose a TEXT file to import\"\n   if the result = \"cancel\" then\n      exit mouseUp\n   else\n      put it into tFileName\n      read from file tFileName until EOF\n      put it into tData\n      close file tFileName\n      put textDecode(tData,\"utf-8\") into fld \"OOT\" -- or maybe \"utf-16\")\n   end if\nend mouseUp\n</code></pre></div>",
+   "id": 17188,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-14T22:14:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16794#p16794\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 02, 2025 12:40 pm</span></cite>\nBUT as <strong class=\"text-strong\"><span>text </span></strong>export screws up Unicode big-time, one is stuck with RTF and/or HTML, and academics wanting to import their funky stuff into LibreOffice or MIcroSoft Office documents are going to feel comfier with an RTF document than an HTML one.\n</div></blockquote>\nTry first using textEncode( tRichmondsUniText, \"utf-8\") and write what gets returned from that to a unicode text file.<br>\n<br>\nThe thing is, as has been discussed 'over there', determining if a .txt text file is Unicode encoded or not can be tricky, not all files have a proper Byte Order Marker (BOM) at the beginning of the file.<br>\n<a href=\"https://simple.wikipedia.org/wiki/Byte_order_mark\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://simple.wikipedia.org/wiki/Byte_order_mark</a><br>\n<br>\nIf a file does have Unicode BOM, we can read those first 2 or 4 bytes to determine the file's Unicode encoding:<br>\n<br>\nByte Order Mark (BOM) = Encoding<br>\nFE FF = UTF-16, big-endian<br>\nFF FE = UTF-16, little-endian<br>\nEF BB BF = UTF-8<br>\n00 00 FE FF = UTF-32, big-endian<br>\nFF FE 00 00 = UTF-32, little-endian<br>\n<br>\n...Then use function textDecode( &lt;data&gt;,&lt;encoding&gt;) to ensure we get the file's data in an encoding that we can plunk into a Field.<br>\n<br>\nUnless you're running your xTalk on an old PowerPC Mac (which is impossible with the current v9.x Engines), then you wouldn't need to worry about \"big-endian\" byte order, assume bits and bytes are going to be one of the little-endian encodings. It's the byte order Intel has long used, and what most other architectures use now as well.<br>\n<br>\nI've had to use that textDecode() function quite a bit, as seen in most of the stack handlers in that Linux Tools demo stack I posted, for things like Linux 'config' files and with the UTF text output from various command line tools, in order to get the data in an encoding the engine can use. As I mentioned elsewhere, since v7.x under the hood the Engine uses UTF-16 encoding by default.",
+   "id": 17189,
+   "notices": [],
+   "subject": "Re: Text Import?",
+   "time": "2025-11-15T01:11:28+00:00"
+  }
+ ],
+ "title": "Text Import?"
+}

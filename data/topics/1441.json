@@ -1,0 +1,111 @@
+{
+ "forum": 2,
+ "id": 1441,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why is this NOT replacing every 'ѧ' with an image?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6923\" class=\"postimage\" alt=\"Screenshot 2025-04-19 at 11.10.39.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-19 at 11.10.39.jpg (138.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14729,
+   "notices": [],
+   "subject": "Throw me a frikkin bone",
+   "time": "2025-04-19T08:14:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Obviously too much to expect someone to help.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6924\" class=\"postimage\" alt=\"Screenshot 2025-04-19 at 15.58.28.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-19 at 15.58.28.jpg (135.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14730,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-19T13:00:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14730#p14730\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 19, 2025 1:00 pm</span></cite>\nObviously too much to expect someone to help.<br>\n-<br>\nScreenshot 2025-04-19 at 15.58.28.jpg\n</div></blockquote>\n\nThat's more like a work around, 'replace' should replace every occurrence of your target unicode character in the field without that repeat loop.<br>\n<br>\nMaybe try the newer form of 'replace', which is 'replace-in-feild' like so:<br>\nreplace \"Needle\" with \"Haystack\" in field X preserving styles<br>\nMaybe that can handle the unicode better? It has a separate entry in the dictionary that says it was added in v7 (the other 'replace' entry say it was added in 1.0)",
+   "id": 14747,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-22T00:17:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Certainly worth a try . . . in due course . . . when I'm free . . .<br>\n<br>\nOff to change the tyres on our car: seasonal requirement here in Bulgaria: what a ^&amp;*()$#.",
+   "id": 14765,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T06:19:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Reading a bit more closely: that suggestion, Paul, is <strong class=\"text-strong\"><span>NOT </span></strong>going to solve the problem, as OXT Lite has NO problem at all showing Unicode characters inwith a text field.<br>\n<br>\nThe problem is 'beyond' that insofar that I bung unicode place marker characters in various locations in the text inwith a text field, and then replace them with images like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if fld \"DICK\" contains \"(constant)\" then\n      replace \"(constant)\" with (cr &amp; numToCodePoint(1133) &amp;&amp; \"constant\" &amp; cr) in fld \"DICK\"\n      set the caseSensitive to true\n      repeat for each item MAGIC in \"constant\"\n         put wordoffset(MAGIC , fld \"DICK\") into WITCH\n         set the textColor of word WITCH of fld \"DICK\" to red\n      end repeat\n      put 1 into CYCLE\n      repeat until CYCLE &gt; GLYPHS\n         if char CYCLE of fld \"DICK\" = numToCodePoint(1133) then\n            set the imageSource of char CYCLE of fld \"DICK\" to 1365\n         end if\n         add 1 to CYCLE\n      end repeat\n   end if</code></pre></div>\n\nWhat this DOES do is replace every instance of numToCodePoint(1133) with the image numbered 1365 and colour every instance of 'constant' red (as it should).<br>\n<br>\nThe PROBLEM is when this script runs:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if fld \"DICK\" contains \"(keyword)\" then\n      replace \"(keyword)\" with (cr &amp; numToCodePoint(1134) &amp;&amp; \"keyword\" &amp; cr) in fld \"DICK\"\n      set the caseSensitive to true\n      repeat for each item MAGIC in \"keyword\"\n         put wordoffset(MAGIC , fld \"DICK\") into WITCH\n         set the textColor of word WITCH of fld \"DICK\" to red\n      end repeat\n      put 1 into CYCLE\n      repeat until CYCLE &gt; GLYPHS\n         if char CYCLE of fld \"DICK\" = numToCodePoint(1134) then\n            set the imageSource of char CYCLE of fld \"DICK\" to 1369\n         end if\n         add 1 to CYCLE\n      end repeat\n   end if</code></pre></div>\n\nit replaces every instance of numToCodePoint(1134) with the image numbered 1369 and colour every instance of 'constant' red (as it should); BUT also removes all the instances of image number 1365 and set every instance of 'constant' back to black.",
+   "id": 14766,
+   "notices": [
+    "Last edited by richmond62 on Fri Apr 25, 2025 6:03 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T14:45:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "To contextualise things further here is a stack that makes this explicitly clear:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6943\" class=\"postimage\" alt=\"Screenshot 2025-04-25 at 17.55.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-25 at 17.55.06.png (121.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   if fld \"GUFF\" contains \"cheese\" then\n      replace \"cheese\" with (numToCodePoint(1127) &amp;&amp; \"cheese\") in fld \"GUFF\"\n      set the caseSensitive to true\n      repeat for each item MAGIC in \"cheese\"\n         put wordoffset(MAGIC , fld \"GUFF\") into WITCH\n         set the textColor of word WITCH of fld \"GUFF\" to red\n      end repeat\n      put 1 into CYCLE\n      repeat until CYCLE &gt; 1000\n         if char CYCLE of fld \"GUFF\" = numToCodePoint(1127) then\n            set the imageSource of char CYCLE of fld \"GUFF\" to 1007\n         end if\n         add 1 to CYCLE\n      end repeat\n   end if\n   ----\n   if fld \"GUFF\" contains \"fan\" then\n      replace \"fan\" with (numToCodePoint(1128) &amp;&amp; \"fan\") in fld \"GUFF\"\n      set the caseSensitive to true\n      repeat for each item MAGIC in \"fan\"\n         put wordoffset(MAGIC , fld \"GUFF\") into WITCH\n         set the textColor of word WITCH of fld \"GUFF\" to purple\n      end repeat\n      put 1 into CYCLE\n      repeat until CYCLE &gt; 1000\n         if char CYCLE of fld \"GUFF\" = numToCodePoint(1128) then\n            set the imageSource of char CYCLE of fld \"GUFF\" to 1011\n         end if\n         add 1 to CYCLE\n      end repeat\n   end if\nend mouseup\n</code></pre></div>\n\nThis code SHOULD:<br>\n<br>\n1. Bung a 'Ch' image in front of each occurrence of the word 'cheese'.<br>\n<br>\n2. Colour each occurrence of the word 'cheese' red.<br>\n<br>\n3. Bung an 'F' image in front of each occurrence of the word 'fan'.<br>\n<br>\n4.  Colour each occurrence of the word 'fan' purple.<br>\n<br>\nIt does DO #1 (you can see this IF you put a wait in the code in the button ('Fromage Dure'); but the code for #3 and wipes the 'Ch' images out and reverts to the unicode place marker characters.<br>\n<br>\nIt ONLY manages to colour the first occurrence of 'cheese' red (#2), which is subsequently wiped out when the code ONLY manages to colour the first occurrence of 'fan' purple.<br>\n<br>\nSo, the whole shebang is not fit for purpose.",
+   "id": 14767,
+   "notices": [
+    "Last edited by richmond62 on Fri Apr 25, 2025 3:54 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T15:02:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "And this is a load of cobblers:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6945\" class=\"postimage\" alt=\"Screenshot 2025-04-25 at 18.12.44.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-25 at 18.12.44.jpg (139.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14768,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T15:14:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course THIS works (re colourisation):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put the htmlText of fld \"GUFF\" into GUPH\n   replace \"cheese\" with  \"&lt;font color=\" &amp; quote &amp; \"red\" &amp; quote &amp; \"&gt;cheese&lt;/font&gt;\"  in GUPH\n   replace \"fan\" with  \"&lt;font color=\" &amp; quote &amp; \"purple\" &amp; quote &amp; \"&gt;fan&lt;/font&gt;\"  in GUPH\n   set the htmlText of fld \"GUFF\" to GUPH\nend mouseup\n</code></pre></div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6946\" class=\"postimage\" alt=\"Screenshot 2025-04-25 at 18.32.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-25 at 18.32.53.png (84.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhether one can, subsequently, insert images has yet to be seen.",
+   "id": 14769,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T15:34:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, THIS worked:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   if fld \"GUFF\" contains \"cheese\" then\n      replace \"cheese\" with (numToCodePoint(1127) &amp;&amp; \"cheese\") in fld \"GUFF\"\n   end if\n   if fld \"GUFF\" contains \"fan\" then\n      replace \"fan\" with (numToCodePoint(1128) &amp;&amp; \"fan\") in fld \"GUFF\"\n      end if\n      put the htmlText of fld \"GUFF\" into GUPH\n      replace \"cheese\" with  \"&lt;font color=\" &amp; quote &amp; \"red\" &amp; quote &amp; \"&gt;cheese&lt;/font&gt;\"  in GUPH\n      replace \"fan\" with  \"&lt;font color=\" &amp; quote &amp; \"purple\" &amp; quote &amp; \"&gt;fan&lt;/font&gt;\"  in GUPH\n      set the htmlText of fld \"GUFF\" to GUPH\n   end mouseup\n</code></pre></div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6947\" class=\"postimage\" alt=\"Screenshot 2025-04-25 at 18.38.03.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-25 at 18.38.03.png (87.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nA really bad case of:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6948\" class=\"postimage\" alt=\"sBs.png\"></dt>\n\t\t\t\t\t\t<dd>sBs.png (74.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14770,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T15:42:29+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6950\" rel=\"nofollow ugc noopener\">Picture This.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(4.85 KiB) Downloaded 65 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Cripes:<br>\n<br>\n<a href=\"https://youtu.be/QbdCpi4qTNY\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/QbdCpi4qTNY</a><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   if fld \"GUFF\" contains \"cheese\" then\n      replace \"cheese\" with (numToCodePoint(1127) &amp;&amp; \"cheese\") in fld \"GUFF\"\n   end if\n   if fld \"GUFF\" contains \"fan\" then\n      replace \"fan\" with (numToCodePoint(1128) &amp;&amp; \"fan\") in fld \"GUFF\"\n   end if\n   ----\n   put the htmlText of fld \"GUFF\" into GUPH\n   replace \"cheese\" with  \"&lt;font color=\" &amp; quote &amp; \"red\" &amp; quote &amp; \"&gt;cheese&lt;/font&gt;\"  in GUPH\n   replace \"fan\" with  \"&lt;font color=\" &amp; quote &amp; \"purple\" &amp; quote &amp; \"&gt;fan&lt;/font&gt;\"  in GUPH\n   set the htmlText of fld \"GUFF\" to GUPH\n   ----\n   put the number of chars in fld \"GUFF\" into GNUM\n   put 1 into CYCLE\n   repeat until CYCLE &gt; GNUM\n      if char CYCLE of fld \"GUFF\" = numToCodePoint(1127) then\n         set the imageSource of char CYCLE of fld \"GUFF\" to 1007\n      end if\n      if char CYCLE of fld \"GUFF\" = numToCodePoint(1128) then\n         set the imageSource of char CYCLE of fld \"GUFF\" to 1011\n      end if\n      add 1 to CYCLE\n   end repeat\nend mouseup\n</code></pre></div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6949\" class=\"postimage\" alt=\"Screenshot 2025-04-25 at 18.52.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-25 at 18.52.34.png (92.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14771,
+   "notices": [],
+   "subject": "Re: Throw me a frikkin bone",
+   "time": "2025-04-25T15:52:23+00:00"
+  }
+ ],
+ "title": "Throw me a frikkin bone"
+}

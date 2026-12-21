@@ -1,0 +1,97 @@
+{
+ "forum": 22,
+ "id": 1553,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have just set this up:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7662\" class=\"postimage\" alt=\"SShot 2025-09-28 at 12.45.13.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-09-28 at 12.45.13.png (8.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIs there a way to <strong class=\"text-strong\"><span>clone </span></strong>that button, as I want to set up 5 for them, and setting the properties on each one individually is going to be a bit of a fantousch?",
+   "id": 16168,
+   "notices": [],
+   "subject": "WebTalk, Basic Questions",
+   "time": "2025-09-28T09:47:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16168#p16168\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 28, 2025 9:47 am</span></cite>\nIs there a way to clone that button...\n</div></blockquote>\n\nnot yet, no.<br>\nI've of course been busy modifying our 'inherited engine' codebase.<br>\nI had asked for suggestions <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16119#p16119\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, but that was last tuesday and had no responses, so I continued with other jobs.",
+   "id": 16169,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T09:50:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I had asked for suggestions here, but that was last tuesday and had no responses, so I continued with other jobs.</div></blockquote>\n\nThere were no suggestions from me last Tuesday as I was \"continuing with other jobs.\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nHowever, today, owing to some odd events I find myself in my school (on a Sunday) WITHOUT my backup disk of my ongoing Slavic \"guff\", and about 90 minutes to spare, so, after the cup of coffee, waving some incense in front of my family of Ganesh idols (11 and counting), blowing my nose, and what-have-ye: I thought I'd have a \"quickie\" with WebTalk and try something that should be simple . . .<br>\n<br>\n. . . and I do not dispute the functionality of your implementation of xTalk going forward, what I did stumble upon (the clone thing) was more and end-user-GUI thing.",
+   "id": 16171,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T10:14:41+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7663\" rel=\"nofollow ugc noopener\">duplicate-btn-test.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.43 KiB) Downloaded 79 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16171#p16171\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 28, 2025 10:14 am</span></cite>\n...what I did stumble upon (the clone thing) was more and end-user-GUI thing.\n</div></blockquote>\nYou'd think so, but in practice, it's a lot more involved than that.<br>\nI suppose I could set up a script (in webtalk itself) to do this. (parts of the GUI are already written using xTalk anyway)<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"old btn\" into myOldbtn\n   --\n   create button \"newbutton\"\n   put \"newbutton\" into myNewbtn\n   --\n   -- manually iterate through all the properties and set them to the new \"cloned\" button:\n   set the script of btn myNewbtn to the script of btn myOldBtn\n   set the backgroundcolor of btn myNewbtn to the backgroundcolor of btn myOldBtn\n   set the foregroundcolor of btn myNewbtn to the foregroundcolor of btn myOldBtn\n   set the textSize of btn myNewbtn to the textSize of btn myOldBtn\n   \n   -- assuming we'd done all those properties...\n   -- offset the duplicate\n   set the right of btn myNewbtn to the right of btn myNewbtn + 20\n   set the top of btn myNewbtn to the top of btn myNewbtn + 20\nend mousedown</code></pre></div>",
+   "id": 16172,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T10:24:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Part of the 'problem' may be, that while you have an icon bar, you do NOT have the drop-down menus in the GUI we know and love.",
+   "id": 16178,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T18:38:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16178#p16178\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 28, 2025 6:38 pm</span></cite>\n...you do NOT have the drop-down menus in the GUI we know and love.\n</div></blockquote>\nI do, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/menu.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">they already exist in Webtalk</a>, but you mean as part of the IDE itself?<br>\nI had simply thought of adding this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7667\" class=\"postimage\" alt=\"Screenshot 2025-09-28 at 19.59.05.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-09-28 at 19.59.05.png (49.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16181,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T19:03:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That would be super.",
+   "id": 16183,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-28T20:24:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As I approach the deadline for my academic paper for a peer-reviewed journal, the question that one of my Beta-testers asked me today when I ran into her in the corridor at Plovdiv Univertsy was:<br>\n<br>\n\"Will this end up as a web-based resourec, or an app that sits on our computers?\"<br>\n<br>\nGive the fact that she has 2 computers: one running Windows 11, and the other an ARM Mac running MacOS Sonoma, I really did not quite know how to answer that, and niftily (read, 'sneakily', sidestepped the question).",
+   "id": 16187,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-09-29T12:32:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If she's on Sonoma, then great - she could use our inherited IDE/Engine<br>\n(v114 when I release it, or <a href=\"https://mega.nz/file/sb8QwLxa#gY5uByQCNHkUytwR6yMKiLU83I_veULtt-TS9Op9MRQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">MOD2</a> now) - however, if she takes the plunge and '<em class=\"text-italics\"><span style=\"color:#898989\">upgrades</span></em>' to MacOS 28 [whatever] in 2027, then she'll lose the ability to run the IDE (as it currently stands) since that's when Apple pull Rosetta 2 apparently (assuming she wants to stay on a mac).<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Option 1:</span></strong><br>\nProviding I carry on with Webtalk (if I'm not just wasting my time), she could just download it, and once downloaded - open the index.html in a browser.<br>\nNo network connection then necessary. That's the point of it: that it's platform agnostic (<a href=\"https://www.openxtalk.org/forum/download/file.php?id=6609\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk older version on haiku</a>) and can be run locally if need be. But as I've said repeatedly to everyone, it's in Alpha at the moment. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16190#p16190\" class=\"postlink\" rel=\"nofollow ugc noopener\">I keep adding fixes and making it more compatible</a>, between other tasks of course. Assuming the stack had been remade in webtalk and that all the commands/features (or at least equivalents) exist by then. (I'd need to know what you want added!)<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Option 2:</span></strong><br>\nHopefully by 2027 I've:\n<ul><li>Got myself an arm mac</li></ul>\n<ul><li>Have compiled an Arm version for MacOS</li></ul>\n\nFingers crossed for option 2.<br>\n<br>\nThere's a lot of <strong class=\"text-strong\">if's </strong>there, but as I said <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16210#p16210\" class=\"postlink\" rel=\"nofollow ugc noopener\">elsewhere</a> [<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16207#p16207\" class=\"postlink\" rel=\"nofollow ugc noopener\">and here</a>] - <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16147#p16147\" class=\"postlink\" rel=\"nofollow ugc noopener\">I do intend for things to move on</a>.",
+   "id": 16214,
+   "notices": [],
+   "subject": "Re: WebTalk, Basic Questions",
+   "time": "2025-10-01T07:31:38+00:00"
+  }
+ ],
+ "title": "WebTalk, Basic Questions"
+}

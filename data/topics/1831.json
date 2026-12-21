@@ -1,0 +1,77 @@
+{
+ "forum": 21,
+ "id": 1831,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9222\" rel=\"nofollow ugc noopener\">CopyFiles.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.41 KiB) Downloaded 34 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "As noted before, user scripts such theFiles.py must be installed in webtalk/cgi-bin, not the default server cgi-bin directory. This means they will be overwritten when a new version of webtalk is installed. <br>\n<br>\nI have written a small utility stack \"CopyFiles\" to automate the restoration of user scripts (attached) (it can be used to copy a saved set of files from one place to another).",
+   "id": 19690,
+   "notices": [],
+   "subject": "runScript scripts",
+   "time": "2026-02-05T23:18:03+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9561\" rel=\"nofollow ugc noopener\">scriptArchive.zip</a></dt>\n\t\t\t\t\t\t<dd>(15.02 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "As noted elsewhere, the current python and livecodeserver scripts pose a large security risk if blindly installed on a server.<br>\n<br>\nHere are my \"safe\" (certainly at least \"safer\") versions of<br>\n   theFiles.py, readFile.py, theFiles.lc, readFile.lc, do.lc<br>\nwhich only allow access to nominated \"safe\" directories, but allow local access for anyone wanting just to do stuff on their own computer setup. The scripts also squash some directory hacking tricks such as ../../.. and links.<br>\n<br>\nI have changed both theFiles scripts so they return a JSON, which lists Files and Folders separately (and in the case of the python version, Links; for the .lc version symlinks are regarded as files per the classic \"the Files\" command).<br>\n<br>\n[On the way I seem to have found a curious bug in the Files command on OxT (and still a bug over there...)<br>\nif you list the files for the directory \"/\", it includes dev as a file, even though it is definitely a directory. Very Odd!]<br>\n<br>\nI also include an update to my \"JSON Library.oxtscript\" stack, which can be placed either in the server cgi-bin or the webtalk/cgi-bin. This includes a handy little handler - even a functional little function <br>\ntextToArray pText,pHasColumnHeader,pHasRowHeader<br>\nwhich given tsv text (as from a table field or spreadsheet) produces an array indexed by [column names or numbers, row names or numbers] according to the parameters.",
+   "id": 20452,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-04T01:43:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks Neville.<br>\nI'll include all this in the \"rolling-release\" version shortly.",
+   "id": 20459,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-04T08:43:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have included it now, and I've also added a \"note regarding this folder.txt\" inside it:<br>\n\n<blockquote class=\"uncited\"><div>This folder contains python, shell and livecode server scripts.<br>\nNote: the current python and livecodeserver scripts pose a large security risk if blindly installed on a server.<br>\nYou can freely remove the entire cgi-bin folder as Webtalk will continue to function without it.<br>\nDoing so will prevent the running of shell scripts, livecode server scripts, and python scripts (through the cgi-bin method).<br>\n<br>\n<span style=\"text-decoration:underline\"><em class=\"text-italics\">What's this 'cgi-bin' method you speak of?</em></span><br>\nSimply put, it's a way of running shell scripts (and others), which sidesteps the browser security model.<br>\n<br>\nTo do that:<br>\nopen a terminal and cd (change directory) to the location of the webtalk folder.<br>\nFor example:<br>\ncd '/home/user/dev/webtalk'<br>\nNow, we should make sure that the \"shell.py\" file is executable:<br>\nchmod +x ./cgi-bin/shell.py<br>\nGreat, now we are ready to start webtalk in the right manner (locally-hosted). To do that, we run:<br>\npython3 -m http.server --cgi 8080<br>\nThis will take a few moments, but you should see something along the lines of:<br>\nServing HTTP on 0.0.0.0 port 8080 (<a href=\"http://0.0.0.0:8080/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://0.0.0.0:8080/</a>) ...<br>\n(where 0.0.0.0 is your local IP address).<br>\nYou should now be able to go to this address in a browser:<br>\n<a href=\"http://0.0.0.0:8080/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://0.0.0.0:8080/</a><br>\nOnce webtalk loads, run this in a message box:<br>\nset the allowshell to true<br>\nYou'll get a confirmation message:<br>\n\"Are you sure you want to enable shell mode? Doing so will allow this program to communicate directly with the OS on a lower level, but could also allow for malicious scripts to run.\"<br>\nThis message is intentional and is by design. It's there to make it plain that shell mode is about to be turned on. (I didn't want shell commands to be run without the user specifically agreeing to it).<br>\nIf you choose \"leave it off\", then shell commands are disabled, and you'll need to refresh the page to get this prompt again.<br>\nIf you choose \"Enable\", then this allows subsequent shell commands such as:<br>\nput shell(\"ls -a ~/Downloads/\")<br>\n<br>\nTroubleshooting:<br>\nIf you see a message returned such as:<br>\nError: CGI script returned status 403<br>\nThis means the \"shell.py\" isn't executable, and you need to either run: chmod +x ./cgi-bin/shell.py (or right-click and choose \"allow executing\" -- or similar, depending on OS).</div></blockquote>",
+   "id": 20460,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-04T10:21:28+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9574\" rel=\"nofollow ugc noopener\">scriptArchive.zip</a></dt>\n\t\t\t\t\t\t<dd>(14.89 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom<br>\n<br>\nHere is an update:<br>\nI liked that theFiles.py returned a listing for links, separate from files, which is one of the drawbacks of classic OxT \"the Files\" function [another being that flaw I seem to have unearthed , that it can sometimes list a folder -  files(\"/\") lists dev as a file for me!!] So I have tweaked things a bit:<br>\n<br>\nthe JSON Library.oxtscript. stack now includes a<br>\n<br>\nfilesToArray pFolder<br>\n<br>\nfunction which will return an array separately listing the Files, Folders and Symbolic Links (or Shortcuts for Windows) and even Other for non-standard file entries in Mac and Linux filesystems such as sockets and other miscellanea. It is also faster than  calling theFiles. I have not tested on Windows.<br>\n<br>\nReaders not necessarily interested in webtalk or servers can extract the handler (and textToArray to convert tsv text to an array) from the JSON Library script.<br>\n<br>\nA couple of consequent changes, plus a tweak to the security about following links, have been made to theFIle.lc and readFile.lc.",
+   "id": 20495,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-06T00:45:51+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9595\" rel=\"nofollow ugc noopener\">scriptArchive.zip</a></dt>\n\t\t\t\t\t\t<dd>(15.79 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "apologies, it looks like I included the wrong version. of JSON Library.oxtscript in the last post.",
+   "id": 20524,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-06T19:30:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Got it. Updating the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> now.<br>\nI also have a few changes to add documention for, but that will have to wait until the weekend.<br>\n<br>\nEdit: <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">done and online</a>.",
+   "id": 20530,
+   "notices": [],
+   "subject": "Re: runScript scripts",
+   "time": "2026-03-06T20:22:53+00:00"
+  }
+ ],
+ "title": "runScript scripts"
+}

@@ -1,0 +1,211 @@
+{
+ "forum": 22,
+ "id": 1491,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So: it's that time of year again when Richmond tells kiddos that story about when in 1971 he was taken into the gym at school to watch Walt Disney explain all about the multiplane camera on that black-and-white telly on a gantry . . . and how that seriously \"traumatised\" him.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\n<a href=\"https://youtu.be/xu3Jqfkgr4Y\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/xu3Jqfkgr4Y</a><br>\n<br>\nAND, something \"odd' happened this year . . .<br>\n<br>\nI began thinking about an ongoing problem with displaying frames as backGroundPatterns inside a graphic object: that of scale . . .<br>\n<br>\nIf one has a multilayered display on a card:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7281&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7281&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.06.58.jpg\" title=\"Screenshot 2025-07-04 at 11.06.58.jpg (158.44 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nShifted some of the layers just so they are visible in this screenshot.<br>\n<br>\nAND one wants to move one's character \"away\" by shifting it back through layers, it will also need to get smaller to give the illusion of distance.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7282&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7282&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.10.23.png\" title=\"Screenshot 2025-07-04 at 11.10.23.png (163.19 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7283&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7283&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.10.37.png\" title=\"Screenshot 2025-07-04 at 11.10.37.png (144.21 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the layer of img \"boy\" to 5\n   set the width of img \"boy\" to 60\n   set the height of img \"boy\" to 100\nend mouseUp\n</code></pre></div>\n\nAs you can see this is dead easy with a static image.",
+   "id": 15448,
+   "notices": [],
+   "subject": "Animation thoughts",
+   "time": "2025-07-04T08:08:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "However this is a lightly bigger pain-in-the-bum if one wants to use a graphic object as a frame to display a number of animation frames:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7284&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7284&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.15.55.png\" title=\"Screenshot 2025-07-04 at 11.15.55.png (231.93 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n6 animation frames.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7285&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7285&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.18.41.png\" title=\"Screenshot 2025-07-04 at 11.18.41.png (208.92 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put 1 into KOUNT\n   repeat until KOUNT &gt; 6\n      set the backGroundPattern of grc \"BB\" to the ID of img (\"B\" &amp; KOUNT)\n      set the width of grc \"BB\" to the width of img (\"B\" &amp; KOUNT)\n      set the height of grc \"BB\" to the height of img (\"B\" &amp; KOUNT)\n      wait 15 ticks\n      add 1 to KOUNT\n   end repeat\nend mouseUp\n</code></pre></div>\n\nThe 'problem' lies in the image dimensions, because if one ONLY scales the graphic on a layer move not all of the animation frame will be displayed.<br>\n<br>\nSo one has to do this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the layer of grc \"BB\" to 5\n   put 1 into XOUNT\n   repeat until XOUNT &gt; 6\n      set the width of img (\"B\" &amp; XOUNT) to (the width of img (\"B\" &amp; XOUNT))/2\n      set the height of img (\"B\" &amp; XOUNT) to (the height of img (\"B\" &amp; XOUNT))/2\n      add 1 to XOUNT\n   end repeat\n   put 1 into KOUNT\n   repeat until KOUNT &gt; 6\n      set the backGroundPattern of grc \"BB\" to the ID of img (\"B\" &amp; KOUNT)\n      set the width of grc \"BB\" to the width of img (\"B\" &amp; KOUNT)\n      set the height of grc \"BB\" to the height of img (\"B\" &amp; KOUNT)\n      wait 15 ticks\n      add 1 to KOUNT\n   end repeat\nend mouseUp\n</code></pre></div>",
+   "id": 15449,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T08:13:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"Being Clever\" I wondered if abandoning graphic objects as animation frame holders and using an image-as-a-holder instead might not be a better bet:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7286&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7286&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.39.19.png\" title=\"Screenshot 2025-07-04 at 11.39.19.png (161.17 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNo good with a PNG image.<br>\n<br>\nConverting the source PNG image to GIF format (GIMP) resulted in some seriously shaggy edges:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7287\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.44.46.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-04 at 11.44.46.png (44.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nGIF on left.<br>\n<br>\nHere they are inwith an image-as-container:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7288&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7288&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 11.48.04.png\" title=\"Screenshot 2025-07-04 at 11.48.04.png (71.94 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nGIF at the top, PNG at the bottom: obviously neither of any value as transparent areas appear as black.",
+   "id": 15450,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T08:35:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, unfortunately you can't do something like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7289&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7289&amp;t=1\" class=\"postimage\" alt=\"Screenshot at 2025-07-04 09-51-45.png\" title=\"Screenshot at 2025-07-04 09-51-45.png (90.1 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n\nSo, what about having a secondary set of smaller images for when the running boy is behind the hill? Yes, I know this adds size to the stack and is a bit of a messy solution, however doesn't seem to be much alternative?",
+   "id": 15452,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T08:53:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a messy solution</div></blockquote>\n\nThere is another solution which does not result in stack bloat: and that is to resize all the images.",
+   "id": 15453,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T09:26:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Or, you lock the screen, set the scalefactor of your stack to be smaller (so everything is smaller) then scale up the hill to compensate, then unlock the screen.... yeah, a bit messy too.",
+   "id": 15454,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T10:03:27+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7290\" rel=\"nofollow ugc noopener\">game 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(957.24 KiB) Downloaded 47 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the right of grc \"RAMKA\" to -20\n   put item 1 of the loc of grc \"RAMKA\" into LR\n   put item 2 of the loc of grc \"RAMKA\" into UD\n   put 1 into NR\n   put 10 into ANIM\n   repeat until NR &gt; 39\n      put (LR + 25) into LR\n      add 1 to ANIM\n      if ANIM &gt; 6 then\n         put 1 into ANIM\n      end if\n      move grc \"RAMKA\" to LR, UD\n      set the backGroundPattern of grc \"RAMKA\" to the ID of img (\"R\" &amp; ANIM)\n      set the height of grc \"RAMKA\" to the height of img (\"R\" &amp; ANIM)\n      set the width of grc \"RAMKA\" to the width of img (\"R\" &amp; ANIM)\n      wait 5 ticks\n      add 1 to NR\n   end repeat\n   ---\n   put item 1 of the loc of grc \"RAMKA\" into LR\n   put item 2 of the loc of grc \"RAMKA\" into UD\n   set the layer of grc \"RAMKA\" to 5\n   set the width of grc \"RAMKA\" to (the width of grc \"RAMKA\")/2\n   set the height of grc \"RAMKA\" to (the height of grc \"RAMKA\")/2\n   put 1 into SHRINK\n   repeat until SHRINK &gt; 6\n      set the width of img (\"L\" &amp; SHRINK) to (the width of img (\"L\" &amp; SHRINK))/2\n      set the height of img (\"L\" &amp; SHRINK) to (the height of img (\"L\" &amp; SHRINK))/2\n      set the width of img (\"R\" &amp; SHRINK) to (the width of img (\"R\" &amp; SHRINK))/2\n      set the height of img (\"R\" &amp; SHRINK) to (the height of img (\"R\" &amp; SHRINK))/2\n      add 1 to SHRINK\n   end repeat\n   put 1 into NR\n   put 10 into ANIM\n   repeat until NR &gt; 39\n      put (LR + 25) into LR\n      add 1 to ANIM\n      if ANIM &gt; 6 then\n         put 1 into ANIM\n      end if\n      move grc \"RAMKA\" to LR, UD\n      set the backGroundPattern of grc \"RAMKA\" to the ID of img (\"R\" &amp; ANIM)\n      set the height of grc \"RAMKA\" to the height of img (\"R\" &amp; ANIM)\n      set the width of grc \"RAMKA\" to the width of img (\"R\" &amp; ANIM)\n      wait 5 ticks\n      add 1 to NR\n   end repeat\n   ---\n   put 1 into BLOWUP\n   repeat until BLOWUP &gt; 6\n      set the width of img (\"L\" &amp; BLOWUP) to (the width of img (\"L\" &amp; BLOWUP))*2\n      set the height of img (\"L\" &amp; BLOWUP) to (the height of img (\"L\" &amp; BLOWUP))*2\n      set the width of img (\"R\" &amp; BLOWUP) to (the width of img (\"R\" &amp; BLOWUP))*2\n      set the height of img (\"R\" &amp; BLOWUP) to (the height of img (\"R\" &amp; BLOWUP))*2\n      add 1 to BLOWUP\n   end repeat\n   set the right of grc \"RAMKA\" to -20\n   set the layer of grc \"RAMKA\" to 9\n   set the backGroundPattern of grc \"RAMKA\" to the ID of img \"R1\"\n   set the height of grc \"RAMKA\" to the height of img \"R1\"\n   set the width of grc \"RAMKA\" to the width of img \"R1\"\nend mouseUp\n</code></pre></div>\n\nFairly messy.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nCouldn't be bothered with locking the screen.",
+   "id": 15455,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T10:15:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I cannot recommend <strong class=\"text-strong\"><span>Craftpix</span></strong> enough:<br>\n<br>\n<a href=\"https://craftpix.net/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://craftpix.net/</a>",
+   "id": 15456,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T10:17:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Regardless: this sort of animation certainly gets the kiddos' digestive juices flowing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 15457,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T10:32:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Let's try 'things' in WebTalk . . .<br>\n<br>\nversion 184<br>\n<br>\nI am unable to change the name of an image:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7291&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7291&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 14.50.09.jpg\" title=\"Screenshot 2025-07-04 at 14.50.09.jpg (239.04 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAha: finally 'bit': but there seems an inordinate lag time.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7294\" class=\"postimage\" alt=\"TT.jpg\"></dt>\n\t\t\t\t\t\t<dd>TT.jpg (7.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<blockquote class=\"uncited\"><div>on mouseUp<br>\n   set the imageData of image \"RAMKA\" to the imageData of image \"boy\"<br>\nend mouseUp</div></blockquote>\n\nDeals with transparency a whole lot BETTER than OXT Lite in the context of setting image Data:<br>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the imageData of image \"RAMKA\" to the imageData of image \"boy\"\nend mouseUp</code></pre></div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7293&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7293&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 14.57.55.png\" title=\"Screenshot 2025-07-04 at 14.57.55.png (231.67 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15458,
+   "notices": [
+    "Last edited by richmond62 on Fri Jul 04, 2025 12:03 pm, edited 2 times in total."
+   ],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T11:43:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'd take a guess it's your cache.<br>\nCan you try refreshing the page and clearing that browser cache, working here (also 184)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7292&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7292&amp;t=1\" class=\"postimage\" alt=\"rename.png\" title=\"rename.png (541.57 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n\nHaving said that, I've not tested in Brave on MacOS.... could be that too?",
+   "id": 15459,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T11:57:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am assuming (???) that graphics as in graphics in OXT Lite do NOT exist in WebTalk (Yet?).",
+   "id": 15460,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T12:01:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15460#p15460\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 04, 2025 12:01 pm</span></cite>\nI am assuming (???) that graphics as in graphics in OXT Lite do NOT exist in WebTalk (Yet?).\n</div></blockquote>\n\nGraphics are shapes (one and the same on the tools palette), so there is graphic objects support (graphic / grc).<br>\nYou can also use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>create square graphic \"test\"</code></pre></div>",
+   "id": 15461,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T12:05:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No 'glow' or shadows available yet:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7295\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 15.04.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-07-04 at 15.04.55.png (70.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15462,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T12:06:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>so there is graphic objects support</div></blockquote>\n\nSuper: can one use a graphic as a container for animation frames as above in OXT Lite?<br>\n<br>\n38 degrees C outside . . . so . . . 90 minutes . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7296\" class=\"postimage\" alt=\"snooze.jpg\"></dt>\n\t\t\t\t\t\t<dd>snooze.jpg (5.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15463,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T12:07:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15463#p15463\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 04, 2025 12:07 pm</span></cite>\nSuper: can one use a graphic as a container for animation frames as above in OXT Lite?\n</div></blockquote>\n\nYou can, I use it <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/background-graphic.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here when setting a backgroundImage in a graphic</a>, but there seems to be a slight flicker as the image is loaded in. I suppose you could have it loading in different images, but that flicker might be a bit annoying.<br>\n<br>\nAs such, I'd recommend using image-to-image for animation more. What I mean is <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/animate.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">like this</a>.<br>\n<br>\nI noticed that flickering when setting a backgroundImage on a graphic, on the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/bugmaze-new.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">bug-maze stack</a>, which is why I first changed it so they were simply swapping an image, then I changed it altogether when I realised I didn't even need multiple images.<br>\n<br>\nBut then this just gave me another idea. Why not keep the \"body\" of the running boy graphic in your example as one image, then articulate the arms / legs in script so the running animation doesn't use frames? You could do that with the rotate command or even the spin command I added.",
+   "id": 15464,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T13:00:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Why not keep the \"body\" of the running boy graphic in your example as one image, then articulate the arms / legs in script so the running animation doesn't use frames? You could do that with the rotate command or even the spin command I added.</div></blockquote>\n\nIn terms of code overhead that would probably prove considerably more 'expensive' than simply exchanging 6 images:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7297&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7297&amp;t=1\" class=\"postimage\" alt=\"2D-Game-Troll-Free-Character-Sprites1.jpeg\" title=\"2D-Game-Troll-Free-Character-Sprites1.jpeg (255.94 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n\n<blockquote class=\"uncited\"><div>I realised I didn't even need multiple images</div></blockquote>\n\nThat is all very well when one is not really doing any animation <em class=\"text-italics\">qua</em> animation, but simple rotating a static image of a colorado beetle:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7298&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7298&amp;t=1\" class=\"postimage\" alt=\"cr.png\" title=\"cr.png (161.54 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7299&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7299&amp;t=1\" class=\"postimage\" alt=\"cd.png\" title=\"cd.png (140.75 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nBut imagine moving a complex group containing a body, head, arms, and legs, all rotating/spinning, and so on on their own predefined axes . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 15465,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T14:16:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just thinking about HOW one would \"go about\" animating this gives me a socking great headache:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7300&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7300&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 17.29.06.jpg\" title=\"Screenshot 2025-07-04 at 17.29.06.jpg (195.71 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nSo, I'll stick with this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7301&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7301&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 17.35.44.jpg\" title=\"Screenshot 2025-07-04 at 17.35.44.jpg (136.44 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe good people at Craftpix have made that troll, chopped up into a large number of pieces, available for any one motivated/remunerated/bonkers enough to perform complex animations should they so want:<br>\n<br>\n<a href=\"https://craftpix.net/freebies/2d-game-troll-free-character-sprites/?num=1&amp;count=6&amp;sq=trolls&amp;pos=0\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://craftpix.net/freebies/2d-game-t ... olls&amp;pos=0</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7302&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7302&amp;t=1\" class=\"postimage\" alt=\"Off-your-Troll.jpg\" title=\"Off-your-Troll.jpg (261.41 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15466,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T14:40:41+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7306\" rel=\"nofollow ugc noopener\">game_(4).json.zip</a></dt>\n\t\t\t\t\t\t<dd>(482.49 KiB) Downloaded 50 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Aha: so I cannot rotate through a family of images this way:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7303&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7303&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 17.56.05.png\" title=\"Screenshot 2025-07-04 at 17.56.05.png (102.51 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNor this way:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7304&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7304&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 17.58.42.png\" title=\"Screenshot 2025-07-04 at 17.58.42.png (101.46 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis makes 'thing' difficult.",
+   "id": 15467,
+   "notices": [
+    "Last edited by richmond62 on Fri Jul 04, 2025 3:00 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T14:57:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Never tried it that way.<br>\nI did give you an example, but I'd have to factor that variation in.<br>\n<br>\nYes, if you were sufficiently motivated, you could sit there and rotate parts of this about various points.... That would take some time though.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7305\" rel=\"nofollow ugc noopener\">club.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(10.52 KiB) Downloaded 52 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 15468,
+   "notices": [],
+   "subject": "Re: Animation thoughts",
+   "time": "2025-07-04T15:00:43+00:00"
+  }
+ ],
+ "title": "Animation thoughts"
+}

@@ -1,0 +1,97 @@
+{
+ "forum": 8,
+ "id": 1907,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Basically self explanatory:<br>\nLeft OXT Lite, right Intel build (with LCC 9.6.3 IDE) that Tom left in the source code archive (in case anyone's wondering how I got LCCommunity on Sequoia macOS 15).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9615\" class=\"postimage\" alt=\"ProgressBarNoPortraitOreintation.png\"></dt>\n\t\t\t\t\t\t<dd>ProgressBarNoPortraitOreintation.png (473.73 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm using the progress bar as a level meter, so I wanted it to be vertical. But in recent macOS-ARM64 engine build it seems to have lost the ability to switch from horizontal to vertical orientation based on the whether the height is greater than the width or not. In the previous mac-intel build that worked correctly.",
+   "id": 20576,
+   "notices": [],
+   "subject": "[BUG] Problem with progressbar vertical style",
+   "time": "2026-03-09T18:32:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I nearly didn't see this (things get buried on this forum all too easily).<br>\nI'll investigate later this evening if I get a chance, when I use the mac at some point.",
+   "id": 20601,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-10T10:12:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just looked into this on the ARM and Intel versions.<br>\n<br>\nThe scrollbar doesn't switch vertically for me on either when I make it's height more than it's width.<br>\n<br>\nThe only control that does this is the \"Scrollbar\" control, not the \"Progress bar\" control. (confusingly)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9623\" class=\"postimage\" alt=\"Screenshot 2026-03-10 at 20.30.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-10 at 20.30.28.png (119.54 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nUsing the \"Scrollbar\" control, it behaves as expected with no engine changes (ARM screenshot).<br>\n<br>\nJust been reading that the NSProgressIndicator doesn't natively support vertical orientation!",
+   "id": 20625,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-10T20:36:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20625#p20625\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 10, 2026 8:36 pm</span></cite>\nJust been reading that the NSProgressIndicator doesn't natively support vertical orientation!\n</div></blockquote>\n\nAh OK thanks for verifying bug. That's strange that apple didn't have one in there. It definitely worked vertically in older LC Community, and on the older builds you did ( in fact the 'LC Community' build I tested this with was a copy that was left in your source-build folder when you were building for Intel some time ago).<br>\n<br>\nI need to finish working on my scrollbar / progress bar replacement, I want to allow for gradient-ramp fills (so it can do green-yellow-orange-red level indicators. I could probably do the same with graphic objects though. As I've mentioned previously HyperCard had no built-in slider controls or progress bars, yet I was definitely using those back in HC. <br>\nKnobs too <a href=\"https://github.com/PaulMcClernan/OpenXTalk-KnobWidget/blob/main/KNOBS/knob2.svg\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/OpenXT ... /knob2.svg</a>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9630\" class=\"postimage\" alt=\"KnobDemo.gif\"></dt>\n\t\t\t\t\t\t<dd>KnobDemo.gif (215.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20637,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-11T16:06:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20637#p20637\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 11, 2026 4:06 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20625#p20625\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 10, 2026 8:36 pm</span></cite>\nJust been reading that the NSProgressIndicator doesn't natively support vertical orientation!\n</div></blockquote>\n\nAh OK thanks for verifying bug. That's strange that apple didn't have one in there. It definitely worked vertically in older LC Community, and on the older builds you did ( in fact the 'LC Community' build I tested this with was a copy that was left in your source-build folder when you were building for Intel some time ago).\n</div></blockquote>\n\nThat would have all been when these controls were using hiTheme instead of NSObjects.<br>\n<br>\nThere is a way to have a rotated progress bar, and that's to actually spin the progress bar -90 degrees (there's no dedicated vertical control in NSObjects so the spec reads....) but happy to be proven wrong. I'll keep digging and see what I can unearth.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 20658,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-12T08:52:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The robot overlord says:<br>\n\n<blockquote class=\"uncited\"><div>NSProgressIndicator only officially supports:<br>\nBar style<br>\nSpinning style<br>\nIndeterminate / determinate<br>\nBut orientation is not part of the API. Rotation is not implemented internally.</div></blockquote>\n\nReference for this information (always good to have context) is <a href=\"https://leopard-adc.pepas.com/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html?utm_source=chatgpt.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> and depreciated cocoa version <a href=\"https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaFundamentals/CocoaObjects/CocoaObjects.html?utm_source=chatgpt.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nIt then goes on to say:<br>\n\n<blockquote class=\"uncited\"><div>Conclusion:<br>\nThere is no native rotated progress bar in AppKit.<br>\n<br>\nThe standard solution is:<br>\nrotate the view via Core Animation, or draw your own progress control.<br>\n<br>\nYou are essentially correct: the control has to be physically rotated.</div></blockquote>",
+   "id": 20662,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-12T14:47:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "However, over in linux-land, where we aren't using NSObjects:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9635\" class=\"postimage\" alt=\"Screenshot at 2026-03-12 14-55-48.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-03-12 14-55-48.png (9.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe above confirms it knows orientation, and that it's horizontal.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9636\" class=\"postimage\" alt=\"Screenshot at 2026-03-12 14-56-13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-03-12 14-56-13.png (15.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nHorizontal seems to be the only supported method.<br>\n<br>\nHowever, if I approach this differently:<br>\nIf I start on Linux by creating a \"scrollbar\" classic control (as opposed to a \"progress\" classic control)<br>\n<br>\nThen resize it so it's vertically taller than it is wide, then change it's type to \"Progress\":\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9637\" class=\"postimage\" alt=\"Screenshot at 2026-03-12 15-03-48.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-03-12 15-03-48.png (19.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWorks like a charm - thereby (at least to my logic) confirming it's an NSObjects issue on MacOS. (this is in GTK3 currently via the screenshot).<br>\n<br>\nNot saying the linux version is perfect either - (as you can see, I still need to find a way of drawing those up and down click arrows for changing the numerical values of fields!)<br>\n<br>\nIn any case, you might be better drawing your own progress bar - especially as you want them to change colour.<br>\n(Checks notes) - <a href=\"https://mega.nz/folder/tXEi1JzK#YIdb511w5yuinee6KPULUw\" class=\"postlink\" rel=\"nofollow ugc noopener\">I did make coloured progress bars</a> (although only horizontal)<br>\n<br>\nThought I'd made vertical progress bars too at one point, but I must be getting confused <a href=\"https://mega.nz/folder/lXETxSQS#GilJZR9-90u3KoopS3X_Dg\" class=\"postlink\" rel=\"nofollow ugc noopener\">with these instead</a>.",
+   "id": 20663,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-12T15:02:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20663#p20663\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Mar 12, 2026 3:02 pm</span></cite>\nNot saying the linux version is perfect either - (as you can see, I still need to find a way of drawing those up and down click arrows for changing the numerical values of fields!)<br>\n<br>\nIn any case, you might be better drawing your own progress bar - especially as you want them to change colour.<br>\n(Checks notes) - <a href=\"https://mega.nz/folder/tXEi1JzK#YIdb511w5yuinee6KPULUw\" class=\"postlink\" rel=\"nofollow ugc noopener\">I did make coloured progress bars</a> (although only horizontal)<br>\n<br>\nThought I'd made vertical progress bars too at one point, but I must be getting confused\n</div></blockquote>\n\nNo you aren't confused, I know I've used vertical progress bars for this (level meter) in the past, but that was on Linux and pre-NSControl 'classic' controls on Mac. I need to take a look at how they were created with HiTheme vs now. As far as I can tell, now that I'm looking into it, Apple's HIG/Cocoa controls never had or supported using a vertical progress bar, so it must be that it only ever worked because of the engine custom drawing the controls (but inheriting theme details like colors)?<br>\n<br>\nI think it's fine if classic-control Progress Bars on macOS stay as horizontal only, since they're now actual modern native controls and that's the way that Steve Job's ghost want's them to be.<br>\n<br>\nBut yeah I should work towards finishing that much better ScrollBar control (as Widget) that's way more customizable on any platform. I mean even the regular slider controls haven't looked like the system theme's sliders since Carbon (Classic). Sliders and Progress bars in MC-&gt;OXT have always had very limited styling properties, they work ok for quick use just not very aesthetically pleasing or customizable.<br>\n<br>\nIf you open the System Settings Panel to the Sound controls there are some sliders in there and they have a different 'thumb' and notches.<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9638\" class=\"postimage\" alt=\"Screenshot 2026-03-11 at 2.05.30 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-11 at 2.05.30 PM.png (12.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nTry to match the style of native, even with the currently installed widget Slider (by Trevor Devore iirc), it is currently not possible without using grouped controls, same with the toggle switch button.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9639\" class=\"postimage\" alt=\"Screenshot 2026-03-11 at 2.15.14 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-11 at 2.15.14 PM.png (135.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20664,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-12T15:53:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I didn't even know about 'the orientation' keyword, I'm still learning the syntax  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> , but that seems to be a read only property.<br>\n<br>\nIf I set the lookAndFeel to Macintosh (classic), Motif, or Win95 built-in themes, so that the control is NOT using NSProgressbar, the progress bar is still not rendering vertically although 'the orientation' reports 'vertical' correctly. So I'm not so sure that it's all an Cocoa controls problem.",
+   "id": 20665,
+   "notices": [],
+   "subject": "Re: [BUG] Problem with progressbar vertical style",
+   "time": "2026-03-12T16:24:59+00:00"
+  }
+ ],
+ "title": "[BUG] Problem with progressbar vertical style"
+}

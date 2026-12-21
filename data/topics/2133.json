@@ -1,0 +1,67 @@
+{
+ "forum": 21,
+ "id": 2133,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nI have some issues about fonts.<br>\n<br>\n1. If  I create a field, and bring up the Inspector, it shows its fontFamily (which is apparently a synonym for textFont - a nod to Windows terminology?) to be a whole list of fonts - apple system font, Roboto, Arial ... - instead of a single value. This is odd.<br>\n<br>\n2. I can \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textFont of field \"New field 1\" to empty\n</code></pre></div>\nusing a command. The fontFamily now shows as \"inherit\", as I expected; LCC would show the value as empty, but webtalk is clearer. However I do not have the option of setting the font to empty (or inherit), in the Inspector itself. Which is a lacuna.<br>\n<br>\n3. Inherit I presume inherits from the user's choice of font for the browser (in my case Arial). Which is sensible. However it should first inherit from card, or if not set there then from stack font settings, so that the Developer can make sure that all fields have the desired font. I can set the textFont and the fontFamily properties of the card and stack but clearly the engine ignores them. Indeed it does not even see them as synonyms - they appear as different properties.",
+   "id": 23823,
+   "notices": [],
+   "subject": "font questions",
+   "time": "2026-08-15T23:35:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23823#p23823\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 15, 2026 11:35 pm</span></cite>\nHi Tom<br>\n<br>\nI have some issues about fonts.<br>\n<br>\n1. If  I create a field, and bring up the Inspector, it shows its fontFamily (which is apparently a synonym for textFont - a nod to Windows terminology?) to be a whole list of fonts - apple system font, Roboto, Arial ... - instead of a single value. This is odd.\n</div></blockquote>\n\nNot really odd. These are CSS fallback fonts. They are coming from the CSS (the inspector is trying to look up the font, and finding fallback fonts if one doesn't exist). It makes sense why it's doing this. Not something I specifically put in, but the inspector is giving you an honest reading.",
+   "id": 23830,
+   "notices": [],
+   "subject": "Re: font questions",
+   "time": "2026-08-16T07:25:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23823#p23823\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 15, 2026 11:35 pm</span></cite>\nI do not have the option of setting the font to empty (or inherit), in the Inspector itself.\n</div></blockquote>\n\nI'll look into that one next.",
+   "id": 23831,
+   "notices": [],
+   "subject": "Re: font questions",
+   "time": "2026-08-16T07:25:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have added the option to select \"inherit\" from the fonts list:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11002\" class=\"postimage\" alt=\"Screenshot 2026-08-16 at 09.28.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-16 at 09.28.59.png (46.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut, there's no actual properly inherited font from the stack (it doesn't have that property as default). That's a good point you make, so I'll work on adding this now...",
+   "id": 23833,
+   "notices": [],
+   "subject": "Re: font questions",
+   "time": "2026-08-16T08:29:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23823#p23823\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 15, 2026 11:35 pm</span></cite>\n3. Inherit I presume inherits from the user's choice of font for the browser (in my case Arial). Which is sensible. However it should first inherit from card, or if not set there then from stack font settings, so that the Developer can make sure that all fields have the desired font. I can set the textFont and the fontFamily properties of the card and stack but clearly the engine ignores them. Indeed it does not even see them as synonyms - they appear as different properties.\n</div></blockquote>\n\n<br>\nThe reason I chose fontFamily, was because we get into all this muddle in the classic engine with \"Hira Sans Oblique Slanted Regular\" -- and other awkward font names.<br>\nWe don't have that in a browser, because browsers only have standard fonts. Unless you load in a custom font with \"start using font\", then fontFamily makes more sense because you are only selecting the fontFamily instead of the \"[font name] Normal SemiBold\".<br>\n<br>\nI think I fixed the <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23832#p23832\" class=\"postlink\" rel=\"nofollow ugc noopener\">issues with complex nesting</a> (please test) and by complex, I mean the xTalk scripts are complex, the javascript in the interpreter to handle it was a 4 line fix.<br>\n<br>\nThe font updates will be in version 261 which I'm aiming for mid-week (all being well).<br>\n<br>\nFont inheritance, I'm still testing, but it seems to work well. I also wanted to test with custom fonts set at the stack level.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11003\" class=\"postimage\" alt=\"font-inherit.gif\"></dt>\n\t\t\t\t\t\t<dd>font-inherit.gif (34.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23834,
+   "notices": [],
+   "subject": "Re: font questions",
+   "time": "2026-08-16T08:51:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not really a bug as such, but the save subroutine in file-operations.js I also had to change.<br>\nIf I set the stack font to \"Verdana\" for example, then left things on \"inherit\", this worked until I saved a stack. It was seeing \"Verdana\" set (because it was just reading the computed way the controls were rendered, then building the json to save out from there). It now understands inherit in the context of fonts.<br>\n<br>\nNow, logically, you are probably going to want to implement inheritance for colours and things at a stack level, so they override card foregroundColour(colour/color). I've been pondering this a lot between other tasks. I'm actually not a fan of implementing it.<br>\n<br>\nThe reason is that people get into such an absolute mess with colour inheritance, stack authors just can't seem to wrap their head around colour inheritance at all. I want to leave Webtalk with the current method: if you set the colours in your stack, then they don't change. \"What you set is what you get\". Not: \"what you set as stack colour properties is what you get, unless you've specifically set an override on each control\".<br>\n<br>\nI know this is now different to the way font handling correctly works for inheritance (as per screenshot above), but I don't want to implement it for foreground/background colours since people don't seem to ever cope with it. I've had many a 'discussion' with people I thought would understand this, and lo-and-behold their stacks show that they don't get the concept (when they set the backgroundColor of a button to white for example, then leave the foregroundColor unset). This works fine in light mode, but switch to dark mode in the classic engine and the IDE correctly tries to use white text when a control is unset. Of course, because a user has specified a white background -- you end up with white text on a white background. The engine and stack is only doing what it's told, the fault is with the stack author. Either leave both unset, or specifically set the foregroundColor and backgroundColor as they intend.<br>\n<br>\nBut, they don't ever do this. I've seen so many stacks from people who's code is very very clever, but just haven't factored this concept in.<br>\n<br>\nWhat webtalk does is at the point of button creation, it'll see if you are in light mode or dark mode, then set the colours for you specifically on that control. Same as card colour. What is set, is set. Whether the user opens that stack on a computer in light mode, the controls are readable. If they don't like the colours, they change them in their stack. Negating the issue of colour inheritance. (I'm trying to save people from getting in a muddle and producing white buttons with white text). I don't want to bring that issue over into Webtalk.",
+   "id": 23838,
+   "notices": [],
+   "subject": "Re: font questions",
+   "time": "2026-08-16T10:54:00+00:00"
+  }
+ ],
+ "title": "font questions"
+}

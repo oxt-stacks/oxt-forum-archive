@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1998,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10109\" rel=\"nofollow ugc noopener\">recursiontest-2.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.7 KiB) Downloaded 19 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nIt appears recursive procedures won't work in webtalk. <br>\n<br>\nIn the attached stack<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"result\"\n   doit 1\nend mouseUp\n\non doit pWhich\n   repeat with i=pWhich down to 1\n      put i &amp; return after fld \"result\"\n      if i=1 then\n         exit doit\n      else\n         doit i-1\n      end if\n   end repeat\nend doit\n</code></pre></div>\n\nThe stack hangs. Not because we are in an infinite loop - the doit call within doit should not even be reached with input pWhich=1,  yet the stack hangs, which is doubly odd.<br>\n<br>\n Only way out is to reload the browser window.<br>\n<br>\nBTW, \"exit to top\" is not implemented. So unless there is an alternative (exit to Hypercard??) there is no graceful way out when you need to extricate yourself from deeply nested handlers if something happens that prevent further processing.",
+   "id": 21852,
+   "notices": [],
+   "subject": "recursive handlers",
+   "time": "2026-05-08T01:18:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No problems here at all in Firefox. Perhaps it's a Safari thing? It might not be, but it's just a theory.<br>\nI haven't made any changes since about 2pm today, but only just spotted this post.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10114\" class=\"postimage\" alt=\"Screenshot 2026-05-08 at 18.46.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-08 at 18.46.55.png (51.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nJust downloaded and tried your recursiontest stack (since I'd just copied your script and made my own to begin with).<br>\nResult is the same, I get 1 and nothing more (as I'd expect).<br>\n<br>\n(ahem: I set a background colour on the stack - about as light as I can put up with).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10116\" class=\"postimage\" alt=\"Screenshot 2026-05-08 at 19.22.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-08 at 19.22.06.png (38.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMaking some tweaks to OXT Lite at the moment, then I might have some time away from the computer on Saturday for a change. I'm aware of a few other bugs in Webtalk that I want to fix on Sunday, and they will be nagging at me. (I shall think about that while I'm laying paving slabs.)<br>\n<br>\nEdit: I wonder.... (trying in Safari):<br>\nNope, works fine there too. I get \"1\" as expected:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10117\" class=\"postimage\" alt=\"Screenshot 2026-05-08 at 19.25.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-08 at 19.25.34.png (52.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSummat odd is a gurn-on!",
+   "id": 21873,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-08T17:48:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Summat odd indeed!<br>\n<br>\nwhat happens if you start with doit 2?<br>\n<br>\nDo you get output<br>\n2<br>\n1<br>\n1<br>\n<br>\nOr does it hang?",
+   "id": 21882,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T06:59:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "WebTalk 249<br>\n<br>\nWorks perfectly alright over 'here': Brave, MacOS 12<br>\n<br>\ni.e. I get '1'.<br>\n<br>\nstaring wiht 'doit 2' I get, only '2': so not recursive.<br>\n<br>\n<strong class=\"text-strong\"><span>AND</span></strong> . . . totally tangentially . . .<br>\n<br>\nAlthough, initially, I set the textSize in the field to 60, on clicking the button, as well as bunging '1' into the field it resets the textSize to the default (16).<br>\n<br>\nStill getting the hilarious 'open' in a save dialogue:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10118\" class=\"postimage\" alt=\"SS 2026-05-09 at 11.25.16.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 11.25.16.png (39.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21883,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T08:22:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10120\" class=\"postimage\" alt=\"SS 2026-05-09 at 12.07.51.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 12.07.51.png (79.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21886,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T09:07:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Downloaded the recursion stack back to my Mac, running Safari<br>\n<br>\nDid *not* hang, gives output<br>\n1<br>\nCorrect<br>\n<br>\nChanged the 1 in the mouse to 2 so it performs doit 2<br>\n--&gt;2<br>\nas Richmond got; but this is wrong, should be<br>\n2<br>\n1<br>\n1<br>\n<br>\nI declared <br>\nlocal I<br>\nin the doit script<br>\nNo output. Hang!<br>\nThe button unhilites at least, but stack is mostly unresponsive, cannot change to Edit mode for example.<br>\n<br>\nSo the behaviour is probably dependent on the state of some bit of memory on a cache or something, you might get a crash, it might work perfectly - for a while, or it may give only last iteration of the repeat loop.<br>\n<br>\nBest guess - it is not the recursion does working, but that repeat statement which is losing its execution environment on reentry - which is back to the problem experienced with segmented button [could be the <br>\nput i &amp;return into fld \"result\"<br>\nso the engine changes focus in some sense, just as with the segmentedButton stack the repeat loop came directly after changing the height of an object. I conjecture it will work if we put it into a script variable instead<br>\nput I &amp; return after stext<br>\n<br>\nyep. Change the script to\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local sText\non mouseUp\n   put empty into fld \"result\"\n   put empty into sText\n   doit 2\n   put sText into fld \"result\"\nend mouseUp\n\non doit pWhich\n   local i\n   repeat with i=pWhich down to 1\n      put i &amp; return after sText\n      doit i-1\n   end repeat\nend doit\n</code></pre></div>\nand the output is correct<br>\n2<br>\n1<br>\n1<br>\n<br>\nBTW any comment on the <br>\nexit to top<br>\nsuggestion?",
+   "id": 21887,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T12:07:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n it is not the recursion does working\n</div></blockquote>\n\nWell that got mangled. It was meant to be \"it is not that recursing is not working\"",
+   "id": 21888,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T12:10:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What is the advantage of your code over mine?",
+   "id": 21892,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T14:36:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21883#p21883\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 8:22 am</span></cite>\nStill getting the hilarious 'open' in a save dialogue:\n</div></blockquote>\nThought I would try Brave, to see if that message is Brave-specific.<br>\nNo joy -- page won't load (it's trying to redirect to some referrals page). Safari or Firefox won't let it download.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10121\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16.15.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16.15.27.png (70.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10122\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16.16.49.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16.16.49.png (17.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo that, as the saying goes, is a busted-flush. I won't be using Brave then.",
+   "id": 21893,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T15:19:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21887#p21887\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 12:07 pm</span></cite>\nBest guess - it is not the recursion does working, but that repeat statement which is losing its execution environment on reentry - which is back to the problem experienced with segmented button [could be the \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put i &amp;return into fld \"result\"</code></pre></div>\n</div></blockquote>\nI just noticed this above. Sounds odd, but you then mention this a little further down:\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21887#p21887\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 12:07 pm</span></cite>\nso the engine changes focus in some sense, just as with the segmentedButton stack the repeat loop came directly after changing the height of an object. I conjecture it will work if we put it into a script variable instead\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put I &amp; return after stext\n</code></pre></div>\n</div></blockquote>\n\nI know it sounds silly, but can you try it with a space?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21887#p21887\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 12:07 pm</span></cite>\nBTW any comment on the \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>exit to top</code></pre></div>\nsuggestion?\n</div></blockquote>\nYes, certainly. I've been creating OXT Lite v115 and have now got all the changes requested into it so far.<br>\n(<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21896#p21896\" class=\"postlink\" rel=\"nofollow ugc noopener\">Unless anyone has any more</a>?)",
+   "id": 21894,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T15:22:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I just got that \"open\" in a Save dialogue in Waterfox . . .<br>\n<br>\n<a href=\"https://www.waterfox.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.waterfox.com/</a>",
+   "id": 21895,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T15:27:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21895#p21895\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 3:27 pm</span></cite>\nI just got that \"open\" in a Save dialogue in Waterfox . . .\n</div></blockquote>\nI will try with Waterfox, although I had already found that was working.<br>\nAs requested before, please can you record a screen video (quicktime) what you are doing (what leads up to it), as I'd like to see how it's triggered.<br>\n<br>\nActually, no need -- seems to be a Brave/Waterfox thing. I will see if there's a something I can add to deal with that.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10123\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16.47.54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16.47.54.png (109.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAh, I found this little nugget in Waterfox: seems to be a browser setting:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10124\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16-51-16 Settings.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16-51-16 Settings.png (11.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhereas Firefox has this as default:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10125\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16-52-59 Settings.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16-52-59 Settings.png (12.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou could add a rule for this in Waterfox. The next time this comes up:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10126\" class=\"postimage\" alt=\"Screenshot 2026-05-09 at 16.56.38.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-09 at 16.56.38.png (32.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nClick \"Do this automatically for files like this from now on\"<br>\n<br>\nIt's just a different school-of-thought between the two browsers it would seem.",
+   "id": 21897,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T15:38:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: I'll try and attach a 30 MB file here . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21898,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T15:58:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I deleted it (poor server!) No need, please see above.",
+   "id": 21899,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T16:00:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I deleted it </div></blockquote>\n\nSensible response.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21903,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T16:13:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Sensible things:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10128\" class=\"postimage\" alt=\"SS 2026-05-09 at 19.56.31.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 19.56.31.png (36.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nStops plonking things in the 'Downloads' folder.<br>\n<br>\nAlready:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10129\" class=\"postimage\" alt=\"SS 2026-05-09 at 19.56.59.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 19.56.59.png (27.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nStill:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10130\" class=\"postimage\" alt=\"SS 2026-05-09 at 20.01.46.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 20.01.46.png (41.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nUm:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10131\" class=\"postimage\" alt=\"SS 2026-05-09 at 20.03.22.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 20.03.22.png (27.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nStill no choice, oddly: BUT what I need at least.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10132\" class=\"postimage\" alt=\"SS 2026-05-09 at 20.03.53.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-09 at 20.03.53.png (100.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21906,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T17:09:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So I do think that those necessary settings for browsers should be included in the WebTalk documentation.",
+   "id": 21912,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T18:44:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Richmond wrote\n<blockquote class=\"uncited\"><div>\nWhat is the advantage of your code over mine?\n</div></blockquote>\n\nNot a matter of workarounds to get that particular script to work, but to track down whether there really is a bug preventing recursion from working, or whether it is something to do with repeat statements losing their execution environment. It seems to be the latter, when a GUI update is made.",
+   "id": 21916,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-09T23:52:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21887#p21887\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 12:07 pm</span></cite>\nDownloaded the recursion stack back to my Mac, running Safari<br>\n<br>\nDid *not* hang, gives output<br>\n1<br>\nCorrect<br>\n<br>\nChanged the 1 in the mouse to 2 so it performs doit 2<br>\n--&gt;2<br>\nas Richmond got; but this is wrong, should be<br>\n2<br>\n1<br>\n1\n</div></blockquote>\n\nHave now fixed that bug. Will get the changes uploaded today.",
+   "id": 21926,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-10T09:42:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Please can you post your code as very interested.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 21929,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-10T10:25:12+00:00"
+  }
+ ],
+ "title": "recursive handlers"
+}

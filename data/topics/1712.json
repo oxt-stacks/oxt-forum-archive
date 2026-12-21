@@ -1,0 +1,207 @@
+{
+ "forum": 3,
+ "id": 1712,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\n<br>\nI have spent some time working on a replacement of the Project Browser and call it Project Browser Lite (PBLite)  What I have developed is simpler but less capable and slower.  I have attached my stack so that you can give it a try.<br>\n<br>\nPlease be aware that it has the following limitations that I know about.<br>\n1) No automatic update or refresh : I've not looked but somewhere in the IDE there has to be a statement along the lines of <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>On Change\nDispatch \"update\" to project browser</code></pre></div>\n2) PBLite does not react to the IDE property \"List IDE Stacks in Lists\" : I searched for the property but failed to find it.<br>\n3) PBLite does not have access to the Property Inspector : Again I tried to figure how the Property Inspector opens but failed.<br>\n4) PBLite has none of the object editing capabilities of Project Browser and is strictly read only.<br>\n<br>\nIn the future I have plans to add a text based property inspector which should be read write but not pretty.<br>\n<br>\nWhile it is not powerful I actually find the text only display simpler to use than the pretty icon based one of Project Browser.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8619\" class=\"postimage\" alt=\"Only Screen of PBLite\"></dt>\n\t\t\t<dd><em>Only Screen of PBLite</em></dd>\t\t\t<dd>Screenshot 2025-12-13 at 20.43.36.png (93.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nLet me know what you think<br>\n<br>\nS\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8620\" rel=\"nofollow ugc noopener\">ProjectBrowserLiteV1-8 wip.livecode.zip</a></dt>\n\t\t\t<dd><em>version 1_8 very BETA</em></dd>\t\t\t<dd>(7.21 KiB) Downloaded 79 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 18300,
+   "notices": [],
+   "subject": "Project Browser Lite - what do you need?",
+   "time": "2025-12-13T20:53:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like it, works well except for my impatience.<br>\nI mistakely must have clicked the \"populate\" button a few times, thinking it wasn't doing anything.<br>\nIt did work, but took a while to produce any results.<br>\n<br>\nSo because I'd pressed it a few times, it took an age and refreshed about 5 times  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nBut it works as intended.<br>\nPerhaps have a \"set cursor to watch\" when the button is clicked. (for impatient types like myself).<br>\nUsing that Project Browser Lite, I can also show you where the \"Show IDE Stacks in Lists\" gets called from.<br>\n<br>\nIt's in revIDELibrary, around line 9088\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8621\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 21.06.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 21.06.35.png (596.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOh, and by the way, never type a \\ into the \"replace\" field of the find dialog in the script editor. As a result, my \"revSEFind\" stack is permanently confused. I'll have to grab a copy from a previous backup.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8622\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 21.16.42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 21.16.42.png (150.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat's nothing to do with your stack, but that revSEFind stack seems borked for me now. Oops!",
+   "id": 18302,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-13T21:11:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks.<br>\n<br>\nA slow down happened when I put the line count and behavior script information into the row (an array key), previously it was displayed on its own rows.  I shall try a refactor to speed it up.<br>\n<br>\nS",
+   "id": 18303,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-13T21:20:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I have been looking at how I might speed the operation of PBLite up.  At the moment it takes just over six seconds to read through all the IDE stacks and display a result whereas the supplied Project Browser is almost instant.<br>\n<br>\nI have had a look at how this works and see that it dispatches functions to the various containers.  The comments in the script say this is done for speed.  This handler is in revIDELibrary<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code># Used internall but not private. This function is dispatched to the object and reads the properties\n# In the list. Sending it to the object allows the use of the target which reduces the lookup time\n# for each of the properties\nfunction __readPropertiesOfControl pList, @pData\n   local tError\n   set the itemdelimiter to \";\"\n   repeat for each line tProp in pList\n      -- If this pseudo-property is actually multiple properties,\n      -- the value is an array with keys the real property names\n      if the number of items in tProp &gt; 1 then\n         repeat for each item tRealProp in tProp\n            __fetchPropertyOfControl tRealProp, pData[tRealProp]\n         end repeat\n      else\n         __fetchPropertyOfControl tProp, pData\n      end if\n   end repeat\nend __readPropertiesOfControl</code></pre></div>\n\nI copied some of the code and placed it in a stack with just a button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on GetProps\n   local tStackArray, StackArrayB\n   put the long ID of stack \"Message Box\" into pStackID\n   put \"scriptlines\" &amp; return &amp; \"scriptstatus\" &amp; return &amp; \"short name\" &amp; return &amp; \"behavior\" &amp; return &amp; \"behavior scriptlines\" &amp; return &amp; \"long id\" into sStackPropertiesToRead\n   \n   dispatch function \"__readPropertiesOfControl\" to pStackID with sStackPropertiesToRead, tStackArray\n   put the result into tStackArrayB\n   breakpoint\nend GetProps</code></pre></div>\n\nAm I free to use this code, i.e. code that is copied from the IDE and if yes should I copy the complete handler into PBLite or rely on it always being available in the IDE?  By free I'm mean is it within the terms of the licence and are you comfortable with it being used in this way?<br>\n<br>\nS\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8639\" rel=\"nofollow ugc noopener\">GetPropsDemo.oxtstack</a></dt>\n\t\t\t<dd><em>Get the props' quickly</em></dd>\t\t\t<dd>(907 Bytes) Downloaded 71 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 18328,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-14T14:08:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "@OpenXTalkPaul is best to answer that one I think.<br>\nThe only thing I'd say is if we can use it, to copy it directly into your stack because we don't want to assume it'll stay there if we remake the IDE from the ground up.",
+   "id": 18341,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-14T20:50:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18328#p18328\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 14, 2025 2:08 pm</span></cite>\nAm I free to use this code, i.e. code that is copied from the IDE and if yes should I copy the complete handler into PBLite or rely on it always being available in the IDE?  By free I'm mean is it within the terms of the licence and are you comfortable with it being used in this way?<br>\n<br>\nS<br>\nGetPropsDemo.oxtstack\n</div></blockquote>\n\nYes it should be fine, so long as you release source script for any changes you make to it, in accordance to the inherited Community GPLv3 license.<br>\nI know some people don't like Widgets, but the Tree Widget is pretty great at displaying Arrays (like scriptObject properties arrays)",
+   "id": 18403,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-16T19:22:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks I thought that would be the case.<br>\n<br>\nI have refactored my code and managed to get the time to display all the IDE stacks and their contents down to 1.4 seconds (from 6.5 seconds). Next I plan to get another speed bump by following the example of the IDE by using a  backscript and using dispatch.  Comments in the IDE suggest that using the  \"target\" is fast.  For example at present making the call for the name property of every stack/card/control in the IDE adds 200ms to the processing time.  I'll be content if I can cut the time to under a second on my machine.<br>\n<br>\nThe treeview widget is a little restricted but it avoids the complexity of the dataview that the present Project Browser uses.  The worse restriction is that it does not recognise mouse clicks.  <br>\n<br>\nAlso my Lite version is a single stack rather than the fifteen or so stacks that the present one uses.  Fifteen!  Whatever were they thinking?<br>\n<br>\n<br>\nS",
+   "id": 18404,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-16T21:41:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18404#p18404\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 16, 2025 9:41 pm</span></cite>\nThe treeview widget is a little restricted but it avoids the complexity of the dataview that the present Project Browser uses.  The worse restriction is that it does not recognise mouse clicks.  \n</div></blockquote>\nI'm not sure that's right, I think that widget does have a message for handling mouse clicks but maybe  not the standard 'on mouseDown/up', have to check later but I thought I made that work before. <br>\n<br>\nIf not, it's not hard to add the messages to the widget (but were that the case, we should all agree to use that updated version so we'd all be orking with the same toolbox, that's the <em class=\"text-italics\">real</em> problem with updating widgets (there's ways to embed and load extension 'on the fly' but that's another story)<br>\n\n<blockquote class=\"uncited\"><div>\nAlso my Lite version is a single stack rather than the fifteen or so stacks that the present one uses.  Fifteen!  Whatever were they thinking?\n</div></blockquote>\n\nThey split all of those behavior scripts in the IDE out from previous version a binary stack(s) during a big refactoring of the IDE/Engine. Most likely they were thinking that would make them easier to track changes with version control (GitHub) since they're script-only (text files) stacks, and could maybe help avoid having redundant code in the IDE.<br>\n<br>\nThere's other functions in the IDE that might help your efforts:<br>\nideMainStacks()<br>\nideUserMainStacks()<br>\nrevIDEEditableStacks()<br>\nidePropertyNames(pObjectType)<br>\nrevIDEGetPropertiesOfObjects(pObjects)<br>\nrevIDEStackIsIDEStack(pLongID)<br>\nArrays tend to be faster to deal with, 'the properties' filters out some things you wouldn't want in your listings anyway (like functionally equivalent properties/synonyms)<br>\nSo something like:<br>\nput the properties of stack tStackLongID into tPropertiesArray<br>\n<br>\nAlso, maybe only read properties of the hierarchical level that the user has browsed to, or disclosed (like with disclosure triangle) so that the reading of properties happens incrementally in less noticeable smaller bursts?<br>\n<br>\nI'm just trying to think of anything that might help you work it.",
+   "id": 18407,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T03:38:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This script gets a list of stacks in memory in the IDE using the revIDE library handler IDEMainstacks(), and a count of the controls and a count of the cards in each stack, takes about 30 milliseconds on my laptop.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put the millisecs into tStart\n   repeat for each line tLine in IDEMainstacks()\n      get the properties of stack tLine\n      put it[\"name\"] &amp;&amp; \" Control count:\" &amp; the number of controls in stack tLine &amp;\\\n            \"  Card Count: \"&amp;&amp; the number of cards of stack tLine &amp; cr after tList\n   end repeat\n   answer \"TIME: \" &amp; the millisecs - tStart &amp; cr\n   put tList\n</code></pre></div>\n\nObviously that's not a complete enough listing of info that you'd need to build a new-ProjectBrowser, but then consider the fact that most of the IDE's stacks are script-only ( behavior scripts and libraries ).<br>\nYou can see from the returned list that stacks with a control count of 0 are those script-only stacks, so not much needs to be displayed with those. The engine creates in-memory a single card ID 1002 for all 'script only' stacks (BTW, that temporary 'card' can be used to hold temporary properties, which can come in handy). The inherited Project Browser shows this virtual card object when listing script-only stacks. So probably best to eliminate / handle those first, and then go though examine just the stacks that actually have cards and controls.<br>\n<br>\nso I added:<br>\nfilter lines of tList without \"*Control count: 0*\"<br>\nResult:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Resource Center  Control count: 11  Card Count:  80\nrevSplash  Control count: 5  Card Count:  1\nrevMacCursors  Control count: 1  Card Count:  28\nrevidelibrary  Control count: 2  Card Count:  1\nrevOnlineLibrary  Control count: 1  Card Count:  1\nrevCore  Control count: 6  Card Count:  1\nrevNewScriptEditor  Control count: 3  Card Count:  1\nrevTools  Control count: 188  Card Count:  5\nrevPreferencesGUI  Control count: 41  Card Count:  13\nrevGeneralIcons  Control count: 96  Card Count:  1\nrevIcons  Control count: 384  Card Count:  4\nrevGeneralPatterns  Control count: 34  Card Count:  1\nrevlib HyperCard Icons DRKLT  Control count: 225  Card Count:  1\nrevLibKrita Icons  Control count: 34  Card Count:  1\nrevMenuBar  Control count: 92  Card Count:  1\nrevIDEProjectBrowser  Control count: 1009  Card Count:  2\nrevDataGridLibrary  Control count: 54  Card Count:  1\nrevIDEExtensionManager  Control count: 346  Card Count:  3\nrevExtensionBuilder  Control count: 23  Card Count:  1\nrevMenuManager  Control count: 71  Card Count:  1\nrevRulersH  Control count: 6  Card Count:  1\nAsk Dialog  Control count: 7  Card Count:  1\nAnswer Dialog  Control count: 11  Card Count:  1\nrevDictionary  Control count: 4  Card Count:  1\nrevSearch  Control count: 55  Card Count:  1\nUntitled 1  Control count: 2  Card Count:  1\nrevSaving  Control count: 1  Card Count:  1\nrevRestore  Control count: 4  Card Count:  1\nrevPropertyInspector 1  Control count: 81  Card Count:  1\ncom.livecode.pi.string  Control count: 2  Card Count:  1\ncom.livecode.pi.text  Control count: 2  Card Count:  1\ncom.livecode.pi.enum  Control count: 2  Card Count:  1\ncom.livecode.pi.boolean  Control count: 2  Card Count:  1\ncom.livecode.pi.number  Control count: 4  Card Count:  1\ncom.livecode.pi.decorations  Control count: 3  Card Count:  1\ncom.livecode.pi.imageid  Control count: 3  Card Count:  1\nMessage Box  Control count: 15  Card Count:  9\n</code></pre></div>",
+   "id": 18409,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T06:44:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "One of my aims is to make PBLite self contained meaning that it does not depend on any handlers in the IDE.  However I have borrowed the handler that returns an array of properties.<br>\n<br>\nSide note : BBEdit has the capability to search multiple files and it remembers the last search configuration.  So it was simple to locate function ideMainStacks.  This was very useful as I can now see how to retrieve the IDE preference that controls if the IDE stacks are shown in lists.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Use the &lt;ideMainStacks&gt; function to retrieve a list of the names of the mainstacks\nin memory, taking into account the Show IDE Stacks preference.\n**/\nfunction ideMainStacks\n   local tShowIDEStacks\n   put revIDEGetPreference(\"cShowRevolutionStacks\") into tShowIDEStacks\n   \n   if tShowIDEStacks then\n      return the mainstacks\n   else\n      return ideUserMainStacks()\n   end if\nend ideMainStacks</code></pre></div>\n\nThe challenge is reading and mapping every single control on every stack and card and capturing them in an array so that they are  displayed in a useful way.  Behavior stacks are a bit of a pain as each of them may have behaviors set.  This adds extra time because multiple stacks need checking for additional behaviors.  Again I find myself shaking my head at the complexity that this \"design feature\" adds.  <br>\n<br>\nMy view is that behaviors are excellent when applied to groups of similar controls but I don't think that having a Russian Doll approach for stack scripts is a good idea from the point of view of maintenance and clarity.  However, I'm sure that others will argue the opposite.  Perhaps any updated script editor should have the option of automatically opening the behavior stack chain when the stack, card or control they are assigned to is edited.  Also a search could be made for all other users of the same behavior to give the programmer some idea of how many other parts of the project will be affected.<br>\n<br>\nS",
+   "id": 18411,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T08:14:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just to stick a spanner in the works . . .<br>\n<br>\nI \"grew up\" using the Application Browser. LC, in their usual non-consultative fashion suddenly removed it and replaced it with the Project Browser.<br>\n<br>\nOwing to a lot of pushing by Jacque Landman Gaye and myself, the Application Browser was returned.<br>\n<br>\nAt the moment the App Browser looks crappy in Dark Mode:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8665\" class=\"postimage\" alt=\"SS 2025-12-17 at 11.07.19.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-17 at 11.07.19.png (277.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd it could do with a larger font and better contrast generally:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8666\" class=\"postimage\" alt=\"SS 2025-12-17 at 11.08.38.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-17 at 11.08.38.png (213.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI am still not convinced the Project Browser is better than the Application Browser, and my opinion is an entirely subjective judgement<br>\nin this case, but I do feel the Application Browser should be retained, and \"tarted up\" a bit.",
+   "id": 18412,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T09:11:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "#Richmond<br>\n<br>\nSo what is it you like about the App Browser and dislike about the Project Browser?<br>\n<br>\nAs you say, the App Browser UI is not user editable so you are stuck with how it looks which to my old eyes is rather small and low contrast.  More importantly there is no indication of where the code is or that a container has a behavior script.  No surprise because it predates behaviors.<br>\n<br>\n<br>\n<br>\nLets compare and contrast the UI when reviewing the stack Message Box :\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8667\" class=\"postimage\" alt=\"App Browser\"></dt>\n\t\t\t<dd><em>App Browser</em></dd>\t\t\t<dd>Screenshot 2025-12-17 at 09.22.31.png (46.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nVery basic information and I don't really care about some of it e.g. layer, selectable, visible<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8668\" class=\"postimage\" alt=\"Project Browser\"></dt>\n\t\t\t<dd><em>Project Browser</em></dd>\t\t\t<dd>Screenshot 2025-12-17 at 09.22.08.png (61.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe line counts are listed as are the behavior scripts/stacks with no need to open the script editor.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8669\" class=\"postimage\" alt=\"Project Browser Lite\"></dt>\n\t\t\t<dd><em>Project Browser Lite</em></dd>\t\t\t<dd>Screenshot 2025-12-17 at 09.26.14.png (45.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIts very very beta, but this is what I have come up with.<br>\n<br>\nI picked on the Project Browser because I had been looking at how the row colours were set so I had a little knowledge of how it was put together.  I now know that I was no where near little knowledge when I started.  Complex beast does not come close.  There was a discussion of how it would be great to rewrite the complete IDE and if I understood correctly split off the tools so that they could run as plugins or widgets.  I also knew that it would be a good way of coming to grips with the IDE and learn techniques to aid editing it.<br>\n<br>\nWhen I \"complete\" Project Browser Lite I will be looking for beta testers so please standby <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\"><br>\n<br>\nS",
+   "id": 18413,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T09:45:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>No surprise because it predates behaviors.</div></blockquote>\n\nThe only behavior/behaviour any where near me is generally to do with my bad behaviour when someone mentions 'behaviors'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n\n<blockquote class=\"uncited\"><div>Very basic information and I don't really care about some of it e.g. layer, selectable, visible</div></blockquote>\n\nJust so.<br>\n<br>\nBUT, I work on what we could cheerfully term \"a lower level\" of programming than you do as a member of \"the rest of us\" rather than dedicated programmers, and the \"very basic information\" generally serves my purposes.<br>\n<br>\nAND, as I indicated above:<br>\n\n<blockquote class=\"uncited\"><div>my opinion is an entirely subjective judgement</div></blockquote>\n\n<blockquote class=\"uncited\"><div>stuck with how it looks which to my old eyes is rather small and low contrast.</div></blockquote>\n\nWELL, even if nowhere else, we certainly agree there.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 18415,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T10:08:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>I work on what we could cheerfully term \"a lower level\" of programming than you do</div></blockquote>\nI think that you have a misguided view of my skills and knowledge.  Yes I use to earn a crust testing other people's software projects but my programming skills, what there are, are entirely self taught - \"I read it in a book!\"  well forum.<br>\n\n<blockquote class=\"uncited\"><div>WELL, even if nowhere else, we certainly agree there. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"></div></blockquote>  I think we agree on quite a few things especially when it comes to a company in Edinburgh!<br>\n<br>\nComing back closer to topic : Axwald writes:\n<blockquote class=\"uncited\"><div>Final unavoidable rant:<br>\nSniffing after those handlers I delved deeply into \"revidelibrary.8.livecodescript\" from LC 9.6.3 and was horrified. This is exactly the kind of code I wanted to avoid, thus chose LiveCode back then!<br>\n<br>\nFor educational purposes I attached the tiny LC 6.7.10 Win equivalent (39KB -&gt; 418KB ...). Just throw it at your editor &amp; be baffled what, back in the day, LC Ltd. was able to produce. And don't forget, the 6* IDE isn't lacking much compared to the later bloatware. It even already has a project browser! *hint*</div></blockquote>\n\nAxwald is not wrong; the IDE is a Gordian Knot of code which I guess is why Livecode Create Exists well is in development.  It also means that if OXTLite is to move forward then the IDE has to be taken in hand because at some point in the future it will have to be modified to a greater extent than it already has.  For example changing the aforementioned row backgrounds should not have been so difficult.  I mean is it unreasonable to expect the colour variable PbRowColor and PBAlternateRowColor to actually control the row colours?  Err yes it was.<br>\n<br>\nI believe that the IDE needs to be greatly simplified with all the \"nice to haves\" removed and reincarnated as self contained tools that can be loaded through either the plug-ins or widgets APIs.<br>\n<br>\nLastly:\n<blockquote class=\"uncited\"><div>The only behavior/behaviour any where near me is generally to do with my bad behaviour when someone mentions 'behaviors'. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"></div></blockquote>\nThey have their uses.<br>\n<br>\nS",
+   "id": 18417,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T10:46:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Updated screen shot of PBLite:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8670\" class=\"postimage\" alt=\"PBLite\"></dt>\n\t\t\t<dd><em>PBLite</em></dd>\t\t\t<dd>Screenshot 2025-12-17 at 10.47.49.png (54.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe difference is the container names are being displayed.<br>\n<br>\nS",
+   "id": 18418,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T10:51:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Ok the thread title includes \"what do you need?\"  which includes \"want\".<br>\n<br>\nI have a design question:<br>\n<br>\nShould PBLite read and act on the IDE property \"cShowRevolutionStacks\" which is changed in the View menu of the IDE (show IDE stacks in lists)?<br>\n<br>\nIt is simple enough to implement but it means that PBLite is further coupled to the IDE which may change in the future.  Also there was also a discussion on the other forum where it was pointed out the the property setting being buried on a menu confused new users and that it would be better if it was available from the Project Browser.  <br>\n<br>\nI prefer the option of having the switch in PBLite i.e. keep PBLite as decoupled from the IDE as possible and display a check box to allow the user to add or delete IDE stacks from view.  Does anyone have strong views on this?<br>\n<br>\nS",
+   "id": 18419,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T11:16:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18417#p18417\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 10:46 am</span></cite>\nI believe that the IDE needs to be greatly simplified with all the \"nice to haves\" removed and reincarnated as self contained tools...\n</div></blockquote>\nYou've absolutely got my vote on this.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18419#p18419\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 11:16 am</span></cite>\nI prefer the option of having the switch in PBLite i.e. keep PBLite as decoupled from the IDE as possible and display a check box to allow the user to add or delete IDE stacks from view.  Does anyone have strong views on this?\n</div></blockquote>\n\nYes, I think there should be a checkbox on the stack itself, as if I had my way, I'd like to prune everything (and I mean everything) down and start afresh. I know that's a huge rewrite, but it's what it needs. You've hit the nail on the head in my opinion.",
+   "id": 18420,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T11:24:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Well thats two of us who agree.<br>\n<br>\nS",
+   "id": 18422,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T12:42:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18404#p18404\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 16, 2025 9:41 pm</span></cite>\nThe treeview widget is a little restricted but it avoids the complexity of the dataview that the present Project Browser uses.  The worse restriction is that it does not recognise mouse clicks.  \n</div></blockquote>\nJust wanted to back-track a little here.<br>\nI'm not saying you should use this widget for any particular project (i mostly use it to inspect arrays while debugging), and you are correct in that the Tree Widget doesn't respond to on moseDown/mouseUp/mouse... but for future reference the tree widget does send messages 'hiliteChanged' and 'actionDoubleClick', which gets the selected element's path in the arrayData as its parameter:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Sent when a leaf node of the tree view is double-clicked\n-- pPathToNode is a comma-delimited list of keys in the underlying array\non actionDoubleClick pPathToNode\n   put pPathToNode\nend actionDoubleClick\n\n-- Sent when the inspect icon is clicked in read only mode\n-- pPathToNode is a comma-delimited list of keys in the underlying array\non actionInspect pPathToNode\nend actionInspect\n\n-- Sent when an element is hilited\n-- Use the hilitedElement property to get a comma-delimited list of\n-- keys in the underlying array\non hiliteChanged\n   local tElement\n   put the hilitedElement of the target into tElement\nend hiliteChanged\n</code></pre></div>\n\nI don't know why the Tree widgets author didn't include standard mouse messages, to me it seems like all controls and widgets should send basic mouse messages.<br>\n<br>\nAlso like BBEdit, Pulsar (formerly Atom) lets you batch search text within directories and sub directories and it indeed extremely handy for working on the IDE (due to most of the IDE being script-only libraries (and behaviors scripts).<br>\n<br>\nI agree on behavior scripts, they can be useful for a group of controls that would otherwise include a bunch of redundant code, but it's a little ridiculous and confusing when a stack has 3 or 4 behavior scripts attached to it, and those behviors scripts could attach additional behaviors too (the 'Russian doll' effect).",
+   "id": 18437,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T17:28:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18417#p18417\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 10:46 am</span></cite>\n<blockquote class=\"uncited\"><div>I work on what we could cheerfully term \"a lower level\" of programming than you do</div></blockquote>\nI think that you have a misguided view of my skills and knowledge.  Yes I use to earn a crust testing other people's software projects but my programming skills, what there are, are entirely self taught - \"I read it in a book!\"  well forum.\n</div></blockquote>\n\nI think @Richmond keeps using the term 'lower level programming' when he means 'higher level programming' (with a lower skill level requirements). The term might seem a bit opposite of the way it should be, but here's what my plastic pal that's fun to be with has this to say about the meaning of  'higher level' in programming context:<br>\n\n<blockquote class=\"uncited\"><div>\nA high-level programming language is a language with a strong abstraction from the details of the computer's hardware, designed to be easily readable, writable, and understandable by humans. They use syntax and commands that are closer to natural language and mathematical notation, allowing developers to focus on problem-solving rather than managing low-level tasks like memory allocation and CPU instructions.</div></blockquote>",
+   "id": 18440,
+   "notices": [],
+   "subject": "Re: Project Browser Lite - what do you need?",
+   "time": "2025-12-17T18:05:13+00:00"
+  }
+ ],
+ "title": "Project Browser Lite - what do you need?"
+}

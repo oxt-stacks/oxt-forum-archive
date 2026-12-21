@@ -1,0 +1,207 @@
+{
+ "forum": 27,
+ "id": 1899,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I can't open this stack (and various others) in the mac-ARM64 build (on Sequoia). <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9577\" rel=\"nofollow ugc noopener\">Filter.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(477.04 KiB) Downloaded 53 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9578\" class=\"postimage\" alt=\"teststack.png\"></dt>\n\t\t\t\t\t\t<dd>teststack.png (269.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBUT, if I replace the mac-ARM64 build in the same .app bundle folder with the Intel one (last built in Dec), the problem stacks open up fine. I'm now questioning whether or not some of these Extensions that I <em class=\"text-italics\">thought</em> were broken due to Apple API changes, if it wasn't actually problem caused by something being a bit off in the ARM build.<br>\nIt's not every stack (or Extension). It's mostly been the Sample Stacks included with various library Extensions packages. Which had me thinking there may be Entitlements issues, until I just-now tried swapping the Intel binary back into the IDE and they open fine.",
+   "id": 20500,
+   "notices": [],
+   "subject": "[BUG][FIXED] potentially serious bug in ARM64",
+   "time": "2026-03-06T14:37:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'd happily keep using the Intel Build for as long as that is viable (until Rossetta 2 goes away), it works fine in DPE, but that does have some other issues that I'd have to work around (some problems are related to not having the Intel builds of externals like revXML in there at the moment, need to swap the Intel builds back in),<br>\nFor example the 'darkmode' is off when the IDE first loads, but if I toggle Dark/Light/Dark again from the system control panel then it renders the tool bar fully dark.<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9579\" class=\"postimage\" alt=\"Untitled.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled.png (298.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20501,
+   "notices": [],
+   "subject": "Re: [BUG] postentially serious bug in ARM64",
+   "time": "2026-03-06T14:57:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Wow! That's a nasty bug:<br>\nThis caused OXT Lite (ARM) to use 45GB of virtual memory before locking up.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9580\" class=\"postimage\" alt=\"Screenshot 2026-03-06 at 16.54.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-06 at 16.54.14.png (92.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI found the issue. It's with a hiTheme element I left in!<br>\n(This is why it all needs moving over to NSTheme for ARM macs).<br>\n<br>\nin: <em class=\"text-italics\">case THEME_DRAW_TYPE_SLIDER:</em><br>\ndebug trace from xCode debugger shows the fault in osxtheme.mm<br>\n<br>\nI'll look into that one now!",
+   "id": 20504,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T17:16:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "How are those scrollbars drawn in your stack, as opposed to scrollbars that I create in a new stack I wonder?<br>\n(oh, ignore me - I see they are a group with a backgroundColour set)<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9581\" class=\"postimage\" alt=\"Screenshot 2026-03-06 at 17.22.41.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-06 at 17.22.41.png (208.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(That's not supposed to have an accusing tone: sorry if it came across that way).<br>\nWhat I meant is, when I add a new stack (as per the above pic) and create a scrollbar - it works.<br>\n<br>\nAnyway, I commented this in the engine, to stop the ARM engine using hiTheme for scrollbars:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// \tHIThemeDrawTrackTickMarks(&amp;t_info, p_info . slider . count, t_context, kHIThemeOrientationNormal);</code></pre></div>\n\n<a href=\"https://mega.nz/file/sHMiEB7Y#hhC5TmWdAITd9l4ZHfJ66x-dfJLSLgBv9sOLG50Rdig\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please can you test to see if I've hit the nail on the head</a>?<br>\nI think I have, since I can now open your stack without using 45GB of virtual memory in an infinite loop!<br>\n<br>\nThis does mean that there will be no little marks on scrollbars until I fix it properly.",
+   "id": 20505,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T17:28:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks! will test for a bit...<br>\n<br>\nScrollbars/sliders are easily replaceable. In fact HyperCard never had a built-in slider control, but you could build one fairly easily with some scripting. <br>\n<br>\nI've got a Slider replacement in mind  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> : <a href=\"https://github.com/OpenXTalk-org/OpenXTalk-OXTSliderWidget\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... iderWidget</a><br>\nThat widget needs some more work, but unlike the community slider that was loosely based on, this one does vertical or horizontal orientation.",
+   "id": 20506,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T17:51:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It's perfect (maybe  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), Thanks so much! <br>\nYou are <em class=\"text-italics\">THE</em> greatest 'customer support' any xTalk has ever had! <br>\n<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_mrgreen.gif\" width=\"15\" height=\"17\" alt=\":mrgreen:\" title=\"Mr. Green\"> <br>\nSo that was it, the problem only effected stacks with Slider-styled scrollbar classic controls (which I use a lot with extensions demos)!<br>\n<br>\nIf you still wanted to try to fix the classic control slider so that it's non-HiTheme themed / darkMode friendly, the main problem is the black lines the notch slides across, and the black text of it's label, so maybe just those parts can be changed? Make the lable/line 50% grey by default? <br>\n<br>\nEven if so, doing that still wouldn't yield a 'Native' Mac slider (NSSlider) appearance (unless you're running a <em class=\"text-italics\">really</em> old macOS version with Carbon), but it would at least be easier to see against a dark themed window surface (same goes for various dark themes on Linux).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9582\" class=\"postimage\" alt=\"Screenshot 2026-03-06 at 1.24.55 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-06 at 1.24.55 PM.png (726.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20508,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T18:28:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Slightly OT, but . . .<br>\n<br>\nIs it likely that soon we will be able to build ARM Mac standalones on other platforms?",
+   "id": 20509,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T18:37:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also slightly off topic...<br>\nWhile testing this new build out with various Extension demo stacks vs. copy of the IDE with latest macIntel binary, I noticed that the PDF Widget does actually work on Sequoia, I tested it with a remote URL PDF and it worked, <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9591\" class=\"postimage\" alt=\"Screenshot 2026-03-06 at 1.51.23 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-06 at 1.51.23 PM.png (785.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever on the mac-ARM64 build, the Engine crashes as soon as it tries to make a PDFView (a subclass of NSView). <br>\n<br>\nI have a feeling that short of problem is with variable-type with some foreign code handlers, like the bit widths of certain types have changed (probably due to AppleSilicon being a different type of CPU), so those problems aren't going to be fixed by rebuilding the engine, need to change type declarations in the xBuilder source to fix that. I've fixed a several problems already simply by doing things like changing 'as CUlong' to 'as CULongLong' to give the variable more bit-width (hopefully that doesn't then break on Intel, if so then it would need to check the CPU and branch the code accordingly).",
+   "id": 20512,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:08:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20509#p20509\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 6:37 pm</span></cite>\nIs it likely that soon we will be able to build ARM Mac standalones on other platforms?\n</div></blockquote>\nTo build ARM standalones, you'd need be running the ARM version of the engine.",
+   "id": 20514,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:11:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>To build ARM standalones, you'd need be running the ARM version of the engine.</div></blockquote>\n\nOh, well, that's me out at the end of the road with the (virtual) begging bowl.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\">",
+   "id": 20515,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:13:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well not necessarily, I mean - you can run the latest build of OXT Lite on the latest incarnation of the Linux Kernel (and updated distros).<br>\nBut MacOS is firmly going ARM-only some time soon. So that applies to everyone really, unless we get to version 11x of OXT lite and Apple decide to pull Rosetta 2 support. Which then means everyone on intel-only would be stuck on that last build of OXT Lite. Having said that, I am trying to keep two builds of the OXT Lite engine going. (I intend to carry on compiling for intel and ARM builds just as I'm doing now), so if something needs fixing on the intel side, it can still happen.<br>\nSo don't pick up your begging bowl just yet!",
+   "id": 20516,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:16:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I probably will be picking up my begging bowl as I want my 'software for digitising dead languages that nobody is really interested in' to run on ARM Macs.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20518,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:20:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20518#p20518\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 7:20 pm</span></cite>\nI probably will be picking up my begging bowl as I want my 'software for digitising dead languages that nobody is really interested in' to run on ARM Macs.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\nNobody is interested in my software either, yet I'm waiting for ARM support too.",
+   "id": 20520,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:21:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Nobody is interested in my software either, yet I'm waiting for ARM support too.</div></blockquote>\n\nNot sure what to reply to that one, beyond asking if anyone using OXT is actually producing anything beyond obscure, niche stuff . . .",
+   "id": 20521,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:24:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "My software page on my site is all obscure little utilities. But that's perhaps the point - I probably wouldn't have made most of it if it hadn't been for LCC/OXT Lite. (well, perhaps not all of it - I mean the screensaver is native C++) but you get the gist of it. If nobody ever uses it, I don't really care - however if they <strong class=\"text-strong\"><em class=\"text-italics\">do</em></strong> use it, and find it useful, then that's all good too.<br>\n<br>\nI'm really doing it for my own amusement. I suppose that's the basis behind OXT Lite and Webtalk really.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 20522,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:29:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20522#p20522\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 7:29 pm</span></cite>I'm really doing it for my own amusement.</div></blockquote>\n\nSame here. All my stuff is donation ware so I don't expect to make a dime from it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20528,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T19:54:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "<blockquote class=\"uncited\"><div>I probably will be picking up my begging bowl as I want my 'software for digitising dead languages that nobody is really interested in' to run on ARM Macs.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"></div></blockquote>\n\nOn the Apple refurb section of the Canadian store, there are no Mac minis or Mac Studios on offer. They have all been snapped up to run AI Claw agents I guess? That would have been the typical low threshold way of getting some reasonably current hardware that is off the bleeding edge. Perhaps there will be more announcements coming soon that will change the hardware equation again.<br>\n<br>\nGood Luck with that...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nBut the real solution is to use WebTalk and help Tom debug and add new functions as quickly as possible. WT doesn't care what OS or hardware your users are running. It works anywhere, and with some web assembly or other magic, it can even work on the desktop without an internet connection. If you are really interested in getting out from under the platform/OS/hardware changes that mess with your vision, then you should head to the browser because every user on every platform has one of those!<br>\nJust my two cents (even though we no longer have pennies in Canada!)",
+   "id": 20531,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T21:26:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20522#p20522\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 7:29 pm</span></cite>\nMy software page on my site is all obscure little utilities. But that's perhaps the point - I probably wouldn't have made most of it if it hadn't been for LCC/OXT\n</div></blockquote>\nThat <em class=\"text-italics\">IS</em> the point! That was the point in 1987 based on multiple interviews with Bill Atkinson, and it's the point now as far as I'm concerned. If a young child or grandparent could look at a few examples and then make a functional stack that does something useful (even if the 'use-case' is 'make someone smile'), <em class=\"text-italics\">AND</em> figure it all out without reading any manual at all, then that truely is <em class=\"text-italics\">THE</em> greatest application ever created (per Steve Wozniak).<br>\n<br>\nI've always found it very interesting that there's so many different things and different ways of doing things that a wide range of people used it for. I mean I'm not tryna learn to type in any dead languages, but I do absolutely love it that Richmond's work exists if I did want to do that!<br>\n<br>\nThe best stuff I've made with xTalk over the years has always had a target audience of one: ME! If anyone wants to play 'virtual MIDI bass guitar' on an computer keyboard (in real-time or step-sequencing) or translate notes from a bass riffs into Piano key positions visually, draw some drum beats or otherwise 'bring the noise' they are certainly welcome to use my stacks <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> !",
+   "id": 20535,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T22:09:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": null,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=65\" rel=\"nofollow ugc noopener\">Kdjanz</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20531#p20531\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 9:26 pm</span></cite>\nIf you are really interested in getting out from under the platform/OS/hardware changes that mess with your vision, then you should head to the browser because every user on every platform has one of those!<br>\nJust my two cents (even though we no longer have pennies in Canada!)\n</div></blockquote>\n\nI totally agree, and that's exactly why I was so interested in the Emscripten builds of the Community Engine, which still needs to be recompiled as .wasm module, currently that was built with the older ASM.JS format (which is larger and slower than WebASM recompile would be). <br>\n<br>\nThat is, until Tom started building WebTalk, which is a bit different, but it is already smaller, faster AND more capable! So as far as web-engine based xTalk goes I'm more interested in WebTalk now. <br>\n<br>\nThat said, any web-app that's been transplanted onto the desktop via a web-app-wrapper such as Electron probably won't able to do some of the Desktop OS native things that the OXT community engine can do, at last not as yet. I haven't been keeping close track, but I think WebTalk is not as easily extensible, for far.<br>\n<br>\nOn the other hand, the fact that WebTalk can run shell command processes opens up a whole LOT of possibilities. Also being an Electron JS based app opens up world of JS/Node.js libraries (including ones that do 'OS native' things). On the desktop web apps are really only limited by the capabilities of the app wrapper being used to run them as desktop apps (Electron, Tauri, WebGap, QT based, etc.)",
+   "id": 20536,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T23:14:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=65\" rel=\"nofollow ugc noopener\">Kdjanz</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20531#p20531\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 9:26 pm</span></cite>\nPerhaps there will be more announcements coming soon that will change the hardware equation again.<br>\nGood Luck with that...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\nHave you seen the <a href=\"https://www.apple.com/macbook-neo/specs/\" class=\"postlink\" rel=\"nofollow ugc noopener\">MacBook Neo</a>? Arm chip (A18) - but still ALSO supports rosetta 2. Not a terrible price either.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=65\" rel=\"nofollow ugc noopener\">Kdjanz</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20531#p20531\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 06, 2026 9:26 pm</span></cite>\nBut the real solution is to use WebTalk and help Tom debug and add new functions as quickly as possible. WT doesn't care what OS or hardware your users are running. It works anywhere, and with some web assembly or other magic, it can even work on the desktop without an internet connection. If you are really interested in getting out from under the platform/OS/hardware changes that mess with your vision, then you should head to the browser because every user on every platform has one of those!<br>\nJust my two cents (even though we no longer have pennies in Canada!)\n</div></blockquote>\nI've said for the last couple of years that the browser (or a browser wrapper) can take the place of a traditional 'app' - and some things people run are already browser webapps without them realising it. I was totally against the idea originally, but browsers have come a long way, and perhaps I had an old-skool outlook on things (old habits die hard).<br>\nThere are various ways to run shell-commands and even livecode server scripts now (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20524#p20524\" class=\"postlink\" rel=\"nofollow ugc noopener\">thanks Neville</a>), so it's coming along.",
+   "id": 20537,
+   "notices": [],
+   "subject": "Re: [BUG] potentially serious bug in ARM64",
+   "time": "2026-03-06T23:27:11+00:00"
+  }
+ ],
+ "title": "[BUG][FIXED] potentially serious bug in ARM64"
+}

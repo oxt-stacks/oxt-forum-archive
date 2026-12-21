@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 2228,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Surely this has come up before ...<br>\n<br>\ncreate a field \"New field 1\", put any text into it, then try\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"New field 1\" into tField\nput tField\n</code></pre></div>\n--&gt; Error, cannot get field \"tField\"<br>\n<br>\nThere is a workaround\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"New field 1\" into tField\nput the content of tField\n</code></pre></div>",
+   "id": 25591,
+   "notices": [],
+   "subject": "field <variableName> bug",
+   "time": "2026-10-29T06:01:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Aargh  I messed that up - and I looked at the preview before I submitted too - <br>\n<br>\nthe code the doesn't work (but should) is<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"New field 1\" into tField\nput field tField\n</code></pre></div>\n\nthe work-araound is\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"New field 1\" into tField\nput the content of field tField\n</code></pre></div>",
+   "id": 25592,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-29T06:07:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I did add this a while ago.<br>\nYou can use \"content\" or the standard HyperTalk syntax:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the text of field tField</code></pre></div>\n(I made content a synonym of text for fields)",
+   "id": 25595,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-29T08:33:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "but the point is\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put fld tField\n</code></pre></div>\n\ndoes not work if tField is a variable rather than the explicit name of the field!<br>\n<br>\nI only mentioned the work-around in case anyone needed it until you fix the bug",
+   "id": 25606,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-29T11:33:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's a 2 line fix, bear with me:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11930\" class=\"postimage\" alt=\"2026-10-29-11-47-52.png\"></dt>\n\t\t\t\t\t\t<dd>2026-10-29-11-47-52.png (12.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: done. I've updated the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> and the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">live demo</a>.",
+   "id": 25611,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-29T11:49:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thx. Amazing this one wasn't noticed before!",
+   "id": 25656,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-29T21:07:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25656#p25656\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 29, 2026 9:07 pm</span></cite>\nThx. Amazing this one wasn't noticed before!\n</div></blockquote>\n\nThere may be more little things hiding that I've just not implemented yet.<br>\nI do expect this though, as building an interpreter is not a trivial task. Was thinking about xTalk history in the early hours of this morning. It's hard to know entirely, if RunRev started afresh with their own interpreter, or if they used HyperCard as a base?<br>\n<br>\nIf they used HyperCard as a base, then you could conclude that nobody had tried to implement an interpreter from scratch. **<br>\n<br>\nIf RunRev did their own thing, observed what HyperCard did, made their own product from it (which I suspect) -- then you could say that everything in the LiveCode engine up until the present inherited engine, (and Claude-ified engines), are ultimately based on RunRev's efforts (which we should be equally grateful for).<br>\n<br>\nSo, it's not surprising I miss the obvious, since I'm not having 30+ years of interpreter foundation to nick the code from.<br>\n<br>\n** important proviso here, as I don't want to do anyone a dis-service.<br>\nStackSmith, OpenXION -- (and others I probably have forgotten to mention): they were all in the same boat. They had to start from the ground up as well. Did SuperCard? Who knows. I'm assuming they did use the inspired-by/clean(ish)-room approach?<br>\n<br>\nI suppose the point is that it's not easy, and I'm still learning of course. (never stop learning).<br>\n<br>\nI wish that whoever is in charge of SuperCard now, would register here, and give us their blessing to take it forwards. That would provide more competition to corporate paid-for versions with support plans attached, more xTalk IDEs to choose from, more engine options and more ideas floating around. I think it would only be a good thing.<br>\n<br>\nWhy am I an advocate for these IDEs? Quite simple really. There's a duopoly at the moment: xCode and Visual Studio. They were really the only IDEs considered by many. Now that OXT-B can be wired with an AI assistant, it brings more to the table in that it truly enables anyone to pick it up and use it. If anything comes out of all of this, I'd want to see an xTak IDE thought of as a way to build apps, the way 'serious coders' gravitate towards xCode and Visual Studio as a knee-jerk reaction. (although with vibe-coding, that's beginning to fade away it would seem).",
+   "id": 25692,
+   "notices": [],
+   "subject": "Re: field <variableName> bug",
+   "time": "2026-10-30T11:08:25+00:00"
+  }
+ ],
+ "title": "field <variableName> bug"
+}

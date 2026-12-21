@@ -1,0 +1,77 @@
+{
+ "forum": 6,
+ "id": 2362,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think it would be good to maybe have a sub-forum or maybe this stuff goes into a Wiki, where we can collect information for people who are creating a xTalk new engine/ interpreter, to have one place to collect important technical info about various things like various stack file formats that have been used...and syntax.<br>\n<br>\nAs you may or may not be aware, I've started creating a new liberally licensed xTalk environment from scratch , called libreXTalk (try early demo online here: <a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a>). So I wanted to try to collect all the common xTalk syntax, that is common to multiple xTalks past and present, as a sort of base set of syntax to reference, and include other info like where the syntax originated (most came from HyperTalk).<br>\nSo I had Claude make me up a list of xTalk syntax as tab-sep values (easy to view on github web), based on info from Wikipedia, HyperCard.org and a few other places:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12381\" rel=\"nofollow ugc noopener\">xTalk Syntax.zip</a></dt>\n\t\t\t\t\t\t<dd>(19.14 KiB) Downloaded 6 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 27151,
+   "notices": [],
+   "subject": "For xTalk Implimentors...",
+   "time": "2026-12-01T01:17:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27151#p27151\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 01, 2026 1:17 am</span></cite>\nlike various stack file formats that have been used...\n</div></blockquote>\n\nOh <em class=\"mention\">@SethMorrow</em> thanks for that doc about LC/MC/RR file formats, but it had a bunch of gaps to it (LC 8.1+ stacks), so Claude had me run a script that created a ton of sample stack files and then it examined them to fill in the gaps, it also scanned a ton of my own stacks on my laptop as tests (a little disconcerting)... that was all part of the goal of adding an importer to it (work in progress). If you want I could have Claude make a new info file with the gaps filled in.",
+   "id": 27152,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-01T01:23:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite>OpenXTalkPaul wrote:</cite>If you want I could have Claude make a new info file with the gaps filled in.</div></blockquote>\n\nThanks Paul, but there's no need. To be clear: the spec wasn't missing a format. We checked it record by record against the engine's own save and load code, and everything it describes is correct. LC 8.1+ stacks aren't a new or undocumented format. 8.1 is still the newest one any engine writes, and every 9.x property was already in there.<br>\n<br>\nWhat it actually left out was reference detail:\n<ul>\n<li>The bit numbers for each object's flags, and the values for graphic styles, menu modes and window decorations. That's what your sample stacks were rediscovering.</li>\n<li>Two stack flags listed wrong: on a stack, bit 5 is \"has link colors\" and bit 27 is formatForPrinting.</li>\n<li>When a saved scrollbar belongs to the field or group before it.</li>\n<li>Controls in a scrolled group are saved at their unscrolled positions.</li>\n<li>A few small items, like the old compact field text and the ideOverride property.</li>\n</ul>\n\nAll of that is going into the spec now, taken straight from the engine source and checked against stacks saved by the released engine. It's yours to use when it's done, so there's no need to reverse-engineer anything.<br>\n<br>\nHonestly, though, I find it a bit frustrating. For years the legacy engine sat on life support and now that it's finally moving forward, everyone seems to be running off to build their own separate thing instead of pulling in the same direction. That splits an already small community. Everyone is free to do whatever they want, but starting from scratch isn't going to win over any new users, which this community desperately needs.<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12382\" rel=\"nofollow ugc noopener\">The OXT stack file format.zip</a></dt>\n\t\t\t\t\t\t<dd>(18.62 KiB) Downloaded 8 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 27154,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-01T02:25:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27154#p27154\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 01, 2026 2:25 am</span></cite>\nAll of that is going into the spec now, taken straight from the engine source and checked against stacks saved by the released engine. It's yours to use when it's done, so there's no need to reverse-engineer anything.</div></blockquote>\nActually, that's why I can't use it, not directly anyway. I don't want that source code to contaminate this code in anyway.<br>\n\n<blockquote class=\"uncited\"><div>\nHonestly, though, I find it a bit frustrating. For years the legacy engine sat on life support and now that it's finally moving forward, everyone seems to be running off to build their own separate thing instead of pulling in the same direction. That splits an already small community. Everyone is free to do whatever they want, but starting from scratch isn't going to win over any new users, which this community desperately needs.The OXT stack file format.zip\n</div></blockquote>\nHah, you're preaching to the choir here! I've seen a few IDE fixes get done 3 different times in 3 different ways, and the IDE get forked 5 different times since we started this, but honestly we're lucky to have had people like Tom willing to devote a lot of time to keeping this thing going before the Claude / AI infusion. <br>\n<br>\nBut I'm 100% on board with OXT-Beyond as far as GPLv3 copy-left xTalk, libreXT isn't a fork or that, it's MIT licensed.<br>\n<br>\nI intend to make LibreXTalk as fully-compatible with Community engine as possible (<a href=\"https://openxtalk-org.github.io/LibreXTalk/dictionary.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXT ... onary.html</a>), and eventually even with xBuilder language, but <em class=\"text-italics\">without</em> using any of the source from that so as to NOT inherit that license and be truly FOSS, MIT/BSD. <br>\n<br>\nThat's not to say there won't be differences and new features to it. I mean a build of its engine for PPC Wii/WiiU libGX is on my road map!<br>\n<br>\nBuilding an brand new engine is the only way to have a more liberal license. The GPLv3 attached I think is a non-starter for a lot of devs, and if they're confusing it with LC Ltds schemes they'd <em class=\"text-italics\">run</em> away!",
+   "id": 27158,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-01T04:00:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Pros For LibreXTalk:<br>\n<br>\nMIT/BSD license, it's free, as in fix up your own damn printer firmware when the manufacturer won't.<br>\n<br>\nTake the xt-core and put it on a tiny project board and sell it like that, I won't care. <br>\n<br>\nYou want to lock your stacks with encryption, go for it, no one will stop you (although as Tom mentions there's a reason that part needs to be close-source, I wonder if that couldn't be a modular add-on thing, in it's own process?) <br>\n<br>\nIt could be <em class=\"text-italics\">THE</em> chain-breaker, possibly even supporting LCB so all of the work done in that arena will be portable. LibreXT that's super-compatible, inter-operable would break the bond between our scripts and extension code away from any ties to LC CE's GPLv3 license. I mean I've sugguested this nearly from the beginning here, that we should be working on an alternatives to LC CE that are more liberally licensed, like StackSmith (which seems to be zLib permissive license) at least as a side-project in parallel to maintaining The Community Engine, for this very goal. <br>\n<br>\nLike here: \"I am currently binging Apple's Asimov's Foundation series (not bad), <strong class=\"text-strong\">and I would love for there to be an open-source xTalk Second (and third, fourth, etc.) Foundation</strong>. Perhaps Decker could be that?\" <a href=\"https://openxtalk.org/forum/viewtopic.php?p=3386#p3386\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=3386#p3386</a> and here: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9873#p9873\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=9873#p9873</a> Part of the reason for cataloging other open source xTalk implementations was to see what other foundations we might be able to build up from.<br>\n<br>\nThis is a chance to have our <em class=\"text-italics\">OWN community</em> project, that's ours how we want it to be. Of course we want it to be extremely compatible (and with Claude's help it will be), but we don't have to do <em class=\"text-italics\">everything</em> the same way. <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27157#p27157\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27157#p27157</a><br>\nThere's things Hypercard did differently, like menu messages, that I intend to support. <br>\nThere's things we could do better, from the start.<br>\n<br>\nLibreXT is ground-up, which means for example we don't have to try to change the Browser Widget to use the system's web view instead of CEF.framework, LibreXT's browser-part is built to use it from the start! <br>\n<br>\nNow we have inhuman-amazing help using natural language ( Anthropic is referring to their new IDE-like thing they just released as natural language app building ) from Claude and other AIs so we can move things along at ludicris-speed now. There's never been an easier path, or a better time for this to happen.",
+   "id": 27159,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-01T05:00:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27159#p27159\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 01, 2026 5:00 am</span></cite>\nI am currently binging Apple's Asimov's Foundation series \n</div></blockquote>\n\nI may not be a big Apple fan but I have to admit, they get it right most of the time with their sci-fi. Severance and Silo are also great. I am very exited for their Neuromancer show coming sometime soon I think.",
+   "id": 27199,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-02T00:08:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27199#p27199\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 12:08 am</span></cite>\n Silo are also great. I am very exited for their Neuromancer show coming sometime soon I think.\n</div></blockquote>\nI agree AppleTV does do good SciFi content, in fact that's my only reason for subscribing.<br>\n<br>\nI couldn't get into Severance, paced too slow at the beginning. Interesting concept though. I just feel it could've been one episode of like 'The Black Mirror\" (which is a great anthology series on Netflix).<br>\n<br>\nSilo has gotten more interesting now that they're finally getting to backstory of how they all wound up in silos to begin with (spoiler alert... it was AIs doing).<br>\n<br>\nNeuromancer looks like it could be good.<br>\nTrivia: Back in the day <strong class=\"text-strong\">Timothy Leary</strong> worked on a video game based on canceled movie adaption of Neuromancer, I wonder if there were betas leaked!",
+   "id": 27275,
+   "notices": [],
+   "subject": "Re: For xTalk Implimentors...",
+   "time": "2026-12-03T01:18:41+00:00"
+  }
+ ],
+ "title": "For xTalk Implimentors..."
+}

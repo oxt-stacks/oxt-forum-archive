@@ -1,0 +1,97 @@
+{
+ "forum": 2,
+ "id": 1216,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I want to move my pointer away from a button after someone has clicked on it (so that someone with twitchy fingers doesn't keep clicking on it), and am well aware that I can do something like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the screenMouseLoc to 500, 500</code></pre></div>\n\nBUT this is not ideal as I should like the pointer to remain inwith the bounds of my stack, and:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the mouseLoc to 500, 500</code></pre></div>\n\nill not work . . .<br>\n<br>\nTo which, all the 'mages' over the river respond with this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\nlocal tTopLeftOfStack\nlocal tTopRightOfTarget\nlocal tNewMouseLoc\nput the topLeft of this stack into tTopLeftOfStack\nput the topright of target into tTopRightOfTarget\n--create new screenMouseLoc\nput item 1 tTopLeftOfStack + item 1 tTopRightOfTarget &amp; \",\" into tNewMouseLoc\nput item 2 tTopLeftOfStack + item 2 tTopRightOfTarget after tNewMouseLoc\nset the screenMouseLoc to tNewMouseLoc\nend mouseUp</code></pre></div>\n\nand:<br>\n\n<blockquote class=\"uncited\"><div>I have always wished that the mouseLoc was more than read-only. Why the screenMouseLoc works both ways and not the mouseLoc has always bothered me.</div></blockquote>\n\nSo: would it be possible to make <span style=\"color:#FF8000\"><strong class=\"text-strong\">mouseLoc</strong> </span>behave like <strong class=\"text-strong\"><span style=\"color:#FF8000\">screenMouseLoc</span></strong>, except relative to the stack rather than the screen?",
+   "id": 11326,
+   "notices": [],
+   "subject": "Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T10:31:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The only way I can think to do this, without needing to make changes involving a recompile of the engine, would be:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the mouseLoc to 500 + the left of this stack, 500 + the top of this stack</code></pre></div>\n\nWhich uses the stack offsets, then +500px in both directions.<br>\n<br>\nIf you didn't want multiple clicks of the button, you could make it so the button can only be clicked on so many times per second. (Grabbing and moving someone's mouse without them expecting it is a bit offputting!).<br>\n<br>\nsomething like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 2 into tClickDelay -- number of seconds to disallow any clicks\n   put the tLastClickedSecs of me into vLCS\n   if not (isNumber(vLCS)) then put the seconds -tClickDelay into vLCS\n   if vLCS &lt; the seconds then\n      put the seconds +tClickDelay into vLCS\n      set the tLastClickedSecs of me to vLCS\n      -- do something\n      put \"okay, allowed this click\"\n   else\n      -- ignore clicks\n      put \"ignored this click\"\n   end if\nend mousedown</code></pre></div>",
+   "id": 11328,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T11:07:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11326#p11326\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 14, 2024 10:31 am</span></cite>\nI want to move my pointer away from a button after someone has clicked on it (<strong class=\"text-strong\">so that someone with twitchy fingers doesn't keep clicking on it</strong>)\n</div></blockquote>\nEmphasis bolding mine.<br>\n<br>\nAll you need to do to prevent that is to flushEvents(&lt;eventTypesToDisgard&gt;) to throw out any additional clicks from the over zealous clicker.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   --- do some long running operations here\n   get flushEvents(all) -- disgard all events that have happened during the long run\nend mouseUp\n</code></pre></div>\nIf you also have queued messages with in &lt;time&gt; form of 'send' or 'call' commands, you might want to also flush any events that may be waiting in the message queue.<br>\n<br>\nThere was a discussion of how system messages are queued 'over there' back in 2014, that I found to be an interesting read: <a href=\"https://forums.livecode.com/viewtopic.php?t=18719\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=18719</a>",
+   "id": 11335,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T17:22:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Or, better still - give them a progress bar so they know something is happening.<br>\n<br>\nEven simpler approach: <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>On mousedown\n   Hide me\n   Set cursor to busy\n   -- do stuff here\n   -- finished doing stuff\n   Show me\nEnd mousedown</code></pre></div>",
+   "id": 11336,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T17:26:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I should also mention that, if you're really set on changing mouse loc, there is syntax to translate local &lt;&gt; global coordinates.<br>\n<br>\nthe localLoc of &lt;globalPoint&gt;<br>\nthe globalLoc of &lt;localPoint&gt;<br>\n\n<blockquote class=\"uncited\"><div>\nglobalLoc(point)<br>\n<br>\nReturns the equivalent, in global coordinates, of a point given in local coordinates. Introduced 1.0<br>\n<br>\nOS: mac, windows, linux, ios, android<br>\n<br>\nPlatforms: desktop, server, mobile<br>\n<br>\nParameters:<br>\npoint\t\tAny expression that evaluates to a point--a vertical and horizontal distance from the top left of the current stack, separated by a comma.<br>\n<br>\nExamples:<br>\nglobalLoc(\"22,173\")<br>\nput globalLoc(the mouseLoc) into tScreenLoc\n</div></blockquote>",
+   "id": 11337,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T17:44:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11336#p11336\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 14, 2024 5:26 pm</span></cite>\nOr, better still - give them a progress bar so they know something is happening.<br>\n<br>\nEven simpler approach: <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>On mousedown\n   Hide me\n   Set cursor to busy\n   -- do stuff here\n   -- finished doing stuff\n   Show me\nEnd mousedown</code></pre></div>\n</div></blockquote>\n\nYes but I think this will accumulate additional clicks while running, unless you flushEvents on mouseUp.<br>\nEdit: never mind 'hide me' / show me should take care of it.",
+   "id": 11340,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-14T18:21:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I suppose I'm also missing the obvious:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the enabled of me to false\n   set cursor to busy\n   -- do stuff here\n   -- finished doing stuff\n   set the enabled of me to true\nend mousedown</code></pre></div>",
+   "id": 11342,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-15T05:50:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Indeed you are missing something:<br>\n<br>\nThe user, having clicked on button 1 should be 'discouraged' from click on it again, BUT there should be no delay in their ability to click on any other button.",
+   "id": 11343,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-15T05:54:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That wouldn't stop them clicking on any other button, would it - just that one.<br>\n<br>\nSee my other suggestion about limiting the number of clicks per second.<br>\nOr hiding and showing the button?<br>\n<br>\nLot of options there.<br>\n<br>\nMoving someone's mouse is a bit bad practice. Someone might rightly think \"I didn't tell it to do that, so it's got no business controlling my mouse for me\". Sets a few red flags off, but up to you.",
+   "id": 11349,
+   "notices": [],
+   "subject": "Re: Can the nature of mouseLoc be changed?",
+   "time": "2024-10-15T09:53:57+00:00"
+  }
+ ],
+ "title": "Can the nature of mouseLoc be changed?"
+}

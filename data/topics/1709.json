@@ -1,0 +1,37 @@
+{
+ "forum": 21,
+ "id": 1709,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put 5 into tSeg\n   put segmentchunk tSeg of fld \"destination\" into tSC\n   put tSC</code></pre></div>\nthis works perfectly\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put  word 2 of the mousesegment of fld \"destination\" into tSeg\n   put segmentchunk tSeg of fld \"destin\" into tSC\n   put tSC</code></pre></div>\ndoesn't works: tSeg does not contains valid number.<br>\nHowever this returns a valid number:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put  word 2 of the mousesegment of fld \"destination\" into tSeg\nput tSeg</code></pre></div>",
+   "id": 18268,
+   "notices": [],
+   "subject": "About numeric variables in segments",
+   "time": "2025-12-13T15:44:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18268#p18268\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 3:44 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put word 2 of the mousesegment of fld \"destination\" into tSeg\n   put segmentchunk tSeg of fld \"destin\" into tSC\n   put tSC</code></pre></div>\ndoesn't works: tSeg does not contains valid number.\n</div></blockquote>\n\nI can see a couple of issues with your script.<br>\nThe first is on line 2. You mention fld \"destin\" not \"destination\"<br>\n<br>\nThe error is occuring when you move your mouse onto that field and you aren't within a number yet.<br>\nSo until your mouse touches a segment, you are effectively trying to parse:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put segmentchunk [null] of fld \"destin\" into tSC -- this expects a number, and is what it's telling you.</code></pre></div>\n\nTry something like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseWithin\n   put word 2 of the mousesegment of fld \"destination\" into tSeg\n   if tSeg is \"\" then exit mouseWithin -- intercept tSeg if it's empty\n   clear message box\n   put tSeg\n   put segmentchunk tSeg of fld \"destination\" -- make sure we use the name \"destination\", not \"destin\"\nend mouseWithin</code></pre></div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/numeric-values-in-segments.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo here</a>.",
+   "id": 18270,
+   "notices": [],
+   "subject": "Re: About numeric variables in segments",
+   "time": "2025-12-13T15:59:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks Tom<br>\nOf course in my work the field was called \"destin\". I copied the script incorrectly.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"> <br>\nThanks for the good advice afterwards.",
+   "id": 18271,
+   "notices": [],
+   "subject": "Re: About numeric variables in segments",
+   "time": "2025-12-13T16:43:07+00:00"
+  }
+ ],
+ "title": "About numeric variables in segments"
+}

@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 925,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "From another forum:<br>\n\n<blockquote class=\"uncited\"><div>So we don't have SVG export huh?</div></blockquote>\n\n<a href=\"https://forums.livecode.com/viewtopic.php?f=8&amp;t=27202&amp;start=30\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 2&amp;start=30</a>",
+   "id": 6787,
+   "notices": [],
+   "subject": "SVG endlessly",
+   "time": "2024-02-18T11:13:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6787#p6787\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 18, 2024 11:13 am</span></cite>\nFrom another forum:<br>\n\n<blockquote class=\"uncited\"><div>So we don't have SVG export huh?</div></blockquote>\n\n<a href=\"https://forums.livecode.com/viewtopic.php?f=8&amp;t=27202&amp;start=30\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 2&amp;start=30</a>\n</div></blockquote>\n\n<blockquote class=\"uncited\"><div>function wrapSVGPathDataToSVGXML pSVGPathData</div></blockquote>\nThe handler that I posted in the lastest post in that thread,<br>\n<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown pButtonNumber\n   ASK FILE \"SAVE AS SVG...\"\n   if it is not empty then\n      put it into tFileName\n      put wrapSVGPathDataToSVGXML( the iconPath of widget \"SVGIconDisplay\") into rSVGXML\n      open file tFileName\n      write rSVGXML to file tFileName\n      close file tFileName\n   end if\nend mouseDown\n\nfunction wrapSVGPathDataToSVGXML pSVGPathData\n   put \"&lt;?xml version=\"&amp;quote&amp;\"1.0\"&amp;quote&amp;\" standalone=\"&amp;quote&amp;\"no\"&amp;quote&amp;\"?&gt;\" &amp; cr into pSVGXML\n   put \"&lt;!DOCTYPE svg PUBLIC \"&amp;quote&amp;\"-//W3C//DTD SVG 20010904//EN\"&amp;quote&amp;\" \"&amp;quote&amp;\"http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd\"&amp;quote&amp;\"&gt;\" &amp;cr after pSVGXML\n   put \"&lt;svg version=\"&amp;quote&amp;\"1.0\"&amp;quote&amp;\" xmlns=\"&amp;quote&amp;\"http://www.w3.org/2000/svg\"&amp;quote&amp;cr after pSVGXML\n   put \"preserveAspectRatio=\"&amp;quote&amp;\"xMidYMid meet\"&amp;quote&amp;\"&gt;\" &amp;cr after pSVGXML\n   put \"&lt;path d=\"&amp;quote&amp; the iconPath of widget \"SVGIconDisplay\" &amp;quote&amp;\" /&gt;\" &amp; cr after pSVGXML\n   put \"&lt;/svg&gt;\"  after pSVGXML\n   return  pSVGXML\nend wrapSVGPathDataToSVGXML\n</code></pre></div>\n\ntakes an SVG Path String (like those stored in the iconPath property of SVG Icon widget) as a parameter and returns it formatted into being a valid .svg file data that can then be written to disk (or to the clipBoard) for use in other external vector graphics app.",
+   "id": 6794,
+   "notices": [],
+   "subject": "Re: SVG endlessly",
+   "time": "2024-02-18T19:11:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>takes an SVG Path String (like those stored in the iconPath property of SVG Icon widget) as a parameter and returns it formatted into being a valid .svg file data that can then be written to disk (or to the clipBoard) for use in other external vector graphics app.\n</div></blockquote>\n\nNo doubt.<br>\n<br>\nBut what it does NOT do is export an image on a card in SVG format:<br>\n<br>\nPseudo Code:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export snapshot from image \"MyBigFeet\" to file \"MyBigFeet.svg\" as SVG</code></pre></div>\n\nin the way you CAN do this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export snapshot from image \"MyBigFeet\" to file \"MyBigFeet.png\" as PNG</code></pre></div>",
+   "id": 6799,
+   "notices": [],
+   "subject": "Re: SVG endlessly",
+   "time": "2024-02-18T22:00:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6799#p6799\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 18, 2024 10:00 pm</span></cite>\n<blockquote class=\"uncited\"><div>takes an SVG Path String (like those stored in the iconPath property of SVG Icon widget) as a parameter and returns it formatted into being a valid .svg file data that can then be written to disk (or to the clipBoard) for use in other external vector graphics app.\n</div></blockquote>\n\nNo doubt.<br>\n<br>\nBut what it does NOT do is export an image on a card in SVG format:<br>\n<br>\nPseudo Code:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export snapshot from image \"MyBigFeet\" to file \"MyBigFeet.svg\" as SVG</code></pre></div>\n\nin the way you CAN do this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export snapshot from image \"MyBigFeet\" to file \"MyBigFeet.png\" as PNG</code></pre></div>\n</div></blockquote>\n\nI have written handlers that do that too.<br>\nYou can't export a snapshot of a path string(s) as an image because it's not an image, it's numeric description of a shapes, or more accurately instructions for drawing line(s), in the same way that MIDI is not actual sound but a numeric description of a musical performance. What you <em class=\"text-italics\">CAN</em> do is export a snapshot of the Widget or Graphic Control that's already drawn the lines.<br>\n<br>\nCode used in that OpenXTalk DPE revSVGGlyphBrowser palette:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   export snapshot from widget \"SVGGlyph\" without effects to tImage as PNG\n   set the text of image \"dragImage\" to tImage\n</code></pre></div>\nWe could've saved tImage as a PNG file there, but NOT as vector SVG file.<br>\n<br>\nNice thing about this is that it preserves transparent areas as alpha/transparency in the output PNG, even if using effects like a drop-shadow.<br>\n<br>\nThe one gotcha here is that by default it makes a pixel image that has the vector shape drawn filled with black pixels, even if the path in the widget was filled white because of darkMode. Explicitly setting the fill color property of the widget first might help in changing its color, or you could apply a color overlay to it first before exporting, if you need the pixels filled with a specific color.<br>\n<br>\nThere's no such thing as exporting an Image to an SVG, not even in programs like Adobe illustrator (and they invented SVG), what there is in apps like that is auto-tracing of pixels into approximations using vector path shapes (which can take a LOT of processing power if you have generated tens of thousands of vector paths with millions of points, believe me I know this stuff).",
+   "id": 6801,
+   "notices": [],
+   "subject": "Re: SVG endlessly",
+   "time": "2024-02-19T04:32:56+00:00"
+  }
+ ],
+ "title": "SVG endlessly"
+}

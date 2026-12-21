@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1293,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Stumbled on this:<br>\n<br>\n<a href=\"https://www.sonsothunder.com/devres/livecode/downloads/stsMLXEditor.htm\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.sonsothunder.com/devres/liv ... Editor.htm</a><br>\n<br>\nThe BBEdit thing might still work . . .",
+   "id": 12660,
+   "notices": [],
+   "subject": "External Script Editor",
+   "time": "2024-12-20T13:25:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think it’s a fantastic idea to facilitate external Script editing. I’ve read somewhere that the OXT ancestor Metacard originally had no script editor at all (used emacs ). And at least in MC v2.2, it still allowed external editing, while also having it’s own script editor built into its IDE. I know this is still possible. I’ve mention previously in these forums that there are hooks for that (plus other things like auto-complete) in the IDE libraries scripts.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5687\" class=\"postimage\" alt=\"DD1A3F8D-8F12-4092-BCA4-C013FD5073EC.jpeg\"></dt>\n\t\t\t\t\t\t<dd>DD1A3F8D-8F12-4092-BCA4-C013FD5073EC.jpeg (404.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12661,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-20T14:12:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Notice that the MC script editor window had its own menus that appear to be “menuStack” Mode (Stacks used as custom menus) custom menus. And they’re set up so that one can navigate them and make a selection using the arrow keys on your keyboard.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5688\" class=\"postimage\" alt=\"F4E85167-9198-42B6-97F3-AEF852307010.jpeg\"></dt>\n\t\t\t\t\t\t<dd>F4E85167-9198-42B6-97F3-AEF852307010.jpeg (760.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n1) was ‘option’ ever used as a command. Perhaps that’s a mistakenly put into that category?<br>\n2) what’s the ‘place’ command? I’ve never used that before.<br>\n<br>\nAlso notice that there’s a nice helpful window listing stack properties to the right.<br>\n<br>\nTo get back on topic <em class=\"text-italics\">external</em> editors, there can be lots of advantages, beyond most code editors having some sort of autocomplete, which might not be so obvious. Like some code editors facilitate actually running or compiling code, particularly if there’s a REPL loop command line thing for a language, I believe Ferris Logic guys we’re doing something to that effect with VSCode using lc-compile directly for extension builder stuff, and lc engine in no-GUI mode, or the server engine, to evaluate xTalk script within VSCode.",
+   "id": 12662,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-20T15:09:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So the inevitable question is: what is the required / recommended way to convince the IDE to use an external program to handle the editing of scripts (across all platforms, not just MacOS)?",
+   "id": 12667,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-20T20:13:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12667#p12667\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 20, 2024 8:13 pm</span></cite>\nSo the inevitable question is: what is the required / recommended way to convince the IDE to use an external program to handle the editing of scripts (across all platforms, not just MacOS)?\n</div></blockquote>\n\nI would think that however MetaCard did that is likely the best way to do it.<br>\nBut I can imagine how it could work in a way similar to the way you can edit stack-embedded pixel image data in an external image editor. The formula is:<br>\n1) In the temp directory it create a temp file of the image data of the selected image<br>\n2) then it launches that temp file in your (revPreferences) selected image editor while presenting a dialog asking to update the image.<br>\n3) you edit this temp image and save it then when you return to the IDE you select update from the dialog and it swaps the edited temp version pixels into your selected image control.<br>\n<br>\nFor a script it would do the same but with a file like 'temp12343531234234.xtscript' and the contents of that file would replace the script of the selectedObject and recompile the script upon returning to the IDE.",
+   "id": 12671,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-21T03:33:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12671#p12671\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 21, 2024 3:33 am</span></cite>\n1) In the temp directory it create a temp file of the image data of the selected image<br>\n2) then it launches that temp file in your (revPreferences) selected image editor while presenting a dialog asking to update the image.<br>\n3) you edit this temp image and save it then when you return to the IDE you select update from the dialog and it swaps the edited temp version pixels into your selected image control.<br>\n<br>\nFor a script it would do the same but with a file like 'temp12343531234234.xtscript' and the contents of that file would replace the script of the selectedObject and recompile the script upon returning to the IDE.\n</div></blockquote>\nI assume as a side-effect, that the entire IDE would be effectively locked (effectively non-responsive) whilst waiting on the external editor to be saved and closed, then would update itself.",
+   "id": 12697,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-21T15:59:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,<br>\n<br>\nfound both commands in the 6.7.10 dictionary. 9.6.3 still has them:\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12662#p12662\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 20, 2024 3:09 pm</span></cite>\n1) was ‘option’ ever used as a command. Perhaps that’s a mistakenly put into that category?</div></blockquote>\n\"Use the option command to display a stack menu as an option menu in situations where it is not possible to attach the menu to a button (for example, if the contents of the menu are not known in advance).\"\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12662#p12662\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 20, 2024 3:09 pm</span></cite>\n2) what’s the ‘place’ command? I’ve never used that before.</div></blockquote>\n\"Adds an existing group of objects to a card and sets the sharedBehavior property to true.\"<br>\n<br>\nHave fun!",
+   "id": 12703,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T08:56:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12697#p12697\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 21, 2024 3:59 pm</span></cite>\nI assume as a side-effect, that the entire IDE would be effectively locked (effectively non-responsive) whilst waiting on the external editor to be saved and closed, then would update itself.\n</div></blockquote>\nWhy? It's not much different to having a script open in new script editor window, right?<br>\nCould look like this (red):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5724\" class=\"postimage\" alt=\"Screen.png\"></dt>\n\t\t\t\t\t\t<dd>Screen.png (14.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhen activated, OXT removes the editor tab, writes the contents to a temp file &amp; calls the selected ext. editor with this file. And keeps a handle on the file &amp; checks periodically (esp. on resume) if it has changed. If yes, it asks &amp; updates the object.<br>\n<br>\nWhen editing LC server scripts with Filezilla &amp; EditPad this works like a charm already. Filezilla asks \"what to do?\" as soon as the shared file has been saved, and EditPad even recognizes when the file has only been changed (but not saved yet) by something else. And offers functional help.<br>\n<br>\nWould be a cool thing anyways, _always_ having a file version of an edited script in a selectable folder, updated with each \"apply\". This way \"file history\" could make backups, and an IDE going haywire, clandestinely modifying your script &amp; then crashing would be less disastrous ...<br>\n<br>\nHave fun!",
+   "id": 12704,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T09:49:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Have fun!</div></blockquote>\n\nI am not entirely convinced Tom is 'having fun' right now, and that 'having fun' was being used by some other people while they were successfully pulling the wool over our eyes about an Open Source version being present 'for ever', and sliding out of promises made during some fund-raisers.<br>\n<br>\nPersonally I think we should ban that phrase; and, even, possibly, replace it with something like \"How's your headache?\"   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 12705,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T10:35:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12705#p12705\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 10:35 am</span></cite>Personally I think we should ban that phrase; and, even, possibly, replace it with something like [...]</div></blockquote>\nThis reminds me of something:<br>\n\n<blockquote class=\"uncited\"><div>Once upon a time, on a beautiful, sunny morning, an evil person looked up and mentioned \"The sky is blue today!\" to its minions, before beginning its day's evil work.<br>\n<br>\nNow good citizens faced a dilemma, especially on beautiful, sunny mornings - would they really want to repeat the utterances of this evil person? Wouldn't such speech act mean they were condoning that evil person's evil deeds?<br>\n<br>\nThus the Ministry of Righteousness (\"miniRight\") has decreed that, under threat of social ostracization, the following changes are to be made in general language usage:<br>\n- That which is above us, and is blue on a beautiful, sunny morning (previously denoted with the \"s\" word) shall from now on be referred to as \"grass\".<br>\n- The color of the grass (see above) on a beautiful, sunny morning (previously denoted by the \"b\" word) shall from now on be referred to as \"brown\".<br>\n<br>\nMay your grass always be brown!</div></blockquote>\n\n<strong class=\"text-strong\">Disclaimer:</strong> What I write is what I mean. What whoever has said/ written/ thought/ hallucinated wherever whenever, outside the context, it doesn't matter.<br>\nI used my \"greeting/ well wishing line\" already before the \"internet as we know it\" was invented, and I'll not stop using it only because some punk stole it once, and used it in an objectionable way.<br>\n<br>\nEnd offTopic",
+   "id": 12713,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T12:24:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wow! <br>\n<br>\nThere was an element of teasing in my post, as well as a dig at some naughty people.<br>\n<br>\nAt University, studying Philosophy, I learnt that some grass was 'grue'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12715,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T12:42:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course Tom may understand what is objectionable about<br>\n<br>\nselect a pikey<br>\n<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 12716,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T12:44:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, that is indeed one of the many offensive names for a group of romany travellers.<br>\nI steer clear of \"Pigeonholing\" people into certain groups. Even down to \"Emos\", \"Millenials\" or \"Gen-Z\" - because no two people are alike, and to make sweeping judgements about anyone before you know them is (at best an incorrect assumption) - at worst, it just makes the \"pigeonholer\" come across as the one who should crawl back under their rock.<br>\n<br>\nSome people see that as a \"Woke\" attitude - I don't subscribe to that either, or any of this woke terminology. Just don't assume anything of anybody until proven (good or bad, one way or the other). If not being an a-hole about certain groups of people is being 'woke', then I guess I am \"woke\" - or at least I'm awake. <br>\n<br>\nThe same reasoning that the old saying \"clothes maketh the man\". Which is also BS - you can put a monkey in a suit. Doesn't make them any more intelligent. The most qualified person in the building might be wearing jeans and a scrappy old tshirt. How they dress, their appearance, has absolutely nothing to do with what they might have going on upstairs.",
+   "id": 12719,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T13:04:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=81\" rel=\"nofollow ugc noopener\">axwald</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12704#p12704\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 9:49 am</span></cite>\nWhen activated, OXT removes the editor tab, writes the contents to a temp file &amp; calls the selected ext. editor with this file. And keeps a handle on the file &amp; checks periodically (esp. on resume) if it has changed. If yes, it asks &amp; updates the object.\n</div></blockquote>\nYes, I use Filezilla and the approach works well. It's aware of edits, because it continuously checks if the file has been modified. Where it falls down is if you save a couple of times. In the meantime, filezilla (or our IDE) spots the first save, and updated the script of the object you were editing. If you left your text editor window open and carry on editing, subsequent changes aren't picked up on. Filezilla has that problem too.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=81\" rel=\"nofollow ugc noopener\">axwald</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12704#p12704\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 9:49 am</span></cite>\nWould be a cool thing anyways, _always_ having a file version of an edited script in a selectable folder, updated with each \"apply\". This way \"file history\" could make backups, and an IDE going haywire, clandestinely modifying your script &amp; then crashing would be less disastrous ...\n</div></blockquote>\nYes, I totally agree - and would love to add it. There's a heck of a lot that would need to be changed, because as default - it always seems to want to use the SETemplate stack - and weaning it off that seems to be quite hard.<br>\n<br>\nThe other approach I was pondering was to write to the user's /tmp directory (okay, it's not as simple on Windows or especially MacOS) but these temporary directories exist. They get wiped out at OS boot time, so in theory the edits can sit in there and be checked for (multiple) edits from external script editors. I just wondered if anyone knew how to do it already, rather than me reinventing the wheel. And rather than me having to dig through legacy metacard scripting.<br>\n<br>\nNo problem though, I'll make this a future option in the preferences, where you select an external script editor application. Of course, it'll be cross-platform - no good making it just for MacOS or Linux - it has to work on Linux, Windows and MacOS.",
+   "id": 12720,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T13:31:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That's funny, I thought it was \"manners maketh man\", which is also @#£%^&amp;.",
+   "id": 12722,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T13:48:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12722#p12722\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 1:48 pm</span></cite>\nThat's funny, I thought it was \"manners maketh man\", which is also @#£%^&amp;.\n</div></blockquote>\n\nIt probably was that originally, but got ditched because nobody seems to have any manners. You could be the most approachable and agreeable person, but you put your elbows on the dinner table. For some, that's completely objectionable and shows a huge lack of manners. Likewise, you could be full of dinner-table-manners, but could be a total github.",
+   "id": 12723,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T13:51:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12720#p12720\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 1:31 pm</span></cite>[...] Filezilla has that problem too. [...]\n</div></blockquote>\nHmmm. Test:<br>\n- Using Filezilla, I create an empty file on the server, then \"view/ edit\". It opens in EditPad.<br>\n- I write \"one\" to it, and save. Filezilla pops its window \"Upload this file back ...\"<br>\n- I ignore the window, write \"two\" to the file &amp; save again. Then I click \"OK\" in Filezillas window.<br>\n- File content on server: \"two\".<br>\n<br>\nSo it actually transfers the temp file in the state it is when you say \"OK\". There was a problem with this functionality some months ago, may be that there was a change during this.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12720#p12720\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 1:31 pm</span></cite>\nYes, I totally agree - and would love to add it. There's a heck of a lot that would need to be changed, because as default - it always seems to want to use the SETemplate stack - and weaning it off that seems to be quite hard.</div></blockquote>\nBe careful, this smells like a road to madness ;-) The way the IDE is scripted gives me the creeps, already in v6. In v9 it's much worse even - guess it's the reason for the new \"Create\": They don't find any devs anymore capable to handle this mess ...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12720#p12720\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 1:31 pm</span></cite>\nThe other approach I was pondering was to write to the user's /tmp directory [...]</div></blockquote>\nWould you want to have file versioning for one of the standard temp folders? Me not.<br>\nI'd rather think: This is a feature for experienced devs that know what they do - after all it comes with a certain overhead, thus may be \"off\" by default. To really have a use the dev may need to designate a special folder for it, and turn it on.<br>\n<br>\nBut there's more to it: You want to have one file for each script affected (or one per stack), how to name it? Since we have no unique identifiers for a stack we need the filePath. But a path doesn't work well in a filename, so we have to replace the delimiters, and we need to find chars that can be used in a filename, but aren't yet ... Best guess would be to have a sqlite (or CSV) in this folder that translates filenames (maybe \"stackName\" &amp; \"_\" &amp; UUID()) to the actual filePaths. Sounds like a major headache.<br>\n<br>\nI could imagine hooking into the \"apply\" mechanism, probably \"save\" too, and just adding an additional command call. When called, the new code would grab the contents of the current editor tab, check where its file is, and overwrite it. The OS does whats left, according to the devs settings for \"file history\", shadow copy or whatelse. As I'm thinking of it, I may actually try it in my trusty v6 ;-)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12720#p12720\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 22, 2024 1:31 pm</span></cite>\nNo problem though, I'll make this a future option in the preferences, where you select an external script editor application. Of course, it'll be cross-platform - no good making it just for MacOS or Linux - it has to work on Linux, Windows and MacOS.</div></blockquote>\nMaking it work for Win should be comparable easy: There's only one flavor and very few active versions of it, and these are maintained for a quite long time. MS is very consistent as long as you follow their guidelines, keeps its backward compatibility for insane time spans, and only rarely disrupts its devs.<br>\n<br>\nMay your grass always be brown! ;-))",
+   "id": 12730,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T15:22:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I agree wholeheartedly with 99% of this. All apart from the SQLite bit - I'll steer clear of attempting to handle SQLite databases in the LCC engine entirely, at all costs.<br>\nI'll have a ponder - like you said, it may be best to allow the user to select a location for temporary script file edits. Probably in the same prefs screen where they choose their external editor.<br>\n<br>\nI know what you mean about LCC9 engine. I'd have loved to base OXT on the LCC7 engine instead. Unicode be damned. It's so so much faster than 9 will ever be. Why did LC make a 64-bit version of the v7 engine for Linux, and not do a 64-bit version until v8 on the Mac?",
+   "id": 12731,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T15:41:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Unicode be damned.</div></blockquote>\n\n<strong class=\"text-strong\"><span>Ouch</span></strong>: I am largely dependent on Unicode outside daft games for Christmas and the stuff for my EFL school.",
+   "id": 12733,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T16:16:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not likely to go back to a LCC7 engine though, having done as much work as I have on the IDE in the LCC9 engine. It doesn't all translate to an earlier version of the LCC engine directly. (Aside from the retro edition when I revisit that again at some point), but even that is based on 8.2.0-dp2 of the LCC engine.",
+   "id": 12734,
+   "notices": [],
+   "subject": "Re: External Script Editor",
+   "time": "2024-12-22T16:26:43+00:00"
+  }
+ ],
+ "title": "External Script Editor"
+}

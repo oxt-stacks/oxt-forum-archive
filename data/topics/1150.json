@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 1150,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The background to my question is that I am editing some code written by Scott Rossi of Tactile Media.  He made the code available to all users at a Livecode conference in 2014.  Scott's code makes extensive use of what I believe is a custom property array named tmControlData for example:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- END VALUE\n------------\nsetProp tmEndValue pValue\n   set the tmControlData[\"endValue\"] of me to pValue\n   updateMyValue\nend tmEndValue\n\ngetProp tmEndValue\n  return myEndValue()\nend tmEndValue\n\n</code></pre></div>\n\nInitially my question is what and where is the array tmControlData?  I could not find it by searching or see it in the property inspector as it just listed the properties under \"custom keys. \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4359\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 06.56.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 06.56.28.png (23.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nHowever on closer inspection I noted that while the name tmControlData is listed in the dropdown once selected the actual name may be displayed however sometimes the name \"customKeys\" remains displayed as the selection is not always accepted.<br>\nThe dropdown lists these options note the blank row which I find odd:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4360\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 06.57.54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 06.57.54.png (52.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nand once selected the property inspector makes a little more sense:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4361\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 06.59.18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 06.59.18.png (27.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nHowever if the property inspector is closed and then reopened it reverts to listing the custom property set under \"customKeys\"  The same is true if a second set of properties are added; initially a list of properties is displayed under the heading \"customKeys.  <br>\n<br>\nI have  another screen shot but the forum only allows me to add three files.<br>\n<br>\nThe list of properties displayed appears to be the first custom set added to the control but I have not confirmed this.<br>\n<br>\nThis post started as a question about the storage of properties and has morphed to being more of a bug report about the inspector.  However, as I have wasted a hour working out what is going on I thought it worth posting in the hope that the information is useful.",
+   "id": 10334,
+   "notices": [],
+   "subject": "Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-15T06:19:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The missing screen shot showing a second property set added via code:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4362\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 07.04.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 07.04.51.png (35.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10335,
+   "notices": [],
+   "subject": "Re: Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-15T06:20:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think there's a bug in the standard Inspector (well, one of many) that shows blank property sets.<br>\nIn the \"Properties\" stack that I'm building (that might see the light of day... one day), you can see the array actually is comprised of:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4364\" class=\"postimage\" alt=\"the-array.png\"></dt>\n\t\t\t\t\t\t<dd>the-array.png (12.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI also note, I understand why this didn't work before. I didn't initialise it - (I didn't know I had to, DOH!), so just tried to naively mess about with it beforehand.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4365\" class=\"postimage\" alt=\"new-prop.png\"></dt>\n\t\t\t\t\t\t<dd>new-prop.png (197.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTo combat the initialisation step, you could perhaps put the script of the initialise button in a \"on preOpenStack\" handler in the stack script, or in the group itself, you could have:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on preOpenControl\n   SetMaxValue 100\n   SetValue 0\n   InitialiseProgress 100\nend preOpenControl</code></pre></div>",
+   "id": 10336,
+   "notices": [],
+   "subject": "Re: Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-15T07:14:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I look forward to a new and improved property inspector!<br>\n<br>\nMay I suggest that discussion of  CustomControls is continued over on one of three new threads that I have just created?<br>\n<br>\nThe API is described on a card that may be viewed by ctrl clicking on the icon in the palette.<br>\n<br>\nFor the Progress Gauge try <a href=\"https://openxtalk.org/forum/viewtopic.php?t=1153\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?t=1153</a><br>\n<br>\nbest wishes<br>\n<br>\nSimon",
+   "id": 10341,
+   "notices": [],
+   "subject": "Re: Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-15T10:43:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10334#p10334\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 6:19 am</span></cite>\nI have  another screen shot but the forum only allows me to add three files.\n</div></blockquote>\n\nWas thinking about this earlier. Is that because you got a warning triangle when you tried to upload the 4th one?<br>\nTry hitting 'Preview' then continue uploading more files, that should work.",
+   "id": 10371,
+   "notices": [],
+   "subject": "Re: Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-15T18:19:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Try hitting 'Preview' then continue uploading more files, that should work.</div></blockquote>\n\nI find that I have to hit preview twice every time I want to add an attachment.  The first time I get a warning the second time preview works o.k. and then I can add attachments.  If I don't then the attachment appears to load but I don't get the \"Place in Line\" button and despite the attachment being listed it is not attached.<br>\n<br>\nS",
+   "id": 10382,
+   "notices": [],
+   "subject": "Re: Confusing display of custom property sets in the inspector.",
+   "time": "2024-08-16T04:19:33+00:00"
+  }
+ ],
+ "title": "Confusing display of custom property sets in the inspector."
+}

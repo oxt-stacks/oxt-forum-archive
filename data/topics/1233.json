@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 1233,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "[And I'll apologise in advance, having worked with HC, MC, LC, and OXT for 32 years]<br>\n<br>\nWHAT is a <strong class=\"text-strong\"><span>frontScript</span></strong>?<br>\n<br>\nWHAT might be the purpose of a frontScript?<br>\n<br>\nWHERE do you put a fontScript?",
+   "id": 11596,
+   "notices": [],
+   "subject": "Beginner Question #1: FrontScripts",
+   "time": "2024-11-06T18:43:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A frontscript can be any object with an ID - for example, if you type \"put the frontscripts\", you'll get a list:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5162\" class=\"postimage\" alt=\"frontscripts.png\"></dt>\n\t\t\t\t\t\t<dd>frontscripts.png (8.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFrontscripts are scripts that will be checked and processed before anything else. So, for example if something in the frontscripts has an \"on opencard\" handler (and has pass opencard), then the opencard message moves down the chain of things listed in the frontscripts until it gets to your card and checks the opencard message there.<br>\n<br>\nIn essence, it's a list of priority in which things are processed. That's the purpose of it, to allow things to move along the message path (the order in which messages are dealt with).<br>\n<br>\nAs far as putting a frontScript, you don't really put it anywhere as it's already part of your stack.<br>\nYou might wonder how you bring your script to the top of that list of the frontscripts. (so that it executes before anything else).<br>\n<br>\nIf you had a card script, you could do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>insert the script of this card into front</code></pre></div>\n\nthen if you run \"put the frontscripts\", you'll see your card is at the top of the list (top of the message path), which means this will be checked first.<br>\n<br>\nDoes that make sense?",
+   "id": 11597,
+   "notices": [],
+   "subject": "Re: Beginner Question #1: FrontScripts",
+   "time": "2024-11-06T18:55:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: So, nothing special really.<br>\n<br>\nThis:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on preOpenStack\n  set this stack to the screenLoc\n  end preOpenStack</code></pre></div>\n\nis a frontScript (I assume).<br>\n<br>\nJust that I have never called it that.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 11598,
+   "notices": [],
+   "subject": "Re: Beginner Question #1: FrontScripts",
+   "time": "2024-11-06T18:58:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, as it's not inserting itself into the frontscripts - that's just a handler that is run by the engine before a stack is opened.<br>\nThat's hard-coded to be checked on opening a stack, whereas inserting something into the frontscripts makes the list of things to check customisable.<br>\n<br>\nYou are going to ask me what the backscripts are now, I can feel it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nThe backscripts are the inverse of this - things in the backscripts execute AFTER the items in the frontscripts. AND after things that you've not added to the frontscripts. Say for example mouseup on a button. The frontscripts are checked first and their code run through, one item at a time. Then after those are all processed, the script in your button is run, then after that's done - all the things in the backscripts are checked one at a time and run through too.<br>\n<br>\nYou could think of it like pendingmessages, except you aren't having to continuously send [message] to [object] in [number] [milliseconds,seconds etc]<br>\nThings placed in the frontscripts and the backscripts remain being checked in the order shown by:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the frontscripts</code></pre></div>\nand\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the backscripts</code></pre></div>\n\n(you'll probably be surprised by the amount of things going on behind the scenes, particularly in the backscripts)<br>\n<br>\nSo, if you wanted to remove something from the backscripts (and keeping the example of a card script) - you can also do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>remove the script of this card from back</code></pre></div>\n\nThis is a handy method for loading user-plugins on-the-fly, without having to restart the IDE to see changes. It's what I was going to use if I ever made a customisable xTalk-language user plugins directory. My idea at one point was to use this method to allow users to create their own plugins in the tools palette, like actions / macros in photoshop for example. However I've shelved that idea as I'm focussed on trying to get the engines to at least compile at the moment. I'm trying to do one thing at a time, as otherwise there's too many to-do lists which become unmanageable.",
+   "id": 11599,
+   "notices": [],
+   "subject": "Re: Beginner Question #1: FrontScripts",
+   "time": "2024-11-06T18:59:49+00:00"
+  }
+ ],
+ "title": "Beginner Question #1: FrontScripts"
+}

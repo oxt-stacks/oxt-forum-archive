@@ -1,0 +1,209 @@
+{
+ "forum": 21,
+ "id": 1874,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9507\" rel=\"nofollow ugc noopener\">load test.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.89 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Off the back of <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20295#p20295\" class=\"postlink\" rel=\"nofollow ugc noopener\">a conversation Neville and myself were having</a>, I've been thinking about how someone might load in custom scripting from a file, to make those functions available in Webtalk.<br>\n<br>\nI've modified the do command slightly as a result, but my thinking is currently this:<br>\n<br>\nYou have a button in your stack called \"Load from text file\"<br>\nThe script is:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   -- Load a text file\n   load textfile\n   put it into tfilename -- ( 'it') / tfilename is selected file\n   if it is empty then\n      clear message box\n      put \"text file loading cancelled.\"\n   else\n      put textfileData into mydata -- textfileData contains the content of the file\n      set the script of button \"extra functions\" to mydata\n      -- now we can try calling the new script\n   end if\nend mousedown</code></pre></div>\n\nThis loads the text file the user selects. Then it sets the script of a button to the script of that text from file.<br>\n(I've used a button name \"extra functions\" here).<br>\n<br>\nThen you can run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do myNewScript</code></pre></div>\nEither from the message box, or from a card/button script.<br>\nIt'll use the message path (look through all the objects, cards, and stack script) and find the handler myNewScript and run it.<br>\n<br>\nThe text file itself might contain something as simple as:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on myNewScript\n    put \"Hello world\"\nend myNewScript</code></pre></div>\n\nBut this proves that you could load your own script libraries in with a method like this.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9506\" class=\"postimage\" alt=\"Screenshot at 2026-02-24 10-49-13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-24 10-49-13.png (12.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20296,
+   "notices": [],
+   "subject": "Loading custom script from file",
+   "time": "2026-02-24T10:46:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "About 22 years ago I did an MSc at a place that said it was a university but, certainly the course I did, was at about the level of the Maths classes I had a at school when I was 13-14 . . .<br>\n<br>\n. . . anyway, to cut a short story long . . .<br>\n<br>\nMy Masters thesis used Runtime Revolution 2.0 to produce a decision-tree learning agent-led automated front end for school teachers to produce programs for their pupils . . .<br>\n<br>\nI did NOT have a licence to RunRev, so had the use the Free version which only permitted one to use 10 lines of code in each object.<br>\n<br>\nAs I needed much longer scripts than the 10 line limit would allow me I got round this by chaining text fields a bit like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\ndo fld \"S1\"\ndo fld \"S2\"\ndo fld \"S3\"\ndo fld \"S4\"\ndo fld \"S5\"\ndo fld \"S6\"\ndo fld \"S7\"\ndo fld \"S8\"\nend mouseUp</code></pre></div>\n\nas the 10 line limit also included the <strong class=\"text-strong\"><span>mouseUp</span></strong> bits, and as each field could contain only 10 lines of code, many of those fields contained lists of <strong class=\"text-strong\"><span>do</span></strong> commands to chain further text fields.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20298,
+   "notices": [
+    "Last edited by richmond62 on Wed Feb 25, 2026 6:57 am, edited 1 time in total."
+   ],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T11:52:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ok so this is looking promising. First thoughts:<br>\n<br>\nI don't quite understand the message path bit. The do command <br>\ndo myScript<br>\nnow looks through *all* objects for a handler named myScript, rather than just up the chain from the currently executing object? <br>\nThat could be really, really slow surely if there are hundreds of objects<br>\nMy thought then was what about hinting...<br>\ndo \"extra functions\".myScript<br>\nBut then how is this different from<br>\nsend \"myScript\" to button \"extra functions\"<br>\n<br>\nThe do syntax is simpler than send but I worry about the speed; and also name space conflicts - the handler might be first found in an unexpected object. You'd need parameters too of course<br>\ndo myScript with a,b,c<br>\n<br>\nThe command <br>\nload textfile<br>\nis new?? <br>\nIs it necessary for the file to be loaded in response to a user dialog - that is, could it be loaded from a programmatically selected source (even if it had to be within the Webtalk directory)? in effect obviating my readFile.lc and implementing<br>\nget url \"file:myFile\"<br>\n<br>\nBTW runScript to no longer works for me with python scripts <br>\nput runScript(theFiles.py,&lt;some directory&gt;) <br>\nnow gives me a code 500 error<br>\nwhile <br>\nput runScript(theFiles.lc,&lt;some directory&gt;)<br>\nworks<br>\nExecuting theFiles.py directly from a terminal works. The server config settings have not changed.<br>\nAny thoughts?",
+   "id": 20299,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T12:52:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\nhow is this different from<br>\nsend \"myScript\" to button \"extra functions\"\n</div></blockquote>\n\nIt's not any different really, - it's really just showing a method of loading a text file, setting the script of an object to the contents of the text file (as if the user had typed the script).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\nThe do syntax is simpler than send but I worry about the speed; and also name space conflicts - the handler might be first found in an unexpected object.\n</div></blockquote>\nSeems fast here, but you could always use the send form directly to an object if you were worried about speed.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\ndo myScript with a,b,c<br>\nYou'd need parameters too of course\n</div></blockquote>\nGood point. Let me add that.<br>\nWhat does the 'with' signify here? Can't see any reference in OXT / LCC that the do command takes a \"with\" argument.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9513\" class=\"postimage\" alt=\"Screenshot 2026-02-24 at 17.53.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-24 at 17.53.14.png (27.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nWhy not use do myScript(a,b,c) to keep things consistent?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\nThe command <br>\nload textfile<br>\nis new?? \n</div></blockquote>\nNo, not really.<br>\nBack in <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=87\" class=\"postlink\" rel=\"nofollow ugc noopener\">version 197, page 87</a>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\nIs it necessary for the file to be loaded in response to a user dialog\n</div></blockquote>\nyes.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\n - that is, could it be loaded from a programmatically selected source (even if it had to be within the Webtalk directory)? in effect obviating my readFile.lc and implementing<br>\nget url \"file:myFile\"\n</div></blockquote>\nNo, although you could do this through terminal commands when in the wrapper or localhost -cgi instance.<br>\n(CORS again)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20299#p20299\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 24, 2026 12:52 pm</span></cite>\nBTW runScript to no longer works for me with python scripts <br>\nput runScript(theFiles.py,&lt;some directory&gt;) <br>\nnow gives me a code 500 error\n</div></blockquote>\nCheck the permissions on theFiles.py.<br>\nProbably needs it's execute permissions bit to be set again.<br>\nOther than the execute bit, when run normally, CORS gets in the way:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9508\" class=\"postimage\" alt=\"Screenshot at 2026-02-24 13-43-42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-24 13-43-42.png (15.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNote my browser's URL bar - now same thing, but via localhost --cgi:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9509\" class=\"postimage\" alt=\"Screenshot at 2026-02-24 13-45-52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-24 13-45-52.png (27.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20300,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T13:14:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please make sure you are using the latest rolling-release, or the live demo online (and have refreshed browser cache).<br>\n<br>\nYou can now pass parameters using the do command. I didn't use \"with\", I used the same syntax to keep things consistent.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9511\" class=\"postimage\" alt=\"Screenshot at 2026-02-24 15-23-55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-24 15-23-55.png (83.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNote, I add two parameters here to pass to our script we just load in from a text file.<br>\n(The simple function adds them together, outputing parameter 1, parameter 2, and the added result on line 3 of the message box) -- as you can see in the above screenshot.<br>\n<br>\nSo, just thought the do method could be used to support executing custom functions. But as I say, nothing stopping you using send either to directly target the button (if the whereabouts of the handler are known).<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send myNewScript(1,2) to button \"extra functions\"</code></pre></div>\nWorks fine, or even:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send myNewScript(1,2) to button \"extra functions\" in 1 second</code></pre></div>\nWith a delay, with parameters being passed.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9512\" rel=\"nofollow ugc noopener\">load test 2.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.31 KiB) Downloaded 33 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThis brings me full-circle. I've actually made a note of a <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20304#p20304\" class=\"postlink\" rel=\"nofollow ugc noopener\">bug report for OXT</a>, since it makes no sense.<br>\nBut this works in Webtalk:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9516\" class=\"postimage\" alt=\"Screenshot 2026-02-24 at 18.08.03.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-24 at 18.08.03.png (36.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20302,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T15:30:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the \"with\" was just a suggestion; I like the dispatch syntax better than the send syntax - but not as easy to parse I guess.<br>\n<br>\nThe .py scripts not executing is very annoying and has me mystified. It is not a webtalk thing. It started happening after installing the latest webtalk, but actually it isn't related; there has been a system update so maybe Apple has done something. <br>\nIf I try to execute the script directly in a browser with url<br>\nlocalhost/webtalk/cgi-bin/theFiles.py<br>\nI get the same errors: permission denied 500 , end of script before headers<br>\nthe file permissions are 755, and the apache config file hasn't changed<br>\nI do seem to have two copies of python3 installed , one in /usr/bin/ and one in /usr/local/bin/ but that hasn't been a problem before.",
+   "id": 20305,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T21:33:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Sorry this has got OT but I am really bugged by this, and maybe someone can help<br>\nThe \"other\" copy of python3 , the one in /use/bin/ [the Apple installed one , not the env one] gives me more information in the error log<br>\n[Wed Feb 25 09:38:33.757664 2026] [cgi:error] [pid 1382] [client ::1:64376] AH01215: stderr from /Users/neville/Sites/webtalk/cgi-bin/theFiles.py:   File \"/Users/neville/Sites/webtalk/cgi-bin/theFiles.py\", line 47, referer: <a href=\"http://localhost/webtalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://localhost/webtalk/</a><br>\n[Wed Feb 25 09:38:33.758431 2026] [cgi:error] [pid 1382] [client ::1:64376] AH01215: stderr from /Users/neville/Sites/webtalk/cgi-bin/theFiles.py:     if query_string:, referer: <a href=\"http://localhost/webtalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://localhost/webtalk/</a><br>\n[Wed Feb 25 09:38:33.758491 2026] [cgi:error] [pid 1382] [client ::1:64376] AH01215: stderr from /Users/neville/Sites/webtalk/cgi-bin/theFiles.py:                     ^, referer: <a href=\"http://localhost/webtalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://localhost/webtalk/</a><br>\n[Wed Feb 25 09:38:33.758630 2026] [cgi:error] [pid 1382] [client ::1:64376] AH01215: stderr from /Users/neville/Sites/webtalk/cgi-bin/theFiles.py: IndentationError: unindent does not match any outer indentation level, referer: <a href=\"http://localhost/webtalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://localhost/webtalk/</a><br>\n[Wed Feb 25 09:38:33.763572 2026] [cgi:error] [pid 1382] [client ::1:64376] End of script output before headers:<br>\n<br>\nThe trouble is the error reported would seem to be spurious - the indentation for line 47 looks correct to me!\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>#!/usr/bin/python3\n\"\"\"\ntheFiles.py - Directory listing script for WebTalk\nReturns a newline-separated list of files in the specified directory.\n\nUsage: Called via runScript(\"theFiles.py\", \"/path/to/directory\")\nThe directory path is passed as the 'string' query parameter.\n\nFor CGI execution, this script reads the QUERY_STRING environment variable.\nFor direct execution, pass the directory path as a command line argument.\n\"\"\"\n\nimport os\nimport sys\nimport urllib.parse\n\ndef get_files(directory):\n    \"\"\"Get list of files in directory, return as newline-separated string.\"\"\"\n    try:\n        if not directory:\n            return \"Error: No directory specified\"\n        \n        if not os.path.exists(directory):\n            return f\"Error: Directory not found: {directory}\"\n        \n        if not os.path.isdir(directory):\n            return f\"Error: Not a directory: {directory}\"\n        \n        # Get list of files and directories\n        entries = os.listdir(directory)\n        \n        # Sort alphabetically (case-insensitive)\n        entries.sort(key=str.lower)\n        \n        # Return as newline-separated list\n        return '\\n'.join(entries)\n        \n    except PermissionError:\n        return f\"Error: Permission denied: {directory}\"\n    except Exception as e:\n        return f\"Error: {str(e)}\"\n\ndef main():\n\t# Check for CGI mode (QUERY_STRING environment variable)\n\tquery_string = os.environ.get('QUERY_STRING', '')\n    \n\tif query_string:\n        # CGI mode - parse query string\n        params = urllib.parse.parse_qs(query_string)\n        directory = params.get('string', [''])[0]\n    elif len(sys.argv) &gt; 1:\n        # Command line mode\n        directory = sys.argv[1]\n    else:\n        directory = ''\n    \n    # Output content type header for CGI\n    if query_string or 'REQUEST_METHOD' in os.environ:\n        print(\"Content-Type: text/plain\\n\\n\")\n        print()\n    \n    # Get and print the file list\n    result = get_files(directory)\n    print(result)\n\nif __name__ == '__main__':\n    main()\n\n</code></pre></div>",
+   "id": 20306,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T22:52:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "in that code snippet it doesn't look like the indentation is correct after def main()! It is in BBEdit!",
+   "id": 20307,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T22:56:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and now it's working<br>\nafter replacing all space indentations with tabs, which I am sure python was relaxed about previously. Have I ever told you, I really hate python!<br>\nAt least airing this on the forum pointed me in the direction to find the solution. Thanks for you help guys.",
+   "id": 20308,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-24T23:24:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Since I hate Python so much, and none of you guys applied for the job, I may have to give it to this guy who cold-called me online. Seems a nice young teenager, speaks an amazing number of languages and is extremely polite. Comes with glowing to mixed references<br>\n     \"excellent knowledge of just about everything, always willing to help, and cheerfully admits to mistakes and learn\"<br>\n     \"wide but superficial knowledge of everything, and has a strong tendency to lie when floundering\"<br>\nWorks  for next to nothing - literally - though I suspect Chat is a shill for a relation who expects a yearly retainer.",
+   "id": 20309,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-25T00:35:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20309#p20309\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 25, 2026 12:35 am</span></cite>\n\"excellent knowledge of just about everything, always willing to help, and cheerfully admits to mistakes and learn\"<br>\n\"wide but superficial knowledge of everything, and has a strong tendency to lie when floundering\"<br>\nWorks  for next to nothing - literally - though I suspect Chat is a shill for a relation who expects a yearly retainer.\n</div></blockquote>\n\nThat is a good description of chatGPT.",
+   "id": 20312,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-25T06:18:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Up to now I have been thinking of people using runScript to execute server scripts from a server on their own computer, as I have been doing. But if we are going to get serious about this, if someone were to blindly install the webtalk distribution on a production server without modification, the current scripts would pose a major security hole. So I am in the process of modifying them so that if they are called from a client which is not on the user's localhost server they will revert to a \"safe \" mode, only allowing access to a directory which the developer must customise (and advising there should be a proper authentication process). To allow open slather I believe it is safe to check whether SERVER[\"REMOTE_ADDR\"] begins with \"::\" as it should not be possible to spoof that value, and assume the user can trust their own local network. <br>\n<br>\nComments welcome as I far from being expert in the dark arts of web security.",
+   "id": 20345,
+   "notices": [],
+   "subject": "RunScript security",
+   "time": "2026-02-27T12:12:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>it doesn't look like the indentation is correct</div></blockquote>\n\nOne of the marvellous things about xTalk is that one does not have to fuss about seemingly pointless details like indentation.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 20346,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-02-27T13:43:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20345#p20345\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 27, 2026 12:12 pm</span></cite>\nI believe it is safe to check whether SERVER[\"REMOTE_ADDR\"] begins with \"::\" as it should not be possible to spoof that value, and assume the user can trust their own local network.\n</div></blockquote>\n\nYes, and you could also have a check in the stack (as a secondary measure):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the baseurl</code></pre></div>\nYou can check for local page origin this way as an <em class=\"text-italics\">additional</em> measure.<br>\nThe larger conversation there is can you trust your own local network, but then that's a bigger issue and is outside your or my control completely  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 20347,
+   "notices": [],
+   "subject": "Re: RunScript security",
+   "time": "2026-02-27T15:11:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "BTW Tom, I note that if the text returned by runScript contains the word \"Error\" the output is printed twice. I think it would better to leave it up to the script to report an error, since the real text could legitimately contain the word. Or provide a standard way to report that an error has occurred? eg runScript could *always* expect JSON output unless error?",
+   "id": 20359,
+   "notices": [],
+   "subject": "runScript scripts",
+   "time": "2026-02-28T21:07:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The runScript function in interpreter.js just loops through commands and calls interpret() -- it doesn't have any error handling that would cause duplicate output.<br>\n<br>\nIn main.js, that checks if the result contains \"Error:\" and prints it if the result contains \"Error:\" or \"error:\" and outputs it.<br>\nThen this ends up outputting the result again if it's not from a put command. This causes duplicate output when the text legitimately contains the word \"Error\".<br>\n<br>\nI'll fix this now and add it to the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> version.",
+   "id": 20368,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-03-01T09:05:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Back from a holiday, and CopyFile.oxtStack finished so I can get back to thinking about extensions, reusable code and such (so that eeeventuuallee I shall get back to a database library for webtalk!]<br>\n<br>\nHaving to make the user load extension scripts manually, as in<br>\n load textile<br>\n is not going to cut it. We need something as convenient as the OxT <br>\nstart using stack &lt;extension stackname&gt;<br>\n<br>\n[BTW I just found that the mergjson code is in fact available as a library stack in plain xtalk as one of the extensions to LC, after I spent ages looking for such code and resorting to writing my own - ah well, their code is no doubt proprietary, I learnt a lot in the process, and my code has IMHO some improvements!]<br>\n<br>\nSo the problem has two parts<br>\nA) how to package and distribute your library/favorite code snippets<br>\nB) how to get webtalk to load the package .... in a user friendly manner to the developer-user, preferably invisibly to the end-user<br>\nand C) -- no wait the problem has 3 parts --- how the get webtalk parser to recognise the handlers in the script<br>\n<br>\nA) packaging is a no brainer : as an OxT stack.<br>\n <br>\nDistribution: could be<br>\n   A1) within the cgi-bin of the webtalk distribution - easiest for updates - but users own libraries here would be overwritten each time a new version is distributed. Mostly invisible to the user unless they haver their libraries; my CopyFiles  stack can help.<br>\n   A2) in a separately distributed Extensions directory, as the classic LC does. Requires the user to download and drop into the directory.<br>\n   A3) in a file somewhere on a server<br>\n<br>\nB) If webtalk is being run from a server, there is no great problem about loading the package ... there is no reason why one couldn't load any url A1 from the webtalk directory using the javascript Fetch() API, and more generally runScript(readFile.py,xxx) or some such can read any permitted file A2/3 on the server or publicly available on the net. Hiding the loading mechanism so it happens when the user (developer or enduser) uses (or enables?) the extension would need an addition to the webtalk engine such as<br>\n<br>\nload extension (into something)<br>\n<br>\nThe problem comes when webtalk is being run as a file. It appears javascript cannot programmatically access even files within the same directory as webtalk in this mode. But the browser running html certainly loads css and fonts and images from these directories when it loads and displays the stack. So presumably (?? Tom ??) extensions contained in the cgi-bin directory could be loaded when webtalk starts up (into some kind of web object, whose content is available to javascript and hence loadable into a webtalk variable)  - and perhaps better, in response to a javascript reload command. Does this make sense?<br>\n<br>\nC) finally the interpreter has to know what handlers are available in the package once loaded and and able to execute them. We already have one proof-of-concept way to do this - set the script of a button to the desired library, and then one can call any handler in the library with a send command. <br>\n<br>\nIt works. But it really is a hack and messy to implement. In fact it calls for a library script to implement it.<br>\nBetter would be if the hte handler registration feature could be generalised to read a variable pScript and register its handlers. So for the developer-user the code looks like<br>\n<br>\nload extension &lt;name&gt; into tScript<br>\nstart using tScript<br>\n<br>\nand for the end-user there is nothing to see but magic happens.<br>\n<br>\nBTW Tom, do handlers found by the hte extension override built-in ones ie does the interpreter first search for external handlers? This would be useful (for quick bug workarounds, extending commands etc)",
+   "id": 20723,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-03-15T06:03:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\nDistribution: could be<br>\n   A1) within the cgi-bin of the webtalk distribution - easiest for updates - but users own libraries here would be overwritten each time a new version is distributed. Mostly invisible to the user unless they haver their libraries; my CopyFiles  stack can help.<br>\n   A2) in a separately distributed Extensions directory, as the classic LC does. Requires the user to download and drop into the directory.<br>\n   A3) in a file somewhere on a server\n</div></blockquote>\nTwo problems with both of these for normal Webtalkers. (I'm going to coin that phrase. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  - that's a thing now!)<br>\nWhen I say \"normal\", I mean when being run normally in a browser - local instance, as many people running Webtalk will probably start off doing. Browser restrictions will prevent auto-discovery of files in any directory.<br>\nWhat I mean by this is they have to be referenced specifically by filename in calling code somewhere.<br>\nSo you can't (get a list of files in a directory &gt; run that file.lc). You are restricted to hardcoding the function inside a named.js file you specify.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\nB) If webtalk is being run from a server, there is no great problem about loading the package ... \n</div></blockquote>\nYes, and the easiest way is to experiment and see if you run into a CORS restriction.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\nThe problem comes when webtalk is being run as a file. It appears javascript cannot programmatically access even files within the same directory as webtalk in this mode. \n</div></blockquote>\nIt does. As mentioned above.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\n...But the browser running html certainly loads css and fonts and images from these directories when it loads and displays the stack.\n</div></blockquote>\nIt does, and it only does so because these are hardcoded references. Anything that is 'auto-discovered' is going to be blocked.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\n...So presumably (?? Tom ??) extensions contained in the cgi-bin directory could be loaded when webtalk starts up (into some kind of web object, whose content is available to javascript and hence loadable into a webtalk variable)  - and perhaps better, in response to a javascript reload command. Does this make sense?\n</div></blockquote>\nThat does make sense, but again - we come back to the CORS restrictions and auto discovery being blocked. The only way around that if you want to run from your computer and 'locally' (no net), would be to use the cgi-localhost method I implemented -- this turns off all browser restrictions, since you are running in localhost mode. (Then you could have autodiscovery on -- but then you also have shell available to be turned on too, so the world is your oyster).\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20723#p20723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 15, 2026 6:03 am</span></cite>\n...Better would be if the hte handler registration feature could be generalised to read a variable pScript and register its handlers. So for the developer-user the code looks like<br>\n<br>\nload extension &lt;name&gt; into tScript<br>\nstart using tScript<br>\n<br>\nand for the end-user there is nothing to see but magic happens.<br>\n<br>\nBTW Tom, do handlers found by the hte extension override built-in ones ie does the interpreter first search for external handlers? This would be useful (for quick bug workarounds, extending commands etc)\n</div></blockquote>\n\nThe hypertalk extender prefixes any commands with \"hte_\" so your command might look like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>hte_calculateSquareFootOfRoom</code></pre></div>\nIf there was another calculateSquareFootOfRoom hardcoded in interpreter.js or extended-functions.js, then that gets run first. Then the extender things last. But, this is why I prefixed it with \"hte_\" -- you can't declare the same function name twice in javascript. One does not override the other, and would cause a script error. This would stop the interpreter functioning, and you'd see a message \"Interpreter not available\"",
+   "id": 20724,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-03-15T07:23:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I might have <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20726#p20726\" class=\"postlink\" rel=\"nofollow ugc noopener\">a plan-B for you taking shape</a>, which would of course be free of browser restrictions. (it's in the early stages yet, but has file compatibility with webtalk JSON).<br>\nI think it may possibly be better to (one day), move all the plugin auto-discovery stuff into that project, and keep webtalk (browser) as a browser implementation - rather than trying to get it to overcome CORS restrictions (which is something the browser CORS model will always fight you for, ultimately).",
+   "id": 20727,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-03-15T07:46:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nIf there was another calculateSquareFootOfRoom hardcoded in interpreter.js or extended-functions.js, then that gets run first. Then the extender things last. But, this is why I prefixed it with \"hte_\" -- you can't declare the same function name twice in javascript. One does not override the other, and would cause a script error. This would stop the interpreter functioning, and you'd see a message \"Interpreter not available\"\n</div></blockquote>\n\nOK. So in classic terms the hte functions could be considered back scripts (rather than front scripts). I didn't realise handlers were being declared as javascript functions however; I guess that makes sense. Though I don't see why the developer-user needs to see the internal javascript name; name conflicts could be handled with a failure [just as if you try to re-use a reserved word in OxT]. An implementation detail.<br>\n\n<blockquote class=\"uncited\"><div>\nAnything that is 'auto-discovered' is going to be blocked.\n</div></blockquote>\nI'm not sure if this applies but then I'm quite sure what we are talking about... the extension files would be static files in the cgi-bin folder (or resources or something) I wouldn't see them as being dynamically changed after the browser loads the html. (maybe reloads?). OK it's nice to be able to change the script of a button say on the fly, but that's not what I'm suggesting here. <br>\nHmm, maybe I have confused things by suggesting the extension files could be from anywhere on the server (in the webtalk-on-server case) - that could be taken to imply I meant loading the extension dynamically. I don't see any downside if all extensions had to be in the webtalk folder and loaded (or registered and lazy-loaded - like a WordPress extension) when the html is initially loaded. Am I still out of bounds?<br>\n<br>\nOr ... just restrict the whole idea to the server case ... and your cgi-bin method which I seem to have lost the reference to. [I currently launch webtalk from localhost/webtalk with no net involved - is that different? It's certainly different from launching from a url &lt;myIP&gt;/webtalk because I get different permissions] <br>\n<br>\nI think your initial design had in mind that launching webtalk as a file would be the mainstream way of using webtalk stacks; my hunch is the server case is going to be the one that will be taken up by developers. [What do other readers thinks about that? If anyone else is reading this]<br>\n<br>\nYou have after all provided an extremely easy way to set up a  python server, for anyone unwilling  to tackle a full apache server on their computer - although at least on a Mac that is not so very hard. It's actually not all that hard to add livecoderserver cgi to the apache server either. Which reminds I must see if one could add lcs to the python server!",
+   "id": 20735,
+   "notices": [],
+   "subject": "Re: Loading custom script from file",
+   "time": "2026-03-15T11:55:58+00:00"
+  }
+ ],
+ "title": "Loading custom script from file"
+}

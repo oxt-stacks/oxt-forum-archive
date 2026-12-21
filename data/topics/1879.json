@@ -1,0 +1,187 @@
+{
+ "forum": 8,
+ "id": 1879,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I was going to title this thread in a way that was specifically about curl and libCurl, I've concentrated on curl lately because since 2018 all the desktop platforms come with it, but it's occurred to me that there may be some better alternatives to using cURL available, depending on the operating system and version.<br>\n<br>\nSpecifically I was thinking about macOS Cocoa NSURLSession <br>\n<a href=\"https://developer.apple.com/documentation/foundation/urlsession?language=objc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... guage=objc</a> <br>\nIn fact Emily already wrote an xTension Builder wrapper for one of Apple native methods:<br>\n<a href=\"https://github.com/emily-elizabeth/LC_macOSDownloadFileFinished\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/emily-elizabeth/LC_m ... leFinished</a><br>\nWhich is a small enough byte-code module that it could be embedded into a stack library and loaded into memory as needed. (and listed in 'the loadedExtensions' ).<br>\n<br>\nSo rather than name an xTalk library something like cURLlib, I think it should be named in a more back-end-agnostic way, 'General Networking' or something (I'm open to suggestions).<br>\n<br>\nOne thing that may become an issue with using curl via shell and 'open process' is that the 'curl' version can matter, and the curl version that ships with macOS is significantly out dated (v7.x instead of v8+ in macOS 15 Sequoia) and it's X86_64 and not a 'Universal2' binary or ARM64 build. <br>\nYou can easily build/install the latest curl using Home Brew: Brew install curl<br>\nBut that does not override the older intel build that shipped with macOS. Therefore to use this newer build you have to use the full path to the new-version curl binary (or write a xBuilder FFI wrapper around libCurl library).<br>\n<br>\nA good reason to use Extension '.lce' package format (which are actually just renamed .zip files) is that they can include binary libraries and executables. It's not widely known, I guess, but an Extension module library can be written in XT script rather than xBuilder language, and also a 'Resources' folder can be included in such an Extension .lce (zip) module, where builds of a command line tool could be placed for a library script to easily find them (xBuilder includes 'my resource folder' syntax that makes it even easier).",
+   "id": 20324,
+   "notices": [],
+   "subject": "Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-26T16:00:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>all the desktop platforms come with it</div></blockquote>\n\nI assume you mean by 'all', Windows, Linux, and MacOS, and not RiscOS 5, Haiku, or any of the other desktop systems.",
+   "id": 20325,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-26T16:06:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20325#p20325\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 26, 2026 4:06 pm</span></cite>\n<blockquote class=\"uncited\"><div>all the desktop platforms come with it</div></blockquote>\n\nI assume you mean by 'all', Windows, Linux, and MacOS, and not RiscOS 5, Haiku, or any of the other desktop systems.\n</div></blockquote>\nIf you insist on alternative OS's, for which there are no current OXT Community engine builds that support them, curl builds are available for RiscOS 5, and curl is included preinstalled in Haiku OS. So curl being cross-platform, open source, and nearly ubiquitous on all desktop platforms is definitely on the Pros side for the Pros/Cons. Scripts written to use curl, all version numbers being the same, <em class=\"text-italics\">should</em> work the same regardless of underlying curl binaries or OS/platform.<br>\n<br>\nI'm certainly open to suggestions, like using wget on Linuxes or using NSURL stuff on macOS instead of curl for anything that might be an improvement over using curl.",
+   "id": 20327,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-26T16:23:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I started to write a FFI bindings / wrapper library (with help from Claude AI), for using NSURLSession Download Task. It is already working but it needs a bunch <em class=\"text-italics\">more</em> work (specifically, moving the completed URL file data to a file with correct name in a desired location and then closing out the task (de-allocate the NSObject).<br>\n<br>\nThe NSURLSession APIs and its OOP nature (everything is an object). I think will be just about the same amount of complicated as doing the same for libCurl would be, at least to <em class=\"text-italics\">fully</em> wrap. I'm surprised Apple has not added any very-high level easy method for downloading a URL to a file as a single command. Anyway, the big advantages to using the methods built-in to the OS are: the methods are 'non-blocking' by default, and no library binaries needed to make it work on macOS which means the Extension module would be a lot smaller.<br>\n<br>\nWork in progress is here:<br>\n<a href=\"https://github.com/PaulMcClernan/OpenXTalk-Apple_URLSession\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/OpenXT ... URLSession</a><br>\n<br>\nURLSession can do things that libCurl cannot, like have a a download task continue to download after your app (the Engine in our case) has quit... although you could do something like that using the curl command-line tool (vs libCurl) by adding '&amp;' at the end of the command-line to turn it into an background process (unmanaged, no progress, and the only thing you can do with that is 'kill &lt;PID&gt;' if the task is stuck).",
+   "id": 20355,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-28T13:50:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "<blockquote class=\"uncited\"><div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import Foundation\n\nlet url = URL(string: \"https://example.com/file.mp3\")!\nlet (downloadURL, _) = try await URLSession.shared.download(from: url)\nlet destinationURL = URL.downloadsDirectory\n\t.appending(path: \"file\")\n\t.appendingPathExtension(\"mp3\")\ntry FileManager.default.moveItem(at: downloadURL, to: destinationURL)</code></pre></div>\n\nUnlike the data(from:delegate:) method, which returns the downloaded data to the app in memory, the download(from delegate:) method saves the downloaded data directly to the local filesystem.<br>\n<br>\nAfter the download finishes, the method returns a tuple containing a URL pointing to the temporary location where the file was saved and a URLResponse object containing the response metadata.<br>\n<br>\nYou then use the Filemanager class to move the file to an appropriate location, such as an app’s documents or download directory.</div></blockquote>\n\nThis is how Apple tells you to do it in Swift, so it looks like it has improved since Objective C!",
+   "id": 20356,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-28T17:24:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=65\" rel=\"nofollow ugc noopener\">Kdjanz</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20356#p20356\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 28, 2026 5:24 pm</span></cite>\n<blockquote class=\"uncited\"><div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import Foundation\n\nlet url = URL(string: \"https://example.com/file.mp3\")!\nlet (downloadURL, _) = try await URLSession.shared.download(from: url)\nlet destinationURL = URL.downloadsDirectory\n\t.appending(path: \"file\")\n\t.appendingPathExtension(\"mp3\")\ntry FileManager.default.moveItem(at: downloadURL, to: destinationURL)</code></pre></div>\n\nUnlike the data(from:delegate:) method, which returns the downloaded data to the app in memory, the download(from delegate:) method saves the downloaded data directly to the local filesystem.<br>\n<br>\nAfter the download finishes, the method returns a tuple containing a URL pointing to the temporary location where the file was saved and a URLResponse object containing the response metadata.<br>\n<br>\nYou then use the Filemanager class to move the file to an appropriate location, such as an app’s documents or download directory.</div></blockquote>\n\nThis is how Apple tells you to do it in Swift, so it looks like it has improved since Objective C!\n</div></blockquote>\nNSURLSession and Swift's 'URLSession' are basically the same API Swift is less verbose about creating objects and getting properties (and a lot of other things compared to Obj C). I know there is bridging possible between the two. I do think Swift is better for human readability. I will often look at both versions of the Apple's docs pages. I'm not sure how to bind to Swift.framework (I think it is possible) or how to translate Swift into foreign function binding strings (depends on the calling conventions Swift uses, I guess?), but I've got pretty good grasp on translating to xBuilder bindings based on the Obj C docs.<br>\n<br>\nI just updated the repo a little bit more. <br>\nCallbacks working, you don't need to do anything to check progress, it will report back (success/fail) when the DL task has ended. So that's easier/better than having to manage 'open process &lt;curlcommand&gt;' instances with a polling-loop script.<br>\nBetter Error / Success handling being added too.<br>\n<br>\nStill need handler to move completed files from the downloaded cache files to final destination file.<br>\nIt's coming along,<br>\nMaybe Sunday Brunch-time Work.<br>\n<br>\nLike Curl there are a TON of options.<br>\n<br>\nThere are also bunches of different protocols supported by both, beyond https:// and sftp:// such as local netork smb:// afp://(apple file protocol) and more,  even gopher://  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20360,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-02-28T22:18:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "USRSession DownloadTask fails when trying to download those speed-test files (100mb.bin,1000mb.bin). That server may be intentionally configured a certain way, so this Extension may need to use a different method for those.<br>\nWith those two files I'm getting an error:<br>\n\"NSURLErrorNetworkConnectionLost is error -1005\" as mentioned in this Apple tech-note:<br>\n<a href=\"https://developer.apple.com/library/archive/qa/qa1941/_index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/library/arc ... index.html</a><br>\n<br>\nIronically, this URLSession based method has no problem downloading GitHub-Pages hosted files! Even with a larger (53mb) file. So this is the opposite of the problem I had <em class=\"text-italics\">trying</em> to get both of these test-file sets using the IDEs libURL library. I believe our libURL is built on top of a statically-linked-at-engine-build-time copy of libCurl? (...on Desktop OS' anyway, it's different with Emscripten engine where it uses HTML5 web 'native' API)<br>\n<br>\nUsing curl command line via 'Open Process' works fine for <em class=\"text-italics\">both</em> sets of files, but with that method there has to be a script that keeps reading / polling the stdout coming from <em class=\"text-italics\">each</em> curl download process in order to track each download's progress and manage clean-up when each download finishes.<br>\n<br>\nI was thinking, with any of these methods, it would make sense to have a set amount of max-simultaneous downloads (maybe capped at 8 or 16 active downloads at a time) and then queue any more download requests so that they wait for an open DL slot. That way a 'checkDownloadsProgress handler would only have to check for up-to 8 or 16 (whatever the max is set) running downloads each time the polling check handler is triggered.",
+   "id": 20412,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-03-02T15:46:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Using Apple's USLSession DownloadTask the extension basically is doing the same thing that curl cli script is doing with 'open process \"curl ...\", which is: initiate the https protocol request to download to a file in the system's temp documents folder, checking it for progress, and reporting back when the task has ended, which doesn't necessarily indicate a successful file transfer, just means that it stopped running for some reason, so some verification of the downloaded data may then be needed (ie comparing bytes length, checking file type signature, etc.)<br>\n<br>\nI've also added in the demo stacka quick stack 'magic number\" filetype check handler fileIsStack(), making sure file begins with 'REVO' (I should add MetaCard's signature, and 'scriptOnly' stacks too for completeness) before trying to reference, open or clone a generically-named temp .tmp file as if it were a Stack.",
+   "id": 20414,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-03-02T16:47:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Another (arguable) advantage of using Apple URL handling APIs is that we could probably have that macOS Native Download UI, where a file icon pops into existence and and does an animation of flying down into the Downloads folder icon in the Dock, and it adds a DL progress-bar linked to that file's progress to the Download's folders Dock Tile, you know like Safari does.",
+   "id": 22491,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-06-09T14:51:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That last posting was:<br>\n<br>\n1. Gnomic almost to the level of incomprehensibility.<br>\n<br>\n2. NOT cross-platform at all (i.e. totally Mac only).<br>\n<br>\nWhich slightly defeats earlier remarks about being cross-platform.",
+   "id": 22493,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-06-09T15:04:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22493#p22493\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 3:04 pm</span></cite>\nThat last posting was:<br>\n<br>\n1. Gnomic almost to the level of incomprehensibility.<br>\n<br>\n2. NOT cross-platform at all (i.e. totally Mac only).<br>\n<br>\nWhich slightly defeats earlier remarks about being cross-platform.\n</div></blockquote>\n\n1) Anyone who's ever downloaded a file with Safari in the last 15 years or so should know what I'm talking about there. But I did go back and add some wording to try to be more clear about what I was referring to.<br>\n<br>\n2) CURL is not at all \"mac only\", using Apple's URLSession API is (macOS and iOS) only, but the demo stack demonstrates both (if you've install the URLSession Extension).<br>\n<br>\nThis thread is about research / work in progress / request for feedback and/or help in making it work.<br>\n<br>\nCurl is the obvious choice for Linux (and alternative OS like Haiku) and also works on macOS. It would need to include Windows build of curl with the package for Windows users (although Win 11 may have curl pre-installed or it may have a curl-compatible command line download tool instead).<br>\n<br>\nUsing Apple's APIs to do the same sort of thing would mostly make it more natively mac-like as far the UI animation, although Apples API does behave a differently than curl when it comes to tricky situations like the odd '303 redirect' problem or no response headers returned from remote server.",
+   "id": 22497,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-06-09T19:39:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"Anyone who's downloaded a file with Safari\": what a sweeping, dismisseth, arrogant statement.<br>\n<br>\nMy Mum who is pushing 96 uses Safari on a regular basis, and downloads recipe cards, photos from her grandchildren, and so on.<br>\n<br>\nShe knows less about the inner workings of her computer than I know about Sharada script for Indian Prakrits (and, right now, I know very little indeed).<br>\n<br>\nWhile my Mum may be a bit of a 'freak' in terms of longevity, her level of ignorance re the inner workings of web browsers is common place.<br>\n<br>\nLast week, a pea-brained 14 year old in my school started a piece of writing with \"Everybody knows that . . .\" and experienced the full sarcastic wrath of Richmond.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 22506,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-06-10T07:08:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22506#p22506\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 10, 2026 7:08 am</span></cite>\n\"Anyone who's downloaded a file with Safari\": what a sweeping, dismisseth, arrogant statement.\n</div></blockquote>\n\nZero 'compute' or programming expertise required. it only requires working EYEBALLS to see the icon animations I was talking about. If your 96 yr old Mum uses Safari to download files regularly, then I'm 100% sure that she's seen these icon animations, they've been in Safari for at least a decade. It's not arrogant. \"Anyone who's ever...\" is a common turn of phrase and it's accurate here.",
+   "id": 24931,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-09T19:41:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22497#p22497\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 7:39 pm</span></cite>\nThis thread is about research / work in progress / request for feedback and/or help in making it work.<br>\n<br>\nCurl is the obvious choice for Linux (and alternative OS like Haiku) and also works on macOS. It would need to include Windows build of curl with the package for Windows users (although Win 11 may have curl pre-installed or it may have a curl-compatible command line download tool instead).\n</div></blockquote>\n\nI'm working on the assumption (okay, an assumption reaffirmed by my own observations and testing), that libURLDownload (for whatever reason) is unreliable / broken. CURL is indeed the obvious choice, but it's not included on all linuxes. Also, due to different versions of CURL, there's differences in the syntax across various OSs, and earlier versions of the CURL library are vulnerable to MITM data injection packet attacks. (This was hardened with SSL packet verification in later versions).<br>\n<br>\nSo, I'm looking into what I can do about it.<br>\n<br>\nI don't want to rely on someone else's solution (mainly licensing: I want to have something the OXT project owns, no tie-ins, no restrictions).<br>\n<br>\nI'll likely create an in-engine solution. I'd rather weave it into the engine, rather than having an extension, (so, dll, or bundle) because it's really got to run on the same thread as the engine, and I'd want it to be efficient.<br>\n<br>\nIt'll be built into OXTL7, but my aim is the engine source (c source and headers), I'll upload for people to weave into their engines / forks. That's if it works (I'm getting ahead of myself) -- may well take a week or two to get it perfected.<br>\nNeedless to say, testing in OXTL7 will be a good test because it'll have to work in every OS that way, but the aim is I can hand over something a bit more reliable.",
+   "id": 24937,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-09T22:00:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Wrapping libcurl itself (not shelling out to curl) would solve this. An extension would bring its own current build, so no OS version or syntax mess. It would run on the engine thread with no shell process to poll, and the cap on simultaneous downloads is already built in. libURL still has the driver hook tsNet used, so after one setup call a curl driver could sit behind <strong class=\"text-strong\">get url</strong>, <strong class=\"text-strong\">put url</strong> and <strong class=\"text-strong\">post</strong> without changing existing stacks.",
+   "id": 24941,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-10T01:10:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "\"because it's really got to run on the same thread as the engine\"<br>\nWhy is that? <br>\n<br>\nI was thinking that using external curl, via the cli, using 'open process tMyCLI <strong class=\"text-strong\">for neither</strong> form' ('neither' makes it a background task) a script library could init downloads each in it's own subprocess that run until the task is finished, could have it calculate an ETA first, and do minimal polling to see if process ended ( when it's ProcessID = 0 ).  The limit for simultaneous downloads would depend on how many threads your CPU handle and how much bandwidth to your connection. <br>\n<br>\nI also like the idea that this method should work with <em class=\"text-italics\">any</em> xTalk, that can run shell sub-processes, better if it can launch background processes with some way to monitor progress (even if  that is just checking the current file size of DL file in cache folder)<br>\n<br>\nI'm all for wrapping libCURL shared library as an extension for v9 based engines too.<br>\nOr for static linking libCURL including it in with the engine binary.<br>\nWhatever gets the gob done.<br>\n<br>\nThis is the sort of generally useful functionality that I think is a good candidate for a 'Universal' or 'Unifying' library that handles delegating a task like 'downloadURLtoFile' to any available API or implementation based on 'best available'. Your scripts woulds call 'downloadURLtoFile' but that handler may be using Apple's NSURL or it could be using command-line curl, or an curl wrapper extension, or HTML5 API, or whatever on the back-end.",
+   "id": 24945,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-10T06:00:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Yeah, I’m with you on having one command that uses whatever backend is available.<br>\n<br>\nThe download doesn’t have to run on the engine thread, you just need to handle calls back into the engine safely. Libcurl can handle multiple downloads without blocking, whether it’s in an extension or built into the engine.<br>\n<br>\nI did oversimplify the download cap bit. Connection limits aren’t quite the same thing, so we’d still need a queue.<br>\nFor v9, I’d use the libURL driver hook so existing stacks could use it too. The subprocess approach makes sense for other xTalks. Same commands, different guts.",
+   "id": 24950,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-10T15:22:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I only just read these posts. It's already implemented in OXTL7 as of late night yesterday. Proven and working across all the platforms that OXTL7 is running on, tested on real hardware, built manually. Now enables OXTL7 to update online again. <br>\nUp to you if you want to use it. Link is <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=590\" class=\"postlink\" rel=\"nofollow ugc noopener\">on the download page</a>, and if you don't want to use it, that's also fine of course.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 24964,
+   "notices": [],
+   "subject": "Re: Building a new Internet file transfer, cURL wrapper library",
+   "time": "2026-10-11T05:26:12+00:00"
+  }
+ ],
+ "title": "Building a new Internet file transfer, cURL wrapper library"
+}

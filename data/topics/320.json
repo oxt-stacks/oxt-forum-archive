@@ -1,0 +1,147 @@
+{
+ "forum": 8,
+ "id": 320,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So this morning, after much learning-up on Linux Desktop specifications (<a href=\"https://www.freedesktop.org/wiki/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.freedesktop.org/wiki/</a>) and other related topics, I was able to build an AppImage from the copy of OXT I had on my Ubuntu Studio desktop.<br>\nThis OpenXTAlk.AppImage appears to work as intended. I'm not entirely sure exactly how portable it is, but it does include chunks-o-Linux like GTK and such other libs (I will probably add some more includes, such as eSpeak voices for Linux TTS).<br>\nIt could probably be trimmed down some too, some very common dependencies sym-linked to their standard locations. Currently the AppImage is 1.1GB (ignore the 1.4GB size in the screenshot, that was a different build), that's with a few small-ish extras thrown in, like the FluidSynth Builder Extension with a small default musical soundbank .sf2 file. I used basic zip compression on it to see if would shrink it any (an AppImage already is compressed, Squah fs) but it only shrank to about 100mb smaller, 7zip, different settings or something else might be able to shrink it better.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=343\" class=\"postimage\" alt=\"AppImageSuccess.png\"></dt>\n\t\t\t\t\t\t<dd>AppImageSuccess.png (245.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFrom quick tests it appears to work OK, even when I move the AppImage to another drive/directory, the message-box works, SVG icons rendered, my FluidSynth lib is producing sound. Dictionary <em class=\"text-italics\">tries</em> to launch into the systems web browser but doesn't (have to look at that soon, because the browser widget does work on Linux 64bit), I downloaded some community stacks though revOnline stack, etc.<br>\n<br>\nSo this is a real good starting point for making a super-easy to use, highly distro-agnostic OXT build for Linux.<br>\nHave to do some testing copying it to other Linux/*Nux (helloSystem/FreeBSD?)",
+   "id": 1763,
+   "notices": [],
+   "subject": "Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-26T19:09:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Congratulations!<br>\n<br>\nThat is amazing work.",
+   "id": 1764,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-27T10:03:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1764#p1764\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 27, 2022 10:03 am</span></cite>\nCongratulations!<br>\n<br>\nThat is amazing work.\n</div></blockquote>\n\nThanks! I'm fairly happy with the first results. I've now tried it on several different live USB and installed Linux I had already set up (Ubuntu Studio Installer Live Boot, Xubuntu both Boot Image and Installed) and they all worked as expected, depending on the distro the AppImage file immediately displayed as the OXT icon. The dictionary launches in external browser still, but that works fine, no message box weirdness, SVG icons displaying properly, the important stuff seems to work fine. It does bring up the LC account registration on first run, but that could be fixed with a simple shell script that creates the dummy 'license' file (which is really the only reason to make an \"installer\" app, and will go away when the Engine is rebuilt without that stack emedded)<br>\n<br>\nIt did NOT run on the FreeBSD based helloSystem even though I did install the LinuxRuntime (Compatibility layer uses Debian.img instead of CentOS bits), but I think there's more setup that needs to be done to the app to make it work on this OS. <br>\n<br>\nThere's another macOS-like FreeBSD distro called airyxOS that I just found out about that I'll likely try tonight.<br>\nIt's striving for even more than helloSystem, they actually have some macOS binary compatibility going on (basic UI apps even)!",
+   "id": 1766,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-28T03:28:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Any chance you can PM me the AppImage so I can give it a whirl<br>\non my Xubuntu boxes?",
+   "id": 1767,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-28T07:07:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Me too please :)<br>\nCan't wait to try this out. I can test in Devuan, Xubuntu, and Ubuntu",
+   "id": 1769,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-29T17:31:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Yes, I could upload it to MEGA or a GoogleDrive so you guys can give it a spin (it would be a 1.1GB DL). I just wanted to do some testing, maybe a few cleanups, finish up a few things before doing even a sort of Beta package, but I guess we could call it a \"Developer Preview\". I more or less just wanted to see if it would work out well as a portable packaging format for OXT, but I am pleased with how easy it is to get it \"installed\" on Linux now ( there is no install, you just make it executable and double click it, very much like a Mac .app bundle!)<br>\n<br>\nSo for one thing, as a result of testing this same appimage on different distros, I've discovered that the problem with the message-box being unusable in certain situations on Linux is actually related to the Tools palette, and likely some sort of conflict between XFCE (in Xubuntu 20.x.x) and the way that the Engine does it's \"palette stack\" to the window. I believe the issue is actually caused by the Tools palette's behavior script, which gets attached to it at IDE startup, and may be related to \"tool tip\" mouse-hover checking. I do know a workaround (make it a don't use \"palette stack\" make it top-level), which I've tested and it does make that issue disappear and doesn't seem to affect anything else. I know how to programmatically get the Desktop Environment's name on Linux so the fix could be applied conditionally based on that sort of info so as to not affect any other distros that don't have this issue (I didn't have any of this particular problem with Ubuntu Studio and KDE Plasma DE, this incompatibility bug might only be specific to XFCE DE).",
+   "id": 1770,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-30T01:56:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tergolap",
+   "author_id": 1691,
+   "html": "Congratulations! That's great news.<br>\n<br>\nWhy not upload it to <a href=\"https://www.appimagehub.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">AppImagHub</a>? Is there still a license issue?",
+   "id": 1771,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-30T18:35:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1691\" rel=\"nofollow ugc noopener\">tergolap</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1771#p1771\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 30, 2022 6:35 pm</span></cite>\nCongratulations! That's great news.<br>\n<br>\nWhy not upload it to <a href=\"https://www.appimagehub.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">AppImagHub</a>? Is there still a license issue?\n</div></blockquote>\n\nI'm not aware of any licensing issues that would prevent it from being distributed via appimagehub of any other repo of AppImages, or any other packaging format that I'm aware of. For some a five or so years now there's been a LCC Server Docker container available on Docker sites, which is a containerizing format that is somwhat similar to .AppImage package.<br>\n<br>\nAnd as far as debranding, I've made only good-faith efforts to both make a clear distinction of this project from any commercially available product, so as to not confuse anyone's customers, while also retaining the appropriate copyright notices and info on the origins of the base on which OpenXTalk DPE is currently being built on top of. So if I missed something critical or something is wholly unacceptable to some party, then they would have to notify me / us so that it can be fixed in a <strong class=\"text-strong\"><em class=\"text-italics\">REASONABLY</em></strong> timely manner (emphasis for a very particular reason, but not directed at you guys).<br>\n<br>\nThe only licensing issues <em class=\"text-italics\">might</em> come from the older versions of OpenSSL (on Windows only?), there is an exception made in the GPLv3 license for LiveCode Community Edition for OpenSSL. In the newest versions of OpenSSL the license is the more liberal Apache license. I believe that would only be an issue for something puritan, that strictly requires FOSS / GPL only.",
+   "id": 1773,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-31T19:28:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This has me thinking a lot about trying to build some other xTalk distributions in a similar way, like package a Web/JS based 'engine' (there's actually a few of these available in open source) packaged up with something like Electron app maker tools (which as I hear can directly build AppImages).<br>\n<br>\nIn particular I'd like to try packaging the JAVA based OpenXION Interpreter for running on FreeBSD (helloSystem/airyxOS). I've been playing around with OpenXION a bunch, using 'Open Process' from within OXT in an \"OpenXION Console\" stack that I've built.<br>\n<br>\nI think it could be very cool to have an OS with a very capable xTalk (which OpenXION is), integrated or otherwise available as a system-wide scripting/automation tool, a sort of \"what-if\" scenario: \"What if 'AppleScript' had been built by Dan Winkler?\"",
+   "id": 1774,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-03-31T20:04:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I would definitely love to have this AppImage as well. Linux Mint MATE 20.3 Una here, though I could throw it at other things as well, I have a spare computer or two here.",
+   "id": 1889,
+   "notices": [],
+   "subject": "",
+   "time": "2022-05-14T05:11:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1889#p1889\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 14, 2022 5:11 am</span></cite>\nI would definitely love to have this AppImage as well. Linux Mint MATE 20.3 Una here, though I could throw it at other things as well, I have a spare computer or two here.\n</div></blockquote>\n\nI hope to have another build ready for others to test in the next few weeks.<br>\n<br>\nI saw a tiny little Intel Atom board running OpenStep 4.2 natively inside a miniature NeXT Cube styled case...with stuff like these tiny X86 instruction-set single-board computers showing up, we will likely <em class=\"text-italics\">always</em> have something available that can run our OXT apps, and it'll be able to fit into your pocket eventually, if they haven't gotten there already.",
+   "id": 1890,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-05-16T21:30:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ready to test as soon as you can lob it in my direction.<br>\n<br>\nWould really love a 32-bit version were that possible.<br>\n<br>\nI do feel that pictures of a row of PCs running OXT with kids doing stuff with it<br>\nwould make fantastic publicity for OpenXTalk.<br>\n<br>\nQuite apart from the fact that I would make the materials from my teaching courses<br>\nfreely available for use with OXT.<br>\n<br>\nThe only possible downside at the moment is that as 90% of them run Windows on their<br>\nmachines at home they will have to do Homework with LiveCode 9.6.3.",
+   "id": 1891,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-05-17T08:52:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1890#p1890\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 16, 2022 9:30 pm</span></cite>\nI hope to have another build ready for others to test in the next few weeks.\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> Amazing. Brilliant work",
+   "id": 1903,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-05-22T11:48:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1891#p1891\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 17, 2022 8:52 am</span></cite>\nI do feel that pictures of a row of PCs running OXT with kids doing stuff with it<br>\nwould make fantastic publicity for OpenXTalk.\n</div></blockquote>\nI work in a school, but the IT is centrally managed unfortunately.<br>\nI wish I did have the power to suggest that kids learn OXT, however I'm not a teacher - I'm sure there are certainly enough to fill a couple of classrooms (60+) who would be interested.\n<blockquote class=\"uncited\"><div>\nThe only possible downside at the moment is that as 90% of them run Windows on their<br>\nmachines at home they will have to do Homework with LiveCode 9.6.3.\n</div></blockquote>\nThat is a huge downside, that 90% of people run Windows, just because that's what their computer came with.",
+   "id": 1904,
+   "notices": [],
+   "subject": "Re: Portable Linux OXT distribution AppImage packaging",
+   "time": "2022-05-22T11:52:20+00:00"
+  }
+ ],
+ "title": "Portable Linux OXT distribution AppImage packaging"
+}

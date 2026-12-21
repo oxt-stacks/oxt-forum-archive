@@ -1,0 +1,37 @@
+{
+ "forum": 16,
+ "id": 1191,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'd like to welcome udi ( @udiOXT ) to our forums!<br>\n<br>\nUdi is the community member from Japan that, about 20 years ago, wrote the makeSMF/playPMD library which is at the center of the OXT General Music library, thanks to it being released into public domain. The original leveraged QuickTime musical instruments as a playback engine on macOS Classic &amp; OS X and Windows. Prior to that the 'PMD' musical grammar, which is a super-set of the HyperTalk 'playSentence' grammar, was used with an XCMD called UxMIDI (which I gather would communicate MIDI data with external devices? Since it supported up to 32 channels back then).<br>\n<br>\n'OXT General Music' merged a slightly modified version of makeSMF/PlayPMD with my own MIDI/SoundFont related scripts library, and packaged it as an Extension Library (which get loaded when the rest of IDE libraries do). Instead of using Apple's now-defunct Quicktime' for MIDI playback, OXT GM tries to automatically route the resulting MIDI Data to any MIDI player engine that it is aware of, starting with searching for certain Builder extensions (OXT FluidSynth. AppleAVMIDI Player), failing that it falls back to looking for other playback methods such as command line tools, or MCISendString (on Win32+), or 'play as videoClip' (which works on Android).<br>\n<a href=\"https://github.com/OpenXTalk-org/org.openxtalk.library.generalmusic\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/org.op ... neralmusic</a><br>\n<br>\nSome of the stacks on udi website have been updated recently.<br>\nBesides the MIDI/music stacks, there's some other nice stacks and things on the web site:<br>\n<a href=\"http://udimac.web.fc2.com/livecode/withLivecode.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://udimac.web.fc2.com/livecode/withLivecode.html</a><br>\n<br>\nAlso the original HyperCard / XCMD stuff:<br>\n<a href=\"http://udimac.web.fc2.com/stack/tool.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://udimac.web.fc2.com/stack/tool.html</a>",
+   "id": 10975,
+   "notices": [],
+   "subject": "UDI add ins for RunRev/LC (and OXT), HyperCard, SuperCard",
+   "time": "2024-09-25T23:47:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "udiOXT",
+   "author_id": 2145,
+   "html": "Thanks for the welcome, Paul.<br>\n<br>\nXCMD UxPlayMidi, the original makeSMF/playPmd, created QuickTimeMusic(QTMA) data directly from playSentence and had QuickTime play it. It was smarter than makeSmf/playPmd because it did not go through SMF.<br>\n<br>\nQuickTime no longer supports MIDI (why? Why, Apple!), I thought makeSMF/playPmd was dead. But you brought it back to life. I am very happy. I am very grateful.<br>\n<br>\nI can't spend as much time programming as I used to, but I still write code now and then. xTalk is fun.<br>\n<br>\nUDI",
+   "id": 11065,
+   "notices": [],
+   "subject": "Re: UDI add ins for RunRev/LC (and OXT), HyperCard, SuperCard",
+   "time": "2024-10-02T02:23:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2145\" rel=\"nofollow ugc noopener\">udiOXT</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11065#p11065\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 02, 2024 2:23 am</span></cite>\nThanks for the welcome, Paul.<br>\n<br>\nXCMD UxPlayMidi, the original makeSMF/playPmd, created QuickTimeMusic(QTMA) data directly from playSentence and had QuickTime play it. It was smarter than makeSmf/playPmd because it did not go through SMF.<br>\n<br>\nQuickTime no longer supports MIDI (why? Why, Apple!), I thought makeSMF/playPmd was dead. But you brought it back to life. I am very happy. I am very grateful.<br>\n<br>\nI can't spend as much time programming as I used to, but I still write code now and then. xTalk is fun.<br>\n<br>\nUDI\n</div></blockquote>\nThe 'QuickTime Musical Instruments' are actually still part of the macOS, the 4mb Roland GS (.DLS) Soundset is now buried deep inside the CoreAudio.framework Not sure why they removed support from QuickTime X, but AVMIDIPlayer API can perform the same task. OXT FluidSynth wrapper extension, is also available to play MIDI w/ SoundFonts on Linux and Windows (and also woks on macOS).<br>\n<br>\nElsewhere you asked about the MIDI RunList format that I use. It's basically like a time-stamped MIDI message list in a text-based format with timestamps limited to milliseconds (not microseconds or nanoseconds). I've used it to record MIDI input events, and to convert 'playSentence' into a list that can animate notes on my Piano Widget.<br>\nIt looks something like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>0 NoteOn Ch:10 36 127\n250 NoteOff Ch:10 36 0\n250 NoteOn Ch:10 38 127\n500 NoteOff Ch:10 38 0</code></pre></div>\n\nSo I can also read in SMF .mid and convert channels data to this format. To convert from this list format into a 'playSentence' one would have to subtract the note-on time from the note-off times and then figure out I if the number of milliseconds is close enough to a specific note duration at a given beats-per-minute. I have a function in the 'General Music' library that can generate a list of common note durations (w. h.. s3 q3 etc.) and their approximate length in milliseconds at a specific tempo. It's much easier to go from 'playSentence' to MIDI than it is to do the reverse. I wrote a script that converts 'playSentence' to an x/y grid, the intention being able to generate 'piano roll' style scrolling animation of the MIDI data.",
+   "id": 11083,
+   "notices": [],
+   "subject": "Re: UDI add ins for RunRev/LC (and OXT), HyperCard, SuperCard",
+   "time": "2024-10-03T01:01:54+00:00"
+  }
+ ],
+ "title": "UDI add ins for RunRev/LC (and OXT), HyperCard, SuperCard"
+}

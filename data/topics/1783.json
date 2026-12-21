@@ -1,0 +1,17 @@
+{
+ "forum": 21,
+ "id": 1783,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Filing my own bug report... well, I guess, why not.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nAs you may know, when we are formatting fields in Webtalk, either using commands like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textStyle of char 1 to 4 of field \"text\" to bold</code></pre></div>\n\nor by using the formatting palette and doing the same thing.<br>\n<br>\nAll of these formattingCommands get stored in an array for the field. We can check what the formattingCommands are by running:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the arraydata(\"formattingCommands\") of fld \"text\"</code></pre></div>\n\nThis would output each command we used to format the text.<br>\n<br>\nIf we change the name of the field, from \"text\" to say \"styledtext\", all of these commands get adjusted for us in the formattingCommands array automatically.<br>\n<br>\nOkay, so far so good.<br>\n<br>\nHowever, I spotted a logic error. (I just didn't think of this until now, although it is fairly obvious when you think about it).<br>\nIf I was to insert another word (perhaps \"OOPS\") before char 1 to 4 of field \"styledtext\", just simply by typing it in the field, it'll look okay until you save and reopen.<br>\n<br>\nWhy?<br>\nBecause when the stack reopens, it'll run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textStyle of char 1 to 4 of field \"styledtext\" to bold</code></pre></div>\n\nAh, that will format the word \"OOPS\" as bold instead of our original word.<br>\n<br>\nTo fix this, I just need to ensure that when we have a styledText field, the interpreter adjusts the character ranges for the formatting as needed. I've just got to work out how.<br>\n<br>\nEdit: Ah, yes - the mutationObserver (I always forget that, even though I made notes on it!)",
+   "id": 19103,
+   "notices": [],
+   "subject": "formattingCommands modification",
+   "time": "2026-01-17T17:45:59+00:00"
+  }
+ ],
+ "title": "formattingCommands modification"
+}

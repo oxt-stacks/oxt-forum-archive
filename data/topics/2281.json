@@ -1,0 +1,87 @@
+{
+ "forum": 35,
+ "id": 2281,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "Hi there,<br>\n<br>\nIs it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?<br>\nOn LC I used to use a Widget called SVG Color made by pthirkell (community.thirkell.widget.multicolorsvg)<br>\nI just installed it on OXT-Beyond and it works OK but it is off course not shown in the webversion of the IDE and StackPlayer.<br>\n<br>\ngreetings,<br>\n<br>\nWilliam",
+   "id": 26457,
+   "notices": [],
+   "subject": "Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-17T13:05:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Hi William,<br>\n<br>\nYou don't need a separate widget anymore. Import your SVG as an image (File &gt; Import as Control &gt; Image, or drawingSvgCompile in a script) and it keeps all its colors, gradients, style sheets and clip paths. Because it's built into the engine and not a widget, it works the same in the desktop IDE, the web IDE and the Stack Player.<br>\n<br>\nFor a quick tour, open SVG Lab from Home &gt; Examples (it also runs online). It shows recoloring an SVG on the fly too.<br>\n<br>\nSeth",
+   "id": 26458,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-17T13:24:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "Thanks!<br>\n<br>\nOn a widget I can simple do this: set the foreColor of widget \"star\" to \"0,255,0\"<br>\nHow does it work when I import a SVG file as an image?<br>\nIn the SVG code I see this: &lt;ellipse id=\"Oval\" fill=\"#EDC62D\" cx=\"53\" cy=\"51\" rx=\"53\" ry=\"51\"&gt;&lt;/ellipse&gt;<br>\nCould you give a simple example?<br>\n<br>\nGreetings,  William",
+   "id": 26461,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-17T14:28:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "An SVG image doesn't have a foreColor like the widget does, but it's easy: keep the SVG text, swap the color, and compile it again.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- once: store the SVG source with the image\nput url (\"file:\" &amp; tPath) into tSVG\nset the cSVG of image \"star\" to tSVG\nset the text of image \"star\" to drawingSvgCompile(tSVG, \"all\")\n\n-- any time you want a new color\ncommand recolorSVG pImage, pOld, pNew\n   local tSVG\n   put the cSVG of image pImage into tSVG\n   replace pOld with pNew in tSVG\n   set the text of image pImage to drawingSvgCompile(tSVG, \"all\")\nend recolorSVG\n\nrecolorSVG \"star\", \"#EDC62D\", \"#00FF00\"\n</code></pre></div>\n\nBecause the colors are just text, you can change each one separately, so multicolour icons work fine. It runs the same on desktop, in the web IDE and in the Stack Player. SVG Lab in Home &gt; Examples does this live if you want to see it.<br>\n<br>\nIf you'd rather keep using pthirkell's SVG Color widget, that's fine too. You can install it in the web IDE the same way you did on the desktop, and it will work there as well.",
+   "id": 26462,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-17T14:32:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>If you'd rather keep using pthirkell's SVG Color widget, that's fine too. You can install it in the web IDE the same way you did on the desktop, and it will work there as well.</div></blockquote>\n\nLast time I tried installing a packaged .lce extension on the web IDE it was all kindsa wonky. <br>\n<br>\nAny chance that got fixed? <br>\n<br>\nThe 'ultimate' there would be to have a .wasm build of the 'toolchain' lc-compile, that we could actually build extensions right in the Web IDE. <br>\n<br>\npthirkell's SVG Color widget development was going well until LC shoe-horned SVG support into image controls with  'drawCompile' (which until OXT Beyond, there was no way to extract the original SVG xml back out), after that the Color SVG widget basically got abandoned because LC claimed the Engine now had full-color SVG support (it's still only a partial implementation of SVG, can't handle fonts, and I doubt image data embedded into SVGs works, though I never tested that).<br>\n<br>\nAnyway, I still like the idea of pthirkell's SVG Color widget, that is I like NOT having to drawCompile SVG XML into some bytecode format, and the DE-compiling/recompiling it when I want to make any changes (that's NOT the xTalk 'live' way of doing things). Unfortunately that Widget only ever implemented even less of SVG XML, it only does the muliple-SVG paths/shapes each with their own color properties. With a LOT more work it could be turned into a much better 'SVG Widget'.",
+   "id": 26533,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-19T15:52:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Some time ago, I'd started working on a widget meant to one day be a drop-in replacement for 'classic' Graphic Controls, but also as a replacement for \"SVG Path\" widget, but that would also include support for multiple SVG path/shapes, with individual color/pattern/gradient fills and strokes.<br>\n<br>\nThat widget development came out of the realization that there was currently no easy way to match the vector graphics capabilities of Tom's WebTalk engine, and so no easy path for an accurate Webtalk importer.<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=21117#p21117\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=21117#p21117</a><br>\nDevelopment of that widget got put on hold for a while (mostly because of my own personal matters), and is still on hold for now, unless someone else wants to pick it up and run with it! The xBuilder source for it is on a Github repo (see the thread I linked to), feed it to Claude, go for it!<br>\n<br>\nI've long wanted to build enhanced widget-based replacements for all of the classic controls (there's another repo where I have collected, prototypes for that goal), the reason being that libSkia should render widgets identically (all fonts being the same) on any platform. In particular, 'Graphic' and 'image' classic controls could do a lot more if they had libSkia canvas for the back-end drawing (last I checked the 'classic controls' use the older Cairo drawing library).",
+   "id": 26535,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-19T16:17:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Paul! A few things:<br>\n<br>\nMulticolored SVG already works: drawingSvgCompile (or File &gt; Import As Control &gt; Image File... and pick an .svg) makes an image where every shape keeps its own fill, stroke and gradient.<br>\n<br>\nWidgets can draw it too: put image from data tDrawing into tImage, then draw tImage into my bounds of this canvas. No SVG parsing in LCB needed.<br>\n<br>\nClassic graphics already draw with Skia, same as widgets. Cairo is only used around the edges: on Linux to put the finished picture on screen and for Pango's fonts, and for printing to PDF. Text comes from each platform's font system for both, so fonts can differ by platform either way.<br>\n<br>\nFor 0.2.8-dp3 (probably next week) I'm adding a small SVG Drawing widget: give it SVG text and it shows the whole thing, multicolored and scalable. Existing controls don't change. I'll post when it lands.",
+   "id": 26540,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-19T17:11:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26540#p26540\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 19, 2026 5:11 pm</span></cite>\nMulticolored SVG already works: drawingSvgCompile (or File &gt; Import As Control &gt; Image File... and pick an .svg) makes an image where every shape keeps its own fill, stroke and gradient.\n</div></blockquote>\nYes it keeps it, <em class=\"text-italics\">but</em> it keeps it in some weird byte format that the renderer uses, not in normal SVG XML, so if you want the edit the SVG XML manually, you have to use OXT-Beyond's new draw-DE-compile functionality. Which is much better than what we had, previously having had no way to do anything with it beyond rasterizing it to a pixel image format.<br>\n\n<blockquote class=\"uncited\"><div>Widgets can draw it too: put image from data tDrawing into tImage, then draw tImage into my bounds of this canvas. No SVG parsing in LCB needed.</div></blockquote>\n\nI'll have to test this theory to make sure the 'image' remains resolution independent vector-backed. 'put image from data tDrawing into tImage' iirc is same as scripting side's  'the text of image' which is usually image file-format data like .PNG, which is not vector graphics. There's also the imageData of &lt;image&gt;, which is historically the raw RGBA pixels of an image.<br>\n<br>\nGetting 'the text of an image' that actually contains vector graphics as XML text, ironically make 'the text of image' make sense, lol. But unless it's changed again, doing that <em class=\"text-italics\">does not</em> result in SVG XML text, we need to use OXT-B's drawDEcompiling for that.<br>\n\n<blockquote class=\"uncited\"><div>Classic graphics already draw with Skia, same as widgets. Cairo is only used around the edges: on Linux to put the finished picture on screen and for Pango's fonts, and for printing to PDF. Text comes from each platform's font system for both, so fonts can differ by platform either way.</div></blockquote>\nAh so Cairo is mosrtly like the 'fall back' rendering lib, like what those default X11 Motif themed controls get rendered by.<br>\n\n<blockquote class=\"uncited\"><div>\nFor 0.2.8-dp3 (probably next week) I'm adding a small SVG Drawing widget: give it SVG text and it shows the whole thing, multicolored and scalable. Existing controls don't change. I'll post when it lands.\n</div></blockquote>\n\nThat sounds interesting, I made a separate SVG drawing widget' many moons ago, that's basically like LC's Signature widget. It draws in SVG paths (all straight-line path points though, no Bezier curves). <br>\n<br>\nI would like to push a few of my xBuilder FFI and widget's work into OXT-Beyond, not a lot (not going for 'OXT Heavy') just a select few that I find essential. <br>\n<br>\nIn particular the General Music Library (which I'm still quite proud of even if no one ever uses the thing) which adds UDI's PlayPMD which adds backwards-compatible with HyperTalk 'play &lt;playSentence&gt;' to MIDI file data and then can automatically route the output to any MIDI output (external hardware, app, software synth, command line, whatever is available for playback), besides variations on UDI's PlayPMD, the library contains functions related to General Music/General Standard MIDI specs, AND it has handlers for extracting Instrument Names lists from SoundFont.SF2 or Downloadable.DLS files (it doesn't load Soundbanks, it only reads the files enough to parse out the instrunment names).<br>\n<br>\nAnd also a few widgets: Piano Widget (perhaps most detailed xBuilder widget ever created  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  ), the SVG Graphic Widget, and the libSVGIcons library (includes SVG icon packs), and the two palette stacks revSVGGlyphsBrowser, and revColorSwatches (which among other things, reads GIMP color palette files).",
+   "id": 26574,
+   "notices": [],
+   "subject": "Re: Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?",
+   "time": "2026-11-20T02:35:43+00:00"
+  }
+ ],
+ "title": "Is it possible to make multicolored SVG icons with the SVG Widget in OXT-Beyond?"
+}

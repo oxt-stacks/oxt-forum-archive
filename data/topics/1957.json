@@ -1,0 +1,57 @@
+{
+ "forum": 21,
+ "id": 1957,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "After coding some new WT stacks I came across these using WT-239. Tom, could you check them out?<br>\n1- millisecs not recognized. secs and milliseconds are ok, but 'millisecs' is incorrectly treated as seconds.<br>\n2- itemDel. ItemDelimiter doesn't default back to \",\" after the handler script ends or goes to idle. Maybe this is by design in WebTalk? I think this will cause lots of problems. And what about exiting a handler, and same for lock/unlock screen? From the oxt dict: \"Since the itemDelimiter is a local property, its value is reset to comma when the current handler finishes executing. It retains its value only for the current handler, and setting it in one handler does not affect its value in other handlers it calls.\"<br>\n3- dontWrap. Sometimes doesn't work when new text is pasted over or put into existing text in a field with dontWrap true.<br>\na) Enter text of several long lines into a field so that they wrap.<br>\nb) Set the dontWrap property of the field to true. Text now correctly doesn't wrap.<br>\nc) From msg box put several long lines of text into the field. Text incorrectly wraps and dontWrap property still set true.<br>\n4- pass. Is there a 'pass &lt;msg handler&gt;' command? From oxt dictionary: \"Stops the current handler and passes the message to the next object in the message path.\"<br>\n5- backgroundPattern &amp; textPattern. You have gradientFill and gradientText. To be consistent, it might be nice to have 'patternFill' and 'patternText' as synonyms for backgroundPattern &amp; textPattern.<br>\n6- Create Images wt stack, broken in WT 238-9. I tracked this down to the 'if-and-then' in the repeat loop.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/richmond-btns3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/sites/webtalk/ ... btns3.json</a>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --example code: incorrectly also hits on 12 and 13, should hit only 11\n   put \"9\" into tTest\n   repeat 4\n      add 1 to tTest\n      --if the number of characters in tTest is \"2\" and the last char of tTest is \"1\" then\n      --if the last char of tTest is \"1\" and the number of chars in tTest is \"2\" then\n      --if the last char of tTest is \"1\" then\n      --if char -1 of tTest is \"1\" then\n      if the number of characters in tTest is \"2\" and the last character of tTest is \"1\" then\n         put tTest &amp; \": 2 chars, last char is 1\"\n      end if\n   end repeat\nend mouseUp\n</code></pre></div>",
+   "id": 21243,
+   "notices": [],
+   "subject": "Small Findings To Check",
+   "time": "2026-04-06T17:23:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you Terry.<br>\nI'm going through this now.<br>\n(well, have been for the last hour and a half...)<br>\n<br>\nCan't find that [if] then [else] ... it's a hard one to track down. I think this is likely a handler issue, and is my own fault somewhere... have corrected the other points in your list though.<br>\n<br>\nedit: got it -- it's a bug in the chunk-parser.js<br>\nI forgot the word \"is\" in a vital location!!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"><br>\n<br>\nThis also means \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/richmond-btns3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">richmond-buttons3</a>\" works again -- will try to post updates when I get a moment, but I'm very tired.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9856\" class=\"postimage\" alt=\"Untitled.gif\"></dt>\n\t\t\t\t\t\t<dd>Untitled.gif (341.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(have had a day of enforced carpentry -- building door frames and re-hanging doors). Tomorrow, have more DIY jobs to tackle -- but if you find anything else, please let me know.<br>\n<br>\nAs always, I appreciate your testing as it helps make WT better, as I also mentioned to Neville <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21245#p21245\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 21244,
+   "notices": [],
+   "subject": "Re: Small Findings To Check",
+   "time": "2026-04-06T19:24:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thank you for those, Tom. I appreciate you checking into them. Home, work, code: they never end. Terry",
+   "id": 21261,
+   "notices": [],
+   "subject": "Re: Small Findings To Check",
+   "time": "2026-04-07T20:47:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Two quick follow-ups: <br>\n- Is the list field selection color changeable? Set by browser? Mine is medium blue, yours looks orange.<br>\n- put the itemdelim  --or itemDelim, throws error: invalid expression.<br>\n<br>\nAnd button icons, 3d rotation, and bar codes are amazing additions to WebTalk. Congratulations.",
+   "id": 21276,
+   "notices": [],
+   "subject": "Re: Small Findings To Check",
+   "time": "2026-04-10T20:33:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks Terry.<br>\nThat's a good idea. Previously the selected line colour was just taken from the system (it used whatever the system default was -- see the screenshot below where it picks up on the same highlight colour in my filesystem), however I've now made this selectedLine colour a property you can customise.<br>\nI also ensured the short form of itemdelimiter, the synonym itemdelim behaves itself:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9862\" class=\"postimage\" alt=\"fixes.png\"></dt>\n\t\t\t\t\t\t<dd>fixes.png (43.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21278,
+   "notices": [],
+   "subject": "Re: Small Findings To Check",
+   "time": "2026-04-11T08:10:34+00:00"
+  }
+ ],
+ "title": "Small Findings To Check"
+}

@@ -1,0 +1,57 @@
+{
+ "forum": 2,
+ "id": 1483,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7117\" rel=\"nofollow ugc noopener\">Arrow Keys Stink.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(12.09 KiB) Downloaded 25 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7116&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7116&amp;t=1\" class=\"postimage\" alt=\"SShot 2025-06-17 at 11.23.53.png\" title=\"SShot 2025-06-17 at 11.23.53.png (67.52 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe <strong class=\"text-strong\"><span>arrow keys</span></strong> on a computer keyboard &amp;/or gamepad:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7118&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7118&amp;t=1\" class=\"postimage\" alt=\"SShot 2025-06-17 at 11.27.36.png\" title=\"SShot 2025-06-17 at 11.27.36.png (171.5 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n[Yes, those <span style=\"color:#FF0000\"><strong class=\"text-strong\">red</strong></span> keys can be toggled to serve as arrow keys]<br>\n<br>\nWould seem the ideal things to control sprites and so on in a game.<br>\n<br>\nBUT they are NOT!  Or, NOT at least in <strong class=\"text-strong\"><span style=\"color:#0000FF\"><span>OXT</span></span></strong>.<br>\n<br>\nIf you download my \"Move the potato\" stack and try moving the potato around with the Arrow Keys on your keyboard (or), you will see very quickly that there is a 'major shag. in terms of \"pensioner's twitchy finger syndrome\" (PTFS is a new mental condition invented by me, having observed it both in pensioners AND in young sprogs at my school).<br>\n<br>\nIF an end-user does NOT lift their finger off an Arrow Key licketty-split it fires multiple times . . . not satisfactory at all.<br>\n<br>\nThere is the inevitable \"work around\" (much favoured by long-term users of a rival IDE who would rather spend ages working 'work arounds' than summon the balls to point out short-comings to the people they have been paying good money to), where one can do this sort of thing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on arrowKey AK\n   add 1 to field \"WorkAround\"\nif fld \"WorkAround\" is less than 2 then\n  --do whatever you were planning\nelse\n   put empty into filed \"WorkAround\"\n   end arrowKey\nend if\nend arrowKey</code></pre></div>\n\nThe PROBLEM is because arrowKey is effectively the same as keyDown.<br>\n<br>\nWere arrowKey effectively the same as keyUp an Arrow Key would only fire one each time it was depressed.<br>\n<br>\n-------<br>\n<br>\nI wonder if either:<br>\n<br>\n1. <strong class=\"text-strong\"><span>arrowKey</span></strong> could be changed to be effectively a type of specialised keyUp.<br>\n<br>\nor (and this probably makes more sense in terms of backward compatibility).<br>\n<br>\n2. a new term <strong class=\"text-strong\"><span>arrowKeyUp</span></strong> could be implemeted for obvious reasons.<br>\n<br>\n?",
+   "id": 15207,
+   "notices": [],
+   "subject": "A plea to rejig arrowKey",
+   "time": "2025-06-17T08:27:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course one can avoid this problem completely by using <strong class=\"text-strong\"><span>rawKeyUp</span></strong> and the raw key codes for the arrow keys.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 15209,
+   "notices": [],
+   "subject": "Re: A plea to rejig arrowKey",
+   "time": "2025-06-17T08:42:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's a bunch of ways to do this but typically you want your game to have a 'run loop', and yes it's better to check the rawKey and the key<strong class=\"text-strong\">S</strong>Down for D-Pad style directional movements (for example Up+Left to go NorthEast ).<br>\n<br>\nThere's no way to fix Richmonds double-fire problem in the engine code, its the <strong class=\"text-strong\">key Repeat Rate</strong> which is set by the operating system, at least on macOS. Of course you could use some external / extension/ shell script to turn it off system-wide.",
+   "id": 15290,
+   "notices": [],
+   "subject": "Re: A plea to rejig arrowKey",
+   "time": "2025-06-26T03:03:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I \"just\" use the raw key codes for the arrow keys instead of arrowKey, and go for a <strong class=\"text-strong\"><span>rawkeyUp</span></strong>.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 15291,
+   "notices": [],
+   "subject": "Re: A plea to rejig arrowKey",
+   "time": "2025-06-26T05:45:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15291#p15291\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 26, 2025 5:45 am</span></cite>\nI \"just\" use the raw key codes for the arrow keys instead of arrowKey, and go for a <strong class=\"text-strong\"><span>rawkeyUp</span></strong>.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nI'd guess that need for more granular control over keyboard devices is probably why MetaCard added rawKeyDown as an alternative to the classic (HyperTalk 1.x compatible) arrowKey message. A desire to maintain compatibility with other xTalks is likely the reason it only sends when the key goes down not up (have to check with HyperCard), but sending on 'down' without blocking until the key is up, has a result of allowing key repeat rate to trigger the message multiple times, as you've noticed. <br>\n<br>\nI'm not sure if any other xTalks have rawKeyDown, and if they do they probably don't use X11 keyCodes that date back to early 1980s as the pKey parameter (would likely use classic 'macOS Roman' character set).<br>\n<br>\nAnother thing you can use to help with this: <strong class=\"text-strong\">flushEvents(autoKey) ,which <em class=\"text-italics\">should</em> discard any pending key repeats</strong>.  <br>\n<br>\nI've run into the same problem with this issue a lot with my musical toys stacks and it's not the first time I've talk about this but again, if you need key'Chords' (like for diagonal moves) then<strong class=\"text-strong\"> you have to check 'the key<strong class=\"text-strong\">S</strong>Down', plural, which returns a comma-sep list of key codes</strong> that are currently being held down (like Tom's 'keysHeld'?), which is completely <em class=\"text-italics\">unlike</em> 'on keyDown' message which sends a character, not a key code number. I store the keyCodes in an array for fast checking against 'the keySDown' and rawKeyUp/Down. I have a complete list of the keyCodes, which includes the capsLock key, function and modifier function keys 1 through 16, home, end, etc., etc. I can repost the link to that list anyone is interested.",
+   "id": 15293,
+   "notices": [],
+   "subject": "Re: A plea to rejig arrowKey",
+   "time": "2025-06-27T02:03:02+00:00"
+  }
+ ],
+ "title": "A plea to rejig arrowKey"
+}

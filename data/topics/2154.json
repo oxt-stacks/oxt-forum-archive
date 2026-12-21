@@ -1,0 +1,97 @@
+{
+ "forum": 28,
+ "id": 2154,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nSo there is a new engine dialog which comes up when the parser gets into trouble... saying it needs to reset and will save the stack state. First encountered when I tried to edit a formatted field, selecting text which crossed spans in the html text.<br>\nMakes sort of sense I suppose, though hopefully a temporary bandaid... ? Anyway it has now cost me some hours of work, because...<br>\n<br>\nI have  a custom property which contains an amount of text - not a huge amount but some. Clicked the Inspector for this property. Up comes the \"parser in trouble\" dialog, saying it cannot understand the text string [Why?? Why does it need to \"understand\" the text? It's just a property] The offending text is then displayed in the dialog. But the box to display the text does not have a scroll bar, it just tries to expand to show all the text. As a result the buttons at the bottom of the dialog which allow you to close the dialog are pushed off screen. And of course it's a modal dialog. So I am stuck. No recourse but to abort the browser page.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\">",
+   "id": 24166,
+   "notices": [],
+   "subject": "dialog size",
+   "time": "2026-08-30T09:01:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That error is designed to come up when either a property has been edited in a way that would destabilise everything, or to catch something that would otherwise cause an engine crash \"Unexpectedly quit\" in the equivalent OXT/LCC classic engine (to give you a desktop analogy). It's purpose is so you don't get things like an unresponsive message box, controls that show they are there (but aren't) etc.<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/crash-testing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Examples of when it would come into play</a>) -- these are now caught, rather than leaving the interpreter in a wobbly state.<br>\n<br>\nCan you send me your stack with details on what you are doing?<br>\nI can then look to see what the issue might be. At the very least, if it's a spurious error, then I need to see why the crash-catcher is stepping in.<br>\n<br>\nHours without saving (in a beta) is something that I would probably not attempt. Even when I made <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24143#p24143\" class=\"postlink\" rel=\"nofollow ugc noopener\">that game stack</a>, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/chess.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">or this one</a>, I was saving regularly. That's not to give you a lecture, belittle you, or castigate you at all. This is all still a beta though, so you kind of have to bear that in mind. <br>\nMind you, I'd not use LCC/OXT for an hour without saving either.<br>\n<br>\nI've since made the error text in this dialog scrollable.<br>\nIt's not meant as a 'temporary measure', it was a preventative measure to prevent a user from crashing everything. (I didn't anticipate someone generating an error string quite that large).<br>\n<br>\nHowever, you could have just clicked anywhere on that dialog, then used tab to focus one of the buttons, and press return to trigger it (as a last resort). You wouldn't have lost anything that way either.<br>\n<br>\nI have updated the \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a>\" with my latest fixes.",
+   "id": 24167,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T09:04:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "BTW, I was able in the end to recover - Safari has a \"Enter responsive design mode\" menu item; with that I was able to get a scaled display of the screen objects which showed the buttons, and so was able to close the modal dialog.",
+   "id": 24171,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T13:03:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "On the hours without saving, indeed not something I would normally do but I was on a roll... (in fact I discovered I had saved not too long before the catastrophe)<br>\n<br>\nBut no, clicking anywhere did not get me out of that modal dialog.<br>\n<br>\nTo replicate: I'm not going to try this, but it was definitely what triggered it for me: make an field, create a custom property foo. Put say 30 lines of text into another field \"bar\" - enough text that would require scrolling in a field maybe 200 pixels wide.<br>\n<br>\nset the foo of field yourObject to field \"bar\"<br>\n<br>\nopen the inspector for the object, and click on the value for the property foo.<br>\n<br>\nThe parsing error dialog appears; don't know if this depended on the actual text, my text was html, see below. As mentioned, this would in itself be a bug. <br>\n<br>\nBut the real problem is the size of the dialog, which overflows the screen depth and therefore makes the dismiss buttons inaccessible. And it is indeed completely modal - nothing within webtalk is available, only the browser menus.<br>\n<br>\nBTW, the text in the custom property is a template for its rawHTML. I am still finding webtalk occasionally messing up the field formatting when the text is redisplayed, or just altered, by manual editing or programmatically. I find that a way to make it more stable is to edit the rawHTML instead - if I keep a template, I can insert values for just those bits of the text which need to change.",
+   "id": 24172,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T13:24:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "At the moment, I cannot replicate the issues you describe at all.<br>\n<span style=\"color:#ff0000\">(right-click and open in new tab / new window for legible version)</span><br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11223\" class=\"postimage\" alt=\"can&#x27;t replicate.png\"></dt>\n\t\t\t\t\t\t<dd>can't replicate.png (247.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24180,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T20:20:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I also just tried it with html text.<br>\nCan't replicate it with that either:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11224\" class=\"postimage\" alt=\"Screenshot 2026-08-30 at 21.29.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-30 at 21.29.02.png (167.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24181,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T20:29:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Also \"dialog size\": the dialog itself is normally 600 x 352 px (small enough to fit on most monitors these days):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11225\" class=\"postimage\" alt=\"Screenshot 2026-08-30 at 21.54.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-30 at 21.54.14.png (130.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere I generated a deliberate long error.<br>\nDoes the red error text not scroll if it's too large (like in this screenshot)?<br>\n<br>\nThe only way I could think the dialog wouldn't scroll now is if you had an old cached version of the css stylesheet.",
+   "id": 24183,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-30T20:56:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The caching problem is possible I suppose<br>\n<br>\nBut when I say long, long horizontal won't produce the error - long vertical. So make an example which will trigger the error dialog but with lots of returns in the error message. As I reported, the dialog expands vertically to try to show the error. bUt it expands too far, down to the bottom of the browser window, pushing the dismiss buttons off screen.",
+   "id": 24184,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-31T12:52:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24184#p24184\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 31, 2026 12:52 pm</span></cite>\nBut when I say long,...long vertical. So make an example which will trigger the error dialog but with lots of returns in the error message...\n</div></blockquote>\n\nRighto:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n  repeat with i = 1 to 5000\n    put \"word \" after bigJunk\n  end repeat\n  do bigJunk\nend mouseUp\n</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11227\" class=\"postimage\" alt=\"Screenshot 2026-08-31 at 14.48.21.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-31 at 14.48.21.png (70.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/crash-testing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Crash testing</a>",
+   "id": 24186,
+   "notices": [],
+   "subject": "Re: dialog size",
+   "time": "2026-08-31T13:49:30+00:00"
+  }
+ ],
+ "title": "dialog size"
+}

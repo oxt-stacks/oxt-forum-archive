@@ -1,0 +1,97 @@
+{
+ "forum": 8,
+ "id": 1543,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm trying to get more into Audio Production on Linux(es), of course xTalk is how I learn about things like this, and I generaly like to look at things like MIDI from a programmatic perspective.<br>\n<br>\nI'm specifically looking to use ALSA for it's low latency kernel level hook, the same reason I've looked to ALSA for recording and playing back PCM sound samples.<br>\n<br>\nKeeping to 'Nix tradition ASLA makes it easy to use shell scripting to control MIDI Port connecting, monitoring, etc.<br>\nSo playing around with it (in OXT Lite) with shell and open process, I fairly quickly had a stack that acts as a MIDI Input Monitor and connector, and was jammin away my keyboard connected to a SoftSynth (Yoshimi) while the notes I play (descriptions of the incoming MIDI data) flow virtually simultaneously into Card Field 1. No extension wrapper or anything fancy needed, just a standard ALSA install (could probably read the incoming data even more directly because 'everything is a file', but ALSA included tools makes things  super easy), and some xTalk wrapped shell scripting. <br>\n<br>\nTo try it yourself toggle 'MIDI In' checkboxt with your keyboard attached (or connect virtual keyboard or whatever via default 'MIDI through')  this should start monitoring the input, then select an IN (Keyboard) and an OUT (to your synth or soft-synth like Yoshimi) and then click the ACONNECT button, start jamming! Obviously your Linux system needs to have ALSA installed for any of this to work, I believe with Linux most distros do ( BSDs I think still use OSS).<br>\n<br>\nMy input monitor script attaches 'the milliseconds' to each MIDI message as it comes in, so that the data can be used to play back the MIDI messages with same timing later (aka recording)... in a future iteration.<br>\nThis is 'proof of concept' quality, but seems to handle pretty well even when I flood signals with my hardware keyboard (built-in arpeggiator, knobs, sliders, and buttons)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7630\" rel=\"nofollow ugc noopener\">AMIDItests.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(21.83 KiB) Downloaded 27 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 16079,
+   "notices": [],
+   "subject": "Linux Sound & Music (MIDI)",
+   "time": "2025-09-20T16:29:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16079#p16079\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Sep 20, 2025 4:29 pm</span></cite>\nKeeping to 'Nix tradition ASLA makes it easy to use shell scripting to control MIDI Port connecting, monitoring, etc.\n</div></blockquote>\n\nThat includes sending arbitrary hex encoded bytes, which is all that is needed to create any sort of MIDI message, <strong class=\"text-strong\">HOWEVER...</strong> in order to enable the Linux kernel module for Virtual MIDI Port(s) via the command line, you need elevate privileges!<br>\n<br>\nsudo modprobe snd-virmidi <br>\nThis command enables Virtual Raw MIDI ports, works fine from a terminal.<br>\n<br>\nI'm not sure how to do this on Linux. When I've needed to do this on macOS I simply wrapped some AppleScript in xTalk, and Applescript's elevated privileges method do shell command handles the UI for entering a password automatically.<br>\nI tried :<br>\nopen elevated process \"sudo modprobe snd-virmidi' for binary update<br>\nand that just crashes the engine immediately.<br>\nAnybody else try to open elevated processes lately?",
+   "id": 16095,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-21T18:47:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You should be able to do it the same way I do it when I get elevated permissions for updates:<br>\n\n<blockquote class=\"uncited\"><div>    -- running the linux update<br>\n      ask password \"Please enter your authentication password to perform updates to the IDE:\" titled \"Authentication required\"<br>\n      if it is \"\" then <br>\n         -- cancelled<br>\n         exit tRunUpd<br>\n      end if<br>\n      put it into tPassword<br>\n      put \"echo \" &amp; tPassword &amp; \" | sudo -S '\" &amp; tLongCommandFileName &amp; \"'\" into tCommand<br>\n      put \"\" into tPassword -- clear from memory for security</div></blockquote>\n\nI use a pipe | to seperate the password and sudo function, passed as a 1 liner.",
+   "id": 16096,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-21T23:55:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16096#p16096\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Sep 21, 2025 11:55 pm</span></cite>\n<blockquote class=\"uncited\"><div>    -- running the linux update<br>\n      ask password \"Please enter your authentication password to perform updates to the IDE:\" titled \"Authentication required\"<br>\n      if it is \"\" then <br>\n         -- cancelled<br>\n         exit tRunUpd<br>\n      end if<br>\n      put it into tPassword<br>\n      put \"echo \" &amp; tPassword &amp; \" | sudo -S '\" &amp; tLongCommandFileName &amp; \"'\" into tCommand<br>\n      put \"\" into tPassword -- clear from memory for security</div></blockquote>\n\nI use a pipe | to seperate the password and sudo function, passed as a 1 liner.\n</div></blockquote> <br>\nPerfect, exaclty what I was looking for, should have thought to I pipe it in.<br>\nThanks!<br>\n<br>\nIt would be a pain to have to open terminal every time, the virtual ports kernel module is not enabled by default, so they disappear when you reboot, I knows there's a way to edit the kernel config to turn it on at boot.<br>\n<br>\nI shortened it a bit more so a to store the password even less. \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ask password \"Please enter your authentication password to enable the Virtual MIDI Linux Kernel module:\" titled \"Authentication required\"\n   if it is \"\" then\n      -- cancelled\n      exit to top\n   end if\n   get shell(\"echo \" &amp; it &amp; \" | sudo -S modprobe snd_virmidi --first-time\")\n   put it</code></pre></div>\nThe PW stays in it, and it gets replaced as soon as it gets a result.<br>\nit = [sudo] password for paul: modprobe: ERROR: could not insert 'snd_virmidi': Module already in kernel<br>\nError as expected as I already loaded the kernel module on my system.<br>\n<br>\nStill leaves me wondering about the other syntax for elevated interactive sub processes.<br>\n'open elevated process tShellCmd for binary update'<br>\nopen elevated process crashes engine,<br>\nIt would be bad anyway if the engine is keeping the PW in clear text as it's name for the running process in 'the openProcesses'",
+   "id": 16097,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-22T03:06:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16097#p16097\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 22, 2025 3:06 am</span></cite>\nStill leaves me wondering about the other syntax for elevated interactive sub processes.<br>\n'open elevated process tShellCmd for binary update'<br>\nopen elevated process crashes engine,<br>\nIt would be bad anyway if the engine is keeping the PW in clear text as it's name for the running process in 'the openProcesses'\n</div></blockquote>\n\nIt really would be, probably a good thing that \"open elevated process\" spontaneously crashes the engine in that case. Did the same thing here. It's a surefire way to exit the IDE on linux haha - there's a similar method to do exactly that on Windows and MacOS involving another memory overflow bug (which I may have actually patched now, thinking about it)...<br>\n<br>\nAnyway, back on topic - at least using this | method doesn't reveal the administrator / sudo password in cleartext, so that's good:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7641\" class=\"postimage\" alt=\"elevation.png\"></dt>\n\t\t\t\t\t\t<dd>elevation.png (131.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16100,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-22T11:27:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Are all this \"clever, twiddly bits\" by Paul going to be rolled into OXT Lite, or are they going to be released in some sort of OXT Heavy that isn't 4 years out of date?",
+   "id": 16102,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-22T11:30:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16102#p16102\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 22, 2025 11:30 am</span></cite>\nAre all this \"clever, twiddly bits\" by Paul going to be rolled into OXT Lite, or are they going to be released in some sort of OXT Heavy that isn't 4 years out of date?\n</div></blockquote>\nThese Linux sound and MIDI  experiments I'm doing are already being released as stack(s) (see post #1) as I get to any points worthy of sharing.<br>\n<br>\nEven if you don't actually care about MIDI or Audio Production on Linux which I suspect you don't, the stack in post #1 contains an example of bi-direction communication with a command line slave process using 'open process' (in a way that's sort of encapsulated in a single button object),<br>\n<br>\nYou can do whatever you want with them. There's nothing fancy being used, just what's included in the Engine and ALSA (official' system for sound on Linux), it should work fine on OXT Lite and even <em class=\"text-italics\">REALLY</em> outdated versions of the Community engine like 6.x / 7.x (including Linux ARM). It's more interesting and useful if you have MIDI hardware, but it can also receive data from a software MIDI instrument app like \"Virtual MIDI Keyboard\"<br>\n<br>\nAlternatively we could all just keep our scripts to ourselves and never share anything.",
+   "id": 16104,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-22T17:50:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As my older son runs a professional recording studio in Latvia (as a side line to his day job as Musical Director of the Latvian National Theatre in Riga) I am slightly more interested than you may realise.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 16109,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-23T01:46:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "New more elaborate version:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7646\" rel=\"nofollow ugc noopener\">AMIDItest_01.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(86.38 KiB) Downloaded 29 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 16124,
+   "notices": [],
+   "subject": "Re: Linux Sound & Music (MIDI)",
+   "time": "2025-09-23T18:07:24+00:00"
+  }
+ ],
+ "title": "Linux Sound & Music (MIDI)"
+}

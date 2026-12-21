@@ -1,0 +1,207 @@
+{
+ "forum": 8,
+ "id": 1829,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm somewhat late to the game of working-around Apple's 'security enhancements' since I was previously mostly developing on nothing newer than a macOS 11 on Intel-based machine.<br>\n<br>\nI'm looking to finally release 'DPE 1.0' version of the IDE, but first I'm trying to work out some problems I'm having with OXT on Sequoia with permissions/entitlements etc.<br>\n<br>\nThe main issues I'm having all seem to be related to Disk Access entitlements.<br>\n<br>\nA problem I suspect is related to this is the 'Default Scripts' are not being read from the Resource folder, deep within the IDE. I'm not sure exactly what is going on with that, as it works with Extension modules fine, just not reading the files in the 'default_scripts' IDE folder. Which worked fine with the Intel Build on macOS 11, but is broken on macOS 15(Sequoia).<br>\n<br>\nYou can't build an Extension module without that, is a confirmed example of this newer permissions system getting in the way and <strong class=\"text-strong\">silently</strong> breaking things.<br>\nSo to fix this <strong class=\"text-strong\">the user</strong> can grant OXT the entitlement manually by opening the 'Privacy and Security\" panel of System Settings and + adding the OXT IDE .app in the \"Full disk access\" section. Once you do that then the Extension Builder suddenly works again. Unfortunately there is no API, Info.plist or Entitlement keys to implement for an app to <em class=\"text-italics\">request</em> \"Full Disk Access\".<br>\n<br>\nAnd that option only works for non-Sandboxed apps. Sandboxing is a requirement for Apple's iOS AppStore for many years now, and I believe it's now required for macOS apps as well.<br>\n<br>\nWITH Sandboxing you can add entitlement keys for access to specific directories like ~User, Desktop, and Downloads, but NOT for Full Disk access (which Sandboxing does not allow at all)<br>\n<a href=\"https://developer.apple.com/documentation/security/app-sandbox?language=objc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... guage=objc</a><br>\nFor Sandboxed apps there <em class=\"text-italics\">is</em> something called 'security scoped bookmarks' that once a resource access is granted, this allows an app persistent access to that resource. I'll have to look into that API<br>\n<br>\nUseful discussion of the problem 'over there' (from 3 or 4 years ago):<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=37510\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=37510</a><br>\nThat thread contains several useful snippets like this one:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>launch url \"x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles//\"\n</code></pre></div>\nWhich opens the System Settings panel to the Privacy and Security panel.",
+   "id": 19643,
+   "notices": [],
+   "subject": "macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T16:35:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I would steer completely clear of the AppStore.<br>\n<br>\nAND as OXT Lite does work 100% on MacOS 15, what differentiates the upcoming OXT DPE 1 sufficiently to sop it working properly?",
+   "id": 19645,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T16:47:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19645#p19645\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 4:47 pm</span></cite>\nI would steer completely clear of the AppStore.<br>\n<br>\nAND as OXT Lite does work 100% on MacOS 15, what differentiates the upcoming OXT DPE 1 sufficiently to sop it working properly?\n</div></blockquote>\nWhether you steer completely clear of Apple's crAppStore or not, the Hardening of runtime, Sandboxing, Entitlements, etc. can effect your app. In today's world if you want your app to be able to access the microphone or camera or restricted files in the system, or a whole bunch of other things your app might want to do, your app needs to be granted permission to do it, either automatically, implied by user interaction (open file dialog), or by requesting permission from the user (and for some things like \"Full Disk Access\" it's <em class=\"text-italics\">ONLY</em> allowed via user manually enabling that).<br>\n<br>\nCurrently I'm using the same exact engine as OXT Lite ARM64 build, the differneces are entirely in the IDE scripts. <br>\nOXT Lite has the same exact issues with not being able to build Extension modules without \"Full Disk Access\" enabled as well. <br>\n<br>\nThe problem with 'default_scripts' not showing in the ScriptEditor I'm not sure about and I can't compare to OXT Lite for that because Tom implemented something different and is not using those files in the \"default_scripts\" folder. But it worked with same IDE 'Toolset\" I'm using on Sequoia on BigSur, populating the \"available handlers\" in that panel without any issues.",
+   "id": 19648,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T17:51:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm most definitely NOT messing around with this sandbox security stuff because I enjoy it, nor am I planning to upload anything for distrubution via Apple's AppStore.",
+   "id": 19651,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T18:11:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "here's a function that returns XML of entitlements for a binary executable ( or a bundle, like .app, that contains one)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function listEntitlements\n   if shell(\"command -v codesign\") is not empty then\n      Answer File \"Select a binary to list it's entitlements\"\n      if it &lt;&gt; empty then\n         get shell(\"codesign -d --entitlements - --xml \"&amp; quote &amp; it &amp; quote)\n         replace \"&gt;&lt;\" with \"&gt;\"&amp;cr&amp;\"&lt;\" in it\n         return it\n      end if\n   else\n      Answer error \"codesign tool was not found, Apple's command-line developer tools may not be installed!\"\n   end if\nend listEntitlements\n</code></pre></div>\nput listEntitlements()",
+   "id": 19652,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T18:22:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "At this point, I'd have to ask the obvious question. Why do people persist with MacOS?<br>\n<br>\nNo, this isn't me being an Apple-hater. It's a genuine question.<br>\nIf Apple want to tighten the OS to this extent, then we aren't going to be able to stop them. And it's pointless fighting them.<br>\n<br>\nIt's obviously very clear they want to funnel all development through xCode. It's also why they are depreciating / depreciated Applescript. All avenues for alternative development are closing on this platform.<br>\n<br>\nI would suggest we let Apple have their way. (The OS is more and more iOS-like upon each release).<br>\n<br>\nThinking about this logically, we've compared the xTalk interpreter to an emulator multiple times. That is very true: we are emulating a sublayer of sorts. <br>\n<br>\n<span style=\"color:#8b00c8\"><strong class=\"text-strong\"><span>@OpenXTalkPaul</span></strong></span><br>\nI wonder if it would be better to create a <a href=\"https://www.retroarch.com/?page=cores\" class=\"postlink\" rel=\"nofollow ugc noopener\">retroArch core</a>, capable of running xTalk.<br>\nThis way, it's perhaps on the same wavelength as a browser (we get cross-platform capabilities as a happy side-effect), but we only have the core to worry about. As long as there's a retroArch binary that can run the core - then let someone else have the Apple headache. We can focus efforts on where it's needed - in xTalk.<br>\n<br>\nIt's only a rough idea, but I'm increasingly done with MacOS. I certainly won't ever upgrade anything past Sonoma for that reason: I only see backwards steps in the successive Apple OS releases, it's all about curtailing the OS as much as they can.<br>\n<br>\nIf we do this via an emulation core, then the producers of RetroArch have provided us a workable 'engine' - we focus our core to load stacks from a subdirectory. We also get predictable results across all platforms that can run retroArch (MacOS, Windows, Linux, Haiku, Raspberry Pi, Android, iOS / AppleTV, xBox, Playstation Vita/PS2/PS3/PS4, Nintendo Switch, Wii, Wii-U, Gamecube, Nintendo 3DS, Steam, and even single-board computers)... It seems like an obvious progression to me.<br>\n<br>\nOther happy things we would inherit would be full GPU acceleration across that variety of hardware. Multi-threaded and support for reading/writing to the native filesystem through the retroArch api. All of that would be provided for us. RetroArch not only grants access to ~/Documents but to it's own permanent file storage in the Core subdirectory (for permanent storage of .oxtscript stacks or .oxtstacks perhaps) - This is where our entire IDE subdirectory could exist.<br>\n<br>\nThe negatives:<br>\nThis pretty much means it negates all the work yourself and I have both done in OXT Lite / OXT Heavy (respecively): We'd be starting afresh here too. But is that a bad thing?<br>\n<br>\nWe'd be starting from the ground up. Perhaps even creating our own stack format in the process?<br>\nA lot of work? You bet it is. But that said, I'd like to run it by you.",
+   "id": 19653,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T19:34:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Why do people persist with MacOS?</div></blockquote>\n\nThat is something that needs to be chopped up into 2 'sub' questions:<br>\n<br>\n1. Why do people keep buying and using MacOS computers?<br>\n<br>\n2. Why do people keep (trying) to develop software for MacOS?<br>\n<br>\nThe answer to #1 is probably two-fold:<br>\n<br>\n1.1. It is far, far more stable, and demands less maintenance than Windows.<br>\n<br>\n1.2. Successful propaganda against Linux ('the operating system for nutters').<br>\n<br>\nOther questions we might like to ask at the same time is:<br>\n<br>\n3. Why do many people keep buying manual transmission cars?<br>\n<br>\n4. Why do some people prefer to make bread with their hands rather than use bread-making machines?<br>\n<br>\nAt least \"5 out of 4\" of those questions have answers that are not entirely logical.<br>\n<br>\nPersonally, when my wife and I arrived in America we were obliged (er, obligated) to have a computer for our academic work at the Uni' we were studying at.<br>\n<br>\nMy wife, foolishly, said, \"Oh, you know all about computers, so you decide what type to buy.\"<br>\n<br>\nThe Montgomery-Ward trade paper had something called an IBM-compatible with Windows 3.1, and a Macintosh: because I knew NOTHING about either of those machines I bought the Apple product because my maternal Grandfather was called Richmond McIntosh . . . so, never talk to me about logical decisions and computers.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 19654,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T19:55:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "- As you know I'm not the Apple fan-boy I was 20+ years ago. And now that they're doing the bidding of fascist wannabe dicktator and with anti-free-speech, politically motivated app removals from AppStore and general authoritarian bootlicking from Tim Cook, I'm absolutely F'n' disgusted with Apple. <br>\n<br>\nBefore getting this still-shiny MacBook as a gift, I'd been using Ubuntu Linux as a 'daily driver' on 8th gen core i7 laptop for about 2 months. I got to the point where I had 'muscle memory' for using the Control Key instead of Command Key, so I know I can make the platform shift when the time comes. However, my paying gig is in the Printing Industry where macOS still dominates (still...for now), and so I need to keep using macOS, like it or not (IMO it's not <em class=\"text-italics\">too</em> iOShitified just <em class=\"text-italics\">yet</em>, but certainly been heading there for a good while now).<br>\n<br>\nTheres one area though... there's still nothing quite like Apple's Audio/Music creating software (GarageBand, Logic, etc.) which Apple acquired with the purchase of the great company EMagic infused into the OS in CoreAudio/CoreMIDI (plus newer higher-level AVFoundation APIs). MacOS just has a really nice and cohesive Audio/Synth/MIDI/Sequencing infrastructure that is unmatched on other OSes<em class=\"text-italics\">, so far</em>. Linux I think has gotten a bit closer on that front though.<br>\n<br>\n- I am still a huge fan of emulation of classic OS and software, and RetroArch / libRetro as a fantastic project that I've used on computers, game consoles (going back to Wii, NDS +R4card <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> ), mobile phones / tablets, my living room TV (has built-in AndroidTV). and I'd love it if there were an xTalk 'engine' as libRetro-core that could run stacks on just about any device! <br>\n<br>\nThat 'openXCardCore' could perhaps start with a fork of the ScummVM-core which already has early (alpha quality at best) xTalk interpreter, for Lingo, Macromedia Director engine based presentations, games. <br>\n<br>\nThere is a simple/retro WebAssembly based game-engine 'core' already (<a href=\"https://docs.libretro.com/library/wasm-4/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.libretro.com/library/wasm-4/</a>#) that runs .wasm 'cartridge' modules. That's besides other system libRetro-cores being ported to run within a browser engine using Emscripten wasm re-compilation, run RetroArch itself, no desktop required! <a href=\"https://web.libretro.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://web.libretro.com/</a> (and <a href=\"https://koin.js.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://koin.js.org/</a>)<br>\n<br>\nIn addition there's is the MiniVMacII as libRetroCore: <a href=\"https://docs.libretro.com/library/minivmac/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.libretro.com/library/minivmac/</a> (I think the MAME/MESS core might as well support mac68k) and so with that and a bit of tinkering you can get the original, HyperCard running on macOS 6 or 7 within RetroArch already (depending on the cores available for the host platform). Thanks to emulators like MiniVMac I've run HyperCard, and even QuarkXPress 3.2-68k on a resistive-touchscreen NintendoDS from 2007 lol!<br>\n<br>\nSo I think it certainly could be possible to use the legacy HTML5 (Emscripten) port of the engine into a sort of wrapper core? The Emscripten port used the asm.js port of SDL framework for rendering stacks in browser I believe. If Quake II can run on a host, then it should be able to handle HyperCard-like engine!<br>\n<br>\n- As I'm going to likely have my current ARM64 MacBook for the next 4 to 5 years or so, I'd very much like to keep doing OpenXTalk stuff with it, for as long as I can really (hopefully Linux-kernel-drama will be resolved, and there will be M4+ support from Ahashi Linux, then I'll want Linux-ARM64 build, hah!).<br>\n<br>\nThanks to Tom's great work in getting the AppleSilcon build to reality, it is now very much possible to continue using OXT Community IDE on macOS. I've tested the current engine on macOS 26 (Tahoe) and it seems to work much the same as it does on Sequoia, so it should be good, at least for another year...until macOS 27!<br>\n<br>\nSo that's why I wanted to have a thread to discuss issues, collect knowlege, and share solutions related to building Sandbox <em class=\"text-italics\">and</em> un-Sandboxed apps on current macOS versions. <br>\n<br>\nReally it's not a topic that is strictly a concern for OXT, it's an issue for all sorts of other app engine / runtimes such as Java, Python, Xojo and B4X (BASIC), etc. etc.<br>\n<br>\nLikely there may similar issues or concerns with code-signing for other platforms, the Windows store, Google PlayStore, Amazon, etc. perhaps even for GPGP-based code-signing for FOSS package repos., but lets keep those in per-platform separate threads, in an effort to keep info more organized here.",
+   "id": 19667,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-04T23:47:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Apparently people are buying Apple signing .cer tificates from third party sellers who buy Apple Dev Accounts (or Enterprise accounts) and then use 1 device (out of the 100 allowed per full Apple Dev account) to generate a cert for your device. The benefit is you can then use that to sign apps (the apps should not expire for 18 years) for Apple platforms (macOS, iOS, watchOS, etc.) on the cheap, 3 to $5 $USD instead of $99.<br>\n<br>\nI don't know anything about these services (my iPads are jailbroken) and so I can't recommend or vouch for any particular one, but there seems to be a bunch of these services out there. Understandably so, because If you want to sideload your own apps onto iOS devices<em class=\"text-italics\"> without jailbreaking</em> the device, <em class=\"text-italics\">and</em> do not want to have to resign each (up to 10) with a free Apple account every 7 days (free dev account certs from Apple expire after 1 week) then you need to sign .app with a <em class=\"text-italics\">paid</em>-Developer Account cert (which IMO is ridiculous if you're only tinkering around with apps on a single iOS device).<br>\n<br>\n<a href=\"https://www.reddit.com/r/sideloaded/comments/1k47jf4/how_can_i_buy_an_apple_developer_account_for_the/#:~:text=Dev%20accounts%20have%20100%20devices,vercel\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.reddit.com/r/sideloaded/com ... ces,vercel</a>.",
+   "id": 19673,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T12:04:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder where KM and Co. got their ideas from?   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI wish Apple would release a \"macOS Lite\" without all the 'bells and whistles' they shove into their OS whether you want them or not, and stop all the signing, stapling, puncturing, tattooing, or what-have-you . . . after all, I am sure that a \"macOS\" Lite (that could be run on 'earler' hardware) would have quite an uptake.",
+   "id": 19677,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T12:52:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, but they'd hate that. It's all about selling new hardware, applecare, and subscriptions.<br>\nApple is a phone company now anyway.",
+   "id": 19678,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T13:02:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Or, that WINE-like layer for Mac apps on Linux were able to do more than run Terminal apps . . .<br>\n<br>\n<a href=\"https://www.darlinghq.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.darlinghq.org/</a>",
+   "id": 19681,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T13:26:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19677#p19677\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 05, 2026 12:52 pm</span></cite>\nI wonder where KM and Co. got their ideas from?   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI wish Apple would release a \"macOS Lite\" without all the 'bells and whistles' they shove into their OS whether you want them or not, and stop all the signing, stapling, puncturing, tattooing, or what-have-you . . . after all, I am sure that a \"macOS\" Lite (that could be run on 'earler' hardware) would have quite an uptake.\n</div></blockquote>\n\nThis is why I've been hopeful for progress on helloSystem or rayvnOS (<a href=\"https://ravynos.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ravynos.com</a> <a href=\"https://ravynos.com/releases\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ravynos.com/releases</a> ), the later includes effort to build a binary (ABI) compatibility with Mach-O layer (Darling, which is trying to be like Wine but for macOS apps), not to mention they do 'darkMode' while helloSystem doesn't even like that suggestion (he's strictly adhering to Apple HIG from long ago).<br>\n<br>\nDarling while it maybe a noble cause, still isn't usable for very much, so far... But so long as the OS Desktop Environment and FileManager behaves like macOS/Finder, then I'm fine with using FreeBSD or Linux apps, bonus if they're wrapped as .app bundles (or 'bottles') for easier app management.",
+   "id": 19682,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T14:22:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This bug with 'availableHandlers' list not showing in ScriptEditor windows is driving me nuts.<br>\nNow I've tested a 'build' that I know works fine because I was using it on a different ARM64 Mac <em class=\"text-italics\">running the same exact version of macOS</em> (15.7.3). I simply zipped-up the IDE .app bundle on that mac, copied it to my macBook, unzipped, removed GateKeeper quarantine bit so it launches, and <em class=\"text-italics\">STILL</em> there is no 'availableHandlers' list showing on <em class=\"text-italics\"> this </em> Mac! WTAF!?!?<br>\n<br>\nI can ONLY assume this has something to do with breaking code-signing, or something? I now know for sure that it wasn't a problem caused by any edits I've made to the other copy the IDE I had on this machine. I can write a quick script that reads those files in 'default_scripts' folder just fine, and *._defaultScript.livecodescript files included with some widgets <em class=\"text-italics\">DO</em> show in the 'availableHandlers' list, but only for Widget controls (which are in all different package directories). So <em class=\"text-italics\">WHAT</em> could be doing this!?!?",
+   "id": 19685,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T15:02:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If you tried all the obvious gatekeeper things, do you have to go the whole hog and csrutil disable to turn off system integrity protection?<br>\nThis is going to sound obvious, but it's not a directory permissions or UACL issue is it?<br>\nOnly other thing I can think of - not withstanding some background Apple-voodoo which might be going on. When you zipped it, then unzipped it on the other mac, is it generating shadow index files (.myfile.txt) for example? Could this be confusing the listing script?<br>\n<br>\nOtherwise, I hope asashi linux speeds up development.",
+   "id": 19687,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T19:40:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19687#p19687\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 05, 2026 7:40 pm</span></cite>\nIf you tried all the obvious gatekeeper things, do you have to go the whole hog and csrutil disable to turn off system integrity protection?</div></blockquote>\nI could try it disabling SIP, but I didn't need to do anything like that on the other mac, and I don't think it should need to since these files are not a file that's part of the operating system.<br>\n\n<blockquote class=\"uncited\"><div>This is going to sound obvious, but it's not a directory permissions or UACL issue is it?</div></blockquote>\nActually I did not check that, but Apple's built-in zip tool should've preserved the permissions on the folders and I wrote a quick 'open file &lt;file&gt; for binary read ...\" script which read the source files fine, so if it had 'no-read' posixs permissions then I think that it should've failed (?) One thing I did noticed is that some of them start with Unicode BOM bytes while others did not, but that shouldn't be a problem.<br>\n\n<blockquote class=\"uncited\"><div>When you zipped it, then unzipped it on the other mac, is it generating shadow index files (.myfile.txt) for example? Could this be confusing the listing script?</div></blockquote>\n\nI don't think so, I checked for invisible files in that directory in the Finder, however on macOS those ._* metadata files do not show at all in the Finder, not even when 'show invisibles' is turned on, so you have to check for those with a. command line. I'll have to dig out my stack scans folders for them and optionally deletes them.<br>\n<br>\nI'll do some more testing tonight, including trying the same .app bundle on Tahoe, hopefully I'll get to the bottom of this mystery.",
+   "id": 19689,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-05T22:55:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "After testing on a VM image of Tahoe and finding that the availableHandlers list populates on that just find, I'm happy to report that I found the culprit. It was the OpenXTalk folder at ~/Library/Application Support/OpenXTalk/ which is where the Cache, Dictionary Cache, and Crash Logs get stored. I'm not 100% sure about what <em class=\"text-italics\">exactly</em> the culprit was. I still don't know what specifically caused the problem, but deleting that folder, letting the IDE create a new one, immediately fixed the problem! <br>\n<br>\nI suspect something in the dictionary cache was making the docs-parser IDE library fail silently (silently as IDE stacks tend to do, which makes debugging them a pain), which in turn was preventing the handler that populates that list from being called. I suspect it may have been some bad metadata or in-line documentation markdown in one of a handful of Extensions that I've tested/edited with this install since getting this MacBook. So as it turns out, this particular problem had nothing to do with code-signing or other gatekeeping issues. At least now I know what to do to fix the problem if it ever happens again.",
+   "id": 19693,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-06T11:44:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "...moving on with the topic at hand...<br>\n<br>\nOn macOS if you want to check if a directory is off-limits or the engine has access to that specific folder (read access), for example the user's Desktop, you can simply try to list the directory with the shell() command:<br>\n<br>\nget shell(\"ls ~/Desktop\")<br>\nThe contents 'it' will look like this if  the app is being blocked: <br>\nls: /Users/username/Desktop: <strong class=\"text-strong\">Operation not permitted</strong><br>\n<br>\nThe first time you try that (\"ls ~/Desktop\") command in <em class=\"text-italics\">the terminal</em> on a fresh install of macOS, the terminal <em class=\"text-italics\">should</em> present a dialog asking the user to allow or deny access to that folder. However, if you <em class=\"text-italics\">deny</em> the request for access that first time, the only way to grant it access thereafter is to open the System Settings panel and change it manually.<br>\n<br>\nOXT community using shell() command does <em class=\"text-italics\">NOT</em> invoke that privilege elevation request like the terminal does. I'm trying to find a way to get it invoked.",
+   "id": 19694,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-06T14:08:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Strangely enough with the community engine if a script use the 'open file' command, it can read the contents of a file on my desktop without any problem. <br>\n<br>\nLikewise if a script sets 'the directory' to the Desktop and gets 'the files' it returns the list of the directory contents no problem.<br>\n<br>\nHowever, if a script uses the shell(\"ls ~/Desktop\") to try to list that same directory you'll get 'operation not permitted' as the result. I haven't granted the OXT IDE app access to the desktop directory (nor 'full disk access'), so does that mean that the engine internal methods for those (versus using the equivalent shell command) are bypassing the system 'Privacy and Security' settings?  I wouldn't doubt it.<br>\n<br>\nTHAT is why the Extension Builder fails to read/compile an .lcb projects until you give the IDE access to the Directory (or 'Full Disk Access' works too). Which is why I want to find a way to check for the problem and force-invoke the app-privilege elevation request for the IDE.<br>\n<br>\nIF you instead use the (macOS specific) shell command 'open' like so:<br>\nput shell(\"open ~/Desktop\") -- which reveals the Desktop folder in the finder.<br>\nTHEN macOS assumes that granting the app permission to access directory has now been implied for the app (for the engines shell() command at least). THEREAFTER the engine can use shell(\"ls ~/Desktop\") to list the directory, and Extension Builder will now compile a module from a project folder that's on my ~/Desktop/ as well!<br>\n<br>\nSo I'm on to something with that. I want to find something <em class=\"text-italics\">similar</em> that invokes this 'implied permission', but without the opening a window in the Finder bit.<br>\nWhat I'd really like is for this Dialog to get invoked (like the terminal does if it doesn't have permssion):<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9225\" class=\"postimage\" alt=\"Screenshot 2026-02-06 at 10.10.00 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-06 at 10.10.00 AM.png (51.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19695,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-06T14:35:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I wonder, could you use something like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put shell(\"touch ~/Desktop/.trigger_file &amp;&amp; rm ~/Desktop/.trigger_file\")</code></pre></div>\n(not on a mac at the moment, so you might want to double check my code).<br>\n<br>\nWould that invoke the permissions request dialog, by using the terminal to create a hidden file, then cleaning it up as a one-liner? I'm not sure if that is enough to trigger it, but I live in hope.<br>\n<br>\nI was also wondering, even though the posix path of / (root of startup disk) is likely going to be locked (system integrity protection) - so you can't write to it any longer as default, would this be enough to also trigger a prompt for full disk access?:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put shell(\"touch /.trigger_file\")</code></pre></div>",
+   "id": 19704,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-06T19:42:10+00:00"
+  }
+ ],
+ "title": "macOS (>=10.15) Sandbox and un-Sandboxed"
+}

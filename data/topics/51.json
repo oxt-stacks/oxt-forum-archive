@@ -1,0 +1,47 @@
+{
+ "forum": 8,
+ "id": 51,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<strong class=\"text-strong\">MAPPING THE IDE STARTUP PROCESS - the Home stack (i.e.the Script equivalent of 'Main')</strong><br>\n<br>\nSo last night I spent litte bit of time visually walking through the Home stack's scripts as far as the IDE startup process goes.<br>\nI made a map of sorts and attached some comments, I'm not finished with it yet:<br>\n<br>\n<strong class=\"text-strong\">HOME Start chain:</strong><br>\n<br>\n<strong class=\"text-strong\">on startup</strong>\n<ul><li>    revInternal__SetupLicense -- copies license info to variables, possibly disabled later, to see most of it put revLicenseInfo()</li>\n<li>    revInternal__SetupPaths -- Sets Up Preferences and App Support Folders Paths</li>\n<li>    revInternal__SetupFolders -- Checks Preferences and App Support folders exist, or creates them</li>\n<li>    revInternal__SetupStackFiles -- sets up stack files names &amp; paths via internal Engine function revInternal__StackFiles()</li>\n<li>    revInternal__SetupSplash -- palette revSplash stack</li>\n<li>    revInternal__SetupPreferences -- checks and loads the prefs file and tacks additional line on to Home's stack files</li>\n<li>    revInternal__SetupCustomizationPath -- sets up IDE user's customization directory for add ons and such</li>\n<li>    revInternal__SetupExternals -- loads Externals from IDE path /Tools/Ext/ and user's directory (see above) /Externals</li></ul>\n<strong class=\"text-strong\">on preOpenStack<br>\n</strong><ul><li>    revInternal__InitialiseDefaults -- sets up some basic IDE app behavior depending on the platform</li>\n</ul>\n<strong class=\"text-strong\">on openStack</strong>\n<ul><li>    revInternal__openStack -- does all of the rest of loading the IDE</li>\n</ul>\n<strong class=\"text-strong\">revInternal__openStack</strong>\n<ul>\n<li>    revInternal__setSplashStatus -- this utility handler is used a lot, it just passes strings to update Splash Screen loading text</li>\n<li>    revInternal__InitialiseSystem -- sets up crash log</li>\n<li>    revInternal__InitialiseLibraries -- Loads Libraries</li>\n<li>    revInternal__InitialiseGlobals -- sets global variables</li>\n<li>    revInternal__InitialiseOptions -- sets preferences</li>\n<li>    Icons\n<ul><li>       set the visible of stack \"revGeneralIcons\" to false -- this is where the IDE Logo and other important/current icons are!</li>\n<li>      revInternal__InitialiseIcons -- \"Loading theme data...\"\" actually icons are already loaded, this just hides \"revIcons\" stack!</li>\n</ul></li>\n<li> Patterns\n<ul><li>      stacks \"revGeneralPatterns,revCompatibilityPatterns1,revCompatibilityPatterns2\" checked for existence, doesn't do anything if they don't exist!</li></ul></li>\n<li>      revInternal__InitialiseScriptEditor --- sets the behavior script of stack /palettes/script editor/</li>\n<li>      revInternal__InitialiseUserLibraries -- loads any ~ user/My_OTX/ icon files and sets them to hidden</li>\n<li>      revInternal__InitialiseErrors -- sets _ideoverride on revError display and ensures invisibles are hidden</li>\n<li>      revInternal__InitialiseMenus -- Creates top ToolBar menu (that palette at the top) and the app menus</li> \n<li>      revInternal__InitialiseTools -- Loads the Tools palette and positions it on screen</li>  \n<li>      revInternal__InitialiseProjectBrowser</li>\n<li>      revInternal__InitialiseMessageBox -- Loads the message box palette and positions it on screen</li>  \n<li>      revInternal__InitialisePlugIns -- Loads IDE plugins</li>\n<li>      revInternal__CleanDocsCache -- Clear Dictionary Cache is need be</li>\n<li>      revInternal__BuildDictionary -- Builds Dictionary if need be</li>\n<li>      revInternal__InitialiseFinalSteps -- Loads FrontScripts, BackScripts, ShortCuts(?), RevOnline and Clears Splash Screen Text</li>\n<li>      revInternal__CheckFileAssociations -- Makes sure the filename extensions are setup on Windows, if not then shows stack \"revFileAssociations\" dialog<br>\n    load \"Start Center\"</li>\n<li>      Checks license info for \"evaluation\" and then runs auto updater per platform -- Commented this whole section</li> \n</ul>\n\n_ideoverride -- property gets set on a bunch of IDE stacks, I'm not yet exactly sure what it does, may be similar to 'palette stack''?<br>\n<br>\nFor some real fun try pasting: revInternal__StackFiles() into the message box!!<br>\n <strong class=\"text-strong\">Warning</strong> this disables<em class=\"text-italics\"> EVERYTHING!</em> You'll have to force exit the application!",
+   "id": 324,
+   "notices": [],
+   "subject": "MAPPING THE IDE STARTUP PROCESS - the Home stack",
+   "time": "2021-09-23T15:07:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What is the point of mapping the IDE startup process?",
+   "id": 325,
+   "notices": [],
+   "subject": "Re: MAPPING THE IDE STARTUP PROCESS - the Home stack",
+   "time": "2021-09-23T18:27:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=325#p325\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 23, 2021 6:27 pm</span></cite>\nWhat is the point of mapping the IDE startup process?\n</div></blockquote>\n<strong class=\"text-strong\">LOTS!!!</strong><br>\nIt's the IDE's script equivalent to \"Main\"<br>\nNow that I've gone through it, I know more about what gets loaded when.<br>\nIn the process I've continued to, carefully, make alterations, testing launching each one, some of which are necessary to transform the old thing into this new thing. So for example now when you use this Home script, you will have a new seperate \"My OpenXTalk\" folder in your documents folder, and a new OpenXTalk7.rev preferences file, and the IDE will recognize .stk .otxstack .otxscript as valid stack files in the open stack dialog in addition to the old extensions, including on Windows with registry entries (not yet tested on Windows).<br>\nI've added a few -- TO DO: ... comments for improvements ideas I've had along the way (such as what line to insert customizable Start Center). License checks and autoupdate have been comment out/disabled (maybe we can figure out how to replace that later)<br>\nI've changed some 'theme' colors (those \"Community\" green colors), mostly so I can see which property colors what, those color properties can now be moved to preferences stack properties and then be user customizable.<br>\nI've tried out a bunch of internal IDE functions to try to learn what each of those do.<br>\nAND, simple but exciting, I added Comand + Shift + N for New Stack-&gt;Default Size, which doesn't have a preference setting that I could find, so that's another TO DO!  That's actually in the revMenubar stack but that gets initially loaded by the Home stack, like everything else in the IDE does.<br>\nThere is just SO much that could be done with it, I just keep getting more and more excited!<br>\nHow about some real useful tools in that Toolbar Icon menu? Make it a little more like a page-layout toolbar with text styles/font formating, object alignment tools right out in front instead of hunting for them when you need them, and so much more!<br>\nHonestly I'm starting to think the IDE part is the most neglected part of this beast!",
+   "id": 326,
+   "notices": [],
+   "subject": "Re: MAPPING THE IDE STARTUP PROCESS - the Home stack",
+   "time": "2021-09-24T05:01:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Thank you for that explanation, unless I am even more of a steaming ignoramus<br>\nthat I thought I was, that should prove useful to other people as well who wonder<br>\nwhat is going on.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 328,
+   "notices": [],
+   "subject": "Re: MAPPING THE IDE STARTUP PROCESS - the Home stack",
+   "time": "2021-09-24T07:32:39+00:00"
+  }
+ ],
+ "title": "MAPPING THE IDE STARTUP PROCESS - the Home stack"
+}

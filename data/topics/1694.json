@@ -1,0 +1,27 @@
+{
+ "forum": 8,
+ "id": 1694,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "As you can see the right scrollbar has the scrubber at the bottom of the scroll area, even though there is no text entered<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8578\" class=\"postimage\" alt=\"Screenshot 2025-12-10 at 15.19.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-10 at 15.19.55.png (485.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18152,
+   "notices": [],
+   "subject": "Bug Report - OXT Lite 114 Mod6 ARM - Scrollbar in empty field at the wrong end",
+   "time": "2025-12-10T20:55:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is currently a 'hack' at best.<br>\nI mentioned it somewhere, but can't find that post now.<br>\n<br>\nEssentially, what you think of as 'fields' in the classic IDE aren't fields. They aren't even close. They are a Livecode internal construct. The way these are drawn in MacOS are using something called hiTheme and bits of the engine adding to it to emulate field effects and rendering.<br>\n<br>\nHowever, hiTheme is largely depreciated in MacOS Sonoma, and upwards.<br>\nAs soon as you try to build and recompile using hiTheme, the compile will put up depreciated warnings constantly. In MacOS Sequoia (15) this was relegated further, meaning some hiTheme controls began to crash if they weren't statically linked (embedded). In MacOS Tahoe (26) it was announded that hiTheme controls were going to be dropped for a full transition over NSObjectTypes (which is a kind of umbrella function name for all NS-UI-elements).<br>\n<br>\nI think Apple chose to do this at the point of Tahoe because they made this clean break when they went to MacOS ARM-only systems. MacOS Tahoe (26) does not support them officially, so if you try and compile with a hiTheme object, it'll fail (although there are temporary hacks it seems). Old programs that might still use hiTheme objects which are embedded, still may open at the moment). I think when Apple get to MacOS 27, the change to NSObjects will be complete - meaning that anything that used hiTheme would fail to compile.<br>\n<br>\nNow, as mentioned, as Livecode use a mix of hiTheme and their own hybrid-field-special code in the engine, it meant that if I wanted to continue to make changes or build for ARM macs, then hiTheme was going to be phased out sooner rather than later.<br>\n<br>\nThis weird field behavior is a result of using livecode's mashed-up hybrid field code with NSField. The two don't play well together. Typing text into a field and dragging it resets the grab handle. Likewise, in my tests - setting the vScroll of field \"name\" to 0 is a \"workaround\" - which I don't like.<br>\n<br>\nHopefully I've explained why it's happening though. It's an Apple-enforced change, but wasn't helped by the way Livecode have designed fields. (had the same issues with MacOS menus which broke in MacOS Sonoma completely, and comboBoxes which again are a bit of a Livecode-special-construct in the engine).<br>\n<br>\nRewriting fields to work with NSFields breaks everything currently. Text wrap refuses to work, scrolling just doesn't. Text formatting stops working, colours aren't retained, font sizes and styling breaks, and they can occasionally glitch and crash the engine. -- so I didn't implement that change and binned that attempt. I've kept the parially incomplete mash-up between NSFields and Livecode's ...um....code, as it's ugly but at least it works better than the alternative.<br>\n<br>\nI have similar woes with Linux going to GTK3 - so much so I backported changes into a GTK2 embedded version, just so people have two options to fall back to. We have no such luxury on MacOS where changes are enforced unfortunately.<br>\n<br>\n(Sorry, that was a bit of a full-on post).",
+   "id": 18158,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - Scrollbar in empty field at the wrong end",
+   "time": "2025-12-10T21:39:38+00:00"
+  }
+ ],
+ "title": "Bug Report - OXT Lite 114 Mod6 ARM - Scrollbar in empty field at the wrong end"
+}

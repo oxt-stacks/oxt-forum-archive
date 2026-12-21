@@ -1,0 +1,207 @@
+{
+ "forum": 8,
+ "id": 1655,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8320\" rel=\"nofollow ugc noopener\">community.livecode.skids.readcalendarevents.1.14.58.lce.zip</a></dt>\n\t\t\t\t\t\t<dd>(17.64 KiB) Downloaded 34 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I realise that it is early days in the world of ARM and OpenXtalk but I just want to make sure this is recorded.<br>\n<br>\nWhen I attempt to load my Events Kit library into the ARM version the load fails with a list of issues:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8318\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 15.49.33.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 15.49.33.png (92.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe same library loads into the intel version without an issue:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8319\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 15.50.12.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 15.50.12.png (64.73 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBeware that the version may not work as it is very sensitive to the OS version thanks to Apple security features.  Unfortunately the documentation does not display in OXTLite please see my other post on this matter.<br>\n<br>\nS",
+   "id": 17573,
+   "notices": [],
+   "subject": "Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T16:07:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Honestly, I don't know.<br>\nI haven't dabbled with extensions. All I can tell you is that Paul's and other freeview ones are loading in OXT Lite (ARM).<br>\nI don't know why this isn't. That may be a question for <span style=\"color:#FF00EA\">@OpenXTalkPaul</span>",
+   "id": 17574,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T17:37:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thats odd.  I will re run my tests tomorrow to make sure that I have not made a school boy error.<br>\n<br>\nS",
+   "id": 17576,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T17:45:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I could have made an error as well, but I don't know how the engine loads widgets/extensions.<br>\nIt could be the same as the failure to build an arm standalone - thats because the engine has changed so drastically, that the IDE needs to be updated to handle it (and not report 'invalid' errors).<br>\n<br>\nI don't know enough about that process yet, as I've not currently looked into it. As mentioned, we have no documentation how these things are wired, so I have to try and study the code to piece it all together and try and make sense of the process.<br>\n<br>\nThis isn't a quick job. It's where having proper developer notes handed over to us would have been beneficial, but since nothing else is ever going to be forthcoming, then I'm left to my own devices.<br>\n<br>\nFor all I know, the \".livecodescript\" stacks might just need updating somewhere to handle standalones/widgets/extensions for ARM macs.<br>\n<br>\nOn the other hand, if the LCB packing/unpacking process uses the built-in \"revzip.bundle\" extension on MacOS, that would need building for ARM macs too... as you can see, I've not done that yet:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8321\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 17.58.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 17.58.02.png (56.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI did have to rebuild the revXML as an ARM bundle on MacOS, because it wasn't loading ANY widgets without it.<br>\nEven the \"button bar\" widget on the inspector. If I'd left revXML as intel, then it stops the icons loading on your inspector on ARM macs. <br>\n<br>\nExample:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8322\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 18.00.50.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 18.00.50.png (57.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat could be the reason, but I don't know the inner workings (or process an LCB extension goes through when it gets unpacked to:)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8323\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 18.03.24.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 18.03.24.png (25.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17577,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T17:52:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Aha, just tried that theory.<br>\nIf I load the lcb extension in the intel version of the engine (installs fine).<br>\nThen quit the intel version of OXT Lite 114, and manually copy your [now unpacked] extension into OXT-Lite-ARM &gt; Contents &gt; Tools &gt; Extensions<br>\nUpon opening OXT Lite (ARM), I went into Tools &gt; \"Extensions Manager\"<br>\nI can see it in Libraries. Appears to load, so I can assume it's indeed some step with the unpacking process that's at fault, not the extension itself:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8324\" class=\"postimage\" alt=\"Screenshot 2025-11-29 at 18.15.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-29 at 18.15.55.png (458.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo my theory is still as per my post above, that one of these other MacOS \".bundle\" files is responsible somewhere in the process of installing LCB files. Who knows, this could also explain the failures to build the arm standalones too. So I probably need to sit and recode/recompile all those binaries inside the bundles to be ARM compliant too.<br>\n<br>\nThe equivalent on Linux are all those \".so\" files you will find in the engine folder, and on Windows they are \".dll\" files (which I already 'cut-my-teeth' on with the \"revSpeak.dll\"). Thankfully, we aren't dealing with chip-architecture changes there (yet) and they remain intel. It's *<em class=\"text-italics\">only</em> the MacOS ones which need migrating to ARM by the look at it.<br>\n<br>\n*<em class=\"text-italics\">only</em> he says.... not a weekend job.",
+   "id": 17579,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T18:18:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Err: surely the 'answer' is to deliver everything inside a DMG file already where it should be rather than some additional hurdles in form of installers?",
+   "id": 17580,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T18:53:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "These are externals the engine relies on to do other functions within itself, so rebuilding the engine for ARM is only part of the process. It doesn't automatically rebuild all those externals for ARM too unless each one has ALSO been recoded.<br>\n<br>\nYes, you can <em class=\"text-italics\">just</em> put everything in a final DMG file when the complete rewrite, and recompile of each external is done.<br>\n<br>\nThe list is:<br>\n<br>\n<em class=\"text-italics\">revandroid.bundle<br>\nrevbrowser.bundle<br>\nrevdb.bundle<br>\nreviphone.bundle<br>\nrevspeech.bundle<br>\nrevzip.bundle<br>\ndbmysql.bundle<br>\ndbodbc.bundle<br>\ndbpostgresql.bundle<br>\ndbsqlite.bundle</em><br>\n<br>\nAlready done:<br>\n<em class=\"text-italics\">revxml.bundle</em>",
+   "id": 17581,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T19:01:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>when the complete rewrite, and recompile of each external is done</div></blockquote>\n\nAye, just so.",
+   "id": 17583,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T19:05:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is only a theory, as I said - not as if we have a developer's manual to read from with this, but having those externals still on Intel - I bet has a lot to do with the issues like this.<br>\nI'll have to make that <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16382#p16382\" class=\"postlink\" rel=\"nofollow ugc noopener\">a task for the to-do-lists</a>.",
+   "id": 17584,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T19:08:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course there is a school of thought that says that anyone, anywhere has a right to request all and everything that goes into a piece of open source software . . .<br>\n<br>\n. . . want me to scan all my doodles, rendering of forms of Old Bulgarian letters, and so on, mixed up with notes on looking for holiday accommodation in Turkey and recipes for lentil pancakes?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nIt would be interesting to see what <strong class=\"text-strong\"><span>FourthWorld</span></strong> has to say in this respect.",
+   "id": 17586,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T19:14:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I had been made aware in a PM that no additional help or advice would be forthcoming from 'over there', so I don't think we are going to essentially get a tome of information handed to us all of a sudden.<br>\n<br>\nI suppose I'll just muddle through in the same fashion that took me 6+ months to get the MacOS version free of memory address errors, actually to a state it would compile, and then huge amounts of rewriting for ARM.<br>\n<br>\nI'll just continue that same method to rewrite the externals, then see where we are at that point.",
+   "id": 17587,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T19:19:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I have just built and installed the library using the ARM version which supports your theory that it is a problem with the packaging unpackaging process.  From an end users point of view it means that widgets and extensions can be built and installed with the only friction being that LCB files have to be exchanged.  Also I can build but I can't save the packaged library.<br>\n<br>\nS",
+   "id": 17592,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-29T21:16:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Simon,<br>\nCan you try v1.14 of OXT Lite [Mod 5] for Arm macs <a href=\"https://mega.nz/file/QDs32DYT#CHsrCHsoMJYXmduFthabp6cSvWNlDbjUpOVIB4JT3lI\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, and see if that loads the library file into OXTLite properly.",
+   "id": 17612,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T17:43:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Is there a 'mod 5' for Intel Macs as currently working with 1.13 owing to a few things?",
+   "id": 17618,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T17:58:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17618#p17618\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 30, 2025 5:58 pm</span></cite>\nIs there a 'mod 5' for Intel Macs as currently working with 1.13 owing to a few things?\n</div></blockquote>\n\nNo, only because there are no changes for the intel version. All the changes between mod 4 and mod 5 are to do with loading extensions and libraries on ARM macs.",
+   "id": 17623,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T18:05:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Mod 5 loads the library almost without issue.<br>\n<br>\nThe very minor issue is that the extensions manager dives to the back and hides behind any open windows.  I guess it happens when the new library causes the list to be updated and the window redrawn.<br>\n<br>\nGreat work, many thanks.  S",
+   "id": 17633,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T18:55:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17633#p17633\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 30, 2025 6:55 pm</span></cite>\nGreat work, many thanks.  S\n</div></blockquote>\nThat was a <em class=\"text-italics\">LOT</em> of work, but glad it's working. This was rebuilding all the MacOS bundles to ARM versions.",
+   "id": 17635,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T18:57:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17633#p17633\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 30, 2025 6:55 pm</span></cite>\nMod 5 loads the library almost without issue.<br>\n<br>\nThe very minor issue is that the extensions manager dives to the back and hides behind any open windows.  I guess it happens when the new library causes the list to be updated and the window redrawn.<br>\n<br>\nGreat work, many thanks.  S\n</div></blockquote>\nThis is a problem with layering other IDE windows too, not specific to Mac ARM build. Some IDE windows like Project Manager get 'lost' in window layers, ans so they were added to the script in OXT Lite for the 'Window' menu, so user can bring window to front without having to close and reopen the windows to get them back into view. I've recently likewise have added those and Extension Manager and Extension Builder (I think it should apply to any IDE window).",
+   "id": 17650,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-11-30T21:20:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks for mod 5!<br>\n<br>\nI didn't try installing an extension from .lce package in my limited chances to test, I only tried the pre-installed extensions or built from a source folder.<br>\n<br>\nIt makes sense that the extensions I tried were loaded fine because they were already installed and integrated in the IDE extensions folder. The \".lce\" extension is really just a zip compressed folder created when you 'package' an extension for distribution, so it needs revZip to unpack the zip compression.<br>\n<br>\n.LCE format is basically a zip that contains the entire xBuilder (or xT Script) project, along with a manifest, API.lcdoc, sub-folders like 'code' with any dynamic shared libraries, icons, sample stacks, and any other resources the extension might need. I like the whole idea of having a package format, along with repo to browse / download packages from. I think the idea could be expanded upon to deliver not just extensions, but also user-shared stacks, image/icon and object libraries.<br>\n<br>\nI've only hit one problem with any of my extensions on Apple SIlicon. It was with the macOS extension for PDFKit but that's more likely the result some Apple API changes in newer macOS Sonoma. Both the widget version and the library version crash when I tried to set the PDF URL or Path, but the extensions do load and some of the functions (like extracting text from PDF) still work too.",
+   "id": 17651,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-01T02:50:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've now tested the revZip Arm version on macOS Sequoia by installing .lce (zip) package and it worked as expected, thanks <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> !<br>\n<br>\nThe biggest problem with Arm build I see now is that the macOS new native-'classic control' button is not right, it looks like a drop-down menu button instead of a regular button, and the geometry manager tab in PI windows are broken as a result, and some of the other 'classic' controls seem a bit off as well. It's easy enough to change them to custom roundRect buttons, and obviously the canvas-drawn widgets controls are fine too, but this is a problem still.",
+   "id": 17692,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-02T13:33:17+00:00"
+  }
+ ],
+ "title": "Bug Report - unable to load library file into OXTLite ARM version."
+}

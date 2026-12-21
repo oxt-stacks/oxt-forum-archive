@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1407,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14062#p14062\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 12, 2025 1:52 am</span></cite>\nHave you seen the \"Winkler test\", the HyperTalk compatibility test included with OpenXION? It's kind of crazy. HyperTalk was extremely forgiving and/or much more flexible than OXT engine interpreter.\n</div></blockquote>\n\nYou mean the one mentioned <a href=\"https://forums.livecode.com/viewtopic.php?f=5&amp;t=29314\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into a\nput \"a b c\" into item\nput 1 into char\nput 2 into word\nif true then repeat with word char of item = char char to word of word char of char to word char to char of char char of word\n        put a&amp;&amp;\"HyperTalk is a bitch to parse\nend repeat else beep\n</code></pre></div>\n\nAs noted on that forum, if an interpreter actually parsed that - then I think I'd throw the interpreter in the bin and start afresh. The script is so inaccurate and just plain wrong (using reserved words etc).<br>\nEven LCC/OXT won't parse it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6555\" class=\"postimage\" alt=\"winkler.png\"></dt>\n\t\t\t\t\t\t<dd>winkler.png (65.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(and rightly so, in my opinion).<br>\n<br>\nWhat does stand half-a-chance of working is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"\" into a\nput a &amp; \" b c\" into titem\nput 0 into tCount\nput the number of words of titem into tRpt\nrepeat tRpt\n   add 1 to tCount\n   put tCount &amp; \" HyperTalk is a bitch to parse, but it helps when the script is half-right!\"\nend repeat</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6556\" rel=\"nofollow ugc noopener\">winkler-test logical.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.37 KiB) Downloaded 310 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6557\" class=\"postimage\" alt=\"parsed-correct.png\"></dt>\n\t\t\t\t\t\t<dd>parsed-correct.png (43.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow, you could say I'm missing the point here: the script is supposed to be full of inaccuracies (as a way of kind of stress-testing an interpreter), but then it makes no sense to type incorrect script. With the live error checking that the LCC script editor introduced, there's a clearly defined order in which the interpreter works through things - (I can't make sense of the original \"Winkler test\" script as it doesn't read correctly to me: it breaks the interpreter in my head too!)<br>\n<br>\nAnyway, on with testing.<br>\nWorking fine in Edge on Windows 11 too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6558\" class=\"postimage\" alt=\"win11-edge-test.png\"></dt>\n\t\t\t\t\t\t<dd>win11-edge-test.png (95.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere we are in Chrome (MacOS), doing string combination and answer dialogs. All seems to be working.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6559\" class=\"postimage\" alt=\"Chrome-MacOS-Answer-and-strings.png\"></dt>\n\t\t\t\t\t\t<dd>Chrome-MacOS-Answer-and-strings.png (225.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14065,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-12T12:15:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Yeah that's the one. I do beleive that Winkler Test was meant to be confusing and a stress test for the interpreter for compaibility with HyperTalk's interpreter. But I think it also illustrates just how forgiving, perhaps overly forgiving, that the HyperTalk interpreter really was. <br>\nI do remember occasionally being completely baffled by simple typo mistake I'd make in a scripts as a result of HyperCard NOT flagging such things as using syntax keywords as variable names. However that lack of reserving keywords is the same mechanism that enables a scripter to create their own implementation of some built-in engine functionality, intercepting and overriding built in implementation. I would have stacks that had custom 'play' commands. So I have a certain fondness for that <em class=\"text-italics\">FEATURE</em>. <br>\n<br>\nEven in LC/OXT I always turned OFF 'strict compilation mode' which makes script interpreter slightly more forgiving.<br>\n<br>\nIn my opinion this should work, and it does in OXT, HC Sim\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Answer Hello -- No Quotes</code></pre></div>\nIf the parameter is a single word (\"Hello\"), it doesn't need to be quoted, if a variable named Hello does not exist then interpreter should treat the word as if it were a string literal, any other words following it should be assumed to be additional parameters if any are accepted. Answer Hello World -- would still throw an error for 'World' because it doesn't fit expected type for the second parameter of an 'Answer' command (unless World is the name of a variable in memory)<br>\n<br>\nAnswer Hello<br>\nor<br>\nPut Hello<br>\nDon not work with 'WebTalk' currently, you have to use quotes even for a single word.<br>\n<br>\nI do understand the argument for not allowing that level of flexibility though. In fact that Winkler Test illustrates the argument against that very well.",
+   "id": 14068,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-12T16:41:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Henry Winkler?",
+   "id": 14071,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-12T17:12:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14071#p14071\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 12, 2025 5:12 pm</span></cite>\nHenry Winkler?\n</div></blockquote>\n\nHaha, Hypercard senior engineer Dan Winkler",
+   "id": 14073,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-12T17:19:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Personally, while you may want the thing to be 'free', I can see no objection to soliciting donations <br>\n<br>\n(I mean, how else are you going to buy a tatty brown sofa?)<br>\n<br>\nerr: strike that one (off-colour comments a speciality).<br>\n<br>\nAs I am sure you are aware I solicited donations to buy a 'new-fer-you' 27\" iMac running MacOS 12 having done far less, and contributed far less to anything than you have done to OXT: I do not feel beholden, and nor should thee.",
+   "id": 14187,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-19T15:13:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14187#p14187\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 19, 2025 3:13 pm</span></cite>\n...I do not feel beholden, and nor should thee.\n</div></blockquote>\nhaha, you read that post then.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI was on a bit of a rant, and it wasn't directed at you. At multiple companies really, we all know of companies that have behaved that way.<br>\n<br>\nThis pdf tracks my current thinking and progress with it. Things may change, usually on my own whims, but I'm not closed off to ideas of course. It's just that it's easy to look down a to-do list and get a bit despondent.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6628\" rel=\"nofollow ugc noopener\">documentation-113.pdf</a></dt>\n\t\t\t\t\t\t<dd>(166.19 KiB) Downloaded 295 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 14188,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine we control",
+   "time": "2025-03-19T15:20:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6654\" class=\"postimage\" alt=\"Screenshot 2025-03-22 at 10.17.55.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-22 at 10.17.55.png (590.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIt would be nice to \"keep in sync\".  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 14261,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-22T09:52:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I have a stubborn father</div></blockquote>\n\nYes: but apples don't usually fall far from the tree: so, like it or not, I am quite glad that your father is stubborn as his son has obviously inherited that quality, and that quality has kept him going a lot longer after many another good person would have given up.<br>\n<br>\nSo: do me a favour: be grateful that (Yes, I know ageing parents can be a bit @#$%^&amp;*):<br>\n<br>\n1. You have a father.<br>\n<br>\n2. He is the way he is.<br>\n<br>\nI could give you a list as long as your arm about my late father's shortcomings, but I am also well aware that the vast majority of my strengths also come from him: I don't have a photograph of him sitting in my study just for the hell of it!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6659\" class=\"postimage\" alt=\"Dad.jpg\"></dt>\n\t\t\t\t\t\t<dd>Dad.jpg (22.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14276,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-23T14:22:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14276#p14276\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 23, 2025 2:22 pm</span></cite>\nYes: but apples don't usually fall far from the tree...\n</div></blockquote>\n\nThis particular apple is quite a long way away from that tree at the moment. He's going to prove his own undoing, as he's not any better than he was when I called the ambulance for him. I'm not sure how much longer I'll have a dad for. Sad as that is, but he just will not let anyone help him. He lives over an hour and a half away, and his nearest neighbour is over 5 miles away. Not exactly anyone to step in and help him in an emergency. He's specifically chosen that life though, having ushered contact with 'society' and 'civilisation' over 30 years ago. He's said \"not any society I want to be a part of\". He's ring-fenced himself off in the middle of 7.5 acres of land. He also has a pathological fear of hospitals, which of course doesn't help. Not good for someone who has no sight in his right eye and 30% vision in the left one.",
+   "id": 14280,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-23T14:38:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Sorry: that got a little full-on.</div></blockquote>\n\n\"Now with genuine people personalities!\"<br>\n<br>\nWe could go \"all sterile and faceless\" . . .",
+   "id": 14289,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-23T17:14:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>You know how you are supposed to be able to use:</div></blockquote>\n\nI'll assume that that 'You' was a 'You' and not a 'Thou'; but, notwithstanding:<br>\n<br>\nNO I didn't (or if I did I forgot it donkey's years ago as not fit for purpose).<br>\n<br>\nCertainly your idea seems good.",
+   "id": 14291,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-23T17:16:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Great: I'll have look tomorrow in my lunch break: but as it is 10 pm here in Bulgaria my priorities are:<br>\n<br>\n1. A bath.<br>\n<br>\n2. Watch the 1951 film of \"Street Car Named Desire\":  <a href=\"https://archive.org/details/a-streetcar-named-desire-1951\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://archive.org/details/a-streetcar ... esire-1951</a><br>\n<br>\n3. Carry on reading Andrew Lang's Arabian Nights. : <a href=\"https://archive.org/download/in.ernet.dli.2015.49561\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://archive.org/download/in.ernet.dli.2015.49561</a><br>\n<br>\nI have my own copy of this from 1898 that I inherited from my father.",
+   "id": 14308,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-23T20:05:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, having \"fucked up big\" (to use the sort of cruddy, non-grammatical rubbish the teenagers in my school incorporate into their feeble efforts for me) with a slew of browsers in MacOS 10.7 recently . . .<br>\n\n<blockquote class=\"uncited\"><div>It's also the same reason sites like github and mega don't load under old versions of safari now,</div></blockquote>\n\nThat does not surprise me in the slightest as Safari is, to coin a phrase; 'One of the whores from the Apple brothel.' and is ONLY put together to serve Apple's interests (c.f. Internet Explorer).",
+   "id": 14325,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-24T11:50:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, that's certainly a colorful way of putting it. (Not something I can add in any documentation  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">)<br>\nBut yes, since Apple don't offer to support and patch old versions of Safari on their outdated OS versions, then alternative browsers which <em class=\"text-italics\">have</em> been updated are called for. Of course, Apple want you to upgrade the OS, and when that's not possible - to buy new hardware. I've seen the lack of support in Safari sell countless Macs in the past, purely because nobody thinks to just change browser.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">",
+   "id": 14326,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-24T11:58:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I've seen the lack of support in Safari sell countless Macs in the past, purely because nobody thinks to just change browser.</div></blockquote>\n\nWell, continuing the colourful languages: morons are morons.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6682\" class=\"postimage\" alt=\"NGASAEB.jpg\"></dt>\n\t\t\t\t\t\t<dd>NGASAEB.jpg (11.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAbsolutely one of my favourite films . . .<br>\n<br>\nUnfortunately I am not a moron (which makes things awkward), nor rich (which also makes things awkward): so here I am enamoured of Macintosh computers and trying to use them without filling a hole in my backgarden with what 'Cookie' would term 'obviated Macs': so, all I can really say is 'Thank G-d for Open Source' and all who sail in her.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAnd Joel Grey may have sang \"Money makes the world go round.\"<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Cabaret_%281972_film%29\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Cabaret_(1972_film)</a><br>\n<br>\nThe truth of the matter is \"Moronic materialists make the world go round.\"<br>\n<br>\nLet's give the <strong class=\"text-strong\"><span>Maya Tattva</span></strong> its due!",
+   "id": 14327,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-24T12:07:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In OXT 'KREATE' are you going to have a toolbar with objects, or is the whole thing going to run on a command line (messageBox)?",
+   "id": 14342,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-25T11:13:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Cripes: Back-to-the-future-on-steroids: Control-strip was introduced as far as I recall in MacOS 7.1 . . .<br>\n<br>\n(I disliked it and disabled it)<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Control_Strip\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Control_Strip</a><br>\n<br>\nI remember when I upgraded from MacOS 7.0 to 7.1 seeing control strip, playing with it, and thinking 'No': all in 1993.<br>\n<br>\nThe last time I encountered Control strip was when I installed MacOS 9.2.1 on an iMac here in Bulgaria last year!<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6688\" class=\"postimage\" alt=\"210px-IMac_G3_Bondi_Blue,_three-quarters_view.png\"></dt>\n\t\t\t\t\t\t<dd>210px-IMac_G3_Bondi_Blue,_three-quarters_view.png (47.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThat picture is slightly 'off' as my iMac is a later model that did, for many years run MacOS 10.4 with 'Classic' until I had experienced a 'Dark Night of the Soul' re MacOS 9 . . . which is a tarty way of saying I wanted a machine that did NOT rely on 'Classic' to run various Mac programs (which 'Classic' only made a classic cockup with rather than running them properly).",
+   "id": 14345,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-25T11:40:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14345#p14345\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 25, 2025 11:40 am</span></cite>\nCripes: Back-to-the-future-on-steroids: Control-strip was introduced as far as I recall in MacOS 7.1 . . .<br>\n(I disliked it and disabled it)\n</div></blockquote>\n\nHow do you feel about it now?<br>\nI mean - that's kind of what we've created in OXT with the drag-bar on the left and the icons across the top.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6690\" class=\"postimage\" alt=\"frompast.png\"></dt>\n\t\t\t\t\t\t<dd>frompast.png (12.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt's funny really, as this has gone full circle. I'm just <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=4694#p4694\" class=\"postlink\" rel=\"nofollow ugc noopener\">re-reading the post here</a>.<br>\nI still like the idea of sideways tool icons:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=1696\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nMy criticisms with the \"Create\" interface still hold true, (that is even if \"Create\" looks the same as this now):<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=1701\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nThat criticism was:\n<blockquote class=\"uncited\"><div>This outlines why I won't be going along the same route.<br>\nThere are clearly more tools available on the left than what can be shown.<br>\nSo the user would have to scroll vertically up and down to find what they are after, rather than a single simple click.<br>\nDoesn't sound like a big deal, but as a usability study - this just slows anyone down having to hunt for a required button.</div></blockquote>\n\nI still feel the same way, and it's another reason I dislike vertical tools palettes. (Not overly keen on fixed horizontal ones either, but it's the lesser of two evils). They need to be draggable in my opinion.<br>\n<br>\nI haven't changed my mind on some things. On others I have.<br>\n<br>\nI hope, Richmond, you've <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=4716#p4716\" class=\"postlink\" rel=\"nofollow ugc noopener\">changed your mind somewhat?</a>:\n<blockquote class=\"uncited\"><div>\nWhatever anyone wants to do hereabouts, as soon as internet-connexion dependence and in-browser interface comes in I am out of here faster than the proverbial bullet out of a gun.</div></blockquote>\n\nThis IDE will require to be in-browser (whether that's the browser of your choice / your daily-driver) or whether that's a Mac-look-alike.app on your desktop that loads it in a window (fake app - not a real app, but a \"web app\" that loads browser stuff in a wrapper) - it'll have to be one / combination of both of them.<br>\nBUT: won't require internet access. I'm determined of that. That's a red line I don't want to cross, I want this always to be available offline.",
+   "id": 14347,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-25T14:06:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The short version though is that if someone wants to make a few mockups of how they see this looking, then please mention it now before I add it. I <em class=\"text-italics\">really</em> don't want to be revisiting it and completely changing the layout.<br>\nThat would be a huge help and would be very much appreciated.",
+   "id": 14348,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-25T14:32:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well; for starters, please do NOT have <span><strong class=\"text-strong\">MONSTER</strong></span> icons like that Create image does.<br>\n<br>\nPlease, also, make the icons similar to those in the current IDE.<br>\n<br>\n\"How do you feel about it now?\"<br>\n<br>\nWell, I am not a fan of 'drop-sideways' things, and feel that either:<br>\n<br>\n1. Small floating palettes,<br>\n<br>\nor<br>\n<br>\n2. Drop-down palettes are preferable.<br>\n<br>\nPlease go back and have a look at the way GIMP does this again.",
+   "id": 14349,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-25T15:48:00+00:00"
+  }
+ ],
+ "title": "Gathered OXT IDE posts"
+}

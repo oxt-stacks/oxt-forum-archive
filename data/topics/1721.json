@@ -1,0 +1,67 @@
+{
+ "forum": 21,
+ "id": 1721,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi<br>\nWorking with WebTalk offline version 218 number<br>\nI'm trying to reproduce a previously built OXT stack with the same navigation commands.<br>\nI have 2 cards. The first with a text in a field and this script placed on. The second with an iFrame \"iFrame-1\" and a btn to go back with the script: \"Go card recentcard\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousewithin\n   clear message box\n   if the mouseword is \"\" then exit mousewithin\n   put word 2 of the mouseword into tLink\nend mousewithin\non mousedown\n   put the name of this card into recentcard -- see remark 2.\n   put \"&lt;iframe src=\"&amp; quote &amp; \"./../webtalk/IMGS/\" &amp;tLink &amp; \".jpg\" &amp; quote &amp; \" style=\" &amp; quote &amp; \"width: 100%;height: 100%; border: medium;allowfullscreen=\" &amp; quote &amp;\"&gt;&lt;/iframe&gt;\" into fld \"iFrame-1\"\n   set the isFrame of fld \"iFrame-1\" to true\n   go cd 2\nend mousedown</code></pre></div>\n1. Going to card 2, the text (line 8) is displayed in the field but not the image.<br>\nIf I use Edit Html of this field, typing the path then the image appears. Mistake 1?<br>\n2. Using recentcard variable go to the correct card with only background displayed.  I tryed with the ID of the card but don't works neither. To go really I type \"go cd 1\" in the message box and RUN. Mistake 2?<br>\nThanks for your help. I'm enjoying testing this! Paolo",
+   "id": 18390,
+   "notices": [],
+   "subject": "Displaying images on iFrames",
+   "time": "2025-12-16T08:24:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There's a few reasons why this won't work.<br>\nYou are essentially trying to list the directory via an iframe.<br>\nThis would be blocked by the browser as default.<br>\n<br>\nYou could do it via the wrapper versions of Webtalk (when I update them next).",
+   "id": 18392,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-16T11:12:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Many thanks Tom.",
+   "id": 18395,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-16T12:24:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nThis still works wonderfully offline. A folder IMGS contains images \"&lt;n&gt;.jpg\".\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on menupick pItem\n   put pItem into nImg\n   set the htmltext of fld \"img\" to false\n   put \"&lt;img src=\" &amp; quote &amp; \"./../webtalk/IMGS/\" &amp; nImg &amp; \".jpg\" &amp; quote &amp;&amp; \"target=\" &amp; quote &amp; \"_blank\" &amp; quote &amp; \"alt=\" &amp; quote &amp; \"Image non chargée\" &amp; quote &amp; \"&gt;\" into fld \"label\"\n   put fld \"label\" into fld \"img\"\n   set the htmltext of fld \"img\" to true\nend menupick\n</code></pre></div>",
+   "id": 18396,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-16T13:03:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Within the confines of browser restrictions, I can use the file:// url schema to generate this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8659\" class=\"postimage\" alt=\"example.png\"></dt>\n\t\t\t\t\t\t<dd>example.png (70.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8662\" rel=\"nofollow ugc noopener\">view-only-files.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.27 KiB) Downloaded 27 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nScript of button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"file:///home/user/Documents/\" into mySchema -- replace \"user\" with your username\n   -- adjust this path as needed for Windows and MacOS\n   put \"&lt;iframe src=\" &amp; mySchema &amp; \" width=|100%| height=|500px|&gt;&lt;/iframe&gt;\" into myHTML\n   replace \"|\" with QUOTE in myHTML\n   set the isiframe of field \"test\" to false\n   set the htmltext of field \"test\" to false\n   put myHTML into field \"test\"\n   set the htmltext of field \"test\" to true\n   set the isiframe of field \"test\" to true\nend mousedown</code></pre></div>\n\nEdit: the same thing running on MacOS:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8664\" class=\"postimage\" alt=\"Screenshot 2025-12-16 at 19.26.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-16 at 19.26.28.png (223.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18398,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-16T13:08:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "It works very well now.<br>\nThanks",
+   "id": 18400,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-16T13:41:58+00:00"
+  }
+ ],
+ "title": "Displaying images on iFrames"
+}

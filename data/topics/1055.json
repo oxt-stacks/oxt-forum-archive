@@ -1,0 +1,27 @@
+{
+ "forum": 8,
+ "id": 1055,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There is an IDE property revAvailableHandlers, has a value of a list of handlers (and variables) that are available from the script of a given 'scriptObject' (control, card, stack, or group). There's also an EFFECTIVE for of the property that lists ALL of the handlers available including functions, commands from libraries, externals, extensions, etc.<br>\n<br>\nHeres's a snippet for message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get  the effective revAvailableHandlers of stack \"home\";sort it;put it</code></pre></div>\nor try topStack:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the effective revAvailableHandlers of the topStack;sort it;put it</code></pre></div>\nThe result is a list that's in the IDE's format that is used by the Script Editor<br>\n<br>\nI believe the format of this list is:<br>\nLetters _ handlerName _ startingScriptLineOfhandler, endinigScriptLineOfhandler stack \"path/to/stack\"<br>\n_ equals 1 space \" \"<br>\n<br>\n'Letters' is on of the following list along with there equivalent meaning:<br>\nF = function<br>\nPF = private function<br>\nM = message<br>\nPM = private message<br>\nA = after-message -- for emp. a handler 'after mouseUp' gets executed after the normal 'on mouseUp' message.<br>\nB = before-message -- exmp. handler 'before mouseDown' gets executed before the normal 'on mouseDown' handler message.<br>\nG = getProp<br>\nS = setProp<br>\n<br>\nNext in each line there is a single space and then the Handlers name.<br>\nThis script sorts the list by handlerNames:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the effective revAvailableHandlers of the topStack;sort it by word 2 of each; put it</code></pre></div>\n\nThis is followed by a single space and then two numbers separated by a comma.<br>\nThese numbers are the line-number of the first script line where the handler begins, and the line of number where that handler ends, which can be used to make a chunk expression in order to select or copy the handler for example.<br>\n<br>\nThat can <em class=\"text-italics\">optionally</em> be followed by a space and the name of a stack where the handler originates, this is because it may be important to know if the handler exists in another stack, as the handler could exist in a behavior script or library stack.<br>\n<br>\nEdited, Aug. 4, 2024 -- merged info from second post, and fixed up some bad text.",
+   "id": 8768,
+   "notices": [],
+   "subject": "the effective revAvailableHandlers",
+   "time": "2024-05-19T17:59:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>\nF = function<br>\nPF = private function<br>\nM = message<br>\nPM = private message<br>\nG = getProp<br>\nS = setProp\n</div></blockquote>\nAlso:<br>\nA = after-message <br>\nB = before-message<br>\n<br>\nbetter to sort that list like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the effective revAvailableHandlers of the topStack;sort it by word 1 of each; put it</code></pre></div>",
+   "id": 8770,
+   "notices": [],
+   "subject": "Re: the effective revAvailableHandlers",
+   "time": "2024-05-19T20:52:57+00:00"
+  }
+ ],
+ "title": "the effective revAvailableHandlers"
+}

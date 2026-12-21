@@ -1,0 +1,47 @@
+{
+ "forum": 21,
+ "id": 1885,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "More additions (currently in the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> version).<br>\n<br>\nYou can be a lot 'fuzzier' referencing lines. (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/delete-line-range.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example</a>)<br>\n<br>\nI also added:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   move graphic \"dot\" to the points of graphic \"burst\"</code></pre></div>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/move-to-points.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example here</a>)",
+   "id": 20372,
+   "notices": [],
+   "subject": "More additions, in rolling-release",
+   "time": "2026-03-01T12:33:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Adding to that \"point move\" demo, I commented that the time duration for complex shapes may not be worked out correctly:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> move graphic \"dot\" to the points of graphic \"burst\" in 8 seconds -- this duration might not be calculated correctly (hard to do!)</code></pre></div>\n\nI've since diagnosed this fault, using this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local myTime\n\non mousedown\n   put the loc of graphic \"dot\" into myOldPos\n   put the seconds into myTime\n   move graphic \"dot\" to the points of graphic \"burst\" in 8 seconds -- this duration might not be calculated correctly (hard to do!)\n   send checkPos(myOldPos) to me in 1 second -- give time for dot to clear initial pos (so we don't count it too early)\nend mousedown\n\non checkPos myOldPos\n   if the loc of graphic \"dot\" is myOldPos then\n      put myTime\n      put the seconds\n      put \"took: \" &amp; the seconds - myTime &amp;&amp; \"seconds\"\n   else\n      send checkPos(myOldPos) to me in 10 milliseconds\n   end if\nend checkPos\n</code></pre></div>\n\nUsing that script, I worked out that the issue was my approach. The callback doesn't need to keep firing continuously, as it's producing unnecessary overhead ('expensive' to use an oft-touted term, on the CPU cycles). I've approached the issue differently, as the interpreter now works out how long it would take to move by adding all the distances of the points together. (since it has this information at the start, before it even begins any movement).<br>\n<br>\nThis now returns the correct result of:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>1772380740\n1772380748\ntook: 8 seconds</code></pre></div>",
+   "id": 20374,
+   "notices": [],
+   "subject": "Re: More additions, in rolling-release",
+   "time": "2026-03-01T16:02:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Demo of that modified version <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/move-to-points-timer2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9538\" class=\"postimage\" alt=\"untitled.gif\"></dt>\n\t\t\t\t\t\t<dd>untitled.gif (819.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20391,
+   "notices": [],
+   "subject": "Re: More additions, in rolling-release",
+   "time": "2026-03-01T21:00:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "That's wild, toggling 'another move' and the other button sends the ball back and forth between the two shapes. Could be the basis for like a break-out/arknoid game.",
+   "id": 20503,
+   "notices": [],
+   "subject": "Re: More additions, in rolling-release",
+   "time": "2026-03-06T15:43:59+00:00"
+  }
+ ],
+ "title": "More additions, in rolling-release"
+}

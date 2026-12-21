@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1319,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I still regularly come across syntax I never knew was added to our xTalk dialect over the years.<br>\n<br>\nHere's one I just noticed today, added to the engine in vers 4.6.3:<br>\n\n<blockquote class=\"uncited\"><div>\nrequire \"myScript\"<br>\n<br>\ncommand: include<br>\ndescription<br>\n<br>\nExecutes the given script in the context of the global environment, but only if it has not previously been included or required.<br>\n<br>\nThis is the same as the include command in operation, except it makes it easy to implement 'include-once' files and is designed primarily for library scripts.<br>\n<br>\nScripts are parsed in full before being executed, with any handler and variable definitions being added to the home stack environment before any commands placed at global scope are executed. These are ordered by encounter in the file. As require is a command, the parse-before-execute effect only extends as far as the end of the current file.\n</div></blockquote>",
+   "id": 13119,
+   "notices": [],
+   "subject": "Syntax finds",
+   "time": "2025-01-11T19:30:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ooer:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6020\" class=\"postimage\" alt=\"Screenshot 2025-01-11 at 21.41.48.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-01-11 at 21.41.48.png (10.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHow does one attach a name to a script: especially as I am unaware of any scripts that exist outside either an object's script or a &gt;livecode text-only document?<br>\n\n<blockquote class=\"uncited\"><div> is designed primarily for library scripts</div></blockquote>\n\nOK, OK, OK: is there a <strong class=\"text-strong\"><span>script library</span></strong> somewhere, that I have, quite obviously, missed?",
+   "id": 13124,
+   "notices": [],
+   "subject": "Re: Syntax finds: require",
+   "time": "2025-01-11T19:44:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,<br>\nimportant:<br>\n\n<blockquote class=\"uncited\"><div>Platforms: Server</div></blockquote>\n\n;-)",
+   "id": 13169,
+   "notices": [],
+   "subject": "Re: Syntax finds: require",
+   "time": "2025-01-13T21:00:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=81\" rel=\"nofollow ugc noopener\">axwald</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13169#p13169\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jan 13, 2025 9:00 pm</span></cite>\nHi,<br>\nimportant:<br>\n\n<blockquote class=\"uncited\"><div>Platforms: Server</div></blockquote>\n\n<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">\n</div></blockquote>\n\nAh yes that must be it, it's for things one would normally be doing 'behind-the-scenes' (standing in for PHP) or otherwise dealing with in a text console sort of way (the desktop IDE &amp; standalone 'Engine' versions can also run headless with no GUI). That's likely why I've never come across it.",
+   "id": 13170,
+   "notices": [],
+   "subject": "Re: Syntax finds: require",
+   "time": "2025-01-13T21:40:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13124#p13124\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 11, 2025 7:44 pm</span></cite>\nOK, OK, OK: is there a <strong class=\"text-strong\"><span>script library</span></strong> somewhere, that I have, quite obviously, missed?\n</div></blockquote>\nExample:<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;?lc\n--  This is xyz_conn.lc, a LC server/CGI script!\n--  calls 'dbget_s.php' for database access\n\nset the errorMode to inline\ninclude \"./sclib/xyz_libc.lc\"\ninclude \"./sclib/xyz_slib.lc\"\n\nswitch $_GET[\"cmd\"]\n[...]</code></pre></div>\nIt's called like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\t[...]\n\tdoMsg , \"Connect to Server ...\"\n\tput \"https://myServer.org/cgi-bin/xyz_conn.lc?cmd=HELO\" &amp; \\\n\t\t\"&amp;usr=\" &amp; myArr[\"usr\"] &amp; \"&amp;data=\" &amp; myEncryptArr into mURL\n\tget URL (mURL)\n\tif (it begins with \"&lt;pre&gt;\") or (it begins with \"error\") or (it is empty) then \\\n\t\treturn \"Error- doHelo HELO/ getAuth remote:\" &amp; CR &amp; it\n\t[...]</code></pre></div>\nSo, what happens here?<br>\n<br>\nThe second script is part of a local XTalk function handler - it throws a msg to a msg field (via 'doMsg', to tell 'em user what's going on), then constructs an URL from a string, an array entry and a variable containing another encrypted array (the payload). This URL is then fired up into the depths of the internets. Should a reply arrive, it is tested and, if it isn't what's expected, an error msg is returned.<br>\n<br>\nOK. We assume the internets work as desired &amp; the data reaches my web server. Here Apache handles it and, as configured, launches a CGI instance of LC server with the 'xyz_conn.lc' script &amp; the parameters. This is the first script, with the 'include's.<br>\n<br>\nIt first changes the errorMode (beyond the scope of this post), then loads both 'libc.lc' &amp; 'slib.lc' - in plain XTalk you'd just write:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\tstart using stack xyz_libc.lc     --  the crypto lib\n\tstart using stack xyz_slib.lc     --  the standard server lib</code></pre></div>\nFinally, it switches for the 'cmd' parameter - that's 'HELO' here.<br>\n<br>\nAnd what the hell does this do?<br>\n<br>\nQuite simple - it starts an authentication. 'myEncryptArr' contains a secret belonging to the user in myArr[\"usr\"], encrypted with it's public key. The server script decrypts this array, checks the secret and, if it matches, constructs a new session secret, encrypts it with [usr]'s public key, and returns it. From now on this session secret is used as encryption key (for a certain time only, for sure ...). Simple &amp; effective, right?<br>\n<br>\nSo: A 'script library', in this context, is just a library script for LC server. It's nearly the same as our usual library stacks, just another format.<br>\n<br>\nHope I could add to the general education ;-)",
+   "id": 13189,
+   "notices": [],
+   "subject": "Re: Syntax finds: require",
+   "time": "2025-01-14T10:44:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Hope I could add to the general education <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"></div></blockquote>\n\nI think I'll work my way through what you have written, again, carefully, this evening, with a cup of coffee.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nBUT, Thank you very much.",
+   "id": 13190,
+   "notices": [],
+   "subject": "Re: Syntax finds: require",
+   "time": "2025-01-14T10:47:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's another undocumented one I found while poking around one of the many stacks that make up the IDE:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>## Register new listeners for objects\non revIDEPropertyRegisterListenerForObject pObject\n   if exists(pObject) then\n      _internal listen to pObject\n   end if\nend revIDEPropertyRegisterListenerForObject\n</code></pre></div>\n\n<strong class=\"text-strong\">_internal</strong> I've seen before and it's been discussed in a different context by people in the community, it's still not entirely clear what it does exactly. My guess it enables some syntax that is internal to the engine?<br>\nbut '<strong class=\"text-strong\">listen to</strong> [scriptObject]' not decumented or discussed anywhere as far as I can tell, no clue what it does exactly but probably about creating custom events/messages?",
+   "id": 15443,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-07-04T03:52:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Paul.<br>\nYes, listeners are set up throughout the 'classic/legacy engine' to check for events.<br>\n\n<blockquote class=\"uncited\"><div>Sometimes listener interfaces have multiple callback methods, for different events. In this case, you must pass an array mapping callback method names to handlers so that the correct handler is called for each event. This can also be done with single-method interfaces, and indeed is the recommended style to use as it will continue to work even if additional callback methods are added to the interface in subsequent </div></blockquote>\n[they never finish the explanation... it stops there, but it gives you the gist]<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\t\n\t// Set the OnClickListener\n\thandler SetOnClickListener(in pButtonView as JObject) returns nothing\n\t\t// Map the OnButtonClick handler to the onClick method\n\t\tput _JNI_OnClickListener({\"onClick\":OnButtonClick}) \\\n\t\t\tinto mOnClickListener\n\t\t\n\t\t// Set the OnClickListener on a Button instance\n\t\t_JNI_SetOnClickListener(pButtonView, mOnClickListener)\n\tend handler\t\t</code></pre></div>\n\nI do much the same myself in my webtalk implementation:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> // Add scroll listeners when a stack is loaded\n    document.addEventListener('stackLoaded', function() {\n        setTimeout(addScrollListenersToFields, 500);\n    });</code></pre></div>\n\nThe _internal function is a way to defer script back to the engine, so you run precompiled functions/subroutines from within the IDE. See revsaveasstandalone.livecodescript<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revStandaloneProgress \"Attaching engine...\"\n   switch word 1 of pTarget\n      case \"Windows\"\n         _internal deploy windows pDeployInfo\n         break\n      case \"Linux\"\n         _internal deploy linux pDeployInfo\n         break\n      case \"MacOSX\"\n         _internal deploy macosx pDeployInfo\n         break\n   end switch</code></pre></div>\n\nSo, if you follow - when we run the \"_internal deploy\" command, the parameters (windows/linux/macosx) are passed (along with an array pDeployInfo) to MCDeployProjectInfo.<br>\n<br>\nThe MCDeployProjectInfo being a hardcoded function inside the compiled engine (not abstracted away):<br>\n\n<blockquote class=\"uncited\"><div>// The MCDeployProjectInfo structure is generated by the internal 'deploy'<br>\n// command when a standalone is built. It contains all the information<br>\n// pertaining to the built application, and is used at runtime to locate, validate<br>\n// and launch the user's standalone application.</div></blockquote>\n\nBut this shows how the IDE passes the _internal commands back to the engine. (This is usually done for speed since C/C++ is orders of magnitude faster than livecodescript/transcript (of which there are conflicting names for the scripting language throughout the engine source still).",
+   "id": 15444,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-07-04T07:31:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Presumably, somewhere. there is a big notebook containing ALL the terms and syntax used in LiveCode which has NOT been made public.<br>\n<br>\nIt is perfectly normal for commercial software companies to keep part of their software close to their chest.<br>\n<br>\nOne of the requirements for Open Source software is for EVERYTHING to be open.",
+   "id": 15471,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-07-04T18:39:03+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7311\" rel=\"nofollow ugc noopener\">Juicer.livecode.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.91 KiB) Downloaded 36 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here's a \"little something\":<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=7310&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7310&amp;t=1\" class=\"postimage\" alt=\"Screenshot 2025-07-04 at 21.59.40.png\" title=\"Screenshot 2025-07-04 at 21.59.40.png (216.65 KiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15472,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-07-04T19:01:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15471#p15471\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 04, 2025 6:39 pm</span></cite>\nOne of the requirements for Open Source software is for EVERYTHING to be open.\n</div></blockquote>\nWhich is exactly my gripe <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15447#p15447\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. It has been since access started to be revoked - and it still is the issue I keep coming back to. (not that I want to).",
+   "id": 15476,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-07-04T21:09:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Just coming back to this (was on holiday in early July) and was searching though IDE source...and I just now saw your post breaking it down. Thanks for that! Now I'm wonder how many other internal engine functions are accessible via some secret 'alias' keywords. I already knew about the syntax colorizer, but I did not know about the event listener thing.<br>\n<br>\nHere's another one that can be pasted into message box to try it out:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>_internal list browsers; put the result\n</code></pre></div>\nInstant list of installed web browsers (and, at least on my mac, every other app that resisters a URL scheme too).<br>\n<br>\nAnother one seems to handle compressed zip files<br>\n_internal extract<br>\n<br>\nAnd another, _internal call (engine functions):<br>\n_internal call \"notify_association_changed\"<br>\nAnd:<br>\n   _internal call \"generate_uuid\"<br>\n<br>\nStumbled upon 'the machine' again which <em class=\"text-italics\">IS</em> documented, but it's syntax I'd forgotten about. On macOS it returns the Apple's product ID code for the computer (such as 'MacBookPro13,1\" useful for looking up the system specs (I use EveryMac.com for that)",
+   "id": 15821,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T06:03:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "All \"very charming\", but:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7484\" class=\"postimage\" alt=\"Screenshot 2025-08-22 at 10.23.10.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-08-22 at 10.23.10.png (69.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI wonder how useful that is?<br>\n<br>\nWhat would, perhaps, be a lot more useful would be:<br>\n<br>\n1. Processor type.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7485\" class=\"postimage\" alt=\"Screenshot 2025-08-22 at 10.27.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-08-22 at 10.27.27.png (69.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n2. Processor speed.<br>\n<br>\n3. RAM available.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7486\" class=\"postimage\" alt=\"Screenshot 2025-08-22 at 10.29.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-08-22 at 10.29.51.png (77.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNot really much good as that tells me I have 2 MegaBytes of RAM available.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n\n<blockquote class=\"uncited\"><div>This function is only <strong class=\"text-strong\"><span>partially implemented</span></strong>, and may not return useful values on some platforms. It is included in LiveCode for compatibility with imported SuperCard projects.</div></blockquote>\n\n<a href=\"https://docs.livecode.com/docs/LiveCode%20Script/Functions/hasMemory/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.livecode.com/docs/LiveCode ... hasMemory/</a><br>\n<br>\nemphasis is mine.<br>\n<br>\nWhat is does NOT do is tell me HOW much total RAM is available.<br>\n<br>\nOh, and by-ther-way:<br>\n<br>\nNotice how I have mucked around with my <strong class=\"text-strong\"><span>message box</span></strong> so the <strong class=\"text-strong\"><span>output</span></strong> is easier to read for myopic types like myself.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nOf course this has a lot to do with my long-term love affair with Apple's <span><strong class=\"text-strong\">Charcoal</strong></span> family of fonts (System 8).<br>\n<br>\n<a href=\"http://www.identifont.com/find?font=charcoal\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://www.identifont.com/find?font=charcoal</a><br>\n<br>\nWell, I am going to go away, sit in the lotus position, grab my japa beads, and meditate on <strong class=\"text-strong\"><span>partially implemented</span></strong> . . . and wonder if \"some people' understand what <strong class=\"text-strong\"><span>fully implemented</span></strong> really means.",
+   "id": 15823,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T07:26:44+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7491\" rel=\"nofollow ugc noopener\">memory.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(997 Bytes) Downloaded 42 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15823#p15823\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 22, 2025 7:26 am</span></cite>\nNot really much good as that tells me I have 2 MegaBytes of RAM available.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n...<br>\nWhat is does NOT do is tell me HOW much total RAM is available.\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7490\" class=\"postimage\" alt=\"screenshot.png\"></dt>\n\t\t\t\t\t\t<dd>screenshot.png (100.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 15827,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T11:33:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Super . . .</span></strong><br>\n<br>\nBut not a built-in command.",
+   "id": 15830,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T11:55:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I can't seem to find the function \"notify_association_changed\" (or variations of that) that is being '_internal call'd, not anywhere in the Engine C++ source code as far as I can find.<br>\nI did find where the syntax exposed by '_internal' is coming from, it's in the file named: internal_development.cpp<br>\n<br>\nThis appears to indicate how it translates to the internal engine calls:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>MCInternalVerbInfo MCinternalverbs[] =\n{\n\t{ \"break\", nil, class_factory&lt;MCInternalBreak&gt; },\n    { \"call\", nil, class_factory&lt;MCInternalCall&gt; },\n\t{ \"deploy\", nil, class_factory&lt;MCIdeDeploy&gt; },\n\t{ \"sign\", nil, class_factory&lt;MCIdeSign&gt; },\n\t{ \"diet\", nil, class_factory&lt;MCIdeDiet&gt; },\n\t{ \"extract\", nil, class_factory&lt;MCIdeExtract&gt; },\n\t{ \"script\", \"flush\", class_factory&lt;MCIdeScriptFlush&gt; },\n\t{ \"script\", \"colorize\", class_factory&lt;MCIdeScriptColourize&gt; },\n\t{ \"script\", \"configure\", class_factory&lt;MCIdeScriptConfigure&gt; },\n\t{ \"script\", \"describe\", class_factory&lt;MCIdeScriptDescribe&gt; },\n\t{ \"script\", \"replace\", class_factory&lt;MCIdeScriptReplace&gt; },\n\t{ \"script\", \"strip\", class_factory&lt;MCIdeScriptStrip&gt; },\n\t{ \"script\", \"tokenize\", class_factory&lt;MCIdeScriptTokenize&gt; },\n\t{ \"script\", \"classify\", class_factory&lt;MCIdeScriptClassify&gt; },\n\t{ \"bsdiff\", nil, class_factory&lt;MCInternalBsDiff&gt; },\n\t{ \"dmg\", \"dump\", class_factory&lt;MCIdeDmgDump&gt; },\n\t{ \"dmg\", \"build\", class_factory&lt;MCIdeDmgBuild&gt; },\n\t{ \"bootstrap\", nil, class_factory&lt;MCInternalBootstrap&gt; },\n#ifdef FEATURE_PROPERTY_LISTENER\n\t{ \"listen\", nil, class_factory&lt;MCInternalObjectListen&gt; },\n\t{ \"cancel\", nil, class_factory&lt;MCInternalObjectUnListen&gt; },\n#endif\n\t{ \"syntax\", \"tokenize\", class_factory&lt;MCIdeSyntaxTokenize&gt; },\n\t{ \"syntax\", \"recognize\", class_factory&lt;MCIdeSyntaxRecognize&gt; },\n\t{ \"filter\", \"controls\", class_factory&lt;MCIdeFilterControls&gt; },\n    { \"list\", \"browsers\", class_factory&lt;MCInternalListBrowsers&gt; },\n\n\t{ nil, nil, nil }\n};\n</code></pre></div>\nInteresting that 'bsdiff' (diff for binary files), 'dmg' (Apple Disc images),\"sign\" (standalone signing?), \"diet\" (like Apple's 'lipo'???) \"bootstrap\" (???), \"filter controls\" (???), and \"break\" (???) appear there along with others I already knew of.<br>\n<br>\n'the machine' would be useful for use-case like determining if the computer has something specific to the model such as Apple's much criticized \"camera notch\" or now abandoned \"touch bar\", which other syntax like 'the processor' won't tell you",
+   "id": 15833,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T15:58:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15830#p15830\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 22, 2025 11:55 am</span></cite>\n<strong class=\"text-strong\"><span>Super . . .</span></strong><br>\n<br>\nBut not a built-in command.\n</div></blockquote>\nSome of what is 'built-in' to the Engine actually already uses shell, third party libraries or OS APIs (including MCISendString) to implement functionality. In fact most if not all of the runtime-environment related properties such as 'the machine' could be re-implemented fairly easily using only shell() scripting.",
+   "id": 15834,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-22T16:23:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15834#p15834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 22, 2025 4:23 pm</span></cite>\n...In fact most if not all of the runtime-environment related properties such as 'the machine' could be re-implemented fairly easily using only shell() scripting.\n</div></blockquote>\nAbsolutely, and surely this would be the better way to go anyway - with as much abstracted away from the engine as possible (as we've mentioned before on here (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=1613#p1613\" class=\"postlink\" rel=\"nofollow ugc noopener\">1</a>,<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5190#p5190\" class=\"postlink\" rel=\"nofollow ugc noopener\">2</a>,<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5487#p5487\" class=\"postlink\" rel=\"nofollow ugc noopener\">3</a>).)<br>\n\n<blockquote class=\"uncited\"><div>I want to abstract and obscure away the Engine part, in a way similar to how introducing a Script-Only/behaviorScripts format abstracted away the binary data of GUI and Stack objects.</div></blockquote>\n\nand<br>\n\n<blockquote class=\"uncited\"><div>I want to do the same with FFMPEG for the other media stuff ( want functional 'Answer Record' syntax on all platforms). <strong class=\"text-strong\">I really want to abstract as many things as possible really</strong>. As we've discussed even the UI itself is / could be more abstracted away from the scripting language.</div></blockquote>\n\n(emphasis mine) and I absolutely couldn't agree more. The more we can get away from the locked-in engine, the better.",
+   "id": 15839,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-23T16:29:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "BUT, is it possible to get away completely from the engine without the thing being web-browser based?",
+   "id": 15840,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-23T16:44:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15840#p15840\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 23, 2025 4:44 pm</span></cite>\nBUT, is it possible to get away completely from the engine without the thing being web-browser based?\n</div></blockquote>\n\nThe only way to do that is to either:<br>\n<br>\nA: Fix the existing engine (and all it's numerous bugs, partially implemented things, compiler errors, missing/unavailable prebuilts and dependencies)<br>\n<br>\nB: Write an entirely fresh engine from the ground up, for each and every platform you wish to deploy on, taking into account each platform's quirks - which vary by System version (Mac), distro (Linux), and build number (Windows).<br>\n<br>\nAlso, either approach A or B would require the rendering engine to be modernised and brought up to date as it's less... performant let's say (being generous)... than a browser currently and very much lagging behind in that regard.<br>\n<br>\nAt the very real prospect of going off-topic: (the following really all belongs <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15796#p15796\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>)...<br>\nThe entire reason I've used a browser based approach is because:<br>\n<br>\n1: It gives a level of conformity across all major platforms, to a degree that isn't achievable otherwise (not without having a sizeable dev team at my disposal).<br>\n<br>\n2: As mentioned above, the graphics handling abiliities far outstrip what the current LCC/OXT engine is capable of.<br>\n<br>\n3: I don't have to worry about codesigning, \"notarizing\" , stapling (and whatever else Apple want to throw in a developer's way in the near future) - all of which has depleted any enthusiasm I once had for the platform, and as far as I'm concerned: stymied any development work on MacOS if it wasn't through a browser.<br>\n<br>\n4: Being web based, it opens up alternative OSs which until now couldn't even run any type of xTalks - <a href=\"https://www.openxtalk.org/forum/download/file.php?id=6609\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk on Haiku</a>, via a browser, for example works well.<br>\n<br>\n5: Development is faster, easier to debug, doesn't require a recompile (much like xTalk scripting itself).<br>\n<br>\n6: With multiple compatible browsers at my disposal, on multiple platforms, I effectively have multiple \"engines\" to choose from.<br>\n<br>\n7. And more to the point, so does everyone else - they all have the engine pre-installed in their OS, so all they need is a sub 300k download.<br>\n - everything is going browser-based to a degree these days. So much so you probably don't even realise it. Example: I recently wanted to write a simple screensaver for MacOS. Did you know the recommended API (method) for writing that is to use a webkit approach (essentially rendering the screensaver as a javascript webpage)? <a href=\"https://www.tsites.co.uk/sites/software/clocksaver/\" class=\"postlink\" rel=\"nofollow ugc noopener\">The screensaver I created</a> doesn't do that because I wanted something more minimal and didn't need all the capabilities a browser could provide, but it proves my point that NOT running in some type of browser-context is increasingly seen as 'legacy'.That's not my terminology, that's what MacOS deems running a C++ screensaver as:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7498\" class=\"postimage\" alt=\"without-browser-is-legacy.png\"></dt>\n\t\t\t\t\t\t<dd>without-browser-is-legacy.png (30.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\n8. Not being able to run shell scripts may be seen as a pain, but for companies and in an education setting (especially working on a zero-trust segregated VLAN security model), it makes perfect sense to have a dev environment that does not have access to shell commands and has to work within browser CORS restrictions.<br>\n<br>\n9. As tested already, I can easily adapt webtalk to run outside of that security model if need be, therefore turning it into a 'native' app quite easily. And still at a fraction of the filesize of even a LCC 8 install.<br>\n<br>\n10. You'll notice that webtalk doesn't have all the \"license agreements \" for x \"plugin\" like the classic OXT engine has:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7499\" class=\"postimage\" alt=\"about.png\"></dt>\n\t\t\t\t\t\t<dd>about.png (106.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nThat's because I'm not using anything exotic. All of this is available as default in a browser, and has been for a number of years now - I'm not utilising some exotic PNG / SVG handling code that I need to give a third-party any credit for. It all comes bundled as part of the browser.<br>\n<br>\nThis is just 10 reasons off the top of my head. If I stopped to think about it properly, I'm sure I could come up with more. I'm also sure this is the reason using a browser-based approach (even if the content is all \"local\" and doesn't require an internet connection) has become so popular.",
+   "id": 15841,
+   "notices": [],
+   "subject": "Re: Syntax finds",
+   "time": "2025-08-23T16:48:28+00:00"
+  }
+ ],
+ "title": "Syntax finds"
+}

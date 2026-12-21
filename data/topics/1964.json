@@ -1,0 +1,207 @@
+{
+ "forum": 21,
+ "id": 1964,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nNice to see customisable dialogs, that has been on my wish list. Looking forward to giving it a road test.<br>\n<br>\nI have my database library partially ready, but user access is going to need some client side wrapping which I'd like to put into an extension. As well as some other extensions I had vaguely planned. Hence the title of this post ... is the discussed \"load extension\" on your soon-to-do list?<br>\n<br>\nNot that I am entirely ready. I am struggling with the fact that each runScript request evidently creates a new instance of the cgi, which means each database access would need a new login, connect and disconnect, which is far from ideal; I don't see how to make the .lc (.py??) scripts run in a persistent cgi. Any readers have any ideas?? I think the answer is for them to send a POST to a dedicated website/form \"myDatabase\" on the server; I was hoping to avoid having to write javascript but if needs must...",
+   "id": 21296,
+   "notices": [],
+   "subject": "load extension",
+   "time": "2026-04-15T01:14:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re the persistent cgi problem in my previous pos: My AI says to look at installing mod_fcgid in the apache setup, to get persistent cgi's.<br>\n<br>\nAnyone out there who has experience with the configuration to get this working? The examples in the apache website are for php; I can probably work it out but a recipe would save me some headscratching.",
+   "id": 21297,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-15T03:20:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I may have this partially (entirely) wrong, but the way I understood persistent CGIs were that they were actually capable of writing changes to the server directly -- so probably (definitely), not recommended from a malicious-use/security exploitation aspect.<br>\nYou then get into the need to have a user login &amp; password section to the server, so that persistent CGIs are sandboxed at least to that user (as far as I understand it). I'm not sure how lc server handles such things, so I defer to someone who knows about lc server  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"><br>\n<br>\nEither way, I've held off with any \"load extension\" commands, (although have implemented the backscripts where they could at least be loaded into), since I'm not sure as yet what would really be required.",
+   "id": 21298,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-15T07:03:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Well any cgi can write to the server if they are set up to do so surely. As I understand it the only difference with the persistent cgi is that an instance sticks around to continue to service requests from the same origin - so the script being executed can indeed store variables for subsequent use unique to that instantiation - and evidently gives much faster response (since they don't have to initialise for every request) in fact they appear to be called fastcgi or similar. <br>\n<br>\nThe user login stuff is exactly why I need this. It would be unworkable if every call to a database or any other external resource had to be preceded by a login dialog. The business of authentication and secure passwords for the general case is a separate issue. Actually  I intend to finesse the login/password/2 factor authentication stuff and only set up example scripts for localhost access, leaving it up to the developer to handle the security issues for a publicly exposed server.<br>\n<br>\nRe \"load extension\": the previous discussion indicated what I think is required - a dialog very similar to \"load textfile\": the user finds a JSON file containing the desired script in the  \"extension\" key; on OK, the script is appended to the backscript. A warning could be given if any handler in the selected script has a name conflict with an existing handler in the back script.",
+   "id": 21300,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-15T09:00:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just wondered if you could use the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/browserStorage.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">browserStorage</a> command to keep what you needed in persistence?",
+   "id": 21301,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-15T09:02:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21300#p21300\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 15, 2026 9:00 am</span></cite>\nRe \"load extension\": the previous discussion indicated what I think is required - a dialog very similar to \"load textfile\": the user finds a JSON file containing the desired script in the  \"extension\" key; on OK, the script is appended to the backscript. A warning could be given if any handler in the selected script has a name conflict with an existing handler in the back script.\n</div></blockquote>\n\nYou kind of have all of that already.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   -- Load a text file\n   load textfile\n   put it into tfilename -- tfilename is selected file\n   put textfileData into mydata -- textfileData contains the content of the file\n   set the script of the backscript to mydata\n   wait 200 milliseconds\n   nevilleExtensionHandler001 -- send it through message path\n   --edit the script of the backscript\nend mousedown</code></pre></div>\n\nThe text file we load in (the 'extension'):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on nevilleExtensionHandler001\n   put the executioncontext\n   answer \"this is from the imported backscript\"\nend nevilleExtensionHandler001</code></pre></div>\n\nIt's all good though, as you did just make me realise I need to allow the send command to see the backscripts as a valid target too, so that this works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send nevilleExtensionHandler001 to the backscript in 500 milliseconds</code></pre></div>",
+   "id": 21303,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-15T09:44:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nYou kind of have all of that already.\n</div></blockquote>\n\nYes, but the point is to avoid every user having to do all this coding just to import their script library. And then removing all that code once the scripts is imported, because you can't do all that in the message box. IMHO it should just be a single line of code invoking a built-in command.<br>\n<br>\nRe the persistent cgi - no unfortunately. The process is:<br>\n.   the user requests a new connection to the remote database<br>\n.   the dbAccess.lc script authenticates the user (somehow - eg filtering on client IP perhaps for local subnet only, validating user name and password , perhaps via a third device etc)<br>\n.  if authentication checks are passed, the script opens a connection and passes a connectionID back to webtalk (it probably also passes a token for browserStorage containing encryption seed and expiry date, for subsequent access.<br>\n. from this point on, the user can request dbAccess.lc to forward queries to the database just supplying the connectionID (and probably validating token), which returns the requested data. BUT at this point a new instance of the cgi is created: the passed connectionID is not valid for this instance (and it doesn't recognise the token). A way to proceed for non-persistent cgi would be to wrap every query request in new connection/disconnect requests; but this is not practical if the user has to go through a login dialog each time [tho' maybe OK for non-sensitive databases which are not password protected]<br>\n.  I haven't thoroughly worked through the extra security implications of invoking a persistent cgi, but, once past the login   authentication checks - where the dangers for both client and server are no different from non-persistent cgi - at first sight it looks like a hacker would have to use (or fake) the same browser as a genuine user, before the user logs out/revokes the token [recall the strictures about signing off when you use a public computer] and if they can do that, well, ... ? I am pretty sure it would be safe for localhost access which is all I am I intending to provide.<br>\n.  Other procedures are possible, but probably involving a lot more work at the server end for the developer (eg using a form to mediate access between the dbAccess.lc script and the database).",
+   "id": 21307,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-16T00:21:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So I suppose my next question would be, do you want the \"load extension\" command to ask for a JSON file, or ask for a file with a new file extension (.wte).<br>\n<br>\nI would think .wte file (which is a text file containing your script?)<br>\nThe reason being, if it was allowing you to choose a JSON file, and someone chooses their JSON stack -- all manner of confusion could result.<br>\nWhereas, if it's an .wte file (akin to .lce files -- you see what I did there), then it's going to be script-only and processed by the \"set the script of the backscripts....\" in an easier way.<br>\n<br>\nPlease <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/backscript2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">try this demo</a> (refreshing cache). -- This is only in the online version at present, not in rolling-release. Didn't make it into v243.<br>\n<br>\nI used this as a test:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9879\" rel=\"nofollow ugc noopener\">extension.wte.zip</a></dt>\n\t\t\t\t\t\t<dd>(391 Bytes) Downloaded 47 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nHaving said all this, I expect you can accomplish what you are after with <a href=\"https://hyperxtalk.discourse.group/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Emma's HyperXTalk</a>.",
+   "id": 21316,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-16T14:29:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": ".wte would be fine. The actual content would still I think be a JSON however to make it  extensible for adding not just scripts. The key for the backscript should perhaps be \"backscript\" rather than \"extension\" for clarity.<br>\n<br>\nWhy would I  use Emma's HyperXTalk? I am not trying to achieve anything for my own immediate needs, I just wanted to contribute something to the webtalk platform.<br>\n<br>\nThat said ...<br>\n<br>\n... turns out adding fastcgi to the default Mac apache is not quite as simple as I thought it might be. Takes a couple of extra steps which are no doubt straightforward in themselves, but I'm going to put that on the backburner for a few days and do some more interesting stuff ...<br>\n<br>\n... like putting together a webtalk Glossary stack so I/others can look up just what wt features are/are not available, since the documentation pdf is getting quite long to trawl through. Not exactly a dictionary but hopefully useful ...<br>\n<br>\n... and anyway what is Emma's stuff ...how does it relate to OxT or is it a different fork from LC CE?? I'm not sure I could keep up with yet another development app.",
+   "id": 21349,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-17T23:48:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21349#p21349\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 17, 2026 11:48 pm</span></cite>\n.wte would be fine. The actual content would still I think be a JSON however to make it  extensible for adding not just scripts. The key for the backscript should perhaps be \"backscript\" rather than \"extension\" for clarity.\n</div></blockquote>\nOkay, I'd gone with \".wte\" (webtalk extension) and plain text for ease of use. I'm aware there's some people out there who like to use this thing called Github... each to their own  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  (I mean that half-jokingly: we can of course tweak this to your heart's content, I'm open to the idea and your changes).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21349#p21349\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 17, 2026 11:48 pm</span></cite>\nWhy would I  use Emma's HyperXTalk? I am not trying to achieve anything for my own immediate needs, I just wanted to contribute something to the webtalk platform.\n</div></blockquote>\nThank you, and to everyone who reads this who gives me ideas of what to implement next. I do sometimes struggle to think of the next thing to add, but it's usually something I always wish I had in LCC/OXT Lite.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21349#p21349\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 17, 2026 11:48 pm</span></cite>\n... and anyway what is Emma's stuff ...how does it relate to OxT or is it a different fork from LC CE?? I'm not sure I could keep up with yet another development app.<br>\nThat said ...<br>\n... turns out adding fastcgi to the default Mac apache is not quite as simple as I thought it might be. Takes a couple of extra steps which are no doubt straightforward in themselves, but I'm going to put that on the backburner for a few days and do some more interesting stuff ...\n</div></blockquote>\nI had thought that potentially adding extensions and backscripts to what is either a legacy engine, or new compile of it, might be easier. But, we just (<em class=\"text-italics\">JUST</em>) have the browser limitations to work around... or I could focus on releasing <a href=\"https://www.tsites.co.uk/sites/webtalk/redirect-wrappers.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">a new set of wrappers</a>, so perhaps Webtalk <em class=\"text-italics\">is</em> more of a blank-slate to start with. It's only based on my whims, not on existing codebase.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21349#p21349\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 17, 2026 11:48 pm</span></cite>\n... like putting together a webtalk Glossary stack so I/others can look up just what wt features are/are not available, since the documentation pdf is getting quite long to trawl through. Not exactly a dictionary but hopefully useful ...\n</div></blockquote>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../user-submissions/webtalk-dictionary.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">TerryL did a Webtalk dictionary</a> if that helps. There's the documentation (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">release notes</a>), there's also the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page1.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing pages</a>, which I also added navigation back/forwards icons to the topright so you can flick between them... there's quite a lot of info there (I hope). There's also a <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=./notes/testing-page-graphics.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">graphical-test-stack </a> (which is just a stack where I try out graphical things to check I haven't managed to break something between releases with clumsy-edits).",
+   "id": 21355,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-18T07:41:26+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9935\" rel=\"nofollow ugc noopener\">wtGlossary.zip</a></dt>\n\t\t\t\t\t\t<dd>(529.28 KiB) Downloaded 50 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah I missed TerryL's  dictionary. Anyway here is mine ... not really a dictionary, but a glossary on the ongoing documentation, which can be added to as *you* add stuff - currently up to version 242",
+   "id": 21428,
+   "notices": [],
+   "subject": "webtalk glossary",
+   "time": "2026-04-22T10:07:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I meant to add to that ...<br>\n<br>\nit's a sort of do-it-yourself extensible dictionary<br>\nyou add entries by selecting some words in the documentation, then just click an add button - it organises into a database, referencing the selected text back to section of the documentation (versions). Anyone who has the stack and the database can add their own entries and also their own comments/notes.",
+   "id": 21429,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-22T10:11:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Carrying on this topic, with the question you asked <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21470#p21470\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>:<br>\n<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21470#p21470\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 23, 2026 8:04 am</span></cite>\nI think it might be safer if the script was *appended* to the backscript [oops the script of the backscript] rather than replacing it - users will want to load a number of extensions.\n</div></blockquote>\nPerhaps I set up a parameter with the command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>setup extension appending</code></pre></div> That could be used to append, rather than replace?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21470#p21470\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 23, 2026 8:04 am</span></cite>\n[any reason why the backscript is a new invisible object, rather than a property of the stack, behaving like the script of the stack? The syntax \"the script of the backscript\" is a bit awkward. Can the backscript have any other properties besides its script?]\n</div></blockquote>\n\"the script of the backscript\" is how the tokenizer is recognising it. I could add a synonym again to make it more human readable. <br>\nSimply something like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the backscript</code></pre></div>\n\nAll good suggestions, thank you.",
+   "id": 21499,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-23T17:12:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I looked at this earlier today.<br>\nI was thinking of something like this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9962\" class=\"postimage\" alt=\"Screenshot 2026-04-23 at 18-08-55 WebTalk - HyperTalk for the Web.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-23 at 18-08-55 WebTalk - HyperTalk for the Web.png (21.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9963\" class=\"postimage\" alt=\"Screenshot 2026-04-23 at 18.09.30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-23 at 18.09.30.png (26.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nPlease try that <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/backscript3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, using the pre-made button:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9964\" class=\"postimage\" alt=\"set-backscript-append.png\"></dt>\n\t\t\t\t\t\t<dd>set-backscript-append.png (4.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9965\" rel=\"nofollow ugc noopener\">extension.wte.zip</a></dt>\n\t\t\t\t\t\t<dd>(906 Bytes) Downloaded 46 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 21500,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-23T17:13:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Also in <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/backscript3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">the online version</a>, I've added a synonym for:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of the backscript</code></pre></div>\nalso accepts the synonym:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the backscript</code></pre></div>\n\nThis may help with your other request, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21471#p21471\" class=\"postlink\" rel=\"nofollow ugc noopener\">regarding arrays</a>.",
+   "id": 21502,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-23T17:45:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've also created a test of loading extensions into webtalk.<br>\nPlease download the <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9968\" rel=\"nofollow ugc noopener\">pengext2291.wte.zip</a></dt>\n\t\t\t\t\t\t<dd>(15.06 KiB) Downloaded 42 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div> and unzip so you have:<br>\npengext2291.wte<br>\n<br>\nNow please load webtalk from <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/load-extension.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nYou should see this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9967\" class=\"postimage\" alt=\"ext-test.png\"></dt>\n\t\t\t\t\t\t<dd>ext-test.png (68.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nInspect what's in the stack by using the overview palette button. You can see it's pretty basic.<br>\n<br>\nPlease follow the instructions in the readme text on the left. I'd be interested to see how it works.",
+   "id": 21510,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-23T20:26:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "All great stuff Tom. Works well as it stands. Somehow I expected there to be a delay while that quite complex dialog was constructed, but poof! it was instantaneous!<br>\n<br>\nAs a proof of concept the pengext extension is a script whose handler itself then implements the creation of the custom objects (and is rather a lot of hand coding) And the user then needs the extra step to call the handler to actually get the objects into the stack.<br>\nMy original thinking was something more streamlined for a user to implement custom scripts and objects, as below;  but it seems your current implementation will work, with the use of ... an extension! With perhaps also one small addition to the js interpreter (plus the append variation of load extension of course).<br>\n<br>\nScenario:<br>\nThe user has a bunch of favourite handlers, saved for example as the script of a stack  or as a text file. She also has a number of favourite objects - eg a \"segmented button\" - yes in effect a widget, but in plain webtalk,- eg your pengext group object.<br>\n<br>\nShe creates an array myNewExtension, and includes the desired script<br>\nput the script of myStack into myNewExtension[\"backscript\"]<br>\n<br>\nand adds the objects to the array<br>\nput archive(myObject) into myNewExtension[\"myObjectName\"]<br>\n      ... this puts the properties of myObject into a subarray exactly as they would be saved in the JSON version of the stack<br>\n      --- no need for her to hard coding creation of the object into a new handler, which would be a major pain for anyone other than yourself! And why go through that pain when the object already exists.<br>\n<br>\nfinally she does <br>\nsave arrayToJSON(myNewExtension) as wte<br>\n    -- which save the JSON version of array as a .wte file<br>\n<br>\nNow to use the library...<br>\n<br>\nIn the target stack, she commands<br>\nload extension  <br>\n    --- and selects myNewExtension.wte<br>\ninstall myNewExtension --[ or \"setup\" although the name \"setup\" seems not quite right]<br>\n    -- which goes through the keys of the JSON, appends the backscript and creates the objects<br>\n<br>\nSo what is missing for this all to work ...<br>\n<br>\nthe command \"archive\"<br>\n     but this could be implemented as a handler in an extension,  rather than as a built-in! <br>\nthe command \"install JSONextension\"<br>\n     but this could be implemented as a handler in an extension,  rather than as a built-in! <br>\n     eg I create a portmanteau  \"extensionUtility.wte\" which is loaded first whenever a user wants to do this stuff<br>\n     -- not to say that having them as built-ins would not be nice of course, but it could be easier as webtalk than as js!<br>\n<br>\nWhich leaves \"save &lt;text&gt; as wte\"<br>\n  -- or some such syntax<br>\n<br>\nIn fact she could already use<br>\nsave texfile arrayToJSON(myNewextension)<br>\n     -- and then change the .txt extension to .wte manually<br>\n<br>\nbut I suggest it would be a useful addition to webtalk to be able save (and load?) any data to a file with any extension, why insist on a restricted set of extensions? Could you just remove the adding of .txt to the save dialog to make this bit work (trivial to implement, allowing the user to add the suffix), or  introduce \"save .. as ...\" as above (safer for the user, presumably only needing a small change in the interpreter??), or add the usual option menu in the dialog (most flexible for the user, but probably a bit more complex to implement)",
+   "id": 21514,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-23T23:53:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have been thinking about the fact that js doesn't like objects with the same name, which poses a difficulty for adding custom objects via extensions, and how scripts could access them.<br>\n<br>\nOf course objects cannot be referenced with their original ID (or worse, number) since they are created anew in the target stack. The user could attach a unique string such as f3F6!7 to each object name, as I see you are doing recently, but this would be a bit of a pain setting it up and changing all the scripts references; and I don't think it could be automated when the extension loads because the script might be referring to an object outside the extension.<br>\n<br>\nHowever a suggestion<br>\n<br>\nintroduce an optional \"tag\" property to objects<br>\n<br>\nadd an object reference <br>\nbutton tag \"myTag\"<br>\n<br>\nwhich would return the (first found) button with that tag. Up to the user to make that unique if they want the reference to be reliable, just as it currently is in OxT for names. Although the longer reference<br>\n<br>\nbutton tag \"myTag\" of group \"myGroup\" &lt;of cd tag \"mycardtag&gt;<br>\n<br>\ncould resolve that (as used in OxT - but I'm not sure if you currently use the long name reference in webtalk to find objects. That's the way OxT resolves the problem for adding data grids for example) <br>\n<br>\n(This is different from the label of the object - same label, different tags would exist)",
+   "id": 21517,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-24T02:02:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "while I am in begging mode...<br>\n<br>\ncould we add<br>\n    edit backscript<br>\n<br>\nto the popup list<br>\n     edit card script,<br>\netc<br>\n<br>\nBTW I note there is no<br>\n     inspect stack<br>\non that menu",
+   "id": 21518,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-24T02:21:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you for these suggestions. It's really helpful to have another viewpoint other than my own.<br>\n<br>\nFirst, to address this:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21518#p21518\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 2:21 am</span></cite>\nwhile I am in begging mode...<br>\n<br>\ncould we add<br>\n    edit backscript<br>\n<br>\nto the popup list<br>\n     edit card script,<br>\netc\n</div></blockquote>\n\nThank you, I've done that, and will add that in a future version soon.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21518#p21518\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 2:21 am</span></cite>\nBTW I note there is no<br>\n     inspect stack<br>\non that menu\n</div></blockquote>\nThis one I'm kind of struggling with a bit more.<br>\nOnly because there's not really any stack properties I could show you, so that's why there's no stack inspector currently.<br>\n<br>\nTo answer the points above (again, all good points), I'm working on adding this new dialog and commands:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9970\" class=\"postimage\" alt=\"script.png\"></dt>\n\t\t\t\t\t\t<dd>script.png (57.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9971\" class=\"postimage\" alt=\"new-dialog.png\"></dt>\n\t\t\t\t\t\t<dd>new-dialog.png (6.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis file then appears in the user's downloads folder. (no, I can't change that -- that's a browser thang).<br>\n<br>\nEdit: <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/answer-file.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo stack here</a>.",
+   "id": 21524,
+   "notices": [],
+   "subject": "Re: load extension",
+   "time": "2026-04-24T08:24:58+00:00"
+  }
+ ],
+ "title": "load extension"
+}

@@ -1,0 +1,187 @@
+{
+ "forum": 21,
+ "id": 2077,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "You have in the documentation a function \"offset\" <br>\nput offset(\"h\" in \"hello\")<br>\n<br>\nYou do not have a dictionary entry for offset, but it still works. However it has been made superfluous by the more useful \"ByteOffset\"<br>\nWhich is fine, so maybe \"offset\" should be retired.<br>\nBetter: the name ByteOffset is misleading, it does NOT return the position of the first matching byte, it returns the first matching unicode (utf8) character. So ByteOffset really should be named charOffset. Or you could, following HC, just reuse \"offset\" though I prefer charOffset in the spirit of the other offset functions.<br>\n<br>\nWhich then suggests features requests for real byte operations! I have no need of them myself at the moment, but at some time in the future you might consider adding byte operations for down-and-dirty binary data management<br>\nnumber of bytes<br>\nbyte n of str [ get and set :returning a decimal 0-255 or hex 00 - ff ????]<br>\nbyteOffset<br>\n<br>\nand also the even more useful bit operations<br>\nBITAND, BITOR, BITNOT, BITXOR, BITShiftLeft, BITShiftRight, BITRotate",
+   "id": 23025,
+   "notices": [],
+   "subject": "Bits and Bytes",
+   "time": "2026-07-06T14:43:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23025#p23025\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 06, 2026 2:43 pm</span></cite>\nBetter: the name ByteOffset is misleading, it does NOT return the position of the first matching byte, it returns the first matching unicode (utf8) character. So ByteOffset really should be named charOffset. Or you could, following HC, just reuse \"offset\" though I prefer charOffset in the spirit of the other offset functions.<br>\n<br>\nWhich then suggests features requests for real byte operations!\n</div></blockquote>\nThose behaviors described appear to be opposite the behaviors of the original desktop engine, where byteOffset works on raw binary data and offset allows for encoding to find character offsets.<br>\n<br>\nDo you have a test script which returns the character offset for multibyte encodings using byteOffset? Does it work the same in both WebTalk and the desktop engine?",
+   "id": 23026,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T15:34:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In OXT Lite <strong class=\"text-strong\"><span><span style=\"color:#FF4000\">offset</span></span></strong> is written differently:<br>\n\n<blockquote class=\"uncited\"><div>put offset(\"h\", \"aha\")</div></blockquote>\n\nthat is to say, with a comma rather than 'in'.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10546\" class=\"postimage\" alt=\"SS 2026-07-06 at 18.34.33.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-07-06 at 18.34.33.png (101.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nand it does exactly what it should.",
+   "id": 23027,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T15:36:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "While <strong class=\"text-strong\"><span><span style=\"color:#FF4000\">byteOffset</span></span></strong>, in my example at least, seems a bit 'aff':<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10547\" class=\"postimage\" alt=\"SS 2026-07-06 at 18.42.01.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-07-06 at 18.42.01.png (98.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23028,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T15:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the name ByteOffset is misleading, it does NOT return the position of the first matching byte, it returns the first matching unicode (utf8) character. </div></blockquote>\n\nSeems a queer statement as the first Unicode character in my example is number 4.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10548\" class=\"postimage\" alt=\"SS 2026-07-06 at 18.53.23.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-07-06 at 18.53.23.png (49.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAs far as I can tell <strong class=\"text-strong\"><span><span style=\"color:#FF4000\">byteOffset</span></span></strong> returns nothing of any value whatsoever.",
+   "id": 23029,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T15:54:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23029#p23029\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 06, 2026 3:54 pm</span></cite>\nAs far as I can tell <strong class=\"text-strong\"><span><span style=\"color:#FF4000\">byteOffset</span></span></strong> returns nothing of any value whatsoever.\n</div></blockquote>\nNot for text operations, where offset was extended to account for encodings.<br>\n<br>\nIt was at that time that byteOffset was introduced. Previous versions used only single-byte encoding, so offset worked with both binary and string data. <br>\n<br>\nOnce offset was expanded to account for encodings, byteOffset allows for finding a byte sequence within a byte stream. It's rarely needed as such, but essential for non-text seeking.",
+   "id": 23031,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T16:45:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Once offset was expanded to account for encodings, byteOffset allows for finding a byte sequence within a byte stream. It's rarely needed as such, but essential for non-text seeking.</div></blockquote>\n\nThank you.<br>\n<br>\nI am not entirely sure if the OP understood that either.",
+   "id": 23032,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T16:47:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Richmond wrote\n<blockquote class=\"uncited\"><div>\nSeems a queer statement as the first Unicode character in my example is number 4.\n</div></blockquote>\n\nIs that in OxT or webtalk? <br>\n<br>\nBecause in OxT the text would be using uff-16, in webtalk it would be utf-8. In utf-8, non-ascii characters cannot contain bytes in the range 0-127, so byteOffset 1 would not be \"number 4\"  . I doubt it would be in uff-16 either actually. (do you mean the character encoding for the integer four, the unicode codepoint 4, or the byte #04)<br>\n<br>\nMy limited testing confirms that in webtalk byteOffset  n does produce the n-th utf8 character, which for an ascii string is the same as the n-th byte. I don't know Arabic so cannot test Richmond's text - could you upload the webtalk stack? Richard: as I stated, it is the analog in webtalk of the OxT offset, so really should be called either offset or charOffset.",
+   "id": 23042,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T22:58:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "oops sorry Richmond  I misread your post, I don't seem to have woken up. Forgive my rubbish about 4, I see what you mean. But you are talking Oxt I believe - what do you get in webtalk?",
+   "id": 23043,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-06T23:03:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI don't know Arabic \n</div></blockquote>\n\nAbsolutely true. But I could have said \"I don't know Cuneiform\", it would have been just as relevant. Sanskrit I think (or a  descendant?)<br>\n<br>\nI think I should go back to bed.",
+   "id": 23046,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-07T00:01:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Before I nod off<br>\n<br>\nFrom Richmond's screen grab, he must have been using OxT not webtalk, because of the syntax for offset. <br>\nSo this is OT (this is the webtalk forum not OxT), but it does expose a bug in byteOffset. I was never able to get the individual bytes of a unicode string; I did report this and I think fixed in version 9.something of LiveCode. The internal handling of unicode strings over there is opaque, they are not just binary data.<br>\n<br>\nThe topic here is webtalk. Unicode strings should be handled natively in javascript. So Richmond, what do you get for your example in webtalk, using byteOffset?",
+   "id": 23047,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-07T00:37:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes, I was using OXT Lite (as I believe I indicated), and not without reason.<br>\n<br>\nI believe that any new 'incarnation' of xTalk should be as congruent as possible with OXT/LC.",
+   "id": 23048,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-07T05:38:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23049#p23049\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 07, 2026 7:10 am</span></cite>\nAnd, so, to WebTalk 255 running in WaterFox on MacOS 12 Intel . . .<br>\nSlight @#$% as unable to load the Devawriter font on my system\n</div></blockquote>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/devawriter-font-load.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Here's a demo stack</a> of me loading it.<br>\n<br>\nAs to the rest of this, so far I'm really confused as to what anyone actually wants (just like tabStops/tabWidths), so have not moved forward with any of it.",
+   "id": 23052,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-07T08:21:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>what anyone actually wants</div></blockquote>\n\nSearch me mate: just thought I'd have a fiddle around at the OP's guff.",
+   "id": 23053,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-07T09:00:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "To summarise - and this is webtalk, nothing to do with OxT, although let's be \"congruent\" yet not \"bound by the past\" <br>\n<br>\n1. the existing function \"offset\" has been made superfluous by the new \"byteOffset\"<br>\n       [offset is documented, works,  but is not in the new dictionary]<br>\n<br>\n2. the new \"byteOffset\" is misnamed<br>\n       [it is not related to bytes; it returns the offset of the first matching character (which happens to be the same as a byte for ascii strings but that is the past and to be eschewed); the name is also not congruent]<br>\n<br>\n3. It should therefore be renamed. \"offset\" is [now] available, and would be congruent with HC/OxT usage. But since we have no need to be bound by history, \"charOffset\" would be a much better name: it says what it means, and is in line with the related terms lineOffset, itemOffset etc so much easier to remember.<br>\n<br>\n4. I suggested a suite of new features to implement bytes and bit operations - when and if ...",
+   "id": 23081,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-08T02:19:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "What you described is how MC/LC/OXT is documented.<br>\n<br>\nEasy to agree with: an offset function for text is called \"offset\", and if one needs an offset function for non-text binary data then \"byteOffset\" is an established choice for that.",
+   "id": 23083,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-08T04:30:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23081#p23081\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 08, 2026 2:19 am</span></cite>\nTo summarise - and this is webtalk, nothing to do with OxT, although let's be \"congruent\" yet not \"bound by the past\" <br>\n<br>\n1. the existing function \"offset\" has been made superfluous by the new \"byteOffset\"<br>\n       [offset is documented, works,  but is not in the new dictionary]<br>\n<br>\n2. the new \"byteOffset\" is misnamed<br>\n       [it is not related to bytes; it returns the offset of the first matching character (which happens to be the same as a byte for ascii strings but that is the past and to be eschewed); the name is also not congruent]<br>\n<br>\n3. It should therefore be renamed. \"offset\" is [now] available, and would be congruent with HC/OxT usage. But since we have no need to be bound by history, \"charOffset\" would be a much better name: it says what it means, and is in line with the related terms lineOffset, itemOffset etc so much easier to remember.\n</div></blockquote>\n\nDone, will be in next release.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23081#p23081\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 08, 2026 2:19 am</span></cite>\n4. I suggested a suite of new features to implement bytes and bit operations - when and if ...\n</div></blockquote>\n\nHaven't had a chance to look at this part yet.",
+   "id": 23085,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-08T05:42:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm a big advocate of learning from the past (and learning from other people's past mistakes), while not being a slave to adhering to 'established standards', because:<br>\nIf you always do what you always did, then you'll always get what you always got.<br>\n<br>\nYou'll never innovate and move forwards until you try something new.",
+   "id": 23086,
+   "notices": [],
+   "subject": "Re: Bits and Bytes",
+   "time": "2026-07-08T07:11:50+00:00"
+  }
+ ],
+ "title": "Bits and Bytes"
+}

@@ -1,0 +1,207 @@
+{
+ "forum": 8,
+ "id": 940,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So far it's taken a few hours of reading the GIF89a File format Specification and some tinkering around with a little trial and error. It took a little extra time to realize that I had a malformed file in my test GIFs collection, which was throwing me off because my code was correct but that file wasn't.<br>\n<br>\nSo far this: <br>\nReads GIF Data Header ('magic number'/version)<br>\nReads Global screen descriptor which includes:<br>\n - over all width and height<br>\n - whether there is a global color table or not<br>\n - intended color resolution<br>\n - global index for background color if there is one<br>\nReads Global Color Table (CLUT) if there is one, which is a list of RGB values (byte triplets)<br>\nChecks next byte to for marker that indicates the next block is an image descriptor block or an extension block (which are things like frame delay time for animated GIFs)<br>\nReads through all Extension Blocks and Image Descriptor Blocks, Image Frames Data Blocks (no LZW decode), local color tables (skips reading for now), Comments Blocks, Plain Text Blocks (Skips because GIF renderering engines never adopted it), and winds up at (or near) the GIF stream terminator. There may spots where it's a bit or byte or two off the mark. <br>\nStill testing this for accuracy using various test GIF files.<br>\n<br>\nTheres lots of binaryDecode() used and some twiddling of packed bits (1s and 0s) in this script.<br>\nI'm trying to document in the comments every step, as I go through the GIF89a Spec.<br>\n<br>\nThat's as far as I've gotten so far.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>--- WORKING CODE TO LARGE TO POST HERE!\n</code></pre></div>\nI should probably rename the function GIFHeaderInfo() since it reads more than the header now. It's named like that because it started as a function that extracted the overall width and height of a GIF directly from it's data (without making invisible image boxes and other such nonsense just to get the image dimensions, which is the common answer given when the question has been asked in the past, but I found that to be extremely lame to even need a 'solution' for something so essential to dealing with graphics).<br>\n<br>\nI suppose if we tinkered with the engine a bit we could expose more of GIFLib that the engine uses to parse GIF, or it could be added again separately as an extension wrapper (but I wonder if that would cause some conflict since the same library/symbols would be loaded 2x, in two different ways?). <br>\n<br>\nI could probably write this with straight Extension Builder without GIFLib, but that would be basically the same as this xTalk script version with slightly different syntax and lots of variable declarations.<br>\n<br>\n--- Leap Day (2/29/24) EDIT:<br>\nI just updated the code listing, it reads more of a GIF's meta information now, not 100% yet.<br>\n<br>\n---EDIT (3/15/24)<br>\nWORKING CODE! It's too large to post the script here so I've attached the working stack.<br>\nNOTE: This is alpha or beta quality code, I've tested it on a bunch of GIF files, but there's very little error checking built into the scripts.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2969\" rel=\"nofollow ugc noopener\">GIFParser_Working.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(220.01 KiB) Downloaded 773 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 6943,
+   "notices": [],
+   "subject": "Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-02-27T16:22:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "One of the most vital things with an animated GIF will be to know the intervals between frame displays.",
+   "id": 6944,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-27T16:38:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6944#p6944\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 27, 2024 4:38 pm</span></cite>\nOne of the most vital things with an animated GIF will be to know the intervals between frame displays.\n</div></blockquote>\n\nWorking on it, almost there... unfortunately I have some real world things to take care of right now.",
+   "id": 6945,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-27T16:52:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The real world does tend to obtrude.<br>\n<br>\nWhat amazes me is what you have achieved despite the obtrusion.",
+   "id": 6947,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-27T17:34:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6947#p6947\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 27, 2024 5:34 pm</span></cite>\nThe real world does tend to obtrude.<br>\n<br>\nWhat amazes me is what you have achieved despite the obtrusion.\n</div></blockquote>\n\nCoding is a bit escapist for me, it's much better for mental health than doom-scrolling the news...<br>\nI also drink a lot of coffee and don't have good sleep habits <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":-D\" title=\"Very Happy\"><br>\n\n<blockquote class=\"uncited\"><div>\nThe fact is this friction will only be worn by persistence!<br>\nLeave out conditions, courageous convictions will drag the dream into existence.<br>\nNeil Peart - Rush\n</div></blockquote>",
+   "id": 6948,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-27T20:57:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Been learning ( relearning some of it) about GIF89a formatted GIF files.<br>\n<br>\nThe official GIF89a specification doesn't include application extensions, but probably the only app extension block that really matters to us is the 'NETSCAPE2.0' extension which set the commonly used standard for providing a 'loop amount' value. <a href=\"https://giflib.sourceforge.net/whatsinagif/bits_and_bytes.html#application_extension_block\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://giflib.sourceforge.net/whatsina ... sion_block</a><br>\n<br>\nHere's an interesting article about some peculiarities of the GIF89a format:<br>\n<a href=\"https://medium.com/@lbudorick/weird-things-i-love-about-gifs-e2fed7ccce03\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://medium.com/@lbudorick/weird-thi ... fed7ccce03</a>",
+   "id": 6997,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-29T14:30:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "An even better article about parsing GIF files, that includes a GIF89a file with no Global Color Table, which like several other features is actually GIF89a spec compliant but virtually unsupported by any modern GIF renderer and generally may cause havoc (this particular GIF crashes the OXT Engine if you try to put it into an Image Control!)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2789\" class=\"postimage\" alt=\"Sunflower_as_gif_89a-no-GlobalColorTable.gif\"></dt>\n\t\t\t\t\t\t<dd>Sunflower_as_gif_89a-no-GlobalColorTable.gif (54.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://blog.darrien.dev/posts/you-dont-know-gif/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://blog.darrien.dev/posts/you-dont-know-gif/</a>",
+   "id": 6998,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-29T15:28:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The other interesting GIF89a spec things that get ignored by pretty much all modern GIF renderers are:<br>\nPlain Text extension blocks which are ignored by most if not all modern GIF render. Intended for displaying text (with fixed width bitmap-fonts). We could use it to embed custom data (such as a 'Move to x,y' relative coordinates list) into our GIFs. Of course we could always define our own Application Extension Block (as 'NETSCAPE2.0' did) or use a Comment Block and stuff whatever data we want to keep with the GIF there.<br>\nAnd, the per-frame 'User Input' flag bit, which could be used to tell the rendering app to pause for user input in a Power-Point style presentation or similar use-case.<br>\n<br>\nAdditionally I find it rather interesting that:<br>\nEvery individual image frame of a GIF can have it's own topLeft origin point and height and width as long as the Xs and Ys all fall within the global screen descriptor's bounding rectangle. So you can have a small amount of pixel data per frame, moved around on a larger canvas which should be very efficient byte size-wise for doing things like moving a small sprite around inside of the area of the GIF. This can also can be used to render a larger image in chunks in an efficient way. I'm thinking about transition effects like a checkerboard fill/wipe effect here, but GIF was designed this way because of 9600 baud or 14.4k modems were the standard at the time (1987), SLOWWWWWwwwww..., kids today don't even know!!! So with this format you could render half the image in parts, that download <em class=\"text-italics\">while</em> also rendering (and potentially allow user to cancel the download if you didn't like what you were seeing), which is what the Progressive / Interlaced save file settings in Photoshop and the like are about. This mechanism can also be used as a trick to pack more color resolution into a GIF file because every individual image frame of a GIF can also have its own Color Look Up Table (CLUT). Interestingly we could have a image frame that only updates a single empty pixel but overrides the GIF-Global Color Table with the Frames custom color table, changing the appearance of all of the pixels in the image.<br>\n<br>\nAnyway I don't need to mess with any lzw compressed packed bits of the pixel data blocks, we'll be using the Engine's GIF render and pixel editing capabilities for things like that. We just want to be able to mess with the wrappers that are the settings used with these frame images.",
+   "id": 7004,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-02-29T17:37:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Getting closer to being able to read every block in a GIF.<br>\nOnce I have a fully working GIF parser, I can use it to make more targeted functionality (like handlers to do things like extract the frame delay values)<br>\n<br>\nLook at this extra XMP sh!t that Adobe tacked on to this GIF!<br>\nI'm somewhat familiar with XMP (Extensible Metadata Platform)... but unless you are using some content management system that uses XMP metadata (originally from Adobe and now an ISO standard <a href=\"https://www.iso.org/standard/75163.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.iso.org/standard/75163.html</a> ), then this is just an extra 173 bytes in the GIF that most people would not want to be in there:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2803\" class=\"postimage\" alt=\"XMPinAGIF.jpg\"></dt>\n\t\t\t\t\t\t<dd>XMPinAGIF.jpg (89.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nGIF, having been designed for dial-up BBS in 1987, is designed to be as small as possible, optimized for transmission speed and smallest possible memory footprint, so tacking on lots of metadata defeats the original intended design goals of GIF.<br>\n<br>\nTo be fair, Adobe is far from the only Application to stuff some extra data into GIF Application Extension Blocks, I've noticed ImageMagick can stuff some junk into GIFs it creates, but it's probably a more practical use of 14 extra bytes.<br>\n\n<blockquote class=\"uncited\"><div>\nExtension Block Begin = !<br>\n Extension Block is an Application Block<br>\n Extension Block Size is 11<br>\nImageMagick<br>\nSubBlock Length = 14<br>\nSubBlock Data:<br>\ngamma=0.454545\n</div></blockquote>\nThey probably could have packed that gamma value in a more efficient way...meh.",
+   "id": 7038,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-01T14:40:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Unfortunately I didn't get any coding done this weekend. I had a Covid booster shot and basically had Covid symptoms for about a day and a half, which is really what you want from a vaccination ( it's an immune response), but it wiped me out.  <br>\n<br>\nAnyway, I've got GIF file format sorted for the most part (I'm not doing any LZW bits decoding), I just need to fix something with the image reading loop (currently it only reads to the first image data in the GIF). <br>\n<br>\nThe next step after that I think should be to extract the parts of the GIF, so we can easily get at the things we're interested in, like Graphic Control Extension blocks which contain a frame's delay time. I may just put all of the data chunks into an Array, that way I can store the LZW compressed image data for every frame in its own array element, along with relevant Color Table and Graphic Control blocks. <br>\n<br>\nIt's easy to find byte offsets for things like, extension blocks ( marker is exclamation \"!\") or image data start (marker is a comma \",\"), so you can sort of skip everything that you aren't interested in and just find offsets for the stuff you are interested in tweaking.<br>\n<br>\nHere's a very good article that helps clarify some the oddities of GIF format:<br>\n<a href=\"http://www.matthewflickinger.com/lab/whatsinagif/bits_and_bytes.asp\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://www.matthewflickinger.com/lab/wh ... _bytes.asp</a>",
+   "id": 7125,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-05T03:29:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK so I've updated the first post, as far as the script source.<br>\nI abandoned efforts to short-cut read the Extension Blocks by using byteOffset() with various GIF marker bytes (\"!\"&amp;ExtTypeByte which is an Extension Block Marker and one of several different Ext.Block Type Marker Byte).<br>\nThe problem with that is the Image Data could contain that same byte pair but those are be meant to be decoded as pixels.<br>\nSo we can only parse GIF the hard way it seems, by iteratively reading through every byte in the GIF file data.<br>\n<br>\nHere's a Demo Stack that just dumps the GIF's info into a Field:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2880\" rel=\"nofollow ugc noopener\">GIF Parse.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(115.33 KiB) Downloaded 762 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nHere's an (already outdated) screen shot of the script reading info about GIF (that has some historical significance).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2881\" class=\"postimage\" alt=\"GIFParsing.jpg\"></dt>\n\t\t\t\t\t\t<dd>GIFParsing.jpg (195.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThat version didn't connect the comment block's data sub-blocks together correctly (notice the words 'exten'sion' and 'l'cation ) which has since been fixed. Most of the time there won't be any comment blocks in a GIF, if any there may be one comment, it seems it's often used like an 'Creator's Name' field. This file had two, one before the image (Software That Generated the GIF file), and one after the image.<br>\n<br>\nIf anyone would like to test it out on a bunch of GIFs give feedback, that would be great. <br>\n<br>\nOnce I'm certain that I have the correct formula for reading all data chunks sequentialy, then we will have a solid basis for our very own xTalk GIF utility library.",
+   "id": 7191,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-07T19:26:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Now I'm in the process of changing the script to stuff each of these data chunks into one big multi-dimensional associative array (while also keeping the ability to dump the commented info into that field as text).<br>\n<br>\nFor example the handler will return an array that contains elements like tGIFArray[\"image\"][1} -- which would be the first frame if it's read an animated GIF. <br>\n<br>\nTo get a count of all frames in a GIF (without using the buiit-in property/syntax) , you would use something like: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the number of elements in tGIFArray[\"image\"] into tFrameCount. </code></pre></div>\n\nTo get the local color table for image frame 1 you would use something like: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if tGIFArray[\"image\"][1}[\"colorable\"] is not empty then\n put tGIFArray[\"image\"][1}[\"colorable\"] into fld \"Color Table\"\nend if</code></pre></div>\n\nThe way Arrays read in xTalk, is somewhat less than 'Natural Language' than I'd like, but it's great for packing up structures like these, including binary data, into a variable in memory, and arrays are faster for a lot of things than similar storage containers such as custom properties.<br>\n<br>\nSo after that, the next step will be allowing for editing the elements of this Array structure, and then reassembly into a new edited GIF stream data that we will be able to use like: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put GIFArrayToGIFfile(tGIFArray) into tNewGIF\nset the text of image \"MyImage\" to tNewGIF -- or write to file --  write tNewGIF to file tFile</code></pre></div>",
+   "id": 7235,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-08T23:50:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've modified the read handler to pack the parts of the GIF into an associative array for editing, it can still dump a labeled log of parsing process too (for debugging purposes).<br>\nNow I'm working on the inverse handler that takes one of these GIFArrays and reassembles a GIF formatted data from it.<br>\nI hope to have this working by later on tonight.",
+   "id": 7320,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-11T22:03:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "SOOOO close I can taste it!<br>\nI have it now that it reassembles the GIF file data from the GIFArray that I'm using to store all of cut up parts of the original GIF. The reassembled GIF is a valid GIF formatted file data, it opens in Preview.app!<br>\n<br>\nThe only problem is that it's a completely blank (white) canvas. There is something wrong with the way that it's pulling the frame image data out of the original. There's something I'm missing. It's likely that there's an incorrect offset in the script.<br>\nI'll get it corrected eventually. Persistence!",
+   "id": 7363,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder )",
+   "time": "2024-03-13T19:20:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "After two weeks, and a little sleep deprivation ....  <strong class=\"text-strong\">SUCCESS!!!!!!!!!!!</strong><br>\nI was off by two bytes on slicing up each frame's LZW image data, but now it's working, YAY!<br>\nThe script is now too large too post here, but I will be creating a GitHub repo for this eventually.<br>\n<br>\nThe first post has been edited to include a working stack demo.<br>\n<br>\nHere we see frame (1) of the original animated GIF (on the left side) and the extracted image (frame 2) put into another image control (on the right):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2970\" class=\"postimage\" alt=\"GIFToArrayAndBackWorking.jpg\"></dt>\n\t\t\t\t\t\t<dd>GIFToArrayAndBackWorking.jpg (144.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis may <em class=\"text-italics\">look</em> incorrect because there's parts of the image missing, but this is actually correct!<br>\nThe way GIF <em class=\"text-italics\">can</em> work (if the App that encoded it supports it) is that it <em class=\"text-italics\">only</em> needs to store the pixels that are actually being changed from one frame to the next. In this way GIF can be highly efficient at storing animations image data.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2973\" class=\"postimage\" alt=\"hillbilly.gif\"></dt>\n\t\t\t\t\t\t<dd>hillbilly.gif (8.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2971\" class=\"postimage\" alt=\"NoticeSizeDiff.jpg\"></dt>\n\t\t\t\t\t\t<dd>NoticeSizeDiff.jpg (55.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNotice the size difference between these two (single image frame GIFs), the edited image is 2k smaller, because all of the comments and plaintext blocks have not been retained. Currently the extracted image retains only minimal amount of the original GIF's parameters, for now I wanted just enough to make a new valid GIF file.<br>\n<br>\nSOME NOTES:<br>\nThere's plenty more to do. The script currently does very little error checking and it is slower than it could be because it builds a text log of the parsing process (for debugging purposes), and it hasn't been optimized for speed in any way. <br>\nIt's memory usage isn't optimal either, it currently passes several full copies of the GIF around but instead it should pass by reference (using the @ symbol).<br>\nThe script <strong class=\"text-strong\">does NOT actually decode any of a GIF's image data</strong>, it just stores it, still LZW compress in an element along with a 'LZWCodeBits' element that's needed to decode the LZW image data that it's stored with.<br>\nI didn't implement the LZW decoding of the image pixel data because  ( it makes my brain hurt and ) we don't need it to. We already have GIFLib included in our engine that can do that. This scope of these scripts is only extracting and editing a GIF's Parameters, although it can extract the image data (and will eventually be able to add, remove or replace image frame elements) it can not decode them to plain old RGB pixel data.",
+   "id": 7382,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T14:14:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Good job. I just looked at this <a href=\"https://en.wikipedia.org/wiki/GIF\" class=\"postlink\" rel=\"nofollow ugc noopener\">wiki-article on the GIF spec</a> and it hurt my brain. Makes one <em class=\"text-italics\">really </em>appreciate software that just works.",
+   "id": 7384,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T16:07:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's some good info in that Wikipedia article, but along with the official GIF89a spec, this article from the GIFLib site has been the most helpful: <a href=\"https://giflib.sourceforge.net/whatsinagif/bits_and_bytes.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://giflib.sourceforge.net/whatsina ... bytes.html</a>",
+   "id": 7387,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T16:35:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Since this script uses plain old script and not some external or extension thing, and because GIF format hasn't changed since 1996 (when Netscape2.0 added 'repeatCount'), it should work even for retro users, maybe even as far back as MetaCard 1.x!<br>\n<br>\nIn fact, I'm pretty sure I could modify this script to work on OpenXION or maybe even HyperCard (would need Array &amp; 'writeNull' XCMDs).",
+   "id": 7388,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T16:42:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Slightly OT, but GIMP can open an animated GIF, where each frame comes up as a layer.",
+   "id": 7389,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T17:19:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7389#p7389\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 15, 2024 5:19 pm</span></cite>\nSlightly OT, but GIMP can open an animated GIF, where each frame comes up as a layer.\n</div></blockquote>\n\nThat's the same way animation frames appear in Photoshop too. Gimp mimics Photoshop's behavior for lots of things.<br>\n<br>\nWith these script functions in their current state we can already use them to separate animation frames into their own image control containers and then layer them on top of each other.",
+   "id": 7393,
+   "notices": [],
+   "subject": "Re: Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!",
+   "time": "2024-03-15T19:47:04+00:00"
+  }
+ ],
+ "title": "Parsing GIF Format (NOT using Extension Builder ) SUCCESS!!!"
+}

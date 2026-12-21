@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 2405,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I am refactoring a medium sized project moving many handlers into library stacks.  These stack files have been added to the main stack via the standalone settings pane and are added to the Library messages layer using the Start Using Command.  So in short they are all working.<br>\n<br>\nLast evening I allowed Qwen4 to move some handlers into a new library stack and it added prefixes to every handler name in the library.  For example it moved handler \"CleanList\" to the library stack \"TextProcessing_Lib\" renaming it \"tpl_CleanList\".  I am not sure that this is such a good idea as it means that if I change my mind and move the handler to a new home I will probably have a lot of renaming to do.<br>\n<br>\nNext I asked the Ai if adding prefixes was a good idea.  It replied that it was most definitely not:\n<blockquote class=\"uncited\"><div>In the context of xTalk Script (and most object-oriented or modular programming), prefixing handlers is generally considered a \"code smell\" and is not best practice.<br>\n<br>\nWhile it might seem intuitive to tag handlers so you know where they live, it actually creates several architectural problems in xTalk. Here is why you should avoid tpl_ prefixes and what you should do instead.<br>\n<br>\n1. Why Prefixes are problematic<br>\nRedundancy: The goal of a library stack is encapsulation. If you call call handler 'tpl_cleanText' in stack 'TextProcessing_Lib', the prefixing is redundant because you already specified the target stack.<br>\nMaintenance Burden: If you decide to move a function from TextProcessing_Lib to a new AdvancedString_Lib, you have to rename the handler everywhere it is called. This defeats one of the primary purposes of modularity: being able to swap components without breaking the caller.<br>\nNamespace Pollution: xTalk is a message-based language. Prefixes make your code harder to read and more \"noisy.\" cleanText is much clearer than tpl_cleanText.<br>\n2. The Best Practice: \"Call by Reference\" or \"Explicit Target\"<br>\nInstead of changing the name of the handler, change how you address it. In xTalk, there are two superior ways to handle library calls:<br>\n<br>\nA. The Explicit Call (Recommended for Libraries)<br>\nWhen you need a function from your library, call it specifically by referencing the stack name. This makes it immediately obvious to anyone reading the code where the logic is coming from without needing a prefix.<br>\n<br>\nInstead of:<br>\ncall handler 'tpl_cleanText' in stack 'TextProcessing_Lib'<br>\n<br>\nDo this:<br>\ncall handler 'cleanText' in stack 'TextProcessing_Lib'<br>\n<br>\nThis is clear, readable, and if you rename the library stack later, you only change one line of code (the reference), not every single handler name.<br>\n<br>\nB. The \"Get Function\" Pattern (Advanced)<br>\nIf you are building a very large system, some developers use a \"dispatcher\" handler in the library. You call one single handler and pass it the name of the function you want. This provides a \"single point of entry.\"<br>\n<br>\nxTalk\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- In your main stack:\ncall handler 'execute' in stack 'TextProcessing_Lib' with 'cleanText', myString\n\n-- In TextProcessing_Lib:\non execute targetHandler, data\n  if targetHandler is 'cleanText' [then]\n     call handler cleanText with data\n  end if\nend execute\n\non cleanText\n  -- actual logic here\nend cleanText</code></pre></div>\n</div></blockquote>\n\nI think that a lot of the above is rubbish.  The issues that I foresee are (1) if two libraries both have a handler with the same name then only the first handler in the internal list of handlers will be called and (2) I may read my code at a later date and wonder where the handler is.<br>\n<br>\nSo do you add prefixes or apply any naming schemes to handlers stored in libraries, is the Ai confusing Xtalk with a different language?<br>\n<br>\nSimon",
+   "id": 27768,
+   "notices": [],
+   "subject": "Library stacks - conventions and facts ?",
+   "time": "2026-12-20T08:59:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The only refactoring I have ever done that actually worked was moving near-identical scripts from buttons into cards (and, obviously, setting any variations to happen inwith the buttons) manually, and would not trust anyone or anything but myself [to get it wrong  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ].<br>\n<br>\nMoving scripts out of a main stack to a substack seems fraught with difficulties.",
+   "id": 27769,
+   "notices": [],
+   "subject": "Re: Library stacks - conventions and facts ?",
+   "time": "2026-12-20T09:18:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "For what I think... Whatever works for you is what works for you. <br>\nSome of the AI info blurted out might be valid, some maybe less so.<br>\nIt is correct to say adding a specific prefix because it's been moved to a specific library is an additional maintenance issue, if any ever get moved. It *might* be useful to help remember where you stored the handler, and what area of functionality it might have. (Presumably you're not putting the data processing functions in the housekeeping and cleanuo library.) But your architecture determines the libraries, so if you've forgotten what a handler is for, it's probable you need a refresher on the app overall. I doubt very much that adding a prefix will help.<br>\nCertainly there are calls and dispatches to specific handlers, but I think this AI is unaware of a fundamental paradigm of xTalks, ie putting handlers into the message path. \"Start using\" doesn't necessarily care where the handler is, you mostly just utilise the message path. <br>\nI personally never got into any very big projects, but perhaps in a slightly more granular way than Richmond, put my libraries in substacks, copy pasted handlers into card scripts and mainstack script. I rarely brought an external file into the message path.",
+   "id": 27770,
+   "notices": [],
+   "subject": "Re: Library stacks - conventions and facts ?",
+   "time": "2026-12-20T10:23:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Your AI was definitely mixing in other languages:<br>\n\n<ul>\n<li><strong class=\"text-strong\">call handler ... in stack</strong> isn't xTalk. The real thing is <strong class=\"text-strong\">dispatch \"cleanText\" to stack \"TextProcessing_Lib\" with tData</strong>, but with <strong class=\"text-strong\">start using</strong> you don't need a target at all.</li>\n<li>Name clashes are real. All libraries share one message path, and the first match wins. There are no namespaces, so a prefix is your only protection.</li>\n<li>Prefixes are the normal convention anyway (the IDE uses rev..., ide... etc.), and they tell you where a handler lives when you come back to it.</li>\n</ul>\n\nWhat I do: prefix only the public handlers other stacks call, and make internal helpers <strong class=\"text-strong\">private</strong> so they can't clash and need no prefix. If you move something later, Find &amp; Replace does the job, or leave a one-line wrapper with the old name.",
+   "id": 27771,
+   "notices": [],
+   "subject": "Re: Library stacks - conventions and facts ?",
+   "time": "2026-12-20T13:05:45+00:00"
+  }
+ ],
+ "title": "Library stacks - conventions and facts ?"
+}

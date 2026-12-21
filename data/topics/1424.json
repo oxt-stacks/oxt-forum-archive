@@ -1,0 +1,119 @@
+{
+ "forum": 2,
+ "id": 1424,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6818\" rel=\"nofollow ugc noopener\">Number Check.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.21 KiB) Downloaded 132 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"Over there\" (which seems right now to be experiencing a denial of service attack (8 April)) someone mentioned <strong class=\"text-strong\"><span>isNumber,</span></strong> which, after 32 years of working with xTalk I have NEVER encountered (which may prove how under-somethinged the language is) . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6817\" class=\"postimage\" alt=\"SShot 2025-04-08 at 12.09.10.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-04-08 at 12.09.10.png (171.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14595,
+   "notices": [],
+   "subject": "isNumber",
+   "time": "2025-04-08T09:12:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "While it is undoubtedly useful to determine where something is a number or an alphabetic form, what also might be useful is to determine whether something is written is some language or not:<br>\n<br>\n'Hello, Happy People' might return 'English', or, at least 'Latin' (as in alphabet), while<br>\n<br>\n'Здрасти, хора' might reutrn 'Bulgarian', or, at least 'Cyrillic'.<br>\n<br>\nBut I am not sure whether that could be done without leveraging Unicode ranges.",
+   "id": 14598,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-08T12:52:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14595#p14595\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 08, 2025 9:12 am</span></cite>\nafter 32 years of working with xTalk I have NEVER encountered\n</div></blockquote>\n\nI still find syntax I was unaware of once in a while, I was not aware of this function, but that's probably because I wasn't looking for it, it's functionality is replicated with the expression 'is a', that syntax has more options:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\"1/16/98\" is a date -- evaluates to true\n1 is a boolean -- evaluates to false\n45.4 is an integer -- evaluates to false\n\"red\" is a color -- evaluates to true\nlocal tArray\nput \"test\" into tArray[1] \nput tArray is an array -- evaluates to true\nnumToChar(128) is an ASCII string -- evaluates to false</code></pre></div>\nThis is something I wanted to discuss in the thread evaluating what makes an xTalk qualify as an xTalk, that is data types.",
+   "id": 14600,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-08T19:15:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've used isNumber elsewhere in the IDE.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6823\" class=\"postimage\" alt=\"as-seen-in-revmenubar.png\"></dt>\n\t\t\t\t\t\t<dd>as-seen-in-revmenubar.png (18.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14601,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-08T21:17:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: I'm going to try and get down and dirty with the <strong class=\"text-strong\"><span>Unicode Consortium</span></strong> (well, not with the consortium as such, but withe their byproduct) to determine whether a text contains Latin letters and/or Cyrillic letters (and by extension any alphabetic or abugida syllabic set in the Unicode charts).<br>\n<br>\nTo start, let's notice that the <strong class=\"text-strong\"><span>Unicode Charts</span></strong> for <strong class=\"text-strong\"><span>Latin</span></strong> letters are as follows:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6830\" class=\"postimage\" alt=\"LatinRanges.png\"></dt>\n\t\t\t\t\t\t<dd>LatinRanges.png (51.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nI will exclude the ranges covered in pink as no-one writes letters to Mum using those symbols.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nThese ranges are ; Hex 0040 - 007A / Decimal 64 - 122  (part of the ASCII set)<br>\n                            <span style=\"color:#4000FF\">Hex 00CO - 00FF / Decimal 192 - 255<br>\n                            Hex 0100 - 017F / Decimal 256 - 383<br>\n                            Hex 0180 - 024F / Decimal 384 - 591</span><br>\n                            Hex 2C60 - 2C7F / Decimal 11360 - 11391<br>\n                            Hex A720 - A7CD / Decimal 42784 - 42957<br>\n                            Hex A7D0 - A7D1 / Decimal 42960 - 42961<br>\n                            Hex A7D3 / Decimal 42963<br>\n                            Hex A7D5 - A7DC / Decimal 42965 - 42972<br>\n                            Hex A7F2 - A7FF / Decimal 42994 - 43007<br>\n                            Hex AB30 - AB69 / Decimal 43824 - 43881<br>\n                            Hex 10780 - 10785 / Decimal 67456 - 67461<br>\n                            Hex 10787 - 107B0 / Decimal 67463 - 67504<br>\n                            Hex 107B2 - 107BA / Decimal 67506 - 67514<br>\n                            Hex 1DF00 - 1DF1E / Decimal 122624 - 122654<br>\n                            Hex 1DF25 - 1DF2A / Decimal 122661 - 122666<br>\n                            Hex 1E00 - 1EFF / Decimal 7680 - 7935<br>\n<br>\nThe 3 Unicode sets marked in blue may be treated as one range.",
+   "id": 14609,
+   "notices": [
+    "Last edited by richmond62 on Wed Apr 09, 2025 2:20 pm, edited 1 time in total."
+   ],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T13:12:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here is an extremely simple start (it only checks for the Latin letters contained with the ASCII set):<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6832\" class=\"postimage\" alt=\"Screenshot 2025-04-09 at 17.02.31.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-09 at 17.02.31.png (189.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nProbably life will be simpler as one \"gets all hot and sweaty\" with a vast number of Unicode glyph ranges to set up a series of <strong class=\"text-strong\"><span>functions</span></strong>.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"f2\"\n   set the lockScreen to true\n   put fld \"ff\" into FFFF\n   repeat until FFFF is empty\n      put the first char of FFFF into FX\n      if isNumber(FX) then\n         --do nix\n      else \n         put codePointToNum(FX) into FZ\n         put RRANGE(FZ) into FQ\n         put (\"This contains\" &amp;&amp; FQ &amp;&amp; \"script\") into fld f2\n      end if\n      delete the first char of FFFF\n   end repeat\n   set the lockScreen to false\nend mouseUp\n\nfunction RRANGE FZ\n   if FZ &gt; 39 and FZ &lt; 123 then\n      return \"Latin\"\n   end if\nend RRANGE</code></pre></div>",
+   "id": 14611,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T14:04:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "With ALL the Latin ranges in place one can check texts that contain Latin letters that are NOT contained in the ASCII set:<br>\n<br>\n<a href=\"https://is.wikipedia.org/wiki/Fors%C3%AD%C3%B0a\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://is.wikipedia.org/wiki/Fors%C3%AD%C3%B0a</a><br>\n<br>\nAnd while this HTML page may screw up <strong class=\"text-strong\"><span>Forsiða</span></strong> in a link, OXT Lite will not!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6833\" class=\"postimage\" alt=\"Screenshot 2025-04-09 at 17.36.38.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-09 at 17.36.38.png (209.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"f2\"\n   wait 1 sec\n   set the lockScreen to true\n   put fld \"ff\" into FFFF\n   repeat until FFFF is empty\n      put the first char of FFFF into FX\n      if isNumber(FX) then\n         --do nix\n      else \n         put codePointToNum(FX) into FZ\n         put RRANGE(FZ) into FQ\n         put (\"This contains\" &amp;&amp; FQ &amp;&amp; \"script\") into fld f2\n      end if\n      delete the first char of FFFF\n   end repeat\n   set the lockScreen to false\nend mouseUp\n\n\nfunction RRANGE FZ\n   if FZ &gt; 39 and FZ &lt; 123 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 191 and FZ &lt; 592 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 11359 and FZ &lt; 11392 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 42783 and FZ &lt; 42958 then\n      return \"Latin\"\n   end if\n   if FZ = 42963 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 42964 and FZ &lt; 42973 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 42993 and FZ &lt; 43008 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 43823 and FZ &lt; 43882 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 67455 and FZ &lt; 67462 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 67462 and FZ &lt; 67505 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 67505 and FZ &lt; 67515 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 122623 and FZ &lt; 122655 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 122660 and FZ &lt; 122667 then\n      return \"Latin\"\n   end if\n   if FZ &gt; 7679 and FZ &lt; 7936 then\n      return \"Latin\"\n   end if\nend RRANGE\n</code></pre></div>",
+   "id": 14612,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T14:38:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Now let's \"Go Rockabilly\" . . . erm . . . get into Cyrillic:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6834\" class=\"postimage\" alt=\"Screenshot 2025-04-09 at 17.43.33.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-09 at 17.43.33.png (23.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThese ranges are ; Hex 0400 - 04FF / Decimal 1024 - 1279<br>\n                            Hex 0500 - 052F / Decimal 1280 - 1327<br>\n                            Hex 2DE0 - 2DFF / Decimal 11744 - 11775<br>\n                            Hex A640 - A69F / Decimal 42560 - 42655<br>\n                            Hex 1C80 - 1C8A / Decimal 7296 - 7306<br>\n                            Hex 1E030 - 1E06D / Decimal 122928 - 122989<br>\n                            Hex 1E08F / Decimal 123023<br>\n<br>\nObviously the first 2 ranges can be combined.",
+   "id": 14613,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T14:44:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "HOWEVER my code DOES not currently work as it returns \"Latin\" for a field that contains only non-latin script.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":(\" title=\"Sad\"><br>\n<br>\nChanging this:<br>\n<br>\n<strong class=\"text-strong\"><span>if FZ &gt; 42783 and FZ &lt; 42958 then</span></strong><br>\n<br>\nto this:<br>\n<br>\n<strong class=\"text-strong\"><span>if FZ &gt; 42783 and FZ &lt; 42958 then</span></strong><br>\n<br>\nmakes no difference.<br>\n<br>\nBUT:<br>\n<br>\n<strong class=\"text-strong\"><span>if FZ &gt;= 42784 and FZ &lt;= 42957 then</span></strong><br>\n<br>\ndoes work: so, obviously a \"Bad Logic day for Richmond\".  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nAnd another example of under documentation.<br>\n<br>\nBUT: on testing that does NOT seem to work either.",
+   "id": 14614,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T15:15:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ah: just Richmond being stupid on a major scale and forgetting that 'A' is NOT 41 but 65 ('A' is hex 41)!<br>\n<br>\nOne of the problems is that if none of the conditions of my function are satisfied the function returns a ZERO value which throws the script.<br>\n<br>\nAs a \".\" is NOT inwith any of my ranges I get a silly result:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6835\" class=\"postimage\" alt=\"Screenshot 2025-04-09 at 19.55.44.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-09 at 19.55.44.png (16.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 14619,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T16:47:46+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6837\" rel=\"nofollow ugc noopener\">Writing Script Checker.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(11.19 KiB) Downloaded 127 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So: here we are . . . <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6836\" class=\"postimage\" alt=\"Screenshot 2025-04-09 at 21.03.43.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-04-09 at 21.03.43.jpg (185.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis should be viewed as an intermediate sort of stack as, ideally, there should just be a single button for each field called 'Script Check'.",
+   "id": 14621,
+   "notices": [],
+   "subject": "Re: isNumber",
+   "time": "2025-04-09T18:06:23+00:00"
+  }
+ ],
+ "title": "isNumber"
+}

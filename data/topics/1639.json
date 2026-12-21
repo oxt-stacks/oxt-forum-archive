@@ -1,0 +1,157 @@
+{
+ "forum": 2,
+ "id": 1639,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>No, surely not?</span></strong><br>\n<br>\n<strong class=\"text-strong\">Richmond's endless obsession.</strong><br>\n<br>\nYes . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nOK, OK, OK: I have an alphabet (and it really doesn't matter which one it is) that is NOT the English variant of the Latin alphabet (let's call it Ruritanian).<br>\n<br>\nNow I have a load of Ruritanian texts that have been entered into a textField in Unicode-compliant Ruritanian script . . .<br>\n<br>\nNow I want to take each word out of that textField (and, before you ask, word breaks are SPACES) and shove it in a listField, and then . . .<br>\n<strong class=\"text-strong\"><span><br>\nALPHABETICISE</span></strong> that list according to the alphabetical order of the Ruritanian alphabet.<br>\n<br>\nObviously SORT will NOT do that.",
+   "id": 17353,
+   "notices": [],
+   "subject": "Wonky Alphabets",
+   "time": "2025-11-21T08:01:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Should this work?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sort lines of test by customSort(richmondsOrder,each)</code></pre></div>\n\nThe problem is apparently, that <strong class=\"text-strong\"><span>richmondsOrder </span></strong>might prove a bit awkward as I am not convinced that:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numToCodePoint(2296) &amp; numToCodePoint(2297) &amp; numToCodePoint(2298) into richmondsOrder</code></pre></div>\n\nis going to \"sit nicely\".<br>\n<br>\nAnother problem is that <strong class=\"text-strong\"><span>richmondsOrder </span></strong> might turn out to be <span>richmonds<strong class=\"text-strong\">ORDURE</strong></span>.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 17354,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-21T08:11:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17354#p17354\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 21, 2025 8:11 am</span></cite>\nShould this work?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sort lines of test by customSort(richmondsOrder,each)</code></pre></div>\n</div></blockquote>\n\nSince you don't post script for customSort() function, I can have no idea if it will work.<br>\n\n<blockquote class=\"uncited\"><div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numToCodePoint(2296) &amp; numToCodePoint(2297) &amp; numToCodePoint(2298) into richmondsOrder</code></pre></div>\n\nis going to \"sit nicely\".<br>\n\n</div></blockquote>\nPutting that string of Unicode codepoints into a variable should work fine.<br>\n<br>\nFor re-jiggering the 'words of fld \"NOTEnglishText\" into 'lines of fld \"List Field\" you can do this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get fld \"NOTEnglishText\"\nsplit it by space\ncombine it by cr\nput it into fld  \"List Field\"</code></pre></div>",
+   "id": 17398,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-21T22:22:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://youtu.be/l6HWZBcZq3E\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/l6HWZBcZq3E</a><br>\n<br>\nSo, let's pick \"a random\" alphabet (which is, of course, not random at all . . .):<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8228\" class=\"postimage\" alt=\"droppedImage_2.jpg\"></dt>\n\t\t\t\t\t\t<dd>droppedImage_2.jpg (64.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis is the Old Bulgarian alphabet . . . and the first thing that has to be done is to find ALL the Unicode addresses of those characters.<br>\n<br>\nAs they have upper and lower case versions, and OXT cannot see a Cyrillic 'A' as the upper case version of a Cyrillic 'a'; those Unicode addresses take quite some time to sort out.",
+   "id": 17410,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-22T16:23:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8230\" class=\"postimage\" alt=\"unicodeValues.jpg\"></dt>\n\t\t\t\t\t\t<dd>unicodeValues.jpg (216.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nUpper case in red, lower case in green.",
+   "id": 17411,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-22T17:58:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8231\" class=\"postimage\" alt=\"SS 2025-11-22 at 20.44.18.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-22 at 20.44.18.png (223.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWell, sort of:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put numToCodePoint(1040) &amp; numToCodePoint(1072) &amp; numToCodePoint(1041) &amp; numToCodePoint(1073) &amp; numToCodePoint(1042) &amp; numToCodePoint(1074) into rmORDER \n   put empty into fld \"Rechnik\"\n   set the itemDelimiter to \" \"\n   put fld \"TEKST\" into TEXXT\n   put 1 into VOCABLE\n   repeat until item VOCABLE of TEXXT is empty\n      put item VOCABLE of TEXXT into line VOCABLE of fld \"Rechnik\"\n      add 1 to VOCABLE\n   end repeat\n   sort lines of fld \"Rechnik\" by madSORT(rmORDER, each)\n   --put rmORDER\nend mouseup\n\nfunction madSORT wORDER, DUMA\n   put numToCodePoint(1040) &amp; numToCodePoint(1072) &amp; numToCodePoint(1041) &amp; numToCodePoint(1073) &amp; numToCodePoint(1042) &amp; numToCodePoint(1074) into BONKERS\n   repeat for each char CC in DUMA\n      put offset (CC, wORDER) into OBGOrder\n      get char OBGOrder of BONKERS\n      if it = \" \" then\n         put CC after OBGstring\n      else\n         put it after OBGstring\n      end if\n   end repeat\n   return OBGstring\nend madSORT\n</code></pre></div>\n\nI HOPE that with the full listing in rmORDER and BONKERS the list will be fully ordered.",
+   "id": 17412,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-22T18:47:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Feeling Fairly Foolish this Fine Day!</span></strong>  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAs it turns out a 'simple' <span><span style=\"color:#008000\"><strong class=\"text-strong\">SORT</strong></span></span>, err, sorts modern Bulgarian into modern Bulgarian alphabetical order . . .<br>\n<br>\nThe 'problem' is whether <span><span style=\"color:#008000\"><strong class=\"text-strong\">SORT</strong></span></span> will do that with Old Bulgarian (and that is unlikely as the Unicode consortium have Cyrillic letters in their 'thing' in modern Bulgarian order).<br>\n<br>\nI jalouse the best thing to do is run a text in Old Bulgarian through my bog-basic script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put empty into fld \"Rechnik\"\n   set the itemDelimiter to \" \"\n   put fld \"TEKST\" into TEXXT\n   put 1 into VOCABLE\n   repeat until item VOCABLE of TEXXT is empty\n      put item VOCABLE of TEXXT into line VOCABLE of fld \"Rechnik\"\n      add 1 to VOCABLE\n   end repeat\n   sort fld \"Rechnik\" \nend mouseup\n</code></pre></div>",
+   "id": 17418,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T08:12:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, Yes . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8233\" class=\"postimage\" alt=\"SS 2025-11-23 at 10.28.07.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 10.28.07.png (173.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nBut PROBABLY only because all the words begin with letters that are still present in modern Bulgarian.<br>\n<br>\nHey-Ho:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8234\" class=\"postimage\" alt=\"order.jpg\"></dt>\n\t\t\t\t\t\t<dd>order.jpg (50.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17419,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T08:30:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yup: screws up:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8235\" class=\"postimage\" alt=\"SS 2025-11-23 at 10.39.35.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 10.39.35.png (195.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nbecause this word:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8236\" class=\"postimage\" alt=\"SS 2025-11-23 at 10.41.21.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 10.41.21.png (21.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nShould come here:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8237\" class=\"postimage\" alt=\"SS 2025-11-23 at 10.43.10.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 10.43.10.png (43.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17420,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T08:41:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK, OK, OK: that was because I was being a total <strong class=\"text-strong\"><span>craphead</span></strong> and pinching code from \"over there\", when I should have listened to my conscience: because when I did everything worked <strong class=\"text-strong\"><span>STRAIGHT AWAY</span></strong>:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8238\" class=\"postimage\" alt=\"SS 2025-11-23 at 11.35.32.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 11.35.32.png (724.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17422,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T09:39:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The 'only' problem is that it sorts the list on the basis of a word's first letter alone.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8239\" class=\"postimage\" alt=\"SS 2025-11-23 at 16.57.58.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-23 at 16.57.58.png (18.88 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nSo, further work needed . . .",
+   "id": 17423,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T14:57:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17423#p17423\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 23, 2025 2:57 pm</span></cite>\nThe 'only' problem is that it sorts the list on the basis of a word's first letter alone.\n</div></blockquote>\n\nAs I'm currently adding a lot of sorting to webtalk right at this moment, you might find this handy for that purpose:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8240\" rel=\"nofollow ugc noopener\">sort.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.01 KiB) Downloaded 32 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 17424,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T15:08:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That has no value whatsoever for an alphabet/abugida that does NOT a recognised order such as the Old Bulgarian one.<br>\n<br>\nSomeone has already tried to make me look foolish by foisting a stack like that on me 'over there'.<br>\n<br>\nMy knowledge of LC/OXT is sufficient (it should be after 32 years of HyperCard, MetaCard, Runtime Revolution, LiveCode, OpenXTalk) to know about SORT, so, of course I tried using it first.<br>\n<br>\nConsider this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8241\" class=\"postimage\" alt=\"order.jpg\"></dt>\n\t\t\t\t\t\t<dd>order.jpg (50.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThese letters occur in both Upper and Lower case versions, and do NOT occur sequentially in the Unicode consortium's Cyrillic tables.",
+   "id": 17425,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T17:24:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17425#p17425\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 23, 2025 5:24 pm</span></cite>\nThat has no value whatsoever for an alphabet/abugida that does NOT a recognised order such as the Old Bulgarian one.<br>\nSomeone has already tried to make me look foolish by foisting a stack like that on me 'over there'.\n</div></blockquote>\n\nAlright, sorry. Just trying to help.<br>\n<br>\ncombined with <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17129#p17129\" class=\"postlink\" rel=\"nofollow ugc noopener\">this</a>...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17129#p17129\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 13, 2025 12:13 pm</span></cite>\n...<br>\nNot wishing to squash your idealism (which, of course, we all know, means I want to kill it dead!), but carry on doing what you are EXTREMELY GOOD AT, which is NOT in this area.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nRighto. Will be back whenever. I'll go do something useful.",
+   "id": 17426,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T17:48:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Alright, sorry. Just trying to help.</div></blockquote>\n\nI know, and Thank You.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nI thought I had already made it explicit that I wanted to perform a non-standard order search.<br>\n<br>\nAs I have been banging my head against this problem for a few days I am unco stroppy.<br>\n<br>\nYou, Tom, are very good at what you are good at: and all the world (if they would just pop over to these forums) can see that.<br>\n<br>\nWhat other people did not take into account \"way back when\" was that kinky types like myself might like to sort lists in ways that did not adhere to the WASP order of doing things.<br>\n<br>\nSo: Please carry on a what you are good at (after all some of us depend on that).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nI have a feeling that if I work on a bit of 'nesting' with the way I HAVE worked out to sort by a non-standard sort order (see above) I should arrive at an adequate solution.<br>\n<br>\nBut, as B.S. Johnson said:<br>\n<br>\n\"Mary had a little lamb.<br>\nshe also had a duck,<br>\nshe put them on the mantelpiece,<br>\nto see if they would 'fall off'.\"<br>\n<br>\nI am sure that tomorrow morning, if I can resist the urge not to reach across and pop my newest pupil's Botox lips (16, I ask you), the solution<br>\nwill come to me in a flash . . . or a pop of Botox lips.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_evil.gif\" width=\"15\" height=\"17\" alt=\":evil:\" title=\"Evil or Very Mad\">",
+   "id": 17428,
+   "notices": [],
+   "subject": "Re: Wonky Alphabets",
+   "time": "2025-11-23T18:09:56+00:00"
+  }
+ ],
+ "title": "Wonky Alphabets"
+}

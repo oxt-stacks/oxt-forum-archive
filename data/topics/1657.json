@@ -1,0 +1,211 @@
+{
+ "forum": 2,
+ "id": 1657,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\n<br>\nWhat is the best method to employ when reviewing or editing the stacks that are part of the IDE?  I ask because I am unable to inspect some directly and if I extract and rename them I get the \"a stack of the same name is open\" and if the purge option is selected  the IDE gets unhappy.<br>\n<br>\nS",
+   "id": 17595,
+   "notices": [],
+   "subject": "How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T09:31:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Write this in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of the mousestack</code></pre></div>\nposition your cursor over the stack you want to edit and press return.<br>\n<br>\nIf you want to edit the script of the control your mouse is over:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of the mousecontrol</code></pre></div>",
+   "id": 17596,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T09:33:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I tend to do that in a different way, and have done it this way for at least 20 years . . .<br>\n<br>\nHaving launched the IDE and a new stack, I open the<strong class=\"text-strong\"><span> Application Browser</span></strong>:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8328\" class=\"postimage\" alt=\"SS 2025-11-30 at 13.32.32.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 13.32.32.png (45.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<strong class=\"text-strong\"><span>Menu/Development/Plugins/App Browser</span></strong><br>\n<br>\nI then open, from within the Application Browser, whichever stack of the IDE I wish to fiddle around with.<br>\n<br>\nHaving fiddled around with the stack I am always careful to save that stack by issuing a SAVE command via the messageBox (trying to do that via the Menu tries to save the blank stack).",
+   "id": 17597,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T11:40:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks, but...<br>\n<br>\nI decided to have a peak at the project browser stack, which is revIdeProjectBrowser.Livecode plus a number of other stacks.  I have the idea of trying to understand why the project browser displays black text on grey background.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8341\" class=\"postimage\" alt=\"Screenshot 2025-11-30 at 17.54.37.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-30 at 17.54.37.png (27.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI can see and edit the code but I am unable to out the stack into edit mode, I think because it is a \"top level\" stack.  The problem is that the property inspector does not allow me to change the mode.  Also, every so often OXLite drops below any other open windows just because I clicked on some text.  Perhaps the project browser is a little to complex.<br>\n<br>\nS",
+   "id": 17629,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T18:39:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You need to look at the datagrid stacks in the \"Application Browser\" as they are the source of this hardcoded black text. It comes from a time when only light mode was available. You'd be doing me a huge favour if you can nuke it, so it's \"unset\" and picks up on the inherited colour.<br>\n<br>\nEdit.<br>\nFound it, they are all defined as constants here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8345\" class=\"postimage\" alt=\"Screenshot 2025-11-30 at 18.53.11.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-30 at 18.53.11.png (145.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNotice where I've just unset the colours with \"\" (double quotes), so they are unassigned and inherit the colours of the OS now.<br>\nJust got to track down where the initial header colour is. Seemingly you'd think it's the ones marked \"headers\" but no...",
+   "id": 17630,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T18:42:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Right oh, I'll give it a go.<br>\n<br>\nS",
+   "id": 17634,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T18:56:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The name of the stack is \"RevDataGridLibraryBehaviorsDataGridButtonBehavior\"<br>\n(As ridiculous as it's sounds, I'm not joking unfortunately).<br>\nIt's at:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8346\" class=\"postimage\" alt=\"here.png\"></dt>\n\t\t\t\t\t\t<dd>here.png (23.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17636,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:12:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://livecode.fandom.com/wiki/Data_grid\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/Data_grid</a><br>\n<br>\n<a href=\"https://livecode.fandom.com/wiki/Datagrid_API\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/Datagrid_API</a>",
+   "id": 17637,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:30:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>The name of the stack is \"RevDataGridLibraryBehaviorsDataGridButtonBehavior\"</div></blockquote>\n\nCharmed, I'm sure, as it does NOT appear in the Application browser.<br>\n<br>\nAND as it is a script-only stack I'm going to open it in a text editor.",
+   "id": 17638,
+   "notices": [
+    "Last edited by richmond62 on Sun Nov 30, 2025 7:36 pm, edited 1 time in total."
+   ],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:32:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not to say you can't tweak the project browser window directly with the message box as well:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the backgroundColor of graphic \"dvBackground\" of stack \"revIDEProjectBrowser\" to red</code></pre></div>",
+   "id": 17639,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:32:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17638#p17638\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 30, 2025 7:32 pm</span></cite>\nCharmed, I'm sure, as it does NOT appear in the Application browser.\n</div></blockquote>\n\nIt won't, well - not until you call a data grid into being with the tools palette.",
+   "id": 17640,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:32:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This looks as if it might be \"where the cows get their fodder\":<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8347\" class=\"postimage\" alt=\"SS 2025-11-30 at 21.37.40.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 21.37.40.png (155.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHOWEVER, why do I feel a bit 'lumpy' about simply setting all those RGB values to 'empty'?<br>\n<br>\nDunno: worth a try.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8348\" class=\"postimage\" alt=\"SS 2025-11-30 at 21.46.52.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 21.46.52.png (186.54 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNope.",
+   "id": 17641,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:39:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm assuming our posts crossed.<br>\nI did exactly that above, where I unset the values - and provided a screenshot of the rows in white (in dark mode) and would be black in light mode. This apples for NEW datagrids.<br>\nThe project browser uses something else, somewhere else... Which I'm yet to track down.",
+   "id": 17642,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:51:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "However revDatagridlibrary.rev looks interesting:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8349\" class=\"postimage\" alt=\"SS 2025-11-30 at 21.51.33.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 21.51.33.png (239.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAlthough I wonder if hacking that with a tex editor won't just muck the thing up completely.<br>\n<br>\nSo I'll have a look at it from inwith the Application Browser.<br>\n<br>\nBugger:<br>\n<br>\nNot showing up in the App Browser, and on opening it via the menu it flashes up and then closes!<br>\n<br>\nI cannot open it with Messages suppressed because of OXT Lite's \"contraceptive\" stack.<br>\n<br>\nOh, here's the little darling in LC 963:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8350\" class=\"postimage\" alt=\"SS 2025-11-30 at 21.59.03.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 21.59.03.jpg (187.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAs this states:<br>\n\n<blockquote class=\"uncited\"><div>You can edit the \"Row Template\" group on this card to customize the look and feel of your data grid form or table. To begin, select the \"Row Template\" group and choose Object &gt; Edit Group menu item.</div></blockquote>\n\nit would be lovely if one could open that from the OXT Lite preferences stack to allow end-users, err, to edit their datagrid settings . . .",
+   "id": 17643,
+   "notices": [
+    "Last edited by richmond62 on Sun Nov 30, 2025 8:02 pm, edited 1 time in total."
+   ],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T19:53:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "What you could do \"for added fun\", is open the project browser, then run this in a message box:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of stack \"revIDEProjectBrowser\"</code></pre></div>\n\nNow you could muck about with it, as I've been trying to 'hack it' in the past:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on resizestack\n   lock screen\n   if the visible of image \"cover-square\" of card \"list\" of this stack is true then \n      set the rect of image  \"cover-square\" of card \"list\" of this stack to 0,the top of group \"content\" -1, the width of this stack, the height of this stack -20\n      set the rect of image \"cover-square\" of card \"list\" of stack \"revIDEProjectBrowser\" to the rect of group \"objectList\" of card \"list\" of stack \"revIDEProjectBrowser\"\n      if not(the pendingmessages contains \"projBrowCover\") then send projBrowCover to me in 2 ticks\n   end if\n   set the rect of group \"content\" of card 1 of me to the contentRect of me\n   set the ink of group \"content\" to \"blendPlus\" -- pah, never liked data grids anyway!\n   unlock screen\n   pass resizestack\nend resizestack\n\non preopenstack\n   if the title of this stack contains \"project browser\" then\n      hide image  \"cover-square\" of card \"list\" of this stack\n      put the effective Backgroundcolor of this stack into tColourDecision\n      put the itemDelimiter into tOldDelim\n      set the itemDelimiter to \",\"\n      put item 1 of tColourDecision + item 2 of tColourDecision + item 3 of tColourDecision into tMaxColValues\n      -- put tMaxColValues -- debug\n      if tMaxColValues &lt;234 then\n         -- I've decided to set UI to dark\n         show image \"cover-square\" of card \"list\" of this stack\n         set the rect of image \"cover-square\" of card \"list\" of stack \"revIDEProjectBrowser\" to the rect of group \"objectList\" of card \"list\" of stack \"revIDEProjectBrowser\"\n         set the ink of group \"content\" to \"blendPlus\"\n         put the id of image \"white-refresh\" of card 1 of stack \"revIcons\" into tRefID\n      else\n         -- I've decided to set UI to light\n         hide image \"cover-square\" of card \"list\" of this stack\n         set the ink of group \"content\" to \"srcCopy\"\n         put the id of image \"dark-refresh\" of card 1 of stack \"revIcons\" into tRefID\n      end if\n      -- set up refresh btn (tperry 28-4-24)\n      set the layer of group \"background\" of cd \"list\" of stack \"revIDEProjectBrowser\" to bottom\n      set the layer of btn \"Refresh\" of cd \"list\" of stack \"revIDEProjectBrowser\" to top\n      set the icon of btn \"refresh\" of card \"list\" of stack \"revIDEProjectBrowser\" to tRefID\n      set the style of btn \"refresh\" of card \"list\" of stack \"revIDEProjectBrowser\" to \"transparent\"\n      set the bottom of btn \"refresh\" of card \"list\" of stack \"revIDEProjectBrowser\" to the top of group \"content\" of card \"list\" of stack \"revIDEProjectBrowser\" -4\n   end if\n   pass preopenstack\nend preopenstack\n\non projBrowCover\n   set the rect of image \"cover-square\" of card \"list\" of stack \"revIDEProjectBrowser\" to the rect of group \"objectList\" of card \"list\" of stack \"revIDEProjectBrowser\"\nend projBrowCover\n</code></pre></div>\n\nPah! never liked datagrids anyway.",
+   "id": 17644,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T20:00:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "One of the \"fun facts\" is that while the instructions refer to a \"Row Template\" group, there is NO group with that name.<br>\n<br>\nAND this doesn't seem to 'take':<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8351\" class=\"postimage\" alt=\"SS 2025-11-30 at 22.08.08.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 22.08.08.png (192.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 17645,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T20:05:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I can change the colo(u)r of the dataGrid background with my mouse in the properties palette to any old colo(u)r I want, but what I cannot do is what I want to do: set the backGroundColor to empty.",
+   "id": 17646,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T20:20:20+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8353\" rel=\"nofollow ugc noopener\">revdatagridlibrary.rev.zip</a></dt>\n\t\t\t\t\t\t<dd>(8.23 KiB) Downloaded 39 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here's a thought:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8352\" class=\"postimage\" alt=\"SS 2025-11-30 at 22.26.19.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-30 at 22.26.19.png (98.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<br>\nand:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the dgProp[\"text color\"] of group \"Datagrid\" to empty</code></pre></div>\n\nnow I have to cart that edited stack across to OXT Lite . . .<br>\n<br>\nCertainly does nothing for the Project Browser.<br>\n<br>\nIt may do something for datagrids.",
+   "id": 17647,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T20:27:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I found the same constant in revcore.8.livecode but changing it broke the project browser and probably other things.<br>\n<br>\nAlso many of the behaviors are defined in livecodescript so if you save a change in a stack from the project browser it will not stick as the code is overwritten on the next run (i think).<br>\n<br>\nI'm using BBedit to edit the files but changing a stack's name may break the stack.<br>\n<br>\nHere is the location of one of the livecodescriptfiles\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8354\" class=\"postimage\" alt=\"Screenshot 2025-11-30 at 20.57.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-30 at 20.57.35.png (27.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTo be continued.....<br>\n<br>\nS",
+   "id": 17648,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-11-30T20:58:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div> if I extract and rename them I get the \"a stack of the same name is open\" and if the purge option is selected the IDE gets unhappy.\n</div></blockquote>\nThe reason is that Stacks have an internal property the stack 'name' that it goes by, which is <em class=\"text-italics\">not</em> the actual file's name or file path. Additionally any stack that has a name-property beginning with rev* get special treatment by the IDE. The point is you can't just rename the file in a filemanager, you have to rename the name property in the IDE (or via script if it's a script-only stack), otherwise the IDE will see it as the same stack as one that's already in memory, then gives a warning and option to 'purge' (which we've probably all here experienced the loop that the IDE gets into at that point).<br>\n<br>\nIf you edit the stack behavior, object, or whatever from the Project Manager (or App Browser as I think some people still use that) you can right-click on stacks in the list and save them from there. You have to check \"Show IDE stacks in lists\" for those stacks to be viewable/editable. The Home stack originally had a script that caught save messages and  prevented it from being save, so you might want to check for something like that if your stack changes won't save.<br>\n<br>\nIt's nice editing IDE stacks within the IDE because <em class=\"text-italics\">most</em> changes are able to then be tested straight away. But another option that I find very helpful is using an external code oriented text editor with xTalk language support. There's .lc (Server) LCS, and LCB language support files around for a few popular code editors. I use Pulsar (formerly the GitHub sponsored Atom editor) with  slightly modified files for use with OXT, but I know there are some support files for BBEdit/TextWrangler, VSCode, and maybe some others. I think OXT Lite accommodates editing script-only files in external editor. External code editors  typically have advantages such as auto-completion, or batch-searching files in a directory, plus they support for many other languages (in case you've got mixed XTscript with JavaScript as found in the BrowserWidget based Dictionary).",
+   "id": 17657,
+   "notices": [],
+   "subject": "Re: How do I inspect or edit stack files from inside the application?",
+   "time": "2025-12-01T13:28:36+00:00"
+  }
+ ],
+ "title": "How do I inspect or edit stack files from inside the application?"
+}

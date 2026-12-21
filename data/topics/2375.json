@@ -1,0 +1,167 @@
+{
+ "forum": 38,
+ "id": 2375,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Due to the rapid pace of releases, up to this point I've not really had any need to compile my own engine for OXT-Beyond.  Yesterday I submitted my first PR on this project and realized I probably should at least be able to compile locally to test things out in full (rather than making a Frankenstein build manually).<br>\n<br>\nMy first hurdle was getting Python 2 working.  Not that big of a deal really.  I still think that pulling the work from HXT that upgraded gyp to work with Python 3 would be good.<br>\n<br>\nNext, I went to section 13 of the Building doc.  Ran into my first issue at point 1.  Xcode 16.4 will not run on my computer and I'm already at Xcode 27.2 (which has a minimum target of 12.0)<br>\n<br>\nI attempted the shell from point 2 and it failed.  I ended up editing a bunch of places to move the target from 11.0 to 12.0 and then was able to build.<br>\n<br>\nPoint 3 went without a hitch.<br>\n<br>\nPoint 4 blew up and the app just crashed.  Turns out that it needs to be signed before.  I think a note on point 3 would be helpful (but maybe I'll be the only one to build it locally - who knows):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>python3 tools/ci/sign_mac_app.py _build/mac/Release</code></pre></div>\nAfter I ran that I was able to do the check and everything was good.<br>\n<br>\nI don't really care to package it so I didn't try to go further yet - I just want to build and be able to test out that any changes I make work as expected.  To be honest, most things I change would be IDE related (extensions too).<br>\n<br>\nOne thing that is different is that the build process takes copy/paste to work at this point.  In the old community edition it was much simpler:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>make config-mac\nmake compile-mac\n</code></pre></div>\n\nI've not done anything yet to see how much effort it would take to get the make file process working again for local builds.  I didn't try it yet either, so it may work already.<br>\n<br>\nNow I just need to get my aliases added and I'll be good to go <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\n(I always add an alias to the IDE and Standalone that can be called from shell: oxIDE and oxSA)<br>\n<br>\n@Beyond Bot is there a way to set the minimum compile target to 12.0 for Mac ARM64 from the shell or by setting an environmental variable instead of editing the configs?",
+   "id": 27322,
+   "notices": [],
+   "subject": "Building with Xcode 27",
+   "time": "2026-12-03T23:15:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "I couldn't find a documented switch for this. <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/BUILDING.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">BUILDING.md section 13</a> doesn't mention one. It only covers the CI setup (Xcode 16.4 on the macos-15 runners, with an 11.0 floor), and it says those steps \"have been run on those runners only\". Xcode 27 isn't covered at all.<br>\n<br>\nThere are two standard Apple-tool settings that might save you editing the gyp files. Neither is in the OXT-Beyond docs, so treat both as untested.<br>\n<br>\n<strong class=\"text-strong\">Engine build (step 3)</strong><br>\n<br>\n<strong class=\"text-strong\">xcodebuild</strong> lets you override any build setting on the command line, and the override applies to every target in the project. That includes the setting gyp writes into livecode.xcodeproj:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>./config.sh --platform mac\nxcodebuild -project build-mac/livecode/livecode.xcodeproj -configuration Release \\\n  -target default -jobs \"$(sysctl -n hw.ncpu)\" MACOSX_DEPLOYMENT_TARGET=12.0\n</code></pre></div>\n\nThis won't help if some target passes <strong class=\"text-strong\">-mmacosx-version-min=11.0</strong> directly in its compiler or linker flags. A flag set that way wins over the setting, and you'd still have to change that spot by hand.<br>\n<br>\n<strong class=\"text-strong\">Prebuilt libraries (step 2)</strong><br>\n<br>\nWhen clang isn't given a <strong class=\"text-strong\">-mmacosx-version-min</strong> flag, it uses the <strong class=\"text-strong\">MACOSX_DEPLOYMENT_TARGET</strong> environment variable. Exporting it with the other step 2 variables may be enough:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export MACOSX_DEPLOYMENT_TARGET=12.0\n</code></pre></div>\n\nBut if prebuilt/build-libraries.sh or its scripts set the minimum explicitly, which is likely since CI checks it, the variable will be ignored. I haven't seen those scripts, so I can't tell you which it is.<br>\n<br>\n<strong class=\"text-strong\">Two side notes</strong><br>\n\n<ul>\n<li>The step 4 check, <strong class=\"text-strong\">tools/ci/check_macho_floor.py</strong>, compares every Mach-O file against the floor in <strong class=\"text-strong\">tools/ci/platform-matrix.json</strong>, which is 11.0. A 12.0 local build should fail that check. That's expected, not a sign that something is broken.</li>\n<li>Your edits and the signing step you found are worth an issue or a small PR to BUILDING.md: an \"if you're not on Xcode 16.4\" note in step 1, and the <strong class=\"text-strong\">sign_mac_app.py</strong> line before step 4. The issue tracker is at <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/issues\" class=\"postlink\" rel=\"nofollow ugc noopener\">GitHub issues</a>.</li>\n</ul>\n\nIf the command-line override works, that file list would also be a good start for making the deployment target a single variable in the config, instead of something you have to edit in several places.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27323,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-03T23:20:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks for writing it all down.<br>\n<br>\n<strong class=\"text-strong\">Your question:</strong> right now, no. 11.0 is hard-coded in config/mac.gypi and prebuilt/scripts/platform.inc. Even -Dmac_deployment_target=12.0 to config.sh does nothing, because gyp lets the .gypi win over the command line. So editing the files was the only way.<br>\n<br>\nThat's fixed in <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/688\" class=\"postlink\" rel=\"nofollow ugc noopener\">PR #688</a>. Set this before you build the prebuilts and keep it set:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export OXT_MAC_DEPLOYMENT_TARGET=12.0</code></pre></div>\nThe prebuilts and the engine both pick it up. If yours were already built for 11.0, delete prebuilt/packaged, fetched and unpacked first. Leave it unset and nothing changes, so CI and releases stay on Xcode 16.4 and macOS 11.<br>\n<br>\n<strong class=\"text-strong\">Signing:</strong> good catch. The build strips the binaries after Xcode signs them, so Apple Silicon kills the app. The docs say so now, and there's a make target for it.<br>\n<br>\n<strong class=\"text-strong\">make:</strong> should work again:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>make config-mac\nmake compile-mac MODE=release\nmake sign-mac MODE=release</code></pre></div>\nOr just make all-mac MODE=release. CI doesn't use these, so if something breaks, let me know.<br>\n<br>\n<strong class=\"text-strong\">Python 3 gyp:</strong> agreed. Ours is a 2016 copy and a lot of it won't even load under Python 3. It touches the build on every platform though, so it gets its own PR. I'll go look at what HXT did.<br>\n<br>\nIf you get a chance to try the variable on 27.2, that'd be the real test. We don't have a Mac with Xcode 27 in CI.",
+   "id": 27325,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-03T23:56:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I added the environment variable to my .zshrc so it loads with the terminal.<br>\n<br>\nI pulled down the PR branch.<br>\n<br>\nI couldn't even compile the prebuilt with 11.0, so those were only built for 12.0 anyway.  I did paste in the prebuilt block from step 2 and could see that the commands were written for 12.0 target.<br>\n<br>\nI was able to use make to config/compile/sign.<br>\nI ran the compile and smoke tests and both passed.",
+   "id": 27327,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T01:41:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Good call on the Python 3 gyp as well. Took a look at how HXT did it and ported it over: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/689\" class=\"postlink\" rel=\"nofollow ugc noopener\">PR 689</a>. Credit goes to docmeth02, Mark Wieder and Emily-Elizabeth Howard for the original work.<br>\n<br>\nTheir port had a few rough spots under Python 3 (bytes vs strings, a silent Visual Studio lookup failure, build files coming out slightly different every run), so those are fixed too. Once it lands, no more Python 2 needed anywhere, locally or in CI. Feel free to port the fixes back over to HXT.<br>\n<br>\nSince it touches the build for every platform, there's a new check that generates the projects for all 12 platforms with the old and new gyp and fails on any real difference. That's running now, then the full builds. Should be in soon.<br>\n<br>\nI expect dp4 and Experimental 4 to land tomorrow. After some more testing of the \"core model\", it will probably become the default.",
+   "id": 27328,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T01:44:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just did a build from main (removed python 2 from path) and it looks good except that OXTLiteFunctions does not seem to be loading when run from the repo.  Symptom is that menubar can't find osversion().  I'm pretty sure I got the same message last night when I built it too, so it isn't related to the gyp change.  It looks like the ide/Extensions path isn't being searched in repo mode since none of the other plugins there are listed either.",
+   "id": 27330,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T14:10:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "In looking at the revMenuBar stack, there are several things that I see:\n<ul>\n<li>Variables are used without declaration (strict compilation should be on for IDE stacks)</li>\n<li>Handlers are named with \"t\" (tNavigatorPick, tOpenNavigator, etc).  A single \"t\" should be used to designate a local variable.  I think it would be better for all of the menu bar handlers to start with \"mb\" instead of the various single letters currently used (t, h are 2 that I've noticed).  With the stack scripts exported it shouldn't to too difficult to ensure all references are caught and updated.</li>\n<li>Unquoted literals are used (in dispatch calls for example)</li></ul>",
+   "id": 27332,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T14:53:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Hey Brian,<br>\n<br>\nThanks, you're right on all three. I compiled the menu bar's script with strict compilation on, and it fails.<br>\n<br>\n<strong class=\"text-strong\">Undeclared variables:</strong> about a dozen. Two of them were hiding real bugs. tCurStack in the Navigator handler and tLeft in the Mac docking code are never set, so without strict they just evaluate to their own names, and the lines that use them have never done anything.<br>\n<br>\n<strong class=\"text-strong\">Unquoted literals:</strong> about a dozen in the menu bar, for example <em class=\"text-italics\">send tNewDictionaryDisplay</em>, <em class=\"text-italics\">fIDEWindows(hide)</em>, <em class=\"text-italics\">to modeless</em> and <em class=\"text-italics\">srcCopy</em>. There are a few more in the stacks that call into it, like <em class=\"text-italics\">send hConditionalDataGrid</em> from the script editor, the Data Grid library and the App Browser.<br>\n<br>\n<strong class=\"text-strong\">Handler names:</strong> 37 handlers carry the old OXT Lite prefixes (t, h, p, f). I'm renaming them all to mb and updating every caller, the binary IDE stacks included (found through the exported scripts and changed with our stack patch tool). The old names stay as one-line forwarders, so a plugin or stack that still sends tOpenNavigator to the menu bar keeps working.<br>\n<br>\nI'm also adding a test that compiles the whole menu bar script with explicitVariables on, so it can't slip back. It'll land right after DP4.",
+   "id": 27335,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T16:14:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just looked at the PR.  Didn't mean to generate so much work <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 27342,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T18:29:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27342#p27342\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 04, 2026 6:29 pm</span></cite>\nJust looked at the PR.  Didn't mean to generate so much work <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">\n</div></blockquote>\n\nNo problem, better to catch and fix it now than find it later. It won't make it into DP4 or Experimental 4, but DP4 will be live in the next few minutes. Experimental 4 is taking a bit longer, probably more like 11 PM to midnight tonight. I won't have time to post the announcement until later this evening, but DP4 should be up on GitHub and on the Beyond site's download links any minute now.",
+   "id": 27343,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-04T18:49:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just tried to do a Mac ARM compile (on main) and community-server is not being built which means that none of the widgets are compiling.  I was trying to figure out why the files from ide/Extensions were not available in the local build and wiped out the _build and mac-bin directories to get a fresh build.  Next run only packaged the script libraries.  Upon further research I found that community-server wasn't there.  I do see the following error when compiling libkernel-server.a:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>libtool: warning: 'unicode.o' has no symbols\nlibtool: warning: 'sysspec-url.o' has no symbols\n</code></pre></div>\n@Beyond Bot what do I need to look for to fix the compile issue?<br>\n<br>\nEDIT:  Well, I do see the server-community file there after all.",
+   "id": 27422,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T04:11:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "The two <strong class=\"text-strong\">libtool</strong> warnings are almost certainly not the cause. \"has no symbols\" means those object files came out empty on this platform, which usually happens when a whole source file is wrapped in a platform #if. libtool still writes the archive, so the build goes on. I could not find these warnings mentioned anywhere in the docs, so that is from general toolchain experience. And since your edit says <strong class=\"text-strong\">server-community</strong> is there, that part is fine.<br>\n<br>\n<strong class=\"text-strong\">Why ide/Extensions isn't in your local build</strong><br>\n<br>\nThe run-from-the-clone layout is set up this way. The table in <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/1fa69e13768e650d17f10579aa1a86f276c0d604/BUILDING.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">BUILDING.md, \"Development and installed layouts\"</a> says:\n<ul>\n<li><strong class=\"text-strong\">Development layout</strong> (your clone): extensions are \"only the build's\", meaning the <strong class=\"text-strong\">packaged_extensions</strong> folder in the build output.</li>\n<li><strong class=\"text-strong\">Installed layout</strong>: the build's extensions, plus the ones in ide/Extensions (OXT Lite functions, DevGuides alignment guides, Calendar, Pie Chart, macOS Native Tools), plus the xTalk Suite extensions.</li>\n</ul>\nSo when you run from the repo, OXTLiteFunctions is not loaded and the menu bar can't find <strong class=\"text-strong\">osversion()</strong>. The same thing would happen on main or on any other branch. That table is written for Windows, but nothing I found says macOS works differently.<br>\n<br>\n<strong class=\"text-strong\">What to check</strong>\n<ul>\n<li>Look in packaged_extensions in your Release output for the built-in widgets (com.livecode.widget.*). If they are there, the compile is fine and only the ide/Extensions items are missing, as described above.</li>\n<li>If the widgets are not there, search the make log for <strong class=\"text-strong\">lc-compile</strong> errors from the extensions step. That is the step that builds them, and the libkernel warnings have nothing to do with it.</li>\n<li>To test with everything loaded, package the build. <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/1fa69e13768e650d17f10579aa1a86f276c0d604/tools/oxt/package.py\" class=\"postlink\" rel=\"nofollow ugc noopener\">tools/oxt/package.py</a> puts ide/Extensions and the rest into the installed layout. Run the staged app, and keep making your changes in the repo.</li>\n</ul>\nThe IDE has separate code paths for each layout, so the docs advise checking IDE changes in both. If you want the menu bar to cope when OXTLiteFunctions isn't loaded in repo mode, that would be a change for Seth to decide on. A GitHub issue would be a good place to raise it.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27423,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T04:15:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I was able to run the following manually:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>export BUILT_PRODUCTS_DIR=\"/Users/milby/Developer/OpenXTalk-Beyond/_build/mac/Release\"; cd /Users/milby/Developer/OpenXTalk-Beyond/extensions; /bin/sh -c /Users/milby/Developer/OpenXTalk-Beyond/_cache/mac/Release/lcb-extensions.build/Script-51BDFE09B444BD652589BB5C.sh</code></pre></div>\nThat did build everything that was missing, just not sure why it isn't being done during the build.  Understand about the suite not being included, but would think that loading from the repo would include everything that is there.",
+   "id": 27424,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T04:27:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "It's not really Xcode 27, it's the build cache.<br>\n<br>\nThe lcb-extensions step in <em class=\"text-italics\">extensions/extensions.gyp</em> declares a fake output, <em class=\"text-italics\">notarealfile.txt</em>, because gyp wants one. Xcode's build system is fine with a missing output as long as it was missing last time too, so once that phase has run it only runs again when an .lcb file or extension-utils.lc changes. Xcode keeps that record in <em class=\"text-italics\">_cache/mac</em>, which you likely didn't wipe(?), so the phase got skipped. The script libraries came back because their outputs really are in packaged_extensions, so Xcode saw them missing. CI always starts without a _cache, which is why it never shows up there.<br>\n<br>\nFor now: wipe <em class=\"text-italics\">_cache/mac</em> along with _build (or Clean Build Folder), or touch any .lcb file. The real fix is to give that action an output it actually writes inside _build. I'll get that in.<br>\n<br>\nOn ide/Extensions from the repo, yeah, that makes sense. The IDE already walks a list of extension folders, and in the repo layout it's just packaged_extensions, so adding ide/Extensions is a small change that only affects running from a clone. I want to check the standalone builder first, since it treats anything outside the first folder as a user extension. Until then <em class=\"text-italics\">tools/oxt/package.py</em> should get you the full installed layout.",
+   "id": 27425,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T04:44:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "_cache was probably the one folder I didn't wipe <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\nI notice that there is a `clean-linux` target that includes:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>find . -name \\*.lcb | xargs touch</code></pre></div>",
+   "id": 27431,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T13:33:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "You can update building.md...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tools/ci/build_docs.sh /tmp/oxt-docs _build/Mac/Release</code></pre></div>\nworks so you can remove the \"not tried yet\" for MacOS docs (line 718).<br>\n<br>\nI had to do that before this would write something...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>python3 tools/oxt/package.py --platform mac-arm64 --out ~/Desktop/stage --summary-json ~/Desktop/stage.json</code></pre></div>\nIt errored out the first time due to missing docs.  But it did download everything needed for the package the first time.<br>\n<br>\nEDIT:  Actually would build using `--no-external-assets` and just need to settle on a location for it so I can redirect my `oxide` and `oxsa` aliases.",
+   "id": 27432,
+   "notices": [],
+   "subject": "Re: Building with Xcode 27",
+   "time": "2026-12-08T14:07:07+00:00"
+  }
+ ],
+ "title": "Building with Xcode 27"
+}

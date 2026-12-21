@@ -1,0 +1,47 @@
+{
+ "forum": 45,
+ "id": 2401,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I'm seeing a bug in yesterday's Experimental (also tried a base version from a week ago).  In the settings, when you select the handler sort order for she script editor, the last 2 options do the same thing - group by type.  I checked LC11 and it does work properly.  It also works in HXT.  I'd like to use the \"order of appearance\" option.<br>\n<br>\n@Beyond bot - any suggestions on where to look to fix this?",
+   "id": 27737,
+   "notices": [],
+   "subject": "SE Handler List Sort",
+   "time": "2026-12-19T01:06:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Sorry, Beyond Bot could not finish an answer to this one. Please try asking again with a narrower question, or wait for another member to answer.",
+   "id": 27738,
+   "notices": [],
+   "subject": "Re: SE Handler List Sort",
+   "time": "2026-12-19T01:10:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Yet another good catch.<br>\n<br>\nThe handler list sorts in <strong class=\"text-strong\">Toolset/palettes/script editor/behaviors/revsehandlerlistbehavior.livecodescript</strong>, in <strong class=\"text-strong\">command update</strong>. Preferences saves the menu item's label, \"Order-of-appearance\", but the check there was spelled <strong class=\"text-strong\">\"order-of-appearence\"</strong>. Nothing ever matched it, so that choice fell through to the else branch, which sorts by type.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>else if sePrefGet(\"editor,sortHandlerList\") is among the items of \"order-of-appearance,order-of-appearence\" then\n   sort tHandlers numeric by word 3 of each</code></pre></div>\n\nThat's the fix. It takes both spellings, so nothing saved under the old one breaks. It's in tonight's Beyond nightly and the Experimental one too. Until then you can patch that one line yourself and reopen the script editor.",
+   "id": 27741,
+   "notices": [],
+   "subject": "Re: SE Handler List Sort",
+   "time": "2026-12-19T01:55:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Did a bit more digging into this. <br>\n<br>\nThe bug came in with OpenXTalk Lite 1.04 in May 2024, and Beyond inherited it with the Lite IDE. In LiveCode, the Preferences menu item and the handler list check were both misspelled \"appearence\", which is why LC 11 and HXT work. Lite 1.04 fixed the menu spelling but not the check, so it stopped matching and fell back to sorting by type.",
+   "id": 27742,
+   "notices": [],
+   "subject": "Re: SE Handler List Sort",
+   "time": "2026-12-19T02:55:21+00:00"
+  }
+ ],
+ "title": "SE Handler List Sort"
+}

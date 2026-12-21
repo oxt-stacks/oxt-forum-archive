@@ -1,0 +1,137 @@
+{
+ "forum": 10,
+ "id": 955,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<a href=\"https://vimeo.com/919287400?share=copy\" class=\"postlink\" rel=\"nofollow ugc noopener\">game-ideas-01 video</a><br>\n<br>\nI can always find some ideas of things we can adapt or xtalk-ify. (Even if I lack the maths skills to do them myself).<br>\n<br>\n[EDIT by -- xAction] --- changed name of this thread to match our game development <em class=\"text-italics\">action</em>.",
+   "id": 7114,
+   "notices": [],
+   "subject": "SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-04T19:38:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Just get the basics in place, and then fudge the math later, <em class=\"text-italics\">fake it til you can make it.</em><br>\nTake that \"3D\" shufflepuck game for instance, that's not even 3D.  it's just 2D pong, but the sprite gets shrunk as the Y location changes. Everything is just -1 or 1 (or 2 or -2, something like that)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2844\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(6.54 KiB) Downloaded 281 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2843\" class=\"postimage\" alt=\"3DShufflePuckaroo.gif\"></dt>\n\t\t\t\t\t\t<dd>3DShufflePuckaroo.gif (158.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou get prototype together and then you say \"Hey internet/chatGPT/Bing Copilot how do I make X do Y?\" and you get 10 wrong answers and get frustrated and solve it on your own.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nOr have a nap and wake up and try something new and then ten years later you pick up the project and all of a sudden you know how to do it, right up until you hit some other roadblock.",
+   "id": 7120,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-04T21:51:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Love this. Excellent work.<br>\nI think I'll experiment in making this a more graphical version, so just to let you know - in case you have more work you are doing on it.<br>\nWithout ripping off Shufflepuck Cafe, I'll create my own character to play against and have a dabble.<br>\n<br>\nBefore I do though, just made some little changes:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2846\" class=\"postimage\" alt=\"Screenshot at 2024-03-05 11-15-37.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2024-03-05 11-15-37.png (12.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nChanged the angle of the walls. I changed the behaviour slightly, so that the game continues if the mouse leaves the confines of the stack. The Puck cannot travel beyond the left/right confines of the stack window. To start the game, you click the \"Start Game\" button. (This will change and probably be a menu in the final one). Also, you stop the game by choosing the \"Pointer\" tool, but I'll have this stop when the escape key is pressed too.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2845\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(7.82 KiB) Downloaded 277 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nOne thing I'd like to add is the ability to also move the \"Paddle\" of the player up and down the play area slightly. To give extra inertia (more oomph) to the return / serving speed of the puck.",
+   "id": 7130,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-05T10:27:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Excellent! I'm working on a Game Template Stack so we don't have to reinvent the wheel for every example. <br>\n<br>\nThat's shufflepuckery is some dumb fun. <br>\n<br>\nSince mousedown isn't used in the game (unless you make it a shooter! pew pew) you can just have a mouseDown in the card or stack script to start a game.<br>\n<br>\nSince the final window size is variable you'll need some math to get to the corners of the screen.<br>\nI was over due for sleep making that first demo so I just slapped in whatever numbers seemed appropriate.<br>\n<br>\nHere's the calculation of <strong class=\"text-strong\">SLOPE</strong> you need for that<br>\n\n<blockquote class=\"uncited\"><div>function <strong class=\"text-strong\">Math.calculate_slope</strong> x1, y1, x2, y2<br>\n   put (y2 - y1) / (x2 - x1) into slope<br>\n   return slope<br>\nend <strong class=\"text-strong\">Math.calculate_slope</strong>\n</div></blockquote>\n\nAnd here's a stack to demonstrate how it is used.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2849\" rel=\"nofollow ugc noopener\">SLOPE_TO_PERSPECTIVE_v1.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(5.17 KiB) Downloaded 259 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2848\" class=\"postimage\" alt=\"Slope_to_perspective_v1.gif\"></dt>\n\t\t\t\t\t\t<dd>Slope_to_perspective_v1.gif (221.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nLeft wall <em class=\"text-italics\">adds </em>to X (left of the card =0 ) every step of the slope<br>\nand Right wall <em class=\"text-italics\">subtracts </em>from X (width of the card= whatever) every step of the slope<br>\n<br>\nKeep the function handy, it'll be the same function used when you want to shoot at something that isn't in  cardinal directions. The bullet  will re-use the slope to arrive at the location targeted when it was released.<br>\nI had this function in my bag of tricks but forgot about it, and so asked BING, and ...the eye searing mathematical expressions it used to explain things made my blood pressure shoot through the roof.<br>\n <br>\nNvidia CEO:<em class=\"text-italics\">\"Kids don't need to learn to code. The AI will do the coding.\"</em><br>\nMicrosoft CEO:<em class=\"text-italics\">\" Everyone passed calculus II, right? Right?\"</em>",
+   "id": 7131,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-05T13:42:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have to admit, I cheated.<br>\nI just resized the graphics, which replots the points.<br>\n(I didn't pass 'calculus')  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nVersion 3 has a bit of force added, and you can now hit it past the ends of the table (at which point the game stops).<br>\nI've tried to comment throughout, so it makes sense (at least to me, but hopefully everyone else too)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2850\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(10.15 KiB) Downloaded 273 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 7132,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-05T15:54:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Is the Server engine part of the OXT mix? Might be nice to demonstrate relay servers with a turn-based game.",
+   "id": 7133,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-05T16:01:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2851\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v3_PaddleImpartDir.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(8.39 KiB) Downloaded 288 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n@tperry2X : lookin' good try this<br>\n<br>\nI updated it where there is no longer a random direction for just hitting the paddle<br>\nthe lastPaddleX is stored every 10 game loops<br>\nif item 1 of the mouseLoc is less than the stored position, then puckDirX = -1 else puckDirX = 1<br>\n10 loops gives you enough time to move just before the puck hits, that could maybe be fine tuned<br>\n<br>\nAlso when the puck is initialized it gets a random direction<br>\n<br>\nAlso I adjusted it so that when the puck collides with the paddle, screen is locked and the puck is placed 1 pixel above the paddle so that it can't get stuck and jitter inside of the paddle.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7133#p7133\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 05, 2024 4:01 pm</span></cite>\nIs the Server engine part of the OXT mix? Might be nice to demonstrate relay servers with a turn-based game.\n</div></blockquote>\nWas <em class=\"text-italics\">just </em>thinking of network stuff a minute before returning to the forums and reading that.<br>\nRemember the old revChat?  i got so little done because of it, but learned a bunch from being there.",
+   "id": 7134,
+   "notices": [],
+   "subject": "Re: Game ideas 1",
+   "time": "2024-03-05T17:18:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like it, and I've used some of your suggested code. I have tweaked it a little though:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- puck \"hit by player\"\nif the bottom of graphic \"puck\" &gt; the bottom of graphic \"paddle\" then set the bottom of graphic \"PUCK\" to the top of graphic \"Paddle\"-1 -- stops it getting stuck\n\n-- instead of using \"randomVector() into puckDirX\" -- random left / right bounce direction\n-- I'm using this instead:\n\n-- bat the puck to the left\nif the left of graphic \"puck\" +20 &lt; item 1 of the loc of graphic \"paddle\" then put -1 into puckDirX\n\n-- bat the puck to the right\nif the right of graphic \"puck\" -20 &gt; item 1 of the loc of graphic \"paddle\" then put 1 into puckDirX\n</code></pre></div>\n\nThis is so that if you hit the puck with the left or right edge of the paddle, it'll bounce in the direction you'd expect<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2854\" class=\"postimage\" alt=\"puck-demo.gif\"></dt>\n\t\t\t\t\t\t<dd>puck-demo.gif (384.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2853\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v4.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(12.17 KiB) Downloaded 252 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 7135,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-05T22:41:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Hell ya, that's working out great!<br>\n<br>\nYou can set the markerDrawn of those lines to false now that we know collision detection is working well.",
+   "id": 7136,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-05T22:57:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Can't help myself, <em class=\"text-italics\">Must make changes!</em><br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2856\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v5_NeonArcade.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(14.01 KiB) Downloaded 257 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2855\" class=\"postimage\" alt=\"ShufflePuckNeonArcade.gif\"></dt>\n\t\t\t\t\t\t<dd>ShufflePuckNeonArcade.gif (262.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nouterGlow[\"size\"] &amp; outerGlow[\"spread\"] &amp; innerGlow[\"size\"] &amp; innerGlow[\"spread\"]<br>\nApplied to almost everything , with subtle changes made when the puck collides<br>\nEvery Game.Loop <strong class=\"text-strong\">UI.ResetGlowSpread</strong> is sent<br>\na new global...GlowCounter increments by 1 and says \"Nope, gonna glow\" until it hits 20<br>\nEr...now that I think about it, it's always counting to 20 so the de-glow is not actually evenly timed, derp.<br>\nWell it looks good for the moment.<br>\n<br>\nI shrunk the player paddle height a little.<br>\n<br>\nOh also added object \"PuckReflection\" it's offset a tiny bit from the puck and blended in.<br>\nI tried the same on the player but did not like the effect there.<br>\n<br>\nOh here's some scripts you might care to use.<br>\nadd a global <em class=\"text-italics\"><strong class=\"text-strong\">bShowMouseCursor </strong></em><br>\nadd this and include in init.App<br>\n<br>\nit makes a tiny 1 pixel image to use as a cursor ID ,ie, invisible cursor\n<blockquote class=\"uncited\"><div>on <strong class=\"text-strong\">init.InvisibleMouseCursor</strong><br>\n   put 0,0,1,1 into TinyRectangle<br>\n   set the rect of the templateImage to TinyRectangle<br>\n   set the showBorder of the templateImage to false<br>\n   set the name of the templateImage to \"InvisibleCursor\"<br>\n   if there is an image \"InvisibleCursor\" then delete image \"InvisibleCursor\"<br>\n   create image<br>\n   export snapshot from rect (rect of image \"InvisibleCursor\") to image \"InvisibleCursor\" as PNG<br>\nend <strong class=\"text-strong\">init.InvisibleMouseCursor</strong></div></blockquote>\n\nThen Toggle.MouseCursor when game starts and toggle it back when it resets<br>\n\n<blockquote class=\"uncited\"><div>on <strong class=\"text-strong\">Toggle.MouseCursor </strong>tBool<br>\n   put not bShowMouseCursor into bShowMouseCursor<br>\n   if tBool is not empty then put tBool into bShowMouseCursor<br>\n   if bShowMouseCursor is true then<br>\n      reset cursors<br>\n      set the defaultcursor to arrow<br>\n      set the cursor to arrow<br>\n   else<br>\n      set the defaultcursor to the ID of image \"InvisibleCursor\"<br>\n   end if<br>\nend <strong class=\"text-strong\">Toggle.MouseCursor</strong></div></blockquote>\n\nOh it probably makes sense to have these too<br>\n\n<blockquote class=\"uncited\"><div>--- if something is turned on/off or true/false use a Toggle. prefix to identify it<br>\non <strong class=\"text-strong\">Toggle.Playing</strong> tBool<br>\n   if tBool is not empty then <br>\n      put tBool into bPlaying<br>\n   else<br>\n      put not bPlaying into bPlaying<br>\n   end if<br>\n   Toggle.MouseCursor (not bPlaying)<br>\nend <strong class=\"text-strong\">Toggle.Playing</strong><br>\n<br>\n--- if we left the window then pause, maybe something awful is happening with script<br>\n--- if we return to window, play the game<br>\non <strong class=\"text-strong\">mouseEnter</strong><br>\n   if bPlaying is false then <br>\n      choose browse tool<br>\n      Toggle.Playing<br>\n      Game.Continue<br>\n   end if<br>\nend <strong class=\"text-strong\">mouseEnter</strong></div></blockquote>",
+   "id": 7138,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-06T00:17:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like your version too.<br>\nI've decided to leave mine at this point, as it illustrates the concepts to anyone and goes as far as I need to go with it.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2860\" class=\"postimage\" alt=\"screenshot-v5.png\"></dt>\n\t\t\t\t\t\t<dd>screenshot-v5.png (419.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFeel free to carry on with your version as I like the Tron-esque appearance.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2861\" rel=\"nofollow ugc noopener\">3DShufflepuckaroo_v5-tp.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(443.07 KiB) Downloaded 281 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 7141,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-06T09:42:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Great!. Looks so professional. And right,  it's good to hit a stopping point for someone to come along and learn from it. Start adding menu screens and options and it's a lot more code to break by accident.",
+   "id": 7145,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-06T12:00:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Wow awesome, I loved me some Shufflepuck back in the day.<br>\nJust needs some funny looking Aliens characters to play against.",
+   "id": 7178,
+   "notices": [],
+   "subject": "Re: SHUFFLE PUCK \"3D\"",
+   "time": "2024-03-06T23:17:47+00:00"
+  }
+ ],
+ "title": "SHUFFLE PUCK \"3D\""
+}

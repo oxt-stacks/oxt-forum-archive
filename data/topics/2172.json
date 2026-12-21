@@ -1,0 +1,37 @@
+{
+ "forum": 28,
+ "id": 2172,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11350\" rel=\"nofollow ugc noopener\">mouseUpBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(87.25 KiB) Downloaded 8 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nI thought this one had been squashed but it seems to have been overlooked.<br>\n<br>\nI have an image control in a group. I want the group to handle the mouseUp events.<br>\n<br>\nA mouse click in the image is correctly passed to the group, but I ALSO get a mouseUp in the card script<br>\n<br>\nIt seems the engine is sending the mouseUp to both objects .. see output below<br>\n<br>\nThe bug does not happen for button controls. A click in a button results in the mouseUp being received by just the group, not by the card. I have not tested other controls for this bug (or other messages).<br>\n<br>\nAttached stack demonstrates this: click in the image or the button and observe the message box<br>\n\n<blockquote class=\"uncited\"><div>\ngroup got mouseUp for target image \"Image 1\"<br>\ncard got mouseUp for target card \"card-1\"\n</div></blockquote>",
+   "id": 24429,
+   "notices": [],
+   "subject": "mouseUp bug",
+   "time": "2026-09-15T01:28:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "actually it has nothing to do with groups or message paths. As I now recall from my original post.<br>\n<br>\nIf the image has a mouseUp handler, both it and the card get a mouseUp when you click the image.<br>\n<br>\nAnd it happens for fields. And graphic controls. Just not for buttons",
+   "id": 24431,
+   "notices": [],
+   "subject": "Re: mouseUp bug",
+   "time": "2026-09-15T02:30:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, and it was a nasty bug. -- although an easy fix.<br>\nI'd already done this for buttons, but hadn't applied the same thing for all control types.<br>\n<br>\nPerhaps I was just tired and it slipped my mind.<br>\n<br>\nI've previously referred to this as \"bubbling\", as I think that's a good analogy to describe it for anyone who might be reading. In as much as bubbles rise to the top generally, so if you think of the mouseDown/MouseUp event as starting at the bottom of the chain (the control like a button that's clicked), if not handled by the button's script, it should \"bubble up\" through the message chain to the surface (the stack)... hence the bubbling analogy.<br>\n<br>\nThe mousedown event and the mouseup event were correctly handled.<br>\nIf they contained the \"mousedown\" or \"mouseup\" handlers in their script, then the message stops there -- doesn't walk the message path and continue bubbling up to the stack.<br>\nThis is because I correctly added a method:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>e.stopPropagation()</code></pre></div>\n\nThis was also in place for a field's mousedown event handler too.<br>\nI'd forgotten to add it to the mouseup event handler (yeah, I was tired and forgot).<br>\n<br>\nI'd also forgotten to add this to graphics, images, and other control types like scrollbars and canvases (a later addition).<br>\n<br>\nI've now added it, so this will be in the next version.",
+   "id": 24433,
+   "notices": [],
+   "subject": "Re: mouseUp bug",
+   "time": "2026-09-15T10:46:03+00:00"
+  }
+ ],
+ "title": "mouseUp bug"
+}

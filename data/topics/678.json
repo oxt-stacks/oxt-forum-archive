@@ -1,0 +1,209 @@
+{
+ "forum": 8,
+ "id": 678,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So...I finally started to really try to make a Linux 'Native' Widget.<br>\n'Native' in single-quotes because there is no 'Native' in Linuxes is there?<br>\nI think that all of the GNOME projects like GTK are probably what people think of when they think Linux 'Native', right?<br>\n<br>\nThere are no real Linux 'Native' Widget examples to go on, but there are some (outdated and not fully functional example) bits of information in the Extension Builder guides.<br>\nI quickly had <em class=\"text-italics\">some</em> success:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>widget org.openxtalk.gtkbutton\n\n\tuse com.livecode.canvas\n\tuse com.livecode.widget\n\tuse com.livecode.engine\n\tuse com.livecode.foreign\n   use com.livecode.arithmetic\n   use com.livecode.array\n   use com.livecode.assert\n   use com.livecode.binary\n   use com.livecode.bitwise\n   use com.livecode.byte\n   use com.livecode.char\n   use com.livecode.codeunit\n   use com.livecode.date\n   use com.livecode.file\n   use com.livecode.java\n   use com.livecode.list\n   use com.livecode.logic\n   use com.livecode.math\n   use com.livecode.mathfoundation\n\n\tmetadata title is \"GTK Button\"\n\tmetadata author is \"Paul McClernan\"\n\tmetadata version is \"1.0.0\"\n\tmetadata platforms is \"desktop,mobile\"\n\n--- If the module makes use of external code that is only\n--  available on specific Operating Systems or Platforms, use the \"os\"\n--  and/or \"platforms\" metadata keys.\n-- code/x86-linux/library.so\n-- code/x86_64-linux/library.so\n\n--- The key piece of syntax for creating widgets that hook into native view objects is `my native layer`:\n--- set my native layer to mNativeView\nprivate variable mNativeLayer as optional Pointer\n// Store references to both the plug and button\nprivate variable mPlug as optional Pointer\nprivate variable mNativeView as optional Pointer\nprivate variable mGTKBtn as optional Pointer\n\n--- When using a native layer, a widget's `OnPaint` handler is not called. However it is recommended to provide some sort of\n--- placeholder `OnPaint` method to represent the widget when the native layer is not supported on the current platform.\n--- It is not yet possible to write a fully functional native widget on Linux, as there are some issues with event handling and focus. This will be addressed in future releases.\n--- Native views on Linux are `GtkPlug`s. A `GtkSocket` is used internally to render the view from the process in which it is running. In most instances you will want to embed a `GtkWidget` in a `GtkPlug`.\n-- The following snippet shows how to bind to `gtk_button_new_with_label`, and use it to set the native layer to a suitable gtk plug id:\n--  Bind to various useful functions in libgtk.\n--- We need to create a GTK plug, and GTK button, add the button to the plug and then show them.\nforeign handler GTK_PlugNew(in pType as CUInt) returns Pointer binds to \"c:libgtk-x11-2.0.so&gt;gtk_plug_new\"\nforeign handler GTK_ButtonNewWithLabel(in pLabel as ZStringNative) returns Pointer binds to\t\"c:libgtk-x11-2.0.so&gt;gtk_button_new_with_label\"\nforeign handler GTK_ContainerAdd(in pContainer as Pointer, in pWidget as Pointer) returns nothing binds to \"c:libgtk-x11-2.0.so&gt;gtk_container_add\"\nforeign handler GTK_WidgetShow(in pWidget as Pointer) returns nothing binds to \"c:libgtk-x11-2.0.so&gt;gtk_widget_show\"\n\t// The actual native layer will be set to the plug id\nforeign handler GTK_PlugGetId(in pPlug as Pointer) returns Pointer binds to \"c:libgtk-x11-2.0.so&gt;gtk_plug_get_id\"\n--- Event callbacks are pretty simple on Linux, as you can pass a (foreign) handler into `g_signal_connect_data` directly:\n\t// Define the callback foreign handler type\npublic foreign handler type ClickCallback(in pWidget as Pointer, in pContext as optional Pointer) returns nothing\n\t// Bind to g_signal_connect_data to connect a foreign handler to a gtk signal\nforeign handler GTK_SignalConnect(in pObj as Pointer, in pEvent as ZStringNative, in pHandler as ClickCallback, in pData as optional Pointer, in pNotify as optional Pointer, in pFlags as CUInt) returns CULong binds to \"c:libgtk-x11-2.0.so&gt;g_signal_connect_data\"\n--- Properties of Linux native views can be set using the GTK Widget API.\n--- For example, to hook up the enabled property of a Linux button (called \"_sensitive_\" in the GTK API):\nforeign handler GTK_WidgetSetSensitive(in pWidget as Pointer, in pValue as CBool) returns nothing binds to \"c:libgtk-x11-2.0.so&gt;gtk_widget_set_sensitive\"\n\npublic handler OnOpen()\n\tunsafe\n\tput CreateNativeView() into mNativeLayer\n\tset my native layer to mNativeLayer\n\tend unsafe\nend handler\n\nprivate handler OnCreate()\n\tunsafe\n\tput CreateNativeView() into mNativeLayer\n\tset my native layer to mNativeLayer\n\tend unsafe\nend handler\n\nprivate handler OnClose()\n\tunsafe\n\tset my native layer to nothing\n\tput nothing into mNativeLayer\n\tend unsafe\nend handler\n\nprivate handler CreateNativeView() returns Pointer\n\tunsafe\n\t\t// Create a new default plug\n\t\tput GTK_PlugNew(0) into mPlug\n\t\tlog [\"Plug\",mPlug]\n\t\t// Create a button with empty label\n\t\tput GTK_ButtonNewWithLabel(\"TEST BUTTON\") into mGTKBtn\n\t\tlog [\"Button\",mGTKBtn]\n\t\tGTK_WidgetSetSensitive(mGTKBtn, true)\n\t\tGTK_SignalConnect(mGTKBtn, \"clicked\", OnButtonClick, nothing, nothing, 0)\n\n\t\t// Add the button to the plug\n\t\tGTK_ContainerAdd(mPlug, mGTKBtn)\n\n\t\t// Ensure both button and plug are visible\n\t\tGTK_WidgetShow(mGTKBtn)\n\t\tGTK_WidgetShow(mPlug)\n\n\t\t// Return the plug window id\n\t\treturn GTK_PlugGetId(mPlug)\n\tend unsafe\nend handler\n\nprivate handler SetNativeLayer()\n\tunsafe\n\t\tset my native layer to CreateNativeView()\n\tend unsafe\nend handler\n\nprivate handler OnButtonClick(in pWidget as Pointer, in pContext as optional Pointer) returns nothing\n\t\tunsafe\n\t\t// The widget object in LiveCode will receive the posted message\n\t\tpost \"mouseUp\"\nend handler\n\n// Actual handler that will be called when the button is clicked\nprivate handler SignalConnect(in pButtonView as Pointer) returns nothing\n\tunsafe\n\t// Connect the foreign handler to the clicked signal. All other\n\t// parameters are empty/default\n\tGTK_SignalConnect(pButtonView, \"clicked\", OnButtonClick, nothing, nothing, 0)\n\tend unsafe\nend handler\n\nprivate handler SetEnabled(in pButtonView as Pointer)\n\tunsafe\n\t\tGTK_WidgetSetSensitive(pButtonView, my enabled)\n\tend unsafe\nend handler\n\nend widget\n\n</code></pre></div>\n\nThe Extension Widget above creates a clickable GTK Button,<br>\nHOWEVER, it only triggers the 'mouseUp' message a single time, then the button seems like it is disabled. I'm thinking this is an object life-cycle issue, but it could be that it button needs to be re-armed by setting that property again?<br>\nGTK is a C API, which <em class=\"text-italics\"> should </em> kind of make things easy to work out.<br>\nAnyway, this is one small small step towards building something like a GStreamer widget.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2281\" class=\"postimage\" alt=\"Screenshot_20240117_123008.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20240117_123008.png (139.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 5855,
+   "notices": [],
+   "subject": "Linux 'Native' Library",
+   "time": "2024-01-17T17:29:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is a brilliant proof-of-concept widget. Thank you for your efforts on this Paul.",
+   "id": 5865,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-17T18:11:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=5865#p5865\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jan 17, 2024 6:11 pm</span></cite>\nThat is a brilliant proof-of-concept widget. Thank you for your efforts on this Paul.\n</div></blockquote>\n\nBasically all I did was combine some snippets from the Guide and fix a few lines so that it works.<br>\nFrom the binding string you can see it's using GTK v2 (which I obviously have installed). <br>\nGTK is currently on v4, so right off the bat that needs to be updated.<br>\nGTK has an interesting feature where you can pass widget attributes and create a collection view with combined controls simply by passing it some XML (and it can do some CSS stuff too).<br>\n<br>\nA 'Plug' seems to be the GTK equivalent of an 'NSView' in macOS Cocoa/ObjC. It's kind of strange that GTK calls its view port object a 'plug'. If you create a widget with a 'native layer' without actually rendering anything into that layer, on Linux it literally punches a rectangle hole through the window the widget is on. I wonder if that's why GTK called it a 'plug' since it actually 'plug's-up the whole that was created to used as the 'view-port'?a",
+   "id": 5868,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-17T20:46:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I forget exactly which, but you can punch holes in the card through to your desktop with one of the ink modes too",
+   "id": 5873,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-17T23:13:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=5873#p5873\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jan 17, 2024 11:13 pm</span></cite>\nI forget exactly which, but you can punch holes in the card through to your desktop with one of the ink modes too\n</div></blockquote>\nYes, and you can do that with a alpha channel mask applied to a stack window too.<br>\n<br>\nI wasn't looking for that effect, just thought it was curious that the Linux 'native layer' did that when there wasn't any thing being rendered into that 'hole'. So this seems to be the way GTK2-3 can display a window/view from another process inside your app. I suspect this is actually part of the problems with both the 'native' Player and the Browser Widget on Linux. I've been reading various things about how that mechanism is problematic with Wayland (works ok with X11) and worse, that mechanism has been removed entirely from GTK4. <br>\nRead the comments here: <a href=\"https://www.reddit.com/r/gnome/comments/10vi4oo/gtk4_embedding_external_window/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.reddit.com/r/gnome/comments ... al_window/</a>",
+   "id": 5877,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-18T02:16:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I installed wxWidgets 3 (on macOS) to give that a try (it is LGPL /dual licensed), but it is 17mb for the main libraries and macOS cocoa support libraries only (and that's just for intel CPUs, not 'universal'), a complete cross-platform packaging of that would need to include the support libraries for Windows, Linux (GTK), etc. too.<br>\nI think it might be better to have our own libraries to tap into these platform UI kits directly, and then tie them together for our own unified UI library, which would be similar to what wxWidgets provides. Of course that's all a sh*t-TON of work, but the end result would be a package that didn't need to include like probably 50mb of supporting libraries... and people already think OXT DPE is 'heavy' so...",
+   "id": 6061,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:16:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>'Native' in single-quotes because there is no 'Native' in Linuxes is there?</div></blockquote>\n\nNo, BUT, there might be GNOME-native, XFCE-native, LXQt-native, and so on.",
+   "id": 6062,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:19:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>people already think OXT DPE is 'heavy' so...</div></blockquote>\n\nI can see nothing wrong with there being 2 variants:<br>\n<br>\nOXT light (erm: I think we already have something in that direction).<br>\n<br>\nOXT heavy (isn't that what your's is already?).<br>\n<br>\nPeople who don't need all the bells and whistles that you, Paul, have laboured so long to include, can opt for 'light', while those want the 'whole thing' can opt for 'heavy'.",
+   "id": 6063,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:22:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6062#p6062\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 27, 2024 5:19 pm</span></cite>\n<blockquote class=\"uncited\"><div>'Native' in single-quotes because there is no 'Native' in Linuxes is there?</div></blockquote>\n\nNo, BUT, there might be GNOME-native, XFCE-native, LXQt-native, and so on.\n</div></blockquote>\nWell all of those comply to some extent with the FreeDesktop.org specifications, but it's not like there's any compliance requirement or governing body really.",
+   "id": 6064,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:25:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>any compliance requirement</div></blockquote>\n\nNo there isn't: and your spending an awful lot of time to keep Fred happy because he happens to have FrankensteinOS Linux is a terrible waste of your time.<br>\n<br>\nPersonally I would look at which distros are the most popular and target those.<br>\n<br>\nOff the top of my head I'd go for Ubuntu, Mint, Debian, and anything sporting XFCE: but that's just me and my subjective judgement.<br>\n<br>\nA quick \"run round\" all the friends and acquaintances you have who run some sort of Linux should give you a fairly representative picture.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAfter all, if you \"pop over\" to the LiveCode site you should be able to find something about their system requirements.<br>\n<br>\n(I couldn't just now.)<br>\n<br>\nHere is an extract from the LC 963 PDF:<br>\n<br>\n\"All Operating Systems<br>\nTo use LiveCode you will need:<br>\n1024x768 or larger monitor<br>\nTrue color display (16-bit or 32-bit depth) At least 256Mb of memory<br>\nAt least 150Mb of disk space<br>\n<br>\nRequirements for Windows Systems<br>\nLiveCode supports the following versions of Windows: Windows 2000 SP4<br>\nWindows XP SP2 and above<br>\nWindows Server 2003<br>\nWindows Vista SP1 and above (both 32-bit and 64-bit) Windows 7 (both 32-bit and 64-bit)<br>\nWindows Server 2008<br>\n<br>\nRequirements for Linux Systems<br>\nThe minimal requirements for LiveCode to run on Linux are:<br>\n32-bit installation, or a 64-bit linux distribution that has a 32-bit compatibility layer 2.4.x or later kernel<br>\nglibc 2.3.2 or later X11R5 capable Xserver running locally on a 24-bit display* compositing window manager (optional - required for alpha-blended window shapes) gtk/gdk/glib (optional - required for native theme support)<br>\npango/xft (optional - required for pdf printing, anti-aliased text and unicode font support) lcms (optional - required for color profile support in JPEGs and PNGs)<br>\ngksu (optional - required for elevate process support)<br>\nmplayer (optional - required for video playback)<br>\nesd (optional - required for audio playback)<br>\nAlthough impossible to test every existing Linux distribution, we are aiming to ensure that LiveCode runs on as wide a variety of systems as possible. To achieve this, the engine has been implemented to have minimal direct dependencies on system software, and will gracefully degrade in feature set if it cannot find the libraries it needs. Generally any recent linux distribution including Gnome/GTK support will have the required libraries for full feature support – for example, Ubuntu 7 supports all these features (although alpha blended window shape support requires you to be running with 'Advance Desktop Effects' turned on).<br>\n<br>\nRequirements for Mac OS X Systems<br>\nLiveCode supports the following versions of Mac OS X:<br>\n10.6.x (Snow Leopard) 10.7.x (Lion)<br>\n10.8.x (Mountain Lion) 10.9.x (Mavericks) 10.10.x (Yosemite) 10.11.x (El Capitan)\"<br>\n<br>\nAlthough mention of Ubuntu 7 suggests  quite a bad case of 'lazy toads'.<br>\n<br>\n<a href=\"https://ubuntu.com/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://ubuntu.com/</a>",
+   "id": 6065,
+   "notices": [
+    "Last edited by richmond62 on Sat Jan 27, 2024 5:49 pm, edited 2 times in total."
+   ],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:36:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6063#p6063\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 27, 2024 5:22 pm</span></cite>\nOXT heavy (isn't that what your's is already?).\n</div></blockquote>\n\nIn my opinion, No, not really, it's similar in file size to what LC Community was, the size which I put some (small) effort into trying to maintain.<br>\nThe libraries I've added are all small with biggest exception of libFluidSynth's (which I've reduced the package size by only including a tiny fallback soundbank) followed by a library that is less than 10mb but comes with thousands of useful Symbolic SVG Icons. If they aren't being used they shouldn't increase memory requirements for the IDE so it's not heavy in that respect either.<br>\nThose additions were offset slightly by removing some things like extra IDE Themes (for like Windows9x), but there is probably more that could be trimmed out. I'm reluctant to remove stuff like 'MetaCard Compatibility images because I may want to open an old .mc or .rev file that uses them.",
+   "id": 6066,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:40:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>it's similar in file size to what LC Community was</div></blockquote>\n\nOK: although, arguably there was a bit of bloat round those parts.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2408\" class=\"postimage\" alt=\"Screenshot 2024-01-27 at 19.46.29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-01-27 at 19.46.29.png (205.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIt would be quite interesting to know exactly WHAT the very great difference in size between LC 905 and LC 950 involved.",
+   "id": 6067,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:47:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The other option would be to NOT include the dependent libraries, so they would need to already be installed in the OS in order to use them. Extensions can bundle library dependencies inside its package and dynamically load them from there, so that they don't need to be pre-installed on the operating system.",
+   "id": 6068,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:50:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "30mb, 50mb, or even 100mb is not a significant difference to me, these days.",
+   "id": 6069,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:51:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>30mb, 50mb, or even 100mb is not a significant difference to me, these days.</div></blockquote>\n\nProbably not to many people either.<br>\n<br>\nI was just remembering my Mac LC 475 with a 40 MB hard drive.<br>\n<br>\nMind you, I still want to know exactly WHAT the very great difference in size between LC 905 and LC 950 involved.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 6070,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T17:57:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6070#p6070\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 27, 2024 5:57 pm</span></cite>\n<blockquote class=\"uncited\"><div>30mb, 50mb, or even 100mb is not a significant difference to me, these days.</div></blockquote>\n\nProbably not to many people either.<br>\n<br>\nI was just remembering my Mac LC 475 with a 40 MB hard drive.\n</div></blockquote>\n\nI still have a few 40 &amp; 80mb SCSI drives around for vintage fun, but I was thinking of upgrading to solid-state with the SCSI-SDCard adapters that are available now. Just for kicks I'd like to see my Mac512KE max out that 5MB/sec async throughput of SCSI 1, lol.",
+   "id": 6071,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T18:02:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "In the long-run if we replaced all the pixel icons with SVG Paths, the whole would be a much smaller file size.<br>\nA well crafted vector graphic can be quite small, render well at any size, be darkMode ready, AND render much faster than pixel images. Don't believe me, just look for yourself at the reasons why SWF / Flash was so successful.",
+   "id": 6072,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T18:07:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am perfectly prepared to believe you.<br>\n<br>\nBut I wonder why SWF/Flash went the way of all flesh if it was so successful.<br>\n<br>\nAnd: would the tedious process of converting everything to SVG be justified by the shrinkage when, as you pointed out: the size is probably not that big a problem to most users?",
+   "id": 6073,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T18:12:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6073#p6073\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 27, 2024 6:12 pm</span></cite>\nI am perfectly prepared to believe you.<br>\n<br>\nBut I wonder why SWF/Flash went the way of all flesh if it was so successful.<br>\n<br>\nAnd: would the tedious process of converting everything to SVG be justified by the shrinkage when, as you pointed out: the size is probably not that big a problem to most users?\n</div></blockquote>\nYeah the size isn't really an issue, although monitor pixel density has been increasing. I've used screen that were 144ppi and 288ppi vs the 1990s when they were all 72ppi. SVG is scalable. I mostly want to do it for a sub-set of icons, like the tools palette, because 'Symbolic' icons can auto-toggle between light/dark. I kind of like the revMenuBar Toolbar icons being in color though.<br>\n<br>\nRendering speed isn't why Flash 'died', it was the security issues that kept coming up, the demise of Browser Plug-ins, and probably to some degree a general desire to not use Adobe-owned proprietary format. SVG came from Adobe but it is an open-standard (like PDF, and Compuserve GIF are now too), and with HTML5+modern JS that pretty much can fill the role that Flash did. <br>\n<br>\nNot sure if Google still has their own Flash support built-in to Chrome (since they switch engine to Blink from their own Chromium). There are open-source Flash Engines, people can still use Flash to develop for Desktop apps. There's also Adobe Flex and Adobe Animate so the underlying technology sort of never really died.",
+   "id": 6074,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T18:58:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6067#p6067\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 27, 2024 5:47 pm</span></cite>\nIt would be quite interesting to know exactly WHAT the very great difference in size between LC 905 and LC 950 involved.\n</div></blockquote>\n\nA bunch of different copies of Chromium Engine for Browser widget support on various supported platforms (Linux, Android, Windows) and CPU (Intel 32 &amp; 64 bit, and ARM/Android) architectures. They are the largest components included with the IDE, by far!<br>\n<br>\nIn 9.6.3 only macOS/iOS uses the OS's included Browser Engine, which is Webkit (Safari), so it doesn't need the Mac Chromium Libs included for Mac/iOS (as they previously were for macOS in v6 &amp; 7). LC stated they switched to WebKit across the board in new versions. I'm not sure if different Webkit lib builds are bundled with their IDE for Win/Linux, but I would guess they need to be.",
+   "id": 6075,
+   "notices": [],
+   "subject": "Re: Linux 'Native' Widgets",
+   "time": "2024-01-27T19:14:13+00:00"
+  }
+ ],
+ "title": "Linux 'Native' Library"
+}

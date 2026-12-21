@@ -1,0 +1,127 @@
+{
+ "forum": 2,
+ "id": 1375,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6418\" rel=\"nofollow ugc noopener\">SelfModification.livecode.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.8 KiB) Downloaded 326 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6417\" rel=\"nofollow ugc noopener\">SelfModificationIntel.zip</a></dt>\n\t\t\t\t\t\t<dd>(6.99 MiB) Downloaded 336 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6416\" rel=\"nofollow ugc noopener\">SelfModificationRISC.zip</a></dt>\n\t\t\t\t\t\t<dd>(6.5 MiB) Downloaded 320 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I had a late night thought which went along these lines.  Would it be possible to build a livecode application for MacOS that parses a text file that specifies the controls and the scripts of the application.  So the fist step was to see if the handler in a button can set the script of a second button.  I built a simple stack with two buttons.  It seemed to work so I extended it to the following button script.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp pMouseButton\n   answer \"My name is \" &amp; the name of me\n   create button \"Btn01\" in card id 1002\n   set the loc of btn \"Btn01\" to 200,80\n   create button \"Btn02\" in card 1 of this stack\n   set the loc of btn \"Btn02\" to 200,115\n   \n   \n   put \"on mouseUP \" &amp; cr into tscript\n   put tscript &amp; \"put \" &amp; quote &amp; \"Hello World from \" &amp; quote &amp; \" &amp; the name of me\" &amp; \" into tmsg\" &amp; cr  into tscript\n   put tscript &amp; \"answer \" &amp; tmsg &amp; cr into tscript\n   put tscript &amp; \"end mouseUp\" &amp; cr into tscript\n   \n   set the script of button \"Btn01\"  to tscript\n   set the script of button \"Btn02\"  to tscript\n   \n   set the disabled of me to true\nend mouseUp</code></pre></div>\n\nThe IDE complains about external modification but otherwise the code runs.  What surprises me is that it works when saved as a standalone application.  In my example I have been lazy and don't load the text from a file but I can see no reason why an open stack handler could not load and parse a UI description file, building the application on the fly.  <br>\n<br>\nI'm not sure why Livecode allows this.  The second surprise is that MacOS does not throw a fit when a running application is modified in this way.<br>\n<br>\nNow the down side is that getting all the quotes in the right places is extremely error prone but it seems that a simple script runner interface could be built this way.  It would mean that the built app could in effect be modified at anytime in the future just by editing the UI description file.<br>\n<br>\nIs anyone else surprised ?<br>\n<br>\nS",
+   "id": 13867,
+   "notices": [],
+   "subject": "Why does this work? - Self modifying code.",
+   "time": "2025-02-28T17:20:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13867#p13867\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 5:20 pm</span></cite>\nIs anyone else surprised ?\n</div></blockquote>\n\nNot really. When you are modifying the script of objects and creating things on the fly through other scripting, you aren't actually modifying the app in any way. You are just changing the stack loaded by the standalone in RAM. As soon as you close it, your changes are lost and are temporary.<br>\n<br>\nThis is essentially how a livecodescript file (the revmenubar) puts the stack together. All changes being temporary and modified in memory.<br>\n<br>\nOf course, you'd still need working exec code in the standalone, but there's nothing stopping you loading other scripts like this. You can't modify the script of a button while it's executing, but you could do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   -- this is my script in a button called \"one\"\n   send tChangeScript to button \"two\" in 1 second\nend mouseup</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- this is my script in a button called \"two\"\non mouseup\n   answer \"script from button two\"\nend mouseup\non tChangeScript\n   set the script of button \"one\" to the script of me\nend tChangeScript</code></pre></div>\n\nOr another way of putting it, let's say you are creating a stack but haven't yet saved at all. All those changes are purely in ram at that point. <br>\nNothing is saved to file, and that's essentially the state of things when you are making changes within a standalone with scripting. <br>\n<br>\nThe standalones would of course allow this kind of modification of objects in ram - they'd have to, otherwise you'd not be able to change the appearance or position of an object such as a button through scripting.<br>\nWhat I mean is, you could have this in a button in a standalone:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   set the left of me to the left of me -10\nend mouseup</code></pre></div>\n\nThis moves the button 10px to the left, but only in RAM. All these changes are temporary and lost the moment you close it.<br>\n<br>\nThe save feature is just turned off in standalones because there's no stack file to actually save to: at that point, the stack code is intermixed with the application binary executable by the engine when the standalone is built, so there'd be no way of saving it anyway.",
+   "id": 13868,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-02-28T18:09:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13867#p13867\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 5:20 pm</span></cite>\nIs anyone else surprised ?\n</div></blockquote>\nThe IDE builds itself at runtime from scripts.  It's been doing that since the introduction of script-only stacks, useful for Github-dependent teams. <br>\n<br>\nAnd as Tom pointed out, the ability to have scripts affect object properties is as old as HyperCard; a script is just another object property.  The only difference in the modern era is that OSes no longer allow executables to save changes to themselves, but you can do anything you want in memory.<br>\n<br>\nThis is useful in all the ways the IDE exemplifies, but also implies a risk:  if your scripts can modify your other objects, so can scripts from others.  Be mindful of what you're running in your session. In a community as small as ours we almost never see malware, but the freedom xTalks offer, like all freedoms, also carries a burden of responsibility to manage the environment.<br>\n<br>\nThis raises a question for future consideration: the proprietary edition of this engine includes script encryption, which not only prevents scripts from being copied but also prevents them from being dynamically modified.  The former isn't useful in open source, but the latter may be useful for runtime security.  How might we provide similar optional protection from external script modification in OXT?",
+   "id": 13869,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-02-28T19:11:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13869#p13869\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 7:11 pm</span></cite>\nThis raises a question for future consideration: the proprietary edition of this engine includes script encryption, which not only prevents scripts from being copied but also prevents them from being dynamically modified.  The former isn't useful in open source, but the latter may be useful for runtime security.  How might we provide similar optional protection from external script modification in OXT?\n</div></blockquote>\n\nA larger question is how do you prevent this throughout the entire OS?<br>\nHave a look at <a href=\"https://www.x-ways.net/winhex/\" class=\"postlink\" rel=\"nofollow ugc noopener\">WinHex</a> for example. With that, you can actively tweak whatever is currently loaded into RAM and provided you know the expected insertion string, you can make any program do whatever you want on the entire OS. This is the way most <a href=\"https://github.com/Squalr/Squalr\" class=\"postlink\" rel=\"nofollow ugc noopener\">Windows game cheat engines</a> work. There's even one written in Java for Windows <a href=\"https://code.google.com/archive/p/jmemoryeditorw/downloads\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nSo to tweak an open stack in RAM within LCC/OXT, you'd just need to know the memory offset, the string and what you want to change it to.<br>\n<br>\nOn Linux, you can do a similar thing with ptrace (although you'd need to be root to do that).<br>\n<br>\nOn MacOS, it's increasingly hard - although there are <a href=\"https://github.com/OPSphystech420/CGuardProbe\" class=\"postlink\" rel=\"nofollow ugc noopener\">a few ways</a> to do that.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6419\" class=\"postimage\" alt=\"ram-write.png\"></dt>\n\t\t\t\t\t\t<dd>ram-write.png (61.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 13870,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-02-28T19:28:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13870#p13870\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 7:28 pm</span></cite>\nHave a look at <a href=\"https://www.x-ways.net/winhex/\" class=\"postlink\" rel=\"nofollow ugc noopener\">WinHex</a> for example. With that, you can actively tweak whatever is currently loaded into RAM</div></blockquote>\n\nSo this connected to that, and an hour or so later I'm gobsmacked:  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">   unencrypted source from a distant and long forgotten part of my life, pulled straight from the executable running in RAM!!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_surprised.gif\" width=\"15\" height=\"17\" alt=\":o\" title=\"Surprised\"> <br>\n<br>\nI was convinced I'd never see those LiveCode scripts again! Whether it's a perfect conversion process or not, a WinHex personal license is a small price for the opportunity to explore a \"now free for everyone\" release on the product responsible for supporting a small percentage of my 20's. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\"><br>\n<br>\ntperry2x, thank you  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  Seriously, I owe you a meal, drinks, and some friendly conversation sometime in the future! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 13948,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-04T22:31:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If the application directory has the correct privileges set once installed then the system probably should not allow writes to that directory unless the user has the correct privileges ( root/ admin ), of course you could have your script copy and then modify anything you want in a writeable directory (probably user ~/Documents/ or 'temporary' specialFolder path).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13869#p13869\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 7:11 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13867#p13867\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 28, 2025 5:20 pm</span></cite>\nIs anyone else surprised ?\n</div></blockquote>\nThe IDE builds itself at runtime from scripts.  It's been doing that since the introduction of script-only stacks, useful for Github-dependent teams. \n</div></blockquote>\n\nJust for accuracy <em class=\"text-italics\">SOME</em> of the IDE builds itself ... specifically: MenuBar and Tools, most of the rest of the IDE pieces are binary UI stack and/or a stack-template with script-only behavior scripts attached. <br>\n<br>\nThere is a script called scriptify in one of the GitHub repos, that seems to be meant to automate the conversion from binary stacks to separated binary UI + script-only behaviors. Monte Goulding also released a similar script that looks like it was meant do that for scriptifying UI elements too (so having no binary stack format involved at all, the UI is built at runtime).<br>\n<br>\nA while back I started writing a stack that tries to convert a binary stack to Dan's HTML based 'stack' format. I think there are a few other community released stacks around that try to do similar stack-UI to html conversion. the difference is that with Dan's HC Sim 'Engine' script.js embedded you include have functioning HyperTalk+ scripts in the generated webpage too.",
+   "id": 13949,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-05T03:49:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13948#p13948\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 04, 2025 10:31 pm</span></cite>\nSo this connected to that, and an hour or so later I'm gobsmacked:  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">   unencrypted source from a distant and long forgotten part of my life, pulled straight from the executable running in RAM!!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_surprised.gif\" width=\"15\" height=\"17\" alt=\":o\" title=\"Surprised\"> \n</div></blockquote>\nHaha, yes - RAM inspection is a fun game. More often than not, it makes a mockery of any 'encryption'.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13948#p13948\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 04, 2025 10:31 pm</span></cite>\ntperry2x, thank you  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  Seriously, I owe you a meal, drinks, and some friendly conversation sometime in the future! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nNo problem at all, happy to help.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nEdit: <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=13969#p13969\" class=\"postlink\" rel=\"nofollow ugc noopener\">something related that occurred to me regarding Supercard, in this respect</a>.",
+   "id": 13951,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-05T07:56:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13951#p13951\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 05, 2025 7:56 am</span></cite>\nEdit: <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=13969#p13969\" class=\"postlink\" rel=\"nofollow ugc noopener\">something related that occurred to me regarding Supercard, in this respect</a>.\n</div></blockquote>\n\nThat Supercard discussion was living rent free in my head all week, so today finally I did something about it.<br>\n<br>\nWhile I couldn't get code injection working with WinHex (yet), I did see success with the GNU Debugger. After injecting my payload, I successfully extracted the mainstack (including substacks) from RAM and saved everything to storage. The stack file runs perfectly in RunRev 4, LCCE 7-9, and OXT.<br>\n<br>\nI did it!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  However, now I'm wondering if I should share the process and tools I used on my web site, or if I should keep it to myself. After all, I am talking about hacking encrypted standalones here. What do you think?",
+   "id": 14150,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-16T22:54:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14150#p14150\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 16, 2025 10:54 pm</span></cite>\n...should share the process and tools I used on my web site, or if I should keep it to myself. After all, I am talking about hacking encrypted standalones here. What do you think?\n</div></blockquote>\n\nWell, I'm glad you found the technique useful. It's probably not a good idea to share it - it would ruffle a few feathers. I'm glad it means you managed to get back your stack that way.<br>\n<br>\nIt can also be used to peek at the inner workings of pretty much anything running on your system too. If nothing else, it's interesting. A lot (and I mean <em class=\"text-italics\">a lot</em>) of programs out there have active bug bounties - you can (and I have in the past) get paid for finding bugs like this. Best to check with them before making anything public. Other companies may offer a cash incentive for you not to go public with exploits.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_geek.gif\" width=\"17\" height=\"17\" alt=\":geek:\" title=\"Geek\"><br>\n<br>\nDisclosing anything publicly without first letting the company know though is most definitely, definitely frowned upon and is a real no-no. In fact, it can really land you in hot water - so if in doubt, I'd always give the company the heads-up (not the full procedure - just a brief proof-of-concept) and see how they respond. Just to be clear, I'm not talking about threatening any company into action either. A good developer will be interested and receptive to what you've found, and if it's commercial software, it's probably in their interests to want to know about it.<br>\n<br>\nIf the developer doesn't seem interested after being contacted, then I'd always err on the side of caution and keep it to yourself. (I used to do white-hat pentesting for a time, and I was always amazed by the number of companies that played loose with customer data - even exposing that data online normally) - but that was a long time ago now and a lot has changed.",
+   "id": 14151,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-16T23:29:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14151#p14151\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 16, 2025 11:29 pm</span></cite>\nDisclosing anything publicly without first letting the company know though is most definitely, definitely frowned upon and is a real no-no. In fact, it can really land you in hot water - so if in doubt, I'd always give the company the heads-up (not the full procedure - just a brief proof-of-concept) and see how they respond.\n</div></blockquote>\n\nThank you, I appreciate your perspective on this. I'll take your advice and keep the process private while also giving LC a courtesy heads up. While I highly doubt I've discovered anything even remotely close to a \"new\" exploit, I'm all smiles when I think about the shiny new feather in my cap!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 14154,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-17T11:16:27+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6613\" rel=\"nofollow ugc noopener\">Assault.zip</a></dt>\n\t\t\t<dd><em>Contains a stack and a text document</em></dd>\t\t\t<dd>(1.89 KiB) Downloaded 207 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6612\" class=\"postimage\" alt=\"SShot 2025-03-17 at 14.36.58.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-03-17 at 14.36.58.png (256.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMethinks the whole shebang is wide open for attack.",
+   "id": 14155,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-17T12:39:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "One of the 'interesting' things will be to see if one can modify the script in a standalone like that.<br>\n<br>\nI suspect one can, but it won't be saved: not that that would stop it from being executed.<br>\n<br>\nYES! that does work in a standalone.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"><br>\n<br>\nNO! it is not retained between launches.",
+   "id": 14156,
+   "notices": [],
+   "subject": "Re: Why does this work? - Self modifying code.",
+   "time": "2025-03-17T12:58:36+00:00"
+  }
+ ],
+ "title": "Why does this work? - Self modifying code."
+}

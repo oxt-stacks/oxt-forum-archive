@@ -1,0 +1,87 @@
+{
+ "forum": 21,
+ "id": 2026,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nYou have a case-insensitive version of replaceRegex<br>\n<br>\nIs there a case-insensitive version of matchText?",
+   "id": 22332,
+   "notices": [],
+   "subject": "matchText question",
+   "time": "2026-06-05T05:34:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, matchText does not currently support case-insensitive matching.<br>\nBut I can \"make it so\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  (I'm not a Star Trek fan as such, but it just came to mind)<br>\n<br>\nEdit:<br>\nWasn't too hard to add because I modelled it after replaceRegex.<br>\nPlease see <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/matchText-using-case-sensitivity.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">test stack here</a>, I also updated the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing-page2</a> (at the bottom).<br>\nCaches will ruin your day as normal with this, so I'll say my normal thing: please make sure they are cleared.",
+   "id": 22334,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-05T07:47:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "good stuff",
+   "id": 22358,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-06T13:49:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I couldn't find matchChunk or replaceText functions in WebTalk-253. The matchText function is nearly the same as the matchChunk function and probably isn't needed, which records the positions of matched substrings in an optional positionVarsList, while the matchText function records the substrings themselves. A replaceText function for WT though would be useful.<br>\n<br>\nput matchText(\"hello\", \"HELLO world\")  --false<br>\nput matchText(\"hello\", \"HELLO world\", i)  --true, case insensitive, [nice, thank you Tom]<br>\nput replaceText(\"malformed\",\"mal\",\"well\")  --wellformed, [would be useful addition]",
+   "id": 22547,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-11T17:50:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, the matchText was only added in the rolling-release, and was requested after I released version 235 (it missed the boat unfortunately).<br>\n<br>\nOnce again, thank you for your work on the dictionary. An example stack <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/matchText-using-case-sensitivity.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">is here</a>.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put matchText(\"hello\", \"HELLO world\", \"\", \"i\") -- using i as case insensitive\n\nput matchText(\"(hello)\", \"HELLO world\", matchedWord, \"i\") -- case insensitive\n-- returning matchedWord variable\nput matchedWord\n\nput matchText(\"hello\", \"HELLO world\") -- case sensitive, should be false</code></pre></div>\n\nYou do also have replaceRegex (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/replace-regex.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example 1</a>, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/replaceRegex-example.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example 2</a>) (yes, I DO know how regex works, <a href=\"https://forums.livecode.com/viewtopic.php?f=4&amp;p=237108#p237108\" class=\"postlink\" rel=\"nofollow ugc noopener\">if Stam is reading</a>). Added this a long while ago. <br>\n<br>\nI'll create a <span style=\"color:#23531f\">replaceText</span> and <span style=\"color:#23531f\">matchChunk</span> function -- a good suggestion, despite what anyone 'over there' may '<em class=\"text-italics\">think</em>': if for no other reason than to annoy  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 22549,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-11T18:27:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "o matchText &amp; replaceRegex<br>\n<br>\nI've been trying to sort out these four functions, it's confusing.<br>\n<br>\nMatchText and matchChunk functions are similar. Same for replaceRegex and replaceText functions. They all work fine, there's a problem with param order in matchText and replaceRegex. Too late to change? Maybe was by design?<br>\n<br>\nmatchText(\"bye\",\"Goodbye\")  --wt incorrect param order.<br>\nmatchText(\"Goodbye\",\"bye\")  --should be this param order from oxt-l dictionary, and same as matchChunk.<br>\nmatchChunk(\"Goodbye\",\"bye\")  --correct param order from oxt-l dictionary and in wt.<br>\n<br>\nThere's no replaceRegex in oxt-l, but there's replaceText.<br>\nreplaceRegex(\"mal\",\"well\",\"malformed\")  --wt incorrect param order.<br>\nreplaceRegex(\"malformed\",\"mal\",\"well\")  --should be this param order, same as replaceText from oxt-l dictionary and in wt.<br>\nreplaceText(\"malformed\",\"mal\",\"well\")  --correct param order from oxt-l dictionary and in wt.",
+   "id": 22617,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-15T17:21:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You are right to flag this.<br>\nIt comes back to a time where I only thought it was going to be me ending up using Webtalk, so I wasn't overly fussed about being consistent. <br>\n<br>\nWould I have remembered which way around it was? Not sure.<br>\nWas I consistent? Certainly not.<br>\nAm I consistent now? I'm getting better.<br>\n<br>\n(Human error).<br>\nI've changed matchtext now, so it's the right way around. It's a simple swap.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put matchText(\"Hello everyone\", \"Hello\")</code></pre></div>\n\nDone the same for replaceRegex:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put replaceRegex(\"malformed\",\"mal\",\"well\")</code></pre></div>\n\nAgain, just a simple switcharound.",
+   "id": 22618,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-15T18:24:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Whoo, what a relief! Worried I would trigger pandemonium. Apologies to those now with broken code. I didn't notice earlier.",
+   "id": 22633,
+   "notices": [],
+   "subject": "Re: matchText question",
+   "time": "2026-06-16T20:42:15+00:00"
+  }
+ ],
+ "title": "matchText question"
+}

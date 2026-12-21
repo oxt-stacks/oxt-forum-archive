@@ -1,0 +1,209 @@
+{
+ "forum": 25,
+ "id": 1561,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "If I put the <strong class=\"text-strong\"><span>fontNames</span></strong> into a drop-down menu I get a disordered list . . .",
+   "id": 16281,
+   "notices": [],
+   "subject": "Alphabeticising the fontNames",
+   "time": "2025-10-07T09:20:16+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7700\" rel=\"nofollow ugc noopener\">SORTED.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(65.78 KiB) Downloaded 65 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here's a fairly cruddy way to:<br>\n<br>\n1. Answer my own problem.  <br>\n<br>\n2. Provide an alphabeticised font list.<br>\n<br>\nAlthough it annoys me because it involves an intermediate listField.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put empty into me\n   put the fontNames into fld \"FNL\"\n   sort fld \"FNL\"\n   put fld \"FNL\" into me\nend mouseDown\n</code></pre></div>",
+   "id": 16282,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T09:26:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Aaaaah:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put empty into me\n   put the fontNames into me\n   sort me\nend mouseDown\n</code></pre></div>",
+   "id": 16283,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T09:29:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You also need to take into account the fake fonts that the engine will return:\n<blockquote class=\"uncited\"><div>(Default)<br>\n(Menu)<br>\n(Message)<br>\n(Styled Text)<br>\n(System)<br>\n(Text)<br>\n(Tooltip)</div></blockquote>\n\nPerhaps something like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   local tFontNames\n   put the fontNames into tFontNames\n   sort lines of tFontNames\n   \n   -- Fake fonts begin with \"(\" so you probably want to filter those\n   repeat with tLine = 1 to the number of lines of tFontNames\n      if line tLine of tFontNames begins with \"(\" then\n         delete line tLine of tFontNames\n         subtract 1 from tLine\n      end if\n   end repeat\n   \n   put tFontNames\nend mousedown</code></pre></div>\n\nor a simpler method:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   local tFontNames\n   put the fontNames into tFontNames\n   sort lines of tFontNames\n   \n   -- Fake fonts begin with \"(\" so you probably want to filter those\n   filter lines of tFontnames without (\"(*\")\n   \n   put tFontNames\nend mousedown</code></pre></div>",
+   "id": 16285,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T10:26:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What is the purpose of those fake fonts?",
+   "id": 16286,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T11:36:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Any chance to have a font menu with submenus of families?<br>\n<br>\nMic",
+   "id": 16287,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T11:38:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://forums.livecode.com/viewtopic.php?f=66&amp;t=15747&amp;p=79656&amp;hilit=font+families#p79656\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... ies#p79656</a><br>\n\n<blockquote class=\"uncited\"><div>For example, if you have Lato installed (<a href=\"http://www.latofonts.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://www.latofonts.com</a>) and you get 'the fontNames' on OS X then you get the following list for Lato:<br>\n<br>\nLato Black<br>\nLato Black Italic<br>\nLato Bold<br>\nLato Bold Italic<br>\nLato Hairline<br>\nLato Hairline Italic<br>\nLato Italic<br>\nLato Light<br>\nLato Light Italic<br>\nLato Regular<br>\n<br>\nA program like Microsoft Word or Pages will just list Lato and then you can choose if you want to specifically use Bold, Bold Italic, Italic, etc. If you just select Lato for a run of text and you make a word in that run of text italic then the Lato italic font is used to render the text.</div></blockquote>",
+   "id": 16288,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T12:38:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Maybe one could use filter to only have Regular left<br>\n<br>\non mousedown<br>\n   local tFontNames<br>\n   put the fontNames into tFontNames<br>\n   sort lines of tFontNames<br>\n   <br>\n   -- Fake fonts begin with \"(\" so you probably want to filter those<br>\n   filter lines of tFontnames without (\"(*\")<br>\n   <br>\n   filter lines of tFontnames without \"*Bold\"<br>\n   filter lines of tFontnames without \"*Bold Italic\"<br>\n   filter lines of tFontnames without \"*Italic\"<br>\n   filter lines of tFontnames without \"*Condensed\"<br>\n   filter lines of tFontnames without \"*Light\"<br>\n   filter lines of tFontnames without \"*Condensed Light\"<br>\n   -- plus even more filters<br>\n   set the text of me to tFontNames<br>\nend mousedown<br>\n<br>\nMic",
+   "id": 16289,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-07T13:06:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course you can play around with <strong class=\"text-strong\"><span><span style=\"color:#008000\">fontStyles</span></span></strong>.",
+   "id": 16321,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-08T18:29:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16321#p16321\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 08, 2025 6:29 pm</span></cite>\nOf course you can play around with <strong class=\"text-strong\"><span><span style=\"color:#008000\">fontStyles</span></span></strong>.\n</div></blockquote>\n\nI don't know if you can rely on what is reported by fontStyles().<br>\n<br>\nThe styles given by fontStyles don't match what also appears by using the fontNames() <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7711\" class=\"postimage\" alt=\"fontstyles.png\"></dt>\n\t\t\t\t\t\t<dd>fontstyles.png (68.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nboth contradict eachother.<br>\nTesting on MacOS in this screenshot. If I open fontBook in MacOS, it seems to show that fontNames() is probably correct - which means that fontStyles must be wrong.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7712\" class=\"postimage\" alt=\"Screenshot 2025-10-08 at 23.24.49.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-08 at 23.24.49.png (165.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16323,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-08T22:25:59+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7728\" rel=\"nofollow ugc noopener\">fontstyles-as-submenus.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(9.28 KiB) Downloaded 69 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here's my idea - how to put the fonts into their respective font family folders.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7727\" class=\"postimage\" alt=\"fontlists.png\"></dt>\n\t\t\t\t\t\t<dd>fontlists.png (235.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nCan someone test and see if it works.",
+   "id": 16358,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-10T17:27:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "It works supergood, Tom<br>\n<br>\n1000 Thanks<br>\n<br>\nMic",
+   "id": 16359,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-10T17:43:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Looking a little closer:<br>\n<br>\nYour take:<br>\n(just an example)<br>\nAriel &gt;<br>\n   Ariel Italic<br>\n   Ariel Bold<br>\n   Ariel Bold Italic<br>\n<br>\n<br>\nHow I think other do it:<br>\n(just an example)<br>\nAriel &gt;<br>\n   Ariel Regular<br>\n   Ariel Italic<br>\n   Ariel Bold<br>\n   Ariel Bold Italic<br>\n<br>\nIn other software the regular is put on top of the submenu<br>\nSo the regular is selected in the submenu.<br>\n<br>\nMic<br>\n<br>\nOthers might see it different<br>\n<br>\nJust leave it Tom, go play with your children <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 16360,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-10T17:54:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16286#p16286\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 07, 2025 11:36 am</span></cite>\nWhat is the purpose of those fake fonts?\n</div></blockquote>\nI've wondered about these 'fakeFonts' as well. My guess is they're left-overs from 1990s MetaCard days, they seem to be meant as stand-ins to specify inheriting various Fonts used by the host OS theme, similar to HTML were you specify like 'monospace' as the font and then that text will uses the system's default mono-spaced font. But the only one of these fakeFonts that seems to have any effect is the one labeled (system), which inherits same as setting textFont property to empty. They aren't used anywhere in the IDE as far as I can tell. If alpha-sort the font list and delete the first 7 lines of it gets rid of them, or use filter like Tom suggested.",
+   "id": 16363,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-10T20:18:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16287#p16287\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 07, 2025 11:38 am</span></cite>\nAny chance to have a font menu with submenus of families?<br>\n<br>\nMic\n</div></blockquote>\nThis isn't the first time this subject has come up in this forum.<br>\n<br>\nThis thread has a few solutions. There's a stack (or two) that I posted there that tries to groups fonts by family based on their names. The one that used arrays to do grouping worked well IIRC. <br>\n<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1143&amp;hilit=Unicode+Apple+Image&amp;start=20\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=1143&amp;hilit=Unicode+Appl ... 3&amp;start=20</a>",
+   "id": 16364,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-10-10T20:24:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a stack that uses <strong class=\"text-strong\">FontConfig tool fc-list</strong> (installed on most Linux distros) to build a font menu up to 3-levels deep, that is: <br>\nFont-Family/Font-Name/Font-Styles<br>\n<br>\nI got that Font menu to generate fast enough that it's only slightly noticeable that the menu is being built on mouseDown<br>\nThere's also a list field can browse installed fonts pretty quickly, dump the list and use the arrow up/down in the field to browse the fonts with preview.<br>\n<br>\nPreviewing font &amp; styles was a little more tricky than I thought it would be because you have to ensure you completely clear all traces of styles before you change it otherwise some styles may hang over from those last font set on that field.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8168\" rel=\"nofollow ugc noopener\">FontsCacheList.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(529.59 KiB) Downloaded 76 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 17293,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-11-18T03:39:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16364#p16364\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 10, 2025 8:24 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16287#p16287\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 07, 2025 11:38 am</span></cite>\nAny chance to have a font menu with submenus of families?<br>\n<br>\nMic\n</div></blockquote>\nThis isn't the first time this subject has come up in this forum.<br>\n--<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1143&amp;hilit=Unicode+Apple+Image&amp;start=20\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=1143&amp;hilit=Unicode+Appl ... 3&amp;start=20</a>\n</div></blockquote>\n\nThis thread too:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1143\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=1143&amp;sid=2bfe0662ffc888 ... 48cc5c45e5</a><br>\n<br>\nAnd found 'semibold' bug here:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17313#p17313\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=17313#p17313</a><br>\n<br>\nI think there really should be an entire sub-forum for all things related to Fonts.",
+   "id": 17317,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-11-19T01:58:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "A wise idea.<br>\n<br>\nCurrently working on my <strong class=\"text-strong\"><span>Semiramis Transgendered Partly Bold Kinky.ttf</span></strong> font.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nAvailable in 3 styles:<br>\n<br>\nkinky<br>\nout<br>\n<br>\nand<br>\n<br>\ncloseted   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nAnd what is the point of my silly joke?<br>\n<br>\nThe point is that any 'system' should accommodate any style however abstruse it seems . . . but don't quote me on that to Donald Trump.",
+   "id": 17365,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-11-21T10:55:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "What if I had a font called \"Tom's great font slanted\"<br>\nHow would it know that \"slanted\" was just me being bizarre and not using \"italic\", and that \"slanted\" wasn't actually part of the font's name?<br>\n<br>\nOr \"Angry staff backhand\", where \"backhand\" was actually \"italic\" but distorted so that it slants to the left instead of right? There's almost too many variables to comprehend and you can't plan for all of them.<br>\n<br>\nYou'd need to examine the font's [style] tags directly, so you then need some kind of direct font parser.",
+   "id": 17367,
+   "notices": [],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-11-21T11:05:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Angry staff backhand</div></blockquote>\n\nIs your day job THAT frustrating?<br>\n<br>\nYou do have a point.<br>\n<br>\nHowever, expanding the Atkinson Hyperlegible Mono_Final.zip file I get a list: where all the different styles are appended to the basic font name<br>\nusing a '-':<br>\n<br>\ne.g: AtkinsonHyperlegibleMono-LightItalic.otf<br>\n<br>\nso that is the way things go, and any font parser should use the<strong class=\"text-strong\"><span> '-'</span></strong> as an <strong class=\"text-strong\"><span>itemDelimiter</span></strong>.",
+   "id": 17368,
+   "notices": [
+    "Last edited by richmond62 on Fri Nov 21, 2025 11:10 am, edited 1 time in total."
+   ],
+   "subject": "Re: Alphabeticising the fontNames",
+   "time": "2025-11-21T11:06:23+00:00"
+  }
+ ],
+ "title": "Alphabeticising the fontNames"
+}

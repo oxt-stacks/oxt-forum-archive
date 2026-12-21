@@ -1,0 +1,157 @@
+{
+ "forum": 21,
+ "id": 2229,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I borrowed someone's AI subscription this afternoon.<br>\nI ran Webtalk past Claude, comparing it to things in the Webtalk glossary that it considers could be refined, or could cause any parsing errors<br>\n<br>\nIt highlighted 15 cases out of the 954 entries which may be in need of a 'fix'.<br>\n<br>\nI'll let it ponder over a copy of Webtalk, as the last time it made a complete mess of things.",
+   "id": 25628,
+   "notices": [],
+   "subject": "Webtalk, AI test",
+   "time": "2026-10-29T16:39:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "After running an extensive audit, involving many AI agents, Claude suggests the following:<br>\n<br>\n<br>\n<br>\n# Interpreter fixes — 29 October 2026<br>\n<br>\nA few things that were broken (or just noisy) in the WebTalk interpreter and<br>\nwhat was done about them. All changes are in `js/interpreter.js`.<br>\n<br>\n## 1. Using a variable to name an object now works<br>\n<br>\nHyperCard veterans will know this one: you should be able to stash an object's<br>\nname in a variable and use it later:<br>\n<br>\n```<br>\nput \"myfield\" into myVar<br>\nput field myVar        -- prints the field's contents<br>\n```<br>\n<br>\nBefore this fix, the second line looked for a field literally called \"myVar\"<br>\nand gave up with `field \"myVar\" not found`. Now the interpreter checks whether<br>\nthe word after `field` (or `button`, `graphic`, `control`, etc.) is the name<br>\nof a variable. If it is, the variable's value is used as the object name. If<br>\nit isn't, the word is still treated as a literal name — so all existing<br>\nscripts carry on working exactly as before.<br>\n<br>\nOne wrinkle worth knowing: if you have a field actually called `myVar` *and* a<br>\nvariable called `myVar`, the variable wins. That matches how `send ... to<br>\nbutton x` and unquoted object names elsewhere already behave.<br>\n<br>\n## 2. `byteOffset()` exists now<br>\n<br>\n`byteOffset` was never implemented — calling it produced<br>\n`Function \"byteOffset\" is not defined`, while its cousins `offset`,<br>\n`itemOffset`, `lineOffset` and `wordOffset` all worked fine.<br>\n<br>\nIt now works like this:<br>\n<br>\n```<br>\nput byteOffset(\"b\", \"abcabc\")            --&gt; 2<br>\nput byteOffset(\"f\" in \"dfg,hfg\")         --&gt; finds the f<br>\nput byteOffset(\"a\", myText, 2)           --&gt; skips the first 2 bytes, then searches<br>\n```<br>\n<br>\nThe optional third argument tells it how many bytes to skip before it starts<br>\nlooking (the same convention the other offset functions use for lines, items<br>\nand words). The result is 1-based, relative to where the search began, and 0<br>\nmeans \"not found\". One character counts as one byte, which is correct for<br>\nordinary single-byte text.<br>\n<br>\n## 3. Runaway recursion produces a sensible error<br>\n<br>\nA handler that sends a message to itself (or two handlers that ping-pong<br>\nmessages between them forever) used to die with JavaScript's raw<br>\n`RangeError: Maximum call stack size exceeded`. Even nastier, the error text<br>\ngrew with every level of recursion — \"Error executing handler X: Error<br>\nexecuting handler X: Error executing handler X: …\" — until it was thousands<br>\nof characters long.<br>\n<br>\nTwo things changed:<br>\n<br>\n- A stack overflow is now caught and turned into a normal Webtalk error:<br>\n  `Handler recursion depth limit exceeded. A handler is calling itself (or<br>\n  another handler that calls back) without a stopping condition.` Because<br>\n  it's a regular error, `try`/`catch` can trap it and the message box shows<br>\n  something readable.<br>\n- The \"Error executing handler …\" wrapper is only applied once. The error<br>\n  you see names the handler where it all went wrong, rather than repeating<br>\n  itself hundreds of times.<br>\n<br>\nThere was already a depth counter (`handlerDepthLimit = 1000`) intended to<br>\ncatch this, but each level of `send` eats several hundred JavaScript stack<br>\nframes, so the real stack always blew up long before 1000 was reached. The<br>\ncounter stays as a safety net; the new conversion is what actually rescues<br>\nyou in practice.<br>\n<br>\n## 4. Quieter console when nothing is actually wrong<br>\n<br>\nEvery expression that the newer \"chunk expression\" parser couldn't handle was<br>\nlogged as a console error — even when the older parser immediately stepped in<br>\nand evaluated it correctly (things like `char 6 to (the number of chars of<br>\nfield x)`). That made the browser console look alarming when nothing was<br>\nwrong.<br>\n<br>\nThese messages now go through the normal debug channel instead: they only<br>\nappear if you deliberately `set the debugLogging to true`, same as the<br>\n`[EVAL DEBUG]` notes already do.<br>\n<br>\n## 5. `put 123 4` ignores the stray text<br>\n<br>\nAn old HyperCard-era quirk: a bare `put` of a number followed by extra words<br>\nused to shrug and put the number anyway. Webtalk errored with<br>\n`Invalid expression: 123 4` instead.<br>\n<br>\nNow `put 123 4` puts `123` and ignores the `4`. This only kicks in when the<br>\nextra text doesn't start with an operator or punctuation mark, so `put 1 + 2`<br>\nstill gives `3`, `put 1 , 2` still gives a coordinate pair, and `put a b`<br>\nstill correctly errors (there's no number to fall back on).<br>\n<br>\n## What still doesn't work (honest list)<br>\n<br>\n- **3D/WebGL commands** — untestable headless but they rely on real GPU<br>\n  support; nothing was changed here.<br>\n- `answer file` / `ask file`, drag-and-drop events, sounds, gamepads,<br>\n  fullscreen — not covered by the automated checks.<br>\n- `byteOffset(\"f\" in \"dfg,hfg\")`-style `in` syntax shares a limitation with<br>\n  `wordOffset`: if the text you're searching contains a comma, use the normal<br>\n  comma-separated form `byteOffset(\"f\", \"dfg,hfg\")` instead.<br>\n<br>\n## How it was checked<br>\n<br>\nThe project's own test stacks were run headless in a real browser:<br>\n<br>\n- `notes/tests/glossary-tests.json`: 972 of 983 tests pass — the 11 failures<br>\n  all need WebGL, which the test browser doesn't have.<br>\n- `notes/tests/tests.json`: 46 of 46 pass.<br>\n- Around 75 stacks from the sample-stacks collection were clicked through<br>\n  automatically; the bug-report stacks that document these issues now behave<br>\n  the way their notes describe.",
+   "id": 25643,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-10-29T18:46:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm going to post this effort as a separately labelled \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/webtalk-ai.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk-ai.7z</a>\" which you'll be able to download shortly.<br>\nMake of it what you will. (Perhaps we can see if this fixes Bisley and other stacks in a positive way). I'm still sceptical and think it may have broken more than it fixed potentially.<br>\n<br>\nEdit: the test cases I set up to diagnose this manually, way before any AI involvement today, now break after Claude's \"Fixes\"...<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11949\" class=\"postimage\" alt=\"Screenshot 2026-10-29 at 18.51.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-29 at 18.51.35.png (58.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n I'll pass it back through and tell it to do it properly.",
+   "id": 25644,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-10-29T18:50:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That was almost instant:<br>\nIt found and fixed it's previous mistake:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11950\" class=\"postimage\" alt=\"Screenshot 2026-10-29 at 18.56.38.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-29 at 18.56.38.png (24.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm keeping this variant separate (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/webtalk-ai.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk-ai.7z</a>) as I'm not convinced. It could fail on other things I've not found yet, so I welcome people testing it. (if you are brave).",
+   "id": 25646,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-10-29T19:02:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CurryK",
+   "author_id": 2228,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25644#p25644\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 29, 2026 6:50 pm</span></cite>\nI'm still sceptical and think it may have broken more than it fixed potentially.<br>\n<br>\nEdit: the test cases I set up to diagnose this manually, way before any AI involvement today, now break after Claude's \"Fixes\"...<br>\n<br>\nScreenshot 2026-10-29 at 18.51.35.png<br>\n<br>\n I'll pass it back through and tell it to do it properly.\n</div></blockquote>\n\nskeptical is good; without alert supervision, <br>\nAI will often fix 2 break 1. <br>\n<br>\nsame as careless human code -<br>\nLC team often introduced new bugs with fixes.<br>\nand shipped finals full of glitches.<br>\n<br>\nnot a brand new problem, <br>\nbut AI highlights the need for careful changes.<br>\n<br>\nfor now I will trust your deliberate efforts <br>\nmore than rushed AI-directed branches by others.<br>\nuntil the dust settles and they get more real use.",
+   "id": 26218,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T06:06:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I'm a little surprised you let AI fix the code itself (even if it works you may end up with code you don't understand). A slower approach could be to let it flash what it thinks are errors, and then look at them.<br>\n<br>\n(I didn't actually see this post until just now - I will have to test Bisley against Claude!)",
+   "id": 26220,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T06:26:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CurryK",
+   "author_id": 2228,
+   "html": "whoever codes, alert human supervision is key -<br>\nincluding review and understanding under the hood.<br>\njust like competent project direction before AI.<br>\n<br>\nfor now I will trust deliberate human-led efforts <br>\nmore than rushed AI-directed xTalk branches.<br>\nbut we'll see. still too sick for testing.",
+   "id": 26221,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T07:46:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nlet it flash what it thinks are errors,\n</div></blockquote>\n\nflash??  flag was what I wrote. [actually there is good application for AI, it would be nice if autocorrect understood actual language as she is spoke]<br>\n<br>\nI have just run Bisley 2.1.4 under webtalkAI - it all ran exactly as under webtalkTom , including the one remaining bug (Find move - see the Solitaire thread). It would be interesting to see if Claude could track down that bug.",
+   "id": 26222,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T10:15:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26220#p26220\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 10, 2026 6:26 am</span></cite>\nI'm a little surprised you let AI fix the code itself (even if it works you may end up with code you don't understand). A slower approach could be to let it flash what it thinks are errors, and then look at them.<br>\n<br>\n(I didn't actually see this post until just now - I will have to test Bisley against Claude!)\n</div></blockquote>\n\nYes and use a diff tool to examine exactly what it's changing, so you can follow along an flag any potential issues you might have with specific changes. AI is really handy when you know exactly what you want from it. It's is a great coding assistant, but it's like an dumb young intern that you have to manage. I think 'programmer' jobs will become more like \"manager of coding agents\" jobs, if they aren't already.<br>\n<br>\nHowever, it will be really hard for me personally to ever fully trust any agentic AI, I certainly would not let it loose on my laptop, but I know a lot of people did jumped right in on that sort of thing.",
+   "id": 26233,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T17:10:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26233#p26233\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 10, 2026 5:10 pm</span></cite>\nHowever, it will be really hard for me personally to ever fully trust any agentic AI, I certainly would not let it loose on my laptop, but I know a lot of people did jumped right in on that sort of thing.\n</div></blockquote>\n\nI may be crazy, but I've got Claude running on several machines in multiple locations, including a web server. I haven't written much code by hand in quite a while. While working on Beyond, I've also shipped several complex projects that would otherwise have taken weeks or months to complete:<br>\n<br>\n- A fully customized, self-hosted CRM for a business.<br>\n- A Raspberry Pi device that serves a dashboard for controlling WLED devices and relays. The relays trigger motors and switches on a custom bus conversion to control the lights, motorized awnings, etc.<br>\n- A web page to remotely monitor and control compressors.<br>\n- A complete maintenance log for a large business. It logs all maintenance, stores the manuals for everything, and generates a QR code for every machine in the facility. An employee can scan a code to report an issue, which creates a work order for the appropriate department. It also tracks repair and maintenance costs.<br>\n- A complete rebuild of a couple of large WordPress sites.<br>\n<br>\nI'm not sure humans were meant for this level of multitasking, though. I feel like my brain is turning to goo.",
+   "id": 26235,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-10T17:29:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I myself have mixed feelings about the risks associated with these tools and their scope, but I have to admit that the performance we’re getting from Seth and his friend Claude  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> has left me ‘on the ass. <br>\nWe’re in a whole new world. <br>\nI’m wondering about the business model driving this technology, which, in my view, is unsustainable in the long run, and I fear a U-turn by the funders that would then make the cost of using these cutting-edge AIs prohibitively expensive... <br>\n<br>\nIn October, I started a local AI project with the aim of being able to carry out experiments so that I could learn at my own speed and at no cost, even though it’s based on less advanced AI and runs more slowly.<br>\nI installed Bionic by LM Studio, which, after analysing the dedicated machine, suggested installing Qwen 3.8 27B Q4. I then ran Qwen on a specific task that wasn’t related to development, but rather an attempt to automatically extract temperature values (which had not been recorded due to an error) from videos of scientific experiments shot under very specific backlit conditions. <br>\nI wasn’t expecting it to succeed, but it wasn’t a failure either, and I found the AI’s behaviour very interesting.<br>\nI started the experiment with a one-hour video to process at 9.25 am on Friday 9 October, and received the final results at 3.27 am on Monday 11 October. So Qwen worked completely autonomously throughout the weekend, attempting to solve the problem by building its own Python tools. I found the interim results very interesting.<br>\n<br>\nI gave a full debrief on this experiment to my coworkers. If anyone here is interested… <br>\nIt’s a Base64-encoded HTML file exported from a Markdown note (Joplin editor).<br>\n<a href=\"https://u.pcloud.link/publink/show?code=5ZquNuJZ28W7SDefJqbZc9AW7ZxO4Q9CxCVx8XuwGtOkvASzoM6mfV\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://u.pcloud.link/publink/show?code ... vASzoM6mfV</a>",
+   "id": 26245,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-11T00:38:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26245#p26245\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 11, 2026 12:38 am</span></cite>\nI’m wondering about the business model driving this technology, which, in my view, is unsustainable in the long run, and I fear a U-turn by the funders that would then make the cost of using these cutting-edge AIs prohibitively expensive... \n</div></blockquote>\n\n The actual cost is astronomical, and absent some major breakthroughs, this unsustainable business model will almost certainly lead to the average person being priced out. I am hoping that local open source models with capability anywhere near the current \"frontier\" models will be realistically attainable. I'm just striking while the iron is hot.",
+   "id": 26249,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-11T01:17:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CurryK",
+   "author_id": 2228,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26233#p26233\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 10, 2026 5:10 pm</span></cite>\nAI is really handy when you know exactly what you want from it. It's is a great coding assistant, but it's like an dumb young intern that you have to manage. \n</div></blockquote>\n\nno, not a dumb intern - but yes you have to manage. <br>\nas I said and Paul was trying to rephrase -<br>\n\n<blockquote class=\"uncited\"><div>whoever codes, alert human supervision is key -<br>\nincluding review and understanding under the hood.<br>\njust like competent project direction before AI.</div></blockquote>\n\nfor now I will trust deliberate human-led efforts <br>\nmore than rushed AI-directed xTalk branches.<br>\nuntil the dust settles and they get more real use.",
+   "id": 26254,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-11T07:20:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26249#p26249\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 11, 2026 1:17 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26245#p26245\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 11, 2026 12:38 am</span></cite>\nI'm just striking while the iron is hot.\n</div></blockquote>\nThat’s exactly what I thought during those frenetic updates. We’re living in a brief window of opportunity that’s about to close. Thank you for this priceless gift.</div></blockquote>",
+   "id": 26257,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-11T09:42:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CurryK",
+   "author_id": 2228,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26257#p26257\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 11, 2026 9:42 am</span></cite>\nThat’s exactly what I thought during those frenetic updates. We’re living in a brief window of opportunity that’s about to close.\n</div></blockquote>\n\nLOL, not closing for smart folks!<br>\nespecially those with faith and talent.<br>\n<br>\nglad CE code is maintained; quite useful, <br>\nbut non-GPL xTalk is the next relevant direction.<br>\n<br>\ncurrently WT and Dash. probably more on the way.",
+   "id": 26260,
+   "notices": [],
+   "subject": "Re: Webtalk, AI test",
+   "time": "2026-11-11T11:30:45+00:00"
+  }
+ ],
+ "title": "Webtalk, AI test"
+}

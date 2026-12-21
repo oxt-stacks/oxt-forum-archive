@@ -1,0 +1,27 @@
+{
+ "forum": 2,
+ "id": 595,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Erm . . . any idea where I have gone wrong:<br>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the itemDelimiter to TAB \n   answer file \"Choose a text .tsv spreadsheet file:\" with (specialFolderPath(\"/Users/richmond/LiveCode/LiveCode Community 9.6.3.app/Contents/Tools/Toolset/resources/supporting_files/property_definitions/\") ) with type \"Text TSV|tsv|\" \n   if it = empty then exit to top\n   set the text of fld \"fGUFF\" to URL (\"file:\" &amp; it)\nend mouseUp\n</code></pre></div>\n\nAnd I will apologise in advance for using LC 963 rather than a recension of OXT or OXT Lite; but I want to work with something 'virgin' for this.<br>\n<br>\nThis does NOT take to that folder, but to the most recent folder my IDE has been saving things to.",
+   "id": 4570,
+   "notices": [],
+   "subject": "Digging around in the undergrowth",
+   "time": "2023-11-15T17:44:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You have to remove the SpecialFolderPath<br>\n<br>\nyou can only use specialfolderpath(\"one_of_the_following\")<br>\n\"home\": The current user's home folder<br>\n\"desktop\": The current user's desktop folder<br>\n\"preferences\": The current user's preferences folder<br>\n\"documents\": The current user's documents folder<br>\n\"support\": The current user's application-specific data folder<br>\n\"system\": The System Folder (usually /System)<br>\n\"fonts\": The folder that contains fonts<br>\n\"temporary\": The folder where temporary files can be placed<br>\n\"engine\": The folder containing the OpenXTalk engine and the executable files copied in the standalone application<br>\n\"resources\"<br>\n<br>\nSomething like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   set the itemDelimiter to TAB\nput specialFolderPath(\"home\") into tMyHomeFolder\n   answer file \"Choose a text .tsv spreadsheet file:\" with (tMyHomeFolder &amp; \"/LiveCode/LiveCode Community 9.6.3.app/Contents/Tools/Toolset/resources/supporting_files/property_definitions/\" ) with type \"Text TSV|tsv|\" \n   if it = empty then exit to top\n   set the text of fld \"fGUFF\" to URL (\"file:\" &amp; it)\nend mouseUp</code></pre></div>",
+   "id": 4576,
+   "notices": [],
+   "subject": "Re: Digging around in the undergrowth",
+   "time": "2023-11-15T22:39:37+00:00"
+  }
+ ],
+ "title": "Digging around in the undergrowth"
+}

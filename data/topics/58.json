@@ -1,0 +1,207 @@
+{
+ "forum": 12,
+ "id": 58,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Over the weekend I just started looking into compiling the engine from source on macOS 10.14.6.<br>\nI was able to use gyp to generate the xcodeproj files (in \"build-mac\" which I uploaded to the repo) for building in Apple's XCode. The projects are setup for macOS 10.9 SDK compatibility. The problem with that is I'm running 10.14 and so have an Xcode that comes setup ONLY for targets 10.14+.<br>\nSo for anyone else trying to do this here's what I've found as a workarounds instead of having to install old versions of macOS:<br>\nThere's a backwards compatibility script here:<br>\n<a href=\"https://github.com/devernay/xcodelegacy\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/devernay/xcodelegacy</a><br>\nYou can get the old macOS SDKs here:<br>\n<a href=\"https://github.com/phracker/MacOSX-SDKs\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/phracker/MacOSX-SDKs</a><br>\nand old full Xcode releases here:<br>\n<a href=\"https://xcodereleases.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://xcodereleases.com</a><br>\nand iOS here:<br>\n<a href=\"https://github.com/sunmean/iOS-DeviceSupport\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/sunmean/iOS-DeviceSupport</a><br>\n<a href=\"https://github.com/anewcorp/iPhoneOS-Platform-DeviceSupport-DeveloperImage-dmg\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/anewcorp/iPhoneOS-Pl ... rImage-dmg</a><br>\n<br>\n<a href=\"https://github.com/caodakeng/Xcode\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/caodakeng/Xcode</a>",
+   "id": 347,
+   "notices": [],
+   "subject": "Compiling from Source on macOS",
+   "time": "2021-09-27T15:36:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If you follow the macOS build instructions then you need a BUNCH of different Xcode versions 6.2,7.3, 8.2,and 8.3, install them all to a folder you create, they're all like &gt; 5GB each, and then you can run a shell script that creates a symbolic link into whatever your current Xcode version is. I would've thought you only really need Xcode 6.2 (which contains the macOS 10.9 &amp; 10.10 SDKs, the minimum os version for running v.9 is macOS 10.9)",
+   "id": 464,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-10-14T01:16:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I should say If you’re trying to follow the Mac build instructions on the wrong macOS version, you won’t be able to. For one thing you can’t launch XCode 6.2 on newer versions of macOS such as 10.14, it won’t launch… on older OSX you won’t be able to launch newer Xcode versions, I’m sure there’s a sweet spot, maybe 10.13? You really only need the SDKs from those versions, sym linked into the XCode version that’s current for the macOS version on your system…<br>\nThe point is just setting up to compile, at least on macOS is a royal pain in the ass.",
+   "id": 465,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-10-14T03:24:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a royal pain in the ass</div></blockquote>\n\nNot having a donkey that will make things even more difficult.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nOn the East side of the pond a rude word for bottom 's 'arse'. . . LOL<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=115\" class=\"postimage\" alt=\"donkey.jpeg\"></dt>\n\t\t\t\t\t\t<dd>donkey.jpeg (34.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<br>\nAND, just to be a real pain in the donkey, my 2018 Mac Mini just does not<br>\nhave the space to install 57 varieties of xCode . . .",
+   "id": 467,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-10-14T07:42:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I don't have the space for it either, at least not on my system partition, which makes things more complicated.<br>\nAlso, for Xcode 8.2 and 8.3 you need to have twice the space because Apple no longer packages Xcode as a simple dmg, they now use a signed compression format called Xip (not Zip), which can take a LONG time to extract. I fell asleep waiting.<br>\n<br>\nThe thing is I should only have to go through this once, because this is all just to extract about 5x 300mb SDKs, which I already know where to get separately (see link in first post in this thread). I'm following the LCC mac build guide to try to figure out exactly which SDKs are actually required. We should be able to do this much more efficiently thereafter, I could upload the whole finished batch somewhere with a shell script that makes the symlinks into, for one example, /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX10.9.sdk",
+   "id": 469,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-10-14T18:17:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "ernie",
+   "author_id": 109,
+   "html": "Is there a pre-compiled binary version of OpenXTalk available for MacOS X Catalina?<br>\n<br>\nI am not setup with Xcode to compile yet.<br>\n<br>\nI do have LC 9.6.3 installed but I would rather work with OpenXTalk since LC dropped community support.",
+   "id": 1058,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-11-25T04:04:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=109\" rel=\"nofollow ugc noopener\">ernie</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1058#p1058\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 25, 2021 4:04 am</span></cite>\nIs there a pre-compiled binary version of OpenXTalk available for MacOS X Catalina?<br>\n<br>\nI am not setup with Xcode to compile yet.<br>\n<br>\nI do have LC 9.6.3 installed but I would rather work with OpenXTalk since LC dropped community support.\n</div></blockquote>\nNo, not yet anyway, what we have so far is just about all of the changes that remove the words LiveCode and replace it with either OXT, OpenXTalk, or more preferably something more generic like “an xTalk engine” or “The development environment (IDE)” or a Stack instead of “LiveCode Stack”. This involves things like rebuilding the syntax dictionary (which was also expanded in the process), along with a couple of IDE bug fixes, slight modifications, images removed or replaced, and scripts and GUI changes to support DarkMode in the IDE. All of these changes are on GitHub and can be applied to a copy of your existing Mac community install to turn it into OXT IDE, complete with new icons, etc. You simply replace the files inside the Mac app bundle, resources, tools, documentation, toolset, etc. with the coresponding named file/folder from the IDE repo.<br>\n<br>\n If you build it this way you may have to do two things to get macOS to recognized as OXT and not a copy of LCC, zip the whole app bundle and then unzip it, which should get launch services to scan the file, get its icon associations, app info and such from the app bundle. If that doesn’t do the trick, you may have to rebuild the macOS Launch Services cache (the equivalent of “rebuild the desktop file” on macOS classic). Then when you launch OXT, reset your preferences in the preferences window, this should get OXT to build it’s own folders that allow it to coexist alongside of LCC (or any other LC version).<br>\n<br>\n<br>\nI’d like to have portable modified IDEs for all three platforms packaged up by Dec. 25th or maybe Jan 1st, that way people don’t have to do that sort of thing for themselves, the can just download and install OXT, after that release I’m going to be looking more at compiling the engines from source. I’d like to isolate and make a process for building just the engines, no externals, installer versions, or any of those peripheral things (some of which could be replaced or removed).",
+   "id": 1092,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2021-11-26T04:00:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11271#p11271\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 12, 2024 5:17 am</span></cite>\nI'm actually going the other direction and <strong class=\"text-strong\">downgraded</strong> a repurposed mac to 10.14 Mohave, the last macOS version that can run (and compile) 32bit code. I figure that's probably our best bet for compiling the engine on macOS.\n</div></blockquote>\n\nYes, I've got a mac mini that I'm trying this on for OSX compilation (want to retain 10.9 support). Also running on 10.14 for exactly that reason. You can install more versions of xCode on it with the 32-bit support, so it makes testing a lot easier.<br>\n<br>\nStill getting just as many errors there as on the windows compilation efforts. It seemingly makes no difference if I try for a 'debug' / 'release' or 'fast' compilation.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4932\" class=\"postimage\" alt=\"compile-errors.jpg\"></dt>\n\t\t\t\t\t\t<dd>compile-errors.jpg (541.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf it helps, here's the xCode SDKs, extracted for you, that you need for MacOS compilation (<a href=\"https://mega.nz/folder/dCUySBKY#8jYqI8VzRl2ZPaiL7SR6NQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4933\" class=\"postimage\" alt=\"xCode and SDK setup.jpg\"></dt>\n\t\t\t\t\t\t<dd>xCode and SDK setup.jpg (402.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(this should probably all be in the \"compiling from source\" section).<br>\nedit: moved.",
+   "id": 11276,
+   "notices": [],
+   "subject": "Re: Background Blip",
+   "time": "2024-10-12T07:24:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11305#p11305\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 1:16 pm</span></cite>\nHave you tried compiling the source from previous releases? <br>\nI guess 9.7.x was more beta testing than it is release quality, they had just made a release a month prior to dropping 'community'.\n</div></blockquote>\n\nI don't know if 9.7 was beta quality - it contains a lot of menu fixes judging by the release notes.<br>\n<br>\nI've just been going back as far as I can, with the various versions of MacOS X I have here.<br>\nThis is back in OSX 10.6.8, and LCC 6.6.6.<br>\nI get approx 1459 errors, + 188 warnings. The compile goes all the way to the end, but does not result in a valid \".app\".<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5132\" class=\"postimage\" alt=\"Screenshot at 2024-10-31 17-03-23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2024-10-31 17-03-23.png (217.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI wonder if the compile was ever set up to work without extensive insider knowledge of the process. It certainly does not seem to be documented. The sparse notes on the github pages do not go into extended details for when errors are produced. The most recent engine source does not mention which version of xCode and MacOS is the preferred compiler environment for MacOS. Likewise, I assume Visual Studio has to be from 2015?<br>\n<br>\nIn version 6.6.6 of the engine, it is mentioned that xCode 3.2.6 is used, which will mean MacOSX 10.6.8, hence my testing above. <br>\n<br>\nI'm assuming MacOS 10.14 for v9.7 of the engine, as you need to install multiple versions of xCode now - and some of those are 32-bit only. <br>\n<br>\nPerhaps someone who can get the compile to function could write a step-by-step how-to.<br>\n<br>\nOh, and just to clarify, this source is directly from livecode's github engine repo, with no modifications.",
+   "id": 11516,
+   "notices": [],
+   "subject": "Re: Background Blip",
+   "time": "2024-10-31T17:14:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>In version 6.6.6 of the engine, it is mentioned that xCode 3.2.6 is used, which will mean MacOSX 10.6.8, hence my testing above.<br>\n<br>\nI'm assuming MacOS 10.14 for v9.7 of the engine, as you need to install multiple versions of xCode now - and some of those are 32-bit only.</div></blockquote>\n10.6 + LC CE 6.x is going further back then I would care to wrestle with.<br>\nI imagine signing certificates for all of that stuff are all long expired. I've had to roll the system clock back a decade+ with a few signed installer .pkgs to (or use the excellent tool Pacifist) get them to install.<br>\n<br>\nI wouldn't be surprised if xCode 3.2.6 <em class=\"text-italics\">AND</em> some earlier version such as 2.4 xCode is needed for some .SDK that was included with it, because it seems the Engine was continuously supporting somewhat outdated versions of macOS all along the way.<br>\n<br>\nThe last time anyone 'in the know' mentioned what version of macOS they were compiling on, Monte said they were compiling on macOS 10.12 (Sierra, NOT macOS 12.x), which I don't think was a mistake. macOS 10.14 (Mohave) was the last to still supported 32bit code, which as of LC Community 9.6.1 they were still compiling a 32/64 bit FAT binary for the Mac Standalone Engine, so I think it must be 10.14, or 10.12. The nice thing about Extensions is that of they're 'lazy linked' to Libraries / APIs, they still can support features of newer OSes.",
+   "id": 11517,
+   "notices": [],
+   "subject": "Re: Background Blip",
+   "time": "2024-10-31T19:44:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Looking through github commits to the LCC source:<br>\n<a href=\"https://github.com/livecode/livecode/commit/0a2c3eb8a4088017febf27d5ebfcb6d0cce17df6\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/co ... d0cce17df6</a>\n<blockquote class=\"uncited\"><div># Menu items which don't have a mark now display correctly on Big Sur when running on ARM processors</div></blockquote>\n\nWhich leads me to believe that the 9.7.0-dp1 source in the github engine has the menu fixed for MacOS.<br>\nThere's probably ARM support in there too already reading that.<br>\n<br>\n<a href=\"https://github.com/livecode/livecode/commits/develop/engine?before=4606a10ea10b16d5071d0f9f263ccdd7ede8b31d+35\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/co ... de8b31d+35</a><br>\n<br>\nThere are also fixes for big sur too:<br>\n<a href=\"https://github.com/livecode/livecode/commit/b2ec2e0c1c7093e62d1aeb71f8c92fc6c465149f\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/co ... c6c465149f</a>\n<blockquote class=\"uncited\"><div>[[ Bug 23119 ]] Fix unresponsiveness of engine when scrolling on Big Sur<br>\nThis patch fixes an issue where the engine would become unresponsive when scrolling through text be clicking and dragging the selection beyond the bounds of the text field.</div></blockquote>\n\nSo, all very interesting - but you may all already be aware of this.<br>\nI have a fork (a backup????) of the engine <a href=\"https://github.com/tperry2x-uk/OpenXTalk-Community-DPE/tree/patch-3\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, however I'm not convinced it's the full copy of everything. I'm not 100% comfortable with all this unless I have a copy of it downloaded to my local storage and also a copy backed up in 2 locations too.<br>\n<br>\nI have more faith <a href=\"https://mega.nz/folder/padyERzI#n9C11KGVkb1EPiSaIYwX9A\" class=\"postlink\" rel=\"nofollow ugc noopener\">in this online version</a>, as that's what has been working for me so far (at least on Linux). When I have a working Mac and Windows compile, I'll aim to put everything into that folder so anyone can pick it up and produce a working compile (in theory).",
+   "id": 11526,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-02T09:34:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=347#p347\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 27, 2021 3:36 pm</span></cite>\nI was able to use gyp to generate the xcodeproj files (in \"build-mac\" which I uploaded to the repo) for building in Apple's XCode.\n</div></blockquote>\n\nCan you give me a direct link Paul, as I just can't find it.<br>\nI'd be interested in grabbing this gyp-generated folder, just to see if your version makes any difference.<br>\n<br>\nAlso, do you get the same number of errors in xCode when compiling that I do?<br>\nIf not - can you give me a complete 7z'd directory that I can download and test please. I have a MacOS 10.14 mac mini set up here with all the xCode versions installed, symlinked, and ready to go.",
+   "id": 11527,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-02T10:06:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11527#p11527\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 02, 2024 10:06 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=347#p347\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Sep 27, 2021 3:36 pm</span></cite>\nI was able to use gyp to generate the xcodeproj files (in \"build-mac\" which I uploaded to the repo) for building in Apple's XCode.\n</div></blockquote>\n\nCan you give me a direct link Paul, as I just can't find it.<br>\nI'd be interested in grabbing this gyp-generated folder, just to see if your version makes any difference.\\</div></blockquote>\nYes, as mentioned they were uploaded to the repo: <a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Community-DPE/tree/OpenXTalk-develop-1.963.1/build-mac/livecode\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... c/livecode</a><br>\n\n<blockquote class=\"uncited\"><div>\nAlso, do you get the same number of errors in xCode when compiling that I do?<br>\nIf not - can you give me a complete 7z'd directory that I can download and test please. I have a MacOS 10.14 mac mini set up here with all the xCode versions installed, symlinked, and ready to go.\n</div></blockquote>\nMy laptop took a dump, so I'm trying to sort that now and back up some things from its drive, so I'll try to get to this later, but you can always download the whole repo as a zip from the repos webpage.",
+   "id": 11530,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-02T16:19:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11530#p11530\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 02, 2024 4:19 pm</span></cite>\n...but you can always download the whole repo as a zip from the repos webpage.\n</div></blockquote>\n\nThe entire(?) thing! - that would probably take me all night and into the early hours of the morning!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nJust trying to download that build-mac folder. No idea what this cryptic squit is supposed to mean. I've exceeded some limit dictated down to me somehow? but this is the only thing I've tried to download from Github today.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5136\" class=\"postimage\" alt=\"except-when-you-cant.png\"></dt>\n\t\t\t\t\t\t<dd>except-when-you-cant.png (125.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nHow hard is it just to have a 'download folder' link.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_evil.gif\" width=\"15\" height=\"17\" alt=\":evil:\" title=\"Evil or Very Mad\"><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11456#p11456\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 24, 2024 1:11 am</span></cite>\nYou can download GitHub repos from their web UI, just not individual folders from a repo. I have a feeling that limitation was designed to prevent people from using it as if it were a free file hosting cloud service (although I'm sure there's people who still do that)...\n</div></blockquote>\nYes, me - for cases such as this.<br>\nFor all intents and purposes, that folder is '<em class=\"text-italics\">stuck</em>' in github at the moment - and I have no way to download it.<br>\nThis makes it not fit for purpose as far as I'm concerned. All of those downloader websites return a 403 error when trying to retrieve it. If you get your computer back up and running, I hope you have this folder stored 'locally' on there. If you can upload it to a free mega account, at least I can download that with no restrictions. That would be very much appreciated.<br>\n<br>\nI'm putting together VMs of each successful compile - just so I know I've always got them. QEMU is currently my preferred mode of operation at the moment. I've made a Linux VM with the successful compile (which is the same as in <a href=\"https://mega.nz/folder/padyERzI#n9C11KGVkb1EPiSaIYwX9A\" class=\"postlink\" rel=\"nofollow ugc noopener\">my mega link</a>). Currently coming in at about 10GB for the entire VM image.<br>\n<br>\nThe next step is to do the same for Windows, as I was so close to getting it working before. I filled up a 120GB SSD trying it, so will try again with a 250GB SSD instead. (edit: <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11559#p11559\" class=\"postlink\" rel=\"nofollow ugc noopener\">done</a>)<br>\n<br>\nThen, when I really want to give myself a headache, I'll save the mac version until last (which will probably have to be real hardware of some description - <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11532#p11532\" class=\"postlink\" rel=\"nofollow ugc noopener\">last paragraph here</a>).",
+   "id": 11533,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-02T19:22:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "It is amazing what Tom and Paul do to revive Livecode for us !!!<br>\n<br>\nMic",
+   "id": 11535,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-03T08:35:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I should mention though, that even getting the 9.7.0-dp1 build to compile on the mac, that would be really good and is my next goal. Whether that contains any menu fixes or not, will have to see. I might have to find a victim with Sonoma and see if I can spend all day crashing their mac for them  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 11564,
+   "notices": [],
+   "subject": "Re: Compiling from Source on Windows",
+   "time": "2024-11-04T21:35:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No victims with Sonoma round these parts: but a willing victim with Sequoia.<br>\n<br>\nReady to expose my neck to the blade.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 11566,
+   "notices": [],
+   "subject": "Re: Compiling from Source on Windows",
+   "time": "2024-11-04T21:48:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's a very kind offer, but what I mean is a Sonoma+ mac, with all the xCodes, prebuilts, xCode SDKs and such - comes in at over 68GB - and I need to sit there, compile, try a build &gt; make a standalone with a menu &gt; does it crash (yes?)... repeat.<br>\n<br>\nSo I'd need real MacOS Sonoma hardware in front of me I think.<br>\nI <em class=\"text-italics\">might</em> have someone's mac in mind - just depends if I can convince them at the weekend. A few beers might be in order.<br>\n<br>\nPlus I have to deal with 32 show-stopping errors currently.<br>\nThese are logic errors, memory leaks, and null pointer errors (these just might need setting to 'NULL' though).<br>\nThe memory leaks are definitely something I need to address, and explains perfectly why you get the MALLOC errors on MacOS currently in the 9.6.3 engine.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5143\" class=\"postimage\" alt=\"compile-errors.png\"></dt>\n\t\t\t\t\t\t<dd>compile-errors.png (1.02 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThat needs addressing first before any ARM-type shenanigans.",
+   "id": 11568,
+   "notices": [],
+   "subject": "Re: Compiling from Source on Windows",
+   "time": "2024-11-04T21:57:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11533#p11533\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 02, 2024 7:22 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11530#p11530\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 02, 2024 4:19 pm</span></cite>\n...but you can always download the whole repo as a zip from the repos webpage.\n</div></blockquote>\n\nThe entire(?) thing! - that would probably take me all night and into the early hours of the morning!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n</div></blockquote>\n\nSorry I have pretty good broadband I guess so I probably don't consider download time as much anymore as I should. I'll try to zip that folder up for you tonight. <br>\n<br>\nI will say that as a free file hoster GitHub was significantly faster for m last night for downloading large (my appImage version for example) files than MEGA was, in fact my other bandwidth use of streaming to TVs was causing buffering when it got up to about 5 or 6 Megabytes/sec max DL speed.",
+   "id": 11573,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-05T04:07:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11573#p11573\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 05, 2024 4:07 am</span></cite>\nSorry I have pretty good broadband I guess so I probably don't consider download time as much anymore as I should. I'll try to zip that folder up for you tonight. \n</div></blockquote>\nThank you, I'm not meaning to moan - just frustrating as being able to download should be a basic feature.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11573#p11573\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 05, 2024 4:07 am</span></cite>\nI will say that as a free file hoster GitHub was significantly faster for m[e] last night for downloading large files than MEGA was...\n</div></blockquote>\nThat's to do with how many parallel connections you have set for uploading and downloading. You can tweak that in settings &gt; transfers. Set to a lower number to not max-out your bandwidth  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5144\" class=\"postimage\" alt=\"Screenshot at 2024-11-05 06-14-27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2024-11-05 06-14-27.png (12.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(Mega web UI &gt; Settings &gt; Transfers)",
+   "id": 11574,
+   "notices": [],
+   "subject": "Re: Compiling from Source on macOS",
+   "time": "2024-11-05T06:17:46+00:00"
+  }
+ ],
+ "title": "Compiling from Source on macOS"
+}

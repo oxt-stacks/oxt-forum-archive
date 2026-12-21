@@ -1,0 +1,209 @@
+{
+ "forum": 8,
+ "id": 1251,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've started working on a Linux Tools library of sorts (currently just a regular non-library stack), that I would like to have functional parity to \"OXT macOS Tools\" as well as Linux specific functionality. Window Manager window manipulation is currently my main interest, and I have a few functions already that match some of that functionality, such as raising a specific window or minimizing ALL open windows (including windows opened by other apps), mostly using the wmctrl command (as opposed to xdtool) because I <em class=\"text-italics\">think</em> wmctrl <em class=\"text-italics\">should</em> be installed already with most Linux distros.<br>\n<br>\nI've also added a few other things like 'dark mode' detection (appearance set to 'Prefer Dark\"), theme name retrieval, get CPU and Kernel info. <br>\n<br>\nI'm asking for contributions of any sort of command lines that could be generally useful for apps running on a Linux. <br>\n<br>\nAs we know the Linux ecosystem is very diverse and therefore difficult to support every possible Linux distribution or configuration, and so I would prefer to stick to command line tools that are generally available in most distributions.<br>\n<br>\nEventually I'll make this into a script-only library (extension) that includes syntax definitions for the dictionary, can be loaded at start up and easily included with standalone apps. <br>\n<br>\nHere's my stack so far:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5340\" rel=\"nofollow ugc noopener\">GeneralLinuxTools.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(5.97 KiB) Downloaded 419 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 11954,
+   "notices": [],
+   "subject": "OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T18:25:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thinking about the Window Management things, I think those could eventually be moved to a \"Unified Window Management\" library, combining all the different implementations of the same functionality on various platforms into a single library that would automatically use the appropriate implementation for the type of system it is running on.<br>\n<br>\nSo for example, instead of the command <strong class=\"text-strong\">revealFileInFinder</strong> (which I've actually used quite a bit on macOS) this unifying library would have simply <strong class=\"text-strong\">revealFile</strong> and if it were running on macOS that would call my revealFileInFinder command behind the scenes.",
+   "id": 11955,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T18:32:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This is presumably a proposal for the next version of OXT 'Heavy' that never arrives: so why should we actually be interested in anything that just comes across as talk with nothing concrete to work with?<br>\n<br>\nYeah: tough, but apparently true.",
+   "id": 11956,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T18:49:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11954#p11954\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:25 pm</span></cite>\nI've started working on a Linux Tools library of sorts...mostly using the wmctrl command (as opposed to xdtool) because I <em class=\"text-italics\">think</em> wmctrl <em class=\"text-italics\">should</em> be installed already with most Linux distros.\n</div></blockquote>\nI'm also using \"xwininfo -id \" for linux window bits if that helps.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11954#p11954\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:25 pm</span></cite>\nI've also added a few other things like 'dark mode' detection (appearance set to 'Prefer Dark\"), theme name retrieval, get CPU and Kernel info. \n</div></blockquote>\nI have something similar, the tools palette chooses icons in OXT Lite depending if the user is in light or dark mode when the IDE loads.<br>\nIt has a custom property: \"cUsingTheme\" which gets set to either \"light\" or \"dark\" as it detects how the system appearance is set.<br>\nThe nice thing about that of course is you can just use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the cUsingTheme of stack \"revTools\"</code></pre></div>\nAnd do that from any stack in the ide to find out if it started in light or dark mode. What it doesn't do is provide dark or light mode detection for standalones, nor does it change if you change the system theme while the ide is open. The reason I'm not worried, is because changing the system theme while the ide is open will cause it to crash on Linux anyway, so...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11954#p11954\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:25 pm</span></cite>\nI'm asking for contributions of any sort of command lines that could be generally useful for apps running on a Linux. <br>\nAs we know the Linux ecosystem is very diverse and therefore difficult to support every possible Linux distribution or configuration, and so I would prefer to stick to command line tools that are generally available in most distributions.\n</div></blockquote>\nYes, absolutely - I can't second this enough. We never know what someone may (or may not have) installed.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11954#p11954\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:25 pm</span></cite>\nEventually I'll make this into a script-only library (extension) that includes syntax definitions for the dictionary, can be loaded at start up and easily included with standalone apps. \n</div></blockquote>\nThanks Paul. Very much appreciated and great work. It's good to see Linux getting some much needed attention.",
+   "id": 11957,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T19:03:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11956#p11956\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:49 pm</span></cite>\nThis is presumably a proposal for the next version of OXT 'Heavy' that never arrives: so why should we actually be interested in anything that just comes across as talk with nothing concrete to work with?\n</div></blockquote>\n\nYour comments across multiple topics have been particularly ascerbic as of late. What's going on Richmond? Has someone rattled your cage or something. This evening <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11951#p11951\" class=\"postlink\" rel=\"nofollow ugc noopener\">you all but accused me of software piracy without finding out the facts first</a>. Please don't take it out on us, whatever it is.<br>\n<br>\nEqually, why would Paul be in any rush to release anything? He only has to look at how any release is scrutinised and instantly shot down with negative comments. I personally don't blame him in the slightest for releasing something when he (and only he) feels absolutely ready to do so.<br>\n<br>\nWe aren't getting paid, we are just doing this because we want an open source xTalk project to continue. So we equally shouldn't have to take any squit - we aren't on contract as developers - yet you seem to expect us to be as responsive like we've got some service agreement in place.<br>\n<br>\nUltimately, feel free to have a go yourself at developing your own version, otherwise just let us get on with trying to do what we can. When we can.",
+   "id": 11958,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T19:04:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I did NOT accuse you of software piracy.<br>\n<br>\nWhat I did do is point out something you may have missed (being a bit younger than me).<br>\n<br>\nWhen we moved to the University of Southern Illinois at Carbondale in 1993 we were told we had to present ALL academuc assignments printed out from a computer.<br>\n<br>\nMy wife knew I had done some computer programming, and, wrongly, assumed I would know what we needed.<br>\n<br>\nOn our doormat appeared one of those 'things' from a store called 'Montgomery Ward' in which there were fancy pictures and something called an 'IBM compatible' with something called 'Windows', and something else called a 'Macintosh': cripes; I hadn't a clue.<br>\n<br>\nAnyway, as my maternal grandfather's name was McIntosh, and when I wear a kilt I wear Macintosh tartan: I went and bought a Mac L475.<br>\n<br>\nNow, there was NO word-processing program on the thing, so spoke to a 'Prof' (they are all Profs over there), at which point I was told to pop down to the multimedia lab for a COPY of Clarisworks 2 (i.e. a pirate copy). So, I did.<br>\n<br>\nHaving merrily recorded everything onto cassette tapes in the late 1970s I never gave it a backward thought.<br>\n<br>\nOnly in the UAE (oddly enough) did I work out that I, and a lot of other people were pirating software.<br>\n<br>\nWhen I moved to Scotland the attitude in the Uni' I worked in was just the same as in the USA.<br>\n<br>\nWhen I moved to Bulgaria, needing to get PCs up and running cheaply and efficiently I turned to Linux. And just as I turned to Linux it stopped being 'something for nutters', and offered just what I needed.<br>\n<br>\nThat is when GIMP, Inkscape, OpenOffice, and so on became available and properly functional for Macintosh computers.<br>\n<br>\nI would be extremely surprised if anyone between the ages of 50 and 75 has not used pirate software to a certsin extent.<br>\n<br>\nSo, obviously, having felt queasy about pirating software for quite some time, I rapidly moved over to using Open Source software.",
+   "id": 11959,
+   "notices": [
+    "Last edited by richmond62 on Tue Nov 19, 2024 5:54 am, edited 1 time in total."
+   ],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T19:53:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "And, as to Paul and when he chooses to release anything: that is, of course, entirely up to him. But how he expects anyone else to get excited about all the clever things he says he making without being able to try them out escapes me completely.<br>\n<br>\nAs my old History teacher, John Julian Pyttches (been looking for a chance to immortalise him for years), said, \"The proof of the pudding is in the eating.\"<br>\n<br>\nAND as nobody has had a bite for more than 2 years . . . well, imagine a pudding that has been sitting in the larder for 2 years.",
+   "id": 11960,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-18T19:59:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11956#p11956\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:49 pm</span></cite>\nThis is presumably a proposal for the next version of OXT 'Heavy' that never arrives: so why should we actually be interested in anything that just comes across as talk with nothing concrete to work with?<br>\n<br>\nYeah: tough, but apparently true.\n</div></blockquote>\n\nBecause:<br>\n1) You can use a library with OXT Lite, LC CE, LC Create Native (probably), or Richmond's Great IDE.<br>\n2) Being something that is using shell commands it could easily be ported to alternative engines (for example, I'm 100% sure I could get it working with OpenXION on basically any platform with a JavaVM).<br>\n<br>\nAlso, this is actually a direct result of me working on Linux, trying for another AppImage (or maybe other package format like FlatPack) build that (hopefully) won't have any focus issues with certain window managers.<br>\n<br>\nBut you certainly don't have to contribute to it or use it at all if you don't find any value to it, no skin off my back, and that is also the hard truth. I have a \"day job\" and I don't need to work on this at all, it's purely a labor of love <img alt=\"😘\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f618.svg\">",
+   "id": 11962,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-19T03:42:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11960#p11960\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 7:59 pm</span></cite>\nBut how he expects anyone else to get excited about all the clever things he says he making without being able to try them out escapes me completely.\n</div></blockquote>\n\nI literally attached the stack so you could try it out, copy the scripts and do whatever you want with them. The few that are in that stack already work fine with the Linux distros I've tried them on.",
+   "id": 11963,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-19T03:54:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11957#p11957\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 7:03 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11954#p11954\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 18, 2024 6:25 pm</span></cite>\nI've started working on a Linux Tools library of sorts...mostly using the wmctrl command (as opposed to xdtool) because I <em class=\"text-italics\">think</em> wmctrl <em class=\"text-italics\">should</em> be installed already with most Linux distros.\n</div></blockquote>\nI'm also using \"xwininfo -id \" for linux window bits if that helps.<br>\n...\n</div></blockquote>\nThanks Tom, I'll check out your scripts in OXT Lite, and try use the same revPref cProperty name. <br>\nLike you said an IDE pref is only good in the IDE nut not for including with standalone.<br>\nI was concerned about using any of X.org commands until I have a chance to check that they'll work with Wayland.",
+   "id": 11964,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-19T04:09:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11964#p11964\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 19, 2024 4:09 am</span></cite>\nI was concerned about using any of X.org commands until I have a chance to check that they'll work with Wayland.\n</div></blockquote>\nThat's a good point.<br>\nI've just checked using:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>echo $XDG_SESSION_TYPE</code></pre></div>\nand MX is using the older X11, not Wayland.<br>\n<br>\nHowever, I'm pretty sure when I was looking at the engine code for linux, it extensively uses the X11 window system. I don't think the engine currently utilises a wayland session in linux.",
+   "id": 11976,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-19T20:04:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11976#p11976\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 19, 2024 8:04 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11964#p11964\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 19, 2024 4:09 am</span></cite>\nI was concerned about using any of X.org commands until I have a chance to check that they'll work with Wayland.\n</div></blockquote>\nThat's a good point.<br>\nI've just checked using:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>echo $XDG_SESSION_TYPE</code></pre></div>\nand MX is using the older X11, not Wayland.<br>\n<br>\nHowever, I'm pretty sure when I was looking at the engine code for linux, it extensively uses the X11 window system. I don't think the engine currently utilises a wayland session in linux.\n</div></blockquote>\n\nIt seems that a lot of Linux software to still built on (40+year old) X11 even though (or perhaps because of) it's been in 'maintain-only' development for a long long time now, no new features are added to it. X11 has security weakness that Wayland doesn't have, however I've read a lot of people saying that Wayland still doesn't have feature parity to X11, so Wayland is not a 100% 1:1 replacement for X11 windowing yet, even after 15 years of development.",
+   "id": 11978,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-19T23:02:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Freedesktop screen saver control useful for things like games or presentations:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get shell(\"xdg-screensaver suspend\" &amp;&amp; the WindowID of this stack) -- Suspends Screensaver and Screen-Sleep as long as the stack window is still open or until resumed:\nget shell(\"xdg-screensaver resume\" &amp;&amp; the WindowID of this stack)\nget shell(\"xdg-screensaver activate\") -- Runs screensaver immediately, may also lock the screen\nget shell(\"xdg-screensaver lock\") -- Lock the screen immediately.\nget shell(\"xdg-screensaver reset\") -- Turns screensaver off, If screen was locked it should ask to log back in.\nget shell(\"xdg-screensaver status\") -- returns screensaver info: auto-on inactivity time period or disabled.\n</code></pre></div>\nPage with info on various methods and bindings for creating 'Notifications' (those 'Toaster\"pop-up messages)<br>\n<a href=\"https://wiki.archlinux.org/title/Desktop_notifications\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://wiki.archlinux.org/title/Desktop_notifications</a><br>\nand doing that using DBus specifically <a href=\"https://specifications.freedesktop.org/notification-spec/latest/protocol.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://specifications.freedesktop.org/ ... tocol.html</a><br>\nYour Linux must have a \"Notifications Center\" daemon for Pop-Up Notifications to work.<br>\n<br>\nFD Specification for UI Icon names: <a href=\"https://specifications.freedesktop.org/icon-naming-spec/0.8/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://specifications.freedesktop.org/ ... -spec/0.8/</a><br>\n<br>\nA lot of links from <a href=\"http://www.freedesktop.org\" class=\"postlink\" rel=\"nofollow ugc noopener\">www.freedesktop.org</a> lead to '404' which seems odd to me considering so many elements of Linux environments are built upon the specifications that are supposed to be there.<br>\n<a href=\"https://www.freedesktop.org/wiki/Specifications/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.freedesktop.org/wiki/Specifications/</a>",
+   "id": 11983,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-20T03:26:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think I've posted this before, but here's some 'RevealFile\" in File Manager methods for all three supported desktop platforms:<br>\n<br>\nWindows:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Explorer /select,[filepath]</code></pre></div>\nMac:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>open -R [filepath]</code></pre></div>\nLinux (would prefer to stick to generic FreeDesktop methods and tools):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dbus-send --print-reply --dest=org.freedesktop.FileManager1 /org/freedesktop/FileManager1 org.freedesktop.FileManager1.ShowItems array:string:\"file:///path/to/file.ext\" string:\"\"\n</code></pre></div>\n\nMost Linux file managers, such as Nautilus, it seems that if you know which one the distro is using, you can pass a file path to the File manager app and they will open a window of the directory of that file.",
+   "id": 11984,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-20T03:40:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "You might already know this, but I just thought I should point out that environmental variables are available in the Engine as globals, so you don't need to use shell (\"echo $XDG_SESSION_TYPE\"), you can use it directly in your scripts \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put $XDG_SESSION_TYPE</code></pre></div>\nAnd see all available environmental variables from the globals tab of the message box stack.",
+   "id": 11987,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-20T06:26:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's all great information, and will definitely go in my reference notes.<br>\nSome of it I knew about already (environment variables), as I use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if $DESKTOP_SESSION_WM or $DESKTOP_SESSION is among the items of tFixDistros then...</code></pre></div>\nwithout having to run the shell commands.<br>\n<br>\nOther bits you mention though, I didn't know about - so thanks for those. Much appreciated.",
+   "id": 11988,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-20T08:29:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've spent the weekend (mostly meeting up with old friends for sort of a wake, but in between) I installed a few different Desktop Environments in MX Linux and I now FINALLY know exactly which Window Manager does the crazy dual window problem with OXT 'widgets' (including 'classic' Player control in that) that have 'native' rendering (ie. a separate process that renders into an area in stack window). It's the custom version of Mutter that comes with Budgie that has this particular problem so I'm going to say that Mutter/Budgie desktop is not fully OXT compatible. It works so long as you don't use Browser Widget or Player Controls (but that's not very 'HyperMedia' is it?).",
+   "id": 12134,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-25T18:50:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "GNOME Metacity (Marco) and GNOME-Shell also do not work with 'Native' views (again that's fusing the rendering from an external process onto a card window, as the Player control and Browser widgets do), which exhibit behavior similar 'dual window' problem as with Mutter, except with Metacity getting the window list with the phantom window, using wmctrl -l yeilds an error:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>X Error of failed request:  BadWindow (invalid Window parameter)\n  Major opcode of failed request:  20 (X_GetProperty)\n  Resource id in failed request:  0x5e00007\n  Serial number of failed request:  17\n  Current serial number in output stream:  17\n</code></pre></div>\nSomethings definitely broken with 'Native Layer' on Linux when using certain Window Managers, I intend to make a list of exactly which ones.<br>\n<br>\nThis stack is helping and I'm adding to it a little.<br>\nI've added handler to get the current default File Manager's name, (returns Nautilus,Dolphin,Caja,etc.)",
+   "id": 12139,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-26T05:11:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12134#p12134\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 25, 2024 6:50 pm</span></cite>\n...which Window Manager does the crazy dual window problem with OXT 'widgets'... (ie. a separate process that renders into an area in stack window). It's the custom version of Mutter that comes with Budgie...so I'm going to say that Mutter/Budgie desktop is not fully OXT compatible. It works so long as you don't use Browser Widget or Player Controls (but that's not very 'HyperMedia' is it?).\n</div></blockquote>\nThat's some good detective work. Thanks Paul. I think the 'hyperMedia' thing might have been cast aside a long time ago (pretty much when Apple dropped Quicktime). It certainly made everything harder.<br>\nWould this also be the problem with Chromebooks spawning each window as a separate process I wonder?",
+   "id": 12140,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-26T06:26:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12139#p12139\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 26, 2024 5:11 am</span></cite>\nThis stack is helping and I'm adding to it a little.<br>\nI've added handler to get the current default File Manager's name, (returns Nautilus,Dolphin,Caja,etc.)\n</div></blockquote>\n\nWindow manager:<br>\n\"Name: Metacity (Marco)\"<br>\nSeems to play nicely.",
+   "id": 12141,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-26T06:35:09+00:00"
+  }
+ ],
+ "title": "OpenXTalk Linux Tools Library proposal"
+}

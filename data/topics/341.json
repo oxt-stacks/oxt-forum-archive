@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 341,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://downloads.livecode.com/livecode/10_0_0/LiveCodeNotes-10_0_0_dp_4.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://downloads.livecode.com/livecode ... 0_dp_4.pdf</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=381\" class=\"postimage\" alt=\"Screen Shot 2022-06-01 at 1.29.20 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2022-06-01 at 1.29.20 PM.png (86.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIS there anyway we can leverage this?",
+   "id": 1912,
+   "notices": [],
+   "subject": "Mortal Engines",
+   "time": "2022-06-01T10:30:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=382\" class=\"postimage\" alt=\"Screen Shot 2022-06-01 at 2.08.44 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2022-06-01 at 2.08.44 PM.png (46.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 1913,
+   "notices": [],
+   "subject": "Re: Mortal Engines",
+   "time": "2022-06-01T11:09:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That would be great to see in OXT, however I don't think the folks up north would offer up their code voluntarily.<br>\nThere's always a force decompiler method..., but that would be a bit naughty.",
+   "id": 1914,
+   "notices": [],
+   "subject": "Re: Mortal Engines",
+   "time": "2022-06-01T17:13:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "(in fact, it would probably be in breach of any licensing... blah blah blah).",
+   "id": 1915,
+   "notices": [],
+   "subject": "Re: Mortal Engines",
+   "time": "2022-06-01T17:15:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I do now have an (Intel based) rig that's running macOS Monterey so theoretically I could or someone else could TRY to build the engines for M1 Architecture (which would probably be a more sensible name to use in the SB stack, or AArch64 / ARM64). It seems there was preliminary pushes on github towards that end before LC returned to closed-source.<br>\n<br>\nBut as far as leveraging any of LC Ltd's work after Aug. 31st 2021, no we can't use anything 'over there' that isn't open source GPL3 or a more permissive license ( so we could wrap PDFium as an builder extension like they did, but we can not use their non-GPL wrapper, we would have to make our own). You can pretty much forget about the notion of them being any help to an open-source effort. They don't even openly host the pre-built binaries you need to build from source since then (behind PW protected now). The fact that they immediately removed all the prebuilt installers of the community edition (until public outcry got them to re-upload) seemed like a pretty hostile move in regards to the open source version, despite the claim that they 'fully respect their open-source legacy'.<br>\n<br>\nThere are other open xTalk environments which should run native (or near native) on M1. There's several that run on JS. and OpenXION which runs on JVM. I'm not sure what Uli's license for StackSmith is (GPL?), but since that's macOS only (although I do think the 'engine' part, the 'Hammer' script interpreter can be built for other platforms) I'd bet that could be more easily compiled to run on M1 than LCC.<br>\n<br>\nI think OXT should stay open to supporting/using other open-source engines. <br>\n<br>\nI quite like OpenXION and would be interested in helping to further that effort (or any other FOSS xTalk really) by adding a cross-platform GUI framework of some kind (JAVA has a bunch <a href=\"https://stackoverflow.com/questions/7358775/java-gui-frameworks-what-to-choose-swing-swt-awt-swingx-jgoodies-javafx\" class=\"postlink\" rel=\"nofollow ugc noopener\">available that could be tapped</a>). I made a quick OpenXION library that replace it's built-in text-based Answer (incl.File/Folder)/Ask dialogs with AppleScript's GUI dialogs, and also did some successful tests in trying to do the same using Python GUI stuff (so it could be cross platform). OpenXION has some nice object oriented syntax, but has (by default) a text/console only interface (like the 'server' version of LCC/OXT, or running the engine with the no-UI CLI option). OpenXION also has cross-platform speech and the 'playSentence' form of the Play command out of the gate (although those features may rely on some part of Oracle's JVM as those features don't seem to work with OpenJDK / non-Oracle builds of JVM).",
+   "id": 1919,
+   "notices": [],
+   "subject": "Re: Mortal Engines",
+   "time": "2022-06-02T13:54:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a new feature that's something I've already had to deal with in builder (working on the HIDAPI wrapper), by exposing internals that were already there. The Builder FFI binding string for internals is simple. This bit of info from latest release notes actually helps clarify these string conversion functions for me. What is still unclear to me (I have yet to look into it much) is the how-to of the syntax for making those language definition modules in order to extend the builder language variant. \n<blockquote class=\"uncited\"><div>\nText encoding and decoding<br>\nNew syntax has been added to allow encoding strings to, and from, a variety of different text encodings.<br>\nThe encode using &lt;text-encoding&gt; statement encodes a string to binary data, and the decode using &lt;text-encoding&gt; statement does the converse. In both cases, how characters<br>\nmap to bytes is determined by the specified text-encoding :<br>\nascii : the 7-bit ASCII character set<br>\nnative : the native character set of the platform ( MacRoman on macOS and iOS, Windows-1252 on Windows, and ISO8859-1 on Android, Linux and Web).<br>\nutf8 : the utf-8 encoding<br>\nutf16 : the utf-16 encoding in the byte order of the platform<br>\nutf16le , utf16be : the utf-16 encoding in little-endian and big-endian byte order<br>\nrespectively<br>\nutf32 : the utf-32 encoding in the byte order of the platform<br>\nutf32le , utf32be : the utf-32 encoding in little-endian and big-endian byte order<br>\nrespectively<br>\nIn cases where characters cannot be encoded into the specified text encoding, the character is<br>\nencoded as ?. <br>\n<br>\nExample:<br>\nencode \"lorem ipsum\" using utf8<br>\ndecode the result using utf8 into tFooString\n</div></blockquote>\n\nThey seem to be headed towards making LCS language have Builder variant features. Like array literals or the 'nothing' keyword for examples. Perhaps they'll just merge the two languages eventually.",
+   "id": 1920,
+   "notices": [],
+   "subject": "Re: Mortal Engines",
+   "time": "2022-06-02T18:26:08+00:00"
+  }
+ ],
+ "title": "Mortal Engines"
+}

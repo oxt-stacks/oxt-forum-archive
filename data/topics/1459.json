@@ -1,0 +1,57 @@
+{
+ "forum": 2,
+ "id": 1459,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I am getting an error message from the Property Inspector in OxTLite 1.11 <br>\n<br>\nline 821. cannot find stack<br>\n...<br>\nhFixPropertyPopup<br>\nstack: .../Toolset/palettes/behaviors/revInspectorbehavior.livecodescript<br>\n<br>\n<br>\nline 821 of the handler hFixPropertyPopup in the stack revInspectorbehavior.livecodescript is<br>\nset the destroystack of stack tTryDestroyAndCloseStack to true<br>\n<br>\nbut delving into what tTryDestroyAndCloseStack is .. presumably a temporary stack ..  is beyond me at the moment, but perhaps Tom or Dan have been making some changes in this area, or has something in my installation been corrupted?? <br>\n<br>\nIt is not a fatal error, just I now get the error dialog popping up whenever I access the Property Inspector<br>\n<br>\nBTW when I did a Forum search for \"hFixPropertyPopup\" to see if this had already been reported it said that word is too common to search for, which is rather amusing.",
+   "id": 14935,
+   "notices": [],
+   "subject": "hFixPropertyPopup",
+   "time": "2025-05-09T23:54:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have enclosed the offending line with a \"if stack tDestroyStackAndCloseStack exists then...\" wrapper<br>\n<br>\nFixes - well patches over ... that error but now I get an error later in the same behaviour script in handler<br>\nhFixPropertyWithClose<br>\n<br>\nso will apply a similar bandaid, but I am a surgeon wielding a knife in the dark.",
+   "id": 14936,
+   "notices": [],
+   "subject": "Re: hFixPropertyPopup",
+   "time": "2025-05-10T00:09:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That fixed the problem<br>\n<br>\nI can't quite see what triggered the problem in the first place, my copy of OxTLite seemed to think a temporary stack associated with  inner glow or some such was open. So I don't know if this was just something on my installation or will occur for other users.<br>\n<br>\nI note there was already a similar patch in place in the hFixPropertyWithClose handler, possibly dating back to LC CE (?), placing a try statement around the attempt to close the temporary stack, but it needed to enclose a previous line which also attempted to access the stack.",
+   "id": 14937,
+   "notices": [],
+   "subject": "Re: hFixPropertyPopup",
+   "time": "2025-05-10T00:53:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Sorry you're having Mac Inspector troubles. I have not encountered this in Win11 OXT Lite 1.11. I'll look, but like you, don't like poking at the insides. Tom and Paul are better. Terry",
+   "id": 14958,
+   "notices": [],
+   "subject": "Re: hFixPropertyPopup",
+   "time": "2025-05-12T20:45:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I cannot reproduce the Inspector problem in Win11 and OXT Lite 1.11. Does this occur with all Inspectors or one type? What MacOS?<br>\nI was able to fix the Label field tooltip problem, hopefully pushed with auto-update. Terry",
+   "id": 14999,
+   "notices": [],
+   "subject": "Re: hFixPropertyPopup",
+   "time": "2025-05-16T20:40:05+00:00"
+  }
+ ],
+ "title": "hFixPropertyPopup"
+}

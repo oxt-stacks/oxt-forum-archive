@@ -1,0 +1,157 @@
+{
+ "forum": 2,
+ "id": 1282,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Gotten back to playing with this thing, and I came across the \"load\" command. It looks straightforward but doesn't seem to do anything useful. Yes, I know about \"put url\" and that of course works fine, but this is something else, and I'm working at the engine level so I can't just use put, I don't see any use the \"load\" command in the ide, so it really looks like this is some prehistoric artifact that maybe never did work properly.<br>\n<br>\nHas anyone used the load command before? Any idea what it takes to get it working? The dictionary entries don't help (and don't work either).",
+   "id": 12497,
+   "notices": [],
+   "subject": "\"load\" command?",
+   "time": "2024-12-10T01:49:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Not sure what you're looking at in the engine source, but there's syntax for TWO different forms of the 'load' command that I know of.<br>\n<br>\nThe one used with revLibURL:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>load [URL] url [with message callbackMessage]</code></pre></div>\n\nAnd the one that is for loading Extension Modules:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>load extension {from file filePath | from data moduleData} [ with resource path resourcePath ]\n</code></pre></div>",
+   "id": 12499,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-10T02:27:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Right. I got that. I'm trying to use the 'load url' form to load a file, which should load the file into cache memory.<br>\nWhat I get is an error that the load has started but never finishes.",
+   "id": 12506,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-10T06:29:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12506#p12506\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 10, 2024 6:29 am</span></cite>\nRight. I got that. I'm trying to use the 'load url' form to load a file, which should load the file into cache memory.<br>\nWhat I get is an error that the load has started but never finishes.\n</div></blockquote>\nI've used load for network I/O, but not local file I/O.<br>\n<br>\nstrace show anything useful?",
+   "id": 12510,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-10T11:26:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can use the load command on local files, not just network locations:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"file://home/user/Documents/delivery-address.odt\" into tLocalfile\n   load URL tLocalfile\n   put URL tLocalfile into tData\n   if line 1 of tData is not empty then answer \"loaded something\" &amp; return &amp;¬\n   line 1 of tdata\nend mousedown\n</code></pre></div>\n\nFrom the dictionary:\n<blockquote class=\"uncited\"><div>Use the load command to pre-fetch a file from the Internet in order to speed up access when using it in an expression with the  URL keyword.<br>\nTo use a file that has been downloaded by the load command, refer to it using the URL keyword as usual. When you request the  original URL, OpenXTalk uses the cached file automatically.</div></blockquote>",
+   "id": 12577,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T10:22:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Yep - that's what the dictionary says.<br>\nBut that has the same result if you comment the \"load\" command. And since the load command is not blocking, you're not necessarily giving enough time for it to complete.<br>\nTry this (and press the button a couple of times):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   local tLocalfile\n   put \"file://home/user/Documents/delivery-address.odt\" into tLocalfile\n   load URL tLocalfile with message \"loaded\"\n   put the result &amp; cr after msg\nend mousedown\n\non loaded\n   put \"the file is loaded into cache memory\" &amp; cr after msg\nend loaded</code></pre></div>\n\nAt any rate, I've realized that the \"load\" command isn't really going to do what I want, so this is no longer a burning issue for me.",
+   "id": 12594,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T18:56:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>what the dictionary says</div></blockquote>\n\nDunno how often I'd rely on that!   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 12596,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T19:13:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12594#p12594\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 14, 2024 6:56 pm</span></cite>\nYep - that's what the dictionary says.<br>\nBut that has the same result if you comment the \"load\" command. And since the load command is not blocking, you're not necessarily giving enough time for it to complete.\n</div></blockquote>\n\nYes, just really for illustrative purposes, just so show that the load command is used to preload either a local or remote URL in. As it's a 1kb file in this case, loaded from a local SSD, then it is fetched in time. I know what you mean though, seems to have limited use.",
+   "id": 12597,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T19:27:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12596#p12596\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 14, 2024 7:13 pm</span></cite>\n<blockquote class=\"uncited\"><div>what the dictionary says</div></blockquote>\nDunno how often I'd rely on that!   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\nJust imagine, when it's sorted out though - it should actually be a useful thing to have.",
+   "id": 12598,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T19:28:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "<blockquote class=\"uncited\"><div>just so show that the load command is used to preload</div></blockquote>\n\nYes, but whether it actually does that or not is a question.<br>\nThe fact that the load command always returns an error in the result and seems never to finish loading isn't encouraging.",
+   "id": 12599,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T19:44:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12599#p12599\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 14, 2024 7:44 pm</span></cite>\nYes, but whether it actually does that or not is a question.<br>\nThe fact that the load command always returns an error in the result and seems never to finish loading isn't encouraging.\n</div></blockquote>\n\nI think you are right. If I use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>wait until URLStatus(tLocalfile) is \"cached\"</code></pre></div>\nit'll just freeze the IDE, implying it never actually loads anything.<br>\n<br>\nI stopped using all internal URL commands provided by the engine, in favour of system installed curl or wget - as they are a lot more reliable. For me at least, all the <strong class=\"text-strong\">put URL</strong> / <strong class=\"text-strong\">get URL</strong> commands seem to be sporadic. Sometimes they work, sometimes not.",
+   "id": 12600,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-14T20:01:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12599#p12599\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 14, 2024 7:44 pm</span></cite>\n<blockquote class=\"uncited\"><div>just so show that the load command is used to preload</div></blockquote>\n\nYes, but whether it actually does that or not is a question.<br>\nThe fact that the load command always returns an error in the result and seems never to finish loading isn't encouraging.\n</div></blockquote>\nDoes the error also occur when using the load command to download from the Internet?",
+   "id": 12601,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-15T04:11:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "No, seems to be happy with https:// urls. Just not file://",
+   "id": 12602,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-15T06:36:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12602#p12602\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 15, 2024 6:36 am</span></cite>\nNo, seems to be happy with https:// urls. Just not file://\n</div></blockquote>\nI've never heard of this being tested with local files. It perhaps could be made to work by mapping the syntax to what happens with \"put url\".<br>\n<br>\nBut since you have \"put url\", what were you looking for \"load url\" to do differently?",
+   "id": 12603,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-15T08:13:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "I'm implementing global constants so they can be defined in one file and #included. I originally thought the load mechanism would be the best way of getting a text file into memory but it turns out that's not the case anyway.",
+   "id": 12608,
+   "notices": [],
+   "subject": "Re: \"load\" command?",
+   "time": "2024-12-15T16:55:48+00:00"
+  }
+ ],
+ "title": "\"load\" command?"
+}

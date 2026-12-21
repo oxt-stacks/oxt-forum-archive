@@ -1,0 +1,77 @@
+{
+ "forum": 21,
+ "id": 2106,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I want to delete a batch of controls, as listed in eg <br>\nput the control names of group \"myGroup\" into myList <br>\nThe controls are of different kinds (fields, graphics etc). easy enough ...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>repeat for each line tName in myList\n     delete control tName\nend repeat\n</code></pre></div>\n\ndoesn't work.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>repeat for each line tName in myList\n     put the kind of control tName into tType\n     delete tType tName\nend repeat\n</code></pre></div>\n\nalso doesn't work<br>\n<br>\nThe only syntax which is accepted is\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>delete field tName -- for a field\ndelete graphic tName -- for a graphic, etc\n</code></pre></div>\nA switch statement on tType is the workaround, but it is a bug<br>\n<br>\n[BTW, Tom, a couple of niggles about repeat<br>\n1. the code inside a repeat loop is not indented until you supply the closing end repeat, in contrast to if and switch statements<br>\n2. if you are tired and emotional, and instead of typing <br>\nend repeat <br>\nyou type <br>\nend if<br>\n the formatter very happily formats it as if it was correct syntax, the parser does not give an error, it just skips the repeat loop as if it is not there. Which made me more tired and emotional.]",
+   "id": 23498,
+   "notices": [],
+   "subject": "delete object",
+   "time": "2026-07-30T08:28:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23498#p23498\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 30, 2026 8:28 am</span></cite>\nI want to delete a batch of controls, as listed in eg <br>\nput the control names of group \"myGroup\" into myList <br>\nrepeat for each line tName in myList<br>\ndoesn't work.<br>\nrepeat for each line tName in myList<br>\nalso doesn't work\n</div></blockquote>\nNo, it won't do. I've not implemented that.<br>\n<br>\nHowever, it would also be nice to be able to return a list of controls of this card (or card \"name\"), so I'll add:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the controls of this card </code></pre></div>\n\nWas thinking about how you'd do this. I know this is a bit 'hacky', but you could currently do it like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on delControls\n   put the controls of this card into myList\n   \n   repeat for each line tName in myList\n      put word 1 of tName into myKind\n      put tName into tObjectName\n      delete word 1 of tObjectName\n      put \"delete\" &amp;&amp; myKind &amp;&amp; tObjectName into tCmd\n      do tCmd\n   end repeat\nend delControls</code></pre></div>\n\nI don't like it though, so will add syntax to achieve it in a nice-looking way.",
+   "id": 23503,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-07-30T16:27:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Edit: following on from my 'hacky' post above (self-scathing quote , aimed at myself  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\nI have implemented this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on delControls\n   put the controls of this card into myList\n   \n   repeat for each line tName in myList\n      put the kind of control tName into myKind\n      put the name of control tName into myName\n      \n      delete control myKind &amp;&amp; myName\n   end repeat\nend delControls</code></pre></div>\n\nI think that reads a little better. Now for the other part of your post... the bit about the emotion...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 23504,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-07-30T16:54:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23498#p23498\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 30, 2026 8:28 am</span></cite>\n[BTW, Tom, a couple of niggles about repeat<br>\n1. the code inside a repeat loop is not indented until you supply the closing end repeat, in contrast to if and switch statements<br>\n2. if you are tired and emotional, and instead of typing <br>\nend repeat <br>\nyou type <br>\nend if<br>\n the formatter very happily formats it as if it was correct syntax, the parser does not give an error, it just skips the repeat loop as if it is not there. Which made me more tired and emotional.]\n</div></blockquote>\n\nSorry to add to the emotion levels.<br>\n(yeah, that's really hypocritical of me isn't it -- I can't tell you not to get emotional). But then, I've had a few days away from staring at this forum (does wonders).<br>\n<br>\nI worked out the issue with the repeat.<br>\nThe script editor syntax check only matched lines ending with the word repeat, not lines like repeat 5 times or repeat forever. This is why repeat loops didn't auto-indent until end repeat was supplied, unlike if ... then (which ends with then).<br>\n<br>\nI probably didn't explain that very well.<br>\n<br>\nThe formatter silently accepted mismatched end statements -- it blindly decreased indent for any end if/end repeat/end switch without checking if it matched the opening block type. Typing \"end if\" instead of end repeat would happily un-indent everything as if it were correct.<br>\n<br>\nThe script parser silently skips unclosed repeat loops -- When end if is typed instead of end repeat, the repeat handler collects it as a loop body command. The loop is never closed. At handler end, the unclosed loop was silently abandoned — no error, the loop just vanished. This is the most annoying bug you've run up against...<br>\n<br>\nI'm correcting those now. This may set me back a day, but it's worthwhile.<br>\n<br>\nEdit:<br>\nTo fix this, I'm going to remove the auto newline dropdown when someone types:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if [something] then\n   -- would normally drop down here</code></pre></div>\n\nnow does nothing. leaves it up to the user.<br>\nThis auto-formatting is what is breaking the end repeat/end if detection.<br>\n<br>\n(me, trying to be too clever again)",
+   "id": 23505,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-07-30T17:15:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom, I look forward to the outcome of all this. <br>\n<br>\nFormatting issues are always complicated. Hitting return after a repeat or if- else etc can still end up ending up with the insertion cursor in the place, I presume owing to a timing issue of when the indenting operation occur. And that is probably dependent on the browser and other stuff not entirely under your control. For example in Safari the script editor is getting really slow with a script of 480 or so lines. I doubt if you can do anything about that ... except possibly: is it possible to have a menu item to toggle code colouring on/off? It might be nice to see if that would restore responsiveness to the editor.<br>\n<br>\n...<br>\n<br>\nbut to get back to the main topic, I may have not have expressed myself properly about the delete command<br>\n<br>\nCurrently you can<br>\n<br>\ndelete field \"foo\"<br>\n<br>\nbut not<br>\n<br>\ndelete control \"foo\"<br>\n<br>\nAll I was interested in was being allowed to use the generic type \"control\" instead of having to find the explicit type/kind. This seemed to me small oversight in the parser.<br>\n<br>\nThe rest of my post was rambling about some three-line attempts to get around this. But if your changes allow more implicit methods of referencing  the target that's always a good move too.",
+   "id": 23508,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-07-31T02:33:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23508#p23508\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jul 31, 2026 2:33 am</span></cite>\nFormatting issues are always complicated. Hitting return after a repeat or if- else etc can still end up ending up with the insertion cursor in the place, I presume owing to a timing issue of when the indenting operation occur. And that is probably dependent on the browser and other stuff not entirely under your control. For example in Safari the script editor is getting really slow with a script of 480 or so lines. I doubt if you can do anything about that ... except possibly: is it possible to have a menu item to toggle code colouring on/off? It might be nice to see if that would restore responsiveness to the editor.\n</div></blockquote>\n\nI've yet to find the issue with return after a repeat or if-else etc, but then I don't ever use Safari.<br>\nI was actually adding <em class=\"text-italics\">more</em> to the script editor... if Safari can't cope, well...<br>\n<br>\nI've been using Chrome and Firefox for testing. Not seeing any slowdowns there, even on 20+ year old hardware.<br>\nI even went and tested on a pi. I think the challenge there was just getting a browser even open  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nWebtalk also works fine on what was a £112 Chromebook (now worth £10, if that, given that it's 12 years old). So I've been testing on real legacy hardware. Even using some of your more demanding previous test scripts, these haven't taxed it too much. <br>\n<br>\nI'll go dig out a mac today and see what Safari does. I was trying to get a release \"out the door\", but you keep finding other things. (In all fairness, they do need fixing though)<br>\n<br>\nAt the very least, I'll add a checkbox to turn off script colouring (coloring).... I'll just call it \"cols.\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"><br>\n<br>\nEdit: wow! I see what you mean. Old mac dug out of storage:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10849\" class=\"postimage\" alt=\"safari.png\"></dt>\n\t\t\t\t\t\t<dd>safari.png (125.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWith script colour formatting turned on, performance is abysmal. Even resizing the window sucks.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10847\" class=\"postimage\" alt=\"cols.png\"></dt>\n\t\t\t\t\t\t<dd>cols.png (116.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHave added this and it makes it fast again.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10848\" class=\"postimage\" alt=\"no-cols.png\"></dt>\n\t\t\t\t\t\t<dd>no-cols.png (93.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs I say, don't know why Safari in particular is getting hung up over this.<br>\nTested on Firefox and Chrome on the same mac, and coloured script editing is as smooth as butter.",
+   "id": 23510,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-07-31T04:36:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Safari was at *one point in time* faster than any of its competitors, hence Apple's bold claims, but I think other browsers, certainly Firefox, caught up; I think the claim was based mostly on loading pages, rather than javascript performance generally. Safari is still pretty good  but in this particular aspect of colour-coded rendering it was approaching unuseable. Turning off colour-coding does the trick ---  except have you brightened the text in dark mode, darkened the text in light mode, when colour-coding is off? - yet to test this myself. <br>\n<br>\n(I presume the default textcolor can be user-set? I have a feeling that question was already asked..)",
+   "id": 23525,
+   "notices": [],
+   "subject": "Re: delete object",
+   "time": "2026-08-02T01:27:15+00:00"
+  }
+ ],
+ "title": "delete object"
+}

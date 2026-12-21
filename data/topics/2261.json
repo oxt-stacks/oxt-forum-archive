@@ -1,0 +1,57 @@
+{
+ "forum": 10,
+ "id": 2261,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This is BlackJack game stack that I started when I was a teenager as a learning exercise in HyperCard, some time in the late 1980s or early 1990s. The original used a (copyrighted) font called \"Linotype Game Pi\". Using a Postscript or Truetype font was one way to use scalable vector graphics in a HyperCard stack back then. When I started to get into LiveCode around 2014, I converted this stack with LC CE 6.5.2 on MacOS 10.6 (SnowLeo), which was the last <em class=\"text-italics\">community</em> version until recently to be able to import HC stacks. I used it as a test project for test building of Android apps, it only ever had very basic \"21\" game play. I'd never been to a Casino when I was a teen so I had no clue how Casino-style BlackJack actually worked when I first wrote it. There was no Wikipedia back then (it was still being prototyped in HyperCard  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> ) to look up common Casino rules...<br>\n<br>\nYesterday morning, inspired by Seth's mobile space shooter game, I decided to give Claude a crack at it.<br>\n<br>\nNow with the help of Claude (free chat account) I was finally able to implement a chips/betting system, chips graphical display, double, split, etc. Claude added animation to the chips, and I also added some sound effects...<br>\n<br>\nPlease try it online:<br>\n<a href=\"https://paulmcclernan.github.io/BlackJack_OXTWebstack/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://paulmcclernan.github.io/BlackJack_OXTWebstack/</a><br>\n<br>\nThe GitHub 'Pages' repo that comes from is here:<br>\n<a href=\"https://github.com/PaulMcClernan/BlackJack_OXTWebstack\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/BlackJack_OXTWebstack</a><br>\n<br>\nMIT licensed, since I know I could've built this stack ontop of WebTalk, or just about any xTalk engine, so according to LC's official interpretation, the content of this stack is NOT subject to the GPLv3 license!   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 26280,
+   "notices": [],
+   "subject": "BlackJackStack Rides Again!",
+   "time": "2026-11-13T18:55:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "While working on this with Claude, it kept trying to get me to let it turn parts of it into a script library for dealing with traditional playing cards in general, which isn't a bad idea as there's a couple of card games I think it would be fun to create as stacks. For one, Crazy-8s which is probably what the proprietary card game 'UNO' is based on, and Gin Rummy... then I was thinking I wonder if Seth's plugins could be used to do decentralized online play???  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nAnyway, this BlackJack stack was still on my mind when LC -shoe-horned that 'drawSVGCompile' color SVG support into the 'classic' image controls (don't work with LCv7 or 8 engine, only 9 so not so 'classic') because I tested that new support by making a library that stores the data of an SVG card deck, base64Encoded, arrayEncoded, loadable from a scriptOnly library stack. I used it to do speed testing for just how fast I could get it to can 'set the text of image' with in-memory SVG vector art (pretty damn fast, iirc like under 250 milliseconds to display all 53 vector-art playing cards in a row into the same single-image control). That SVG PLAYING CARDS Deck came from one of multiple FOSS SVG Playing Card projects (I think it was: <a href=\"https://svg-cards.sourceforge.net/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://svg-cards.sourceforge.net/</a>), but I modified them <em class=\"text-italics\">heavily</em>. I spent <em class=\"text-italics\">many hours</em> converting the card text/number to paths because Engines SVG import doesn't support fonts used in SVGs, then I reduced and optimizing the actual paths of the vector art themselves to try to achieve the smallest file size possible while still rendering nicely at any size (even a Billboard size). I got them down to 4.3mb (<em class=\"text-italics\">without</em> compression) in a scriptOnly safe format, Number cards are like 1 or 2kb of data each, only the detailed face cards are larger : <a href=\"https://github.com/PaulMcClernan/OpenXTalk-SVGCompiledArrayLibMaker/blob/master/SVGPlayingCardDeck_smaller.livecodescript\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/OpenXT ... codescript</a> <br>\n4.3mb is pretty small for vector detailed art like full deck with detailed the face card art, but not as small as appropriately size PNG pixel images would be (less than 1mb for the whole deck in the web 'BlackJack Stack). So I made a small handler to use that library to export PNGs CARD DECK from the SVG DECK in the array.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nWay ahead of ya on the playing-card library idea Claude <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nBut now Claude has me thinking it would be good to add some other functionality to that library, playing card-specific handlers ( numeric values 1 <em class=\"text-italics\">or</em> 11 for aces, other face card values, joker wild cards, etc.) and might as well add the animated poker chip stuff that Claude through in there.<br>\nAnyone interested in highly optimized MIT licensed, as in freedom <em class=\"text-italics\">and</em> beer, general playing-cards art and gameplay library for xTalk(s)?",
+   "id": 26303,
+   "notices": [],
+   "subject": "Re: BlackJackStack Rides Again!",
+   "time": "2026-11-14T01:14:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26303#p26303\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 14, 2026 1:14 am</span></cite>\nI wonder if Seth's plugins could be used to do decentralized online play???  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> \n</div></blockquote>\n\nHa, funny you ask! Check out the Hold'em example: <a href=\"https://github.com/SethMorrowSoftware/hold-em\" class=\"postlink\" rel=\"nofollow ugc noopener\">github.com/SethMorrowSoftware/hold-em</a>. It's unfinished, but it is a decentralized Texas Hold'em game.<br>\n<br>\nNo server and no accounts. Players find each other over the BitTorrent DHT through TorrentXT, so the table code basically <em class=\"text-italics\">is</em> the invite. SodiumXT does the crypto: everyone gets a key, hole cards are sealed so only you can open yours, and every bet goes into a signed, chained log, so you can go back and check a hand afterwards. If you want, OnionXT can run the table over Tor too.<br>\n<br>\nThe fun experimental bit is \"mental poker\": the deck gets shuffled and encrypted by all the players together, so nobody (not even whoever opened the table) can peek at cards they shouldn't see. That part works in the tests but isn't hooked into real played hands yet, so it's not a finished game. Play vs the computer and hotseat work fine, and I've had two machines talking to each other, but it hasn't had a proper multi-player session yet.<br>\n<br>\nThe whole game is one script you paste into a stack, so it's a decent one to pull apart if you want to see how it works. And for faster stuff than poker, ENetXT (the ENet library games use) and dataChannelXT (WebRTC data channels) are in the suite too.",
+   "id": 26304,
+   "notices": [],
+   "subject": "Re: BlackJackStack Rides Again!",
+   "time": "2026-11-14T01:20:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26304#p26304\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 14, 2026 1:20 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26303#p26303\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 14, 2026 1:14 am</span></cite>\nI wonder if Seth's plugins could be used to do decentralized online play???  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> \n</div></blockquote>\n\nHa, funny you ask! Check out the Hold'em example: <a href=\"https://github.com/SethMorrowSoftware/hold-em\" class=\"postlink\" rel=\"nofollow ugc noopener\">github.com/SethMorrowSoftware/hold-em</a>. It's unfinished, but it is a decentralized Texas Hold'em game.\n</div></blockquote>\n\nWow, that all sounds extremely cool, but you won't find me at poker table (virtual or otherwise), I just can't.<br>\n<br>\nI wonder if any of that would be fast enough to do like a decentralized Street2Dfighter type 2player game without too much lag?",
+   "id": 26305,
+   "notices": [],
+   "subject": "Re: BlackJackStack Rides Again!",
+   "time": "2026-11-14T01:40:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "I think so, yeah. ENetXT and dataChannelXT both send straight between the two players over UDP, so the lag is basically just your ping, and dataChannelXT gets through home routers without port forwarding. The tricky part is the game itself: fighters usually need some kind of \"rollback\" code for late inputs, which would have to be scripted.",
+   "id": 26307,
+   "notices": [],
+   "subject": "Re: BlackJackStack Rides Again!",
+   "time": "2026-11-14T01:48:50+00:00"
+  }
+ ],
+ "title": "BlackJackStack Rides Again!"
+}

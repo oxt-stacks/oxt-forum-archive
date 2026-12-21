@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 2171,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom. I've been playing around with send in time and cancel pendingMessages. Not really bugs, just a few suggestions.<br>\n<br>\n1) send in time. Consider putting the pendingMessages id number into the result.<br>\nput item 1 of the last line of the pendingMessages  --works, returns the id of the newest send in time message.<br>\n2) cancel. cancel all of the pendingMessages  --consider adding 'all' as an option.<br>\n3) cancel. There's: cancel {item 5|line 5} of the pendingMessages<br>\nMaybe add: cancel id 5 of the pendingMessages",
+   "id": 24428,
+   "notices": [],
+   "subject": "Send In Time",
+   "time": "2026-09-14T17:15:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I second that",
+   "id": 24430,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T01:33:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi there - to answer your queries:<br>\nPendingMessages all already get an ID:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>1,1789468396,doMessage,button id 4 of card 1,this is a test\n2,1789468397,doMessage,button id 4 of card 1,and another one\n3,1789468398,doMessage,button id 4 of card 1,yet another one\n4,1789468399,doMessage,button id 4 of card 1,yet another one, with a comma\n5,1789468400,doMessage,button id 4 of card 1,this message should come after the one we cancel</code></pre></div>\n\nParam 1 of the pendingMessages is the ID (1 to 5 in this example)<br>\n<br>\nI've added the command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cancel all pendingMessages\ncancel all the pendingMessages -- you can use the \"the\" form too.</code></pre></div>\n\nyou can already cancel pendingMessages by ID:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cancel pendingMessageID(\"4\")</code></pre></div>\n\nHowever, as your suggestion, I've made a synonym to this command so you will be able to do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cancel id 4 of the pendingMessages -- alternate form</code></pre></div>\n\nSo, most of this already exists, but I just made a couple of synonyms which will be live in the next version of WT, which I'll try and release in a couple of days.<br>\nI was really waiting to see if I'd squashed all the bugs Neville found before I could release anything. No point otherwise.",
+   "id": 24432,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T10:36:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I think the important point of Terry's suggestion was that<br>\nsend .. in time<br>\nreturn the id of the pending message",
+   "id": 24434,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T11:11:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24434#p24434\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 15, 2026 11:11 am</span></cite>\nI think the important point of Terry's suggestion was that<br>\nsend .. in time<br>\nreturn the id of the pending message\n</div></blockquote>\n\nSo, just to be clear, if you had a button with:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send doMessage(\"this is a test\") to me in 2 seconds\nput the result</code></pre></div>\n\nYou want \"the result\" to be the ID of the pending doMessage itself, you'd want the result to store the last ID of the pendingMessage you just sent?<br>\n<br>\nThis needs more thought as to how it might interact with other commands, and potentially if other items of the pendingmessages are deleted. Because the send [in time] is async, yet the original message is synchronous, it does present a problem.",
+   "id": 24435,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T11:33:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Essentially, because send [in time] is a fire-and-forget scenario, unless you have callbacks, it can't retrieve \"the result\" since it's async, when the main thread is synchronous.<br>\n<br>\nI've thought of a way to do it.<br>\nIf you'd already sent a load of messages [in time] to [something], so your pendingMessages is populated, you can now do:<br>\n\n <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Get ID of line 1 of pendingMessage:\nput the ID of line 1 of the pendingmessages\n\n-- Get ID of the 'first' pendingMessage:\nput the ID of first line of the pendingmessages\n\n-- Get ID of the 'last' pendingMessage:\nput the ID of last line of the pendingmessages\n\n-- Get ID of line (variable) pendingMessage:\nput 3 into myLine\nput the ID of line myLine of the pendingmessages</code></pre></div>\n\nAll of these forms will now work, so you can query the ID of the pendingMessages.<br>\nBecause pendingMessage IDs will naturally increment, that's where the value of this comes in.<br>\n<br>\nYou can already reset the ID counter of the pendingMessages with:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   -- reset our pendingMessage ID counter\n   if the number of items of the pendingMessages is 0 then\n      -- we should really only reset if we don't have anything pending!\n      set the pendingMessageCounter to 1\n   end if</code></pre></div>\n\nIs that a workable solution?<br>\n<br>\nSo, to come back to the original point, if you'd just sent off a (do something[in time]) like so:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send doMessage(\"this is a test\") to me in 2 seconds\nput the ID of last line of the pendingmessages -- would give you the ID of that last doMessage\n-- (which is where this relates to the original request)</code></pre></div>",
+   "id": 24437,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T12:05:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks for that Tom. It looks like you've got it sorted out fine. Terry",
+   "id": 24444,
+   "notices": [],
+   "subject": "Re: Send In Time",
+   "time": "2026-09-15T17:49:56+00:00"
+  }
+ ],
+ "title": "Send In Time"
+}

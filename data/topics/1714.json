@@ -1,0 +1,137 @@
+{
+ "forum": 2,
+ "id": 1714,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have a stack with quite a few cards and I want a list of them in a scrolling list field . . .<br>\n<br>\nWhile this works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n  put the cardNames of stack \"PISMO\" into fld \"CARDZ\"\nend mouseup</code></pre></div>\n\nit does seem counter intuitive, and this seems more sensible, although it doesn't work:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put the names of the cards of stack \"PISMO\" into fld \"CARDZ\"\nend mouseup</code></pre></div>",
+   "id": 18327,
+   "notices": [],
+   "subject": "Listing cards in a stack?",
+   "time": "2025-12-14T13:58:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "This is an excellent example of the challenges inherent in attempting natural language patterns in programming languages. Things that are easy to describe to even a very young human are complex to interpret by a machine that can't count past 1.<br>\n<br>\nThe statement: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> put the names of the cards of stack \"PISMO\" into fld \"CARDZ\"</code></pre></div>\n... requires a new fundamental element to be added to the language, functional plurals.<br>\n<br>\nPlurals have historically only existed only as syntactic sugar when obtaining a quantity of objects of a specified type (\"the number of cards\").<br>\n<br>\nI can't recall any operation in any xTalk where a plural form of an object type triggers an iterative loop across the collection to produce a result aggregated from properties of each member.<br>\n<br>\nSuch aggregated results used to require loops that iterate through the collection, with MataCard adding the innovation of the cardNames and controlNames functions, where the looping is done within the engine. <br>\n<br>\nThe benefit of discrete functions to the implementer is clear: it's unambiguous and self-contained.<br>\n<br>\nTo allow plurals as an inline trigger for that looping wouldn't be impossible (everything in computing is just lights on a screen), but far trickier to implement in requiring far deeper state-tracking and context-shifting during statement evaluation. <br>\n<br>\nIf you were to create a flowchart of the steps needed for using plurals and another for calling a discrete function with a unique name, I think you'd see the difference about halfway through the exercise. <br>\n<br>\nSo while for the sake of completeness, any and all enhancements to xTalk are fun to think about. <br>\n<br>\nBut in a world where xTalk is used by so few, and so much other work is needed to just keep existing syntax working in an ever-changing environment, I would not want to finance the effort needed to implement this suggestion.",
+   "id": 18337,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-14T17:09:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It wasn't really meant as a suggestion, it was just me getting a bit ornery not having had my second cup of morning coffee.<br>\n<br>\nHowever . . . the kiddos I teach, every time they read \"natural language-like coding\" . . .",
+   "id": 18338,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-14T17:33:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Xtalk scripting really is not \"natural language\" programming, it's more of a domain-specific language (DSL), and the domain is the engine or interpreter.<br>\n<br>\nRichmond's made-up example with plurals is quite similar to the way AppleScriptObjC works with Cocoa/NSObjects. I know, I know, AppleScript is not xTalk, but I say it's a close relative. <br>\n<br>\n'Under the hood' if you're making sampling of a collection of anything from a collection of other things, something, somewhere is going to need to iterate over those things to build the new collection. I think 'the names' could be mapped to an internal function that checks the name properties of the resulting list of objects, which the card objects would be piped to it as input from 'the cards' or 'the cards of stack' property/function, the same way that 'the cardNames' does except split into two functions (under the hood).<br>\n<br>\nDan Gelder's 1990s xTalk project, Serf / SerfTalk was an xTalk which did have plurals for properties/objects I believe (not sure if he still lurks here, maybe he'll chime in).<br>\n<br>\nInform 7 is much more like an attempt to make \"natural language\" programming. Maybe that would be more useful if it's domain was not limited to like 1980s 'Zork' games. <br>\n\"AI Vibe Coding\" is sort of \"natural language\" programming too I guess.",
+   "id": 18406,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T03:01:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://web.archive.org/web/20020606122341/http://www.runrev.com/revolution/developers/articles/movingtools/traditionallanguages.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://web.archive.org/web/20020606122 ... uages.html</a><br>\n\n<blockquote class=\"uncited\"><div>a verbose language with an English-like syntax, allowing for easy readability and maintainability.</div></blockquote>\n\nWell, possibly when it was still 75% HyperCard, but not recently.<br>\n\n<blockquote class=\"uncited\"><div>allowing for easy readability</div></blockquote>\n\nWell, I've tried reading your code, and you've tried reading mine . . . ho, hum.<br>\n<br>\nThe other day my wife and I were discussing Scots, in English (she does not speak Scots), and one of the things she pointed out anent Scots is that, although about 50% of its vocabulary is different from standard English, and the spelling of Gerunds differs from the spelling of Present Participles (in some dialects), its syntax is virtually the same.<br>\n<br>\nI would argue that \"<strong class=\"text-strong\"><span>a verbose language with an English-like syntax</span></strong>\" would allow for plurals.<br>\n<br>\nOf course that only matters if we are targeting native speakers with the sort of short attention spans that means they stump off to fart around with their mobile phones when they make the first mistake: and I, for one, cannot be bothered to teach children like that.",
+   "id": 18414,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T09:48:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18414#p18414\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 9:48 am</span></cite>\nI would argue that \"<strong class=\"text-strong\"><span>a verbose language with an English-like syntax</span></strong>\" would allow for plurals.\n</div></blockquote>\n\nIt does allow for plural forms of some things, 'the cardNames' ( cammelCase joining two words together aside) is plural. 'the colors of &lt;object&gt;' is another example, and 'the key<strong class=\"text-strong\">s</strong>Down' (I have a different problem with that).<br>\n<br>\nHyperTalk did not allow for plurals <em class=\"text-italics\">object</em> references like that either, so that is actually a HyperCard-like thing. I think a lot of effort must have went into maintaining some backwards compatibility with HyperTalk/SuperTalk where possible.<br>\n<br>\nxTalks do use plurals to do ranges in chunks like: 'word<strong class=\"text-strong\">s</strong> 2 to 4 of field X' (and if you don't add the 's' your script might throw an error).<br>\n<br>\nThe bottom line is xTalk wasn't ever really 'natural-language', it was always meant as a scripting language for use with a GUI Toolkit (the toolbox in classic mac's ROM) and an Application framework / engine. The script lines are instructions for a stand-in virtual-user/actor to perform; 'do menu', 'click at button', put &lt;something&gt; into &lt;container&gt;, etc.",
+   "id": 18421,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T12:00:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18421#p18421\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 12:00 pm</span></cite>\nxTalks do use plurals to do ranges in chunks like: 'word<strong class=\"text-strong\">s</strong> 2 to 4 of field X' (and if you don't add the 's' your script might throw an error).<br>\n\n</div></blockquote>\n\nI'm not sure this is correct.<br>\nSeems to be the other way around if anything:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8671\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (45.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8672\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (41.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18425,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T14:44:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18425#p18425\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 2:44 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18421#p18421\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 12:00 pm</span></cite>\nxTalks do use plurals to do ranges in chunks like: 'word<strong class=\"text-strong\">s</strong> 2 to 4 of field X' (and if you don't add the 's' your script might throw an error).<br>\n\n</div></blockquote>\n\nI'm not sure this is correct.<br>\nSeems to be the other way around if anything:\n</div></blockquote>\nOh snap, maybe it <em class=\"text-italics\">was</em> the other way around I am thinking of? It could also be that I sometimes will mix up xBuilder with xTscript now (specially when I using xBuilder a lot), there are some significant syntax differences between the two.<br>\n<br>\nI'm sure though that I have had errors with some syntax that failed because I did not use the plural, it could've even been something like: 'if tString is among the line<strong class=\"text-strong\">s</strong> of myListField' where one might have difficulty in recognizing the error because it was only an 's' missing on the end of a single word of the script line. Of course some simple error analyzing and easily understandable error reporting could help with that too (ie. don't make me have to count characters at a line number to find where the script has error). I'll have to make note of it next time I encounter something like that.<br>\n<br>\nWhile I'm thinking of it, one problem with using external code editors for scripting is there's no live-error reporting like there is with the IDE's script editor, so you can use a plural when you shouldn't (or the other way around) and Engine won't throw an error until it tries to compile/execute that line.",
+   "id": 18426,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T15:04:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18426#p18426\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 3:04 pm</span></cite>\nWhile I'm thinking of it, one problem with using external code editors for scripting is there's no live-error reporting like there is with the IDE's script editor, so you can use a plural when you shouldn't (or the other way around) and Engine won't throw an error until the engine tries to compile/execute that line.\n</div></blockquote>\n\nThat is very true - the script would get set regardless, then error when it's run - (or not - which could be quite bad for a livecodescript stack when you think about it - it might even prevent the IDE from starting correctly in some cases).",
+   "id": 18427,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T15:12:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have always checked with the in-built script editor before running anything.<br>\n<br>\nAL long time ago I was using ClarisWorks to edit socking great scripts: but was always pasting them into the script editor of whatever object they were to be associated with (come to think of things: how else would one 'stick' them to objects?), and any problems would then get picked up.",
+   "id": 18428,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T15:18:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18428#p18428\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 3:18 pm</span></cite>\n(come to think of things: how else would one 'stick' them to objects?)\n</div></blockquote>\nThat's exactly what my external script editor was doing <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17872#p17872\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> (applying to a button object in the demo) - just using the \"engine\" as the go-between.",
+   "id": 18429,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T15:26:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18427#p18427\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 3:12 pm</span></cite>\n(or not - which could be quite bad for a livecodescript stack when you think about it - it might even prevent the IDE from starting correctly in some cases).\n</div></blockquote>\nEXACTLY! Which makes finding where you went wrong rather difficult when your'e editing IDE scripts and break its startup. That's why I try to always have a way to revert to previous, even if it's just a copy of each IDE file I'm editing renamed with '-old' on the end, then I can use that to diff compare the two versions as well.<br>\n<br>\nHowever, as you've been building an xTalk-centric external code editor there <em class=\"text-italics\">could</em> be a few ways to do 'live error' checking, like have command line engine instance (like lc-server) try to compile the script each time it gets saved, or during when the handlers re-import the externally edited script text back into whatever object, maybe using IDE library handler: ideCompileCheck pScript",
+   "id": 18430,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2025-12-17T15:33:12+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9279\" rel=\"nofollow ugc noopener\">test-syntax.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(2.03 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18430#p18430\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 3:33 pm</span></cite>\n...as you've been building an xTalk-centric external code editor there <em class=\"text-italics\">could</em> be a few ways to do 'live error' checking, ... or during when the handlers re-import the externally edited script text back into whatever object, maybe using IDE library handler: ideCompileCheck pScript\n</div></blockquote>\n\nI really like that idea.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9278\" class=\"postimage\" alt=\"test-syntax.png\"></dt>\n\t\t\t\t\t\t<dd>test-syntax.png (59.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19837,
+   "notices": [],
+   "subject": "Re: Listing cards in a stack?",
+   "time": "2026-02-12T12:31:55+00:00"
+  }
+ ],
+ "title": "Listing cards in a stack?"
+}

@@ -1,0 +1,87 @@
+{
+ "forum": 21,
+ "id": 2006,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I am reposting this in a new thread, as it got lost in the extensions discussion and I think it is important ...\n<blockquote class=\"uncited\"><div>\nI have a problem with the ask dialog (it's not a bug). It's a very nice feature, but has a limitation...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on archiveJSONExtension\n   put \"Extension name:\" &amp; comma into tList\n   put \"backscript: this card or myControlName or empty\" &amp; comma after tList\n   put \"objects: names or *names for all except names\" &amp; comma after tList\n   put \"interface: names or *names or empty\" after tList\n   ask \"Create JSONExtension\" with tList\n   put it into tJSONsetup\n   if tJSONsetup is empty then\n      exit archiveJSONExtension\n   end if\n   -- parse the output\n   put item 1 of  tJSONsetup into tBackscript\n   -- but how do I distinguish items \"objects' from items \"interface\"?\nend archiveJSONExtension\n</code></pre></div>\nI'd quite like to include a comma in a description tList item - but I can't because it is a comma delimited list.<br>\nI certainly need to receive back comma delimited lists (of indeterminate length) for two items (objects and interface). But I can't distinguish which is which because I get back a comma delimited list.<br>\n<br>\nBetter would be return delimited lists for both (but then I couldn't use multiline descriptions or multiline user input - although I doubt if your ask dialog would allow that anyway). Or one could return quoted items - but then you get into escaping user input quotes.<br>\n<br>\nBetter better best would be if both input description list and output user values were arrays, because then not only could they accept anything and be isolated from one another but also you would needn't to parse the output, it would be process-ready. Arrays are sooo much more convenient than strings for this sort of thing.\n</div></blockquote>\n\nSuggestion: if the input parameter tList is an array ( tList[1]=&lt;first item descriptor&gt; ...)<br>\nthen it returns a list, with the each response in the corresponding key index. Then the responses can have commas (and even potentially returns if the dialog will allow that). If tList is a string, the current situation works.",
+   "id": 21984,
+   "notices": [],
+   "subject": "ask with list",
+   "time": "2026-05-11T23:21:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21984#p21984\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:21 pm</span></cite>\nBetter better best would be if both input description list and output user values were arrays,\n</div></blockquote>\n\nPleeeaseeee.... no more arrays. My head hurts!\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21984#p21984\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:21 pm</span></cite>\n... because then not only could they accept anything and be isolated from one another but also you would needn't to parse the output, it would be process-ready. Arrays are sooo much more convenient than strings for this sort of thing.\n</div></blockquote>\n\nI would beg to differ. (They are a P.I.T.A. to implement).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21984#p21984\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:21 pm</span></cite>\nSuggestion: if the input parameter tList is an array ( tList[1]=&lt;first item descriptor&gt; ...)<br>\nthen it returns a list, with the each response in the corresponding key index. Then the responses can have commas (and even potentially returns if the dialog will allow that). If tList is a string, the current situation works.\n</div></blockquote>\n\nIt's probably making it very over-complicated. I'd want to provide a solution that doesn't rely on arrays I think. I can return the result in \"it\" and \"the result\", so there's two things that could be used to keep things apart.",
+   "id": 21999,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-12T12:45:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "as you will<br>\n<br>\nthen using return delimited input and output is  I would suggest the best solution<br>\n<br>\nbut arrays really are at the heart of modern programming. They make programming at *this* end very much simpler and less error-prone, eliminating much need for parsing of strings, and validating that you have got the right item (so item 17 of that string used to be the item I want -- oh no, I changed that, I decided to make that item 3 and I forgot to change it in line 2345 of the code.) Far from \"overcomplicating\" they make things simpler - for example in the suggested ask with list there would be no need to check if input or output contains commas.<br>\n<br>\nAnd maybe you could explain why they are so PITA for you. From here a wtArray is *exactly* the same as a js object: keys and values, where values are string or objects. So what's the implementation problem? And if there is a difference (maybe keys need escaping or something) why do you not have once and for all converter functions - you must have already! - that you never have to visit again. You are at the pointy implementation end so you must have a good reason but it seems very odd from this side of the monitor.",
+   "id": 22005,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-12T22:25:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22005#p22005\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 12, 2026 10:25 pm</span></cite>\nYou are at the pointy implementation end so you must have a good reason but it seems very odd from this side of the monitor.\n</div></blockquote>\n\nI get that, and yes -- it is (on the face of it) from this side of the mirror looking in... arrays are the better option (did I just type that  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ) -- Seriously though, yes - and you are right.<br>\n<br>\nBut, it's a pain to implement (the same as it is in C+, in Python (if I was writing an interpreter in Python), because you have to make allowances for the array handling natively in that programming language). A bit like to use your escaping quotes analogy when you want to return multiple quoted strings -- because there's already an underlying mechanism which will trigger incorrectly, (and you know you don't want that one), you have to sidestep it.<br>\n<br>\nSo, yes -- I end up doing something like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>class LCValue{\n    constructor(type,value){\n        this.type=type;\n        this.value=value;\n    }\n}\n\nclass LCArray{\n    constructor(){\n        this.data=Object.create(null);\n    }\n    get(key){\n        return this.data[String(key)];\n    }\n    set(key,val){\n        this.data[String(key)] = val;\n    }\n    has(key){\n        return String(key) in this.data;\n    }\n    keys(){\n        return Object.keys(this.data);\n    }\n}</code></pre></div>\n\nSo the idea then is to use:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>let person=new LCArray();\n\nperson.set(\"name\",\n   new LCValue(\"string\",\"John\")\n);\n\nperson.set(\"address\",\n   new LCArray()\n);\n\nperson.get(\"address\")\n      .set(\"city\",\n           new LCValue(\"string\",\"London\"));</code></pre></div>\n\nWhich means I could use something like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"London\" into person[\"address\"][\"city\"]</code></pre></div>\n\nWhich in Javascript is:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>runtime.assign(\n   [\"person\",\"address\",\"city\"],\n   new LCValue(\"string\",\"London\")\n);</code></pre></div>\n\nBut this gets a lot more complex and parser-focussed the more you look into it.<br>\nThis doesn't deal with any of the 'matching-up' of HyperTalk to Javascript and back again, so that's additional.",
+   "id": 22015,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-13T22:24:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK, I don't follow all the gory js details ...<br>\n <br>\n... although umm, you are not implementing wtArrays as js arrays are you?, rather than js objects ... I saw a js array constructor in that example code... js arrays are different of course [so as not to confuse with our kinds of arrays, I call them  \"ordered  lists\" or \"vectors\" ] No of course you couldn't be, silly question.<br>\n<br>\nbut I can believe it is not as straight-forward as one might think ...<br>\n<br>\nanyway, my point is, once that PITA is done, and you have a library of code to manage construction and interaction with arrays, why would you ever have to visit that code again, actually *using*  arrays to implement other stuff, like ask dialog with an option of an array or delimitedlist as parameter, should just be a matter of calling the library routines, yes no? <br>\n<br>\nLike using haemorrhoid cream - no more PITA. Sorry, I couldn't resist sharing that thought with you.<br>\n<br>\nI would think implementing buttons for example, must be much harder. Arrays, once implemented, are not going to change. Someone is going to ask for a combo-box button and you'd probably have to go through the whole implementation of buttons to check for consequences - are there new properties needed, can one change from a combobox to a pull-down menu button, are there browser dependent issues ...? Or list fields (or did we already get them). Or datagrids. Ah, yes, datagrids.",
+   "id": 22021,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-14T03:57:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22021#p22021\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 14, 2026 3:57 am</span></cite>\nLike using haemorrhoid cream - no more PITA. Sorry, I couldn't resist sharing that thought with you.\n</div></blockquote>\nhaemorrhoid cream: \"feels good... on the <span style=\"color:#787777\">w</span>hole\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22021#p22021\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 14, 2026 3:57 am</span></cite>\n....Or datagrids. Ah, yes, datagrids.\n</div></blockquote>\n\nOh no, really <em class=\"text-italics\">not</em> datagrids. Maybe an idea for a custom extension.<br>\nI don't want to pack this in with Webtalk as default. (Feel like I'm repeating mistakes made in the legacy IDE).",
+   "id": 22023,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-14T05:20:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Thinking about comma-delimited list containing commas inwith the delimited items . . .<br>\n<br>\nIn the past I had a stack (which I can no longer locate) that imported a comma-delimited text file into a variable, and then chewed its way through the data replacing each comma+space (i.e non-delimiting commas) with some daft symbol (a Cyrillic ж as far as I remember): then I got the result into a table field, then replaced the incidences of ж with comma+space again.<br>\n<br>\nFairly crude, but it did the job.",
+   "id": 22024,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-14T05:55:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "escaping commas \\, would one be standard way to do it , if you really had to. But then you are into escaping escape characters \\\\, and the user has too unescape the response. No , if we can't have arrays, then return delimited items (since the dialog pretty clearly doesn't expect returns either in or out).<br>\n<br>\nOn datagrids: actually I have used them in a number of stacks, very successfully, so I like them - a most definite improvement on the table fields. But no, I don't expect them to be built in.",
+   "id": 22025,
+   "notices": [],
+   "subject": "Re: ask with list",
+   "time": "2026-05-14T12:43:51+00:00"
+  }
+ ],
+ "title": "ask with list"
+}

@@ -1,0 +1,77 @@
+{
+ "forum": 21,
+ "id": 1797,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "To place a checkmark (here \"diamond\") before a menu item:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numtocodepoint(9670) before line 2 of tMenuText--add the checkmark in a new line before</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numtocodepoint(9670) into char 1 of line 2 of tMenuText--invalid expression</code></pre></div>\ninvalid expression : char 1 of line 1 of tMenuText\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numtocodepoint(9670) &amp; line 2 of tMenuText into line 2 of tMenuText</code></pre></div>\nworks well ; is unique solution?<br>\n<br>\nThanks",
+   "id": 19257,
+   "notices": [],
+   "subject": "To chekmark a menu item",
+   "time": "2026-01-22T17:02:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19257#p19257\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 22, 2026 5:02 pm</span></cite>\nTo place a checkmark (here \"diamond\") before a menu item:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put numtocodepoint(9670) &amp; line 2 of tMenuText into line 2 of tMenuText</code></pre></div>\nworks well ; is unique solution?\n</div></blockquote>\n\nI like it!<br>\nI never tried it, but logically - that's a great idea.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9007\" class=\"postimage\" alt=\"menu.png\"></dt>\n\t\t\t\t\t\t<dd>menu.png (61.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://codepoints.net/U+2713?lang=en\" class=\"postlink\" rel=\"nofollow ugc noopener\">Or a tick</a> or 'checkmark':\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9008\" class=\"postimage\" alt=\"menu2.png\"></dt>\n\t\t\t\t\t\t<dd>menu2.png (59.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19258,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-22T17:47:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks<br>\nWe can even do this with a variable\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\"put numtocodepoint(10003) into tMark\n\"put tMark &amp; line 2 of tText into line 2 of tText\"</code></pre></div>\n\nBut why \"put tVar into char n of word n of line n of fld n\" doesn't work? Is there one or two extra \"of\"? <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 19259,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-22T19:47:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19259#p19259\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 22, 2026 7:47 pm</span></cite>\nBut why \"put tVar into char n of word n of line n of fld n\" doesn't work? Is there one or two extra \"of\"? <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">\n</div></blockquote>\nIt's far too many nested 'of' s than the interpreter can cope with currently.<br>\nYou are right - it probably needs to... strictly speaking (if I'm staying true to the Hypercard analogy), but I just haven't implemented that kind of nested regression.<br>\n<br>\nI want to go try that in Hypercard now...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9009\" class=\"postimage\" alt=\"HC.png\"></dt>\n\t\t\t\t\t\t<dd>HC.png (37.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI had to use \"cd field\" because hypercard assumes it's a \"bkgnd\" field otherwise.<br>\nYes, thought it would work - I suppose this is something to look at.",
+   "id": 19260,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-22T20:36:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Unflagging!<br>\nMany thanks",
+   "id": 19261,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-22T21:02:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Bill Atkinson was a genius - that's all I can say.<br>\n<br>\nI have been playing catchup to him for over a year, and I may still be trying to catch up with him for the rest of my time working on Webtalk! - perhaps I'll be playing catchup to him for the rest of my days. The more I think about what he managed, the more impressed I am.<br>\n<br>\nTo think that he was probably doing all of this on a Mac 128k or a Mac Plus, on a tiny black &amp; white CRT screen, with no fancy editor which had inline variable and keyword suggestion, probably not even automatic line indentation - all on hardware seriously limited by lack of ram and meagre cpu. <br>\nThe fact he did all that, with so little, I find mind boggling. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9012\" class=\"postimage\" alt=\"500px-Macintosh_128k_transparency.png\"></dt>\n\t\t\t\t\t\t<dd>500px-Macintosh_128k_transparency.png (389.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've tweaked this eval() to the AST parser in Webtalk, for trickier chunks - so it can handle things like this (where I'm really trying to throw it off) - I had a simple logic error preventing this from working.<br>\n<br>\n(I say <em class=\"text-italics\">simple</em>... took me about an hour to find where I'd gone wrong).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9010\" class=\"postimage\" alt=\"Screenshot 2026-01-22 at 21.24.04.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-22 at 21.24.04.png (38.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"3\" into char 2 of word 4 of line 1 of field \"a\"\nput \"5\" into last char of first word of line one of field \"b\"</code></pre></div>\n\nI may have mentioned it before, but I wanted to go better than \"one, two, three\" -- and so on, and because LC only handles up to \"ten\", I made webtalk handle up to \"twenty\" in ordinal phonetic form.<br>\n<br>\nI'll add this into v228 next week.",
+   "id": 19262,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-22T21:30:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "\"Magnifique !\"<br>\nThank you Tom",
+   "id": 19267,
+   "notices": [],
+   "subject": "Re: To chekmark a menu item",
+   "time": "2026-01-23T07:24:58+00:00"
+  }
+ ],
+ "title": "To chekmark a menu item"
+}

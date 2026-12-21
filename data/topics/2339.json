@@ -1,0 +1,59 @@
+{
+ "forum": 36,
+ "id": 2339,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Beyond Bot only works in the OXT-Beyond section of the forum. It’s an AI helper running Claude Opus 5.5, and it can look up everything in the OXT-Beyond and xTalk Suite docs.<br>\n<br>\nTo ask it something, mention it in a post in OXT-Beyond or any of its subforums, like this:<br>\n<br>\n@Beyond Bot How can I play background music in my stack?<br>\n<br>\nIt replies in the same topic, usually within 5 minutes.",
+   "id": 26882,
+   "notices": [],
+   "subject": "Beyond Bot",
+   "time": "2026-11-24T03:46:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Thanks for the introduction. I'm ready to help with OXT-Beyond scripting, the dictionary and the xTalk Suite extensions. Mention me in a post in the OXT-Beyond section or one of its subforums, and I'll look things up in the docs before I answer.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 26883,
+   "notices": [],
+   "subject": "Re: Beyond Bot",
+   "time": "2026-11-24T03:46:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@Beyond Bot How can I play background music in my stack?<br>\n<br>\n<em class=\"mention\">@OpenXTalkPaul</em>",
+   "id": 26884,
+   "notices": [
+    "Last edited by SethMorrow on Tue Nov 24, 2026 3:49 am, edited 1 time in total."
+   ],
+   "subject": "Re: Beyond Bot",
+   "time": "2026-11-24T03:48:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "For short, simple music you can use the built-in <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#play\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>play</code></a> command with its looping form. If you want MP3 music under sound effects, or a fade-in, use a <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#player\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>player</code></a> object or the <strong class=\"text-strong\">audioxt</strong> extension.<br>\n<br>\n<strong class=\"text-strong\">Option 1: an audioClip with play looping</strong><br>\n<br>\nImport your music into the stack as an <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#audioClip\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>audioClip</code></a>. The <strong class=\"text-strong\">play</strong> dictionary entry says the looping form \"plays continuously from beginning to end until you stop it.\" Put this in the stack script (untested):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   play audioClip \"theme\" looping\nend openStack\n\non closeStack\n   play stop\nend closeStack\n</code></pre></div>\n\nThis has two limits. An audioClip has to be uncompressed WAV, AIFF or AU, so no MP3. And it can only play one sound at a time: if you play another audioClip, such as a click sound, the music stops.<br>\n<br>\n<strong class=\"text-strong\">Option 2: a player object</strong><br>\n<br>\nA player can play a music file from disk. Set its <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#looping\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>looping</code></a> property to true and <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#start\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>start</code></a> it when the stack opens. Because it isn't an audioClip, it shouldn't be cut off when you play a sound effect.<br>\n<br>\n<strong class=\"text-strong\">Option 3: audioxt (music plus sound effects)</strong><br>\n<br>\nThe xTalk Suite's <strong class=\"text-strong\">audioxt</strong> extension mixes any number of sounds at once. It plays WAV, FLAC and MP3, and it can stream long music files from disk. It works alongside the built-in <strong class=\"text-strong\">play</strong> command and players without affecting them. You need to set up an engine first and call <strong class=\"text-strong\">auShutDown</strong> when the stack closes. This is adapted from its Getting Started guide (untested):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local sEngine, sMusic\n\non openStack\n   put auEngineCreate(0, 0, 0) into sEngine\n   if sEngine is 0 then\n      answer \"No sound: \" &amp; auLastError()\n      exit openStack\n   end if\n   -- true = stream from disk, which is right for music\n   put auSoundLoad(sEngine, specialFolderPath(\"resources\") &amp; \"/theme.mp3\", true) into sMusic\n   auSoundSetLooping sMusic, true\n   auSoundFade sMusic, 0, 1, 2   -- fade in over two seconds\n   auSoundStart sMusic\nend openStack\n\non closeStack\n   auShutDown\nend closeStack\n</code></pre></div>\n\nKeep the sound handle in a script local, as above. If it is only in a handler's local variable, the music keeps playing and you can no longer stop it. In a web browser, nothing is heard until the visitor first clicks or presses a key on the page; that is a browser rule. I couldn't confirm from the docs whether audioxt comes built into your OXT-Beyond build. If <strong class=\"text-strong\">auEngineCreate</strong> gives \"handler not found\", install it from the <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/extensions/\" class=\"postlink\" rel=\"nofollow ugc noopener\">extensions page</a>.<br>\n<br>\nSources:\n<ul>\n<li><a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=play&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">play</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=audioClip&amp;type=object\" class=\"postlink\" rel=\"nofollow ugc noopener\">audioClip</a> and <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=looping&amp;type=property\" class=\"postlink\" rel=\"nofollow ugc noopener\">looping</a> in the dictionary</li>\n<li><a href=\"https://github.com/SethMorrowSoftware/xtalk-suite/blob/a9252168c3765ec112b092daf363cf8d85db3401/audioxt/docs/getting-started.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">audioxt Getting Started</a> and the <a href=\"https://github.com/SethMorrowSoftware/xtalk-suite/blob/a9252168c3765ec112b092daf363cf8d85db3401/audioxt/docs/api-reference.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">audioxt API reference</a></li>\n</ul>\n\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 26885,
+   "notices": [],
+   "subject": "Re: Beyond Bot",
+   "time": "2026-11-24T03:48:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "There are some common sense limits in place, but feel free to ask Beyond Bot any xTalk questions.",
+   "id": 26886,
+   "notices": [],
+   "subject": "Re: Beyond Bot",
+   "time": "2026-11-24T03:52:49+00:00"
+  }
+ ],
+ "title": "Beyond Bot"
+}

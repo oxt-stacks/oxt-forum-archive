@@ -1,0 +1,77 @@
+{
+ "forum": 8,
+ "id": 1717,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "I am cloning a stack and then calling another stack as a sheet stack, but am getting weird results of the sheet stack being attached to the wrong window (at least that's the way it looks). When I call the sheet from the parent window's OpenStack handler everything is fine except that the parent window name and title are not set (this happens in my cloning handler)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8645\" class=\"postimage\" alt=\"Screenshot 2025-12-14 at 20.17.21.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-14 at 20.17.21.png (462.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18346,
+   "notices": [],
+   "subject": "Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T01:25:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "Here is my code<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   ask file \"Save the album as:\" with (SPGetNextUntitledStackName() &amp; \".sph\") with type \"SPHO\" as sheet\n   if (the result = \"Cancel\") then exit MouseUp\n   \n   local filePath\n   put it into filePath\n   if (char -4 to -1 of filePath &lt;&gt; \".sph\") then\n      put \".sph\" after filePath\n   end if\n   \n   local dbID\n   put OpenSQLite(filePath) into dbID\n   if (dbID is not an integer) then\n      answer dbID\n      exit MouseUp\n   end if\n   \n   local tFileName\n   set the itemDelimiter to \"/\"\n   put item -1 of filePath into tFileName\n   \n   SPCloneAlbumWindow dbID, tFileName\n   SPAskForPassword the long id of stack tFileName\nend mouseUp\n</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>command SPAskForPassword stackLongID\n   set the dialogData to stackLongID\n   sheet stack \"SPPasswordDialog\" //in stackLongID\n   set the pwd of stackLongID to (line 1 of dialogData)\n   set the slt of stackLongID to (line 2 of dialogData)\nend SPAskForPassword\n\n\ncommand SPCloneAlbumWindow dbID, pFileName\n   clone stack \"SPAlbumWindow\"\n   set the databaseID of it to dbID\n   set the title of it to pFileName\n   set the name of it to pFileName\nend SPCloneAlbumWindow</code></pre></div>",
+   "id": 18347,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T01:27:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This sounds a silly question, but what happens if you don't do this \"as sheet\"?<br>\nIf you were to try as a standard answer dialog?<br>\n<br>\nThe reason I ask is because this engine is of course based on the 9.7.1 source from github. <br>\n<br>\nWith MacOS Tahoe, you are very much testing the water here; because Apple may have changed things in new, interesting (and frustrating) ways.<br>\n<br>\nYou are the first person to produce anything in MacOS Tahoe with this engine that I know of, and the first person that has posted tests and screenshots back here. So I'm happy that you've got as far as you have. I think it's going to be evident the more and more tests you do, as to what else has been [changed quietly by Apple in Tahoe] / [is now broken with the engine in Tahoe].<br>\n<br>\nThe 9.7.1 engine originally had stopped working at MacOS Sonoma - it used to crash out as soon as it constructed a menu, so we are in very uncharted territory here  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nAnother point:<br>\nI seem to remember \"as sheet\" makes the dialog 'non-blocking' - in as much as I think scripts can carry on past that while the dialog is open, - it doesn't wait for button choice. At least, I remember this happening on MacOS 10.11 way-back-when. Of course, it could have been changed again in MacOS since then.<br>\n<br>\nIf you are going to produce this stack for Windows and Linux too, then 'as sheet' isn't functional on those platforms - it would produce this as a standard alert window anyway.",
+   "id": 18348,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T05:54:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "If you clone a stack remember to give the clone a different name . . .<br>\n<br>\nWhy do I feel that these are NOT bugs, so shouldn't pepper the forums with lots of Bug reports (giving a false impression to others), but you getting stuck at several important points in your code (that is normally my experience)?",
+   "id": 18350,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T08:01:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18348#p18348\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 15, 2025 5:54 am</span></cite>\nThis sounds a silly question, but what happens if you don't do this \"as sheet\"?<br>\nIf you were to try as a standard answer dialog?</div></blockquote>\n\nIf I do it as modal, it seems to fine, so looks like I will do it that way (thanks for the pointer).",
+   "id": 18363,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T14:23:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18348#p18348\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 15, 2025 5:54 am</span></cite>If you are going to produce this stack for Windows and Linux too, then 'as sheet' isn't functional on those platforms - it would produce this as a standard alert window anyway.</div></blockquote>\n\nThe reason I use sheet, as pointed out in the documentation:\n<blockquote class=\"uncited\"><div>on all three   OSes, dialogs opened with the sheet command will be window-modal,  rather than application-modal. A window-modal dialog will  block further interaction in the window being covered by the dialog,  while allowing interaction in all others. In an application-modal   window, interactions with all other windows are prevented until the  dialog is dismissed.</div></blockquote>\n\nUsing modal blocks the whole application (which isn't too much of a deal breaker)",
+   "id": 18381,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T19:19:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18381#p18381\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 15, 2025 7:19 pm</span></cite>\nThe reason I use sheet, as pointed out in the documentation:\n</div></blockquote>\n\nUm, sorry - I never spotted any documentation.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\">",
+   "id": 18383,
+   "notices": [],
+   "subject": "Re: Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack",
+   "time": "2025-12-15T19:22:23+00:00"
+  }
+ ],
+ "title": "Bug Report - OXT Lite 114 Mod6 ARM - cloning a stack and then sheet stack"
+}

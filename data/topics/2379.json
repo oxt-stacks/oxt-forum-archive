@@ -1,0 +1,77 @@
+{
+ "forum": 8,
+ "id": 2379,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "As some of you may or may not know, like quite a few others have done in the past, I've finally started on the huge endeavor of building an xTalk App-Engine+VM with an HyperCard inspired xCard UI toolkit backend(s) and I'm now starting to build up it's IDE too. I'm calling it libreXTalk, like an xTalk equivalent to LibreOffice's journey. It's liberally licensed MIT/BSD (<em class=\"text-italics\">temporarily</em> a limited exception for a couple of MPL2 Rust crates from Tauri project dependencies, used for OS web-view in 'native' standalones that are using a web-backend xCard UI renderer). <br>\n<br>\nSo I'm a a pause on building the Engine side at the moment, ran out of 'compute' until Tuesday, but very fortunately <em class=\"mention\">@SethMorrow</em> SethMorrow built an incredibly useful set of tools, perhaps most importantly for the times we're in, that include optional add-ons for AI integration, and he also very generously donated some spare compute to these efforts! <br>\n<br>\nThe first product of that is this stack I'm posting, inspired by <em class=\"mention\">@FourthWorld</em> Richard Gaskin's old 'Devolution' stack, and built for libreXT's new IDE, it's an xTalk/xCard window manger. The xtWindowManager stack gathers up all it knows about the xTalk environment's stack windows, and screenRect(s), and the openStacks that may not be on the current screen, hidden windows, with a 0\"x0\" size, or scriptOnly library stacks, and makes a mini-preview of the screens in a little pallette window where you can do things  <br>\n<br>\nHere's a version that's made to be compatible with OpenXTalk-Beyond community engine (and maybe other xTalks like Tom Perry's Dash?), that I directed Claude to build that includes support for multi-monitor setups! I tried it this morning casting to my TV as second monitor, and the stack updated to show which screen each stack was in, including the correct arrangement that matched the macOS System Settings panel Display Settings arrangements of the monitors positions. It has a button to gather stray windows from other screens onto the screen xtWindowManager is on, and toggles for whether to show parts of the IDE or hidden stack windows.<br>\n<br>\nIt's MIT licensed:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12425\" rel=\"nofollow ugc noopener\">Window Manager.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(24.61 KiB) Downloaded 9 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 27387,
+   "notices": [],
+   "subject": "xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-06T15:05:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Pretty neat.  Show hidden and see the screen fill with all the IDE stuff.",
+   "id": 27399,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-06T19:49:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Just tested it on a Windows 11 machine. Extremely cool! Does this already work in LXT too? If I weren't neck-deep in the legacy codebase, I'd be playing with this a lot more. Can also confirm it works on my locally compiled HXT as well.",
+   "id": 27400,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-06T23:09:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27400#p27400\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 06, 2026 11:09 pm</span></cite>\nExtremely cool! Does this already work in LXT too? \n</div></blockquote>\nNot quite, it comes in fine as far as GUI looking correct, but the interpreter isn't quite up to par.<br>\n<br>\nAnything that's in the the revIDELibrary's is not going to be available in lXT ever, I am parsing the data those things attach to objects like the revGeometryManager stuff, calls to Geometry Manager are directed by an alias table that leads to lXT's own xtGeometryManager.<br>\n<br>\n<br>\nI'm glad you guys like it.<br>\n<br>\nOne fix to upload, I wanted to enure if second screen this palette stack is on gets turned off/disconected the stack trys to move itself back into the working screenRect  screen 1 (on desktopChanged / resumeStack) .<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12427\" rel=\"nofollow ugc noopener\">Window Manager.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(30.65 KiB) Downloaded 8 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 27401,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-07T00:48:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I just downloaded this update.  Being able to hide IDE stacks is helpful.  It looks like sub-stacks don't get recognized though (recentstacksasgallery, magnify, customscriptcol).  Not sure if that is something that should be in this stack or in the IDE itself.",
+   "id": 27402,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-07T02:02:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27402#p27402\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Dec 07, 2026 2:02 am</span></cite>\nI just downloaded this update.  Being able to hide IDE stacks is helpful.  It looks like sub-stacks don't get recognized though (recentstacksasgallery, magnify, customscriptcol).  Not sure if that is something that should be in this stack or in the IDE itself.\n</div></blockquote>\n\nThanks for the feedback. I'll look into adding sub-stacks recognition for the legacy xTalk(s) version. <br>\n<br>\nLibreXTalk doesn't have substacks (at least not yet). I was debating having something a little different like a stack-resources-container instead (and then a ResEdit inspired editor with that). Substacks seem like an unfortunate naming to me, because the object reference to refer those is like 'card 1 of stack &lt;stack&gt; of stack &lt;stack&gt;' and I think that's a bit unintuitive and non-English-like (can you have a stack of a stack of cards? I guess so but that's not the way it actually works, its a single disk file with multiple stack-files combine inside that file. I also really dislike how you get a stack to become a substack of another stack with that particular xTalk engine.",
+   "id": 27454,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-09T02:57:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "LibreXT's interpreter is now up to spec enough that this stack works on that engine much the same way (from my limited testing). I haven't added substack to this Palette yet, though. I'll have to remember to do that when I get to adding it into lXT's default IDE.<br>\n<br>\nRelated: An enhanced version of 'The Card Navigator' from the MetaCard IDE will be included, an it will include the mini-card scroll view that was it's own palette in HyperCard.<br>\n<br>\nHave I mentioned that the card surface is treated strictly as an separate entity from the stack/window that it's inside that the card (and any attached background/shared groups) gets clipped to? That is you can scroll a card that's rect is bigger than the window, just as HyperCard could, but I went a step further and gave cards their own scaleFactor property that's separate from the stack's so you can zoom in or out the cards surface while the stack's window's size stays the same. I'm also of the opinion that a stack and a window should be treated as separate entities, but I'm not sure how well that would work while still maintaining compatibility with other xTalk implementations.",
+   "id": 27621,
+   "notices": [],
+   "subject": "Re: xtWindowManager for xTalk(s) environment(s)",
+   "time": "2026-12-14T17:53:33+00:00"
+  }
+ ],
+ "title": "xtWindowManager for xTalk(s) environment(s)"
+}

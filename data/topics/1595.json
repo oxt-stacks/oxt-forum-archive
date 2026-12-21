@@ -1,0 +1,37 @@
+{
+ "forum": 8,
+ "id": 1595,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Just a quick note:<br>\nI was testing HTML5 (Emscripten JS)  \"standalone\" builds and had an \"HTML5 Native Button\" Widget placed in my test stack...<br>\n<br>\n\"Native\" in this context of HTML5 means that when it's loaded into a web browser it creates it's own canvas region within the widgets rectangle (you can examine the canvases and layers with some web browser's developer tools). Underneath, the Widget's XBuilder code is using JavaScript (XBuilder can do that!) to create a canvas area, but the Widget itself has only the minimal properties any control would  have, that is Name, Label, Enabled, etc. but not even fore/back color are set-able properties. That left me wondering what was the point of even including it with the IDE, except for maybe a demo showing that the FFI can do JavaScript too.<br>\n<br>\nOn a whim I decided to try to mix in some HTML tags into the \"Label' property of the widget and test it out in a browser, and it did indeed honor the label-embedded HTML tags so that's <em class=\"text-italics\">something</em>:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7851\" class=\"postimage\" alt=\"Screenshot_20251027_124058.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20251027_124058.png (52.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow I'm wonder if you could embed an entire web page into that canvas area? I'm thinking that's likely how one would get to a working \"Browser Widget\" for an Engine that's already running inside an HTML5 browser context.",
+   "id": 16677,
+   "notices": [],
+   "subject": "The HTML5 \"Native\" Button Widget",
+   "time": "2025-10-27T17:09:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16677#p16677\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 27, 2025 5:09 pm</span></cite>\nNow I'm wonder if you could embed an entire web page into that canvas area? I'm thinking that's likely how one would get to a working \"Browser Widget\" for an Engine that's already running inside an HTML5 browser context.\n</div></blockquote>\n\nWouldn't you end up with the CORS restriction here though by doing that - essentially the canvas would be tainted as soon as you tried to load other content from another domain in. It could work for pages within the same domain from what I understand, but Firefox has recently tightened up on this - Edge too I believe.",
+   "id": 16683,
+   "notices": [],
+   "subject": "Re: The HTML5 \"Native\" Button Widget",
+   "time": "2025-10-27T23:37:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16683#p16683\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 27, 2025 11:37 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16677#p16677\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 27, 2025 5:09 pm</span></cite>\nNow I'm wonder if you could embed an entire web page into that canvas area? I'm thinking that's likely how one would get to a working \"Browser Widget\" for an Engine that's already running inside an HTML5 browser context.\n</div></blockquote>\n\nWouldn't you end up with the CORS restriction here though by doing that - essentially the canvas would be tainted as soon as you tried to load other content from another domain in. It could work for pages within the same domain from what I understand, but Firefox has recently tightened up on this - Edge too I believe.\n</div></blockquote>\n\nGood point, CORS probably would be a problem for that. If it's a problem for iFrame multi-page splits from different domains, (I believe most web browsers still support iFrames) then it would probably be for loading a page from a different domain into  a canvas area as well. I think it can be done from same-origin, but I could be wrong. I believe an HTML5 \"Browser Widget\" was one of the many things promised as future additions to the Emscripten port. Did they ever manage to make it work 'over there'' since the 'parting of ways'?<br>\n<br>\nThat Python-based xCard thing \"Card Stock\" has a \"browser widget\" sort of control, and its 'stacks' can be run in a browser, so I assume it can be made to work, at least from same domain.<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=14772#p14772\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=14772#p14772</a><br>\n<br>\nHere's a JS fiddle that seems intersting:<br>\n<a href=\"https://jsfiddle.net/eZRTw/1/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://jsfiddle.net/eZRTw/1/</a><br>\n<br>\nWith the Emscripten OXT engine you could use the libURL library to slurp a pages html into a variable, I imagine some method like that could get around the CORS problem.<br>\n<br>\nEven if such a In-Browser \"Browser Widget' could load HTML5 content from a container, such as a field, that could be useful, I'm thinking like for making a basic HTML editor stack or testing some JS canvas drawing or other JS code inside 'widget' (it's just a canvas region), or perhaps for content from local storage or same origin. On the other hand, I think those things could already be done by manipulating DOM, adding new elements or changing existing elements in the page and setting the elements inner contents. Come to think of it, there really isn't  so much of a point to it, I mean having a 'Browser Widget' when the thing is already running in a Browser.",
+   "id": 16686,
+   "notices": [],
+   "subject": "Re: The HTML5 \"Native\" Button Widget",
+   "time": "2025-10-28T02:38:41+00:00"
+  }
+ ],
+ "title": "The HTML5 \"Native\" Button Widget"
+}

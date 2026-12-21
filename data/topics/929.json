@@ -1,0 +1,57 @@
+{
+ "forum": 10,
+ "id": 929,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's an interesting article about raycasting (not to be confused with raytracing).<br>\nThis is fake 3D method behind early first person shooters, Wolfenstein, Doom, etc.<br>\n<a href=\"https://lodev.org/cgtutor/raycasting.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lodev.org/cgtutor/raycasting.html</a><br>\nAnd another:<br>\n<a href=\"https://permadi.com/1996/05/ray-casting-tutorial-table-of-contents/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://permadi.com/1996/05/ray-casting ... -contents/</a><br>\n<br>\nI think something like that could be rendered by libSkia in a Widget.<br>\nWriting it would be a bit of work.<br>\n<br>\nIt's also an exercise a bit like reinventing the wheel. <br>\nWe could probably use Doom engine itself since that was open sourced like 27 years ago.  <br>\n<a href=\"https://www.chocolate-doom.org/wiki/index.php/Development\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.chocolate-doom.org/wiki/ind ... evelopment</a><br>\nHere's an article with a breakdown on an HTML5 version (which maybe we could use inside a Browser Widget)<br>\n<br>\nProbably a better use of time would be finding a small game engine <em class=\"text-italics\">or parts of one</em>, that's available in a shared library form, preferably has a basic C APIs, that wouldn't be a huge task to get at least <em class=\"text-italics\">some</em> of it working using FFI binding strings and  either rendered in a Widget or use FFI to make a new window for game engine to render to. <br>\n<br>\nI think we should build up our own collection wrapped-up extension libraries and generic template game assets and such that we can use. OXT should  have the capabilities of something like PyGame (actually we already have some of PyGames features available for our xTalk. or with The OXT HIDAPI extension for joystick stuff. Get a GameJam sort of thing going.",
+   "id": 6822,
+   "notices": [],
+   "subject": "Raycasting",
+   "time": "2024-02-21T01:33:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Funny you should mention it, I just read that part of the <em class=\"text-italics\">9 games</em> book, after all these years, only to be let down by zero explanation on how the whole thing works.  So I sat down with chatGPT and commented as much of the stack's card script as I could.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2701\" rel=\"nofollow ugc noopener\">xTalk_Raycasting_101_02_2024_NewMap.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(79.27 KiB) Downloaded 154 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2700\" class=\"postimage\" alt=\"RayCast.png\"></dt>\n\t\t\t\t\t\t<dd>RayCast.png (7.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nRemoved the starting screen/card. Gameplay stops on escape key (sometimes) and will switch to pointer tool.<br>\n<br>\nI removed the spiders and goofy spray can so I could focus fixing  or cloning the ray cast stuff.<br>\nThen I realized I'd need the 'spray can' later for weapons...it's in the script just all commented out with ---IMAGE--- to let you know the images are turned off.<br>\n<br>\nWas going to post the comments to a thread, like this one, but wow, those got LONG.<br>\nHow can we script-o-matically change the style of the comments in the IDE to focus on reading comments when we want to.<br>\nThey are so \"ignore me I'm just a comment\" now.<br>\n<br>\nI redid the map to try to figure out what is going on in that thing. The 'rendering engine\" hates big rooms and tight turns.<br>\n<br>\nI agree, finding at way to fire up another 'game engine' or library from xTalk would work better than trying to reinvent everything in xTalk. If we were 10,000 typing monkeys maybe it would work, but we maybe 10, if that.<br>\n<br>\nInteresting idea to port DOOM...it runs on absolutely everything, so it should totally be doable.",
+   "id": 6823,
+   "notices": [],
+   "subject": "Re: Recasting",
+   "time": "2024-02-21T07:42:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=75\" rel=\"nofollow ugc noopener\">xAction</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6823#p6823\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 21, 2024 7:42 am</span></cite>\nI redid the map to try to figure out what is going on in that thing. The 'rendering engine\" hates big rooms and tight turns.<br>\n<br>\nI agree, finding at way to fire up another 'game engine' or library from xTalk would work better than trying to reinvent everything in xTalk. If we were 10,000 typing monkeys maybe it would work, but we maybe 10, if that.\n</div></blockquote>\n\nCool thanks, I was meaning to go back and look at that stacks to see how they worked it out.<br>\n<br>\nYeah, I think it would be a lot of work and hours tweaking scripts to make a decent game, even a 2D game , that has lots of sprites, with our current Engine as it is now. I mean beyond simple 2D graphics like Wordle or  Tetris. <br>\n<br>\nThe Cairo graphics used to render card/stack surfaces is old and kind of slow, but libSkia used as the rendering engine for widgets seems to be significantly;y faster for some things, perhaps because its doesn't need to create bunches of large graphic controls that are scriptObjects with lots of properties vs. using a Widget extension with the script engine where it's a single scriptObject.<br>\n<br>\nThe Engine has two threads one that is for running scripts and the main loop thread that is used for rendering user interface.<br>\nIIRC Widgets run on the UI thread, so that probably helps prevent the Engine lagging out from too many messages being passed around.<br>\n<br>\nI'm not trying t port Wolfenstein or Doom to OXT (although that would be cool), I just was curious about how they manage it on much more limited hardware then what's commonly around today. What I might try to do is that port is Tunnel Runner, because it's simple maze game (and fun IMO). Someone did make a computer port version of that a long time ago.",
+   "id": 6837,
+   "notices": [],
+   "subject": "Re: Recasting",
+   "time": "2024-02-22T21:15:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Ugh...auto log out, you are the bane of me!<br>\nLost my whole post again. ...bla bla bla. <br>\nYeah there's a decent Tunnel Runner clone on ZX80 Spectrum, with a giant custom ascii art t-rex like the Dungeon Master boss. Looks amazing in screenshots, plays like..oh, like an 8 bit computer with plastic membrane keyboard.<br>\n<br>\nTunnel Runner benefits from a static camera, you won't run into clipping planes or distorting geometry beyond the ability to see it. Very probably you can predefine views like:<br>\n<strong class=\"text-strong\">Tunnel_leads_left_3_units_from_player</strong>  since there are only so many variations in the static camera tunnel.<br>\nMaybe wouldn't even have to specify the units, just do some math an a preset graphic.<br>\n<br>\nWhat if we changed the current ray cast method of using x number of objects for each grid point of depth in the tunnel to combining them into one object and faking the depth with gradients?<br>\n<br>\nProbably not. But I always wanted to make a game in Illustrator using Postscript, or QuarkXpress using ...ew.javascript. lol.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2703\" rel=\"nofollow ugc noopener\">Fake3DwithGradient_2.oxtStack</a></dt>\n\t\t\t\t\t\t<dd>(2.81 KiB) Downloaded 133 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2702\" class=\"postimage\" alt=\"gradienttunnel.png\"></dt>\n\t\t\t\t\t\t<dd>gradienttunnel.png (8.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 6839,
+   "notices": [],
+   "subject": "Re: Recasting",
+   "time": "2024-02-23T03:46:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=75\" rel=\"nofollow ugc noopener\">xAction</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=6839#p6839\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 23, 2024 3:46 am</span></cite>\nTunnel Runner benefits from a static camera, you won't run into clipping planes or distorting geometry beyond the ability to see it. Very probably you can predefine views like:<br>\n<strong class=\"text-strong\">Tunnel_leads_left_3_units_from_player</strong>  since there are only so many variations in the static camera tunnel.<br>\nMaybe wouldn't even have to specify the units, just do some math an a preset graphic.\n</div></blockquote>\n\nExactly, it's very simple single point perspective drawing, and that's the way I was planing to approach it, with predefined shapes to make up the walls of the hallways.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2706\" class=\"postimage\" alt=\"SinglePointPerspective.jpg\"></dt>\n\t\t\t\t\t\t<dd>SinglePointPerspective.jpg (36.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n I've already mocked it up in illustrator with vector shapes on layers.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2705\" class=\"postimage\" alt=\"AllWalls.jpg\"></dt>\n\t\t\t\t\t\t<dd>AllWalls.jpg (32.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen from there, with the help of vector editing skills (and Illustrator's Pathfinder palette), you can get to shapes on layers which can then be exported to SVG to get the path strings for those shapes into our IDE.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2704\" class=\"postimage\" alt=\"Openings&amp;Walls.jpg\"></dt>\n\t\t\t\t\t\t<dd>Openings&amp;Walls.jpg (50 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 6851,
+   "notices": [],
+   "subject": "Re: Recasting",
+   "time": "2024-02-23T18:05:24+00:00"
+  }
+ ],
+ "title": "Raycasting"
+}

@@ -1,0 +1,47 @@
+{
+ "forum": 28,
+ "id": 2239,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nCurrently replace cannot handle a complex target<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"abc\" &amp; return &amp; \"def\" into tText\nreplace \"e\" with \"X\" in line 2 of tText\nput tText\n</code></pre></div>\n--&gt;<br>\nabc<br>\ndef<br>\n<br>\nwhereas it should output<br>\nabc<br>\ndXf<br>\n<br>\nSimilarly it cannot handle\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>replace \"e\" with \"X\" in line 2 of fld \"test\"\n</code></pre></div>\n\nI ran afoul of this in Bisley 2.1.0.<br>\n<br>\nDepending on how the interpreter deals with the target of the replace, I can see this might be a bit of a curly one to fix. <br>\n<br>\nIf the target has to be a simple variable or fld object, the workaround for the user is not difficult of course , just a bit awkward: but it would need a warning note in the dictionary.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put line 2 of tText into tLine\nreplace \"e\" with \"X\" in line 2 of tLine\nput tLine into line 2 of tText\n</code></pre></div>",
+   "id": 25887,
+   "notices": [],
+   "subject": "replace bug",
+   "time": "2026-11-02T07:31:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's my fault. I missed this one!<br>\n<br>\nYou can do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"abc\" &amp; return &amp; \"def\" into tText\n   put line 2 of tText into myRep\n   replace \"e\" with \"X\" in myRep\n   put line 1 of tText &amp; return &amp; myRep\nend mousedown</code></pre></div>\n\nputting line 2 of tText into a new var valled myRep, doing your replacement in myRep, then putting the string back together, but it's a shonky workaround.<br>\n<br>\nI will fix this in Webtalk, hopefully this evening if I get a chance, as it's just that the replace function needs to be aware of lines, because at the moment it's giving up early and not processing [...in line x of...].<br>\n<br>\nYou know when I said I was starting from scratch in Webtalk -- I did mean it!<br>\nThere are things I've just not implemented, and as stupid as this sounds, this is one of them.",
+   "id": 25903,
+   "notices": [],
+   "subject": "Re: replace bug",
+   "time": "2026-11-02T13:26:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "quick 3kb change to interpreter.js<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"abc\" &amp; return &amp; \"def\" into tText\nreplace \"e\" with \"X\" in line 2 of tText\nput tText</code></pre></div>\n\noutputs:\n<blockquote class=\"uncited\"><div>abc<br>\ndXf</div></blockquote>\n\nSorry about that. Updating rolling-release too...",
+   "id": 25938,
+   "notices": [],
+   "subject": "Re: replace bug",
+   "time": "2026-11-02T17:20:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thx<br>\n<br>\nAll good. We all understand how extremely complex this whole project is !",
+   "id": 26072,
+   "notices": [],
+   "subject": "Re: replace bug",
+   "time": "2026-11-05T03:11:54+00:00"
+  }
+ ],
+ "title": "replace bug"
+}

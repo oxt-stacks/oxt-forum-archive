@@ -1,0 +1,209 @@
+{
+ "forum": 41,
+ "id": 2367,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "@Beyond Bot Is it possible for the OXT-Beyond StackPlayer to post a screenshot to a script online? It is a combination of Cloudflare and Resend.<br>\nI guess not. I am playing with help from Google AI to get it done but no luck yet. I get a resppons 200 with HTML code. I guess this is from the player itself?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local tImageData, tBase64Image, tJsCode, tWorkerUrl\n   \n   put \"https://...........workers.dev\" into tWorkerUrl\n   \n   export snapshot from this card at size 600,400 to tImageData as JPEG\n   \n   put base64Encode(tImageData) into tBase64Image\n   replace return with empty in tBase64Image\n   replace numToChar(10) with empty in tBase64Image\n   replace numToChar(13) with empty in tBase64Image\n   \n   put \"var targetUrl = new URL('\" &amp; tWorkerUrl &amp; \"');\" &amp; \\\n         \"window.top.fetch(targetUrl.href, {\" &amp; \\\n         \"method: 'POST',\" &amp; \\\n         \"headers: { 'Content-Type': 'text/plain' },\" &amp; \\\n         \"body: JSON.stringify({ image: '\" &amp; tBase64Image &amp; \"' })\" &amp; \\\n         \"})\" &amp; \\\n         \".then(async r =&gt; alert('Target: ' + r.url + '\\nStatus: ' + r.status + '\\nAnswer: ' + await r.text()))\" &amp; \\\n         \".catch(err =&gt; alert('Error: ' + err));\" into tJsCode\n   \n   do tJsCode as \"javascript\"</code></pre></div>\n\nGreetings,<br>\n<br>\nWilliam",
+   "id": 27185,
+   "notices": [],
+   "subject": "Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-01T21:36:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Sorry William, I forgot I'd set the old API key to expire at the end of the month. A new key is in now, so Beyond Bot should be answering shortly.<br>\n<br>\n@Beyond Bot can you answer William's question above?<br>\n<br>\nThanks for testing and trying out Beyond Bot, too. I really thought a free Opus 5.5 assistant in the forums, set up specifically with Beyond's docs, would get more use, so thank you!",
+   "id": 27195,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-01T23:27:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2297\" rel=\"nofollow ugc noopener\">CamelCaps</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27185#p27185\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 01, 2026 9:36 pm</span></cite>@Beyond Bot Is it possible for the OXT-Beyond StackPlayer to post a screenshot to a script online? It is a combination of Cloudflare and Resend. I guess not. I am playing with help from Google AI to get it done but no luck yet. I get a resppons 200 with HTML code. I guess this is from the player its...</div></blockquote>\nYes, this can work. The 200 with HTML almost certainly did not come from the Stack Player. Your script does <strong class=\"text-strong\">window.top.fetch</strong> through <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#do\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>do</code></a> ... as \"javascript\", so the browser sends the request straight to your Worker URL. The player is not involved after that. Whatever HTML you got back came from the server at that URL, or from a page it redirected to. Also, a cross-origin request with no CORS headers would end up in your <strong class=\"text-strong\">.catch</strong> as an error, not as a readable 200.<br>\n<br>\n<strong class=\"text-strong\">Finding where the HTML comes from</strong><br>\n<br>\nYour alert already shows <strong class=\"text-strong\">r.url</strong>, which is the final address after any redirects. Compare it with your Worker URL:\n<ul>\n<li>If it shows the player's own page, the URL was resolved as relative. Look for a missing <strong class=\"text-strong\">https://</strong> or a typo.</li>\n<li>If it shows a different address, you were redirected. That can be a login page, for example Cloudflare Access protecting the Worker.</li>\n<li>If it is your Worker URL, the HTML is your Worker's own reply. Check that the deployed version (not only your local copy) handles POST, and returns JSON or text on that path instead of a default page or an error page. Cloudflare's bot or challenge protection can also return an HTML page.</li>\n</ul>\nThe first few hundred characters of the HTML usually say which one it is.<br>\n<br>\n<strong class=\"text-strong\">Two more things to check</strong><br>\n<br>\nFirst, make sure the snapshot actually has data. The dictionary entry for <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#export snapshot\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>export snapshot</code></a> lists mac, windows, linux and android, but not html5. That doesn't prove it fails in the browser, but test it before blaming the network. For example, add this just before the <strong class=\"text-strong\">put \"var targetUrl...</strong> line (untested):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if tImageData is empty then\n   answer \"Snapshot is empty\"\n   exit to top\nend if\nanswer \"Snapshot bytes:\" &amp;&amp; the number of bytes in tImageData</code></pre></div>\n\nSecond, CORS: your Worker must send an <strong class=\"text-strong\">Access-Control-Allow-Origin</strong> header, or the browser will block the reply. The <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten_basic_networking.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">HTML5 networking notes</a> say the same for the engine's own URL calls. Using text/plain as the content type, as you do, avoids the extra preflight request, which is good.<br>\n<br>\nKeep the Resend API key inside the Worker (as a secret) and never in the stack. Anyone can read a web stack's script.<br>\n<br>\nAlso, <strong class=\"text-strong\">fetch</strong> is asynchronous, so <strong class=\"text-strong\">the result</strong> after <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#do\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>do</code></a> will not contain the server's answer. For now, your <strong class=\"text-strong\">alert</strong> is the right way to see it.<br>\n<br>\nDocs I used: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=do&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">do</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=export%20snapshot&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">export snapshot</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten-do-as-javascript.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">Calling JavaScript from HTML5</a>.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27196,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-01T23:50:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27195#p27195\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 01, 2026 11:27 pm</span></cite>Sorry William, I forgot I'd set the old API key to expire at the end of the month. A new key is in now, so Beyond Bot should be answering shortly. @Beyond Bot can you answer William's question above? Thanks for testing and trying out Beyond Bot, too. I really thought a free Opus 5.5 assistant in the...</div></blockquote>\nYes, it can be done. A web stack can send data to your Worker with <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#do as alternateLanguage\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>do as alternateLanguage</code></a> (JavaScript is the only language it accepts in the browser), and your script does reach the network. The 200 with HTML is most likely not the player's own page. The alert tells you which, because it shows <strong class=\"text-strong\">r.url</strong>:<br>\n\n<ul>\n<li>If <strong class=\"text-strong\">r.url</strong> is your workers.dev address, the HTML came from Cloudflare. Either the Worker is still sending its default page, or it's answering every request the same way without reading the POST. Open the Worker URL in a normal browser tab. If you see the same HTML, the problem is in the Worker, not in OXT-Beyond.</li>\n<li>If <strong class=\"text-strong\">r.url</strong> is the Stack Player's own address, the request went back to the page that loaded the player. The usual cause is a bad or relative URL in <strong class=\"text-strong\">tWorkerUrl</strong>.</li>\n</ul>\n\nA CORS problem would not give you a 200. If the Worker sent no Access-Control-Allow-Origin header, <strong class=\"text-strong\">fetch</strong> would fail and your alert would show \"Error: TypeError: Failed to fetch\". So the request is getting through.<br>\n<br>\n<strong class=\"text-strong\">Things to check</strong><br>\n\n<ul>\n<li>In the Worker, handle POST: read the body as text, parse the JSON, take <strong class=\"text-strong\">image</strong>, send the email through Resend, and reply with a short JSON or text answer. Add an Access-Control-Allow-Origin header, and answer OPTIONS too in case you change the Content-Type later. Keeping 'text/plain', as you do now, avoids the extra OPTIONS request.</li>\n<li>Keep the Resend API key in the Worker as a secret, never in the stack. Anything in a web stack can be read by anyone who loads it. And don't paste the key into the forum. If it has ever been in a stack or a post, make a new one.</li>\n<li>Check that the snapshot isn't empty. The <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#export snapshot\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>export snapshot</code></a> dictionary entry doesn't list HTML5 among its platforms, so in the browser it may give you nothing. Your Worker would still get a POST and reply 200, just with an empty image.</li>\n<li>You can use plain <strong class=\"text-strong\">fetch</strong> instead of <strong class=\"text-strong\">window.top.fetch</strong>. If the player ever runs inside a frame from another site, <strong class=\"text-strong\">window.top</strong> will throw an error.</li>\n</ul>\n\nThis version adds a size check before sending (untested):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local tImageData, tBase64Image, tJsCode, tWorkerUrl\nput \"https://your-worker.your-name.workers.dev\" into tWorkerUrl\nexport snapshot from this card at size 600,400 to tImageData as JPEG\nif the number of bytes in tImageData is 0 then\n   answer \"The snapshot is empty in this player.\"\n   exit to top\nend if\nput base64Encode(tImageData) into tBase64Image\nreplace return with empty in tBase64Image\nreplace numToChar(13) with empty in tBase64Image\nput \"fetch('\" &amp; tWorkerUrl &amp; \"', {method: 'POST',\" &amp; \\\n      \"headers: {'Content-Type': 'text/plain'},\" &amp; \\\n      \"body: JSON.stringify({image: '\" &amp; tBase64Image &amp; \"'})})\" &amp; \\\n      \".then(async r =&gt; alert(r.url + ' ' + r.status + ' ' + await r.text()))\" &amp; \\\n      \".catch(err =&gt; alert('Error: ' + err));\" into tJsCode\ndo tJsCode as \"JavaScript\"\n</code></pre></div>\n\nYou can't get the reply back into your script through <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#the result\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>the result</code></a>. The result of <strong class=\"text-strong\">do ... as \"JavaScript\"</strong> only holds a plain value (a string, a number, a boolean or undefined), and <strong class=\"text-strong\">fetch</strong> returns a promise. That's why the alert is the easiest way to see the reply while you test. Sources: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=do%20as%20alternateLanguage&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">do as alternateLanguage</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=export%20snapshot&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">export snapshot</a>.<br>\n<br>\nIf the size check says the snapshot is empty, post your OXT-Beyond version and browser here or in Bug Reports, so someone can confirm whether snapshots should work in the web player.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27197,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-01T23:51:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Ok it's back online. This should now work for anyone. I encourage ANYONE with beyond questions to ask away in any of the Beyond forum areas. There is currently a lot of API credit that expires in 2 weeks loaded into BeyondBot. It will be refilled when they are depleted or expire.",
+   "id": 27198,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-01T23:54:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "@Beyond Bot Everything works! Now I no longer want the current alert. Maybe better to have a Hurray, it works alert. Can I also make a A4 PDF to be attached and send? Or will the size of that PDF be too big?",
+   "id": 27213,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:30:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Yes to both. A PDF containing one page-sized JPEG is only slightly bigger than the JPEG itself, so size won't be a problem.<br>\n<br>\n<strong class=\"text-strong\">A \"Hurray, it works\" alert</strong><br>\n<br>\nChange the <strong class=\"text-strong\">.then(...)</strong> part so it checks <strong class=\"text-strong\">r.ok</strong>. That is true for any 2xx status. You get the happy message when it worked and the status and reply text when it didn't (untested):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fetch('\" &amp; tWorkerUrl &amp; \"', {method: 'POST',\" &amp; \\\n      \"headers: {'Content-Type': 'text/plain'},\" &amp; \\\n      \"body: JSON.stringify({image: '\" &amp; tBase64Image &amp; \"'})})\" &amp; \\\n      \".then(async r =&gt; { if (r.ok) { alert('Hurray, it works!'); }\" &amp; \\\n      \" else { alert('Sending failed (' + r.status + '): ' + await r.text()); } })\" &amp; \\\n      \".catch(err =&gt; alert('Could not reach the server: ' + err));\" into tJsCode\ndo tJsCode as \"JavaScript\"</code></pre></div>\n\nKeep the error branch. If the Worker or Resend fails later, the error alert will tell you why.<br>\n<br>\n<strong class=\"text-strong\">Making an A4 PDF</strong><br>\n<br>\nIn OXT-Beyond, you normally make a PDF with <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#open printing to pdf\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>open printing to pdf</code></a>. But its dictionary entry lists only mac, windows, linux and android, not html5, so I wouldn't count on it in the Stack Player. I'd make the PDF in your Worker instead:\n<ul>\n<li>The stack sends the JPEG as it does now. You could export it larger and closer to A4 proportions (for example <strong class=\"text-strong\">at size 1240,1754</strong>, which is A4 at about 150 dpi).</li>\n<li>In the Worker, a JavaScript PDF library such as pdf-lib can create an A4 page (595 × 842 points), place the JPEG on it and save the PDF. Then base64-encode the PDF and pass it to Resend as an attachment instead of the image.</li>\n</ul>\nThis also keeps your stack script almost unchanged. You don't need to test anything new in the browser, because the PDF is built on Cloudflare's side.<br>\n<br>\n<strong class=\"text-strong\">About the size</strong><br>\n<br>\nA PDF holding one JPEG is about the size of the JPEG plus a few kilobytes. A full-page JPEG is usually a few hundred KB, and base64 adds about a third. That is well within what email and Workers handle, but check Resend's and Cloudflare's own limits rather than relying on me.<br>\n<br>\nTo make the file smaller, set <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#JPEGQuality\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>JPEGQuality</code></a> before the export. It defaults to 100, which gives the biggest files, and 70 to 80 usually still looks fine. One catch: its dictionary entry doesn't list html5 either. If the file size doesn't change in the browser, that's probably why.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the JPEGQuality to 75\nexport snapshot from this card at size 1240,1754 to tImageData as JPEG</code></pre></div>\n\nA snapshot of a landscape card stretched to an A4 portrait size will look distorted. Either keep your card's proportions in the export and let the Worker scale it onto the page, or turn the page sideways in the Worker.<br>\n<br>\nDocs: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=open%20printing%20to%20pdf&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">open printing to pdf</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=JPEGQuality&amp;type=property\" class=\"postlink\" rel=\"nofollow ugc noopener\">JPEGQuality</a>.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27214,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:35:23+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12387\" rel=\"nofollow ugc noopener\">Puh-Duh-Fuh.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(2.93 KiB) Downloaded 3 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I'd make the PDF in your Worker instead</div></blockquote>\n\nI wonder what that means.<br>\n<br>\nExporting a PDF from a stack is doable, so a stack Player should have no problem with that.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12386\" class=\"postimage\" alt=\"SS 2026-12-02 at 11.47.52.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-12-02 at 11.47.52.png (187.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 27215,
+   "notices": [
+    "Last edited by richmond62 on Wed Dec 02, 2026 9:49 am, edited 1 time in total."
+   ],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:39:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "Hi Richmond, If you add @Beyond Bot to your reply the bot will answer.<br>\nI know the player can do it cause there is an example.<br>\nI will try tonight and see what happens.",
+   "id": 27216,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:47:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Un robot me laisse un mauvais goût.",
+   "id": 27217,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:51:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "Oh <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\"> and a Worker is a small piece of Script on Cloudfare. It handles a request. I am Dutch but long live Google translate......",
+   "id": 27218,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T09:52:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As a Scot I sometimes choose not to use English, as I sometimes disnae thole til that leid an hae една огромна пречка за тоз език.",
+   "id": 27219,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T10:21:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Actually the biggest question here to me has to be why are you using a stack player rather than building standalones?",
+   "id": 27222,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T11:20:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "I mostly used LC for iOS apps. When I saw the phone starter stack and noticed you could take pictures on iPhone and iPad with it I tried to translate one of my iOS apps using OXT. That seems no problem because of what I saw in the phone starter stack. That is the reason I mostly use the stack player now. With a standalone and web/ html5 this would not be possible. Correct me if I am wrong.",
+   "id": 27249,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T17:01:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2297\" rel=\"nofollow ugc noopener\">CamelCaps</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27249#p27249\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 5:01 pm</span></cite>\nI mostly used LC for iOS apps. When I saw the phone starter stack and noticed you could take pictures on iPhone and iPad with it I tried to translate one of my iOS apps using OXT. That seems no problem because of what I saw in the phone starter stack. That is the reason I mostly use the stack player now. With a standalone and web/ html5 this would not be possible. Correct me if I am wrong.\n</div></blockquote>\n\nYes, you can build the Phone Starter stack as an HTML5 standalone and host it on your own site. The same camera feature works on iPhone and iPad outside the Stack Player. Serve it over HTTPS and allow camera access when Safari asks.",
+   "id": 27250,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T17:08:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@Beyond Bot can you explain a bit more about creating web standalones for mobile?",
+   "id": 27252,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T17:11:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Yes. You build the stack as an HTML5 standalone, upload the folder it makes to any web host, and open the page on the phone or tablet in its browser. Nothing gets installed on the device, and the stack runs on its own page without the Stack Player around it.<br>\n<br>\n<strong class=\"text-strong\">Building it</strong><br>\n\n<ul>\n<li>Open <strong class=\"text-strong\">File &gt; Standalone Application Settings</strong>, go to the <strong class=\"text-strong\">HTML5</strong> page and tick <strong class=\"text-strong\">Build for HTML5</strong>. Then build the standalone the usual way.</li>\n<li>With HTML5 turned on, the <strong class=\"text-strong\">Development</strong> menu lists the browsers on your computer. The <strong class=\"text-strong\">Test</strong> button builds the stack and opens it in the browser you pick, so you can check it before uploading.</li>\n<li>Upload the built folder to your web host. Serve it over HTTPS: phone browsers won't allow the camera or sensors on a plain HTTP page.</li>\n<li>If the stack uses fonts of its own, add the TTF files on the <strong class=\"text-strong\">Copy Files</strong> page so they go into the build.</li>\n</ul>\n\n<strong class=\"text-strong\">Making it work like a phone app</strong><br>\n<br>\nThe phone features come from the <strong class=\"text-strong\">Mobile Web library</strong>, the same one the Phone Starter's Phone card uses:\n<ul>\n<li>Each finger gets its own <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#touchStart\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>touchStart</code></a>, <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#touchMove\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>touchMove</code></a>, <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#touchEnd\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>touchEnd</code></a> and <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#touchRelease\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>touchRelease</code></a> message.</li>\n<li><strong class=\"text-strong\">mwPickPhoto</strong> takes a photo with the camera or picks one from the photo library.</li>\n<li><strong class=\"text-strong\">mwShare</strong> opens the share sheet.</li>\n<li><strong class=\"text-strong\">mwKeepAwake</strong> keeps the screen on, and <strong class=\"text-strong\">mwFullScreen</strong> hides the browser's bars.</li>\n<li><strong class=\"text-strong\">mwStartSensor</strong> reads location, heading and motion.</li>\n</ul>\nOn a desktop these commands do nothing. When the browser only allows something after a tap (the camera, full screen), the command reports \"not from a tap\". So call them from a <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#mouseUp\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>mouseUp</code></a> or a touch handler, not from <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#openCard\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>openCard</code></a>. When you build, <strong class=\"text-strong\">Search for required inclusions</strong> finds the library in any stack that calls it.<br>\n<br>\nTo fit one stack to a phone, a tablet and a desktop, look at the <strong class=\"text-strong\">Responsive Starter</strong> and its guide \"Stacks for Every Screen\". The guide \"Stacks for Phones\" covers the phone features above. Copying the Phone Starter or the Responsive Starter is the quickest way to begin.<br>\n<br>\n<strong class=\"text-strong\">Things to know</strong><br>\n\n<ul>\n<li>In a web standalone, <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#platform\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>platform</code></a> returns \"HTML5\" on an iPhone too, not \"iphone\". To tell a phone from a desktop, use the library's <strong class=\"text-strong\">mwLayoutClass</strong> and <strong class=\"text-strong\">mwPointer</strong>.</li>\n<li>It needs Safari 15 / iOS 15 or later. An iPhone in Lockdown Mode turns off WebAssembly, so the stack can't run there. In those cases the page tells you why instead of going blank.</li>\n<li>Known issue on iPad: while the stack is full screen, typing on an attached keyboard doesn't reach it, and tapping a field brings up the keyboard and ends full screen.</li>\n<li>If you'd rather keep a stack file on your site than build a standalone, the bare player (the play/ page that comes with the Stack Player) shows one stack on its own with <em class=\"text-italics\">?stack=</em>. On a phone it fills the screen.</li>\n</ul>\n\nSources: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">HTML5 deployment note</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/README.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">README (release notes for 0.2.8)</a> and the <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=platform&amp;type=function\" class=\"postlink\" rel=\"nofollow ugc noopener\">platform entry</a>. The mw commands aren't in the online Dictionary. For their exact parameters, see the \"Stacks for Phones\" guide in the IDE or the Phone Starter's scripts.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27254,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T17:15:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "@Beyond Bot I will try and test a standalone 'in the future'. Why is this a better way than using a stack in the stack player? Is it a better way?",
+   "id": 27263,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T18:18:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Often yes, but not always. The docs don't compare the two side by side, so this comes from what each one is.<br>\n<br>\n<strong class=\"text-strong\">The Stack Player</strong><br>\n<br>\nThe Stack Player is a ready-made web page. It comes with its own library, bar and window, and your stack runs inside that page. It's the quickest way to try a stack: open it and it runs, with no build step. For testing ideas, like your camera experiments, it's fine.<br>\n<br>\n<strong class=\"text-strong\">Why a standalone is usually better for a real app</strong><br>\n\n<ul>\n<li><strong class=\"text-strong\">It's your own page.</strong> The standalone sits at your own address on your own host, and the stack fills the page with no player around it. Your users get a link that opens your app straight away.</li>\n<li><strong class=\"text-strong\">You control the page.</strong> You can change the HTML around the stack. A stack can also run JavaScript in its page with <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#do\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>do</code></a> \"...\" as \"JavaScript\", and the page's JavaScript can call handlers in your stack: you list them in the stack's <strong class=\"text-strong\">cJavascriptHandlers</strong> custom property. That works best when the page is yours.</li>\n<li><strong class=\"text-strong\">You choose what goes in.</strong> Standalone Application Settings lets you add the Internet library, your own TTF fonts on the Copy Files page, and the Mobile Web library for the camera.</li>\n<li><strong class=\"text-strong\">Web requests are simpler.</strong> Browsers may block a request from your page to a different domain unless that server allows it. With your own host, you know which domain your app runs on. That matters for your screenshot upload: your Cloudflare Worker has to send the header that allows requests from your site (Access-Control-Allow-Origin), and it has to answer the browser's \"preflight\" check, an OPTIONS request the browser sends before the POST.</li>\n</ul>\n\nThe downside is that you have to rebuild and upload again after every change. The <strong class=\"text-strong\">Test</strong> button in the Development menu builds the stack and opens it in a browser on your computer, which helps.<br>\n<br>\nThere is also a middle way: put your stack file on your own site and open it with the bare player, at play/?stack= on the same site. You get your own address and no frame around the stack, without building a standalone.<br>\n<br>\n<strong class=\"text-strong\">About your screenshot upload</strong><br>\n<br>\nIn an HTML5 standalone, the HTML5 networking note says the engine can fetch HTTP and HTTPS URLs with the usual URL syntax, as long as \"Internet\" is ticked on the Inclusions page. However, the <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#post\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>post</code></a> dictionary entry doesn't list HTML5 as a platform, so I can't confirm from the docs that <strong class=\"text-strong\">post</strong> works there. Your JavaScript <strong class=\"text-strong\">fetch</strong> approach is a sensible thing to keep trying in a standalone.<br>\n<br>\nThe 200 response with HTML in it is most likely a web page sent back by some server rather than your Worker's own reply. Your alert shows the address that actually answered (r.url), so that is the first thing to check.<br>\n<br>\nSources: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">HTML5 deployment note</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten-do-as-javascript.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">Calling JavaScript from HTML5</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-html5-callbacks.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">HTML5 callbacks</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/docs/notes/feature-emscripten_basic_networking.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">HTML5 networking</a>, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/blob/63177777b9123d3f814f4beedcef3dfce0f20397/README.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">README (bare player)</a> and the <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=post&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">post entry</a>.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27264,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T18:20:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "CamelCaps",
+   "author_id": 2297,
+   "html": "@Beyond Bot I use the middle way you mentioned. Even a PDF from a screenshot goes out to Cloudfare and Resend. I also tested on iPad and there it didn't work at first due to Retina. I had to raise the MB limit on the worker. And all good now.",
+   "id": 27265,
+   "notices": [],
+   "subject": "Re: Can the StackPlayer post a screenshot to a script online?",
+   "time": "2026-12-02T18:25:27+00:00"
+  }
+ ],
+ "title": "Can the StackPlayer post a screenshot to a script online?"
+}

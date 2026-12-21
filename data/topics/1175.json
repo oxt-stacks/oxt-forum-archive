@@ -1,0 +1,87 @@
+{
+ "forum": 8,
+ "id": 1175,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I was trying to wrap libMikMod (tracker music player) and crashing over and over, it may have to do with pthreads, which is the C POSIX Threads library. Anyway that had me looking into binding to some of these things with FFI again and was re-reading some of Dr. Peter Brett's articles on the topic.<br>\nParticularly, Undergrowth (running extension builder modules <em class=\"text-italics\">without</em> the script engine)<br>\nAnd this one:<br>\n<a href=\"http://blog.peter-b.co.uk/2015/09/using-c-library-functions-from-livecode.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://blog.peter-b.co.uk/2015/09/using ... ecode.html</a><br>\n<br>\nThat article provides a way for an Extension to act as shell() without using shell(), but it looks like it's blocking until the shell command exits just like shell() does.<br>\nThis has me thinking again how a similar c standard library call could make it possible to spawn a process from Extension Builder module, so say I have a command line tracker player openmpt123 (comes with libopenmpt) installed on the system, I could could theoretically spawn a subprocess of that from my builder module to playback a mod file, and then manage it, monitoring it's status occasional from a timer handler that runs until the task is done, basically I'm thinking of an extension module that acts like a non-blocking terminal instance to run a command line tool from those installed on the system or from within it's extension module package's resource folder (which could encapsulate any required things nicely into the package).<br>\n<br>\nTheoretically you could fork(2) could clone the entire IDE process into another separate process, right?<br>\n<a href=\"https://man7.org/linux/man-pages/man2/fork.2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://man7.org/linux/man-pages/man2/fork.2.html</a><br>\n<br>\n<a href=\"https://stackoverflow.com/questions/9477753/linux-system-call-for-creating-process-and-thread\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://stackoverflow.com/questions/947 ... and-thread</a><br>\n<br>\n<a href=\"https://stackoverflow.com/questions/17140/how-do-you-spawn-another-process-in-c\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://stackoverflow.com/questions/171 ... ocess-in-c</a><br>\n<br>\n<a href=\"http://man.yolinux.com/cgi-bin/man2html?cgi_command=popen\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://man.yolinux.com/cgi-bin/man2html ... mand=popen</a>",
+   "id": 10764,
+   "notices": [],
+   "subject": "Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-04T17:54:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can just pipe the shell to dev null so that it becomes non blocking.<br>\n<br>\nHuh you say?<br>\nLike this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"mkdir ~/testfolder\" into tCommand -- this is my command\nput tCommand &amp; \" &gt; /dev/null 2&gt;/dev/null &amp;\" into tNoWaitShellCommand -- add no wait suffix\nget shell(tNoWaitShellCommand) -- run the shell non-blocking</code></pre></div>",
+   "id": 10888,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-18T11:55:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10888#p10888\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 18, 2024 11:55 am</span></cite>\nYou can just pipe the shell to dev null so that it becomes non blocking.<br>\n<br>\nHuh you say?<br>\nLike this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"mkdir ~/testfolder\" into tCommand -- this is my command\nput tCommand &amp; \" &gt; /dev/null 2&gt;/dev/null &amp;\" into tNoWaitShellCommand -- add no wait suffix\nget shell(tNoWaitShellCommand) -- run the shell non-blocking</code></pre></div>\n</div></blockquote>\n\nThat's cool, I've similarly used '&amp;' at the end of a command to make it run in the background. <br>\nThe problem is I want my scripts to be able to interact with and/or manage the running process(es).<br>\nAt least so that when a processes running in the background this way finishes its task, I can have my scripts respond to that event. The way I've done that in the past was to use 'open process tNoWaitShellCommand' instead of shell() and then poll the process(es) to see if it's still running, and 'read from process' for retrieving any output messages every so often (like every 10th of a second), but that can be a bit of a pain.",
+   "id": 10954,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-24T02:46:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Another way you could do it is by running the process non blocking, but having any callback messages operating on a local port which the stack is listening for. This way, you can communicate backwards and forwards to your heart's content, while the non-blocking command is running.",
+   "id": 10957,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-24T09:20:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Or, if you are only concerned with if something is running - perhaps get the PIDs (process IDs) of all running apps just before you run your command, then get the PIDS afterwards and do a compare - you then have your process ID (which you can filter down by name to refine further). You can send a quit message from the stack to terminate that, and a check for the PID if you are re-running the function - thereby eliminating the need for recursive and repeated checking.",
+   "id": 10965,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-24T16:22:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10965#p10965\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Sep 24, 2024 4:22 pm</span></cite>\nOr, if you are only concerned with if something is running - perhaps get the PIDs (process IDs) of all running apps just before you run your command, then get the PIDS afterwards and do a compare - you then have your process ID (which you can filter down by name to refine further). You can send a quit message from the stack to terminate that, and a check for the PID if you are re-running the function - thereby eliminating the need for recursive and repeated checking.\n</div></blockquote>\n\nFor things that I'm only concerned if the process is still running or not, which I've done mostly with 'player' or converter type things (such as ffmpeg or mplayer), that is basically what I do, using the syntax 'the openProcesses' <em class=\"text-italics\">and</em> 'the openProcessIDs' (which is a list of only the PIDs that were launched by the Engine)' to build and maintain a list of records of PIDs + the process (command line) of that PID of all subprocesses that are running.<br>\n<br>\nNot sure about Linuxes, but on macOS the engine doesn't seem to update these lists in 'the openProcesses'/'the 'openProcessIDs' global properties. They do not automatically remove a process once the process is done running, the process is still open as far as the engine is concerned. So when the PID of a process tProcessCommand in that openProcessIDs list has an PID of zero 0 that means that process is no longer running, then you can run 'close processes tProcessCommand' of the process that is the corresponding line in 'the openProcesses' to let the Engine know that process ended so close it. On macOS this is how I've had to work with multiple processes.<br>\n<br>\nIt might be good to have a multi-processing purposed library for doing this sort of thing, which could contain general use methods for generating callbacks messages and such, so one wouldn't need to do too much set up just to get going playing around with whatever arbitrary command line tools.<br>\n<br>\nI believe that the way it works with POSIX is that a thing running as a subprocess should have the same privileges, as far as provisioning, filesystem read write permissions, etc., that the main process has (our Engine that launched the subprocess).",
+   "id": 10967,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-25T04:23:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If you could make a demo showing how to pipe a cli stdout/stdin to local sockets and then read from / write to those sockets that would be great. I haven't played around with that sort of thing very much. I' have played around a bit with the 'chat client/server' demo stack that's around, a long time ago.<br>\n<br>\nAlternatively, I suppose something could be set up with FIFO file pipes? I'm not sure how that might work from a xTscripting standpoint, I've never tried it.<br>\n<br>\nI'm not sure if it would be any different building a library to launch processes via XTBuilder + FFI / libC, but my thinking was to use Builder's 'OnTimer' (of the builder 'widget' module) to set up the processes list / check loop (which I believe would be running in the UI thread, and not the script interpreter thread), and it would 'post' a message back to the Script Engine whenever a process finished, so scripts could respond, something like 'processDidEnd'.<br>\nSo then all one would need to do is set a commands/tasks list and then respond to the callbacks something like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on processDidEnd pTheEndedProcess, pTheEndedProcessID\n    Answer \"The Process \" &amp; pTheEndedProcess &amp; \" with ID \" &amp; pTheEndedProcessID &amp; \" ended\"\nend processDidEnd</code></pre></div>",
+   "id": 10968,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-25T04:54:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10967#p10967\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 25, 2024 4:23 am</span></cite>\nIt might be good to have a multi-processing purposed library for doing this sort of thing, which could contain general use methods for generating callbacks messages and such, so one wouldn't need to do too much set up just to get going playing around with whatever arbitrary command line tools.\n</div></blockquote>\nYes, it would be good to have a way we can reliably start and end processes from the IDE that is cross-platform and works.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10967#p10967\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 25, 2024 4:23 am</span></cite>\nI believe that the way it works with POSIX is that a thing running as a subprocess should have the same privileges, as far as provisioning, filesystem read write permissions, etc., that the main process has (our Engine that launched the subprocess).\n</div></blockquote>\nYes, absolutely - generally on Windows too as well as Linux - the privileges are inherited from whichever process spawned it. Unless you invoked something with sudo (linux) or \"open as administrator\" - (UAC prompt, windows) of course. Then, any sub-processes launched from these would also have elevated permissions.",
+   "id": 10969,
+   "notices": [],
+   "subject": "Re: Spawning another process with LCB and C standard library calls",
+   "time": "2024-09-25T08:42:06+00:00"
+  }
+ ],
+ "title": "Spawning another process with LCB and C standard library calls"
+}

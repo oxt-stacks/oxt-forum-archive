@@ -1,0 +1,47 @@
+{
+ "forum": 13,
+ "id": 1684,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8541\" rel=\"nofollow ugc noopener\">smkLogger.oxtstack.zip</a></dt>\n\t\t\t<dd><em>zip of logging stack</em></dd>\t\t\t<dd>(3.35 KiB) Downloaded 87 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi,<br>\n<br>\nI am sure that you are all ahead of me but having made my first attempts at editing the IDE I discovered that break points don't work.  So I came up with the attached stack that will log messages to a text file that is placed on the desktop on Mac.  I merged ideas from Forthworld and SWEdeAndy so thanks to both of them for the ideas.<br>\n<br>\nThe stack places a handler into the front scripts.  You then add one or more lines to any code that you wish to log from.<br>\n<br>\nFor example I want to know what is calling revIDEColor so I added the following to the start of the function:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function revIDEColor pTag\n   put the executionContexts into tCaller\n   log \"executionContexts\", tCaller\n   log \"function revIDEColor(\" &amp; quote &amp; pTag &amp; quote &amp; \") of stack revIDELibrary at line 2511\"</code></pre></div>\n\nthis writes the following to the text file eventlog.txt\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8538\" class=\"postimage\" alt=\"snip from the log file\"></dt>\n\t\t\t<dd><em>snip from the log file</em></dd>\t\t\t<dd>Screenshot 2025-12-09 at 10.38.46.png (78.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe use of executionContexts is a special case meaning you are free to write almost anything e.g.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>log \"Oh I hope this works: \", \"Parameter pParam is set to \" &amp; pParam, \"Second param is \" &amp; pSecond</code></pre></div>\nand so on.  <br>\n<br>\nThe code that is placed in the front scripts is in the button \"smkLoggerFrontScript\" and is\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on log pHandler,pValue ## pValue is optional\n   # set pHandler to \"ExecutionContexts\" to add details of calling handler\n   try\n      put specialFolderPath(\"desktop\")&amp;\"/eventLog.txt\" into tFile\n      open file tFile for append\n      --      put the internet date into tDate\n      --      put item 2 of tDate into tDate\n      --      put word 1 to 3 of tDate into tDate\n      -- put tDate &amp; \", \" &amp; the long system time into tTimeStamp\n      put the long system time into tTimeStamp\n      \n      \n      \n      put line -2 of pValue into tCaller\n      if pHandler is \"ExecutionContexts\" then\n         put BuildLogString(tCaller) into tString\n         write tTimeStamp &amp; tab &amp; tString &amp; cr to file tfile \n      else\n         write tTimeStamp &amp; tab &amp; pHandler &amp; tab &amp; item 2 to -1 of params() &amp; cr &amp; cr to file tfile\n      end if\n   end try\nend log\n\nfunction BuildLogString pCaller\n   put the number of items in pCaller into tItemCount\n   -- each item is \n   put item 1 of pCaller into tLongIdObject\n   put item 2 of pCaller into tNameofHandler --!\n   put item 3 of pCaller into tLineNumber --!\n   put item 4 of pCaller into tLongIDBehavior\n   \n   set itemdel to \"/\"\n   put the last item of tLongIdObject into tNameStackCalling --!\n   put the last item of tLongIDBehavior into tBehaviorName --!\n   \n   \n   if tItemCount is 4 then\n      -- Caller is in a behavior script\n      --put \"Behavior : \" &amp; tBehaviorName &amp; \" Handler: \" &amp; tNameOfhandler &amp; \" at line No. \" &amp; tLineNumber &amp; \"calls\" into tLine\n      put \"Handler: \" &amp; tNameOfhandler &amp; \" at line No. \" &amp; tLineNumber &amp; \" of behavior : \" &amp;  tBehaviorName &amp; \" calls \" into tLine\n   else\n      -- caller is not in a behavior script\n      put \"Handler: \" &amp; tNameofHandler &amp; \" at line No. \" &amp; tLineNumber &amp; \" of stack : \" &amp; tNameStackCalling &amp; \"calls\" into tLine\n   end if\n   return tLine\n   \nend BuildLogString\n</code></pre></div>\n\nTo start logging just press the \"start\" button having entered your lines of log code to the script you are editing and testing:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8540\" class=\"postimage\" alt=\"smkLogger\"></dt>\n\t\t\t<dd><em>smkLogger</em></dd>\t\t\t<dd>Screenshot 2025-12-09 at 10.53.08.png (31.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFeel free to edit the handlers to your requirements.<br>\n<br>\nS",
+   "id": 18039,
+   "notices": [],
+   "subject": "Logging of events - smkDataLogger",
+   "time": "2025-12-09T10:59:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Breakpoints work for me in OXTE DPE (which the IDE source stacks for have been available on GitHub, still working on it).<br>\nOXTE DPE has remained closer to LC Community version than OXT Lite, which is more like a testing ground, but has moved on much faster than I could manage. <br>\n<br>\nThe DPE IDE repo (here: <a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... nicEdition</a> )  was setup to mirror the contents of the IDE's Mac .app bundle, but with Linux and Windows files, including executables, merged into the matching directories. The idea being that I could have a single, shared, cross-platform directory, portable, for developing for all three desktop platforms, stored on a shared FAT64 formatted partition that can be read by all three platforms (I have a triple boot setup with 3x or 4x OS installed simultaneously on the same computer). <br>\n<br>\nThat idea didn't work out quite as well as I had hoped for the IDE, mostly because the IDE needs to be copied to the appropriate 'apps' directory for the platform or things can get wonky, but it does work as a 'portable app' (for the most part).<br>\nif you look at the IDE Bundle folder here: <br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/tree/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... e/Contents</a><br>\nIt looks like the inside of a macOS .app bundle.<br>\n<br>\nI'm not sure if @tPerry2x removed Breakpoints from OXT Lite intentionally or not?<br>\nPersonally I've never used break-points intentionally, but often have by accident. Maybe that could be made optional / toggle?<br>\n<br>\nUsually when trying to debug a script I just 'log' to the message box with something like: <br>\nput tWhatever -- a bit more needed if tWhatever is an array<br>\nor if I want it to pause execution. I might use <br>\nask \"Whatever = \" &amp; tWhatever",
+   "id": 18165,
+   "notices": [],
+   "subject": "Re: Logging of events - smkDataLogger",
+   "time": "2025-12-10T22:17:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, breakpoints is something I never touched in OXT Lite. Not sure why they aren't working, but as I never used them, I probably never noticed.",
+   "id": 18171,
+   "notices": [],
+   "subject": "Re: Logging of events - smkDataLogger",
+   "time": "2025-12-11T08:47:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Breakpoints are working fine in non IDE stacks but get ignored if I set them in an IDE stack.  Also the message watcher does not seem to work.<br>\n<br>\nMy logger stack works but I have noticed that at times it prevents the Project Browser from adding any rows.  A little like datagrids it seems that some messages get sucked into a black hole.",
+   "id": 18207,
+   "notices": [],
+   "subject": "Re: Logging of events - smkDataLogger",
+   "time": "2025-12-11T17:43:23+00:00"
+  }
+ ],
+ "title": "Logging of events - smkDataLogger"
+}

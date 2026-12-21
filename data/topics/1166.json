@@ -1,0 +1,37 @@
+{
+ "forum": 2,
+ "id": 1166,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This:<br>\n\n<blockquote class=\"uncited\"><div>on mouseEnter<br>\n   set the lockCursor to true<br>\n   set the cursor to (the ID of image \"SR\" of card \"DEPOSITORY\") <br>\nend mouseEnter <br>\n<br>\non mouseLeave<br>\n   set the lockCursor to false<br>\n   set the cursor to 0<br>\nend mouseLeave\n</div></blockquote>\n\nas a fieldScript does a fine job of converting the cursor to my bespoke cursor inwith the field: but, on<br>\nleaving the field I end up with an invisible cursor.<br>\n<br>\nIf, however I use this script:<br>\n\n<blockquote class=\"uncited\"><div>on mouseEnter<br>\n   set the lockCursor to true<br>\n   set the cursor to (the ID of image \"SR\" of card \"DEPOSITORY\") <br>\nend mouseEnter <br>\n<br>\non mouseLeave<br>\n   set the lockCursor to false<br>\n   set the cursor to arrow<br>\nend mouseLeave\n</div></blockquote>\n\non leaving the field I end up with a <strong class=\"text-strong\">hand</strong> cursor.",
+   "id": 10507,
+   "notices": [],
+   "subject": "Accursed cursors",
+   "time": "2024-08-22T16:56:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This:<br>\n\n<blockquote class=\"uncited\"><div>The built-in cursors and their recommended uses are:<br>\n<br>\nnone: Hides the cursor<br>\nbusy: Use repeatedly during a long handler<br>\nwatch: Use during a moderately long handler<br>\narrow: Use for selecting objects<br>\ncross: Use for painting, drawing, or selecting a point or small area<br>\nhand: Use for clicking hypertext links<br>\niBeam: Use for selecting text in a field<br>\nplus: Use for selecting items such as spreadsheet cells<br>\nhelp: Use for getting online help</div></blockquote>\n\n<a href=\"https://livecode.fandom.com/wiki/Cursor\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/Cursor</a><br>\n<br>\ndoesn't make much sense in application.",
+   "id": 10508,
+   "notices": [],
+   "subject": "Re: Accursed cursors",
+   "time": "2024-08-22T17:10:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10507#p10507\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 22, 2024 4:56 pm</span></cite>\n\n<blockquote class=\"uncited\"><div>on mouseEnter<br>\n   set the lockCursor to true<br>\n   set the cursor to (the ID of image \"SR\" of card \"DEPOSITORY\") <br>\nend mouseEnter <br>\n<br>\non mouseLeave<br>\n   set the lockCursor to false<br>\n   set the cursor to arrow<br>\nend mouseLeave\n</div></blockquote>\non leaving the field I end up with a <strong class=\"text-strong\">hand</strong> cursor.\n</div></blockquote>\n\nI know 'the cursor' syntax may not be very intuitive, but you have to <strong class=\"text-strong\">set the cursor first</strong>, and <em class=\"text-italics\">THEN</em> lock the cursor. While the cursor is locked, you cannot change it. So just swap the order of those lines and it should work.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseEnter\n   set the cursor to (the ID of image \"SR\" of card \"DEPOSITORY\") \n   set the lockCursor to true\nend mouseEnter \n\non mouseLeave\n   set the lockCursor to false -- unlock to allow changing the cursor\n   set the cursor to arrow -- change the cursor\n   set the lockCursor to true -- lock again to disallow changing the cursor (but only while cursor is within a stack window)\nend mouseLeave\n</code></pre></div>\n\nYou may also want to have handlers for 'on exitFeild','closeField','dragLeave' (if allowDrop is on), 'on focusOut','on mouseWithin' (only sent when in user 'Browse' Mode), 'on tabKey' (if you use tab to exit a field), and of course your scripts can check 'the mouseControl'  at any time. You might also check on mouseRelease. You could also add the checking to the card or to a group that the fld is in.<br>\n<br>\nCertain objects may automatically force the cursor to change temporarily, like unlocked text fields may change to the I-beam automatically when you mouse over them.<br>\n<br>\nRemember, you can additionally set 'the defaultCursor', which is slightly different then setting 'the cursor'.",
+   "id": 10517,
+   "notices": [],
+   "subject": "Re: Accursed cursors",
+   "time": "2024-08-23T02:00:10+00:00"
+  }
+ ],
+ "title": "Accursed cursors"
+}

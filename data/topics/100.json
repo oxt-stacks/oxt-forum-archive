@@ -1,0 +1,37 @@
+{
+ "forum": 8,
+ "id": 100,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So the IDE is a fairly portable app, and most look and feel things about it can be changed by editing the stacks and scripts that make up the IDE. Which is the bulk of the work that I've been doing for the required goal of distinguishing OXT from LCC.<br>\n<br>\nHowever, in recent versions of LC/LCC they integrated the installer into the main binary.<br>\nI want to either remove it or make it so it doesn't ever appear because it looks like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=162\" class=\"postimage\" alt=\"Screen Shot 2021-11-02 at 11.09.58 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2021-11-02 at 11.09.58 AM.png (98.34 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you delete your RunRev folder (on macOS this is in /Library/Application Support/ but in different locations depending on the platform) the engine acts as if you've never installed LCC before and you will get this dialog that is used for creating an account for things like getting your email address for LC to send advertisements, or sharing stacks via their portal, and for using LC forums, none of which applies to OXT.<br>\n<br>\nThe way OXT is right now, if you dismiss this via \"Skip this step\", without making an account it appears to simply quit and doesn't launch the IDE, but it actually creates that RunRev folder and two files:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=163\" class=\"postimage\" alt=\"Screen Shot 2021-11-02 at 11.18.18 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2021-11-02 at 11.18.18 AM.png (38.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nOnce those files exist the IDE launches normally.<br>\n<br>\nSo to fix this it could go two different ways, recompile the engine(s) without this dialogue, or (probably easier) make our own installer(s) or launcher that ensures those two files above exist or it creates them, and then launches the IDE normally.<br>\n<br>\nTo fix the multiple instances of the IDE launching problem on Linux, I'm probably going to have to create a launcher shell script anyway.",
+   "id": 622,
+   "notices": [],
+   "subject": "Installer",
+   "time": "2021-11-02T16:30:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK so here is an AppleScript wrapped Bash shell script that will created the file that the community binary looks for when it's launched in order to determine if that \"make account\" window was already presented to the user to not.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>try\n\tset _folder to POSIX path of (path to home folder as text) &amp; \"Library/Application Support/RunRev/\"\n\tdo shell script (\"mkdir \" &amp; quote &amp; _folder &amp; quote) with privileges\n\tset _folder to POSIX path of (path to home folder as text) &amp; \"Library/Application Support/RunRev/Licenses/\"\n\tdo shell script (\"mkdir \" &amp; quote &amp; _folder &amp; quote) with privileges\n\tset _file to POSIX path of (path to home folder as text) &amp; \"Library/Application Support/RunRev/Licenses/livecode-firstrun.lcf\"\n\tdo shell script (\"echo OpenXTalk &gt; \" &amp; quote &amp; _file &amp; quote) with privileges\nend try</code></pre></div>\n\nThe script just creates the needed folder(s) if they don't already exist and then creates and writes text \"OpenXTalk\" to a file named \"livecode-firstrun.lcf\". It's wrapped in a \"try\" control structure so that no user interaction is required.<br>\nAs long as a file named that is present, the binary will automatically create the other file named \"livecode-community-9_6_3-15543.lclk\", which it then writes the following information to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>---- LIVECODE ACTIVATION KEY (R1) ----\nname=LiveCode Community User\norganization=\ntime=1636472888\n---- LIVECODE ACTIVATION KEY (R1) ----\n</code></pre></div>\nThe \"time=\" number looks like the current time in seconds, which I believe LCC used to run an update check periodically, which is now pointless and I think I already removed or commented out the update check from the IDE scripts.<br>\n<br>\nIn my opinion this license check and that \"create account\" dialog (which is actually a stack) should be removed when the binaries are recompiled from source, or perhaps we could repurpose it but personally I don't like that it wastes even a little bit of time checking for these files every time you launch the IDE.",
+   "id": 693,
+   "notices": [],
+   "subject": "Re: Installer",
+   "time": "2021-11-09T15:58:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Yeah ditch them. Better to have a Community  option in Help then a stack the pops up the latest URLS for forums, reddit, github etc\" <br>\nThe idea behind the 'registered users' concept even for free versions was to be able to collect some telemetry about usage.<br>\nSure there was 78,000 downloads of the app in a month, but how many people ran the app, and how often, how long did the app run for? Maybe some other spy stuff that might be illegal these days. It was the wild west in 2007.",
+   "id": 694,
+   "notices": [],
+   "subject": "Re: Installer",
+   "time": "2021-11-09T16:27:06+00:00"
+  }
+ ],
+ "title": "Installer"
+}

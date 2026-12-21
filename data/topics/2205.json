@@ -1,0 +1,107 @@
+{
+ "forum": 2,
+ "id": 2205,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm currentlyt looking to wrap the <strong class=\"text-strong\">lib miniaudio</strong> library in an extension. It's a small, high-level library for recording and playing back sound files on all platforms (it's even still got PowerPC build targets).<br>\nWhile setting up the extension project's code/ folder, I decided to try to make a folder structure with folders for, all the platforms that extensions can be built for (still need to add JS for Web/Emscripten extensions).<br>\n<br>\nThis made me realize that 'jvm' can be a target, separate from jvm-android, it's right there in the .lcb test suite in the repo.<br>\nSo I went to test compile the .lcb with its included .jar file. When I run it's doTest() function it errors out but in an encouraging way:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Message execution error:\nError description: LCB Error in file javatest.lcb at line 31: Could not initialise Java Runtime Environment\nHint: java\n</code></pre></div>\nIt's trying to load the jar with the JRE, but can't find it.<br>\n<br>\nCould be because I don't have Android ADK set up in the IDE?<br>\nJAVA is definitely installed and working correctly, but it's OpenJDK 26.x Arm64 installed by Homebrew package manager.<br>\n<br>\nIn the preferences there' JDK field in mobile support which is empty (in HyperXTalk it's missing entirely).<br>\nNormally Java's location info automatically gets set in there by the handler that allows to select path to the Android ADK. There's no way to manually set the JAVA JDK path (app environmental variable?), like there is for the Android ADK (which I don't have installed).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11596\" class=\"postimage\" alt=\"Screenshot 2026-10-10 at 5.24.01 PM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-10 at 5.24.01 PM.jpg (205.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nStill I think this means that we can wrap java libraries as extensions that work anywhere there's a java runtime, not just Android. I wonder if there's any working examples of an JVM extension in the wild. How or where does xBuilder module look for a JAVA runtime on other OS's besides Android?",
+   "id": 24958,
+   "notices": [],
+   "subject": "xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-10T21:56:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24958#p24958\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 10, 2026 9:56 pm</span></cite>\nStill I think this means that we can wrap java libraries as extensions that work anywhere there's a java runtime, not just Android. I wonder if there's any working examples of an JVM extension in the wild. How or where does xBuilder module look for a JAVA runtime on other OS's besides Android?\n</div></blockquote>\n\nI don't know much about java other than having trouble getting LC to find the JDK back in 2013 or so (where does the time go?) but here's what a Claude Code \"Project\" that' I've been using to work on beyond says: <br>\n<br>\n<strong class=\"text-strong\">Short version:</strong> Desktop Java support is implemented on macOS and Linux. The likely cause of that error is the older macOS loader expecting Java 8's folder layout. The Android JDK preference doesn't configure the desktop JVM.<br>\n<br>\n<span><strong class=\"text-strong\">How the engine finds Java</strong></span>\n<ul>\n<li><strong class=\"text-strong\">macOS:</strong> The engine uses JAVA_HOME. Upstream LiveCode's develop branch only tries <strong class=\"text-strong\">$JAVA_HOME/jre/lib/jli/libjli.dylib</strong>, the Java 8 layout. Modern JDKs use <strong class=\"text-strong\">$JAVA_HOME/lib/libjli.dylib</strong>. Beyond already tries all three layouts (Java 8, Java 9–10, and Java 11+). That makes the old lookup a likely explanation, though we'd need to check your engine build and Java install to confirm.</li>\n<li><strong class=\"text-strong\">Linux:</strong> It loads libjvm.so by name, without consulting JAVA_HOME. The dynamic linker must be able to find it, either through the system linker cache or by setting LD_LIBRARY_PATH before launching the engine.</li>\n<li><strong class=\"text-strong\">Windows:</strong> Desktop JVM support isn't enabled in Beyond's current build configuration.</li>\n</ul>\n\nOn macOS, the IDE fills JAVA_HOME using /usr/libexec/java_home if it isn't already set. A Homebrew JDK needs the registration symlink from its install notes before that command finds it:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo ln -sfn $(brew --prefix)/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk</code></pre></div>\n\nYou can also set $JAVA_HOME from script before the first Java call.<br>\n<br>\n<span><strong class=\"text-strong\">Two other things to check</strong></span>\n<ul>\n<li><strong class=\"text-strong\">Classpath:</strong> Putting a jar in an extension's code/jvm folder doesn't add it to the IDE's classpath. Set $CLASSPATH to the jar's full path before the first Java call, because the JVM reads it once at startup. Standalone packaging copies those jars into Externals/JVM and sets the classpath for you.</li>\n<li><strong class=\"text-strong\">Architecture:</strong> The JDK must match the engine process. An x86_64 engine running under Rosetta needs an x86_64 JDK, even on Apple Silicon.</li>\n</ul>\n\nFor a build with the old lookup, a matching Java 8 JDK may work if the jar supports Java 8. The other option is porting Beyond's three-path lookup.<br>\n<br>\n<span><strong class=\"text-strong\">Examples</strong></span>\n<ul>\n<li>The javatest jar test in the repo</li>\n<li>The java.util.UUID example in Extending OXT.md</li>\n<li>tests/lcb/stdlib/java.lcb, which binds and tests desktop Java classes such as Math, String, Locale, Currency and LinkedList</li>\n</ul>\n\nSo yes, wrapping a plain jar for desktop is supported on macOS and Linux once the Java path, classpath and architecture are set correctly.",
+   "id": 24960,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-11T00:51:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks Seth,<br>\n<br>\nput $JAVA_HOME<br>\nresult:<br>\n/Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home<br>\nSo it seems it does know where to find it.<br>\n<br>\nThat folder has the layout:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>bin/\nconf/\ninclude/\nlegal/\nlib/\nman/\nNOTICE\nrelease\n</code></pre></div>\n\ninside lib/ is indeed the dynamic library libjli.dylib<br>\nSo Cluade does seem to be on to something.<br>\n<br>\n\"setting LD_LIBRARY_PATH before launching the engine\"... I've wondered about that with dynamically loading libraries from inside extension package folders, builder module loader should be loading any required library(ies) dynamically, so I' don't think that the LD_LIBRARY_PATH= env variable should not need to be set when launching the engine for any of those to work (assuming that goes for java jar archives too).<br>\n<br>\nIf Claude is correct that partially hard-coded path to libjli.dylib would need to be updated to the modern JDK path in the engine's code.",
+   "id": 24961,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-11T02:33:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I can save you and Claude a huge amount of work: I already had this working in lite, in OXTL7 and had updated it to build for Android 14. <br>\nI showed it working when testing the Frankenstein version too, since that comes from OXT Lite 1.15 where it also works.<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=11497\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nIn OXTL7, building for Android is not supported on Haiku, since Haiku is missing components to make it happen. That's not to say it's always going to be the case. <br>\n<br>\nI also have been pondering how to make the whole mobile building thing easier. That doesn't get over the fact that iOS is a closed ecosystem with jailbreaking and alternative app stores a huge technical boundary to installing anything outside Apple's app-store. I don't see iOS as a viable target.<br>\nHowever, I think I could simplify Android building a lot.",
+   "id": 24962,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-11T05:21:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In theory, I'm thinking \"extensions beyond android\" could involve slotting the \"capsule\" container of the stack runner into anything that offers a JDK dev environment.",
+   "id": 24970,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-11T10:35:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Very Nice! <br>\nAnd it looks like it can set the JDK separately from the Android ADK? I kind-of remember when that discussion first came up, but it's a bit hazy now.<br>\n<br>\nI <em class=\"text-italics\">really</em> need to <em class=\"text-italics\">fully</em> 'rebase' OXT Heavy on top of your work or Seths fork of that work. I'm particularly interested in the great standalone builder advancements you've made (like the macOS-ARM64 deploy). I would just want to reenstate the JS/Emscripten deploy option. I'm still not giving up on the idea of a WebASM build of the engine, it would be awesome to add some more options in that tab too, or maybe an export to WebTalk could be added too, hah!",
+   "id": 25023,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-14T02:07:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25023#p25023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 14, 2026 2:07 am</span></cite>\nI <em class=\"text-italics\">really</em> need to <em class=\"text-italics\">fully</em> 'rebase' OXT Heavy on top of your work or Seths fork of that work.\n</div></blockquote>\nYou'll likely want to use Seth's Github repo he's assembled of all the engine source for OXT Lite.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25023#p25023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 14, 2026 2:07 am</span></cite>\nmaybe an export to WebTalk could be added too, hah!\n</div></blockquote>\n\nPerhaps, although it'd likely do the same as Webtalk does when exporting back to \".oxtstack\": every script would be surrounded by a block comment because there might well be stuff in LCC/OXT that I've not supported yet.",
+   "id": 25028,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-14T07:54:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25028#p25028\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 14, 2026 7:54 am</span></cite>\n do the same as Webtalk does when exporting back to \".oxtstack\": every script would be surrounded by a block comment because there might well be stuff in LCC/OXT that I've not supported yet.\n</div></blockquote>\n\nMan I can't keep up, I didn't know you've added WebTalk export to OXT! Awesome!",
+   "id": 25035,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-15T00:12:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25035#p25035\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 15, 2026 12:12 am</span></cite>\nMan I can't keep up, I didn't know you've added WebTalk export to OXT! Awesome!\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  Yes, I'm taking onboard what everyone is asking for: interoperability (to an extent) between the various xTalks we have. As you'd expect, it's not something which you can drift back-and-forwards to and from (more a salvage operation), <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24929#p24929\" class=\"postlink\" rel=\"nofollow ugc noopener\">but I have the basics in place</a>.",
+   "id": 25042,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-15T07:15:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25042#p25042\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 15, 2026 7:15 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25035#p25035\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 15, 2026 12:12 am</span></cite>\nMan I can't keep up, I didn't know you've added WebTalk export to OXT! Awesome!\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  Yes, I'm taking onboard what everyone is asking for: interoperability (to an extent) between the various xTalks we have. As you'd expect, it's not something which you can drift back-and-forwards to and from (more a salvage operation), <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24929#p24929\" class=\"postlink\" rel=\"nofollow ugc noopener\">but I have the basics in place</a>.\n</div></blockquote>\n\nYes, I found that the hard way (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21044&amp;hilit=WebTalk+importer#p21044\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtop ... ter#p21044</a>) trying to make a WebTalk importer that there's various things one has or can do that the other doesn't or can but in a different way (and I was mostly just trying to get a Stack's UI layout importing, not even concerned with the xT scripting).<br>\n<br>\nAt least having to convert stacks from one xT engine to another and then tweak their scripts to fit, is something us old timer xT scripters are accustomed to having to do to stay in this game.",
+   "id": 25043,
+   "notices": [],
+   "subject": "Re: xBuilder and JVM based extensions beyond Android.",
+   "time": "2026-10-15T15:56:22+00:00"
+  }
+ ],
+ "title": "xBuilder and JVM based extensions beyond Android."
+}

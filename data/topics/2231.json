@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 2231,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I note that a previously reported bug is still there ... or has reappeared?<br>\n<br>\nif you create a custom property for a control and set its value to 0, it is reported in the Inspector (and the edit dialog) as being the empty string.",
+   "id": 25657,
+   "notices": [],
+   "subject": "zero property bug still there",
+   "time": "2026-10-29T21:11:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not sure if I broke something, won't be the first time.<br>\nAs mentioned, while I'm borrowing someone's Claude account, (I'll pay them back tomorrow):<br>\n<br>\nMy prompt:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>A Webtalk tester has found a bug.\nConsider this script:\n\non mousedown\n   set the bag of me to 0\nend mousedown\n\nThis sets the custom property \"bag\" on the control.\nExpected the value to be 0\nThe value is incorrectly \"\" (empty)</code></pre></div>\n\nReply is:<br>\n\n<blockquote class=\"uncited\"><div>Let me find the custom-property fallback inside setObjectProperty.<br>\n<br>\nThe storage itself looks innocent — let me reproduce live and bisect where 0 becomes ''.<br>\n<br>\nDirect of button \"x\" works — the bug must be on the of me path. Let me reproduce the tester's exact script.<br>\n<br>\nOdd — the basic path stores 0 correctly. The tester may be reading it back via the bag of me or a different accessor. Let me test reading it inside the same handler.<br>\n<br>\nDirect reads all work. The tester probably sees it via the Inspector/propertyArray — let me check that path quickly.<br>\n<br>\nButtons store 0 correctly in every path I've tried — the bug may be type-specific. Let me try the same script on a field and a graphic.<br>\n<br>\nAll types work. One more path to check — the quoted property-name form set the \"bag\" of me to 0, which takes a different dispatch.<br>\n<br>\nQuoted names error differently (separate gap). Let me try fields — they have their own property plumbing — plus me as card.<br>\n<br>\nEvery path I've tried returns 0 correctly. Two last suspicions: case sensitivity in the property name (Bag vs bag) and me inside a function. Quick check:<br>\n<br>\nLet me look at the case-insensitive lookup in the get path (line ~14830).<br>\n<br>\nThat getter tries exact-then-lowercase. Let me see the main control property getter (~21419) where Bag→'' actually comes from.<br>\n<br>\nThis getter already does a case-insensitive scan — but for cards. Let me check the set ... of me dispatch and whether me resolves differently there.<br>\n<br>\nFound it — line 25088: the set ... of me path treats the property name as a variable and dereferences it. If a variable named bag exists, set the bag of me to 0 sets a property named whatever's in bag — so the bag of me comes back empty. Let me confirm.<br>\n<br>\nClose — the dereference loop only scans this.variables (globals). Let me try with a global bag.<br>\n<br>\nBoth sides dereference consistently — that's not it either. One more likely spot: writing 0 into a field — a falsy check there would turn 0 into ''.<br>\n<br>\nput 0 into field works — the blank there was my own test order (unset prop). Let me try the remaining object types — player/scrollbar/canvas/image may have type-specific getters that return '' before the custom-property fallback.</div></blockquote>\n\nBefore it carried on, I interrupted it:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>It's not necessarily a \"me\" reference problem.\n\nUsing this script:\n\non mousedown\n   set the bag of this button to 0\nend mousedown</code></pre></div>\n\nCauses: (crash)\n<blockquote class=\"uncited\"><div>A script error was caught that may have left the interpreter unstable.<br>\n<br>\nWhere: button mouseDown<br>\nError: Can't understand command: \"set the bag of this button to 0\"<br>\nAttempt automatic recovery? This will abort all running scripts, reset the interpreter, and preserve your stack and DOM. Pending delayed sends and timers will be cancelled.</div></blockquote>\n\nIt's still thinking...",
+   "id": 25660,
+   "notices": [],
+   "subject": "Re: zero property bug still there",
+   "time": "2026-10-29T21:47:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote class=\"uncited\"><div>Line 28500 is a generic the &lt;x&gt; of &lt;anything&gt; handler that runs before the of me handler at 36397. Let me look at it.<br>\n<br>\ntheFnMatch doesn't intercept bag. Let me check for other generic the &lt;x&gt; of &lt;target&gt; handlers between 28583 and 36397 that may catch the bag of me first.<br>\nLet me check the generic read path at 36155 (the bag of button \"x\") — how it resolves the property name and value.<br>\n<br>\nLet me check the custom-properties-test stack mentioned in the project notes — it's probably the tester's stack.<br>\n<br>\nLet me test the remaining scenarios that could differ on a button: grouped button, real DOM event dispatch, and reading in a different handler.<br>\n<br>\nA group script's set the bag of me to 0 also fails — groupProps shows \"none\", so setGroupProperty never stored. Let me check those helpers.<br>\n<br>\nThe group case also reproduces the bug. Let me probe what me actually resolves to inside a group script and where the value lands.<br>\n<br>\nput me inside the group script printed \"\" — me isn't even resolving to group:1:test there. Direct set/get on the group key works. Let me see how sendMessage pushes the me context for a group: key.<br>\n<br>\nput overwrites the box, so \"\" was only the last put's output. Let me isolate what me resolves to inside the group script.<br>\n<br>\ngetMeContext was never even called — the group script's handler may not have run at all. Let me check how group scripts are keyed/looked up.<br>\nMy group test used the wrong script store — group scripts live in WebTalkGroups.groupScripts. Let me redo it properly.<br>\n<br>\nGroup scripts work correctly (bag=0, reads \"0\"). Let me check what sendMessage pushes as the me context — whether it's the raw name or something else.<br>\n<br>\nLet me check whether any earlier expression handler matches the bag of me before line 36397 — e.g. patterns treating me as an evaluated target rather than the me-keyword.<br>\n<br>\nCritical asymmetry found: setObjectProperty derives objectName from element.dataset.name (line 6304), but getObjectProperty uses the literal passed string (line 14913). If me is ever pushed as something other than dataset.name — e.g. 'button \"x\"', 'card', 'card 2' — write/read keys diverge. Let me check what send ... to button \"x\" pushes as me.\n</div></blockquote>\n\nMeanwhile, it's burning compute credits...",
+   "id": 25662,
+   "notices": [],
+   "subject": "Re: zero property bug still there",
+   "time": "2026-10-29T21:55:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I got fed up and investigated it myself:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the bag of button \"New button 1\" to 0\nput QUOTE &amp; the bag of button \"New button 1\" &amp; QUOTE -- put quotes around it, so it's obvious.</code></pre></div>\n\nresult is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\"0\"</code></pre></div>\n\nAH! So it's the inspector, it's hiding the display of it!<br>\n<br>\nGot fed up with waiting for Claude, so changed this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const fullValue = typeof value === 'object' &amp;&amp; value !== null ? JSON.stringify(value) : String(value || '');</code></pre></div>\n\nTo this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// This will force the inspector to store the full value\nconst fullValue = typeof value === 'object' &amp;&amp; value !== null ? JSON.stringify(value) : String(value ?? '');</code></pre></div>\n\nHave now burned £23, just by asking it a few things tonight, so that's enough of that.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11959\" class=\"postimage\" alt=\"Screenshot 2026-10-29 at 22.06.33.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-29 at 22.06.33.png (40.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 25663,
+   "notices": [],
+   "subject": "Re: zero property bug still there",
+   "time": "2026-10-29T22:01:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "chatGPT is free (for limited chats)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"> if slower to train to usefulness<br>\n<br>\nsorry you wasted your money! You might have saved  some if you had put in the full bug report though ... I did not say the value of the property was not actually set to 0 - it is -, I said the Inspector reported it to be the empty string. That would have focused Claude on the Inspector code, rather than the code setting the property.<br>\n<br>\nBug fixed in the rolling release ? (will test it myself later but my organisation's website DDOS attack problem is taking up my time and energy  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"> )<br>\n<br>\n(and I think this was a regression, I feel sure you fixed this previously)",
+   "id": 25673,
+   "notices": [],
+   "subject": "Re: zero property bug still there",
+   "time": "2026-10-30T01:26:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "fixed. Thx",
+   "id": 25677,
+   "notices": [],
+   "subject": "Re: zero property bug still there",
+   "time": "2026-10-30T02:31:55+00:00"
+  }
+ ],
+ "title": "zero property bug still there"
+}

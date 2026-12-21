@@ -1,0 +1,67 @@
+{
+ "forum": 45,
+ "id": 2385,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I am unable to change the setting for Strict Compilation.  This impacts 0.2.8rc3 Mac (can't turn off), Experimental.5 Mac &amp; Linux (can't turn on), locally compiled post 0.2.8 Mac [ed1caea2] (can't turn off), 0.2.8 Linux (can't turn on)<br>\n<br>\nHow:<br>\nopen preferences<br>\nchange to script editor tab<br>\ntoggle \"script compilation mode\"<br>\n(depends on version) select \"turn on\" button in dialog<br>\nselect any other tab<br>\nselect script editor tab<br>\nobserve that \"strict compilation mode\" setting did not take<br>\n<br>\n(I was trying to run down an error that I get on a locally compiled version that shows up in repo mode but not when packaged, can't make troubleshooting changes to the script due to strict compile errors)",
+   "id": 27488,
+   "notices": [],
+   "subject": "Strict Compilation",
+   "time": "2026-12-09T21:51:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<span style=\"color:#BF0000\">\"Reset to default\" does allow me to get it turned off, just can't get it back on.</span><br>\n<br>\nEDIT:  Well, it did for a moment, but immediately switched back on when I tried to edit a script in the IDE.  But, resetting the preferences got rid of the error I was trying to track down.",
+   "id": 27489,
+   "notices": [],
+   "subject": "Re: Strict Compilation",
+   "time": "2026-12-09T21:53:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Issue is the script of:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>button \"Variable Checking\" of group \"Script Editor\" of card \"Script Editor\" of stack \"/Applications/OXT-Beyond Experimental.app/Contents/Tools/Toolset/palettes/revpreferencesgui.rev\"</code></pre></div>\nIt needs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>pass mouseup</code></pre></div>\nProblem is that the script intercepts the `mouseup` and does not allow the group script the ability to actually store the preference change.",
+   "id": 27490,
+   "notices": [],
+   "subject": "Re: Strict Compilation",
+   "time": "2026-12-09T22:15:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Original script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   if the hilite of me is true then\n      Answer \"&lt;b&gt;Are you sure you want to turn this on?&lt;/b&gt;&lt;br&gt; &lt;br&gt;\" &amp; return &amp;¬\n      \"Turning on 'Strict Compilation Mode' is likely to break several parts of the IDE. It's best to keep this turned off if you are unsure.\" with \"Turn on\" or \"Leave off\"\n      if it is \"Leave Off\" then\n         --set the cVariableChecking of stack \"revPreferences\" to false\n         set the hilite of me to false\n      end if\n      if it is \"Turn On\" then\n         --set the cVariableChecking of stack \"revPreferences\" to true\n         set the hilite of me to true\n      end if\n   else\n      set the hilite of me to false\n      --\n   end if\nend mouseup\n</code></pre></div>\n\nEdited script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   if the hilite of me is true then\n      Answer \"&lt;b&gt;Are you sure you want to turn this on?&lt;/b&gt;&lt;br&gt; &lt;br&gt;\" &amp; return &amp;¬\n      \"Turning on 'Strict Compilation Mode' is likely to break several parts of the IDE. It's best to keep this turned off if you are unsure.\" with \"Turn on\" or \"Leave off\"\n      if it is \"Leave Off\" then\n         set the hilite of me to false\n      end if\n      if it is \"Turn On\" then\n         set the hilite of me to true\n      end if\n   else\n      set the hilite of me to false\n   end if\n   pass mouseup\nend mouseup\n</code></pre></div>\n\nNot convinced this message is the best to have here though.  It shouldn't break the IDE to turn it on, but if you try to edit scripts with it on and there are strict compile issues then your changes won't take.",
+   "id": 27491,
+   "notices": [],
+   "subject": "Re: Strict Compilation",
+   "time": "2026-12-09T22:34:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Brian, good catch, and you nailed it. The \"Strict Compilation Mode\" box's script took the mouseUp and never passed it on to the group that saves the preference, so the choice was just thrown away. It now does <strong class=\"text-strong\">pass mouseUp</strong> (and closing the dialog any other way than \"Turn on\" leaves it off).<br>\n<br>\nThere was a second part, which explains it switching back on when you edited a script: when the IDE runs from a clone (repo mode), the developer default (strict on) used to win over whatever you'd saved, every time the script editor reloaded its prefs. Now a saved setting wins in repo mode too. Installed builds are unaffected, and the default is still off.<br>\n<br>\nThe fix is in for a release sometime tonight and the next Experimental, also probably tonight.",
+   "id": 27492,
+   "notices": [],
+   "subject": "Re: Strict Compilation",
+   "time": "2026-12-09T22:42:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just did a local build of 0.2.8 at 42ceaff4 and verified that the check box is responding correctly now.  I also verified that the setting is able to be off when run from the repo.  Tested on Mac ARM.",
+   "id": 27499,
+   "notices": [],
+   "subject": "Re: Strict Compilation",
+   "time": "2026-12-10T03:03:41+00:00"
+  }
+ ],
+ "title": "Strict Compilation"
+}

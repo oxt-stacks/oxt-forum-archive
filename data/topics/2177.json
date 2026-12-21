@@ -1,0 +1,177 @@
+{
+ "forum": 28,
+ "id": 2177,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1 into a\nput 2 into b\nput a &amp;&amp; b &amp;&amp; (a&lt;b)\n</code></pre></div>\n--&gt;<br>\ntrue<br>\n<br>\nNot quite what I expected!",
+   "id": 24524,
+   "notices": [],
+   "subject": "string formation bug",
+   "time": "2026-09-22T11:51:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So here's what I generally do.<br>\n<br>\nI run the script through OXT Lite, to see what the expected result should be:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11389\" class=\"postimage\" alt=\"verification.png\"></dt>\n\t\t\t\t\t\t<dd>verification.png (41.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen I debug Webtalk using a script like this (pictured) and can see what path the interpreter is taking:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11390\" class=\"postimage\" alt=\"debug.png\"></dt>\n\t\t\t\t\t\t<dd>debug.png (298.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nWhich then makes it possible to narrow down the function and test it.<br>\n<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/string-formation-bug.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please test it</a>)",
+   "id": 24525,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-22T12:42:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>I run the script through OXT Lite, to see what the expected result should be</div></blockquote>\n\nExtremely sensible, and the BEST thing to do BEFORE reprting apparent bugs, blips, and wrong-uns over here.<br>\n<br>\nSometimes Ifire up one of my 2 BBC Micros and try out things in BBC BASIC first of all: not as daft as it seems.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 24527,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-22T13:19:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It would also be useful if you could express:<br>\n\n<blockquote class=\"uncited\"><div>put 1 into a<br>\nput 2 into b<br>\nput a &amp;&amp; b &amp;&amp; (a&lt;b)</div></blockquote>\n\nin the standard format for formal logic.<br>\n<br>\nBecause IFF all you are doing is trying to see if <span style=\"color:#FF0000\"><strong class=\"text-strong\">a</strong></span> is smaller than<span style=\"color:#FF0000\"> <strong class=\"text-strong\">b</strong></span>, then <span style=\"color:#FF0000\"><strong class=\"text-strong\">true </strong></span>is the answer one should expect.<br>\n<br>\nAnd that is exactly what your example delivers in WebTalk.<br>\n<br>\nMind you, I'd prefer to do that sort of thing this way (in OXT):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put 1 into A\n   put 2 into B\n   if A&lt;B then\n      put \"TRUE\"\n   else\n      put \"FALSE\"\n   end if\nend mouseup</code></pre></div>\n\nand your code:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put 1 into A\n   put 2 into B\n   put A &amp;&amp; B &amp;&amp; (A&lt;B)\nend mouseup\n</code></pre></div>\n\nseems no different in its essentials.",
+   "id": 24528,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-22T14:04:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, if you go <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">try those in webtalk</a>, you should find they all work. (I change the parser, not only for a &amp;&amp; b, but to check for conditionals -- so multiple variations of the same theme work).",
+   "id": 24529,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-22T14:23:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nExtremely sensible, and the BEST thing to do BEFORE reprting apparent bugs, blips, and wrong-uns over here.\n</div></blockquote>\n\nRichmond, the BEST thing to do BEFORE posting nonsense is to understand what the initial post was about.<br>\n<br>\nI was reporting a bug<br>\n<br>\nThe result of the code should be<br>\n<br>\n1 2 true<br>\n<br>\nThis is what I expected, this is the output from OxT, and, after Tom fixed it, this is now the output from webtalk.<br>\n<br>\nI do know that 1 is less than 2, I do not need to execute that code to verify that fact; the code was supplied to expose a bug, not as an example of production code that needs critiqueing.<br>\n<br>\n..........(counts to 10)<br>\nApologies Richmond, that was a bit nasty, but I am feeling particularly grumpy this morning.<br>\n<br>\nMaybe an explanation is in order: I had been trying to debug some code where webtalk got the wrong result when executing\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (tVar1 &lt; tVar2) then ...\n</code></pre></div>\nso in desperation I put in a debug line to verify that the variables tVar1, tVar2 and even the comparison, were indeed what I expected. The debug line then output was unexpected.<br>\n<br>\nThat debug line\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put a &amp;&amp; b &amp;&amp; (a&lt;b)\n[code]\ncould be illegal in other languages since (a&lt;b) is a boolean, but everything is a string in xtalk so it should be valid in webtalk. \n\nWell... almost everything...\n[code]\nput 1 into a; put 2 into b[2]; put a &amp;&amp; b\n[code]\n--&gt;\n1 (in OxT)\n--&gt;\n1 [object Object] (in webtalk)\n\nTom could fix this one so that it appends the JSON for b instead of the javascript generic [object Object] though this is very much an edge case [fixing the hide group bug would be a better use of time, hint, hint]</code></pre></div>",
+   "id": 24539,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-23T01:32:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24539#p24539\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 23, 2026 1:32 am</span></cite>\n...fixing the hide group bug would be a better use of time, hint, hint\n</div></blockquote>\n(almost missed that, since it was hidden in the code block!)<br>\n<br>\nUm, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/groups-saved-hidden.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I've done that already</a>? (button 3 is hidden in the group). Is your Safari giving different results?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put \"1\" into tVar1\n   put \"2\" into tVar2\n   --\n   if (tVar1 &lt; tVar2) then\n      put a &amp;&amp; b &amp;&amp; (a&lt;b)\n   end if\nend mousedown\n</code></pre></div>\n\nChecked and this works too.",
+   "id": 24540,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-23T05:38:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put \"1\" into tVar1\n   put \"2\" into tVar2\n   --\n   if (tVar1 &lt; tVar2) then\n      put a &amp;&amp; b &amp;&amp; (a&lt;b)\n   end if\nend mousedown</code></pre></div>\n\nWhere do 'a' and 'b' get their values from?",
+   "id": 24541,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-23T06:47:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24541#p24541\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 23, 2026 6:47 am</span></cite>\nWhere do 'a' and 'b' get their values from?\n</div></blockquote>\n\nI'm assuming Neville has other script above that he's not shown, like two global or local variables specifying a and b, (but that's an assumption on my part)<br>\n<br>\nif not, then it'll just output \"a\" and \"b\" as text strings, since they are undefined.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24539#p24539\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 23, 2026 1:32 am</span></cite>\nWell... almost everything...<br>\nTom could fix this one so that it appends the JSON for b instead of the javascript generic [object Object] though this is very much an edge case...\n</div></blockquote>\n\nYou'll see that OXT/LCC just outputs \"\" (null) for an array. I made Webtalk output \"object Object\" as it should make people stop and ponder the array. Rather than just output \"\", that's where I disagree with the OXT/LCC engine on this point.<br>\n<br>\nSecondly Neville, surely you'd want to specify the array number on the last put, since you put \"2\" into the second key of the array?:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 1 into a; put 2 into b[2]; put a &amp;&amp; b[2]\nend mousedown</code></pre></div>",
+   "id": 24542,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-23T06:58:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The bug I was trying to expose was simply that\n<blockquote class=\"uncited\"><div>\n&lt;string&gt; &amp;&amp; &lt;boolean expression&gt;\n</div></blockquote>\n\nis valid syntax in xtalk, and should append the string value of the boolean to &lt;string&gt;<br>\n<br>\nThis would be invalid syntax in other languages and throw an exception, but it is valid is in xTalk.<br>\n<br>\nThe actual example I used was stupid code but that is irrelevant. How about a possible real life case:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"The value returned is\" &amp;&amp; (a&lt;b)\n</code></pre></div>\n\nFor arrays, MW decided over at there that arrays would not have a string representation, so that \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"The value returned is\" &amp;&amp; &lt;array variable&gt;\n</code></pre></div>\noutputs<br>\nThe value returned is<br>\nwhich is extremely unhelpful, and a trap for novice coders!<br>\n<br>\nTom decided that arrays should have a string representation, so that\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put &lt;array variable&gt;\n</code></pre></div>\noutputs the JSON representation of the array. Which is VERY helpful.<br>\nHowever currently\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"The value returned is\" &amp;&amp; &lt;array variable&gt;\n</code></pre></div>\nappends (what I guess is) the blackbox javascript stringValue of the array object, for reasons Tom explained in the last post. This is a lot better than what OxT does, but not quite as helpful for that poor coder as it might have been . <br>\n<br>\nOf course it is a simple matter for the coder to replace &lt;array variable&gt; with arrayToJSON(&lt;array variable&gt;) in the above, so this is not a bug that is crying out for fixing, but I think it just about qualifies as a technical bug.",
+   "id": 24560,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-23T21:41:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Tom: as subnote... what provoked this bug report was a much more serious old bug case which has re-occurred ...an if statement (within a switch statement within a repeat statement) behaving incorrectly<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the rank of control tControl into tToRank\nput (tRank&lt;tToRank) into tCanMove\nif tCanMove then\n          put tControl &amp; comma after sCandidates\nend if\n</code></pre></div>\n\nUnder some circumstances (and not all!!!) the then statement is executed when the condition tCanMove is false. I have been trying to isolate this and make it reproducible. Your post above about the debugLogging opens a whole new world for me to explore.",
+   "id": 24562,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-24T00:23:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The browser console when the error occurred may make sense to you<br>\n\n<blockquote class=\"uncited\"><div>\n[GETVAR DEBUG] callId: 1696029 looking up: tRank executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\" interpreter.js:65:17<br>\n[GETVAR DEBUG] callId: 1696029 looking up: tToRank executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\" interpreter.js:65:17<br>\n[EVAL DEBUG] New parser success: (tRank&lt;tToRank) =&gt; false interpreter.js:65:17<br>\n[PUT DEBUG] Evaluated value: false interpreter.js:65:17<br>\n[PUT DEBUG] INTO path: setting tCanMove = \"false\" interpreter.js:65:17<br>\n[SETVAR DEBUG] tCanMove &lt;= \"false\" interpreter.js:65:17<br>\n[PUT DEBUG] putMatch: expr= tControl &amp; comma prep= after target= sCandidates interpreter.js:65:17<br>\n[PUT DEBUG] Evaluating expression: tControl &amp; comma interpreter.js:65:17<br>\n[EXPRWUF] expr: \"tControl &amp; comma\" match: none ctx: group:1:cards handlersHas: n/a interpreter.js:65:17<br>\n[EVAL DEBUG] New parser FAILED: tControl &amp; comma Error: Unexpected character '&amp;' at position 9 interpreter.js:65:17<br>\n[GETVAR DEBUG] callId: 1696029 looking up: tControl executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\",tCanMove=\"false\" interpreter.js:65:17<br>\n[EVAL DEBUG] New parser success: tControl =&gt; JS interpreter.js:65:17<br>\n[GETVAR DEBUG] callId: 1696029 looking up: comma executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\",tCanMove=\"false\" interpreter.js:65:17<br>\n[EVAL DEBUG] New parser success: comma =&gt; , interpreter.js:65:17<br>\n[PUT DEBUG] Evaluated value: JS, interpreter.js:65:17<br>\n[GETVAR DEBUG] callId: 1696029 looking up: sCandidates executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\",tCanMove=\"false\" interpreter.js:65:17<br>\n[SETVAR DEBUG] sCandidates &lt;= \"JS,\" interpreter.js:65:17<br>\n[GETVAR DEBUG] callId: 1696029 looking up: false executingHandler: selectcandidates locals: sDropValid=\"false\",sTopLeftOrigin=\"992,220\",sCard=\"QS copy\",sCandidates=\"JS,\",sMode=\"Tap\",tControl=\"JS\",tRank=12,tToRank=11,t1=\"JS\",t2=\"KS\",tList=\"JS,JS copy,KS,KS copy\",tToSite=\"K5\",tC=\"K\",tCanMove=\"false\" interpreter.js:65:17\n</div></blockquote>\n\nThe line<br>\nNew parser FAILED<br>\nfails on the line which should not execute, with a failure which seems spurious<br>\ntControl &amp; comma  is surely valid<br>\nand then it executes the line anyway<br>\n<br>\nThis output came from\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>         case \"K\"\n            put the rank of control tControl into tToRank\n            set the debugLogging to true\n            clear browser console\n            put (tRank&lt;tToRank) into tCanMove\n            if tCanMove then\n               put tControl &amp; comma after sCandidates\n               set the debugLogging to false\n            end if\n            break\n</code></pre></div>\nthe line in question should not execute, but it does",
+   "id": 24563,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-24T02:47:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, that does make (some) sense, although it's tricky without seeing all your script.<br>\nThe bit that jumps out at me from the console is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put (tRank&lt;tToRank) into tCanMove </code></pre></div>\nThis stores \"false\", but:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put tControl &amp; comma after sCandidates </code></pre></div>\n-- which sits inside\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if tCanMove then ... end if </code></pre></div>\n-- executes anyway and appends \"JS,\" to sCandidate<br>\n<br>\nCan you give me more of your script to go on?<br>\nSpecifically, the full selectcandidates script as it shows in your stack?<br>\n<br>\nLooking at that console log, is your put inside a repeat, try, or nested switch? -- since block-in-block interpreter command collection is where lines can get redirected by various parsers.<br>\n<br>\nBut yes, this is how I track and solve most of the errors. The browser console (coupled with the built in browser dev tools, the DOM inspector, CSS inspector, the built in debugger, DOM breakpoints, and the performance monitor for tracking CPU cycles) are invaluable and Firefox has an absolute mountain of these tools at my disposal. That is the very reason I'm able to diagnose and fix things which otherwise would be a pain to spot.<br>\n<br>\nIt's like having a variable watcher in OXT/LCC and live debugger, but with the added joys of being able to inspect what's coming out of and going into the \"engine\" [browser engine] at any given point. Invaluable to say the least.",
+   "id": 24565,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-24T07:04:37+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11404\" rel=\"nofollow ugc noopener\">Bisley.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(600.96 KiB) Downloaded 8 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes a nice tool...<br>\n<br>\nOK so here is the whole \"catastrophe\" since I can't isolate the bug into a small stack.<br>\n<br>\nTo see the bug:<br>\n<br>\n1. Load the attached Bisley.json. It loads a game in progress.<br>\n2. The game is Paused; click the Timer field -the blue text at the bottom showing a time 0:00:20 (or thereabouts) to restart the game<br>\n3. Click the Queen of Spades. This selects the card, indicated by hiliting its border in blue. It also hilites cards to which the Queen of Spades can move in orange.<br>\n4. BUT the Jack of Spades is hilited. This is incorrect, and shows the bug has triggered.<br>\n<br>\nTo get at the actual code:<br>\n<br>\n1. Click the Info button. Check the Edit mode box which enables the script editor etc.<br>\n2. You need the script of the \"cards\" group<br>\n3. Go to the \"selectCandidates\" handler<br>\n4. Lines 85 to 89<br>\n<br>\n-- in the specific case, <br>\nthe rank of the QS is 12, rank of JS is 11, <br>\nso 12&lt;11 is false, <br>\nand yet the line adding JS to the list of candidates is executed<br>\n<br>\nGood hunting!",
+   "id": 24575,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-24T23:45:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24575#p24575\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 24, 2026 11:45 pm</span></cite>\nOK so here is the whole \"catastrophe\" since I can't isolate the bug into a small stack.\n</div></blockquote>\n\nThis 'catastrophe'; that's very 'dramatic' of you!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nIt's a simple 2 line fix to repeat.js<br>\n<br>\nIn this section I commented previously\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Handle if/else block - use IfHandler</code></pre></div>\n\nI added this else if\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>                else if (typeof cmd === 'string' &amp;&amp; this.interpreter.ifHandler.isIfStart(cmd) &amp;&amp;\n                         !(this.interpreter.inSwitch &amp;&amp; !this.interpreter.switchExecutionMode &amp;&amp; this.interpreter.inCaseBlock)) {</code></pre></div>\nRest of function continues as normal:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>                    // Parse the if statement to extract condition and type\n                    const trimmed = cmd.trim();</code></pre></div>\n\nWhat <strong class=\"text-strong\"><em class=\"text-italics\"><span style=\"text-decoration:underline\">DID</span></em></strong> throw me for a long time was that I thought I'd broken the card dragging completely... that stumped me for ages, until I realised that in the \"(i)\" button, you'd left \"Tap\" selected in the movement method, rather than \"Drag\" !!<br>\nThat would have saved me 30-45 minutes of head scratching.<br>\n<br>\nNow, I've only changed this in the online demo so far, just in case I've messed up anything else with my 2 line change, but I don't think I have. I did ponder over this for a good 5 minutes to make sure.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/bisley7.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please test the online version here</a>, which I've called 'bisley7\" (think I'm up to the 7th version), refreshing caches as normal so you don't see any spurious errors.",
+   "id": 24576,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-25T07:39:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I tested in the online site and indeed the bug has gone;  that general area was one you made extensive changes to some time ago, fixing if then statements inside repeats, so indeed let's hope nothing was broken with this fix. No need for you to save bisley versions BTW, since mostly they would be works in progress rather than finished products- although actually this last is i think close to feature complete)<br>\n<br>\n\"whole catastrophe\" - that was a film reference - Zorba the Greek [oh dear, young people these days don't get no education. As I recall Zorba was asked if he was married - the reply was something like \"yes, married, 3 children - the whole catastrophe\"]<br>\n<br>\nYou found that I had implemented the Tap move method - I left Bisley in Tap mode as this was the simplest way to describe how to trigger the bug! I didn't expect you would use the stack beyond what I set out in my last post  : <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_mad.gif\" width=\"15\" height=\"17\" alt=\":x\" title=\"Mad\"> <br>\n<br>\nSo. I am expecting the Tap method will work better then drag-and-drop on a mobile device such as an iPad. Testing his will wait until this bug fix gets into a release version.<br>\n<br>\nProbably the last feature i want to try is a prompt to save when the browser moves to another page (or quits?) but I cannot get the <br>\nsuspend <br>\nmessage to trigger under any circumstances.<br>\n<br>\n[For that matter I cannot get <br>\nmouseDoubleUp<br>\nto trigger in Bisley, ie a doubleClick on a card image, though it works in simpler sample stacks. I was going to use doubleClicks in the Tap method of operation,  but since I couldn't get that to work I abandoned the idea. My presumption is the time involved in mouseDown handler somehow stops the doubleUpTime from being used.<br>\n<br>\nAnother thought: would it be possible to have a<br>\nuserWillSave<br>\nmessage? So that if the user has elected to save the stack, it gets a message so that some extra processing - such as saving preferences, or a game state - could  be done.]",
+   "id": 24578,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-25T08:55:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24578#p24578\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 25, 2026 8:55 am</span></cite>\n\"whole catastrophe\" - that was a film reference - Zorba the Greek [oh dear, young people these days don't get no education. As I recall Zorba was asked if he was married - the reply was something like \"yes, married, 3 children - the whole catastrophe\"]\n</div></blockquote>\n\nSorry, I miss most references. I'm not socially aware, and don't pick up on social cues. I'm about as blunt as a brick at times and as delicate as a sledgehammer. However, I have areas like this where I can focus in.<br>\nIt's just the way I'm wired, socially inept, an IT hermit, an introvert... all those things  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24578#p24578\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Sep 25, 2026 8:55 am</span></cite>\nTesting his will wait until this bug fix gets into a release version.\n</div></blockquote>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">Rolling release</a> updated.",
+   "id": 24579,
+   "notices": [],
+   "subject": "Re: string formation bug",
+   "time": "2026-09-25T14:26:31+00:00"
+  }
+ ],
+ "title": "string formation bug"
+}

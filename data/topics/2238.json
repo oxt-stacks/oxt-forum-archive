@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 2238,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "In all the years I have been using Xtalk I have always added a library stack as a sub stack to the main project stack, issued the start using command and called the handlers as required.  When the project was built I think that the library sub is just included.  <br>\n<br>\nI'm wondering if there is a better way of using a library stack of useful handlers much in the same way that LCB libraries are used i.e. they get installed and then included in the build alone settings.  I believe that later versions of LC even allow scriptonlystacks to be installed using the Extension Manager, but this is not presently available in OXT/HXT.<br>\n<br>\nI believe that this means that a library stack has to be first loaded , then added to the project stack as a stack files list and for the project stack to issue a start using command.<br>\n<br>\nIs anyone using library stacks in this way?  I'm thinking of either creating a boiler plate project stack that is already set up to use the library stack or to create a plugin stack that creates a new project stack when run.<br>\n<br>\nA further option that has just come to mind is to move the handlers of my library stack into a button and have the plugin set that button as a behavior of the new project stack it creates.  I think this will mean that the handlers are available for the build without having to populate the stack files portion of  stand alone settings .<br>\n<br>\nAny thoughts or ideas ?",
+   "id": 25868,
+   "notices": [],
+   "subject": "How to use a library stack?",
+   "time": "2026-11-01T17:29:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Good news: the way you describe is already in OXT-Beyond. Script-only library extensions came over with the LiveCode Community 9 IDE code, and they're all still wired up. The Extension Builder opens a .livecodescript, the Extension Manager installs and loads it, and Standalone Settings lists it under Inclusions. (I haven't built a standalone with one of my own lately, so if anything trips, tell me and I'll fix it.)<br>\n<br>\nThe helper libraries that ship with Beyond are already set up this way: diff, drawing, getopt, httpd, mime, oauth2, qr, semver and the rest are each a script-only stack in a folder of its own, installed as an extension, and you add them to a standalone by ticking them on the Inclusions page. So if you want a working example to copy, open one of those.<br>\n<br>\n<strong class=\"text-strong\">How to turn your library stack into an extension</strong>\n<ol>\n<li>Save the library as a script-only stack, in a folder of its own. Give the stack a reverse-domain name, for example <em class=\"text-italics\">script \"com.skids.library.utils\"</em>.</li>\n<li>Put a doc block at the top with the details the Extension Manager shows. The bundled libraries do it like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/**\nTitle: Skids Utils\nAuthor: Skids\nVersion: 1.0.0\nDescription:\nHandy handlers I use in every project.\n*/</code></pre></div></li>\n<li>Add an <em class=\"text-italics\">extensionInitialize</em> handler. The IDE (and the standalone) sends it when the library loads, so this is where it puts itself in the message path:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on extensionInitialize\n   if the target is not me then pass extensionInitialize\n   insert the script of me into back\nend extensionInitialize</code></pre></div>\nWithout it the stack loads, but its handlers aren't in the message path.</li>\n<li>Open the Extension Builder (Tools menu), open your .livecodescript with it, then click Install. From then on it loads every time the IDE starts, and it shows in the Extension Manager like any LCB library.</li>\n<li>In your project's Standalone Settings, tick it on the Inclusions page. The build copies it in and loads it at startup, so you don't need it in the stack files and you don't need a <em class=\"text-italics\">start using</em>.</li>\n</ol>\n\nYou can also click Test in the Extension Builder to load it without installing, which is handy while you're still changing it.<br>\n<br>\n<strong class=\"text-strong\">Your other ideas</strong><br>\nThey work too. The substack plus <em class=\"text-italics\">start using</em> way you've always used still works and isn't going anywhere. The behavior button works as well, because the button is part of the stack, so it's saved into the standalone with it. The catch is that a behavior only serves the object it's set on and the objects below it, while an installed library is in the message path for every stack, so you'd have to set it as the behavior of each stack that needs it. A boilerplate project stack is a fine idea, but with the library installed you shouldn't need one.<br>\n<br>\nThe latest build is on the site: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sethmorrowsoftware.github.io/OpenXTalk-Beyond</a>",
+   "id": 25869,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-01T17:37:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "# Seth<br>\n<br>\nThanks for such a comprehensive response, one which also answers my unasked question of why the PhotonJson script only stack has handlers extensionInitialize and extensionfinalize as well as an svg Icon in the text.<br>\n<br>\nOne of the advantages of having xtalk script libraries is that using them instead of sub stacks will reduce the number of \"stack is already in memory\" warnings when two projects are loaded with the same sub stack.<br>\n<br>\nThank you for all your work pushing Beyond forwards, I find it hard to keep up.<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 25880,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-01T22:08:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25880#p25880\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Nov 01, 2026 10:08 pm</span></cite>\nThank you for all your work pushing Beyond forwards, I find it hard to keep up.\n</div></blockquote>\n\nYou're quite welcome. I hope once the \"bug hunt\" is over, I can release whatever will be the \"stable\" version, and I can slow down. For now, it's a new release nearly every day.",
+   "id": 25883,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T00:06:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Well I feel like a complete idiot.  I completely missed the capability of using script only stacks as libraries built and  loaded as extensions.  <br>\n\n<blockquote class=\"uncited\"><div>Every day is a school day!</div></blockquote>",
+   "id": 25890,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T10:19:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25890#p25890\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 10:19 am</span></cite>\nWell I feel like a complete idiot.  I completely missed the capability of using script only stacks as libraries built and  loaded as extensions.  <br>\n\n<blockquote class=\"uncited\"><div>Every day is a school day!</div></blockquote>\n</div></blockquote>\n\nDon't feel stupid!<br>\nBuilding script-libraries as 'Extensions' was <em class=\"text-italics\">really</em> not a feature that was advertised as available to users for some unknown reason. It was only used in the IDE. It was never even mentioned like in a blog post as far as I know. Maybe if they had, more people would've been making and sharing Extension Packages from their reusable scripts in libraries. If you package your library with .lce package format (which is just a directory structure that's zip compressed) you can 'ship' resources (they go in &lt;package&gt;/resources/) like images or demo stacks (&lt;package&gt;/samples/) along with your library.<br>\n<br>\nAs I understand it 'over-there' the idea was taken a step further, somehow? In that they added the ability to make 'Widgets' using xT scripts. I'm not sure exactly what they did because I stopped paying attention and AFAIK, they've never had any open trial version to try 'Xavi', 'Create', or whatever they're calling that now. Whatever they did we don't have any similar script-only-widget capability here (though we could maybe invent one).",
+   "id": 25892,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T11:56:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25892#p25892\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 11:56 am</span></cite>\nWhatever they did we don't have any similar script-only-widget capability here (though we could maybe invent one).\n</div></blockquote>\nBehaviors, along with the \"before\" and \"after\" message handler types, were created as the foundation for what are now called \"script widgets\". <br>\n<br>\nThe DataGrid was an early prototype of the model. <br>\n<br>\nThe initiative was sidetracked by the desire to invent an entirely different language for that, later returning to the core language after adoption of the new one didn't have the uptake hoped for. <br>\n<br>\nCustom objects built as groups with central code in a behavior script have been around for a while. Enjoy.",
+   "id": 25941,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T17:32:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25941#p25941\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 5:32 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25892#p25892\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 11:56 am</span></cite>\nWhatever they did we don't have any similar script-only-widget capability here (though we could maybe invent one).\n</div></blockquote>\nBehaviors, along with the \"before\" and \"after\" message handler types, were created as the foundation for what are now called \"script widgets\". <br>\n<br>\nThe DataGrid was an early prototype of the model. <br>\n<br>\nThe initiative was sidetracked by the desire to invent an entirely different language for that, later returning to the core language after adoption of the new one didn't have the uptake hoped for. <br>\n<br>\nCustom objects built as groups with central code in a behavior script have been around for a while. Enjoy.\n</div></blockquote>\n\nOK, thanks. That helps clears things up in my mind a bit, I'll have to take a closer look at how exactly all those parts of the DataGrid's work together with \"before\" and \"after\" message handlers as I was only ever interested on modifying it's templates.<br>\n<br>\nSo, it's basically like what I thought it might be, a \"Grouped Control\" but with meta-data and Extension packaging.<br>\nIt makes sense, I get the concept as I've turned the data grid into a drum machine grid, and my Piano widget started its life as a Group of Graphic controls with a front script that tracks the cursors and the mouseControl() while mouse()=down for hit detection.<br>\n<br>\nIn fact I have a graphic-control based 'Rotator Widget' group-control in the same vein from Hermann Hoch in the \"OXT Objects Library\" that's really nice and useful, no xBuilder, metadata, or extension packaging required, just the using the (repaired) revObjectsLibrary stack.",
+   "id": 25950,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T18:12:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "'script widgets' were mentioned just before LC flushed their open source version down the pan, did they ever come to fruition in LiveCode commercial before things went pear-shaped with Create?",
+   "id": 25951,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T18:37:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25951#p25951\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 6:37 pm</span></cite>\n'script widgets' were mentioned just before LC flushed their open source version down the pan, did they ever come to fruition in LiveCode commercial before things went pear-shaped with Create?\n</div></blockquote>\nI vaguely remember some advertising that it was some new feature of LC10 (which is ridiculous, it's an existing feature in a new package).",
+   "id": 25952,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T18:43:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://lessons.livecode.com/m/98525/l/1672543-creating-a-script-widget\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/98525/l/ ... ipt-widget</a>",
+   "id": 25954,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T18:54:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12077\" class=\"postimage\" alt=\"SS 2026-11-02 at 21.00.54.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-11-02 at 21.00.54.png (49.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12078\" class=\"postimage\" alt=\"SS 2026-11-02 at 21.10.42.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-11-02 at 21.10.42.png (219.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12079\" class=\"postimage\" alt=\"SS 2026-11-02 at 21.15.44.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-11-02 at 21.15.44.jpg (168.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMind you, those instructions were about as clear as mud.<br>\n<br>\nAnd what will I end up with?<br>\n<br>\nOnly a sort of cocktail of various pre-existing components . . .",
+   "id": 25955,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T19:17:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Anyway, it is fairly obvious that one can make script widgets outwith LiveCode commercial, and the ONLY obvious thing missing is the contextual menu to convert an object into a script widget:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12080\" class=\"postimage\" alt=\"image-59.png\"></dt>\n\t\t\t\t\t\t<dd>image-59.png (181.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<a href=\"https://legacy.livecode.com/progress-update-on-the-year-of-reinvention/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://legacy.livecode.com/progress-up ... invention/</a><br>\n<br>\nAnd has <span style=\"color:#800080\"><strong class=\"text-strong\"><span>OpenXTalk</span></strong> </span>gone through <strong class=\"text-strong\"><span><span style=\"color:#004040\">A YEAR OF REINVENTION</span></span></strong>.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 25956,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T19:28:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The difficult part with both LCB widgets and libraries and also script only stack libraries is getting the syntax of the /** special documentation comments */  correct as well as \"the.awkward.naming.rules\"  some elements are required, others are added automatically in in line documentation and names must be lowercase and possibly the source file has to be located in a folder with the same name or possibly not.  Documentation is lacking.  However when it works it works well and installs new commands into the back and the documentation appears in all the dictionaries.<br>\n<br>\nCustom Controls.  I have never thought that these receive the love that they deserve, I think that  they are really useful.  Fed up with datagrids then use Bernd's ModTable field and so on.  Years ago I created a plugin pallet for storing them (custom controls).  They had to be built in a certain way with the code in a behavior button but once built it meant they could be dragged from the pallet into a stack with the version now on the stack having different control IDs meaning there were no issues with the template versions on the pallet stack.<br>\n<br>\nWidgets have the advantage of being a neat package and they appear to continue running while the main stack is busy but you have to learn a new language, not that I have ever created one.",
+   "id": 25960,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-02T21:52:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25960#p25960\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 9:52 pm</span></cite>\n...as well as \"the.awkward.naming.rules\"\n</div></blockquote>\nAre they doing dot notation now?",
+   "id": 25963,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T00:35:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25963#p25963\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 03, 2026 12:35 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25960#p25960\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 9:52 pm</span></cite>\n...as well as \"the.awkward.naming.rules\"\n</div></blockquote>\nAre they doing dot notation now?\n</div></blockquote>\n\nI'm not sure who \"they\" are here, but no, nothing like that in the language. These naming rules aren't anything new from anyone; they came with LiveCode's extension system. Script reads the way it always has, and there's no dot notation for objects or properties in OXT-Beyond.<br>\n<br>\nWhat I think Skids means by \"the.awkward.naming.rules\" is the names extensions go by. Since LiveCode 8, an extension has an id written as a reverse domain name, like <em class=\"text-italics\">com.livecode.widget.calendar</em> or <em class=\"text-italics\">org.openxtalk.library.sodium</em>. The Extension Manager, Standalone Settings and the Dictionary all know an extension by that id, and an LCB module has to declare one. It's only a name: you never type it in your scripts, apart from the odd <em class=\"text-italics\">kind</em> of a widget.<br>\nScript-only libraries have one wrinkle of their own, which is probably what bit Skids. The IDE loads a script library under the part of its file name before the first dot. So for your own script library, the simplest thing is a plain name with no dots, the same for the stack, the file and its folder. That's how the script libraries that ship with Beyond are named (<em class=\"text-italics\">coinxt</em>, <em class=\"text-italics\">torrentHelpers</em>, <em class=\"text-italics\">box2dxt-kit</em> and so on), and why you can still just <em class=\"text-italics\">start using stack \"box2dxt-kit\"</em>.",
+   "id": 25964,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T01:01:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25960#p25960\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 02, 2026 9:52 pm</span></cite>\nThe difficult part with both LCB widgets and libraries and also script only stack libraries is getting the syntax of the /** special documentation comments */  correct as well as \"the.awkward.naming.rules\"  some elements are required, others are added automatically in in line documentation and names must be lowercase and possibly the source file has to be located in a folder with the same name or possibly not.  Documentation is lacking.  However when it works it works well and installs new commands into the back and the documentation appears in all the dictionaries.<br>\n<br>\nCustom Controls.  I have never thought that these receive the love that they deserve, I think that  they are really useful.  Fed up with datagrids then use Bernd's ModTable field and so on.  Years ago I created a plugin pallet for storing them (custom controls).  They had to be built in a certain way with the code in a behavior button but once built it meant they could be dragged from the pallet into a stack with the version now on the stack having different control IDs meaning there were no issues with the template versions on the pallet stack.<br>\n<br>\nWidgets have the advantage of being a neat package and they appear to continue running while the main stack is busy but you have to learn a new language, not that I have ever created one.\n</div></blockquote>\n\n<br>\n<br>\nHere's the step-by-step version, with one complete library you can copy. I ran this exact example in OXT-Beyond before posting: the Extension Builder read it, made its manifest and Dictionary docs, loaded it with Test, the handlers worked from another stack, it packaged to an .lce, and Stop Testing took it back out of the message path. <br>\n<br>\nI said to give the stack a reverse-domain name like com.skids.library.utils. Don't. Use a plain name with no dots, as in step 1 below. Sorry about that.<br>\n<br>\n<span><strong class=\"text-strong\">1. Names</strong></span><br>\n<br>\nThere are three names, and the easiest rule is to make them all the same, lower case, with no dots or spaces:\n<ul>\n<li><strong class=\"text-strong\">The stack name</strong>, the <em class=\"text-italics\">script \"skidsutils\"</em> line at the top of the file.</li>\n<li><strong class=\"text-strong\">The file name</strong>: <em class=\"text-italics\">skidsutils.livecodescript</em>.</li>\n<li><strong class=\"text-strong\">The folder</strong> the file sits in: <em class=\"text-italics\">skidsutils</em>.</li>\n</ul>\nWhy no dots: the IDE loads a script library under the part of its file name before the first dot, so <em class=\"text-italics\">com.skids.utils.livecodescript</em> would load as \"com\". The stack name also becomes the extension's id, which is what the Extension Manager and Standalone Settings call it.<br>\n<br>\nThe folder name itself isn't checked, but the folder must hold only <strong class=\"text-strong\">one</strong> .livecodescript. If there are more, the Builder takes the extra ones as support files only when they're named <em class=\"text-italics\">skidsutils-something.livecodescript</em>, and refuses the folder otherwise.<br>\n<br>\nAbout those <em class=\"text-italics\">com.livecode.widget.calendar</em> style ids you've seen: they're the ids LCB widgets and libraries declare. Your scripts never use them, and a script library doesn't need one. Its id is just its stack name.<br>\n<br>\n<span><strong class=\"text-strong\">2. The library, in full</strong></span><br>\n<br>\nSave this as <em class=\"text-italics\">skidsutils/skidsutils.livecodescript</em> (in a plain text editor, or with File &gt; New Stack &gt; Script Only Stack):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>script \"skidsutils\"\n/**\nTitle: Skids Utils\nAuthor: Simon\nVersion: 1.0.0\nDescription:\nA few handy handlers, loaded as an extension.\n*/\n\n/**\nSummary: Returns the text with its first character in upper case.\n\nParameters:\npText: The text to change.\n\nReturns: The text, with its first character in upper case.\n\nExample:\nput skidsCapitalize(\"hello\") -- Hello\n*/\nfunction skidsCapitalize pText\n   return toUpper(char 1 of pText) &amp; char 2 to -1 of pText\nend skidsCapitalize\n\n/**\nSummary: Puts a line in the Message Box with the time in front of it.\n\nParameters:\npMessage: The line to show.\n*/\ncommand skidsLog pMessage\n   put the long time &amp;&amp; pMessage\nend skidsLog\n\non extensionInitialize\n   if the target is not me then pass extensionInitialize\n   insert the script of me into back\nend extensionInitialize\n\non extensionFinalize\n   if the target is not me then pass extensionFinalize\n   remove the script of me from back\nend extensionFinalize</code></pre></div>\n\n<span><strong class=\"text-strong\">3. The doc comments, and the one awkward rule</strong></span><br>\n<br>\nA doc comment starts with <strong class=\"text-strong\">/**</strong> (two stars) and ends with <strong class=\"text-strong\">*/</strong>. A plain <strong class=\"text-strong\">/*</strong> comment is ignored, so you can still use those for anything else.<br>\n<br>\n<strong class=\"text-strong\">The library block</strong> is the first /** block in the script. It gives the Extension Manager and Standalone Settings their details:\n<ul>\n<li><strong class=\"text-strong\">Title:</strong> the name people see in the Extension Manager and on the Inclusions page.</li>\n<li><strong class=\"text-strong\">Version:</strong> goes into the package name (skidsutils.1.0.0.lce). Use three numbers.</li>\n<li><strong class=\"text-strong\">Author:</strong> optional, but shown in the Extension Manager.</li>\n<li><strong class=\"text-strong\">Description:</strong> optional, shown at the top of its Dictionary entry.</li>\n</ul>\nYou don't write a Name or Type line in it. The IDE fills those in from the stack name.<br>\n<br>\n<strong class=\"text-strong\">The awkward rule:</strong> the library block only counts as the library block when the <strong class=\"text-strong\">next thing after it is another /** block</strong>. So put the doc comment of your first documented handler straight after it, and leave extensionInitialize and extensionFinalize at the end of the script, as above. I tried it the other way round to be sure: with <em class=\"text-italics\">on extensionInitialize</em> between the two, the library ended up with no name, title or version, and its details were filed as the docs of extensionInitialize instead.<br>\n<br>\n<strong class=\"text-strong\">A handler's block</strong> goes directly above the handler, and the IDE fills in its Name, Type (command or function) and Syntax from the handler line. What you write:\n<ul>\n<li><strong class=\"text-strong\">Summary:</strong> one line. This is the one that matters most.</li>\n<li><strong class=\"text-strong\">Parameters:</strong> then one line per parameter, <em class=\"text-italics\">pName: what it is</em>, with the same names as the handler line.</li>\n<li><strong class=\"text-strong\">Returns:</strong> for a function.</li>\n<li><strong class=\"text-strong\">Example:</strong> and <strong class=\"text-strong\">Description:</strong>, optional.</li>\n</ul>\nA handler with no doc block still works, it just has no Dictionary entry.<br>\n<br>\n<span><strong class=\"text-strong\">4. extensionInitialize and extensionFinalize</strong></span><br>\n<br>\nWhen the IDE (or your standalone) loads the library, it sends <em class=\"text-italics\">extensionInitialize</em> to the stack. That's where the library puts itself into the back of the message path, so every stack can call <em class=\"text-italics\">skidsCapitalize</em> with no <em class=\"text-italics\">start using</em>. Without it the stack is in memory but nothing can reach its handlers. <em class=\"text-italics\">extensionFinalize</em> is sent when it's unloaded (from the Extension Manager, or Stop Testing), and takes it back out.<br>\n<br>\nThe <em class=\"text-italics\">if the target is not me then pass</em> line matters: once the library is in the back, it would otherwise also catch the same message meant for other extensions.<br>\n<br>\n<span><strong class=\"text-strong\">5. Test it</strong></span>\n<ol>\n<li>Tools &gt; Extension Builder.</li>\n<li>Click the open-folder icon at the top (\"Open an existing extension\") and choose <em class=\"text-italics\">skidsutils.livecodescript</em>.</li>\n<li>Click <strong class=\"text-strong\">Test</strong>. The library loads for this session only. Try <em class=\"text-italics\">put skidsCapitalize(\"hello\")</em> in the Message Box.</li>\n<li>Change the script, click Test again to reload it. <strong class=\"text-strong\">Stop Testing</strong> unloads it.</li>\n</ol>\nOpening it in the Builder also writes <em class=\"text-italics\">manifest.xml</em> and <em class=\"text-italics\">api.lcdoc</em> into the folder. Don't edit those by hand, they're made again from your script each time.<br>\n<br>\n<span><strong class=\"text-strong\">6. Install it</strong></span><br>\n<br>\nIn the Extension Builder, click <strong class=\"text-strong\">Install</strong>. It packages the folder and installs it into your user Extensions folder. From then on it loads every time OXT-Beyond starts, it's listed in the Extension Manager (where you can unload it or stop it loading at startup), and its handlers are in the Dictionary.<br>\n<br>\n<span><strong class=\"text-strong\">7. Put it in a standalone</strong></span><br>\n<br>\nOpen your project's Standalone Settings, go to <strong class=\"text-strong\">Inclusions</strong>, and tick <strong class=\"text-strong\">Skids Utils</strong>. The build copies the library in and loads it at startup, sending it extensionInitialize just as the IDE does. You don't add it to the stack files and you don't need <em class=\"text-italics\">start using</em>.<br>\n<br>\nDo tick it yourself, though: the \"search for required inclusions\" option finds LCB libraries your scripts use, but it never adds a script library by itself.<br>\n<br>\n<span><strong class=\"text-strong\">8. Optional: an .lce to share</strong></span><br>\n<br>\nThe Builder's <strong class=\"text-strong\">Package</strong> button writes <em class=\"text-italics\">skidsutils.1.0.0.lce</em> into the folder. Anyone can install that with the <strong class=\"text-strong\">+</strong> button in the Extension Manager, and you can keep it as your backup copy. Folders the package picks up if you add them:\n<ul>\n<li><strong class=\"text-strong\">samples/</strong>: example stacks. The Extension Manager lists them for the library, and opens them from there.</li>\n<li><strong class=\"text-strong\">resources/</strong>: files the library needs. They go into the package, and into a standalone that includes it.</li>\n<li><strong class=\"text-strong\">icon.png</strong> (and <strong class=\"text-strong\"><a href=\"https://openxtalk.org/cdn-cgi/l/email-protection#1b727874755b7e636f697a3673727c73356b757c\" rel=\"nofollow ugc noopener\"><span class=\"__cf_email__\">[email protected]</span></a></strong>) beside the script, or in a <strong class=\"text-strong\">support/</strong> folder: the icon the Extension Manager shows.</li>\n</ul>\n\n<span><strong class=\"text-strong\">Examples to look at</strong></span><br>\n<br>\nThe script libraries that come with Beyond are built the same way. Open the <em class=\"text-italics\">Extensions</em> folder of your OXT-Beyond install (on a Mac it's inside the app: Show Package Contents, then Contents/Tools/Extensions) and look at <em class=\"text-italics\">torrentHelpers</em>, <em class=\"text-italics\">box2dxt-kit</em> or <em class=\"text-italics\">coinxt</em>: each is a folder with one .livecodescript, its manifest.xml, and the extensionInitialize / extensionFinalize pair at the end of the script.<br>\n<br>\nAnd you're right about the \"already in memory\" warnings. With the library installed once, two projects can both use it without each carrying its own copy.<br>\n<br>\nThe latest build is on the site: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sethmorrowsoftware.github.io/OpenXTalk-Beyond</a>",
+   "id": 25965,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T04:01:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Seth your response is above and beyond many many thanks for what is in effect a manual for the creation of built stack libraries.<br>\n<br>\nAt present I am wrestling with the most recent version of PhotonJson.livecodescript that Stam has published.  Looking at the script it appears to have been written as a library that is meant to be built in that it contains in line documentation and a SVG widget.  However, when I try to build it I just receive the unhelpful \"unable to build\" error message.<br>\n<br>\nStam has posted an image of the documentation displayed in the dictionary and implies that he has not built the library into an extension.  I have asked him how he installed it as I have not found any other method of getting both handlers and documentation added other than using Extension Builder.<br>\n<br>\nBack in 2017 the following was posted between MWielder and Bernd (<a href=\"https://forums.livecode.com/viewtopic.php?t=30264\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=30264</a>) :\n<blockquote class=\"uncited\"><div>OK - Bernd and I communicated offline and got this working, up to a point.<br>\nIn the process I learned:<br>\n<br>\n[*]An .lcb file *MUST* start with a block comment containing one line, and that line is used as the \"description\" element of the .lcdoc file. If that block comment is missing then that element and several other necessary elements will not be generated. However, there is no error indication generated, and the widget otherwise works fine.<br>\n<br>\n[*]The IDE's Extension Builder apparently keeps its own cache, and thus when I edited my .lcb file and reinstalled the extension, it happily overwrote my changes with the old version. Again, no error message was generated.</div></blockquote>\n\nI realise that they are discusing .LCB files but their comments may apply to building .livecodescriptfiles.<br>\n<br>\nStam has just replied on the other forum, so its time for me to conduct more experimentation. (<a href=\"https://hyperxtalk.discourse.group/t/photonjson-fixes-submitted-upstream-and-a-speed-comparison/217/8\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hyperxtalk.discourse.group/t/ph ... ison/217/8</a>)<br>\n<br>\nThanks again for taking the time to write such a detailed post.<br>\n<br>\nSimon",
+   "id": 25980,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T11:57:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Cracked It!<br>\n<br>\nI have edited Stam's version of the PhotonJson library and it now builds and installs on my machine.  I have included the edited livecodescript file and the LCE file which should just install via Extensions Manager.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12098\" rel=\"nofollow ugc noopener\">PhotonJson_Library.zip</a></dt>\n\t\t\t\t\t\t<dd>(16.36 KiB) Downloaded 6 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThe issue that I was running into was what you call \"The awkward rule\" which is a very polite name for it!<br>\n<br>\nSimon",
+   "id": 25983,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T13:07:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Well I almost cracked it.  The awkward rule bit my version of PhotoJson 1.2.5 meaning the dictionary was incorrect.<br>\n<br>\nThis version uses the same handlers as 1.2.5. but the extension initialise and extension finalise have been moved to the end of the file and the declaration of local variables have been moved below the first function.  These changes have been made to correct the dictionary entries which in my version of 1.2.5 incorrectly displayed and entry for extensioninitialize.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12099\" rel=\"nofollow ugc noopener\">photoJson1-2-6.zip</a></dt>\n\t\t\t\t\t\t<dd>(16.47 KiB) Downloaded 5 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nWarning the version number is unofficial meaning that the library attached is out of step with the version numbers on Git Hub. The code version is as edited by Stam and submitted to Git Hub as a change awaiting approval.",
+   "id": 25985,
+   "notices": [],
+   "subject": "Re: How to use a library stack?",
+   "time": "2026-11-03T13:53:31+00:00"
+  }
+ ],
+ "title": "How to use a library stack?"
+}

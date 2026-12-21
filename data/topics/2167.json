@@ -1,0 +1,137 @@
+{
+ "forum": 31,
+ "id": 2167,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nI have a group of controls, each of which can be dragged. I would like to have all the drag handlers in the group script, rather than having to duplicate them in each control's script. Now that we have scripts for group, and  'grab control tControl' this should be possible. However while it seems didDrop is passed up the message path, the others dragEnd, dragEnter and dragLeave are not",
+   "id": 24339,
+   "notices": [],
+   "subject": "dragEnd not being passed",
+   "time": "2026-09-08T14:46:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Added this to the \"Webtalk wishlist\" section for consideration (feature requests)",
+   "id": 24345,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-08T19:14:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom<br>\n<br>\nbut thinking about this ..<br>\n<br>\nit not a request for a new feature, it is a bug, and indeed seems to indicates a serious flaw in the underlying model for webtalk<br>\n<br>\n• ANY message sent to ANY object should be passed up the message path if it is not handled by the object<br>\n<br>\nyou shouldn't have to be adding commands such as dragEnd case by case - which would be an impossible task anyway. <br>\n<br>\nPerhaps it is just a \"send\" issue that is being considered case by case??<br>\n<br>\nCurrently if I have a button whose script includes\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>...\nsetMode \"foo\"\n...\n</code></pre></div>\nthe interpreter can find the command setMode in the card script <br>\n<br>\n[yes, I know,  it is not *passing* the message setMode in this case, but it is looking in the message path for sendMode]<br>\n<br>\nBut if in the message box, or from another object, I execute\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send setMode(\"foo\") to btn \"myButton\"\n</code></pre></div>\nI get <br>\n\"Handler setMode not found in btn \"myButton\"<br>\n<br>\nwhich I contend is incorrect, it does not follow the xTalk model. OxT agrees.<br>\n<br>\n[In OxT, the execution of that line of the button script does not care whether or not the command setMode is handled further up the message path, so you don't get a fatal error if it is not handled by anything including the engine. If the user cares they can check the it variable to see if \"it was handled\" or \"it was not handled\" .]",
+   "id": 24369,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-10T01:32:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24369#p24369\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 10, 2026 1:32 am</span></cite>\nit not a request for a new feature, it is a bug, and indeed seems to indicates a serious flaw in the underlying model for webtalk<br>\n• ANY message sent to ANY object should be passed up the message path if it is not handled by the object\n</div></blockquote>\nI originally had it doing this, but you countered that not every object (control) should respond in this way because it would generate hundreds/thousands of messages. So I removed it.<br>\nSo in that respect, it <em class=\"text-italics\">IS</em> a new feature -- not a bug, (it's not implemented). It <em class=\"text-italics\">was</em> implemented, but no longer because I was doing what I was told.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24369#p24369\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 10, 2026 1:32 am</span></cite>\nyou shouldn't have to be adding commands such as dragEnd case by case - which would be an impossible task anyway. \n</div></blockquote>\n\nYou do need to expose handlers and register events in Javascript. Yes, these can be done programatically, but you do need to set it up in the first place!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nLet me look at the rest... You've given me <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24368#p24368\" class=\"postlink\" rel=\"nofollow ugc noopener\">this</a>, and <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24360#p24360\" class=\"postlink\" rel=\"nofollow ugc noopener\">this</a> to also look at...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 24370,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-10T05:00:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI originally had it doing this, but you countered that not every object (control) should respond in this way because it would generate hundreds/thousands of messages. So I removed it.\n</div></blockquote>\n\nthen I'm afraid you misunderstood . At the time you had the interpreter looking at *every* object on the card to see if it could find the handler. It should have only looked at the target object and *then its* message path, but not *every* object. And indeed you made this correction, which is good. <br>\n<br>\nMy last post made different point - if I send a message to an object (any object) it should either handle the message itself or pass it up its message path.<br>\n<br>\neg as an extreme example I could even send \"openStack\" to a button - it would be a weird thing to do but it should still work. [It would not be so weird for a handler in the button's script to call openStack, so why not?]<br>\n<br>\nBut in webtalk it seems the command<br>\nsend &lt;foo&gt; to object &lt;bar&gt;<br>\nonly looks at object bar to see if it will handle foo, and gives a fatal error if it doesn't.<br>\n<br>\nIt should pass foo up the message path if the target object does not recognise the handler foo -- to the the object's group, then the card then the stack, then the backscript then the engine. <br>\n<br>\nThe send message itself should never cause a fatal error unless object bar does not exist.<br>\n<br>\n[This is different from what would happen if you call foo directly in an object's script and foo is not handled by any object in the target's message path - THAT should cause a fatal error \"foo not recognised\". Whereas the command \"send\" is indeed recognised regardless of the status of foo]<br>\n<br>\nIf this was in place there would be no need for any special consideration for \"dragEnd\" for example. The command \"send\" shouldn't care what message it is sending.",
+   "id": 24373,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-10T13:35:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Making sure you've cleared caches first (of course), <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/drag-and-drop-group.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try this</a>. I just want to check I'm moving in the right direction.",
+   "id": 24380,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-10T21:23:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes I believe you have it right, looking at your test stack<br>\n<br>\nThough evidently it was not really about the specific drag messages in the end, but about the behaviour of the send command. I made a quick check sending a message foo to a button where the foo command was handled (or not handled) further up the message path, and it worked as (I) expected, including with regard to fatal errors when not handled.<br>\n<br>\nThanks for this. Another step forward for webtalk.<br>\n<br>\nSo I can now reduce 520 commands in Bisley to 5, which should improve performance - not that performance was actually a problem, but maybe it will also eliminate some random glitches when scripts failed to trigger.",
+   "id": 24390,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-12T00:33:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Evidently not <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":-(\" title=\"Sad\"><br>\n<br>\nRemember when I said \"ALL\" messages should be passed up the message path?<br>\n<br>\nSo why not dragEnter, dragLeave? <br>\n<br>\nI really do not understand why the engine does not do this automatically. Or are you not using \"send\" to send the dragXXX messages to controls?",
+   "id": 24395,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-12T11:41:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "dragEnter and dragLeave <strong class=\"text-strong\"><em class=\"text-italics\">DO</em></strong> go through the message path. They always have. They use sendMessage, not executeObjectScript:<br>\n<br>\ndragDrop.js -- sendMessage('dragLeave', [draggedControlName], previousTargetName)<br>\ndragDrop.js -- sendMessage('dragEnter', [draggedControlName], currentTargetName)<br>\ninterpreter.js: -- sendMessage('dragLeave', [targetName], currentDropTarget)<br>\ninterpreter.js -- sendMessage('didDrop', [targetName], dropTargetName)<br>\ninterpreter.js -- sendMessage('dragEnd', [dropTargetName], targetName)<br>\n<br>\nSo when you drag control A over control B (which is in group \"aa\"), a dragEnter handler on the group will fire.<br>\n<br>\nPreviously the engine had two dispatch primitives:<br>\n<br>\nsendMessage -- walks the full message path (object &gt; group &gt; card &gt; stack &gt; backscripts)<br>\nexecuteObjectScript -- runs the handler on one object only, no path walk<br>\n<br>\nAnd ~60 event dispatch sites were using executeObjectScript which I changed to use sendMessage. That meant mouseEnter, mouseLeave, mouseMove, mouseWithin, mouseClick, all keyboard events, resizeControl, idle, scroll, fileDropped, objectCollision, and all 3D canvas events were not reaching group/card/stack handlers. This has now been fixed (friday), in the live demo) -- all of those have been converted to sendMessage.<br>\n<br>\nThe drag events (dragEnter, dragLeave, didDrop, dragEnd, controlDidMove) were the ones that were already correct that I did later on. The initial ones I created that weren't are now fixed. I have only just uploaded the rolling-release this morning. Perhaps you are using an older version? What's the version if you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>:about</code></pre></div>\n\nIf you are experiencing a specific scenario where dragEnter/dragLeave isn't reaching a group handler, I'd want to know the details. Please give me a clue which control is being dragged, which control is the drop target, and what the group script looks like. There could be a hit-testing issue in findControlAtPoint (e.g., the _objectTypes list at dragDrop.js might not be detecting \"canvas\"), but that's separate from your message path issues.",
+   "id": 24396,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-12T13:50:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Then it seems I must have been using an earlier version - I was getting didDrop and dragEnd, but not the others. Will get back to  this later tonight  or tomorrow.<br>\n<br>\nSo now we should be getting all engine messages (resizeControl, closeField, openCard ...) passed up the message path as in a proper object-oriented language. Excellent.",
+   "id": 24404,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-13T08:06:24+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11341\" rel=\"nofollow ugc noopener\">dragEnterBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.46 KiB) Downloaded 9 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Well I am (now) getting dragEnter . Not sure if I was using an earlier version or it just was my script not doing anything .. because it is still not doing anything, the reason being<br>\n<br>\ndragEnter does not have \"the target\" set up !<br>\n<br>\nSince I am not handling dragEnter in its original control (where I can use me ) but instead in its group,  I have no way of finding what control I have just entered.<br>\n<br>\nSee attached stack. The two buttons are in a group. The mouseDown handler to start a grab and the dragEnter handlers are in the group script. Move button 1 onto button 1 and observe the message path:<br>\n<br>\nWhen button 1 enters button 2 all you get for \"the target\" is \"none\" - it should be the control originally receiving the message.<br>\n<br>\nActually you get empty for \"me\" which is also incorrect - it should be the group.",
+   "id": 24405,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-13T08:48:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Two small edits, one in interpreter.js and one in dragdrop.js<br>\nplease test <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville_dragEnterBug.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Online version</a> updated, and <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling release</a> also updated.",
+   "id": 24408,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-13T10:48:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "all good. Thx.",
+   "id": 24419,
+   "notices": [],
+   "subject": "Re: dragEnd not being passed",
+   "time": "2026-09-13T22:47:54+00:00"
+  }
+ ],
+ "title": "dragEnd not being passed"
+}

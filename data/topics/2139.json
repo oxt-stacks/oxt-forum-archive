@@ -1,0 +1,207 @@
+{
+ "forum": 10,
+ "id": 2139,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, to aid in the whole collaborative effort (of anyone working on IDE stacks in a version control system), the first step on the ladder is some way to get a livecode / oxtstack into a plaintext file for editing (and back again).<br>\n<br>\nI've got the first part figured out.<br>\nThis will take our Livecode 7 format stacks, convert them to plaintext (I've chosen \".oxtstrings\" since they are all JSON strings they get converted to).<br>\n<br>\nIn this video, I decode the stack into a \"oxtstrings\" file, make a change in a text editor, encode it back as a \".livecode\" file and open it in OXT Lite. All changed, all seems well.<br>\n<br>\n<a href=\"https://www.openxtalk.net/forum-support-files/oxt-to-plaintext.mov\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo video here.</a><br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11028\" class=\"postimage\" alt=\"stack-decoder.png\"></dt>\n\t\t\t\t\t\t<dd>stack-decoder.png (161.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis probably doesn't seem that significant, but...<br>\n<br>\nStep 2 is making my own Version Control System that isn't github, and one I think is fit for purpose.",
+   "id": 23874,
+   "notices": [],
+   "subject": "OXT/LCC binary to plaintext",
+   "time": "2026-08-18T19:10:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Can you edit object scripts easily?<br>\nPersonally I believe that multiple files makes a bit more sense (especially if the goal is to use version control).<br>\nIf not multiple files, then something other than JSON would likely be better (something that would allow text/scripts to be stored a bit more naturally with line breaks retained in the file so it could reasonably be edited).",
+   "id": 23878,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-18T21:08:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes (and no) is the answer. (skip to the last paragraph for the short answer)<br>\n<br>\nYes, if the version control system used knows what to look for and can present this in a nice friendly way. No if you are not used to using \\n for newlines.<br>\n<br>\nHowever, since I'd be building my own version control system in any case, that can all be factored in as part of the design. <br>\nThis is what Visual Studio does: it works with JSON predominantly in the background, irrespective of how code is actually structured in the editor for the user.<br>\nxCode uses/used JSON (not sure if they later switched to XML, or an Apple-hybrid of both)<br>\n<br>\nI think having multiple files is messy, and error prone. What if one of those files that the stack depends on goes missing? At best the stack would just omit that control like when a widget isn't present (the user would never know unless it caused a script error: if something relied on it). At worst, the stack would fail to open.<br>\nWhat if one of those supplementary files gets corrupted? I personally think it's better to have one file per stack. Also, think of how many hundreds upon hundreds of files that would potentially generate for something that contains a series of graphics, sounds, cards, substacks (and so on).<br>\n<br>\nAlso, there's the cross-platform question.<br>\nHow do you pack multiple files in anything other than a folder for Windows or Linux? (no pkg or bundle format). You'd probably need a zip archive with a custom extension, and use revZip (or roll your own) to read in bits that way. That's a bit self defeating as you still have to unpack/repack the zip file between edits. This is what I mean about considering the cross-platform angle, and not only thinking MacOS, which I've been banging on about before. -- not yet to you admittedly, but I have that moan since MacOS isn't the only game in town. (and doesn't even own the biggest share of the pie).<br>\n<br>\nI'd build a nice UI into any version control system I make, which would be aware of how multi-line scripts are handled.<br>\nI'd probably keep the red/green for removals and additions (but it would have the person's username and the date when they removed or added that block). Multiple people could be editing the file at the same time. The third part to this is making the IDE aware of dynamically loading/unloading stacks if need be. (As it's not geared up for that). The 4th part is user registration and maintenance, there's also a 5th, 6th and 7th part to do with security, failed/stalled transfers, and more besides.",
+   "id": 23879,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-18T22:06:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Ok, I see.  Your goal is very different than mine, which is fine.  And I think the difficulty level of what you want is a bit higher too.  Your example is pretty neat to see.  I'd be curious about what code you are using to serialize/deserialize the binary stack and import/export the JSON.  I think that YAML may be a better choice for your use case since the scripts could be stored without resorting to /n everywhere.<br>\n<br>\nIf I were to make a multi-file format today, it would probably just be a zip file with a different extension.  That's what Microsoft does and a bunch of others as well.  It would be nice if the package format were universal though.  A single app could run on anything.  I do get what you're saying about editing - back to either loading the package in the IDE to edit or unzip/edit/zip which I concur defeats the purpose you're presenting.<br>\n<br>\nI think the main difference is our view of the binary stack.  I think the file format is mostly a good thing.  My approach is that the binary stack format is the authoritative version of the file.  It is compact and easy to share and distribute.  For me, I just want to be able to track and see what is changed between versions of a file.  You are correct that it could be a bunch of files, but in my implementation the stack is still mostly described with a single JSON file.  I only export scripts and objects &gt; 256bytes as separate files.  But, since the export is just a version control thing and not something that a user would encounter, the missing file problem is much less of a concern to me.  And, apart from scripts, it is mainly a one-way export from the binary file.  It wouldn't be that hard to have a pre-commit check verify that the MD5 hash in the tree matched the hash of the file and force an export if not.<br>\n<br>\nAnother eventual goal of mine is allowing easy editing of the scripts in external editors.  With the current IDE situation it isn't too difficult to have a plugin watch a folder and import scripts when they are saved.  I did this before with ScriptTracker.  I haven't finished this plugin yet though.  In your implementation, it would require some type of configuration inside the editor to allow working on the script and returning it to the encoded version (of course you could carefully make changes without this, you just have to decipher the script without the benefit of white space).<br>\n<br>\nI'm glad to see two different projects working to keep the LiveCode source viable for today.",
+   "id": 23880,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-19T02:00:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is it: there's a lot to think about, and probably no quick answers.<br>\nI concur, I think it's great if people try multiple directions.",
+   "id": 23886,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-19T08:01:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23874#p23874\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 18, 2026 7:10 pm</span></cite>\nI've got the first part figured out.<br>\nThis will take our Livecode 7 format stacks, convert them to plaintext (I've chosen \".oxtstrings\" since they are all JSON strings they get converted to).\n</div></blockquote>\n\nVery interesting, will have to check this out when I get a minute.<br>\n<br>\nI don't think the newest stack format (8+) is all that much different in format, mostly it seems to add some property arrays that represent Widet instances into the format.",
+   "id": 23918,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-19T18:24:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23880#p23880\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 19, 2026 2:00 am</span></cite>\nAnother eventual goal of mine is allowing easy editing of the scripts in external editors.  With the current IDE situation it isn't too difficult to have a plugin watch a folder and import scripts when they are saved.  I did this before with ScriptTracker.  I haven't finished this plugin yet though.  In your implementation, it would require some type of configuration inside the editor to allow working on the script and returning it to the encoded version (of course you could carefully make changes without this, you just have to decipher the script without the benefit of white space).\n</div></blockquote>\n\nIt's funny you should say that (took me a while to find it again).<br>\n<br>\nIt starts <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17825#p17825\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, but the important bit was a bit lower down the page , <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17851#p17851\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 23923,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-19T20:51:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think you're both going for something more complex than what I was originally after in pushing a modern day 'HIFF' (HyperCard Interchange File Format, circa 1990), but with XML (or JSON) for the 'chunks'.<br>\n<br>\nI quite like the idea of a format that takes advantage of the ubiquity of HTML rendering, ie. Dan Gelder's .stak.html format used by his excellent HyperCard Simulator site. It's loosely based on HyperCard's STAK format, wrapped in HTML. Modern HTML can be like a 'self-contained' portable document format (not <em class=\"text-italics\">that</em> PDF, but an encapsulated format like PDF), and with the binary data stored as plain text friendly B64 encoded in dataURIs (used like you would use a URL), it technically doesn't interfere with version control systems (in fact they may recognize the html tagging and colorize accordingly). There's significant overlap in the sort of objects and properties in html-pages and 'stacks', as Tom's WebTalk, Dan's HCSim, and others have demonstrated.<br>\n<br>\nOf course all of that binary-as-B64text could choke/overload a VCS with with too much text (BBEdit/TextMate is great at handling massive text files, like the 56mb JS file that resulted from 'Pretifying' the Emscripten port of the engine). That's not such a problem with relatively tiny sort of binary data of low-res, small 1-bit images, or 8bit mono sounds typically found in HyperCard stacks from the 1980s and 90s, but when your images are 144ppi pr 288ppi, and using modern 48KHz, 24bit sample rate stereo sound, things can grow exponentially (unless compressed). Any content hosted online like a website, you're going to want to keep the data footprint lower than what you would want to use in a Desktop version full screen on a high resolution monitor.<br>\n<br>\nPersonally I wanted to go with the much more verbose 'XML' because I like that I can easily understand the hierarchy of the objects, with all elements clearly LABELED for HUMAN READABILITY, which is my main complaint using JSON serialization. I do understand that JSON is meant for brevity, but at that point you might as well use binary' 'RIFF' chunks (like a HyperCard STAK). <br>\n<br>\nFor most stacks I tinker with, they're just a bunch of buttons, a field or two, maybe a few widgets (I use SVGPath icons a lot these days), perhaps a data grid, and maybe a few of images. <br>\n<br>\nSound and video media <em class=\"text-italics\">can</em> be embedded in stacks too, but I don't recommend ever doing that because those are typically larger size content. I specially do not recommend embedding any 'audioClips' or 'videoClips' with the inherited LC CE based Engine as there is no way to export sounds or video back out once they're embedded— the engine seems to strip out the original media's file header, plus the Engine can only embed a few older format types (WAV,AU,MPG,AVI) and playback/pause/stop has been sketchy with the 'play' command for a long time now.<br>\n<br>\nBut for most of my stack files, a conversion to any sort of plain-text format with marked up serialized objects and properties, would ideally result in fairly small amount of data. Many of the demo/snippet stacks I tend to save are under 5K as binary, so even a verbose xml markup would still result in fairly small files with those.<br>\n<br>\nIdeally it would be optimized for efficiency, only saving properties for an object that were actually set to something by the stack's author, so any object property using it's default value (which for most object props is 'empty') then the property would <em class=\"text-italics\">NOT</em> be saved in exported object markup data. When reading the data back in to recreate the original stack, any property not saved with an objects properties markup is going to 'import' with its default values initially anyway. What I mean is, for example if you haven't set a button's backgroundColor property then there's no need to include any 'backgroundColor = 255,255,255' property info for that button object (and in fact the default background might not be 255,255,255 or \"White\", as with 'darkMode').",
+   "id": 23925,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-20T05:10:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, <a href=\"https://mega.nz/folder/nGZ2DYRQ#5ayQOQqW51cHSXuPJmdTXQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> is how far I've got with it so far.",
+   "id": 23942,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-20T18:57:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I don't have the source code updates, but here is my FLC7 repository with the toolset updates in a branch.<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/7.4.1_toolset_updates\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... et_updates</a><br>\nOne thing that I notice is all of the churn in several of the toolset stacks (dictionary, project browser, script editor are ones that I've looked at a little).<br>\n<br>\nI did download Tom's exporter and took a look at the calculator export.  Pretty cool that you can do a two way import/export like that.",
+   "id": 23946,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-21T03:23:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can even run that converter via wine under MacOS -- just thinking if MacOS decides to not run that terminal program.<br>\n(Who knows, all bets are off*). I don't think I'll ever take it for granted that any program will ever open on MacOS or not. It's a huge unknown, and reminds me why all mac dev is now in a browser for me.<br>\n<br>\nAnyway, I've tested it on an ARM mac (here*), MacOS 15 (here*), works on Linux (native) and Linux via Wine, and Windows x64 -- so the next step I have is to build a version control system. This is going to be no small task, but will be through a browser. That's probably going to be in php and javascript, so I may go quiet(er) for a couple of weeks while I try and make that. (I'll give you all some peace and quiet).<br>\n<br>\nIf I can make a collaborative tool that is dedicated for this task, I think that will be beneficial to everyone.<br>\n(I'll probably ask for people to do some security testing and try to hack it before I make links publicly available in a couple of weeks).<br>\nThis will be hosted via the openxtalk.net domain (thanks to Seth once again for providing me the FTP access I need for that).",
+   "id": 23947,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-21T03:49:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "One use that I can think of would be to fix things in code on the IDE stacks without having to worry about the IDE itself getting in the way.  A good example is stuff that is broken in the SE or Home.  Sadly, Home and I'm sure most of the others are saved in 5.5 format and the tool only works with 7.0 version.<br>\n<br>\nI created a simple stack that will open a stack and give you the first 8 bytes so you know the version.  I also use the function to get the \"minStackFileVersion\" but it always seems to show 7.0 on the 5.5 stacks.  Next, I had it resave the stack in the 7.0 version.  At that point your tool can effectively decode the stack.<br>\n<br>\nThe biggest question that I have is about the \"scriptChecksum\" key that is all over the place.",
+   "id": 23972,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-22T20:24:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Doesn't look like you can yet round trip <strong class=\"text-strong\">home.rev</strong> yet.  It starts at 104929 bytes and ends up at 96155 bytes (no changes to JSON).  On the plus side, converting the format of the file from 5.5 to 7.0 seems to be fine.",
+   "id": 23973,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-22T21:29:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Tom, I think it’s really good. <br>\nHowever (I’ve just tested the output from the calculator provided) the file isn’t recognised as JSON everywhere… <br>\nOn Mac OS, JSON Viewer doesn’t like it. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11086\" class=\"postimage\" alt=\"JSON_viewer.png\"></dt>\n\t\t\t\t\t\t<dd>JSON_viewer.png (705.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nPandia parses the content very well and allows you to compare it and export it to other structured formats…<a href=\"https://www.pandia.app/#capabilities\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.pandia.app/#capabilities</a><br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11087\" class=\"postimage\" alt=\"Pandia.jpg\"></dt>\n\t\t\t\t\t\t<dd>Pandia.jpg (980.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23982,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-23T10:49:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I didn't know about Pandia -- that's pretty cool.<br>\nIt reads Webtalk's JSON as well. <br>\n<br>\nThe common aspect here is me and my dodgy JSON  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nWell, okay - it's the base64 encoded binary blobs in the JSON that Apple-supplied tools don't like. But everything else (LibreOffice, textMate, BBEdit, even Smultron on OSX 10.7 can handle it).<br>\nOver on Linux, Atom, Eclipse, Geany, Pulsar, EditRocket all handle it fine. \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11089\" class=\"postimage\" alt=\"Screenshot 2026-08-23 at 18.37.03.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-23 at 18.37.03.png (224.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23991,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-23T17:40:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have got a secure collaborative framework in place, which can handle the oxtstrings format (generated by the LCC/OXT decoding (and encoding) tool. This can be a collaborative editor. <strong class=\"text-strong\">I'm still working out some of the finer details</strong>, but chat works, as does activity logs, file browsing, inline editing, downloading, and a clear representation of the script you are editing:<br>\n<br>\n(click <a href=\"https://www.openxtalk.org/forum/download/file.php?id=11105\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> for a larger view)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11105\" class=\"postimage\" alt=\"Screenshot 2026-08-24 at 21.43.57.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-24 at 21.43.57.png (150.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n...and more importantly, downloading of an entire folder!!\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11106\" class=\"postimage\" alt=\"Screenshot 2026-08-24 at 22.31.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-24 at 22.31.34.png (7.86 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nA huge thanks to Seth once again for allowing me the use of the openxtalk(.net) domain for this.",
+   "id": 24005,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-24T20:51:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23991#p23991\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Aug 23, 2026 5:40 pm</span></cite>\nOver on Linux, Atom, Eclipse, Geany, Pulsar, EditRocket all handle it fine. \n</div></blockquote>\n\nJust want to point out that Atom is no longer supported by GitHub (now Microsoft) and Pulsar is the rebranded community continuation of it. Atom LiveCode Language Support files work just the  same with Pulsar.  It's what i prefer using for xBuilder / xT script source (on both macOS &amp; Linux), I really like the way auto-complete works in Atom/Pulsar.",
+   "id": 24012,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T03:00:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I only give a few examples of other programs that can handle that json format. It's the base64 Apple tools seem to choke on. There are many more programs that can quite happily also handle it: Vim, Pluma (my favourite), Sublime, Codelite, Kdevelop, VisualVM, Nano, Kate, Jedit, Ghostwriter, Retext, Tea (also very good), Juffed, Notepad++ (or Notepadqq)... the list goes on.",
+   "id": 24026,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T16:00:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, as mentioned <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24025#p24025\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, I just want to go back over what this currently has (as it may not be obvious from that screenshot, and I didn't explain it very well)...<br>\n<br>\nWhen you visit a page, which prompts you to enter your username and password. No passwords are stored in script, nothing is stored on the page the user visits. Any sensitive details are recorded elsewhere in the server, and are stored as a salted and hashed checksum, so no passwords are directly stored either.<br>\n<br>\n(by the way, this is all light/dark mode switchable)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11132\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 17.03.01.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 17.03.01.png (12.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOnce the user logs in, they can browse through the toolset folder online, which everyone logged in can also browse through at the same time.<br>\n<br>\nThe interface shows \"who's online\", what they are currently editing, and there's a chat area too which is instant (and has back-scrolling: in case people are 'late to the party' and need to go back over previous conversation). Chat logs are kept for 30 days, at which point the oldest are deleted.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11134\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 17.04.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 17.04.40.png (17.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11133\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 17.03.52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 17.03.52.png (22.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs a registered user, you can upload files, download files, download entire directories (it automatically makes a zip file for you), and gives you an inline editor for \".oxtstring\", \".livecodescript\", \".oxtscript\", \".txt\" files.<br>\nMy plan is to allow direct transparent editing of .livecode and .oxtstack files eventually, so the user doesn't have to think about a conversion process, it just happens automatically for them.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11135\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 17.06.13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 17.06.13.png (40.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMuch the same way that if you open a \".doc\" or \".docx\" file in LibreOffice/Word, you don't have to be a master of the xml heredoc commands.<br>\n<br>\n(It's actually running via Webtalk in an iFrame in that screenshot, which makes sense because a lot of the existing markup exists). There's already an oxt/lcc script-editor which allows you to copy from the logged in session and edit (without having to change application), all done inside the same browser page.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11136\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 17.09.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 17.09.27.png (211.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut the plan is to make this a lot more seamless.",
+   "id": 24027,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T16:01:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can now edit \".rev\" stacks directly via the online tool. No conversion to \".oxtstrings\" needed, which would mean all the editing is done via this window, then you hit the \"download\" button and test your \"toolset\" folder.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11138\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 21.03.01.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 21.03.01.png (174.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust a few little things to tidy up now, then I will sort out logins for anyone wanting to test in due course.<br>\n<br>\nI also found a bug with version 1 of the stack reader (involving image reading), <a href=\"https://mega.nz/folder/nGZ2DYRQ#5ayQOQqW51cHSXuPJmdTXQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">which I've corrected and v2 is available</a>.",
+   "id": 24031,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T20:07:18+00:00"
+  }
+ ],
+ "title": "OXT/LCC binary to plaintext"
+}

@@ -1,0 +1,207 @@
+{
+ "forum": 2,
+ "id": 1922,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Alexander2011",
+   "author_id": 2202,
+   "html": "I am developing a Snake game inspired by the Google version and I’ve run into a few logic hurdles in LiveCode. My game board is 720x540, and the snake moves non-stop using W, A, S, D keys.<br>\n<br>\nI am struggling with three specific mechanics:<br>\n<br>\n1. Constant Intersection Check:<br>\nSince the snake is moving non-stop , what is the best way to check for an intersection with the apple without missing a frame?<br>\n<br>\n2. Growth Mechanism:<br>\nWhen the snake eats an apple, it grows. Since the grid is roughly 20px, I want it to get longer. Should I be adding a new segment (image/graphic) or do something else?<br>\n<br>\n3. Flexibility:<br>\nThis is my hardest problem to solve. I want the body of the snake to follow the exact path of the head—like a string of pearls. When the head turns Left, the rest of the body should continue moving Up until each segment reaches the exact coordinate where the turn happened.<br>\n<br>\nHere is the link of the game, so you can understand the core functionality of the game if I did not explain it properly.<br>\n<br>\nHere is my code so far:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   global Directionh\n   put \"x\" into Direction\n   \n   show image \"Hero\"\n   show graphic \"Apple\"\n   \n   send \"moveHero\" to me in 2 seconds\nend openCard\n\non moveHero\n   global Direction\n   \n   put the loc of image \"Hero\" into tLoc\n   put item 1 of tLoc into X\n   put item 2 of tLoc into Y\n   \n   \n   switch Direction\n      case \"w\"\n         subtract 5 from Y\n         break\n      case \"s\"\n         add 5 to Y\n         break\n      case \"a\"\n         subtract 5 from X\n         break\n      case \"d\"\n         add 5 to X\n         break\n   end switch\n   \n   set the loc of image \"Hero\" to X, Y\n   \n   send \"moveHero\" to me in 0.02 seconds\nend moveHero\n\non keyDown k\n   global Direction\n   \n   put toLower(k) into Direction\nend keyDown\n</code></pre></div>\n\nAny graded criticism and new ideas to implement will be much appreciated! <img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\"><img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\"><img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">",
+   "id": 20866,
+   "notices": [],
+   "subject": "Snake Game",
+   "time": "2026-03-18T18:49:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>with the apple</div></blockquote>\n\nwithout a picture I don't understand what you are talking about.<br>\n\n<blockquote class=\"uncited\"><div>a Snake game inspired by the Google version</div></blockquote>\n\nwhere's that?<br>\n<br>\n<a href=\"https://www.google.com/fbx?fbx=snake_arcade\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.google.com/fbx?fbx=snake_arcade</a><br>\n<br>\nwhen you refer to anything do NOT automatically assume everyone knows what you're talking about.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9685\" class=\"postimage\" alt=\"SS 2026-03-18 at 21.34.28.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-18 at 21.34.28.png (136.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9686\" class=\"postimage\" alt=\"SS 2026-03-18 at 21.34.03.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-18 at 21.34.03.png (92.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20870,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-18T19:32:10+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9688\" rel=\"nofollow ugc noopener\">snake components.zip</a></dt>\n\t\t\t\t\t\t<dd>(65.14 KiB) Downloaded 39 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What does \"graded criticism\" mean?<br>\n<br>\nI assume (?) that you are using <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>intersect</code></pre></div> for the <strong class=\"text-strong\">snake</strong> &amp; the <strong class=\"text-strong\">apple</strong>, and the <strong class=\"text-strong\">snake</strong> &amp; the <strong class=\"text-strong\">border</strong> of the 'field'?<br>\n<br>\nObviously for that to work the border needs to be a separate image to the 'field'.",
+   "id": 20871,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-18T19:40:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>1. Constant Intersection Check:<br>\nSince the snake is moving non-stop , what is the best way to check for an intersection with the apple without missing a frame?<br>\n<br>\n2. Growth Mechanism:<br>\nWhen the snake eats an apple, it grows. Since the grid is roughly 20px, I want it to get longer. Should I be adding a new segment (image/graphic) or do something else?<br>\n<br>\n3. Flexibility:<br>\nThis is my hardest problem to solve. I want the body of the snake to follow the exact path of the head—like a string of pearls. When the head turns Left, the rest of the body should continue moving Up until each segment reaches the exact coordinate where the turn happened.</div></blockquote>\n\n1. Can be dealt with by NOT moving non-stop, but in cremental moves that are so near together that a person viewing the screen won't notice it isn't moving non-stop.<br>\n<br>\n2. That'll mean breaking the snake image up into several bits . . .<br>\n<br>\n3. Yup: that'll be difficult: but not impossible.<br>\n<br>\n3.1. Probably best solved by NOT having a 'snake' at all, but a series of segments . . .",
+   "id": 20873,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-18T20:26:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2202\" rel=\"nofollow ugc noopener\">Alexander2011</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20866#p20866\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 6:49 pm</span></cite>\nI am developing a Snake game inspired by the Google version and I’ve run into a few logic hurdles in LiveCode. My game board is 720x540, and the snake moves non-stop using W, A, S, D keys.\n</div></blockquote>\nCool!\n<blockquote class=\"uncited\"><div>\n1. Constant Intersection Check:\n</div></blockquote>\n<blockquote class=\"uncited\"><div>\nAny graded criticism and new ideas to implement will be much appreciated! <img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\"><img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\"><img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">\n</div></blockquote>\n\n0.2 seconds is 200 millisecs, should be plenty of time for collision detection and redrawing.<br>\n<br>\nDon't make images higher resolution then they need to be for games, in fact make the image data as small as possible while still looking good when resized for larger screens (or maybe you want pixels up-scaled for blocky retro-look).<br>\n<br>\nI'd use 'on rawKey' along with 'the key<strong class=\"text-strong\">S</strong>Down' so player can have 2 keys down while turning (or moving diagonal if it wasn't the Snake game), it offers more granular keyboard input control.",
+   "id": 20883,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-18T23:56:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Whatever you do, please don't make it blocking.<br>\nUse send commands in duration to other handlers.<br>\nYou could elongate the snake quite easily by creating a graphic, stretching that graphic as needed in script (as the pattern will auto-replicate along it's length/height -- so no segmenting code needed there). You just need to put a faux rounded image at the end.<br>\nYou could set custom properties on the card, or the snake itself, so that when a turn is needed, it's X/Y and turn direction is stored. When the tail of the snake gets to this X/Y point, it looks up the custom property and turns the same way. Relatively simple.<br>\n<br>\nHowever, not got a chance to look at it at the moment. I may come back to it in a couple of days if nobody has got there first!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nPlease look at my \"<a href=\"https://mega.nz/folder/Za0DHZzI#aU-h47ywdqBrk7J9Hz9fKQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">pecky-egg (2D platformer) in OXT</a>\"<br>\n(<a href=\"https://mega.nz/file/QP1SnRAT#occDjIQvnW2Nxj5arwBaWjShru9Q6pRUc38dpS3EYYo\" class=\"postlink\" rel=\"nofollow ugc noopener\">or a zip file if you'd prefer</a>)<br>\n<br>\nYou can switch to edit mode and pull the platforms about to extend them. They are filled with a background image, so elongating them is no problem. I was thinking you could do the same for your snake mainbody instead of having segments.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9689\" class=\"postimage\" alt=\"Screenshot at 2026-03-19 13-51-11.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-03-19 13-51-11.png (54.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://mega.nz/folder/4O9zVLbQ#8LrRAQdF69cr1dghEfhIXg\" class=\"postlink\" rel=\"nofollow ugc noopener\">Interesting folder of bits-and-bobs which you also might find useful</a>.",
+   "id": 20892,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-19T13:35:40+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9695\" rel=\"nofollow ugc noopener\">Sesha.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(35.2 KiB) Downloaded 35 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9694\" class=\"postimage\" alt=\"SS 2026-03-19 at 22.00.54.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-19 at 22.00.54.png (206.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20907,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-19T20:03:09+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9700\" rel=\"nofollow ugc noopener\">snake-idea.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(27.9 KiB) Downloaded 41 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Or make it even simpler, where you just set the points of a shape to be your snake body:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9699\" class=\"postimage\" alt=\"Screenshot 2026-03-19 at 21.32.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-19 at 21.32.06.png (60.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20915,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-19T21:34:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That is NOT going to be a great help unlss one can use the points of that graphic to animate a snake going round a corner.",
+   "id": 20923,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-20T06:07:29+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9701\" rel=\"nofollow ugc noopener\">snake-idea-turns.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(29.78 KiB) Downloaded 42 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20923#p20923\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 20, 2026 6:07 am</span></cite>\nThat is NOT going to be a great help unlss one can use the points of that graphic to animate a snake going round a corner.\n</div></blockquote>\n\nYou could indeed, just by changing the points of the graphic -- using some clever maths no doubt<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9702\" class=\"postimage\" alt=\"snake.gif\"></dt>\n\t\t\t\t\t\t<dd>snake.gif (29.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20926,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-20T07:59:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I was going to suggest something very similar to what Tom proposes, but rather drawing with a graphic control, with super-thick (like 50 pixel stroke) line with rounded end-caps as the snakes body would be perfect, then you need just the head in 4 directions to attached to the end of the line (can use that x/y as the loc for the head image, and the points for the graphic will just be 3, x,y pairs. Should render much faster than using static pixel images for the whole thing.<br>\n<br>\nBut if you're stuck on using 'images' rather than vector drawing, you could have disect it into 3 or 4 parts: head , mid-body part reused as needed, a turning section of body (if turning), and tail end.",
+   "id": 20947,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-21T02:56:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20947#p20947\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 21, 2026 2:56 am</span></cite>\nI was going to suggest something very similar to what Tom proposes, but rather drawing with a graphic control, with super-thick (like 50 pixel stroke) line with rounded end-caps as the snakes body would be perfect...\n</div></blockquote>\n\nYes, that's exactly what my stacks above do  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> . There's an image for the snake head that gets rotated as need be (set resizeQuality to 'best'), but the body is <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20915#p20915\" class=\"postlink\" rel=\"nofollow ugc noopener\">simply a line with points with a 57px thickness</a>.",
+   "id": 20949,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-21T07:56:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I played around with a thick line, but, obviously, I'm a bit thick in certain areas, and cannot for the life of me work out the Mathematics to make the line do a 90 degree turn once, or even twice; and have that right angle bend precess along the line.<br>\n<br>\nI did fool around yesterday with images of snake sections, but got fairly badly bogged down.<br>\n<br>\nAlexander, who was in his English class yesterday, stated he wanted to try with the thick line: so, we shall, I hope, see what he manages.",
+   "id": 20950,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-21T08:11:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As long as one has no aesthetic objections to a sharp right angle bend in a snake, for a single turn you can get away with 7 bits:<br>\n<br>\n1. 4 x head (as we all know that rotating images in OXT results in a bad case of fuzzies).<br>\n<br>\n2. Front straight section.<br>\n<br>\n3. Back straight section.<br>\n<br>\n[those can both be square images]<br>\n<br>\n4. Rounded back end.<br>\n<br>\nIf you want a rounded curve, you'll need a circular image to interpose between #2 and #3 when turning corners.",
+   "id": 20951,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-21T08:48:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm sure I mentioned all this already?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20950#p20950\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 21, 2026 8:11 am</span></cite>\nI played around with a thick line, but, obviously, I'm a bit thick in certain areas, and cannot for the life of me work out the Mathematics to make the line do a 90 degree turn once, or even twice; and have that right angle bend precess along the line.\n</div></blockquote>\nIt's <a href=\"https://www.openxtalk.org/forum/download/file.php?id=9701\" class=\"postlink\" rel=\"nofollow ugc noopener\">in my stack above</a>!\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20950#p20950\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 21, 2026 8:11 am</span></cite>\nAlexander, who was in his English class yesterday, stated he wanted to try with the thick line: so, we shall, I hope, see what he manages.\n</div></blockquote>\nAgain, using the thick line <a href=\"https://www.openxtalk.org/forum/download/file.php?id=9701\" class=\"postlink\" rel=\"nofollow ugc noopener\">in the stack above</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20951#p20951\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 21, 2026 8:48 am</span></cite>\nAs long as one has no aesthetic objections to a sharp right angle bend in a snake, for a single turn you can get away with 7 bits:<br>\n1. 4 x head (as we all know that rotating images in OXT results in a bad case of fuzzies).\n</div></blockquote>\nNo, just set the resizeQuality to \"best\", <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20949#p20949\" class=\"postlink\" rel=\"nofollow ugc noopener\">as I mentioned above</a>.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20951#p20951\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 21, 2026 8:48 am</span></cite>\nIf you want a rounded curve, you'll need a circular image to interpose between #2 and #3 when turning corners.\n</div></blockquote>\nNo, you don't. Using a polygon shape <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20926#p20926\" class=\"postlink\" rel=\"nofollow ugc noopener\">it rounds the ends for you</a>.<br>\n<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\">",
+   "id": 20952,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-21T09:07:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "For the Snakes head you could use a GIF that has 4 directions and then simply set the GIFs currentFrame property to the appropriate direction while moving the image control it's in. This saves the Engine from having to do there image rotation calculations for each frame.<br>\n<br>\nHere's a couple of examples that do that but in 8 directions (diagonals):<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5990&amp;hilit=GIF+Sprite#p5990\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=5990&amp;hilit=GIF+Sprite&amp;s ... 502e#p5990</a><br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=932&amp;hilit=GIF+Sprite\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=932&amp;hilit=GIF+Sprite</a><br>\n<br>\nIf you <em class=\"text-italics\">really</em> want the fastest possible way to hold sprite frames ready to render is likely going to be storing individual frames in elements of an Array in memory.",
+   "id": 20960,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-22T11:05:36+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9715\" rel=\"nofollow ugc noopener\">Headache.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(156.73 KiB) Downloaded 44 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, I'd just have 4 pngs of the head and use them as the <strong class=\"text-strong\"><span>backGroundPattern</span></strong> of a square <strong class=\"text-strong\"><span>graphic</span></strong>.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9714\" class=\"postimage\" alt=\"SS 2026-03-22 at 13.34.19.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-22 at 13.34.19.png (188.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20961,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-22T11:35:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9716\" class=\"postimage\" alt=\"SS 2026-03-22 at 13.47.07.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-22 at 13.47.07.jpg (124.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThat is clever stuff as far as it goes.<br>\n<br>\nBUT:<br>\n\n<blockquote class=\"uncited\"><div>2. Growth Mechanism:<br>\nWhen the snake eats an apple, it grows. Since the grid is roughly 20px, I want it to get longer. Should I be adding a new segment (image/graphic) or do something else?</div></blockquote>\n\nWhat the OP means by 'grows' is NOT 'grows': what he means is 'lengthens' (some teacher of his is going to make him suffer for that mistake . . .).<br>\n<br>\nANd with your graphical line that is easily implemented.<br>\n<br>\nThis is not so obvious:<br>\n\n<blockquote class=\"uncited\"><div>3. Flexibility:<br>\nThis is my hardest problem to solve. I want the body of the snake to follow the exact path of the head—like a string of pearls. When the head turns Left, the rest of the body should continue moving Up until each segment reaches the exact coordinate where the turn happened.</div></blockquote>\n\nThis is, sadly, only a mockup:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9717\" class=\"postimage\" alt=\"SS 2026-03-22 at 14.04.04.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-22 at 14.04.04.png (186.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20962,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-22T11:52:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "And, as another young laddie who turned up early for his EFL class yesterday pointed out:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9718\" class=\"postimage\" alt=\"realHeadache.png\"></dt>\n\t\t\t\t\t\t<dd>realHeadache.png (1.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nwhile we were messing around drawing sectional snakes with board markers on the table.<br>\n<br>\nAnd if by <strong class=\"text-strong\"><span>\"graded criticism\"</span></strong> is a funny way of saying <strong class=\"text-strong\"><span>\"be gentle\"</span></strong>, my reply to that is <strong class=\"text-strong\"><span>\"learn to walk in a straight line before you take up hurdling.\"</span></strong>  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20963,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-22T12:08:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://sank-app-game.en.uptodown.com/android/download\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sank-app-game.en.uptodown.com/android/download</a>",
+   "id": 20964,
+   "notices": [],
+   "subject": "Re: Snake Game",
+   "time": "2026-03-22T12:14:52+00:00"
+  }
+ ],
+ "title": "Snake Game"
+}

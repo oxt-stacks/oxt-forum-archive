@@ -1,0 +1,107 @@
+{
+ "forum": 2,
+ "id": 977,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "What is the difference between selecting \"suspend development tools\" from IDE and circumventing the IDE loading from the Home stack and running a stack directly in the engine?  I have discovered that \"answer\" no longer works if circumventing the IDE.  What else does it break?<br>\n<br>\nTAK",
+   "id": 7354,
+   "notices": [],
+   "subject": "Suspending development tools",
+   "time": "2024-03-13T18:28:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>circumventing the IDE loading from the Home stack and running a stack directly in the engine</div></blockquote>\n\nCan you tell me how you do that?<br>\n<br>\nAND, if you suspend the IDE how you manage to load a stack in the engine alone.",
+   "id": 7355,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T18:31:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "I added a script to the startup handler of the home stack that opens an ask file dialog if I startup with the option key down.  I  open the selected stack then exit the startup handler, preventing the IDE from starting up.  If you send \"Startup\" to the selected stack before opening the stack the selected stack, the stack will handle the startup message before receiving preopenstack, etc",
+   "id": 7356,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T18:39:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "For instance, mucking around with the stack script of the \"home\" stack like this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2962\" class=\"postimage\" alt=\"Screenshot 2024-03-13 at 20.41.04.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-03-13 at 20.41.04.png (104.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMeans that the MenuBar and the Tools stack don't show up at the start on a Mac system.<br>\n<br>\nBut one can toggle the Tools stack from the Mac Menu bar, and one can easily access a lot of the IDE from there.",
+   "id": 7357,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T18:45:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>If you send \"Startup\" to the selected stack before opening the stack the selected stack, the stack will handle the startup message before receiving preopenstack, etc</div></blockquote>\n\nWhat is the advantage of doing that?",
+   "id": 7358,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T18:51:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "Actually you do get a menubar with an OpenXTalk menu that has a quit opentalk option.<br>\n<br>\nTAK",
+   "id": 7359,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T18:57:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "The only advantage is if you want to receive a \"startup\" message.  Normally the home stack gets that message and it is never received by other stacks.<br>\n<br>\nTAK",
+   "id": 7360,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T19:00:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I'm not exactly sure why that would be useful in a stack, as one can use an <strong class=\"text-strong\"><span>on preOpenStack</span></strong> or an <strong class=\"text-strong\"><span>on openStack</span></strong> script in the stack.<br>\n<br>\nIn a standalone an <strong class=\"text-strong\"><span>on preOpenStack</span></strong> or an <strong class=\"text-strong\"><span>on openStack</span></strong> script in the stack would function exactly at startup.",
+   "id": 7361,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T19:02:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TAK1974",
+   "author_id": 2033,
+   "html": "I never said it was necessary.  Just said the option was there.  It's a message that is sent when OpenXTalk is launched but a user stack never receives.  The engine is seems snappier without the IDE running behind everything.<br>\n<br>\nTAK",
+   "id": 7362,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T19:07:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2033\" rel=\"nofollow ugc noopener\">TAK1974</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7362#p7362\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 13, 2024 7:07 pm</span></cite>\nI never said it was necessary.  Just said the option was there.  It's a message that is sent when OpenXTalk is launched but a user stack never receives.  The engine is seems snappier without the IDE running behind everything.<br>\n<br>\nTAK\n</div></blockquote>\n\nCorrect, only the mainStack stack gets sent a startup message. In the IDE that is the Home stack, however in a standalone app the mainStack of your stack receives the startup message.<br>\n<br>\nThe IDE Home stack startup handler initiates the loading of all of the script libraries and stacks that make up the IDE, even <strong class=\"text-strong\">before preOpenStack</strong> or any other message.<br>\n<br>\nIt's useful that 'on startup' happens before any stacks are windows are created. I had to edit that handler in the Home stack in order to get macOS darkMode to appear seamless. Originally I put those calls into 'preOpenStack' but then window frames would open in 'lightMode' until the preOpenStack fired, and you could see the change-over happen to the IDE stacks (palettes), not good.<br>\n<br>\nThe 'Suspend Development Tools' menu item I believe is meant to be a 'Standalone Preview' mode. I thought it just did that cosmetically (hiding palettes, changing the menu bar). Are you saying that it allows you to test 'On StartUp' handlers? I've never really used 'Suspend Development' other than to preview a custom menuBar. I guess it acts a bit like setting HyperCard's userLevel to something less than 5 (full authoring mode).<br>\n<br>\nThere is at least one other message that <em class=\"text-italics\">only</em> gets sent to the mainStack on macOS, 'on appleEvent' which is how you can handle open file messages sent from the macOS Finder, and other inter-application AE messages too.<br>\n<br>\nThe engine might seems snappier because the IDE normally passes around all sorts of messages and I guess those messages are also suspended. Those messages are only relevant to the IDE (and any AddOns that subscribe to those messages). It's the same reason why a stack saved as a standalone app often performs better than the same stack running in the IDE.",
+   "id": 7364,
+   "notices": [],
+   "subject": "Re: Suspending development tools",
+   "time": "2024-03-13T20:12:40+00:00"
+  }
+ ],
+ "title": "Suspending development tools"
+}

@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 2208,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Clever chap that:<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=30660\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=30660</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11624\" class=\"postimage\" alt=\"waveform.png\"></dt>\n\t\t\t\t\t\t<dd>waveform.png (404.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 25053,
+   "notices": [],
+   "subject": "Audio Waveform",
+   "time": "2026-10-15T18:30:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25053#p25053\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 15, 2026 6:30 pm</span></cite>\nClever chap that:<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=30660\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=30660</a><br>\n-<br>\nwaveform.png\n</div></blockquote>\nAWESOME! It's like they ran with the idea I had (but never got around to) of converting Mark Smith's (that's a community member that died in 2012, not the current, other Mark Smith) Waveform drawing script library and translating it to xBuilder in a nice self contained Widget wrapper. This should be much faster drawing the waveforms with libSkia compared to using the classic control Graphic objects (Cairo drawing lib) that Mark had used (Widgets didn't exist when he wrote his around 2008 ).<br>\n<br>\nI was using Mark's original rendering method in my \"Answer Record\" demo stack, I will try this out ASAP!<br>\nThanks for posting about it!",
+   "id": 25066,
+   "notices": [],
+   "subject": "Re: Audio Waveform",
+   "time": "2026-10-16T16:49:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<a href=\"https://appic.se/livecode/livecode.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://appic.se/livecode/livecode.html</a><br>\n\"Powered by MINIAUDIO\"!<br>\n<br>\nHEY NOW! I had the same idea of wrapping that library too! Even recently started working on that library (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24958#p24958\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtop ... 958#p24958</a>)<br>\n<br>\nThat website says it's Mac/Windows, but no Linux? Miniaudio is far more cross-platform capable than that. <br>\nMINIAUDIO should usable on Linux, Haiku, Web/HTML5, etc.",
+   "id": 25068,
+   "notices": [],
+   "subject": "Re: Audio Waveform",
+   "time": "2026-10-16T17:14:54+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11631\" class=\"postimage\" alt=\"Screenshot 2026-10-16 at 9.09.42 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-10-16 at 9.09.42 PM.png (273.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I tested this with OXT (on an M4 with macOS 26) and it re-compiles just fine. I can place the widget, but as soon as you pass it a sound file, the shared library it's using (which is built on top of a project that's MIT / Public Domain) triggers macOS gatekeeper warning, as it should because that library is not code-signed. I'll have another go later when I can ad-hoc sign the library (waveform_core.dylib) and/or try it with a code-signed engine (HyperXTalk).<br>\n<br>\nStill not sure about its licensing. The module identifier they used is <strong class=\"text-strong\">community.</strong>livecode.appic.waveform.1.0.0.lce which makes me think it's FOSS, but I wouldn't use any of it until I get confirmation of that from the author.<br>\n<br>\nEDIT: tried clearing the quarantine bit\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>xattr -d com.apple.quarantine /path/to/lib</code></pre></div>\nThat fixes scary macOS system pop-up warning, but the module still can't load its shared library.<br>\nI'll try again later with some code-signing. It's likely not as much of a problem on Intel based Macs.",
+   "id": 25088,
+   "notices": [],
+   "subject": "Re: Audio Waveform",
+   "time": "2026-10-17T01:18:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I checked both Intel and Arm64 versions of the shared library\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>codesign -dvvv /path/to/binary</code></pre></div>\n\nThe AppleSilicon version was Ad-Hoc signed, the Intel version is completely unsigned.<br>\n<br>\nI <em class=\"text-italics\">think</em> it might be better to have AppleSilicon library be un-signed too, since the binary doesn't get loaded outside of an already signed AppleSilicon .app which is where the authorization <em class=\"text-italics\">should</em> be coming from.",
+   "id": 25092,
+   "notices": [],
+   "subject": "Re: Audio Waveform",
+   "time": "2026-10-17T02:53:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Right this is interesting...<br>\nNow on my MacBook, I <em class=\"text-italics\">extracted</em> this .lce package to a folder to have a looksee ( remember .lce is really just a zip file)...<br>\n<br>\nI build extension by compiling module (.lcm bytecode) from the included .lcb source using the <em class=\"text-italics\">Intel Engine</em> (from OXTLite 1.15), place the widget and point it to the sample mp3 file.. the unsigned .dylib loads and widget drawers wave forms. Works as suspected, <em class=\"text-italics\">no code-signing.</em> required at all for Intel binary it seems. This is using Rosetta 2.0 translation to run the Intel binaries, not on actual Intel Mac (probably doesn't make any difference).<br>\n<br>\nNow, using <em class=\"text-italics\">Arm64 Engine</em>, I build this again extension, with the ARM64 .dylib  <em class=\"text-italics\"> that still has the ad-hoc signature that came with it </em>... I point widget to sample mp3, fail &amp; get scary warning from Apple! ... Remove quarantine bit with terminal command, no scary warning but unsigned .dylib still fails: unable to load foreign library error.<br>\n<br>\nSo I <strong class=\"text-strong\">RE-adhoc</strong> signed the arm64-mac version dynlib using Sentinel, dynlib loads, widget works as expected.<br>\n<br>\nNext I unload it, quit the IDE, make sure it's not installed in the IDE user's extension folder...<br>\n<br>\nI thought for the heck of it, instead of compiling the .lcb file to load it, I'd try loading the .lce still compressed as .lce just as it came, by using the Extension Manager stack to install (ya know, the normal people way  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), it <em class=\"text-italics\">INSTALLs</em> the .lce into the user/extension folder, and dagnabbit the thing loads, widget renders wave forms!<br>\n<br>\nDid something auto re-adhoc-sign the thing for me? I doubt that. To me this must mean that <em class=\"text-italics\"> the adhoc code-signing that the .lce came with zipped inside it was good enough </em> for AppleSilicon ABI macOS to allow the .dylib to load so long as it gets loaded using the Extension Manager stack's method, NOT the method that Extension Builder uses to load module during testing. With Extension Manager the Widget and .dylib loaded a worked correctly straight away. I didn't have to relaunch the IDE for it to work this way, so I don't think that the installing into user's folder is what gave the thing the OK to load into memory. <strong class=\"text-strong\">or maybe it is?</strong> Anyway, this indicates a significant difference in the two module loading methods as it relates to walled-garden / AppleSilicon CPUs.",
+   "id": 25093,
+   "notices": [],
+   "subject": "Re: Audio Waveform",
+   "time": "2026-10-17T06:43:04+00:00"
+  }
+ ],
+ "title": "Audio Waveform"
+}

@@ -1,0 +1,77 @@
+{
+ "forum": 25,
+ "id": 1707,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So . . . in an attempt to keep some Profs happy . . .<br>\n<br>\nI need a <strong class=\"text-strong\"><span>dropDown font menu</span></strong> that ONLY contains the target fonts I wish to use with my PISMO, and also because, despite being Profs those people are unutterably THICK when it comes to things like long font menus.<br>\n<br>\nSo . . . fortified by some of <strong class=\"text-strong\">LIDL</strong>'s cheapest coffee (not recommended) mixt 50/50 with <strong class=\"text-strong\">Lavazza</strong> (recommended and saves some of the vast expense of Lavazza) I sat down in front of my computer (*almost tempted to sit behind it) and \"thunk\", and came up with something that worketh:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8593\" class=\"postimage\" alt=\"SS 2025-12-13 at 12.43.01.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-13 at 12.43.01.png (71.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMy target fonts ALL start with 'GBP'.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put empty into me\n   put the fontNames into fld \"fNM\"\n   put 1 into LYNE\n   repeat until line LYNE of fld \"fNM\" is empty\n      if line LYNE of fld \"fNM\" contains \"GBP\" then\n         put line LYNE of fld \"fNM\" &amp; cr after me\n      else\n         -- do nix\n      end if\n      add 1 to LYNE\n   end repeat\nend mouseDown\n\nI wonder if there isn't a way to do that sidestepping the scrolling list field?\n\non menuPick\n   put the menuhistory of me into tChosenOption\n   put tChosenOption\nend menuPick\n</code></pre></div>",
+   "id": 18258,
+   "notices": [],
+   "subject": "Picky font menu",
+   "time": "2025-12-13T10:45:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "AND . . . is it possible to implement a dropDown menu/button like that in <strong class=\"text-strong\"><span>webTalk</span></strong>, yet?",
+   "id": 18260,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-13T11:42:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18260#p18260\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 11:42 am</span></cite>\nAND . . . is it possible to implement a dropDown menu/button like that in webTalk, yet?\n</div></blockquote>\n\nYes, it is. See <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/menu.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. (Back in version 190, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=74\" class=\"postlink\" rel=\"nofollow ugc noopener\">page 74 of documentation</a>).",
+   "id": 18261,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-13T12:21:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Cutting out the middle man:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put empty into me\n   put the fontNames into FNM\n   put 1 into LYNE\n   repeat until line LYNE of FNM is empty\n      if line LYNE of FNM  contains \"GBP\" then\n         put line LYNE of FNM  &amp; cr after me\n      else\n         -- do nix\n      end if\n      add 1 to LYNE\n   end repeat\nend mouseDown</code></pre></div>",
+   "id": 18289,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-13T18:46:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18289#p18289\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 6:46 pm</span></cite>\nCutting out the middle man:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put empty into me\n   put the fontNames into FNM\n   put 1 into LYNE\n   repeat until line LYNE of FNM is empty\n      if line LYNE of FNM  contains \"GBP\" then\n         put line LYNE of FNM  &amp; cr after me\n      else\n         -- do nix\n      end if\n      add 1 to LYNE\n   end repeat\nend mouseDown</code></pre></div>\n</div></blockquote>\n\nProbably would be faster to do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   lock screen\n   put the fontNames into FNM\n   filter lines of FNM with \"GBP*\"\n   put FNM into me\nend mouseDown</code></pre></div>",
+   "id": 18408,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-17T03:46:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Yes, I am sure your code is faster: but, as my code is already \"baked in\" to my PISMO stack, and the average Prof. is not going to notice a few split seconds, I am not going to replace it.<br>\n<br>\nTo be honest I sometimes feel that some sorts of software package (unlike in the 1990s) need to be made to slow down: at least to the speed of their human operators.",
+   "id": 18410,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-17T08:11:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18410#p18410\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 8:11 am</span></cite>\nYes, I am sure your code is faster: but, as my code is already \"baked in\" to my PISMO stack, and the average Prof. is not going to notice a few split seconds, I am not going to replace it.<br>\n<br>\nTo be honest I sometimes feel that some sorts of software package (unlike in the 1990s) need to be made to slow down: at least to the speed of their human operators.\n</div></blockquote>\n\nMeh next time maybe. It's also less typing at the keyboard (reduces factors for carpal tunnel).<br>\nThe Fliter and the Replace commands might be the most useful bits of syntax of the language. Of course using RegEx in strings is a little uh lower level? Or higher level? Can require knowledge of like Pearl escape and wildcard characters in strings, therefore not so human readable.<br>\n<br>\nI will say that if you're updating the contents of a popup menu 'on mouseDown', and if it's a big menu like a Full Font Menu (which your version scans though the full font list all the same) or there's some significant processing to the menu items text first, there can be a rather jarring delay between the mouseDown click and when the popdown menu appears on screen. The 'lock screen' might help (or might hurt). I guess I'm a fairly fast human operator of menus, icons, buttons, and window maniplulatoring (new word), because I've seeen plenty of that sort of lag, waiting for UI elements in various apps to screen update fast enough for me, even on M4 Max.",
+   "id": 18450,
+   "notices": [],
+   "subject": "Re: Picky font menu",
+   "time": "2025-12-17T23:36:29+00:00"
+  }
+ ],
+ "title": "Picky font menu"
+}

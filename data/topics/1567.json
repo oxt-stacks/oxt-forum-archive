@@ -1,0 +1,197 @@
+{
+ "forum": 5,
+ "id": 1567,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "LittleNemo brought up the subject of Raspberry Pi. I did a shallow dive into Pi and have a few questions.<br>\n<a href=\"https://en.wikipedia.org/wiki/Raspberry_Pi\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Raspberry_Pi</a><br>\n<br>\nRaspberry Pi Question &amp; Answer<br>\nQ1. If Python is the language of Pi programming, how is xTalk used with it?<br>\nQ2. What was added to LCC 7.04 that made it compatible with Pi and can that be added to OXT Lite?<br>\nQ3. Tom has made a \"Raspberry Pi wrapper\" for webtalk. Could you elaborate? What's a wrapper?<br>\nQ4. Could LittleNemo post a jpg of his Pi setup and some xTalk he's using with it?",
+   "id": 16336,
+   "notices": [],
+   "subject": "Raspberry Pi & OpenXTalk",
+   "time": "2025-10-09T19:33:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I can answer Q3.<br>\nThe wrapper for Raspberry Pi is Webtalk, running as a standalone application. It's a work in progress, but the idea - just like the Mac version, the Linux and Windows version, is supposed to allow you to run shell() / terminal commands in webtalk through it.<br>\n<br>\nI think my posts were probably taken with a tone I didn't mean to put across. I'm not against the Raspberry pi per-se. All I was doing is questioning the use case for it. My concern is the same as others have mentioned with stacks in LCC / OXT throughout this forum. It's one of perception.<br>\n<br>\nI'll explain:<br>\nIf you are running an IDE and it's struggling / crawling along slowly - the perception might be that the language is 'no good' or that it's 'not capable'. Whereas the sluggishness would be purely down to the hardware trying to run it. I mean, Swift has fairly high system requirements: not because it's inefficient - because Apple picked a minimum OS &amp; graphics card setup to ensure the hardware was of a capable level to begin with.<br>\n<br>\nThe same with stacks that get stuck in a repeat loop or stop the user interacting with them (seemingly frozen) - again, makes the user think 'well, this isn't much good - if it can't manage this, it's not suitable for what I have in mind'.<br>\n<br>\nThat's kind of my point with that \"tiny-town\" stack - (and the pecky egg one in OXT Lite) - to show that this is indeed possible to make a responsive platformer / 2D topdown RPG - it just needs optimising.<br>\n<br>\nSo in short, the wrapper is just a container - making webtalk more into a conventional desktop \"App\" without all the other browser overheads such as bookmark management, web inspectors, browser plugin overheads - and was supposed to be fully self-contained where possible, so it's not at the mercy of something else changing on the system.<br>\n<br>\nActually, I can also answer Q2 partially.<br>\nTo be able to compile a Raspberry pi version of the engine, you'd need to compile the dependencies from source, making sure they were built for the Raspberry Pi's processor. <br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 1</span></strong><br>\nBroadcom BCM2835 - ARM1176JZF-S. Speed: 700 MHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 1 Model B+</span></strong><br>\nBroadcom BCM2835\t- ARM1176JZF-S, Speed: 700 MHz\t<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 2</span></strong><br>\nBroadcom BCM2836 - ARM Cortex-A7. Speed: 900 MHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 3</span></strong><br>\nBroadcom BCM2837 - ARM Cortex-A53. Speed: 1.2 GHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 3 B+</span></strong><br>\nBroadcom BCM2837B - ARM Cortex-A53. Speed: 1.4 GHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi 4</span></strong><br>\nBroadcom BCM2711 - ARM Cortex-A72, Speed:1.5 GHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi Zero</span></strong><br>\nBroadcom BCM2835 - ARM1176JZF-S, Speed: 1 GHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi Zero W</span></strong><br>\nBroadcom BCM2835 - ARM1176JZF-S, Speed: 1 GHz<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Raspberry Pi Zero 2 W</span></strong><br>\nBroadcom BCM2710A1 - ARM Cortex-A53. Speed: 1 GHz<br>\n<br>\nYou can see, between different versions of the PI, there are processor differences. Depending on which version of the Pi's processor, It would need building for ARM1176JZF series processors, and the ARM Cortex series processors (at least two builds for the pi in theory).<br>\n<br>\nOnce these dependencies are compiled, then the gyp build system and build scripts then need adjusting carefully to try and build the source for Raspberry pi. I think someone has said Fraser Gordon had done this and it's the reason the Pi version of LCC7 exists. In theory, if you can build updated prebuilts from source, then it *might* be possible to produce one based on the LCC 9.x engine, but a LOT of work. Hard to accomplish, but in theory possible to adapt a working linux compile of the engine to suit (as that would be the closest to adapt to the Pi).<br>\n<br>\nHowever there are many other types of pi-like devices (single board computers) which use intel processors, which the engine would already currently run on. (that was my point)",
+   "id": 16342,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-09T20:20:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I believe there was also Linux ARM6 build of the older<strong class=\"text-strong\"> v.6</strong> Engine, which doesn't have 'full unicode' support, but it was significantly faster at processing text, if you only need to work with plain old ASCII text.<br>\n<br>\nWe know the dependencies needed to compile exist for ARM6 (32bit) architecture, however I beleive the newer RPi's like v4 and v5  are all 64bit now.<br>\n<br>\nAs I've mentioned before,  I played around with LC CE v7 on an 1.2 GHz RPi (I thought it was a 2B+?) for a few months a few years ago. I do recall being impressed by how well LC CE ran on SoC board with such limited resources. It helps to use a light-weight Window Manager. But when you think about it 'The Engine' descends from 'MetaCard' that once ran on like 25 MHz 68K Motorola CPUs, so even a lowly RPi v1 is a huge step up from that!<br>\n<br>\nI've mentioned before the idea that we <em class=\"text-italics\">could</em> restore additional old versions of the Engine back into the standalone builder, same way Mac-x86 32bit (for macOS 10.7 Lion and bellow) standalone-building was restored, but it would also have to make it clear that in the deployed app, some newer features (Widgets, SVG data in image controls, etc.) will not work because it's 'back-saved'. I was talking about v6 for really old PowerPC Macs, not ARM6 but the idea is the same. It is already the case that If you 'save as...', and change the stack format menu to use to Stack v7,  the IDE will give you a similar warning message about how down-saving can cause \"loss of data\" (loss of Widget and SVG data).<br>\n<br>\nWait a  minute, I think ARM6 was already a deploy option in the Linux tab of SB isn't it? ...(going to have to check)<br>\nI know there was still options for really old stuff that was hidden but still in that stack, like deploy for HP, DEC Alpha CPUs, SUN Solaris (Unixes).<br>\n<br>\nI've looked at RPi 4 &amp; 5 and they seem nice, but to buy one with fairly good specs the price is too high (my opinion). As Tom mentioned there are Intel based single board computers and there's small 'thin clients' boards (like tiny ITX computers) that are in the same price range (at least used ones on eBay), but with more CPU power/RAM and are compatible with more existing software (than Linux-ARM).<br>\n<br>\nCalling it 'Linux ARM' is accurate because the apps should work on other SoC boards like the 'OrangePi' that are Pi-compatible and run Linux on ARM. Some of those boards seem like you get a little more bang for your buck.",
+   "id": 16349,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-10T01:55:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Python is <strong class=\"text-strong\">A</strong> language, not <em class=\"text-italics\">THE</em> only language for programming the RPi, it has nothing to do with LC CE or OXT engine (which is written in C++).<br>\nPython is more like 'the competition'. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 16350,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-10T02:22:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div> I've looked at RPi 4 &amp; 5 and they seem nice, but to buy one with fairly good specs the price is too high (my opinion). As Tom mentioned there are Intel based single board computers and there's small 'thin clients' boards (like tiny ITX computers) that are in the same price range (at least used ones on eBay), but with more CPU power/RAM and are compatible with more existing software (than Linux-ARM).</div></blockquote>\nYesss... but...<br>\nRaspberry is a complete package that manages both hardware and OS, although other distributions can be used. It is also an entire online community, which is invaluable. Its success is no accident. People I know who turned to form factor clones during the component shortage following COVID, although more powerful, have come to regret it... No support, guesswork to figure out how it works, Wiki not updated... <br>\nAnd for the development of IoT in institutions, continuity is a crucial point.",
+   "id": 16354,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-10T09:31:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Just to evaluate TKinter, the Python library for user interfaces, I asked Le Chat of Mistral AI if he could create an XP-style calculator for me (basically a classic style with real buttons) because the examples I saw on the Internet were all ugly and uninspiring...<br>\nThe result inspired me to do the same thing with the Red language. The comparison is staggering.<br>\nHere is a PDF summary with the context of Red and its very ambitious full-stack approach, and how some of the obsessions of Red's creator (interview) are similar to ours... Let's hope they manage to move forward with their approach... <br>\n<a href=\"https://nextcloud.inrae.fr/s/iM7D8WaAGRjWgZP\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://nextcloud.inrae.fr/s/iM7D8WaAGRjWgZP</a><br>\n(I am unable to attach files, so I am providing a link instead.)",
+   "id": 16355,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-10T10:34:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16355#p16355\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 10, 2025 10:34 am</span></cite>\nJust to evaluate TKinter, the Python library for user interfaces, I asked Le Chat of Mistral AI if he could create an XP-style calculator for me (basically a classic style with real buttons) because the examples I saw on the Internet were all ugly and uninspiring...<br>\nThe result inspired me to do the same thing with the Red language. The comparison is staggering.<br>\nHere is a PDF summary with the context of Red and its very ambitious full-stack approach, and how some of the obsessions of Red's creator (interview) are similar to ours... Let's hope they manage to move forward with their approach... <br>\n<a href=\"https://nextcloud.inrae.fr/s/iM7D8WaAGRjWgZP\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://nextcloud.inrae.fr/s/iM7D8WaAGRjWgZP</a><br>\n(I am unable to attach files, so I am providing a link instead.)\n</div></blockquote>\n\nI've looked at Rebol, but development on that language seems to have stalled since 2010.<br>\n<br>\nI've also played around with the idea of using Tk for GUI for the command-line xTalk OpenXION, but Tk version that once came included with macOS (one of the reasons I was interested in Tk), seems to be broken and/or outdated. On macOS it's easy enough to mix in some AppleScript with xTalk to get basic graphical dialogs. On Linux there's Zenity and/or KDialogs are likely pre-installed.  So there's no need to use Tk, and to me Tk's UI widgets looks rather dated anyway.",
+   "id": 16365,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-10T20:51:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "There was a promising RPi thread on 'the other forum' that unfortunately faded out, initiated by Richard (FourthWorld).<br>\n\"Call For Community RPi Build\" <a href=\"https://forums.livecode.com/viewtopic.php?f=76&amp;t=27912\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=76&amp;t=27912</a>",
+   "id": 16522,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-18T17:10:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Obviously time for some reachout:<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=76&amp;t=39920\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=76&amp;t=39920</a><br>\n<br>\nPreferably bidirectionally.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 16524,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-18T18:54:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "--From my read of the posts above and the other forum, making a RPi-Linux 9x compile would be very difficult. WebTalk (xTalk-in-a-browser) seems the more reasonable approach to promote for Raspberry Pi.<br>\n<br>\n--Tom's WebTalk project will be RPi-ready when he finishes a shell function used to run pre-written Python code. WebTalk is currently in alpha development by just one guy volunteering his time (with some testing and constructive encouragement from us). He's also preparing and testing a major recommended update of OpenXTalk Lite 1.14 for 64-bit ARM-Mac, Intel-Mac, Win, and Linux. <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/sites/webtalk/ ... live-demo/</a>",
+   "id": 16561,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-22T20:32:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16561#p16561\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Oct 22, 2025 8:32 pm</span></cite>\n--From my read of the posts above and the other forum, making a RPi-Linux 9x compile would be very difficult. WebTalk (xTalk-in-a-browser) seems the more reasonable approach to promote for Raspberry Pi.`\n</div></blockquote>\nAnother option ( that I keep cheerleading for ), for doing xTalk scripting on RPi would be to install a ARM build of a JavaVM like from OpenJDK and then install OpenXION. Maybe think of OpenXION as a sort of long lost cousin to AppleScript since, like AppleScript, openXion has no <em class=\"text-italics\">built-in</em> support for any GUI toolkit (it does have console/text based Answer/Ask dialogs). I think OpenXION could be more capable for productivity,  automation sort of use-cases than I think people realize. It includes an OOP model, it can run shell scripts and run alteranativeScripting language scripts (AppleScript, VBScript, Python, etc.) as well, it supports using arrays and other some other nice features (like a working 'playSentence' music parse play command).",
+   "id": 16694,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-29T02:34:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "When I've got v114 [mod x] of the 'classic' IDE done (which I'm working my way through), my plan is to go back to Webtalk and add better support for wrappers, shell commands, and making things so they have file-system access.<br>\n<br>\nThis includes wrappers for the Raspberry Pi (think I'll try dietPi as an OS on there and see if that makes the device at least useable). Then I'll revise wrappers for MacOS, Linux, and Windows as I think having alternatives in place to the 'inherited IDE' is a good situation to be in.",
+   "id": 16723,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-30T09:38:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16723#p16723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 30, 2025 9:38 am</span></cite>\nThis includes wrappers for the Raspberry Pi (think I'll try dietPi as an OS on there and see if that makes the device at least useable). Then I'll revise wrappers for MacOS, Linux, and Windows as I think having alternatives in place to the 'inherited IDE' is a good situation to be in.\n</div></blockquote>\n\nDietPi is a distribution that I have been wanting to try for a while, I just need to find the time to do so... <br>\nHowever, when I first started using Rasberry Pi, I began by using the dedicated version of Ubuntu because it offered better network management at the time.<br>\nHowever, I had to switch to the official distribution for reasons of standardisation and continuity. <br>\nIn any case, thank you very much for your remarkable efforts!",
+   "id": 16727,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-30T14:29:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "At the bottom of the page, there is a RaspiOS version (unfortunately still Debian Bullseye) for Windows or Mac (to run on older machines). With VirtualBox, this might make it easier for you to try things out, no? <br>\n<a href=\"https://www.raspberrypi.com/software/operating-systems/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.raspberrypi.com/software/operating-systems/</a>",
+   "id": 16729,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-30T15:18:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's a very good call. Running it in a VM would be easier - however, since the Raspberry Pi 4B uses an ARM processor, might have to do this via QEMU if I want processor accuracy.<br>\nThen I could move onto the real pi for final testing.<br>\n<br>\nOr I might just set up another monitor and keyboard and just put it next to my main dev machine.<br>\n<br>\nI've not asked you yet, so before I go jumping to conclusions - is there a specific pi/processor you'd like me to target? It'll need to be 64-bit since javascript support for 32-bit browsers is being reduced with every week that passes.<br>\n<br>\nHandily, there's a helpful chart on dietPi's website which lists all processor types (<a href=\"https://dietpi.com/#download\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>)<br>\n<br>\n(saved a copy of that and posted here)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7877\" class=\"postimage\" alt=\"pi-proc.gif\"></dt>\n\t\t\t\t\t\t<dd>pi-proc.gif (339.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've quickly set up a VirtualBox VM but of course this has a limitation of only being available for the same processor type as the host (intel x86-64), so will have to use the real PI4B for accurate testing.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7878\" class=\"postimage\" alt=\"VirtualBox_dietPi_30_10_2025_19_58_30.png\"></dt>\n\t\t\t\t\t\t<dd>VirtualBox_dietPi_30_10_2025_19_58_30.png (256.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16734,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-30T16:48:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16734#p16734\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 30, 2025 4:48 pm</span></cite>\nOr I might just set up another monitor and keyboard and just put it next to my main dev machine.\n</div></blockquote>\n\nI'm a fan of using KVM switch boxes for toggling a single keyboard &amp; mouse between multiple secondary machines like that, I have one in my basement 'office' (man cave) setup ready to switch to run some PowerPC software on my old MDD G4 rig  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_geek.gif\" width=\"17\" height=\"17\" alt=\":geek:\" title=\"Geek\"> ! Nothing fancy needed, cheap KVMs can be had online, something like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7881\" class=\"postimage\" alt=\"KVM.jpg\"></dt>\n\t\t\t\t\t\t<dd>KVM.jpg (42.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nAll connections tucked behind desk with a simple mechanical switch mounted to my desktop to toggle between computers.",
+   "id": 16742,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-10-31T00:26:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Quoting myself here, a little further up the page:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16723#p16723\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 30, 2025 9:38 am</span></cite>\nWhen I've got v114 [mod x] of the 'classic' IDE done (which I'm working my way through), my plan is to go back to Webtalk and add better support for wrappers, shell commands, and making things so they have file-system access.<br>\n<br>\nThis includes wrappers for the Raspberry Pi (think I'll try dietPi as an OS on there and see if that makes the device at least useable). Then I'll revise wrappers for MacOS, Linux, and Windows as I think having alternatives in place to the 'inherited IDE' is a good situation to be in.\n</div></blockquote>\n\n<strong class=\"text-strong\"><span style=\"color:#1AC300\">(created)</span></strong> I've now done this, see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17017#p17017\" class=\"postlink\" rel=\"nofollow ugc noopener\">this post</a>, or <a href=\"https://mega.nz/folder/FS0kTCaK#RLTwxOqIfKHIWUoDY4cE2A\" class=\"postlink\" rel=\"nofollow ugc noopener\">direct link to the wrappers</a>.<br>\n<br>\nHere you can see it running with shell access, running on a Raspberry Pi 4B with ARM processor:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=8027\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nGetting our 'classic' IDE to compile for Raspberry PI - Until I can emulate a Raspberry PI 4 ARM processor, a real pi4B is just too slow to attempt this realistically.",
+   "id": 17049,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-11-10T23:00:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17049#p17049\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Nov 10, 2025 11:00 pm</span></cite>\n<br>\n<strong class=\"text-strong\"><span style=\"color:#1AC300\">(created)</span></strong> I've now done this, see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17017#p17017\" class=\"postlink\" rel=\"nofollow ugc noopener\">this post</a>, or <a href=\"https://mega.nz/folder/FS0kTCaK#RLTwxOqIfKHIWUoDY4cE2A\" class=\"postlink\" rel=\"nofollow ugc noopener\">direct link to the wrappers</a>.<br>\n<br>\nHere you can see it running with shell access, running on a Raspberry Pi 4B with ARM processor:<br>\n&lt;SNIP&gt;<br>\n<br>\nGetting our 'classic' IDE to compile for Raspberry PI - Until I can emulate a Raspberry PI 4 ARM processor, a real pi4B is just too slow to attempt this realistically.\n</div></blockquote>\n\nAwesome THANKS! I don't have a RPi to test on anymore though,  but this makes the affordable RPi / SoC boards more appealing to me, may be a good use for my Apple/Siri class action payout money  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 17481,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-11-27T03:27:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I want to add that I do NOT think the RPi and similar SoC make for good general-purpose computers, but do I love them for enabling user created 'appliance computers', projects like this:<br>\n<a href=\"https://www.youtube.com/watch?v=H0lJY4uJ5W4\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=H0lJY4uJ5W4</a><br>\n<br>\nThere are custom firmware for these boards that can make them act something other than a computer, such as a USB device, which could be use it capture output from another USB device or to prototype a custom USB device you're designing.",
+   "id": 17538,
+   "notices": [],
+   "subject": "Re: Raspberry Pi & OpenXTalk",
+   "time": "2025-11-28T14:54:33+00:00"
+  }
+ ],
+ "title": "Raspberry Pi & OpenXTalk"
+}

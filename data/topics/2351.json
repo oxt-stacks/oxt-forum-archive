@@ -1,0 +1,207 @@
+{
+ "forum": 3,
+ "id": 2351,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This thread for now will be the main thread for discussing libreXTalk.<br>\n<br>\nIt's a continuation of the discussion thread that was the genesis of libreXTalk:  <a href=\"https://openxtalk.org/forum/viewtopic.php?t=2269&amp;start=60\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=2269&amp;start=60</a><br>\n<br>\nlibreXT (for short), will be a human-readable/user-first, xTalk engine and IDE.<br>\n<br>\nIt's being built in Rust for a number of reasons:<br>\n -- Personally, I think Rust is more human-readable friendly formatting than C/C++. <br>\n<br>\n -- Rust is not C/C++ or Java, so that helps for a 'clean-room' claim, there's very few xTalk projects that are written in Rust (or Java for that matter) and most of those are liberal MIT/BSD license so we can use those for 'code donors'.<br>\n<br>\n -- Rust gets much praise for it's memory safe qualities.<br>\n<br>\n -- Rust now has a mature ecosystem and tool-chains for compiling to all sorts of target platforms, like PowerPC. In fact, one of the unique things about it will be build targets is going to include libGX - GC / Wii / WiiU home-brew elf/dol.<br>\n<br>\nWebASM builds are now the priority build target for testing, as the minimal environment for the engine to be able to work with/within, but there's also builds for desktop platforms.<br>\n<br>\nThe WebASM tests are online (served by GitHub-Pages) already here:  <a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a> so you can already try the interpreter anywhere there's a web browser.<br>\n<br>\nThe xTalk interpreter is in its infancy and I'm going to be making a lot of changes quickly so I think maybe hold off on any bug reports for now. It would be better to present any ideas for it, or add xTalk-wish-list requests at this stage. <br>\n<br>\nSo, I'm open to your ideas... but I'm also going to try to move this along very fast, while I have the help of Claude Pro this week (and perhaps this coming month too, or on-going if I really like how it's going).",
+   "id": 27034,
+   "notices": [],
+   "subject": "libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-28T14:03:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What will the GUI look like?<br>\n<br>\nHave you got a mockup?",
+   "id": 27035,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-28T14:06:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27035#p27035\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 28, 2026 2:06 pm</span></cite>\nWhat will the GUI look like?<br>\n<br>\nHave you got a mockup?\n</div></blockquote>\n\nI think the IDE (once it gets to that stage) will probably wind up looking much like OpenXTalk Beyond IDE, which like a lot of Hyper-Clones, is itself loosely based on HyperCard's UI (which I sometimes refer to as an 'xCard').<br>\n<br>\nBut the actual appearance of objects will depend on which 'back-end' that realizes the xt objects and renders them on screen. Separating the xTalk (script) from the xCard (UI) is a primary design goal. The xTalk script is the language, the xCard is the UI (on its own thread much like it is in the 'legacy' engine and as it is required by Apple the UI is on the main thread). So for example with the webASM build the Xtalk interpreter engine is compiled from the same xt-core, but the objects/UI is realized by Web DOM objects and HTML5 Canvas drawing (for objects where there's no matching Web DOM equivalent that can be used, such as the case with the legacy 'tab-button control').<br>\nThere's an (early) test page online already, that I already mentioned: <a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a> so it can be tested online (for people who don't trust my non-Apple-signed desktop binaries).",
+   "id": 27038,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-28T14:27:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I like how Claude reports it's current status like \"Lollygagging...\" and \"Pontificating...\"",
+   "id": 27043,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-28T16:27:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've hammered on Claude most of the day, I've just maxed out this pro account until 9 pm est ...so 1:15 break for pumpkin pie and coffee  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> and suffering through a rewatch of some episode of Downtown Abbie's ( I know that ain't right, lol ).",
+   "id": 27071,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T00:46:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The libreXTalk Syntax Dictionary now exists, and is still being added to, online here:<br>\n<a href=\"https://openxtalk-org.github.io/LibreXTalk/dictionary\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/dictionary</a><br>\n<br>\nThese are coming directly from its source, not a conversion of any existing documentation. It lists 'also in:' with LiveCode and/or HyperCard, but really many of these are common to most xTalk implementations, like SuperCard. MetaCard specifically based some of its xTalk syntax additions for compatibility with SuperCard ( SC was <em class=\"text-italics\">THE</em> first alternative xTalk/HyperCard clone to be released -- in 1989, MetaCard didn't come out until a few years later, and it was originally a HyperClone for Unix OSes only.",
+   "id": 27074,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T04:15:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Woke up in the middle of the night and kept hammering on, used up tokens just in time for 7am reset, now I'm out again until noon  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nA little sleep depravation totally worth it, with my Plastic Pal virtual Engineering Team, and me as CTO, this engine already has a high degree of compatibility with the legacy engine, but with some differences, we should discuss, while I wait...<br>\n<br>\nStrict Mode or No strict Mode?<br>\nI was a big fan of HyperTalk's 'always try to execute whatever slightly wrong syntax you threw at it' approach, it was the total opposite of 'strict'.<br>\nHere's the design draft for that: <a href=\"https://github.com/OpenXTalk-org/LibreXTalk/compare/main...strict-lenient-design\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/LibreX ... ent-design</a><br>\n<br>\nUser-Levels, I've got 6! Don't worry the default User-Level is 'total mayhem' privileges! But the idea here is you could set it to '5' or lower (matching HyperCard's userLevel as much as possible) for the 'small blob' children and the technophobic elderly, so they can't delete your hard-drive (or a schools) and can't pull in content from seedy parts of the internet while it runs in these reduced capabilities modes. Set-able from the command-line launch-script, that the teacher or a school tech admin could set. These modes should also line up nicely with 'sandbox' mode for running in web browsers or mobile devices.",
+   "id": 27083,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T16:12:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm taking input on user level and strict / non strict interpreter modes... at least for the next 19 minutes  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 27087,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T16:41:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also its Browser-Part (control/widget in LXT are synonyms for HC's 'Part' keyword) is built from the start to use the OS' web view on Mac,iOSes, Win (10/11), most Linux distros today, and Android, although a modular design should also allow for <em class=\"text-italics\">optionally</em> including CEF, or some other Web Framework to use if that's desirable. <br>\nIs that desireable? Maybe as some sort of packaged add-on that the user could download into the IDE to add in an option like a CEF-Browser-part as a drop in replacement part.",
+   "id": 27088,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T16:54:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "uh oh, after a couple of days hammering the thing virtually non-stop, I'm currently at 82% of the 1-week trial limit, lol!<br>\nBut I got a chain-breaker engine already, just no IDE to go with it yet.",
+   "id": 27092,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T18:00:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It can now make standalone .xtstack.html that should run offline in any modern web browser, they contain a copy of the lxt wasm engine within them so self-contained more than 'standalone', native 'fused' stand-alone apps  are coming soon...",
+   "id": 27097,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-29T21:22:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "For now, it will make 'Native' apps on macOS, Linux, Windows, but they're only thin wrappers around the WebAssembly version of LXT engine running in the OS's Web View (so mostly WebKit based browser engines).<br>\nThis current 'native' standalone version will be temporary though, it pinched from the Web View stuff from the Tauri project and this forced me to allow exceptions to MIT/BSD license for a couple of dependencies for those bits that were MPL2.0 a file-copy-left license. Not a big deal, it's a limited exception only for these web-app-wrapper versions. The Tauri bits can be replaced by using platform specific native code more directly, but that would cost a <em class=\"text-italics\">bunch</em> more COMPUTE!<br>\n<br>\nStill no IDE, but it's a pretty functional engine, the IDE will have to wait, I'm just about maxed out for 1-week trial and I've only used it for 3 days!<br>\n<br>\nThere's a test page of LXT Web engine online, LXT Dictionary is online and up-to-date with latest changes.<br>\n<br>\nThere's some features to this engine that are significantly unique from the Legacy Community Engine. <br>\n<br>\nThere's a lot! <br>\n<br>\nAnybody trying this stuff?",
+   "id": 27100,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-30T01:47:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12369\" class=\"postimage\" alt=\"Screenshot 2026-11-29 at 9.33.26 PM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-11-29 at 9.33.26 PM.jpg (113.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSee these Incrementing 'Widgets', they're a custom part/'widget' but created with new syntax  'part/end part' control structure, that defines a new 'Counter' part kind, and can then be used to produce instances of that kind on your cards.",
+   "id": 27107,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-30T02:37:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Well I used up 1-week trial worth of Claude Pro last night (took me 3 days), so further development will be pause until Dec.1st when it starts costing me money. I figure I'll go another month. It's well worth $20usd for another 4 weeks worth of 'Pro', I'm convinced.<br>\n<br>\nSo I tested some of these 'standalone' .xtstack.html which have the .wasm engine embedded into them... They render correctly with the engine included (they're custom HTML elements that need it), but they're hardly functional at all, 'go next/prev/last'  works, the browser-part (widget) works, but that's about it. But I know why! The 'standalone' it's using is the minimal-engine xt-core, and that is ridiculously minimal. <br>\n<br>\nThat ridiculously minimal is by design. Perhaps a little too minimal at the moment. This may be THE most <em class=\"text-italics\">NOT-Heavy</em> xCard 'engine', leaner than HyperPAD for DOS  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  At this stage it's kind of similar to OpenXION but with basic 'control'/parts.<br>\n<br>\nThe 'Standalone' engine needs a design decision, either the basic standalone 'engine' needs to include ALL of the xt-std lib, OR some of it needs to be moved into xt-core...<br>\n<br>\nThe xt-std lib is the next layer up from xt-core. It's where a lot of non-core xTalk-language, but still commonly used syntax exists, such as 'systemAppearance', and it's currently in the same layer of the message path where community-included externals like 'revXML' stand-ins will go. Unlike xt-core, some of xt-std lib and libraries on the same level as it <em class=\"text-italics\">may</em> allow specific handlers to be user-override-able, like 'Play &lt;sound&gt;'' could be overridden with a stack handler of the same name, and optionally allow for the stacks handler to 'pass' the message on to also be handled by the Engine-included 'Play' command.<br>\n<br>\nThere's still some other core decisions to be made about lenient/strict xt interpreter-modes and userLevel ( with new level max value as 6) as I've mentioned in earlier posts in this thread.",
+   "id": 27116,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-11-30T13:02:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<span>Here's what a scripted 'Part' (as HyperCard called them, 'widget' and 'control' are synonyms):</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>part incrementer extends group\n  property count default 0 type number\n  property minValue default -100 type number\n  property maxValue default 100 type number\n  property stepping default 0.5 type number\n  contains\n    button \"minus\" at 0,0 size 32,28 with label \"-\"\n    field \"display\" at 36,0 size 56,28 with lockText true, textAlign \"center\", text 0\n    button \"plus\" at 96,0 size 32,28 with label \"+\"\n  end contains\n  on mouseUp\n    if the short name of the target is \"plus\" then \n         set the count of me to the count of me + the stepping of me\n         if the count of me &gt; the maxValue of me then set the count of me to the maxValue of me\n    end if\n    if the short name of the target is \"minus\" then \n         set the count of me to the count of me - the stepping of me\n         if the count of me &lt; the minValue of me then set the count of me to the maxValue of me\n    end if\n    -- if the short name of the target is \"\" and the count of me &gt; 0 then set the count of me to the count of me - 1\n    put the count of me into field \"display\" of me\n  end mouseUp\nend part\n\n-- demo of the scripted part instances works on Web \ncreate card \"Parts\"\ncreate incrementer \"Apples\"\nset the rect of incrementer \"Apples\" to \"16,84,144,112\"\ncreate incrementer \"Oranges\"\nset the rect of incrementer \"Oranges\" to \"16,124,600,152\"\n</code></pre></div>\n\nIf you paste that in the script feild here <a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a><br>\nand press the run button, you will see it in action and you can play around with the concept and try to make your own Part 'kinds' with it. <br>\n<br>\nYou can get/set the properties defined by the part block:<br>\nset the stepping of incrementer 1 to 10<br>\n<br>\nI don't know how they worked 'scriptWidgets' or whatever 'over there' (beyond using the metadata stuff from LCB). This is loosely based on OpenXION's Object Oriented syntax (but using 'Community' xTalk keywords), and it makes a lot of sense to me, I think it's fairly xTalk-like and human friendly as far as a 'Class Constructor' can be.",
+   "id": 27157,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-01T03:27:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The CLI REPL run mode had no way to load a script file into the running instance of xt to load new scripts for use/testing at the command prompt. I'm still waiting for another week of Claude Pro to kick in (later tonight), but Github CoPilot was able to handle this change (although slowly compared to Claude Pro model). It just now released new test builds of the REPL cli version 'engine'.",
+   "id": 27165,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-01T13:47:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "libreXT is already fairly compatible with .xn scripts I wrote to run with OpenXION Xtalk dialect<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12383\" class=\"postimage\" alt=\"Screenshot 2026-12-01 at 10.36.36 AM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-01 at 10.36.36 AM.jpg (258.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe exception is that XT interpreter is being strict by default about chunk expressions that are out of range and throwing an error on some handlers as a result, so that should be reverted (I changed it) to match existing xTalk dialects that just return empty for a non-existent chunk range. <br>\n<br>\nIn existing interpreters (afaik), there's not even a 'chunk out of range' warning that goes into 'the result', which <em class=\"text-italics\">I think we could add</em> without effecting compatibility in any way and then there would be no need for 'strict/lenient' behavioral split. That way if you want your script to check if a chunk expression went beyond the end of content, there's an easy way to do that: 'it' would be empty still, and 'the result' would contain something like \"warning: chunk expression out of range\". <br>\n<br>\n...Opinions? NOW is the time for input them!",
+   "id": 27170,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-01T15:58:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There seems to be some gaps in xt case-insensitivity, for user created handlers it seems to still be case sensitive, I'll fix that in next build.",
+   "id": 27202,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T00:42:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Back to chipping away at this thing.<br>\nGitHub CI \"no macOS runner free\" is becoming a real pain, delaying pushes making things take longer because they don't have enough cloud-Macs to handle the demand (they are after all a MicroSoft owned company since a few years). I see what Seth was talking about with that now.",
+   "id": 27230,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T13:50:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27230#p27230\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 1:50 pm</span></cite>\nBack to chipping away at this thing.<br>\nGitHub CI \"no macOS runner free\" is becoming a real pain, delaying pushes making things take longer because they don't have enough cloud-Macs to handle the demand (they are after all a MicroSoft owned company since a few years). I see what Seth was talking about with that now.\n</div></blockquote>\n\nYou can set up your own Mac locally to use as a self-hosted actions runner. I do this to speed things up on the Linux and windows side, but with no Mac, I am stuck waiting for Mac runners constantly.",
+   "id": 27235,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T15:37:49+00:00"
+  }
+ ],
+ "title": "libreXTalk user-first xTalk engine and IDE building in Rust"
+}

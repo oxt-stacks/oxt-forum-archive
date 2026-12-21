@@ -1,0 +1,67 @@
+{
+ "forum": 36,
+ "id": 2285,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<strong class=\"text-strong\">Coming Friday: what's in OXT-Beyond 0.2.8-dp.2</strong><br>\n<br>\ndp.2 is nearly done, so here's a look at what's in it. <br>\n<br>\n<strong class=\"text-strong\">Phones and Android</strong>\n<ul>\n<li><strong class=\"text-strong\">The xTalk Suite on Android:</strong> SodiumXT, TorrentXT, enetxt, dataChannelXT, Box2Dxt, CoinXT and curlxt now come with Android libraries, so a stack that uses them can be built for Android</li>\n<li><strong class=\"text-strong\">Pick your Android API level</strong> in Standalone Settings, with the new Target menu</li>\n<li><strong class=\"text-strong\">Android libraries (.aar)</strong> get their own resources right, and the dnsServers and peerAddress behave on Android</li>\n</ul>\n\n<strong class=\"text-strong\">New on the desktop</strong>\n<ul>\n<li><strong class=\"text-strong\">A modern browser:</strong> Chromium 156 on Windows and Linux, up from Chromium 74 from 2019. Your scripts see the same htmlText and url as before</li>\n<li><strong class=\"text-strong\">Networking built in:</strong> the new curl library does HTTP(S), FTP(S), SFTP, SCP and SMTP, and stacks written for tsNet find what they call</li>\n<li><strong class=\"text-strong\">MP4 plays on Windows</strong> with no codecs to install</li>\n<li><strong class=\"text-strong\">Animated GIFs</strong> play the way browsers show them, and you can set their speed</li>\n<li><strong class=\"text-strong\">The community gallery in the IDE:</strong> File &gt; Community Stacks lets you browse, play and grab shared stacks, and File &gt; Share Stack packs yours up for it</li>\n<li><strong class=\"text-strong\">Script libraries from the gallery:</strong> the same window now has a Libraries side, where you can read a library's script, try its demo and install it</li>\n<li><strong class=\"text-strong\">JSON lists and objects that round-trip:</strong> a new opt-in library that keeps a list a list and an object an object when you read JSON and write it back. Your existing JSON code works as before. It's still being finished, and it goes in if it's ready in time</li>\n<li><strong class=\"text-strong\">HyperCard import:</strong> dozens more of the externals old stacks call now really work: text windows, files and folders, lists, pictures, alerts, sounds, and the MacTCP externals</li>\n<li><strong class=\"text-strong\">xTalk MCP Bridge:</strong> four new tools for Claude, and it no longer gets stuck after a call that ends with exit to top</li>\n<li><strong class=\"text-strong\">Fresher libraries inside:</strong> SQLite, expat and FreeType, for their security fixes</li>\n</ul>\n\n<strong class=\"text-strong\">New on the web</strong>\n<ul>\n<li>Ember Bricks and the Box2Dxt platformer are in the Stack Player</li>\n<li><em class=\"text-italics\">go stack URL</em> works in an HTML5 standalone</li>\n<li>A fullscreen stack follows the page when it shrinks, not only when it grows</li>\n</ul>\n\n<strong class=\"text-strong\">Fixed since dp.1</strong>\n<ul>\n<li>Four engine crashes, including <em class=\"text-italics\">the properties</em> of an EPS, a palette or a video clip (thanks bwmilby)</li>\n<li>A standalone build that stopped on an error no longer leaves junk in your stack (thanks tperry2x), and stack files named .mc, .lc, .stk or .oxtscript build again</li>\n<li>The Quick Start Guide's lessons read right, and follow dark mode (thanks xapwing and bwmilby)</li>\n<li>Navigation bar icons show in a dark Inspector (thanks bwmilby)</li>\n<li>No more laggy clicks on Windows after naming lots of controls</li>\n<li>No more \"a stack with the same name is already open\" after Save As</li>\n<li>On Linux, closing a palette no longer leaves your keys going nowhere (thanks bwmilby)</li>\n<li>Breakpoints and watches keep their own conditions</li>\n<li>The Extension Manager no longer loses Box2D</li>\n<li>Internet dates keep their time zone in <em class=\"text-italics\">convert</em></li>\n<li>Full screen sticks on an iPad (thanks CamelCaps)</li>\n<li>Plus a pile of dark mode and Linux layout fixes in the examples, and the arrow keys no longer turn the page in Home and the lessons</li>\n</ul>\n\nThat's the plan for Friday.",
+   "id": 26523,
+   "notices": [],
+   "subject": "Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T03:44:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Regarding JSON, in the latest LC engine they did add something where the engine can know if a LC array should be treated as a dictionary or list.  Would it be possible to use the release notes that describe the syntax and effect and build that into Beyond?  That would remove the need to carry the type info separately.  (They also build JSON encode/decode into the engine, but that would be secondary.)  There is one issue with their implementation though... the type doesn't seem to bridge into LCB.  There is a bug addressed over at HXT where a widget expected a list and even the latest version didn't read a list as a list (there we just converted the array to a list).",
+   "id": 26527,
+   "notices": [],
+   "subject": "Re: Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T13:02:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Beyond already has the <strong class=\"text-strong\">[1, 2, 3]</strong> and <strong class=\"text-strong\">{\"a\": 1}</strong> literals since dp.1. What's missing is the engine remembering which kind an array is. That's doable without breaking anything: the literals would carry a list/dictionary mark, plain arrays wouldn't and would behave exactly as now, and you'd check the mark with something like <strong class=\"text-strong\">if x is a list</strong>.<br>\n<br>\nOn LCB: Beyond already hands a handler or widget property typed <strong class=\"text-strong\">List</strong> a List when the array is keyed 1..N, but only at the top level, so nested lists still arrive as Arrays. The plan is to let a widget opt in to getting Lists all the way down. Doing that for every widget would change what existing ones see.<br>\n<br>\nJSON stays in the script library coming in dp.2, because built-in jsonEncode/jsonDecode would hide any script handlers with those names. The library would use the mark when asked.<br>\n<br>\nTwo questions: do you know what word LC 10 uses for the check, so we can match it? And would your HXT widget make a good test case?",
+   "id": 26528,
+   "notices": [],
+   "subject": "Re: Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T13:20:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Here is what has been added (comparisons)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>is a sequence /* array, keys start at 1 with no gaps */\nis a dictionary /* array (can't test, causes crash) */\nis strictly a sequence /* array, is a sequence, not marked dictionary */\nis strictly a dictionary /* array, not a sequence or marked as dictionary */\nis a numeric sequence /* array, integer keys with no gaps, start with any number */\n</code></pre></div>\nAlso added type conversion.  When successful, new variable will have a matching strict type.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>as an array /* removes sequence/dictionary mark */\nas a sequence /* adds sequence mark or throws error */\nas a dictionary /* adds dictionary mark or throws error */\nas a name\nas a string\nas a binary string\nas a number\nas an integer\nas a boolean\n</code></pre></div>\nThese changes came in LC11\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1 into tV; put tV is strictly an integer -- false\nput 1 as an integer into tV; put tV is strictly an integer -- true</code></pre></div>\nI'll check on the widget and post separately.",
+   "id": 26529,
+   "notices": [],
+   "subject": "Re: Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T13:58:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "See:  <a href=\"https://github.com/emily-elizabeth/HyperXTalk/issues/447\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/emily-elizabeth/Hype ... issues/447</a><br>\nThis will only be a good test once multiple levels of the array are bridged as lists.  The onLoad handler takes an array where several of the keys have list values.  It works fine when saving/loading the stack.  If you try to clone properties via xTalk code, it doesn't work.",
+   "id": 26530,
+   "notices": [],
+   "subject": "Re: Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T15:01:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26530#p26530\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 19, 2026 3:01 pm</span></cite>\nSee:  <a href=\"https://github.com/emily-elizabeth/HyperXTalk/issues/447\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/emily-elizabeth/Hype ... issues/447</a><br>\nThis will only be a good test once multiple levels of the array are bridged as lists.  The onLoad handler takes an array where several of the keys have list values.  It works fine when saving/loading the stack.  If you try to clone properties via xTalk code, it doesn't work.\n</div></blockquote>\n\nThanks Brian, that list was exactly what I needed. It's built: <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/578\" class=\"postlink\" rel=\"nofollow ugc noopener\">PR #578</a>, landing in dp.3 (too late for Friday's dp.2).<br>\n<br>\nWhat's in:\n<ul>\n<li><strong class=\"text-strong\">is a sequence</strong>, <strong class=\"text-strong\">is a dictionary</strong>, <strong class=\"text-strong\">is a numeric sequence</strong>, <strong class=\"text-strong\">is strictly a sequence</strong>, <strong class=\"text-strong\">is strictly a dictionary</strong>, plus the <strong class=\"text-strong\">is not</strong> forms. <strong class=\"text-strong\">is a dictionary</strong> doesn't crash here.</li>\n<li>All the <strong class=\"text-strong\">as</strong> conversions from your list. Your example gives the same answers:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1 as an integer into tV\nput tV is strictly an integer -- true</code></pre></div></li>\n<li><strong class=\"text-strong\">[1, 2]</strong> is marked a sequence, <strong class=\"text-strong\">{...}</strong> a dictionary, and a List coming back from LCB is a sequence at every depth.</li>\n</ul>\n\nFor 447: set <strong class=\"text-strong\">the sequencesAsLists</strong> to true in the handler that does the import, and <strong class=\"text-strong\">import widget from array</strong> hands OnLoad real Lists at every level. I tested it with a widget whose state keeps Lists inside an array, and the copy loads. Widget properties and LCB handler parameters work the same way. It's our own opt-in, local to the handler, so existing widgets see exactly what they did before.<br>\n<br>\nThe marks aren't saved with the stack or kept by arrayEncode, and the JSON library only reads them when you pass \"marks\" to jsonEncode.<br>\n<br>\nOnce it's fully tested on my end, I can send you a test build  for each platform. Thank for your continued testing, it is really helpful!",
+   "id": 26541,
+   "notices": [],
+   "subject": "Re: Coming Friday: what's in OXT-Beyond 0.2.8-dp.2",
+   "time": "2026-11-19T17:15:34+00:00"
+  }
+ ],
+ "title": "Coming Friday: what's in OXT-Beyond 0.2.8-dp.2"
+}

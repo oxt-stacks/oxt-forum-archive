@@ -1,0 +1,209 @@
+{
+ "forum": 8,
+ "id": 1322,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "At the moment, when you open a stack, you have to trust that the stack does not do anything nefarious. <br>\nFor example, there's no protection in place to stop someone doing:<br>\n<br>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">---- DISCLAIMER: WARNING, DO NOT RUN THIS COMMAND!!! ----</span></strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openstack\n   get shell(\"rm -R ~/*\")\n   answer \"haha! You've been pwned\"\nend openstack\n</code></pre></div>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">----- END OF DISCLAIMER: CONSIDER YOURSELF WARNED!!! -----</span></strong><br>\n<br>\nSo what I propose is an option in the file menu \"Open unverified stack...\"<br>\nThis will run through all the objects of each card, of each substack &amp; the main stack script, showing the user a \"Script Overview\" first - before allowing any of it to run.<br>\n<br>\nMockup:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6044\" class=\"postimage\" alt=\"safety-net.png\"></dt>\n\t\t\t\t\t\t<dd>safety-net.png (78.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis way, a user doesn't have to open a stack and cross their fingers as to what it'll do. Does this sound like a good idea?",
+   "id": 13191,
+   "notices": [],
+   "subject": "A safety net",
+   "time": "2025-01-14T10:56:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is a very good idea indeed.",
+   "id": 13193,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-14T11:09:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Could it do an automatic search for shell commands?<br>\n<br>\nMic",
+   "id": 13199,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-14T20:09:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13199#p13199\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 14, 2025 8:09 pm</span></cite>\nCould it do an automatic search for shell commands?\n</div></blockquote>\nIt could, but shell commands aren't the only way to be an absolutely malicious scripter:<br>\n<br>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">---- DISCLAIMER: WARNING, DO NOT RUN THIS COMMAND!!! ----</span></strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openstack\n   set the script of stack \"home\" to \"\"\n   save stack \"home\"\nend openstack</code></pre></div>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">----- END OF DISCLAIMER: CONSIDER YOURSELF WARNED!!! -----</span></strong><br>\n<br>\nAlthough this might not do much in Linux or Windows (because as default, the IDE stacks are in a non-user writable location), on MacOS it would render the IDE useless instantly. You can't even quit anymore, and you'd have to restore the \"home.livecodescript\" with a known good backup. No shell script required, so I think it's perhaps better if a user has the opportunity to manually look through individual scripts.",
+   "id": 13201,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-14T21:08:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "The securityPermissions global property offers some good options for protecting your system from nefarious scripts.  But it's quite thorough, so if you use it warn that it can only be undone by quitting the app and then starting a new session.",
+   "id": 13203,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-15T00:02:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13203#p13203\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jan 15, 2025 12:02 am</span></cite>\nThe securityPermissions global property...if you use it warn that it can only be undone by quitting.\n</div></blockquote>\n\nHmmm, just tried it and that kind of rules it out. As good as it is, I need the IDE to be useable after the user has reviewed the scripts. Quitting the IDE (or even needing to quit the IDE to carry on) - what if the user also has a stack they are working on when they \"open unverified stack\" - they won't be able to save the stack they were working on earlier.",
+   "id": 13252,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-16T17:06:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13252#p13252\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 16, 2025 5:06 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13203#p13203\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jan 15, 2025 12:02 am</span></cite>\nThe securityPermissions global property...if you use it warn that it can only be undone by quitting.\n</div></blockquote>\n\nHmmm, just tried it and that kind of rules it out. As good as it is, I need the IDE to be useable after the user has reviewed the scripts. Quitting the IDE (or even needing to quit the IDE to carry on) - what if the user also has a stack they are working on when they \"open unverified stack\" - they won't be able to save the stack they were working on earlier.\n</div></blockquote>\nI like it for the same reason. It invites handling unknown/potentially hazardous materials in quarantine. <br>\n<br>\nIt's simpler than checking downloaded files in a VM or other isolating container, but it would require that any tool provided for such things make the implications clear that the IDE is about to go into quarantine mode. <br>\n<br>\nOr maybe even simpler it could launch a second instance of the IDE in quarantine mode.",
+   "id": 13259,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-16T20:37:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, it's a better bet than having to sandbox everything in a VM and such, but still not ideal.<br>\nSeems like there really needed to be a \"pause all scripts for stack\" feature, and then when the user decided to \"resume all scripts for stack\", then things could carry on without a relaunch. Multiple instances would be an option if not for the fact that that's not an option on MacOS, and on Linux - running multiple instances works until you switch workspaces, which can kill one of those instances at random. (only if two or more copies are open).<br>\n<br>\nI might work on something that completely pauses script execution for a given stack, assuming something like that doesn't already exist. (without requiring a restart of the IDE I mean).<br>\n<br>\nedit: (a bit later on...)<br>\nhere's a simplified version of what I had in mind. Needs some tidy up, but it gives you the general idea. This way the rest of the IDE and whatever other stacks can continue to run.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6076\" class=\"postimage\" alt=\"simplistic.png\"></dt>\n\t\t\t\t\t\t<dd>simplistic.png (24.99 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6077\" rel=\"nofollow ugc noopener\">simplistic-approach.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.66 KiB) Downloaded 383 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 13260,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-16T21:12:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Mac executables can be launched in multiple instances using a command line option. It's been so long since I've needed it I can't recall what the option is, but it was easy enough to find when I did. <br>\n<br>\nWhich Linux distro(s) did you see the issue with? I've run multiple instances many times, but time it's for a specific purpose so I haven't been in a position to see the anomaly you describe.",
+   "id": 13261,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-16T22:31:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13191#p13191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 14, 2025 10:56 am</span></cite>\nAt the moment, when you open a stack, you have to trust that the stack does not do anything nefarious. <br>\nFor example, there's no protection in place to stop someone doing:<br>\n<br>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">---- DISCLAIMER: WARNING, DO NOT RUN THIS COMMAND!!! ----</span></strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openstack\n   get shell(\"rm -R ~/*\")\n   answer \"haha! You've been pwned\"\nend openstack\n</code></pre></div>\n<strong class=\"text-strong\"><span style=\"color:#ff0000\">----- END OF DISCLAIMER: CONSIDER YOURSELF WARNED!!! -----</span></strong><br>\n<br>\nSo what I propose is an option in the file menu \"Open unverified stack...\"<br>\nThis will run through all the objects of each card, of each substack &amp; the main stack script, showing the user a \"Script Overview\" first - before allowing any of it to run.<br>\n<br>\nMockup:<br>\n<br>\nsafety-net.png<br>\n<br>\nThis way, a user doesn't have to open a stack and cross their fingers as to what it'll do. Does this sound like a good idea?\n</div></blockquote>\nYes I've thought about this (like after I ran one of Richmond's scripts without reading it first  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\nI will usually open a stack of unknown origin in a Coding text editor, even if it's a binary stack if it's open source it won't be encrypted and then I can at least check out the code before opening it in the IDE.<br>\n<br>\nBut normally you would need to be elevated privileges / Root user to run a shell script like the one you've go there, on newer macOS you need to do even more, reboot with disable SIP and re-mount system volumes as read-write to be able to run that.",
+   "id": 13276,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T02:21:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13276#p13276\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 2:21 am</span></cite>\nBut normally you would need to be elevated privileges / Root user to run a shell script like the one you've go there, on newer macOS you need to do even more, reboot with disable SIP and re-mount system volumes as read-write to be able to run that.\n</div></blockquote>\nYou wouldn't need to have root permissions on linux, and at least MacOS - as this is only deleting each file recursively from your home directory - where you already have user permissions for those files, as you are the owner of the files in your home directory (broadly speaking).<br>\n<br>\nIt's running as a loop, so anything that it encounters that it can't delete - it moves onto the next one it can. It's very destructive, and I certainly wouldn't want to run that - but I can run this destructively on a sacrificial user account on Linux - and Also on MacOS 14 at least - where it actually freaks out and prevents that user account from being logged into anymore(!)<br>\n<br>\nThe point though was (for purposes of my justification for the idea), that there needs to be a safety net in place.<br>\nOne that doesn't require a restart or separate instance of the IDE to be launched. It seems a bit half-baked that you can't come back <strong class=\"text-strong\"><em class=\"text-italics\">out</em></strong> of secure mode in the IDE once you'd set it to true. At the very least, you'd think it would store a reference of the container object that set the securemode to true, and only the same container script of the same stack, could take it back out of securemode. That seems like it'd be a logical approach to me, but what do I know  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 13279,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T07:25:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here's something that is built-in:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6085\" class=\"postimage\" alt=\"Screenshot 2025-01-18 at 10.03.13.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-01-18 at 10.03.13.jpg (141.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<br>\n1. It would be useful if this could be toggled with a key command.<br>\n<br>\n2. Maybe, whenever a stack is opened that should be ON by default.<br>\n<br>\nI seem to use this a lot.",
+   "id": 13280,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T08:06:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13280#p13280\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 8:06 am</span></cite>\n1. It would be useful if this could be toggled with a key command.\n</div></blockquote>\nCertainly, that's something I can add. What should the shortcut be?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13280#p13280\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 8:06 am</span></cite>\n2. Maybe, whenever a stack is opened that should be ON by default.\n</div></blockquote>\nI don't think I'd want that on as default, as user stacks, IDE stacks, (and a lot of mine that I create) use the messages function. However, you could have a button on your card that does:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   revIDEToggle \"Suppress Messages\"\nend mouseup</code></pre></div>\n\nTurning ON \"Suppress Messages\", so messages are suppressed, does not suppress the preOpenControl and openControl messages being sent - so unfortunately, that leaves two gaping places where commands could be run.<br>\nSo far, I prefer my method of simply reading the binary data of the stack and allowing the user to check things.",
+   "id": 13282,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T12:11:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Perhaps just an icon on the menuBar?",
+   "id": 13283,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T12:28:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13283#p13283\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 12:28 pm</span></cite>\nPerhaps just an icon on the menuBar?\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6089\" class=\"postimage\" alt=\"msg.png\"></dt>\n\t\t\t\t\t\t<dd>msg.png (7.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nUm, that is already there.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 13284,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T12:31:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ah: funny, never noticed it.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <br>\n<br>\nA key command would be good, as would a more universal thing to block all scripts.",
+   "id": 13285,
+   "notices": [
+    "Last edited by richmond62 on Sat Jan 18, 2025 3:05 pm, edited 1 time in total."
+   ],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T13:33:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "On further reflection, I realised I have NEVER used any of the icons in the menuBar stack except for the Dictionary one.",
+   "id": 13286,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T15:04:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13286#p13286\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 3:04 pm</span></cite>\n...I have NEVER used any of the icons in the menuBar stack except for the Dictionary one.\n</div></blockquote>\nEach to their own, I suppose. I find I'm always using them, but then we all have our preferred ways of getting around in the IDE. The same as some people like to have a huge horizontal tools palette (perhaps they have multiple screens) - but it's all down to personal preference. As mentioned though, the suppress messages doesn't block all, so coming back to the title of this topic - I still prefer my option of manual script review before a \"stack from an unknown source\" is opened.",
+   "id": 13287,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T16:57:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder IF there is a command that will suppress ALL messages?",
+   "id": 13288,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T17:15:29+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6091\" rel=\"nofollow ugc noopener\">Quitter.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(64.85 KiB) Downloaded 341 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here is an extremely goofy stack:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6090\" class=\"postimage\" alt=\"Screenshot 2025-01-18 at 19.30.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-01-18 at 19.30.40.png (99.34 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWith messages SUPPRESSED it does NOT Quit.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6092\" class=\"postimage\" alt=\"Screenshot 2025-01-18 at 19.34.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-01-18 at 19.34.40.png (265.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<blockquote class=\"uncited\"><div>Turning ON \"Suppress Messages\", so messages are suppressed, does not suppress the preOpenControl and openControl messages being sent</div></blockquote>\n\nNot entirely convinced.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\n<a href=\"https://lessons.livecode.com/m/4071/l/1692950-how-to-turn-on-suppress-messages-if-you-can-t-open-a-stack\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/4071/l/1 ... en-a-stack</a>",
+   "id": 13289,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T17:32:56+00:00"
+  }
+ ],
+ "title": "A safety net"
+}

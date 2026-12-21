@@ -1,0 +1,37 @@
+{
+ "forum": 25,
+ "id": 1690,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm updating various OXT related repos on GitHub and have just now updated OXT Font Tools (mac version) to the latest progress, xBuilder source here:<br>\n<a href=\"https://github.com/PaulMcClernan/OpenXTalk-Mac-Font-Tools\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/OpenXT ... Font-Tools</a><br>\n<br>\nI probably haven't mentioned this library all that much. It was orignally created for the very specific purpose of extracting some fonts from a font cache folder (the fonts were hidden and files renamed to numbers by a certain graphics software vendor we all know). Basically had one function to get all Font URIs (not URLs) from macOS using CoreText API.<br>\n<br>\nRecent research into Engine font problems has had me adding handlers to this library lately.<br>\n<br>\nYesterday I added a function to get a list of UI Fonts used by the OS for it's controls, buttons, menus, etc.<br>\nThe actual system font <em class=\"text-italics\">file names</em> are different then the names NSFont API uses (the files are in the System folder, often hidden and named something like \".SF NS Round\" or similar) this way Apple can change them to different fonts in new macOS versions, as they tend to do, without breaking existing software that uses them (ie. any app that created the UI using XCode Interface Builder). Here's the output from that function, ran on macOS 11 (BigSur) in case anyone is curious what the System API calls these fonts along with the macOS default point size that Apples HIG wants used:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>SYSTEM FONT (Regular):\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nSYSTEM FONT (Bold):\nFont Name:.AppleSystemUIFontBold\nDisplay Name:System Font Bold\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nLABEL FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:10\nGlyph Count:2860\n\nMESSAGE FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nMENUBAR FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nMENU FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nCONTROL CONTENT FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:12\nGlyph Count:2860\n\nTITLE BAR FONT:\nFont Name:.AppleSystemUIFaceHeadline\nDisplay Name:System Font Bold\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nTITLE BAR FONT:\nFont Name:.AppleSystemUIFaceHeadline\nDisplay Name:System Font Bold\nFamily Name:.AppleSystemUIFont\nPoint Size:13\nGlyph Count:2860\n\nPALETTE FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:11\nGlyph Count:2860\n\nTOOLTIPS FONT:\nFont Name:.AppleSystemUIFont\nDisplay Name:System Font Regular\nFamily Name:.AppleSystemUIFont\nPoint Size:11\nGlyph Count:2860\n</code></pre></div>\n\nThe control types (in all caps) corrispond to the \"Creating UI Elements\" section here:<br>\n<a href=\"https://developer.apple.com/documentation/appkit/nsfont?language=objc#Creating-UI-Element-Fonts\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... ment-Fonts</a>",
+   "id": 18124,
+   "notices": [],
+   "subject": "Font Tools (macOS version)",
+   "time": "2025-12-10T17:10:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Using the correct font goes a long way towards emulating the macOS 'native' buttons.<br>\n<br>\nHere's a 'native' button and a widget 'button' below it (ignore the label text being offset):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8572\" class=\"postimage\" alt=\"Screen Shot 2025-12-10 at 1.35.56 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2025-12-10 at 1.35.56 PM.png (5.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou can see the fonts match. <br>\n<br>\nIf you enlarge that image, you can see that Apple uses a <em class=\"text-italics\">very</em> subtle (sub pixel) 'beveling' effect in the recent version of NSbutton objects which is a little tricker to emulate. <br>\n<br>\nIn case anyone is interested, the roundRadius for modern Mac button is 5 px.",
+   "id": 18142,
+   "notices": [],
+   "subject": "Re: Font Tools (macOS version)",
+   "time": "2025-12-10T18:43:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Sequoia buttons look pretty much the same as on BigSur except for the Font:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8579\" class=\"postimage\" alt=\"Screenshot 2025-12-10 at 3.02.42 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-10 at 3.02.42 PM.png (18.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18169,
+   "notices": [],
+   "subject": "Re: Font Tools (macOS version)",
+   "time": "2025-12-11T03:58:43+00:00"
+  }
+ ],
+ "title": "Font Tools (macOS version)"
+}

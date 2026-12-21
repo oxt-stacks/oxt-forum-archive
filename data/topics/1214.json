@@ -1,0 +1,67 @@
+{
+ "forum": 2,
+ "id": 1214,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4957\" rel=\"nofollow ugc noopener\">surpriseCrash.txt.zip</a></dt>\n\t\t\t\t\t\t<dd>(9.04 KiB) Downloaded 100 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Suddenly, for no obvious reason after 6 hours solid work . . .",
+   "id": 11308,
+   "notices": [],
+   "subject": "Surprise crash",
+   "time": "2024-10-13T14:40:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "From reading that, sounds like a memory allocation issue (malloc).<br>\nPlenty or carbon libraries in there, which I thought were supposed to be depreciated now.<br>\n\n<blockquote class=\"uncited\"><div>With the release of macOS 10.15 Catalina, the Carbon API was officially discontinued and removed</div></blockquote>\n(<a href=\"https://en.wikipedia.org/wiki/Carbon_%28API%29\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>)<br>\n<br>\nAs I mentioned, many times before, I wouldn't expect the LCC9.6.3 engine to stay running on anything above MacOS 11 as it's not officially supported. What with MacOS also being such a moving target, there could be anything changed by Apple at any time which breaks the engine or makes it unstable.<br>\n<br>\n<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=4972\" class=\"postimage\" alt=\"Image\">",
+   "id": 11312,
+   "notices": [],
+   "subject": "Re: Surprise crash",
+   "time": "2024-10-13T16:06:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Hmm:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4965\" class=\"postimage\" alt=\"maalox.jpg\"></dt>\n\t\t\t\t\t\t<dd>maalox.jpg (12.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nGood thing I'm only slightly deaf.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 11314,
+   "notices": [],
+   "subject": "Re: Surprise crash",
+   "time": "2024-10-13T16:13:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11312#p11312\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 13, 2024 4:06 pm</span></cite>\nFrom reading that, sounds like a memory allocation issue (malloc).<br>\nPlenty or carbon libraries in there, which I thought were supposed to be depreciated now.<br>\n\n<blockquote class=\"uncited\"><div>With the release of macOS 10.15 Catalina, the Carbon API was officially discontinued and removed</div></blockquote>\n(<a href=\"https://en.wikipedia.org/wiki/Carbon_%28API%29\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>)\n</div></blockquote>\n\nOh my, there does look like there is calls to Carbon stuff, and they're related to NSMenu which seems to be at the root of our newer macOS problems:\n<blockquote class=\"uncited\"><div>\n56  AppKit                        \t    0x7ff808699c6a -[NSApplication(NSResponder) sendAction:to:from:] + 288<br>\n57  AppKit                        \t    0x7ff80878e7d0 -[NSMenuItem _corePerformAction] + 413<br>\n58  AppKit                        \t    0x7ff80878e4f2 -[<strong class=\"text-strong\">NSCarbonMenuImpl performActionWithHighlightingForItemAtIndex:</strong>] + 95<br>\n59  AppKit                        \t    0x7ff8087d8e4f -[NSMenu performActionForItemAtIndex:] + 113<br>\n60  AppKit                        \t    0x7ff8087d8dd5 -[NSMenu _internalPerformActionForItemAtIndex:] + 82<br>\n61  AppKit                        \t    0x7ff8087d8c1c -[<strong class=\"text-strong\">NSCarbonMenuImpl</strong> _carbonCommandProcessEvent:handlerCallRef:] + 101<br>\n62  AppKit                        \t    0x7ff808772dae NSSLMMenuEventHandler + 1074<br>\n63  HIToolbox                     \t    0x7ff80e6e334d DispatchEventToHandlers(EventTargetRec*, OpaqueEventRef*, HandlerCallRec*) + 1365<br>\n64  HIToolbox                     \t    0x7ff80e6e279c SendEventToEventTargetInternal(OpaqueEventRef*, OpaqueEventTargetRef*, HandlerCallRec*) + 333<br>\n65  HIToolbox                     \t    0x7ff80e6f73a9 SendEventToEventTarget + 39<br>\n66  HIToolbox                     \t    0x7ff80e7552e5 SendHICommandEvent(unsigned int, HICommand const*, unsigned int, unsigned int, unsigned char, void const*, OpaqueEventTargetRef*, OpaqueEventTargetRef*, OpaqueEventRef**) + 361<br>\n67  HIToolbox                     \t    0x7ff80e77a457 SendMenuCommandWithContextAndModifiers + 46<br>\n68  HIToolbox                     \t    0x7ff80e77a405 SendMenuItemSelectedEvent + 344<br>\n69  HIToolbox                     \t    0x7ff80e77a250 FinishMenuSelection(SelectionData*, MenuResult*, MenuResult*) + 96<br>\n70  HIToolbox                     \t    0x7ff80e77ac48 MenuSelectCore(MenuData*, Point, double, unsigned int, OpaqueMenuRef**, unsigned short*) + 625<br>\n71  HIToolbox                     \t    0x7ff80e77a93e _HandleMenuSelection2 + 456<br>\n72  AppKit                        \t    0x7ff8086342b9 _NSHandleCarbonMenuEvent + 215<br>\n73  AppKit                        \t    0x7ff808634126 _DPSEventHandledByCarbon + 54<br>\n74  AppKit                        \t    0x7ff80849491c -[NSApplication(NSEvent) \n</div></blockquote>\n\nOn second thought, rather than coming from our xTalk macOS engine, these might be internal 'private symbols' that are names used in AppKit for which Apple never changed the names for (for backwards compatibility)? I see some other recent reports from other projects (WxWidgets) referencing these same pointers crash reporting.",
+   "id": 11392,
+   "notices": [],
+   "subject": "Re: Surprise crash",
+   "time": "2024-10-19T00:05:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "If I leave the ide running for days I eventually see a crash - on Ventura. Haven’t had time to try to track it down but I suspect a memory leak in the ide rather than anything wrong with my code which is always immaculate. (Actually the reason I haven’t had time is I am too busy tracking down my own bugs)<br>\n<br>\nI would definitely recommend running a plug-in like Rinaldi to periodically auto save, so you only lose 10 minutes work rather than hours.",
+   "id": 11440,
+   "notices": [],
+   "subject": "Re: Surprise crash",
+   "time": "2024-10-22T13:31:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is extremely easy to run up one's own autosave thing.",
+   "id": 11441,
+   "notices": [],
+   "subject": "Re: Surprise crash",
+   "time": "2024-10-22T14:28:34+00:00"
+  }
+ ],
+ "title": "Surprise crash"
+}

@@ -1,0 +1,207 @@
+{
+ "forum": 7,
+ "id": 1235,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Do we need Monterey testers, or do we need Linux testers?<br>\n<br>\nRe: MacBook Air 11 Early 2015, I have no wifi in most linux installers. Have bluetooth, that's worthless. Don't think there's an Ethernet port on this thing but I'm gonna look.<br>\n<br>\nAnyway, it comes to what the project needs atm. If the aim of the project changes, I may go to Mint, where I *think* it worked, for modern support. Mint is REALLY heavy on that machine, though.<br>\n<br>\nThe distro's got to have support for <strong class=\"text-strong\">WiFi</strong> upon bootup... or that can be added manually or via the Terminal, or something.<br>\n<br>\nIt's a backup machine at this point... so what the project needs ATM is what's best.<br>\n<br>\nlspci output under, well probably most modern Linux distros:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>03:00.0 Network controller: Broadcom Inc. and subsidiaries BCM4360 802.11ac Wireless Network Adapter (rev 03)</code></pre></div>\n\nCamera doesn't work either, but hey, don't care.",
+   "id": 11608,
+   "notices": [],
+   "subject": "",
+   "time": "2024-11-07T21:02:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I guess I could dual-boot. This is just a backup machine for me personally.<br>\n<br>\nStill doesn't solve the silly Linux issue.",
+   "id": 11609,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-07T21:22:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "I may have answered my own question re the MBA, I had Mint Cinnamon on it before. I could dual boot... or I could let Monterey eat my dust.<br>\n<br>\nI don't like that APFS requirement. Is support for it implemented at all in Linux? Prob would keep Monterey to \"testing purposes.\"<br>\n<br>\nSo gents, thoughts?",
+   "id": 11611,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-07T22:21:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have some thoughts on this, and here's the gist of getting that adapter working.<br>\n\n<blockquote class=\"uncited\"><div>    Remove broadcom-wl package. I am using an Macbook Air 3,2 also using a broadcom wireless chip.<br>\n<br>\n    I come to the conclusion this is the cleanest way to install the broadcom wireless driver.<br>\n<br>\n    create /mnt/etc/modprobe.d/broadcom-wl-dkms.conf<br>\n    sudo nano /mnt/etc/modprobe.d/broadcom-wl-dkms.conf<br>\n<br>\n    blacklist b43<br>\n    blacklist b43legacy<br>\n    blacklist bcm43xx<br>\n    blacklist bcma<br>\n    blacklist brcm80211<br>\n    blacklist brcmfmac<br>\n    blacklist brcmsmac<br>\n    blacklist ssb<br>\n<br>\n    sudo pacman -Syu linux-headers broadcom-wl-dkms<br>\n<br>\n    sudo mkinitcpio -p linux<br>\n<br>\n<br>\n    EDIT:<br>\n<br>\n    iwd wont work use wpa_supplicant!</div></blockquote>\n\n(original source I'm quoting from <a href=\"https://bbs.archlinux.org/viewtopic.php?id=249038\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. That was in 2021, and support for it has moved further forward now, so you might not have to manually do those steps)<br>\n<br>\nA known compatible distro should be Arch Linux (<a href=\"https://archlinux.org/download/\" class=\"postlink\" rel=\"nofollow ugc noopener\">download page</a>), and I seem to remember it working out of the box on the MX-Linux distro too. Since MX is based on Arch, that would make sense. (<a href=\"https://mxlinux.org/download-links/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Download page</a>).<br>\n<br>\nI know I had wifi working on a 2017 MacBook Air, and that was from the live USB ISO (imaged to USB and booted). The nice thing with that is you can try it out via a live USB and see if it's working with no changes needed to your MacBook.<br>\nI can't remember if I used the AHS (Advanced Hardware Support) version, or the Standard Debian x64 kernel. <br>\n<br>\nI tend to favour a custom kernel anyway (Realtime kernel) so that Audio/Video latency is the lowest it can be with no dropped frames. You can always change that after you install.",
+   "id": 11613,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T02:09:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "So, Pacman Arch x64 is what you're saying, Arch Linux?",
+   "id": 11614,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T03:25:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "BCM4360 802.11ac should be able to get a Broadcom driver that works with that Wifi chip on Linux, if not you could get a cheap USB wifi dongle that will work in both OSes.<br>\n<br>\nAPFS volumes/containers it's like Tom said, on Linux there's a FUSE-based driver for read only (experimental version has read-write if you're daring enough).<br>\nThere is also a commercial APFS driver from Paragon: <br>\n<a href=\"https://www.paragon-software.com/home/apfs-Linux/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.paragon-software.com/home/apfs-Linux/</a><br>\nalso available for Windows:<br>\n<a href=\"https://www.paragon-software.com/home/apfs-windows\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.paragon-software.com/home/apfs-windows</a><br>\n<br>\nBut if drive is formatted as APFS container, another option is that you could resize existing partitions to make room and add an HFS+ or FAT64 (ExtFAT) volume to the drive, there's read-write support for either format on Mac and Linux. You could also use NTFS but think macOS support for that format has always been a bit sketchy. FAT32 works on either as well but that has a 4GB file-size limit.",
+   "id": 11615,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T03:54:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11615#p11615\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 08, 2024 3:54 am</span></cite>\nBCM4360 802.11ac should be able to get a Broadcom driver that works with that Wifi chip on Linux, if not you could get a cheap USB wifi dongle that will work in both OSes.<br>\n<br>\nAPFS volumes/containers it's like Tom said, on Linux there's a FUSE-based driver for read only (experimental version has read-write if you're daring enough).<br>\nThere is also a commercial APFS driver from Paragon: <a href=\"https://www.paragon-software.com/home/apfs-windows\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.paragon-software.com/home/apfs-windows</a><br>\n<br>\nBut if drive is formatted as APFS container, another option is that you could resize existing partitions to make room and add an HFS+ or FAT64 (ExtFAT) volume to the drive, there's read-write support for either format on Mac and Linux. You could also use NTFS but think macOS support for that format has always been a bit sketchy. FAT32 works on either as well but that has a 4GB file-size limit.\n</div></blockquote>\n\nNot buying anything. Period. I can't. I've spent enough just to get the file server functional enough for me to administrate it.<br>\nDitto with Paragon, sorry. I'm disabled and on a fixed income.<br>\n<br>\nAre you saying I could install Monterey to HFS+ if I made the proper setup? It's in Monterey right now, I'd rather have it in Linux.<br>\n<br>\nAs to NTFS, I'll leave that to the external drive I already have (that I'm copying the server to as a backup. I have a 4TB external,)<br>\n<br>\nSo like, install Monterey, with the APFS set up, but then boot into Monterey installer and choose HFS+?<br>\n<br>\nAlso, in Linux, if I have a file server with a dynamic IP (stupid gateway,) how the hell do I find it in Windows and Linux? I know, I know, I've got a lot of work to do (ufw in Linux, that's for sure, SMB2+ in Monterey.) I'll do that work for the project, but I've been Debian for 10, maybe 15 years and Arch scares the crap out of me... I mean, I know what command(s) I would have gone with in a Debian-based distro to accomplish what we're looking at in Arch, but... I don't know them in Arch. Period.<br>\n<br>\n@tperry2x should also be in on this.<br>\n<br>\nThanks, guys.",
+   "id": 11616,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T04:06:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11614#p11614\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 08, 2024 3:25 am</span></cite>\nSo, Pacman Arch x64 is what you're saying, Arch Linux?\n</div></blockquote>\n\nYes, I believe that's the package manager on Arch - and Arch is very lightweight.<br>\nHowever, if you did go MX-Linux (up to you, a distro choice is a personal thing), they have Synaptic package manager - which I've always found one of the best (if not the best) - but that's my opinion.",
+   "id": 11617,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T06:05:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11616#p11616\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 08, 2024 4:06 am</span></cite>\nAre you saying I could install Monterey to HFS+ if I made the proper setup? It's in Monterey right now, I'd rather have it in Linux.\n</div></blockquote>\nIn MacOS 10.12, that's when APFS started to appear and I think it was 10.13 that the installer started to push APFS as the default. You can (and I have) chosen to stick with HFS+ which I've done on my Catalina 10.15 system (the one OXT Lite is built on regularly) - but in MacOS 11 (Big Sur) - I think you have to use APFS now. The installer / update will reformat your drive to APFS.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11616#p11616\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 08, 2024 4:06 am</span></cite>\nSo like, install Monterey, with the APFS set up, but then boot into Monterey installer and choose HFS+?\n</div></blockquote>\nUnfortunately not, as Monterey will insist you use APFS.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1702\" rel=\"nofollow ugc noopener\">overclockedmind</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11616#p11616\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 08, 2024 4:06 am</span></cite>\nAlso, in Linux, if I have a file server with a dynamic IP (stupid gateway,) how the hell do I find it in Windows and Linux? I know, I know, I've got a lot of work to do (ufw in Linux, that's for sure, SMB2+ in Monterey.) I'll do that work for the project, but I've been Debian for 10, maybe 15 years and Arch scares the crap out of me... I mean, I know what command(s) I would have gone with in a Debian-based distro to accomplish what we're looking at in Arch, but... I don't know them in Arch. Period.\n</div></blockquote>\nThat's also why I recommend MX-Linux - the subsystem of Arch, Debian underpinnings, with Synaptic package manager.<br>\nThat way you keep all your familiar environment. It's essentially a lightweight Debian (not as lightweight as debian from source minimal), but without the headaches. It also has nice remaster, backup, and re-image to ISO/USB tools built in (MX-Tools). You can shave about 200MB off the distro by deleting the individual MX-Docs if you don't want them. I've got up-to-date 'respins' of it (community developed unofficial versions) as they call them (which they encourage people to do) and mine come in at under 1.7GB for the entire system.<br>\n<br>\nAs far as networking, without plugging my own site in any way, I did write a note on this a while back - so I hope it helps (<a href=\"https://www.tsites.co.uk/sites/forum/post_0020.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">link</a>). In that guide, I use hostnames, rather than IPs - so the fact you have a dynamic IP rather than a static one should not give you any problem.<br>\n<br>\nIf all that command-line shenanigans isn't your thing, you can use <a href=\"https://nitroshare.net/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Nitroshare</a> to share files between devices on your local network. (keeping it intranet rather than internet). The nice thing about that is it's available for pretty much anything if you essentially just want a local shared folder to exchange files.<br>\n<br>\nOr, as Paul says - you could just go for a small USB wifi adapter and then use whatever distro you prefer.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5164\" class=\"postimage\" alt=\"tplink-dongle.png\"></dt>\n\t\t\t\t\t\t<dd>tplink-dongle.png (124.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11618,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T06:20:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Need time to work on this (tomorrow, CST now, 1AM.) There's enough here to work with for now, and I'll be back if I need more information.",
+   "id": 11619,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T07:06:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have used TP_Link WiFi adapters for about 18 years with a number of Linux distros, and they have always worked \"out of the box\" (no fooling around with drivers).<br>\n<br>\nHowever, if you are looking for WiFi with a relatively older Macintosh, forget it.<br>\n<br>\nI have fallen foulof those little ones like in your photo, but found the<br>\n<br>\nTL-WN722MN 'cuts the mustard'.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5165\" class=\"postimage\" alt=\"product.jpg\"></dt>\n\t\t\t\t\t\t<dd>product.jpg (10.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11620,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T08:03:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "Mint compiled the driver and auto-added it with no network connection. So that's where I'm staying.<br>\nI'd stick with Monterey, but it's no longer supported, and it has support/security/updates that I need.<br>\nSo unless you guys tell me to add Monterey as well, I'm good here.<br>\n<br>\nUnless I do both... just for the purpose of having them both. Hang on.",
+   "id": 11625,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T17:40:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "overclockedmind",
+   "author_id": 1702,
+   "html": "OK, it's got both a smaller Monterey partition, and Linux Mint. Signature updated.",
+   "id": 11626,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T18:39:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, I wouldn't get too sweaty about 'Monterey' getting Jack support: I'm currently running MacOS 9.2.1 (that's before Apple went all cutesy and gave versions of their operating system daft names) on a G3 iMac, flying by the seat of my leopard skin posing pouch and having a blast with MetaCard, Runtime Revolution (before K.M's mid-life crisis), HyperCard (well after Bill Atkinson's druggy patch), HyperNext, Serf, and a lot of other stuff of that type that makes me ask, \"Where did it all go wrong?\" And almost, but not completely, wondering why I have not fired up either of my BBC Micros for about 4 years.<br>\n<br>\nMacromedia Authorware: now there was something so far before its time it got left behind in the obscene scramble for Emojis, Tit-Tok, Paris Hiltonisation, influences, ISIS, and other manifestations of superficial, social crud.<br>\n<br>\nAND, while I am here, having studied Islam at Uni', and missed becoming a Muslim by a hair (probably something to do with whisky), I can say I adhere to the belief that all those perversions of normal Islam such as The Taliban, ISIS, the destruction of the twin towers are just the inevitable other side of the Barbie-ing of Western culture and computers.",
+   "id": 11627,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T18:43:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's ways to get wifi on old Macs. In fact people have actually made devices (BlueSCSI Wifi, and it's an 'open-hardware' design so you <em class=\"text-italics\">could</em> build your own) to get working Wifi on Macs from 1984!<br>\nBut with Monterey, I know there's adapters on Amazon that are around $15 that would work fine (but I completely understand a tight budget of $0).<br>\n<br>\nWhat I was getting at about APFS is that you can resize <em class=\"text-italics\">existing</em> drives partitions <em class=\"text-italics\">AFTER</em> it's been formatted and without reformatting the entire drive. That's one of the advantages of APFS containers, you can do this AFTER the system was installed using the Disk Utility app. So provided there's  some free space still available on the drive, you should be able to resize your existing Monterey created partition on the drive to a smaller size, and then format that now freed space as an HFS+ volume (or FAT64/ExtFAT) and <em class=\"text-italics\">that</em> partition can then be read from and written to when booted from either macOS or Linux (HFS+ may need some packages installed on some distros, it's preinstalled on some including MX Linux, and I think Mint as well)",
+   "id": 11628,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T21:47:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "As far as religions go, myself and some of the people I care about would be thrown off the roof top by some of the afformentioned groups, so I'm not very fond.",
+   "id": 11629,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-08T22:09:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As an ex-cult member any form of fundamentalism, whether religious or political is out.<br>\n<br>\nPersonally I regard heresy as the sign of a creative, healthy mind, and as far as nutty beliefs go: believe whatever you want, BUT:<br>\n<br>\n1. Never close your mind off to the possibility you are wrong.<br>\n<br>\n2. Never cut off from normal, human relationships with anyone because their beliefs are different to yours.<br>\n<br>\n3. Never let your beliefs f*ck up someone else's life.<br>\n<br>\nHere endeth the lesson.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 11631,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-09T05:05:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11631#p11631\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 09, 2024 5:05 am</span></cite>\nAs an ex-cult member any form of fundamentalism, whether religious or political is out.<br>\n<br>\nPersonally I regard heresy as the sign of a creative, healthy mind, and as far as nutty beliefs go: believe whatever you want, BUT:<br>\n<br>\n1. Never close your mind off to the possibility you are wrong.<br>\n<br>\n2. Never cut off from normal, human relationships with anyone because their beliefs are different to yours.<br>\n<br>\n3. Never let your beliefs f*ck up someone else's life.<br>\n<br>\nHere endeth the lesson.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nI think that's mostly good advice, although implementation is subjective, for example what's a \"normal, human relationship\", and also for me it depends entirely on what those beliefs are. Normal discourse that conflicts with my own discourse is something I'm all for having a reasoned civil debate over, but being a fascist, racist, misogynistic, homophobic, xenophobic, hate-monger is another thing all together. I'm done wasting my time trying to understand or reason with those sort of people.",
+   "id": 11642,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-09T20:42:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "But all those -phobic words you listed, unless you live in a cave with sticky-tape over your mouth, are going to impinge negatively on other people.",
+   "id": 11643,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-09T20:47:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11643#p11643\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 09, 2024 8:47 pm</span></cite>\nBut all those -phobic words you listed, unless you live in a cave with sticky-tape over your mouth, are going to impinge negatively on other people.\n</div></blockquote>\nThese days, even if you were minding your own business (sat in your cave with tape over your mouth), someone would come to bother you saying you were not legally entitled to be there, and probably insisting that you mix with other people for your 'wellbeing'.",
+   "id": 11668,
+   "notices": [],
+   "subject": "Re: Guess who's back, back again...",
+   "time": "2024-11-10T14:28:13+00:00"
+  }
+ ],
+ "title": "Guess who's back, back again..."
+}

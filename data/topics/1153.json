@@ -1,0 +1,209 @@
+{
+ "forum": 8,
+ "id": 1153,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "This CustomControl originated from RunRev14 and was written by Scott Rossi.  I believe he gave it and other demonstrations to everyone to play with and use.  Since sharing a version via my CustomControl Palette yesterday I have been updating the documentation as well as moving the API code into the group.  I will publish the update on this thread once its ready.<br>\n<br>\nIn the mean time here are two screen shots of the CustomControl on a demonstration stack.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4367\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 11.36.13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 11.36.13.png (94.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nand the settings page:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4368\" class=\"postimage\" alt=\"Screenshot 2024-08-15 at 11.36.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-15 at 11.36.28.png (114.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nS",
+   "id": 10340,
+   "notices": [],
+   "subject": "Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T10:39:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Would it also be possible to unshoogle the central number?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4369\" class=\"postimage\" alt=\"Screen Shot 2024-08-15 at 2.01.57 pm.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-15 at 2.01.57 pm.png (10.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 10343,
+   "notices": [
+    "Last edited by richmond62 on Thu Aug 15, 2024 11:02 am, edited 1 time in total."
+   ],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T10:55:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "tperry2x suggested the following in another thread:<br>\n\n<blockquote class=\"uncited\"><div>To combat the initialisation step, you could perhaps put the script of the initialise button in a \"on preOpenStack\" handler in the stack script, or in the group itself, you could have:<br>\n<br>\non preOpenControl<br>\n   SetMaxValue 100<br>\n   SetValue 0<br>\n   InitialiseProgress 100<br>\nend preOpenControl</div></blockquote>\n\nThe updated version just requires a single line to initialise:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> dispatch \"InitialiseProgress\" to group \"tm_circular_gauge\" with 100</code></pre></div>\nwhere 100 is the maximum value.<br>\n<br>\nThe way I have used this CustomControl in the past is in an application that parses a folder of images.  A large version of the Progress Gauge is placed on the stack covering all other controls.  When the load of images starts the number of images to be processed becomes known,  At this point the stack blurs its contents and displays the ProgressGauge on top of the blurred stack.  This works because the initialise handler unhides the control.<br>\n<br>\nSome of the Custom Properties are user editable and others should be left to the code.  This is the area which I am trying to understand and make as robust as possible.<br>\n<br>\nIn the longer term I wonder if I can write a new palette designed to display and edit user editable customProperties of correctly constructed custom controls.<br>\n<br>\nSimon",
+   "id": 10345,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T11:01:08+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4375\" rel=\"nofollow ugc noopener\">GaugeTest.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(14.02 KiB) Downloaded 355 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10345#p10345\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 11:01 am</span></cite>\nThe updated version just requires a single line to initialise:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> dispatch \"InitialiseProgress\" to group \"tm_circular_gauge\" with 100</code></pre></div>\nwhere 100 is the maximum value.\n</div></blockquote>\nThat's cool.<br>\nI prefer that, a lot easier.<br>\n<br>\nSomething else worth checking.<br>\nIf I increase the value to say, 50 with my Properties palette, but you can see the widget is stuck on 45 still:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4370\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (175.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI was thinking it was something wrong with my properties palette, but I can check the value is set correctly with the 'old' inspector (so my properties palette is working):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4371\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (181.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<strong class=\"text-strong\"><em class=\"text-italics\">The issue seems to be</em></strong> [emphasis on this, as it's as far as I can tell] that the new value for this widget is getting updated by the widget script in the 'customkeys' property set, which is returning as a blank line in the old inspector (which is why me changing it is having no effect):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4372\" class=\"postimage\" alt=\"c.png\"></dt>\n\t\t\t\t\t\t<dd>c.png (175.73 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou can try setting a custom value by using this in a btn, which seems to work as you are setting the value in the array keyset directly:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 20 into tNewValue\n   set the tmControlData[\"gaugeValue\"] of group \"tm_circular_gauge\" to tNewValue\n   UpdateProgress tNewValue\nend mousedown\n</code></pre></div>\n\nHere's a version where I do that by increasing and decreasing that value +1 and -1<br>\nI also just put that script in the \"on preOpenControl\" of the group. This will want changing for your updated example, but just means you don't have to click the initialise button any more.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4374\" class=\"postimage\" alt=\"gauge-test.png\"></dt>\n\t\t\t\t\t\t<dd>gauge-test.png (11.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10346,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T12:08:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I will have a look but advise controlling the gauge using dispatch commands.<br>\n<br>\nI've attached an update to the demo stack but please treat it and the gauge as very beta.<br>\n<br>\nS<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4376\" rel=\"nofollow ugc noopener\">v2 GaugeTest.oxtstack</a></dt>\n\t\t\t<dd><em>I hope I grabbed the correct version....</em></dd>\t\t\t<dd>(96.92 KiB) Downloaded 367 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 10348,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T13:53:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I have reached a point where I need to stop and the three stacks are working but not fully tested.<br>\n<br>\nI'm attaching three stack files here.<br>\n<br>\nThe first is the the progress CustomControl  on a stack with other components that enable the CC to be added to the CC palette that I am also working on.  Of course you can copy the CC and its behavior button to any stack, link them and use but I feel that this is a little clumsy.  If you have a copy of my palette then all you need to do is have both the palette open and the stack open - select the CustomControl and then press the add control button on the palette.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4377\" rel=\"nofollow ugc noopener\">tmCircularGaugeV2-1.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(16.36 KiB) Downloaded 368 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThe second stack is my test stack which shows how to set the various properties of the Progress Gauge.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4379\" rel=\"nofollow ugc noopener\">v2 GaugeTestofNewVersion of CC.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(103.4 KiB) Downloaded 366 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThe third is the palette stack which I'm making changes to.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4378\" rel=\"nofollow ugc noopener\">UserToolsv2-1-2WIP ScrollTest.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(249.64 KiB) Downloaded 374 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAll feedback welcomed.<br>\n<br>\nS",
+   "id": 10353,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T14:29:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10348#p10348\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 1:53 pm</span></cite>\nI've attached an update to the demo stack but please treat it and the gauge as very beta.\n</div></blockquote>\nNo problem. I think you did, as I've now got some settings I can tweak - although it's got inherited default colours from the OS - easily rectified by setting the foregroundcolour of the card / stack.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4381\" class=\"postimage\" alt=\"native-linux-inherited.png\"></dt>\n\t\t\t\t\t\t<dd>native-linux-inherited.png (145.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nAnyway, please don't see that as a criticism.<br>\n<br>\nThere is a weird thing with the Gauge now. Seems to run backwards, and I seem to have to initialise it multiple times for it to work. (<a href=\"https://www.tsites.co.uk/otherstuff/gauge.m4v\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo video of what I mean</a>)<br>\n<br>\nAgain, not a criticism - just an observation or something to consider.",
+   "id": 10355,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T14:41:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Check the radio buttons - clockwise / anticlockwise",
+   "id": 10358,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T15:39:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10358#p10358\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 3:39 pm</span></cite>\nCheck the radio buttons - clockwise / anticlockwise\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  Oh yeah, couldn't see them! haha",
+   "id": 10359,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T15:44:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Great, but I need to get an understanding of what happens in dark mode (if thats its name).  For example does xtalk raise a message that can be used to reverse the colours or something?<br>\n<br>\nS",
+   "id": 10360,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T15:47:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This is just OS inheritance, and is what I've been banging on about for over a year now  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> .<br>\nI'll come back to this in a bit.<br>\n<br>\nI've tweaked it a bit, hope you don't mind.<br>\nI set the initialise to do it for you.<br>\nI set a colour of the foreground on the card so text shows up neutrally.<br>\nI set the update loop as a non-blocking loop<br>\nI added a busy animation as I honestly thought it had locked up when I went to the settings<br>\n<br>\nI'll stop hijacking your project now, promise!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4383\" class=\"postimage\" alt=\"2-2.png\"></dt>\n\t\t\t\t\t\t<dd>2-2.png (122.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4384\" rel=\"nofollow ugc noopener\">Gauge-v2-2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(84.16 KiB) Downloaded 362 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 10363,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T16:08:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Right, so this is what I'm on about with theme inheritance on Linux.<br>\nWhat your system theme is set to, is what the IDE uses.<br>\nSo, if you want a specific look - then you need to override it as otherwise the IDE inherits the system theme.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4385\" class=\"postimage\" alt=\"mariwata.png\"></dt>\n\t\t\t\t\t\t<dd>mariwata.png (73.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4386\" class=\"postimage\" alt=\"mariwata-IDE.png\"></dt>\n\t\t\t\t\t\t<dd>mariwata-IDE.png (210.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10364,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T16:15:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>I've tweaked it a bit, hope you don't mind.</div></blockquote>\nNot at all - I'll learn something\n<blockquote class=\"uncited\"><div>I set the initialise to do it for you.</div></blockquote>\nFine\n<blockquote class=\"uncited\"><div>I set a colour of the foreground on the card so text shows up neutrally.</div></blockquote>\nAgain fine plus its only a demo\n<blockquote class=\"uncited\"><div>I set the update loop as a non-blocking loop</div></blockquote>\nInteresting and useful\n<blockquote class=\"uncited\"><div>I added a busy animation as I honestly thought it had locked up when I went to the settings</div></blockquote>\nMost odd as I don't see any issues when running it here.  The open card updates the lists of colours and fonts and its not that fast but as long as I have locked the screen it was quick enough at my end.<br>\n\n<blockquote class=\"uncited\"><div>I'll stop hijacking your project now, promise!</div></blockquote>\nKeep hijacking!  The real project is the palette for CustomControls.<br>\n<br>\nRichmond just prompted me to discover so called LC Script Widgets, not really relevant here as they only appeared in LC v10 but an interesting development. see <a href=\"https://lessons.livecode.com/m/98525/l/1672543-creating-a-script-widget\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/98525/l/ ... ipt-widget</a> please note that I am at least a year out of date - Doh!<br>\n<br>\nS",
+   "id": 10365,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T16:20:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10365#p10365\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 4:20 pm</span></cite>\nRichmond just prompted me to discover so called LC Script Widgets, not really relevant here as they only appeared in LC v10.\n</div></blockquote>\n\nYeah, that's all well and good - and all very interesting... if you are running LC 10.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI think we can certainly surpass this, both for ease of use and for preset examples (eventually).",
+   "id": 10368,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T16:35:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10365#p10365\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 4:20 pm</span></cite>\nMost odd as I don't see any issues when running it here.  The open card updates the lists of colours and fonts and its not that fast but as long as I have locked the screen it was quick enough at my end.\n</div></blockquote>\n\nThis computer downstairs is only a 4th gen i5 with 16GB of memory, <a href=\"https://www.tsites.co.uk/otherstuff/gauge-in-realtime.m4v\" class=\"postlink\" rel=\"nofollow ugc noopener\">but this is loading the settings card (card 2) in realtime</a>.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4387\" class=\"postimage\" alt=\"cpu.png\"></dt>\n\t\t\t\t\t\t<dd>cpu.png (6.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10369,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T16:47:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Ouch!  It will be the setting of the colours of the text plus the font styles.  If the stack is saved it will save the lists so the code only needs to run once per machine.<br>\n<br>\nS",
+   "id": 10370,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T17:45:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10370#p10370\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 5:45 pm</span></cite>\nOuch!  It will be the setting of the colours of the text plus the font styles.\n</div></blockquote>\n\nYes, you were right. What was slowing everything down was setting of the font styles.<br>\nI've commented that part out for a faster load, version 2.3 attached:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4388\" rel=\"nofollow ugc noopener\">Gauge-v2-3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(72.71 KiB) Downloaded 360 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nRight, that's enough interfering by me!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 10372,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-15T18:29:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10340#p10340\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 15, 2024 10:39 am</span></cite>\nThis CustomControl originated from RunRev14 and was written by Scott Rossi.  I believe he gave it and other demonstrations to everyone to play with and use.  Since sharing a version via my CustomControl Palette yesterday I have been updating the documentation as well as moving the API code into the group.  I will publish the update on this thread once its ready.<br>\n<br>\nIn the mean time here are two screen shots of the CustomControl on a demonstration stack.<br>\nScreenshot 2024-08-15 at 11.36.13.png<br>\n<br>\nand the settings page:<br>\n<br>\nScreenshot 2024-08-15 at 11.36.28.png<br>\n<br>\nS\n</div></blockquote>\nHey Nice!<br>\nThat Scott Rossi guy really put out some nice UI tricks stacks!<br>\nI have a custom control that's similar to this saved in my Object Library, it's a 'rotator' angle-setter grouped graphics control that I extracted from a stack by Hermann Hoch, I'll upload it later.",
+   "id": 10376,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-16T01:22:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>That Scott Rossi guy really put out some nice UI tricks stacks!</div></blockquote>\n\nHe did and its a shame that he seems to have moved on to using other tools as he has some good ideas.  If I remember correctly he found the graphics capabilities of Livecode to limiting.<br>\n<br>\nS",
+   "id": 10383,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-16T04:24:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10383#p10383\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 16, 2024 4:24 am</span></cite>\n<blockquote class=\"uncited\"><div>That Scott Rossi guy really put out some nice UI tricks stacks!</div></blockquote>\n\nHe did and its a shame that he seems to have moved on to using other tools as he has some good ideas.  If I remember correctly he found the graphics capabilities of Livecode to limiting.<br>\n<br>\nS\n</div></blockquote>\n\nHe should have gotten into canvas drawing widgets, they may be harder to get into writing, but it's far less limited as to what could be done with it. Of course if you needed anything more than what lib Skia can do (like 3D .obj rendering), you're have to either wrap some other drawing library yourself with xBuilder, use a JavaScript library within the Browser Widget, or switch to another coding language / environment all together.",
+   "id": 10527,
+   "notices": [],
+   "subject": "Re: Tactile Media / Skids Progress Gauge",
+   "time": "2024-08-23T20:11:22+00:00"
+  }
+ ],
+ "title": "Tactile Media / Skids Progress Gauge"
+}

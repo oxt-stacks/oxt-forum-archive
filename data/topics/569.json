@@ -1,0 +1,211 @@
+{
+ "forum": 2,
+ "id": 569,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=1401\" rel=\"nofollow ugc noopener\">patch.zip</a></dt>\n\t\t\t\t\t\t<dd>(710 Bytes) Downloaded 650 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Tom",
+   "author_id": 1742,
+   "html": "I have modified the latest available community version of LiveCode to run smoothly on macOS Sonoma. Since I am probably not allowed to publish it unchanged (with the LiveCode trademark included), here is how you can patch it yourself. <br>\n<br>\n(For those who can afford it, I think it would still be a good idea to buy a licence from LiveCode to support further development. That way you also get an Apple Silicon native version of the program.)<br>\n<br>\nI applied the patch directly to the machine code of the original application and did not bother to download and recompile the source code. If anyone wants to fix the bug in the source code, just drop me a line. I guess it should not be too difficult to find the corresponding places in the source code.<br>\n\n<ol><li>Download LiveCode Community 9.6.3 and install it by copying it to your Applications folder.</li>\n<li>Open LiveCode from the Applications folder once to get Gatekeeper out of the way.</li> \n<li>Quit LiveCode again (on Sonoma, it will crash automatically for you  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_twisted.gif\" width=\"15\" height=\"17\" alt=\":twisted:\" title=\"Twisted Evil\">)</li>\n<li>Download the attached zip file and unpack it.</li> \n<li>Put patch1.hex and patch2.hex on your desktop. One contains the fixes for the IDE itself, the other one ensures that the standalones you create work correctly.</li>\n<li>Open a terminal.</li>\n<li>Copy and paste the following command into your terminal and press the Return key:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo xxd -r ~/Desktop/patch1.hex /Applications/LiveCode\\ Community\\ 9.6.3.app/Contents/MacOS/LiveCode-Community</code></pre></div>\nYou will have to enter your password (nothing will be displayed on the screen) and press Return again.</li>\n<li>Now copy and paste the command for the second patch into your terminal and press the Return key:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo xxd -r ~/Desktop/patch2.hex /Applications/LiveCode\\ Community\\ 9.6.3.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-64/Standalone.app/Contents/MacOS/Standalone-Community</code></pre></div></li>\n<li>Now LiveCode is fixed (you can now delete the patch files), but it will not work because macOS will eventually notice that it has been modified. So we need to re-sign the modified application. Run these two commands in your terminal. Copy and paste one command at a time and press Return after each command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 9.6.3.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-64/Standalone.app</code></pre></div>\n If you don't have the necessary developer tools on your Mac, macOS should ask you at this point if you want to download them. Just click \"Install\". Wait until the installation has completed (this can take quite some time), then don't forget to run the above codesign command again before entering the second one.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 9.6.3.app</code></pre></div></li>\n<li>That's it! You're ready to go again.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"></li> </ol>",
+   "id": 4100,
+   "notices": [],
+   "subject": "Fix for macOS Sonoma",
+   "time": "2023-10-20T08:35:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wow!<br>\n<br>\nWill try that this evening on my machine running MacOS 14.<br>\n<br>\nAnd, where did you suddenly appear from as the bearer of wonderful gifts?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 4102,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T08:51:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Tom, thank you so much for this.<br>\nI feel like a million thank you's won't go far enough.<br>\n<br>\nI've just successfully applied this as per your instructions, to OpenXTalk Lite 0.92 on the mac. I will upload this at some point very soon and post a link. If some brave soul wants to try it out on Sonoma?",
+   "id": 4103,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T09:35:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Tom, thank you so much for this.<br>\nI feel like a million thank you's won't go far enough.</div></blockquote>\n\nIndeed: you have really dug us out of a seriously sticky patch.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 4109,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T11:52:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1742\" rel=\"nofollow ugc noopener\">Tom</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4100#p4100\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 8:35 am</span></cite>\nI applied the patch directly to the machine code of the original application and did not bother to download and recompile the source code. If anyone wants to fix the bug in the source code, just drop me a line. I guess it should not be too difficult to find the corresponding places in the source code.\n</div></blockquote>\nThank you for this contribution. Very valuable, and much appreciated.<br>\n<br>\nCan you describe what was changed? It would be helpful in itself to understand what we're applying, and of course given how unusual it is to make machine code patches I'm guessing most here would need to review the change in detail before sharing any engine modified with a binary patch from a stranger on the internet.<br>\n<br>\nAlso, have you passed this to the LC team? It may be helpful there as well.",
+   "id": 4110,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T14:49:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Also, have you passed this to the LC team? It may be helpful there as well.</div></blockquote>\n\nI would not do that as they are trying to keep their paws clean and away from the likes of us.",
+   "id": 4112,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T16:08:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4112#p4112\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 4:08 pm</span></cite>\n<blockquote class=\"uncited\"><div>Also, have you passed this to the LC team? It may be helpful there as well.</div></blockquote>\n\nI would not do that as they are trying to keep their paws clean and away from the likes of us.\n</div></blockquote>\nThe author of code determines its use. If inclined, Tom could deliver code to them under license compatible with their needs, independent of any arrangements made with others.<br>\n<br>\nWithout source, I'm not sure how this contribution can be understood as governed by GPLv3, but I trust that can be sorted when this becomes a normal pull request.",
+   "id": 4113,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T16:41:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As 'Tom' has, apparently appeared \"5 minutes ago\" I am going to treat his suggestion with extreme caution, starting with a Time Machine back of my Mac Mini before I do anything whatsoever.<br>\n<br>\nThere is a school of thought that 'Tom' may be someone we know and love from of old, but for various reasons has decided to masquerade as a newcomer . . .",
+   "id": 4114,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T17:20:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Initial findings on patched version:<br>\n<br>\nUnder OSX 10.9, seems to run fine. <br>\n<br>\nUnder MacOs 10.15 Catalina, I'm getting:<br>\n<img src=\"https://www.tsites.co.uk/sites/openxtalk/images/cant-be-opened.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nAnd have to run:<br>\nsudo spctl --master-disable<br>\n<br>\nWhich allows it to be opened from unidentified developers.",
+   "id": 4115,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T18:19:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Tom",
+   "author_id": 1742,
+   "html": "Oh wow, I was just checking to see if anyone had already downloaded the patch, and there's a lot going on here!<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4102#p4102\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 8:51 am</span></cite>\nAnd, where did you suddenly appear from as the bearer of wonderful gifts?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nThat is easy to answer: a friend asked me to teach her a bit of programming, and I thought LiveCode would be good for that. (I've never developed something using LiveCode myself, but I used to use HyperCard and SuperCard.) It was only then that I discovered that LiveCode was no longer available as a community version, and when I found the last version somewhere it did not run at all. Looking for a solution, I found this forum and learned that there was no solution yet. That's why I wrote the patch yesterday.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4110#p4110\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 2:49 pm</span></cite>\nCan you describe what was changed? It would be helpful in itself to understand what we're applying, and of course given how unusual it is to make machine code patches I'm guessing most here would need to review the change in detail before sharing any engine modified with a binary patch from a stranger on the internet.\n</div></blockquote>\nSure, it's actually quite simple: Sonoma inserts the new \"AutoFill\" menu into the Edit menu, and LiveCode doesn't expect this suprise menu and stumbles over it. So I added a check to skip this menu and avoid the crash. I also fixed a bug that caused windows to suddenly hide in the background sometimes when the backdrop was turned on. I don't know if this was already the case in Ventura, or if it's another new bug with Sonoma.<br>\n<br>\nCan you trust the code if I am a complete stranger here? You can never be too careful, but if you look at how much the patched program differs from the unpatched one, you will see that only 52 bytes have been changed (before the signing). It would be quite impressive if someone could inject serious malicious code in 52 bytes and still fix the two bugs at the same time. So I would say you can trust me. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4115#p4115\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 6:19 pm</span></cite>\nUnder MacOs 10.15 Catalina, I'm getting:<br>\n<img src=\"https://www.tsites.co.uk/sites/openxtalk/images/cant-be-opened.png\" class=\"postimage\" alt=\"Image\">\n</div></blockquote>\nThe ad hoc signature won't work if the app is copied over the network to another Mac. You could try to remove the signature completely instead of adding an ad hoc signature before you package the app by running\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>codesign --remove-signature /path/to/OpenXTalk.app</code></pre></div>\nYou should then be able to open the app without the spctl stuff by ctrl-clicking and choosing Open. Of course, to completely remove the Gatekeeper warning, you would need to register as a developer with Apple and properly sign and notarise the app.<br>\nBy the way, I have no idea if the patch will work with OpenXTalk as is, as I've only tested it with LiveCode 9.6.3, but if the app still works after applying the patch, that's probably a good sign.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">",
+   "id": 4116,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T20:27:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you Tom. <br>\nYes, seems to work absolutely fine and builds 64bit Mac standalones without any complaints. <br>\nI will try your suggestions, but codesigning continues to be a headache, however I think Paul is looking into a developer certificate for OpenXTalk. <br>\n<br>\nYour patch seems to work fine in OpenXtalk lite as that is based on 9.6.3 community and the binaries themselves aren't modified, just the supporting stacks and resources over time, so I thought it would run exactly the same. <br>\n<br>\nI can't test on Sonoma myself. My Mac is too old / not powerful enough. However I may be able to borrow someone's Sonoma Mac, if I ask nicely, for testing next week.",
+   "id": 4117,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T20:54:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "I appreciate the background info, Tom. Thank you for taking the time to provide that.",
+   "id": 4118,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-20T21:38:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am going to attempt to patch LC Community 8.1.10 &amp; 9.6.3 on my iMac MacOS 12 and then transfer them via a USB drive to my Mac Mini MacOS 14:<br>\n<br>\nwhether that will work has yet to be seen.<br>\n<br>\nPortativity in one way or another would prove extremely useful. I wonder if patched things 'cannot' go funny being transferred over a network (presumably in a .7z, .zip, or other compressed format), if they cannot be transferred in a DMG disk image?<br>\n<br>\nIf that does NOT work I will try the patching directly on the MacOS 14 machine.<br>\n<br>\n[The main reason I am doing this is because the iMac 27\" has 2 big, additional monitors attached to it, while the Mac Mini has a very modest single monitor to it and real estate is at a premium.]",
+   "id": 4119,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T09:03:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: all done [mind you I wonder about 8.1.10], and it's time for a walk across the room:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1405\" class=\"postimage\" alt=\"Screenshot 2023-10-21 at 12.16.30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2023-10-21 at 12.16.30.png (620.99 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHot Damn: seems very slow to copy files [on my Linux boxes it seems about 5 times faster]:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1406\" class=\"postimage\" alt=\"Screenshot 2023-10-21 at 12.24.10.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2023-10-21 at 12.24.10.png (31.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd, presumably, things will take just as long on the otherside of the room . . . coffee time, obviously.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nAh: interestingly, NOT:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1407\" class=\"postimage\" alt=\"SShot 2023-10-21 at 12.32.52.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2023-10-21 at 12.32.52.png (31.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 4120,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T09:17:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<span style=\"color:#FF0000\"><strong class=\"text-strong\"><span>GREAT JOY!</span><br>\n</strong></span><br>\n<strong class=\"text-strong\"><span style=\"color:#0000FF\">LC 963</span></strong> runs<br>\n<br>\nLC 8.1.10 does not (but I am not surprised).<br>\n<br>\nBless you Tom, and forgive me that I doubted you.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nObviously the next question to ask is how you worked that out.<br>\n<br>\nAND further to this it is worth noting that<br>\n<br>\n\"The ad hoc signature\" worked perfectly alright when the app was transferred via a USB flash drive.<br>\n<br>\nOF COURSE, the next exercise is to see if this sort of thing works with OXT &amp; OXT Lite.<br>\n<br>\nI shall also have a go with LC 961 for the sake of 32-bit standalones.<br>\n<br>\nThe patched version of LC 963 also works without any obvious problems on MacOS 12: so this should be fine to<br>\nuse on pre-MacOS 14 versions to author standalones to run on MacOS 14: which is extremely valuable.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1408\" class=\"postimage\" alt=\"Screenshot 2023-10-21 at 12.57.13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2023-10-21 at 12.57.13.png (200.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 4121,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T09:37:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Since I am probably not allowed to publish it unchanged (with the LiveCode trademark included)</div></blockquote>\n\nThere is an interesting question, as, surely, even any open source derivative of LiveCode community has to, somehow, acknowledge LiveCode and LiveCode's role in that derivative?<br>\n<br>\nAfter all, LC 963 contains references to MetaCard, which, in and of itself, was NOT Open Source.",
+   "id": 4125,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T10:48:13+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=1414\" rel=\"nofollow ugc noopener\">patches_for_previous_versions.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.55 KiB) Downloaded 547 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Tom",
+   "author_id": 1742,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4121#p4121\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 21, 2023 9:37 am</span></cite>\nBless you Tom, and forgive me that I doubted you.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nYou're welcome, apology accepted!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4121#p4121\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 21, 2023 9:37 am</span></cite>\nObviously the next question to ask is how you worked that out.\n</div></blockquote>\nI attached the lldb debugger (included with Xcode) to LiveCode. It can show you exactly where the crash occurs. Then you can have it disassemble the machine code at that location and find out what the code was doing when it crashed. For the backdrop problem (which wasn't a crash) I looked up the Cocoa routine for arranging windows and then searched the code for places where that routine was called.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4121#p4121\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 21, 2023 9:37 am</span></cite>\nI shall also have a go with LC 961 for the sake of 32-bit standalones.\n</div></blockquote>\nThis won't work because the problematic routines won't be at the exact same locations in the machine code for other versions of LiveCode. But no worries, I have also finished and attached patches for the other two versions you mentioned. (I understand LC 961, but what is the advantage of 8.1.10? Just curious). Here are the updated instructions so you don't have to mess with all the paths yourself:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo xxd -r ~/Desktop/patch1_8_1_10.hex /Applications/LiveCode\\ Community\\ 8.1.10.app/Contents/MacOS/LiveCode-Community\nsudo xxd -r ~/Desktop/patch2_8_1_10.hex /Applications/LiveCode\\ Community\\ 8.1.10.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-32/Standalone.app/Contents/MacOS/Standalone-Community\nsudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 8.1.10.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-32/Standalone.app\nsudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 8.1.10.app\n\n\nsudo xxd -r ~/Desktop/patch1_9_6_1.hex /Applications/LiveCode\\ Community\\ 9.6.1.app/Contents/MacOS/LiveCode-Community\nsudo xxd -r ~/Desktop/patch2_9_6_1.hex /Applications/LiveCode\\ Community\\ 9.6.1.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-32/Standalone.app/Contents/MacOS/Standalone-Community\nsudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 9.6.1.app/Contents/Tools/Runtime/Mac\\ OS\\ X/x86-32/Standalone.app\nsudo codesign -f -s- --deep /Applications/LiveCode\\ Community\\ 9.6.1.app\n</code></pre></div>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4117#p4117\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Oct 20, 2023 8:54 pm</span></cite>\nYour patch seems to work fine in OpenXtalk lite as that is based on 9.6.3 community and the binaries themselves aren't modified, just the supporting stacks and resources over time, so I thought it would run exactly the same. \n</div></blockquote>\nAh, I see, in that case it should indeed work!",
+   "id": 4130,
+   "notices": [
+    "Last edited by Tom on Sat Oct 21, 2023 8:34 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T20:03:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The Advantage with 9.6.1 is that it can make 32-bit Mac standalones.<br>\n<br>\nThere is no obvious advantage with 8.1.10 (although I shall patch a copy with your wonderful tricks) beyond that it was 'there' on my MacOS Monterey iMac and I thought I would 'give it a bash'.<br>\n<br>\nHowever: I am not sure where to look for 'patch1_8_1_10.hex\" and 'patch1_9_6_1.hex'.",
+   "id": 4131,
+   "notices": [
+    "Last edited by richmond62 on Sun Oct 22, 2023 8:19 am, edited 1 time in total."
+   ],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T20:19:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am wondering about the legality of putting patched versions inside DMG images and making them publicly available.<br>\n<br>\nBUT I will defer to <span style=\"color:#0000BF\"><strong class=\"text-strong\">FourthWorld</strong></span> first.",
+   "id": 4132,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T20:23:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Tom",
+   "author_id": 1742,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4131#p4131\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 21, 2023 8:19 pm</span></cite>\nThere is no obvious advantage with 8.1.10 (although I shall patch a copy with your wonderful tricks) beyond that it was 'there' om my MacOS Monterey iMac and I thought I would 'give it a bash'.\n</div></blockquote>\nThat makes sense.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4131#p4131\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 21, 2023 8:19 pm</span></cite>\nHowever: I am not sure where to look for 'patch1_8_1_10.hex\" and 'patch1_9_6_1.hex'.\n</div></blockquote>\nOops, somehow the attachment got lost. I distinctly remember not having forgotten it. I must have clicked the wrong button somewhere. I have added the attachment above.",
+   "id": 4133,
+   "notices": [],
+   "subject": "Re: Fix for macOS Sonoma",
+   "time": "2023-10-21T20:38:17+00:00"
+  }
+ ],
+ "title": "Fix for macOS Sonoma"
+}

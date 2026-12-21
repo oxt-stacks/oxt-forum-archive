@@ -1,0 +1,187 @@
+{
+ "forum": 10,
+ "id": 1009,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "experiments with browser widget (Linux)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3154\" rel=\"nofollow ugc noopener\">browser-test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.91 KiB) Downloaded 602 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nThis might be a 'scatter-gun' approach, but using:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>zgrep 'install ' /var/log/dpkg.log* | sort | cut -f1,2,4 -d' ' &gt; ~/Desktop/Package.list</code></pre></div>\nI can dump a file to my desktop, with all the latest packages / libs I've installed by date order.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3155\" class=\"postimage\" alt=\"browser-linux.png\"></dt>\n\t\t\t\t\t\t<dd>browser-linux.png (273.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI eventually got the browser working (see above). I doubt it needs <em class=\"text-italics\">all</em> of these, so my next step is to test in a linux vm and see what I can whittle the installed list shown on the screenshot down to.",
+   "id": 7782,
+   "notices": [],
+   "subject": "experiments with browser widget (Linux)",
+   "time": "2024-04-04T12:02:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Getting the browser working in Linux is a well braw achievement.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 7783,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-04T13:26:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Transferring to a generic linux vm that it doesn't work on, first problem becomes evident:<br>\nCan't open the \"browser-test.oxtstack\" as it locks up oxt lite.<br>\n<br>\nSo, resaved a version without the browser widget - which just does the dependency checks.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3156\" rel=\"nofollow ugc noopener\">browser-deps-test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.64 KiB) Downloaded 465 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nFrom here, I'll now go through identifying which of these dependencies makes the browser widget work.<br>\nThe unticked things are the dependencies that didn't come included, so it's likely to be one of / combination of one of these:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3158\" class=\"postimage\" alt=\"comparison.png\"></dt>\n\t\t\t\t\t\t<dd>comparison.png (72.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTop pic is basics of what a new minimal distro comes with, underneath - what I'd installed on another computer to get it working.... so time will tell in due course.",
+   "id": 7784,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-04T15:34:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3159\" class=\"postimage\" alt=\"additional.png\"></dt>\n\t\t\t\t\t\t<dd>additional.png (6.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAfter installing these, I get the browser widget to show up (it renders the globe widget with the name 'browser' in). However, it's non-functional.<br>\nProbably because the following libraries are no longer available:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>The following package(s) are missing, or have been obsoleted:\nE: Unable to locate package python-all\nE: Unable to locate package libpython2.7\nE: Couldn't find any package by glob 'libpython2.7'\nE: Couldn't find any package by regex 'libpython2.7'\nE: Unable to locate package libpython2.7-dbg\nE: Couldn't find any package by glob 'libpython2.7-dbg'\nE: Couldn't find any package by regex 'libpython2.7-dbg'\nE: Unable to locate package libpython2.7-dev\nE: Couldn't find any package by glob 'libpython2.7-dev'\nE: Couldn't find any package by regex 'libpython2.7-dev'\nE: Unable to locate package libpython2-dev\nE: Unable to locate package libpython-all-dev\nE: Unable to locate package libpython2-dbg\nE: Unable to locate package libpython-all-dbg\nE: Unable to locate package python2.7-dbg\nE: Couldn't find any package by glob 'python2.7-dbg'\nE: Couldn't find any package by regex 'python2.7-dbg'\nE: Unable to locate package python2.7-dev\nE: Couldn't find any package by glob 'python2.7-dev'\nE: Couldn't find any package by regex 'python2.7-dev'\nE: Unable to locate package python2-dbg\nE: Unable to locate package python2-dev\nE: Unable to locate package python-all-dbg\nE: Package 'python-all-dev' has no installation candidate\nE: Unable to locate package libpython3.10-dev\nE: Couldn't find any package by glob 'libpython3.10-dev'\nE: Couldn't find any package by regex 'libpython3.10-dev'\nE: Unable to locate package python3.10-dev\nE: Couldn't find any package by glob 'python3.10-dev'\nE: Couldn't find any package by regex 'python3.10-dev'\nE: Unable to locate package libllvm11\nE: Unable to locate package libclang-common-11-dev\nE: Unable to locate package libclang-cpp11\nE: Package 'clang-11' has no installation candidate\nE: Unable to locate package libclang1-11\nE: Unable to locate package llvm-11-linker-tools\nE: Unable to locate package llvm-11\nE: Unable to locate package llvm-11-runtime\nE: Unable to locate package llvm-11-tools\nE: Unable to locate package llvm-11-dev\nE: Package 'libjpeg8-dev' has no installation candidate\nE: Package 'libjpeg-turbo8-dev' has no installation candidate\nE: Unable to locate package libtiffxx5\nE: Unable to locate package lib2geom1.1.0\nE: Couldn't find any package by glob 'lib2geom1.1.0'\nE: Couldn't find any package by regex 'lib2geom1.1.0'\nE: Unable to locate package libnetpbm10\nE: Package 'libturbojpeg' has no installation candidate\nE: Unable to locate package libmng2</code></pre></div>\n\nThis kind of stops anyone easily being able to install them, as not everyone is going to mess around with Synaptic, backporting libraries from older sources and adding runtimes with no verification signature.<br>\n<br>\nWhere does that leave me? Well - I have a plan-c. More on this another time. Reality is calling.",
+   "id": 7785,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-04T16:56:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Got a bit further this morning:<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/browser-test-new.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/otherstuff/bro ... st-new.mp4</a><br>\n<br>\nStill getting weird graphical glitches with the 'group' button, and the remnants of the green selector handles are for some reason left at the top when the browser activates. You can see that my terminal also produces a few graphics warning / crash errors. So, I have this to sort out.<br>\n<br>\nThis is a new widget though that I'm working on, to completely replace the Linux browser widget. <br>\nIt doesn't use the [Chrome / CEF] engine, it uses the midori browser instead.<br>\n<br>\nThis does not affect the Win and Mac version - it's only a change that will appear in the Linux version of OXT Lite.<br>\n<br>\nThe control appears like a standard button, so *shouldn't* cause any problems when saved into a stack, then opened on Mac and Win... more testing to follow.",
+   "id": 7788,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-05T08:21:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am more than happy to give that a go on my Xubuntu laptop: but, by what you say, it isn't quite at that stage yet.",
+   "id": 7791,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-05T09:02:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, not quite. I don't want to inflict this on anyone just yet...<br>\nI wasn't decided on what web-engine to use.<br>\n<br>\nAs we know, the CEF engine external is comparatively huge.<br>\n(221MB)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3161\" class=\"postimage\" alt=\"cef.png\"></dt>\n\t\t\t\t\t\t<dd>cef.png (7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(Plus, I seem to have an aversion to any browser that's Google-Chrome-based).<br>\n<br>\nIn my first alternative browser test (above), I tried using midori - built from source. This is smaller and comes in at 80MB, which is okay.... but, not as small as I wanted.<br>\n<br>\nI've just been experimenting with <a href=\"https://github.com/CobaltBSD/neosurf\" class=\"postlink\" rel=\"nofollow ugc noopener\">NeoSurf</a> (a fork of netsurf, focussed on security and privacy). Netsurf (and NeoSurf) use the lightweight Hubbub rendering engine, rather than webkit - which is why it's so small. (more on this further down).<br>\n<br>\nAfter compiling this, and creating an appimage of it, I can get it down to 2.7MB (which is a respectable size in my opinion).<br>\n<br>\nHere, I've adjusted my 'widget' - if you can call it that. It's not a full-on widget, as LCB syntax still evades me.<br>\nBut, you can see it loading a simple \"503 service unavailable\" page - which is just an html with CSS that I had knocking around. It works as a test though.<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Demo video:</span></strong><br>\n<a href=\"https://www.tsites.co.uk/otherstuff/minimal-web-engine.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/otherstuff/min ... engine.mp4</a><br>\n<br>\nI have a couple of hurdles to overcome:<br>\n<br>\n<strong class=\"text-strong\">1.</strong> How do I create a widget so that this control (which is essentially a preset, styled button as far as the stack format is concerned), is created when someone drags it off the tools palette? (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=7796#p7796\" class=\"postlink\" rel=\"nofollow ugc noopener\">I had a random idea about this here</a>)<br>\n<br>\n<strong class=\"text-strong\">2.</strong> How do I get this appimage to be bundled in a linux standalone at point of compiling a standalone within OXT Lite?<br>\n(I have a nasty feeling I have to change the standalone-builder scripts).<br>\n<br>\nI've tested this on 2 alternative linux distros, and a blank VM and seems to work well. Does not need any other dependencies. I've saved 218MB off the size of OXT Lite and essentially restored browser functionality for Linux, so that's pretty cool in my opinion. I think I'm getting there slowly.",
+   "id": 7792,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-05T14:19:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Further experimentation on what it takes to get the browser working. We are up to a ridiculous amount of possible dependencies. Some I've eliminated as not being relevant, but quite frankly - this is getting a bit silly now:<br>\n(<a href=\"https://mega.nz/folder/tW8XFRAL#31esdlR9IqJ0iyd3eysEAQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">links to browser tests</a>)<br>\nOf course, I'm hoping to reduce this list of possible suspects down - so we know what the bare-minimum is to get this working.<br>\n(hence why my logic in using the neosurf alternative to CEF, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=7792#p7792\" class=\"postlink\" rel=\"nofollow ugc noopener\">above</a>)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3189\" class=\"postimage\" alt=\"browser test 2.png\"></dt>\n\t\t\t\t\t\t<dd>browser test 2.png (129.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 7886,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-08T07:38:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I cannot help wondering if the 'weight' of the dependencies (plus the sheer bother of having to install them all) doesn't work out almost as 'expensively' as the thing you are removing?",
+   "id": 7888,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-08T08:45:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7888#p7888\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 08, 2024 8:45 am</span></cite>\nI cannot help wondering if the 'weight' of the dependencies (plus the sheer bother of having to install them all) doesn't work out almost as 'expensively' as the thing you are removing?\n</div></blockquote>\n\nYes, it really does. CEF takes over 220MB in itself, then these dependencies take 415MB too - that's just to support the bundled CEF browser in Linux which is included in LCC (and subsequently OXT). The 'nail in the coffin' as far as CEF support in Linux is concerned, is that if I make a standalone linux program on this machine (with a working browser widget), when I open that standalone on another linux machine without those dependencies, it won't actually render that browser window (just silently fails). Implying that the libraries aren't gathered up and included in the standalone.<br>\n<br>\nSo that's a pain, because it means in practical terms, if someone wants to create a standalone with a browser widget instance - then whoever runs that standalone is expected to install all that other stuff too. Which is <em class=\"text-italics\">very</em> far from ideal.<br>\n<br>\nWith the netsurf version above, it's 2.7MB and it's an appimage, so you don't need any dependencies - so this is by far my preferred way of doing it. It's getting closer to providing something 'that just works' (to coin a phrase). I've just got to work out how to package this up at the point of making a standalone, and we are back to a working solution as far as I can tell.<br>\n<br>\nI will have to include the original license documentation for netsurf in the Help menu &gt; About dialog &gt; License info, but that's not the end of the world.<br>\n<br>\nI've also placed a non-cef version <a href=\"https://mega.nz/folder/EHkVSYCJ#QskoQCVTFZma2QXeCRPG9Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">in the downloads folder</a>. You can see how much of a smaller download it is. Of course, it's sans any browser-related widgets or shenanigans as a result, but as these are going to be non-functional for most people anyway, I don't see the harm in removing them. (Other people may disagree, so that's why there's a traditional one with CEF still there).",
+   "id": 7889,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-08T08:56:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That is an excellent explanation, and I hope it makes as much sense to other prople reading it as it does to me.<br>\n<br>\nMy main worry was that you were investing a lot of time and effort in something that might have been unnecessary: and now it is crystal clear that what do are doing is highly desirable.<br>\n<br>\nBUT . . . the other Q I have is how that is going to work if one wishes to build standalones with the web-browser capacity for Windows or Macintosh on a Linux box.",
+   "id": 7890,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-08T09:16:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7890#p7890\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 08, 2024 9:16 am</span></cite>\nBUT . . . the other Q I have is how that is going to work if one wishes to build standalones with the web-browser capacity for Windows or Macintosh on a Linux box.\n</div></blockquote>\n\nThat is a good question. My thinking on those would be that the Win and Mac versions stay as they are, with CEF in Windows as that's working. The Mac versions use the built-in webkit api (included in the OS anyway), so there's nothing need to be done there.<br>\n<br>\nIf someone opens a stack that features a browser widget, in the non-CEF version of OXT Lite in Linux for example, OXT lite doesn't crash - it just does not attempt to render the browser widget (there's a blank space where the widget once was).<br>\n<br>\nThis is an improvement over including a non-functional-CEF in linux, as otherwise it would just lock up the stack and the IDE, which then had to be force quit with a task manager (not a good impression).<br>\n<br>\nWorking the other way around, if someone creates a 'new-browser' object with my netsurf-based widget as a stack on linux, saves that and opens it on MacOS or Windows, it just renders like a button with the web-browser globe (<a href=\"https://www.tsites.co.uk/otherstuff/minimal-web-engine.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">as shown in the above video</a>). It doesn't do anything when clicked on, apart from put up a dialog saying \"This browser object does not function in MacOS or Windows. It is only for the Linux version. Please replace this with a standard 'Browser' widget now\".<br>\n<br>\nOr better still, upon opening a stack with a 'new browser'-netsurf-widget, it gets automatically converted to a standard browser widget and replaced automatically on win and Mac os.",
+   "id": 7892,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-08T09:23:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7892#p7892\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 08, 2024 9:23 am</span></cite>\nOr better still, upon opening a stack with a 'new browser'-netsurf-widget, it gets automatically converted to a standard browser widget and replaced automatically on win and Mac os.\n</div></blockquote>\nQuoting myself here, but after looking into that - not sure how easy that would be.<br>\nPerhaps I'd have something built in to at least warn the user of any conversion... not sure yet.<br>\n<br>\nProgress continues. Quite a few number of changes to the neosurf OXT Lite implementation behind the scenes.<br>\nYou'll see it's grown from 2.6MB to 6MB unfortunately. This is to make it compatible with GTK+ and Wayland.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3281\" class=\"postimage\" alt=\"browser-progress.gif\"></dt>\n\t\t\t\t\t\t<dd>browser-progress.gif (783.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8184,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-04-23T12:04:01+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3505\" rel=\"nofollow ugc noopener\">LCC-OXT-test-deps.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(12.38 KiB) Downloaded 403 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just out of morbid curiosity more than anything, I thought I'd compile a list of all the dependencies LCC uses (and therefore OXT Lite uses) on linux during normal use.<br>\nThis is the result of a standard memory stack trace:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>lsof -P -T -p 19421 &gt; ~/Desktop/deps-dump.txt</code></pre></div>\n(where 19421 is the process ID of your currently running LCC/OXT Lite program on linux)<br>\n<br>\nI then put a stack together so you can check for dependencies....<br>\n<br>\nHang on a minute, I bet you are thinking, If I'm running LCC/OXT then surely I already have all the dependencies I need?<br>\nWell - kind of. OXT and LCC will run without some of these but will silently generate errors if the libraries aren't available.<br>\n<br>\nIf nothing else, it might be useful if we want OXT to run on more exotic OS choices in future.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3504\" class=\"postimage\" alt=\"screenshot.gif\"></dt>\n\t\t\t\t\t\t<dd>screenshot.gif (18.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8497,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-05-06T17:40:30+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3506\" rel=\"nofollow ugc noopener\">browser-new-linux-oxtlite.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(39.75 KiB) Downloaded 410 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, but what of the browser on Linux you may ask.<br>\nWell - it's a bit of a case of one step forward, 2 steps back.<br>\n<br>\nI can get the browser to load and integrate it (simplistically) into a stack, however whereas the window transition was seamless for some linux distros, it didn't work for all of them and popped open into a new window.<br>\nSo this is the step back, while I essentially ponder how to embed a program in something like an iframe (to use web terminology) in a stack.<br>\n<br>\nNote: you will need to be running Linux as an OS (but I'm sure you guessed that), and have OXT Lite 1.04 (or greater) to try this stack attached.",
+   "id": 8498,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-05-06T17:43:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8498#p8498\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 06, 2024 5:43 pm</span></cite>\nAh, but what of the browser on Linux you may ask.<br>\nWell - it's a bit of a case of one step forward, 2 steps back.<br>\n<br>\nI can get the browser to load and integrate it (simplistically) into a stack, however whereas the window transition was seamless for some linux distros, it didn't work for all of them and popped open into a new window.<br>\nSo this is the step back, while I essentially ponder how to embed a program in something like an iframe (to use web terminology) in a stack.<br>\n<br>\nNote: you will need to be running Linux as an OS (but I'm sure you guessed that), and have OXT Lite 1.04 (or greater) to try this stack attached.\n</div></blockquote>\n\nSo this widget uses a command line to open shell command to create a browser engine window (and can possibly attach that window to a stack window on compatible distros)? It does seem like these problems come when with attaching external process windows to the stack window, but only on certain distros. On Pantheon / Elementary OS the OXT browser widget-widget actually shows two window frames.",
+   "id": 8511,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-05-07T15:44:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I wasnt happy with the result. I was using xdotool to hide the browser's window title and set the frame to 0, while also anchoring it to the absolute screen rect of the browser widget passed from OXT. <br>\nHowever doesn't seem to work on all distros, and doesn't support totally frameless wds on 'buntu distros, so I'd disabled the wd merge part. At the moment this just provides a streamlined minimal way of popping a non-blocking browser shell with a url from the stack, but I hope it can eventually do a lot more. Either way, it's still an improvement on the original behaviours of locking up the IDE. It's not how I want it to be though. Currently there's a bug with the neo browser, where it can't hide the url bar, but this is coming in the next version - so I'll update the 6mb appimage when that's available.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5419\" rel=\"nofollow ugc noopener\">browser-new-linux-oxtlite.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(39.81 KiB) Downloaded 270 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5420\" class=\"postimage\" alt=\"basic-browser.png\"></dt>\n\t\t\t\t\t\t<dd>basic-browser.png (33.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow, if I wanted to do it 'properly', I'm so so close. I wonder if you can help me out Paul. This looks like a LCB message. Do you know what would cause that? - this is when trying to load the browser, with the dependencies on linux installed.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5421\" class=\"postimage\" alt=\"lcberror.png\"></dt>\n\t\t\t\t\t\t<dd>lcberror.png (56.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8517,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2024-05-07T21:56:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8517#p8517\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 07, 2024 9:56 pm</span></cite>\nYes, I wasnt happy with the result. I was using xdotool to hide the browser's window title and set the frame to 0, while also anchoring it to the absolute screen rect of the browser widget passed from OXT. <br>\nHowever doesn't seem to work on all distros, and doesn't support totally frameless wds on 'buntu distros, so I'd disabled the wd merge part. At the moment this just provides a streamlined minimal way of popping a non-blocking browser shell with a url from the stack, but I hope it can eventually do a lot more. Either way, it's still an improvement on the original behaviours of locking up the IDE. It's not how I want it to be though. Currently there's a bug with the neo browser, where it can't hide the url bar, but this is coming in the next version - so I'll update the 6mb appimage when that's available.<br>\n<br>\nbrowser-new-linux-oxtlite.oxtstack<br>\nbasic-browser.png<br>\n<br>\nNow, if I wanted to do it 'properly', I'm so so close. I wonder if you can help me out Paul. This looks like a LCB message. Do you know what would cause that? - this is when trying to load the browser, with the dependencies on linux installed.<br>\n<br>\nlcberror.png\n</div></blockquote>\n\nI have no idea what I was doing when this thread was posted, sorry I missed it!<br>\n<br>\nThe LCB code is erroring there because it's trying to pass something other than an C Pointer to something expecting to recieve a C Pointer (the tFactory), if you change that parameter to ' in tMyWhatever as <strong class=\"text-strong\">optional</strong> Pointer' the 'optional' tells it to accept 'nothing' (a null pointer) as well as a valid Pointer, so that way it does not throw an error if you don't pass it valid pointer (but it also probably won't work as expected if it needs a valid pointer to work). If you use 'optional' then you can add a check to ensure what you have is an actual Pointer and not 'nothing' / null (you can use 'log command' to just log it to the Extension builder stacks log field)<br>\n<br>\nThe problem I've always had with the Browser Widget on any Linux is that the Keyboard-input focus gets lost (NOT the mouse focus, that works) and I can't get it back (not even with JavaScript) until the HTML page is reloaded (not a desirable behavior). On one or two Linux distros (like Elementary OS for example) there's additional problem with off screen drawing buffer appearing as a separate window. I suspect the problem is on the Engine 'Factory' that creates Browser Intances. The Browser Widget's LCB code is actually fairly sparse, it mostly just using the FFI to bind to the Engine's internal Browser Factory.",
+   "id": 17773,
+   "notices": [],
+   "subject": "Re: experiments with browser widget (Linux)",
+   "time": "2025-12-05T02:19:27+00:00"
+  }
+ ],
+ "title": "experiments with browser widget (Linux)"
+}

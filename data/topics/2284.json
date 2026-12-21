@@ -1,0 +1,77 @@
+{
+ "forum": 7,
+ "id": 2284,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Systemless, written in Rust can compiled to web assembly, it runs classic macOS software for System 1.x to 9, but it's NOT a full emulated environment, it's a classic-macOS compatibility layer!<br>\nHere's an example of it running a classic mac game in your browser<br>\n<a href=\"https://systemless.org/marathon/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://systemless.org/marathon/</a><br>\n<br>\nI believe this is what HyperZebra (<a href=\"https://openxtalk.org/forum/viewtopic.php?p=26437#p26437\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=26437#p26437</a>) based its classic compatibility layer on.",
+   "id": 26520,
+   "notices": [],
+   "subject": "Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-18T21:36:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Want a Native-ish standalone HyperCard (or most any other Classic macOS System 9 and bellow) app on a modern platform or web?\n<blockquote class=\"uncited\"><div>\nBecause Systemless is a ROM-free, System-free runtime written in Rust rather than a full hardware emulator, you can distribute a classic 68K or PowerPC game as a standalone macOS .app bundle by wrapping the systemless binary alongside your game archive (.sit, .bin, .img, or .iso), or run it in a browser using its WebAssembly frontend.<br>\n(Note: Systemless is licensed under GPL-3.0-or-later, so distributing a compiled binary alongside a game requires complying with GPLv3 source-disclosure terms for the runtime itself.)<br>\n<br>\nOption 1: Packaging as a Standalone macOS .app Bundle<br>\n<br>\nOn macOS, Systemless automatically extracts the guest application's name, icon, and menu bar to integrate natively with the Dock and top menu bar. Because it has no external runtime dependencies on macOS, you can build a self-contained .app bundle manually without Xcode.<br>\n<br>\n1. Create the Bundle Directory Structure<br>\n<br>\nCreate the standard macOS bundle folders in your terminal:<br>\nbash<br>\nmkdir -p \"MyClassicGame.app/Contents/MacOS\"<br>\nmkdir -p \"MyClassicGame.app/Contents/Resources\"<br>\n<br>\n2. Add the Runtime and Game Archive<br>\n<br>\n1. Copy the binary: Grab the systemless binary for your target architecture (arm64 or x86_64—or use lipo to combine both from Systemless GitHub Releases into a Universal binary) and place it inside Contents/MacOS/systemless.<br>\n2. Copy the game: Place your StuffIt (.sit), MacBinary (.bin), or disk image archive inside Contents/Resources/ (e.g., game.sit). If the game requires a secondary CD-ROM image, include that in Resources/ as well.<br>\n<br>\n3. Create the Launcher Script<br>\n<br>\nCreate an executable shell script at Contents/MacOS/launch that invokes Systemless with your bundled files:<br>\nbash<br>\n#!/bin/bash<br>\nDIR=\"$(cd \"$(dirname \"$0\")\" &amp;&amp; pwd)\"<br>\nRESOURCES=\"$DIR/../Resources\"<br>\n<br>\nexec \"$DIR/systemless\" \\<br>\n  --fullscreen \\<br>\n  \"$RESOURCES/game.sit\"<br>\n(Optional flags: add --mount \"$RESOURCES/disc.iso\" if the title checks for a CD-ROM volume, or --prefer-68k / --prefer-powerpc for Fat binaries.)<br>\nMake both the binary and launcher executable:<br>\nbash<br>\nchmod +x \"MyClassicGame.app/Contents/MacOS/systemless\"<br>\nchmod +x \"MyClassicGame.app/Contents/MacOS/launch\"<br>\n<br>\n4. Add Info.plist (and Icon)<br>\n<br>\nCreate Contents/Info.plist pointing CFBundleExecutable to your launch script:<br>\nxml<br>\n&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;<br>\n&lt;!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"<a href=\"http://apple.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://apple.com</a>\"&gt;<br>\n&lt;plist version=\"1.0\"&gt;<br>\n&lt;dict&gt;<br>\n    &lt;key&gt;CFBundleExecutable&lt;/key&gt;<br>\n    &lt;string&gt;launch&lt;/string&gt;<br>\n    &lt;key&gt;CFBundleIdentifier&lt;/key&gt;<br>\n    &lt;string&gt;com.example.myclassicgame&lt;/string&gt;<br>\n    &lt;key&gt;CFBundleName&lt;/key&gt;<br>\n    &lt;string&gt;My Classic Game&lt;/string&gt;<br>\n    &lt;key&gt;CFBundleIconFile&lt;/key&gt;<br>\n    &lt;string&gt;AppIcon&lt;/string&gt;<br>\n    &lt;key&gt;CFBundlePackageType&lt;/key&gt;<br>\n    &lt;string&gt;APPL&lt;/string&gt;<br>\n    &lt;key&gt;NSHighResolutionCapable&lt;/key&gt;<br>\n    &lt;true/&gt;<br>\n&lt;/dict&gt;<br>\n&lt;/plist&gt;<br>\n• Saves: Desktop saves automatically persist per archive SHA-256 hash in ~/Library/Application Support/Systemless/saves/, so users will not lose progress if they move the .app bundle.<br>\n• Distribution: Before sharing the .app with others on macOS, ad-hoc sign it (codesign --force --deep --sign - MyClassicGame.app) so Gatekeeper doesn't flag it as damaged.<br>\n<br>\nOption 2: Packaging to Run in a Browser (WebAssembly)<br>\n<br>\nThe Systemless Repository includes a complete WebAssembly frontend and catalogue system inside its www/ directory (which powers the hosted demos on Systemless.org).<br>\n1. Clone and inspect www/: Clone benletchford/systemless and follow the local build workflow documented in www/README.md to compile the Rust runtime crate (systemless with default GUI features disabled) to wasm32-unknown-unknown.<br>\n2. Bundle the game asset: The web runner fetches your unmodified .sit, .bin, or disk image archive over HTTP and loads its bytes into the in-memory HFS Virtual File System (MacintoshSession::load_bytes). Host your game archive as a static asset alongside the compiled .wasm and JS glue files.<br>\n3. Configure catalogue metadata: Add an entry in www/catalogue/ (or pass your archive URL directly to your custom web wrapper) specifying default flags such as screen dimensions (640x480 vs. 800x600), architecture preference (68K or PPC), and input mappings (like --arrows-as-numpad).<br>\n4. Save persistence: In the browser, Systemless exposes VFS file snapshots (vfs_file_summaries / vfs_file_snapshot) that the web frontend serializes to browser storage (such as IndexedDB or localStorage) between sessions.<br>\n(Note: If your game has clean redistribution rights, you can also submit a pull request to www/catalogue/incoming/ in the upstream repository to have it hosted directly on Systemless.org.)\n</div></blockquote>\n\nI'm thinking it would be cool to make an app that uses Systemless to package classic macOS apps wrapped as standalone apps (for each of the platforms that Systemless supports). That would make it easier/automatic to wrap them, and bundle any needed resources (such as an disc image of a game's CDROM .iso, which was some times a titles only 'copy-protection'). Anyway, I think its would be funky and cool to make HyperCard (or SuperCard, Oracle Media Objects, MetaCard, etc. if you prefer) act somewhat like a modern app on modern platforms. Systemless is NOT an full macOS emulator, it's more like a Classic-macOS-compatibility-layer VM/runtime engine so we can treat it like any command line tool and wrap in GUI app dressings just like we can with many other CLI binaries (like a Python runtime for example).",
+   "id": 26780,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-23T13:27:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Essentially, like Wineskin is for Wine, but for macs.<br>\nI'm waiting for someone to make \"kororā\" -- Like wine, but a tiny native Linux environment on MacOS.<br>\n<br>\nEssentially, all workarounds for someone else to do the codesigning, and run Windows, legacy macOS apps, and Linux apps -- anything to get around Apple's walled garden.",
+   "id": 26802,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-23T17:36:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That systemless looks extremely impressive.<br>\n<br>\nWhat is unclear to me is if that is Mac ARM-only, or runs on Mac Intel as well.<br>\n<br>\nI would like to install it.<br>\n<br>\nI am not interested in computer games (well, except Myst and its knock-offs), so want to use it to poke around in some HyperCard stacks, and so on.",
+   "id": 26811,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-23T19:24:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote class=\"uncited\"><div>Release archives and SHA-256 checksums are available on GitHub Releases for macOS, Linux (GNU), and Windows (MSVC), each on x86-64 and ARM64. Linux binaries require glibc 2.35 or newer and the ALSA runtime library (libasound2 on Ubuntu 22.04).</div></blockquote>\n\nSo yes, it will work on Mac Intel.",
+   "id": 26813,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-23T19:33:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Yes, I think this is very much like Wine, and my idea is to build a WineSkin-like tool to go along with it.<br>\n<br>\nIt's main goal seems to be for playing games, but that inherently means it's quite capable of running most classic mac apps, not just games. I was running Opcode's Studio Vision AV on it (which I purchased from Musician-store for $425 around 1993 or 94, I still have the box and all), sort of a 1990s equivalent to GarageBand.<br>\n<br>\nIf you ONLY want to play around with HyperCard and have HC stacks work just as they did on Classic, then you might also want to give HyperZebra a try. It's an HyperCard Clone written in JAVA (no Java install needed to run it though), with extra features like SVG support, and 68k/PowerPC code translation so many XCMDs and XFCNs work exaclty as they did in the 90s, and much like Systemles, HZ can also run Classic macOS apps, launched them from it's Home Stack.<br>\n<br>\nAt first I thought that HyperZebra was using Systemless under the hood, but nope, they're completely independent projects. Systemless is built with Rust, HyperZebra is built in Java, but they both run classic macOS apps without a full classic macOS System required. No Mac-toolbox ROM dump needed for either. Not sure if one is better, faster. or more accurate than the other. With HyperZebra it allows for adding more parts from a Classic macOS system, like extensions and control panels (the ones that don't need hardware access), fonts, Appearance Manager / Kaleidoscope themes, etc. can be 'installed' into like a system cache folder, I haven't played around with Systemless that much yet. I would be interested in seeing some benchmark tests comparing the two.",
+   "id": 26870,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-24T03:13:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I tried systemless with Runtime Revolution, of which I dug out of my backup drives since I'd purchased 1.1 back in the day. It ran without so much as a backwards glance on the M1 ARM mac after installing via brew.<br>\n<br>\nI haven't tried systemless in Linux yet, however I'd rather that was an appimage there. I may yet look into that, but it's a great thing to have in the toolkit.",
+   "id": 26888,
+   "notices": [],
+   "subject": "Re: Systemless, a classic-macOS compatibility layer.",
+   "time": "2026-11-24T08:28:30+00:00"
+  }
+ ],
+ "title": "Systemless, a classic-macOS compatibility layer."
+}

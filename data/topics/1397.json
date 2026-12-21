@@ -1,0 +1,37 @@
+{
+ "forum": 7,
+ "id": 1397,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6614\" class=\"postimage\" alt=\"SShot 2025-03-17 at 15.19.33.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2025-03-17 at 15.19.33.png (30.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nCertainly NOT in the LCC 963 Dictionary: nor in the LCC 66 Dictionary.<br>\n<br>\nAS that reference does NOT tell us how to use the term . . .",
+   "id": 14160,
+   "notices": [],
+   "subject": "High School Dropout",
+   "time": "2025-03-17T13:21:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In LiveCode, the experimental assert command was introduced as a debugging tool to help developers verify conditions within their scripts during runtime. It was primarily used for testing and debugging purposes by checking whether a given expression evaluated to true. If the condition was false, LiveCode would throw an assertion error, halting execution and making it easier to detect logic errors in code.<br>\n<br>\nThat's how it was supposed to work, and with Development menu &gt; script debugger mode on, it was supposed to test if certain conditions were true. For example:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put 5 into x\n   assert x &gt; 3  -- Passes, so nothing happens\n\n   put 2 into y\n   try\n      assert y &gt; 3  -- This will fail\n   catch error e\n      answer \"Assertion failed: \" &amp; e\n   end try\nend mouseDown</code></pre></div>\n\n<br>\nBut it does not seem to work and is not properly implemented.<br>\n<br>\nI did find a way to force it to work though, by writing my own function for it.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown\n   put 2 into y\n   myAssert y &gt; 3, \"y should be greater than 3\"\nend mouseDown\n\ncommand myAssert pCondition, pMessage\n   if not pCondition then\n      put \"NO, Assertion failed: \" &amp; pMessage\n   else\n      put \"YES, Assertion passed: \" &amp; pMessage\n   end if\nend myAssert\n</code></pre></div>\n\nYou give it an assertion to test (in the mousedown handler I'm asserting that 2 is more than 3)<br>\nIf you run that, you'll see that it'll of course fail. Change the 2 to a 5 and it'll pass. It's really just meant as a way to verify something.",
+   "id": 14161,
+   "notices": [],
+   "subject": "Re: High School Dropout",
+   "time": "2025-03-17T15:34:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Extension Builder also has an 'assert' keyword that is used for testing input parameters and then can be used to report back errors to the script engine if an unsupported value was passed in to a function<br>\n<br>\nIt looks something like this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>handler myMIDIFunction( in pPitch as integer) returns optional any\n      assert that pPitch &gt; 0 and pPitch &lt; 128 because \"the pitch parameter must be an integer between 1 and 127\"\n      --\nend handler</code></pre></div>\nif a script passes 129 as the parameter pPitch to that function, the script would throw an error with the message that follows the keyword 'because'.<br>\n<br>\nI hadn't realize it was a keyword in the regular xTalk script interpreter side as well.",
+   "id": 14168,
+   "notices": [],
+   "subject": "Re: High School Dropout",
+   "time": "2025-03-18T01:46:35+00:00"
+  }
+ ],
+ "title": "High School Dropout"
+}
