@@ -37,6 +37,17 @@ BASE = "https://openxtalk.org/forum/"
 USER_AGENT = "oxt-forum-archive/1.0 (+https://github.com/oxt-stacks/oxt-forum-archive)"
 
 
+class Refused(Exception):
+    """The forum's server refused the archiver itself (not a missing page)."""
+
+
+def refusal(url, code, headers, body):
+    """Say what refused us, so a block can be told from a broken page."""
+    who = headers.get("Server", "?") if headers else "?"
+    text = phpbb.text_of(body)[:300]
+    return Refused(f"{url}: HTTP {code} from server {who!r}: {text!r}")
+
+
 class Gone(Exception):
     """The forum answered that the page does not exist (for a guest)."""
 
@@ -63,6 +74,8 @@ class Fetcher:
                 body = e.read().decode("utf-8", "replace")
                 if e.code in (403, 404) and phpbb.is_missing_topic(body):
                     raise Gone(url)
+                if e.code in (401, 403):
+                    raise refusal(url, e.code, e.headers, body) from None
                 if e.code < 500 and e.code != 429:
                     raise
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
