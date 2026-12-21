@@ -82,10 +82,17 @@ jobs:
             echo "Nothing new on the forum."
             exit 0
           fi
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Archive the forum, $(date -u +%Y-%m-%d)"
-          git push origin HEAD:main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Archive the forum, $(date -u +%Y-%m-%d)"
+          # main may have moved while the forum was read (a merged change
+          # to tools/); data/ is only ever written here, so rebasing onto
+          # it cannot conflict.
+          for try in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
 
   build:
     needs: [test, archive]
