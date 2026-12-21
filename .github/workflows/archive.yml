@@ -1,0 +1,130 @@
+# Copy the public posts of the OpenXTalk forum once a day, with every
+# attached file and picture, and publish them as a static site on
+# GitHub Pages.
+#
+# Why this is safe:
+# - No secrets. The forum is read as a guest; the only credential is
+#   this run's own GITHUB_TOKEN.
+# - Each job gets only the permissions it uses: `archive` may write to
+#   the repository (to commit data/ and add attached files to its
+#   releases), `deploy` may publish Pages, and
+#   `test` and `build` may only read.
+# - Pull requests only run the tests, with no write permission.
+# - Words from the forum are data. build_site.py escapes every one and
+#   cleans every post body against an allowlist; the pages forbid any
+#   script but the site's own (Content-Security-Policy).
+# - Every action is pinned to a commit.
+
+name: Archive the forum
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily, 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      max_files:
+        description: "Most attached files and pictures to copy in this run"
+        default: "1500"
+  push:
+    branches: [main]
+    paths: ["tools/**", ".github/workflows/archive.yml"]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: archive-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests
+        run: python3 -W error::ResourceWarning -m unittest discover -s tools/tests
+
+  archive:
+    # A push to main only rebuilds the pages from the data already here.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Read the forum
+        run: python3 tools/archive.py --data data --delay 1.0 --refresh 250
+      - name: Copy attached files and pictures
+        # Into this repository's releases, not its history or the Pages
+        # site, which both have size limits the files would pass.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAX_FILES: ${{ inputs.max_files || '1500' }}
+        run: |
+          case "$MAX_FILES" in ''|*[!0-9]*) echo "max_files must be a number"; exit 1;; esac
+          python3 tools/attachments.py --repo "$GITHUB_REPOSITORY" --data data --delay 1.0 \
+            --max-files "$MAX_FILES" --max-bytes 4000000000
+      - name: Commit what was read
+        # Also after a failed or timed-out run: every file written is complete,
+        # so a long first run keeps the topics it got through.
+        if: always()
+        run: |
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "Nothing new on the forum."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Archive the forum, $(date -u +%Y-%m-%d)"
+          git push origin HEAD:main
+
+  build:
+    needs: [test, archive]
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      needs.test.result == 'success' &&
+      (needs.archive.result == 'success' || needs.archive.result == 'skipped' || needs.archive.result == 'failure')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      built: ${{ steps.have.outputs.data }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Is there an archive yet?
+        id: have
+        # Before the first archive run there is nothing to publish.
+        run: echo "data=$([ -f data/state.json ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Build the pages
+        if: steps.have.outputs.data == 'yes'
+        run: python3 tools/build_site.py --data data --out site
+      - if: steps.have.outputs.data == 'yes'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.built == 'yes'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
