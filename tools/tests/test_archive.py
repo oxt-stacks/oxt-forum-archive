@@ -394,6 +394,56 @@ class Attachments(unittest.TestCase):
         finally:
             attachments.urllib.request.urlopen = real
 
+    def fake_api(self, answers):
+        """Releases whose HTTP calls are answered, in order, from `answers`."""
+        import io
+        import urllib.error
+        rel = attachments.Releases("o/r", "t")
+        rel._ids["attachments-000"] = 9
+        rel.sleep = lambda s: None
+        calls = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_open(req, timeout):
+            calls.append((req.get_method(), req.full_url))
+            a = answers.pop(0)
+            if isinstance(a, int):
+                raise urllib.error.HTTPError(req.full_url, a, "x", {}, io.BytesIO(b"{}"))
+            if isinstance(a, Exception):
+                raise a
+            return Resp(json.dumps(a).encode() if a is not None else b"")
+        real = attachments.urllib.request.urlopen
+        attachments.urllib.request.urlopen = fake_open
+        self.addCleanup(setattr, attachments.urllib.request, "urlopen", real)
+        return rel, calls
+
+    def test_a_half_sent_asset_is_sent_again(self):
+        # The second full run stopped on 422: the first run had died in the
+        # middle of uploading that file, leaving a broken asset of its name.
+        import http.client
+        rel, calls = self.fake_api([
+            422,
+            http.client.RemoteDisconnected("Remote end closed connection without response"),
+            [{"id": 5, "name": "7-a.png", "state": "starter", "size": 0}],
+            None,
+            {"id": 6, "browser_download_url": "https://github.com/o/r/releases/download/attachments-000/7-a.png"}])
+        got = rel.upload("attachments-000", "7-a.png", b"png", "image/png")
+        self.assertEqual(got["asset_id"], 6)
+        self.assertEqual([c[0] for c in calls], ["POST", "GET", "GET", "DELETE", "POST"])
+
+    def test_a_whole_existing_asset_is_kept(self):
+        rel, calls = self.fake_api([
+            422, [{"id": 5, "name": "7-a.png", "state": "uploaded", "size": 3,
+                   "browser_download_url": "https://github.com/x"}]])
+        self.assertEqual(rel.upload("attachments-000", "7-a.png", b"png", "image/png")["asset_id"], 5)
+        self.assertEqual(len(calls), 2)
+
     def test_a_run_stops_at_its_limits(self):
         self.topic(1, "".join(f'<a href="https://openxtalk.org/forum/download/file.php?id={i}">x</a>' for i in range(10)))
         forum = FakeForumFiles({i: (b"x" * 100, "f", "text/plain") for i in range(10)})

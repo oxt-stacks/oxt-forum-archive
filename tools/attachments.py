@@ -30,6 +30,7 @@ import argparse
 import glob
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
@@ -209,11 +210,20 @@ class Releases:
             except urllib.error.HTTPError as e:
                 wait = rate_limit_wait(e, attempt)
                 if wait is None:
-                    raise
+                    if e.code < 500 or attempt == 5:
+                        raise
+                    wait = 30 * (attempt + 1)  # GitHub's own hiccup
                 if wait > self.MAX_WAIT:
                     raise RateLimited(url) from e
-                print(f"  GitHub rate limit; waiting {wait:.0f} s", file=sys.stderr)
+                print(f"  GitHub said {e.code}; waiting {wait:.0f} s", file=sys.stderr)
                 self.sleep(wait)
+            except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError) as e:
+                # The second full run died on "Remote end closed connection
+                # without response" from GitHub's API.
+                if attempt == 5:
+                    raise
+                print(f"  GitHub connection failed ({e}); trying again", file=sys.stderr)
+                self.sleep(30 * (attempt + 1))
         raise RateLimited(url)
 
     sleep = staticmethod(time.sleep)
@@ -249,6 +259,10 @@ class Releases:
             if e.code != 422:  # 422: an asset of that name is there already (an interrupted run)
                 raise
             a = self.find(rid, name)
+            if a.get("state") != "uploaded" or a.get("size") != len(body):
+                # Left half-sent by a run that stopped mid-upload: send it again.
+                self.delete(a["id"])
+                a = self._call("POST", url, body, ctype)
         return {"asset_id": a["id"], "url": a["browser_download_url"]}
 
     def find(self, rid, name):
