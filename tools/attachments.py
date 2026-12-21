@@ -156,8 +156,38 @@ class Forum:
             return None
 
 
+class RateLimited(Exception):
+    """GitHub asked us to slow down and kept asking; the rest waits for the next run."""
+
+
+def rate_limit_wait(error, attempt):
+    """Seconds to wait if `error` is GitHub's rate limit, else None.
+
+    GitHub limits how fast content may be created (a few hundred uploads
+    an hour) and answers 403 or 429 when that is passed, saying how long
+    to wait in Retry-After or x-ratelimit-reset."""
+    if error.code not in (403, 429):
+        return None
+    headers = error.headers or {}
+    body = ""
+    try:
+        body = error.read().decode("utf-8", "replace").lower()
+    except Exception:  # noqa: BLE001 - the body is only a hint
+        pass
+    if "rate limit" not in body and not headers.get("Retry-After") and headers.get("x-ratelimit-remaining") != "0":
+        return None
+    if headers.get("Retry-After", "").isdigit():
+        return int(headers["Retry-After"]) + 5
+    reset = headers.get("x-ratelimit-reset", "")
+    if headers.get("x-ratelimit-remaining") == "0" and reset.isdigit():
+        return max(int(reset) - time.time(), 0) + 5
+    return 60 * 2 ** attempt
+
+
 class Releases:
     """The GitHub releases that hold the files (REST API, GITHUB_TOKEN)."""
+
+    MAX_WAIT = 20 * 60  # longer than this, and the next day's run carries on
 
     API = "https://api.github.com"
 
@@ -170,10 +200,23 @@ class Releases:
                    "X-GitHub-Api-Version": "2022-11-28", "User-Agent": USER_AGENT}
         if body is not None:
             headers["Content-Type"] = ctype
-        req = urllib.request.Request(url, data=body, method=method, headers=headers)
-        with urllib.request.urlopen(req, timeout=600) as r:
-            text = r.read()
-            return json.loads(text) if text else None
+        for attempt in range(6):
+            req = urllib.request.Request(url, data=body, method=method, headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    text = r.read()
+                    return json.loads(text) if text else None
+            except urllib.error.HTTPError as e:
+                wait = rate_limit_wait(e, attempt)
+                if wait is None:
+                    raise
+                if wait > self.MAX_WAIT:
+                    raise RateLimited(url) from e
+                print(f"  GitHub rate limit; waiting {wait:.0f} s", file=sys.stderr)
+                self.sleep(wait)
+        raise RateLimited(url)
+
+    sleep = staticmethod(time.sleep)
 
     def release_id(self, tag):
         if tag not in self._ids:
@@ -250,8 +293,9 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
 
     todo = sorted(a for a in wanted if due(a))
     copied = sent = 0
+    limited = False
     for n, aid in enumerate(todo, 1):
-        if copied >= max_files or sent >= max_bytes:
+        if copied >= max_files or sent >= max_bytes or limited:
             break
         got = forum.download(aid)
         if got is None:
@@ -259,7 +303,11 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
         else:
             body, filename, ctype = got
             tag = tag_for(aid)
-            stored = releases.upload(tag, asset_name(aid, filename), body, ctype)
+            try:
+                stored = releases.upload(tag, asset_name(aid, filename), body, ctype)
+            except RateLimited:
+                limited = True
+                break
             held[aid] = {"name": filename, "type": ctype, "size": len(body), **stored}
             copied += 1
             sent += len(body)
@@ -288,7 +336,7 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
 
     pcopied = 0
     for n, url in enumerate(sorted(u for u in pwanted if pdue(u)), 1):
-        if copied + pcopied >= max_files or sent >= max_bytes:
+        if copied + pcopied >= max_files or sent >= max_bytes or limited:
             break
         got = forum.picture(url)
         if got is None:
@@ -296,7 +344,11 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
         else:
             body, ctype = got
             key = picture_key(url)
-            stored = releases.upload(picture_tag(key), picture_name(key, url), body, ctype)
+            try:
+                stored = releases.upload(picture_tag(key), picture_name(key, url), body, ctype)
+            except RateLimited:
+                limited = True
+                break
             pics[url] = {"type": ctype, "size": len(body), **stored}
             pcopied += 1
             sent += len(body)
@@ -305,7 +357,10 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
     save(ppath, dict(sorted(pics.items())))
     pleft = len([u for u in pwanted if pdue(u)])
     print(f"pictures: {pcopied} copied, {pleft} still to copy", file=sys.stderr)
-    return {"copied": copied, "removed": removed, "left": left, "pictures": pcopied, "pictures_left": pleft}
+    if limited:
+        print("GitHub kept asking to slow down; the next run carries on.", file=sys.stderr)
+    return {"copied": copied, "removed": removed, "left": left,
+            "pictures": pcopied, "pictures_left": pleft, "limited": limited}
 
 
 def main():

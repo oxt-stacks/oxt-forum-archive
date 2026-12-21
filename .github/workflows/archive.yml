@@ -124,7 +124,9 @@ jobs:
 
   deploy:
     needs: build
-    if: needs.build.outputs.built == 'yes'
+    # always(): a failed archive step upstream must not stop publishing
+    # what was committed (success() looks at every job before this one).
+    if: always() && needs.build.result == 'success' && needs.build.outputs.built == 'yes'
     runs-on: ubuntu-24.04
     permissions:
       pages: write

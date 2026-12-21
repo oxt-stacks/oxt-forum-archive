@@ -333,6 +333,57 @@ class Attachments(unittest.TestCase):
         self.assertEqual(sorted(read_json(os.path.join(self.dir, "pictures.json"))), [smile])
         self.assertEqual(len(rel.assets), 1)
 
+    def test_github_rate_limit_ends_the_run_cleanly(self):
+        # The first full run died here: GitHub refused upload 3,882 with
+        # 403 "secondary rate limit" and the step failed.
+        self.topic(1, "".join(f'<a href="https://openxtalk.org/forum/download/file.php?id={i}">x</a>' for i in range(5)))
+        forum = FakeForumFiles({i: (b"x", "f", "text/plain") for i in range(5)})
+
+        class Limited(FakeReleases):
+            def upload(self, tag, name, body, ctype):
+                if len(self.assets) == 2:
+                    raise attachments.RateLimited(name)
+                return super().upload(tag, name, body, ctype)
+        r = attachments.run(self.dir, forum, Limited())
+        self.assertEqual((r["copied"], r["left"], r["limited"]), (2, 3, True))
+        self.assertEqual(sorted(self.held()), ["0", "1"])  # the third is not marked missing
+
+    def test_rate_limit_answers(self):
+        import io
+        import urllib.error
+
+        def err(code, body=b"", **headers):
+            return urllib.error.HTTPError("u", code, "x", headers, io.BytesIO(body))
+        self.assertIsNone(attachments.rate_limit_wait(err(404), 0))
+        self.assertIsNone(attachments.rate_limit_wait(err(403, b"Resource not accessible by integration"), 0))
+        self.assertEqual(attachments.rate_limit_wait(err(403, b"You have exceeded a secondary rate limit"), 1), 120)
+        self.assertEqual(attachments.rate_limit_wait(err(429, **{"Retry-After": "30"}), 0), 35)
+
+        rel = attachments.Releases("o/r", "t")
+        waits = []
+        rel.sleep = waits.append
+        calls = []
+
+        def fake_open(req, timeout):
+            calls.append(req.full_url)
+            raise err(403, b"secondary rate limit", **{"Retry-After": "1"})
+        real = attachments.urllib.request.urlopen
+        attachments.urllib.request.urlopen = fake_open
+        try:
+            with self.assertRaises(attachments.RateLimited):
+                rel._call("GET", "https://api.github.com/x")
+        finally:
+            attachments.urllib.request.urlopen = real
+        self.assertEqual((len(calls), waits), (6, [6] * 6))
+        rel.sleep = waits.append
+        attachments.urllib.request.urlopen = lambda req, timeout: (_ for _ in ()).throw(
+            err(403, b"rate limit", **{"Retry-After": "3600"}))
+        try:
+            with self.assertRaises(attachments.RateLimited):  # too long to wait in this run
+                rel._call("GET", "https://api.github.com/x")
+        finally:
+            attachments.urllib.request.urlopen = real
+
     def test_a_run_stops_at_its_limits(self):
         self.topic(1, "".join(f'<a href="https://openxtalk.org/forum/download/file.php?id={i}">x</a>' for i in range(10)))
         forum = FakeForumFiles({i: (b"x" * 100, "f", "text/plain") for i in range(10)})
