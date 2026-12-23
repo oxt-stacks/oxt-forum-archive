@@ -1,0 +1,71 @@
+# Check every 15 minutes that the OpenXTalk forum is up, and say so in
+# an issue when it is not: an issue "The forum is down" is opened on the
+# first failed check (GitHub emails everyone watching this repository),
+# and commented on and closed when the forum answers again. While it
+# stays down nothing more is posted, so an outage is one email, not one
+# every 15 minutes.
+#
+# Why this is safe:
+# - No secrets. The forum is read as a guest; the only credential is
+#   this run's own GITHUB_TOKEN, allowed only to read the code and
+#   write issues.
+# - It runs nothing from a pull request: only on its schedule and by
+#   hand. tools/check_forum.py's tests run in archive.yml.
+# - The issue text is made here, never taken from the forum.
+# - Every action is pinned to a commit.
+#
+# GitHub may start scheduled runs late or skip some when it is busy, so
+# this catches outages that last, not every short blip.
+
+name: Watch the forum
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Is the forum up?
+        id: check
+        continue-on-error: true
+        run: python3 tools/check_forum.py --github-output "$GITHUB_OUTPUT"
+      - name: Open, or close, the outage issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP: ${{ steps.check.outputs.up }}
+          REASON: ${{ steps.check.outputs.reason }}
+        run: |
+          title="The forum is down"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title \
+                 --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          now=$(date -u +"%Y-%m-%d %H:%M UTC")
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$UP" = "yes" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "The forum is answering again ($now, [check]($run))."
+            fi
+            exit 0
+          fi
+          [ -n "$REASON" ] || REASON="the check did not finish"
+          if [ -z "$open" ]; then
+            printf 'https://openxtalk.org/forum/ stopped answering as a forum at %s.\n\n%s\n\n[The failed check](%s). This issue is closed by itself when the forum is back.\n' \
+              "$now" "$REASON" "$run" > body.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+          fi
+          exit 1

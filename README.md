@@ -37,6 +37,16 @@ Once a day [`archive.yml`](.github/workflows/archive.yml):
 The `data/` folder is the archive itself: its history shows every
 day's changes, and anyone can download it.
 
+## Is the forum up?
+
+[`watch.yml`](.github/workflows/watch.yml) loads the forum's front page
+and one topic every 15 minutes (`tools/check_forum.py`). When a page
+fails three tries in a row, or comes back as a host's "please wait"
+page or an error page instead of the forum, it opens an issue titled
+**The forum is down**, which emails everyone watching this repository.
+It closes the issue when the forum answers again. GitHub sometimes runs
+scheduled jobs late, so short blips can be missed.
+
 ## Working on it
 
 Python 3 standard library only.
