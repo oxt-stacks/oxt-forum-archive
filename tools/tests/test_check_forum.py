@@ -5,10 +5,12 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import check_forum  # noqa: E402
+from forum import Answer, Refused  # noqa: E402
 
 BASE = "https://openxtalk.org/forum/"
 
@@ -37,55 +39,50 @@ class Judge(unittest.TestCase):
         self.assertIn("General Error", check_forum.judge(200, '<html><title>General Error</title><div id="phpbb">OpenXTalk Forums'))
 
 
+class FakeClient:
+    """Answers as forum.Client does: with the forum's answer, or Refused."""
+    base = BASE
+
+    def __init__(self, answers):
+        self.answers = answers
+        self.count = 0
+
+    def get(self, path):
+        tries, answer = self.answers[path]
+        self.count += tries
+        if isinstance(answer, Exception):
+            raise answer
+        return Answer(BASE + path, 200, {}, answer.encode())
+
+
 class Check(unittest.TestCase):
-    def run_check(self, answers):
-        calls = []
-
-        def fetch(url):
-            calls.append(url)
-            return answers[url].pop(0)
-
-        up, lines = check_forum.check(BASE, fetch=fetch, tries=3, wait=0, sleep=lambda s: None)
-        return up, lines, calls
-
     def test_up(self):
-        up, lines, calls = self.run_check({
-            BASE + "index.php": [(200, INDEX)],
-            BASE + "viewtopic.php?t=1665": [(200, TOPIC)],
-        })
+        up, lines = check_forum.check(FakeClient({"index.php": (1, INDEX), "viewtopic.php?t=1665": (4, TOPIC)}))
         self.assertTrue(up)
-        self.assertEqual(len(calls), 2)
-
-    def test_one_bad_try_is_not_an_outage(self):
-        up, lines, _ = self.run_check({
-            BASE + "index.php": [(200, BOT_PAGE), (200, INDEX)],
-            BASE + "viewtopic.php?t=1665": [(525, ""), (200, TOPIC)],
-        })
-        self.assertTrue(up)
-        self.assertIn("try 2", lines[0])
+        self.assertRegex(lines[0], r"^index: up \(\d+ ms, try 1\)$")
+        self.assertRegex(lines[1], r"^topic: up \(\d+ ms, try 4\)$")
 
     def test_down_after_every_try(self):
-        up, lines, calls = self.run_check({
-            BASE + "index.php": [(200, INDEX)],
-            BASE + "viewtopic.php?t=1665": [(525, "")] * 3,
-        })
+        said = Refused("u", "HTTP 403, and not from the forum", "whatever a page @somebody wrote")
+        up, lines = check_forum.check(FakeClient({"index.php": (1, INDEX), "viewtopic.php?t=1665": (5, said)}))
         self.assertFalse(up)
-        self.assertEqual(len(calls), 4)
-        self.assertIn("topic: DOWN, HTTP 525 (3 tries)", lines[1])
+        self.assertEqual(lines[1], "topic: DOWN, HTTP 403, and not from the forum (5 tries) "
+                                   "https://openxtalk.org/forum/viewtopic.php?t=1665")
+
+    def test_a_page_that_is_not_as_expected(self):
+        up, lines = check_forum.check(FakeClient({"index.php": (1, "<html><title>General Error</title>")}))
+        self.assertFalse(up)
+        self.assertIn("index: DOWN, served", lines[0])
 
     def test_github_output(self):
-        orig = check_forum.check
-        check_forum.check = lambda base: (False, ["index: DOWN, HTTP 500 (3 tries) x"])
-        try:
-            with tempfile.TemporaryDirectory() as d:
-                out = os.path.join(d, "out")
-                self.assertEqual(check_forum.main(["--github-output", out]), 1)
+        down = "index: DOWN, HTTP 500 (5 tries) x"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(check_forum, "check") as check:
+            for up, text in ((False, "up=no\nreason=%s\n" % down), (True, "up=yes\nreason=up\n")):
+                check.return_value = (up, [down if not up else "index: up (9 ms, try 1)"])
+                out = os.path.join(d, str(up))
+                self.assertEqual(check_forum.main(["--github-output", out]), 0 if up else 1)
                 with open(out, encoding="utf-8") as f:
-                    text = f.read()
-        finally:
-            check_forum.check = orig
-        self.assertIn("up=no\n", text)
-        self.assertIn("reason=index: DOWN, HTTP 500", text)
+                    self.assertEqual(f.read(), text)
 
 
 if __name__ == "__main__":

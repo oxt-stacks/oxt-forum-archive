@@ -5,10 +5,10 @@
 # Why this is safe:
 # - No secrets. The forum is read as a guest; the only credential is
 #   this run's own GITHUB_TOKEN.
-# - Each job gets only the permissions it uses: `archive` may write to
-#   the repository (to commit data/ and add attached files to its
-#   releases), `deploy` may publish Pages, and
-#   `test` and `build` may only read.
+# - Each job gets only the permissions it uses: `archive` (and `archive-2`
+#   to `archive-4`, which do the same) may write to the repository, to
+#   commit data/ and add attached files to its releases, `deploy` may
+#   publish Pages, and `test`, `due` and `build` may only read.
 # - Pull requests only run the tests, with no write permission.
 # - Words from the forum are data. build_site.py escapes every one and
 #   cleans every post body against an allowlist; the pages forbid any
@@ -19,7 +19,10 @@ name: Archive the forum
 
 on:
   schedule:
-    - cron: "17 6 * * *" # daily, 06:17 UTC
+    # Four times a day for one copy a day: a run stops at once when the last whole
+    # copy is less than 20 hours old. GitHub starts scheduled runs hours late
+    # and leaves some out, and the forum cannot be read on every one.
+    - cron: "17 0,6,12,18 * * *"
   workflow_dispatch:
     inputs:
       max_files:
@@ -48,34 +51,58 @@ jobs:
       - name: Tests
         run: python3 -W error::ResourceWarning -m unittest discover -s tools/tests
 
-  archive:
+  due:
     # A push to main only rebuilds the pages from the data already here.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      due: ${{ steps.age.outputs.due }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          persist-credentials: false
+      - name: Is a new copy due?
+        id: age
+        # Always when it is asked for by hand.
+        env:
+          HOURS: ${{ github.event_name == 'schedule' && '20' || '0' }}
+        run: python3 tools/archive.py --data data --due "$HOURS" --github-output "$GITHUB_OUTPUT"
+
+  archive:
+    needs: [test, due]
+    if: needs.due.outputs.due == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions: &permissions
+      contents: write
+    outputs: &outputs
+      refused: ${{ steps.read.outputs.refused || steps.files.outputs.refused }}
+    steps: &steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - name: Read the forum
-        run: python3 tools/archive.py --data data --delay 1.0 --refresh 250
+        id: read
+        run: python3 tools/archive.py --data data --delay 1.0 --refresh 250 --github-output "$GITHUB_OUTPUT"
       - name: Copy attached files and pictures
+        id: files
         # Into this repository's releases, not its history or the Pages
         # site, which both have size limits the files would pass.
+        if: steps.read.outputs.refused != 'yes'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MAX_FILES: ${{ inputs.max_files || '1500' }}
         run: |
           case "$MAX_FILES" in ''|*[!0-9]*) echo "max_files must be a number"; exit 1;; esac
           python3 tools/attachments.py --repo "$GITHUB_REPOSITORY" --data data --delay 1.0 \
-            --max-files "$MAX_FILES" --max-bytes 4000000000
+            --max-files "$MAX_FILES" --max-bytes 4000000000 --github-output "$GITHUB_OUTPUT"
       - name: Remove files that are not wanted any more
         # The step above does this too, but does not run on a day when the
         # forum cannot be read. This needs only the data already here.
-        if: failure()
+        if: failure() || steps.read.outputs.refused == 'yes'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/attachments.py --repo "$GITHUB_REPOSITORY" --data data --clear-only
@@ -100,13 +127,61 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Is the copy whole?
+        # Last, so that what there is has been kept.
+        if: steps.read.outputs.missing
+        env:
+          MISSING: ${{ steps.read.outputs.missing }}
+        run: |
+          echo "::error::The archive does not hold all that the forum lists: $MISSING"
+          exit 1
+
+  # The forum's host turns some of GitHub's machines away, whatever they ask
+  # for. The next job is another machine, in another place, that carries on
+  # where the one before it stopped.
+  archive-2:
+    needs: archive
+    if: needs.archive.outputs.refused == 'yes'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    permissions: *permissions
+    outputs: *outputs
+    steps: *steps
+
+  archive-3:
+    needs: archive-2
+    if: needs.archive-2.outputs.refused == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions: *permissions
+    outputs: *outputs
+    steps: *steps
+
+  archive-4:
+    needs: archive-3
+    if: needs.archive-3.outputs.refused == 'yes'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    permissions: *permissions
+    outputs: *outputs
+    steps: *steps
+
+  refused:
+    needs: archive-4
+    if: needs.archive-4.outputs.refused == 'yes'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::Four machines could not read the forum to the end. The next scheduled run tries again."
+          exit 1
 
   build:
-    needs: [test, archive]
+    # After a copy, also one that failed or stopped part of the way.
+    needs: [test, due, archive, archive-2, archive-3, archive-4]
     if: >-
-      always() && github.event_name != 'pull_request' &&
-      needs.test.result == 'success' &&
-      (needs.archive.result == 'success' || needs.archive.result == 'skipped' || needs.archive.result == 'failure')
+      ${{ !cancelled() && needs.test.result == 'success' &&
+      (github.event_name == 'push' || needs.due.outputs.due == 'yes') }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -131,9 +206,9 @@ jobs:
 
   deploy:
     needs: build
-    # always(): a failed archive step upstream must not stop publishing
+    # !cancelled(): a failed archive step upstream must not stop publishing
     # what was committed (success() looks at every job before this one).
-    if: always() && needs.build.result == 'success' && needs.build.outputs.built == 'yes'
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.built == 'yes' }}
     runs-on: ubuntu-24.04
     permissions:
       pages: write

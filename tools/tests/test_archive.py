@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,7 @@ import archive  # noqa: E402
 import attachments  # noqa: E402
 import build_site  # noqa: E402
 import phpbb  # noqa: E402
+from forum import WAITING, Answer  # noqa: E402
 
 BASE = "https://openxtalk.org/forum/"
 
@@ -54,6 +56,9 @@ class ReadRealPages(unittest.TestCase):
         self.assertEqual(f["step"], 20)
         self.assertEqual(f["topic_total"], 634)
         self.assertIn(11, [s["id"] for s in f["subforums"]])
+        few = phpbb.parse_forum(fixture("viewforum-3.html"), BASE)  # three pages, so no page-jump box
+        self.assertEqual((few["name"], few["topic_total"], few["step"], len(few["topics"])),
+                         ("OpenXTalk Planning", 60, 20, 20))
         t = {t["id"]: t for t in f["topics"]}[2254]
         self.assertEqual((t["title"], t["last_post"], t["replies"]), ("New Users Incoming", 27447, 5))
 
@@ -72,6 +77,24 @@ class ReadRealPages(unittest.TestCase):
         self.assertIn("download/file.php?id=8409", json.dumps(many))
         self.assertNotIn("Viewed", json.dumps([one, many]))
         self.assertNotIn("sid=", json.dumps([one, many]))
+
+
+    def test_page_links_say_how_many_a_page_holds(self):
+        self.assertEqual(phpbb.pagination(page_links(93, "posts", "viewtopic.php?t=667"), "posts?"), (93, 20))
+        self.assertEqual(phpbb.pagination('<div class="pagination"> 6 posts &bull; Page 1 of 1</div>', "posts?"),
+                         (6, None))
+        # In a forum's list a long topic has page links of its own.
+        row = '<div class="pagination"><ul><li><a href="./viewtopic.php?t=5&amp;start=20">2</a></li></ul></div>'
+        self.assertEqual(phpbb.pagination(row + '<div class="pagination"> 1 topic </div>' + row, "topics?"), (1, None))
+        self.assertEqual(phpbb.pagination(row, "topics?"), (None, None))
+
+    def test_only_phpbbs_own_message_says_a_topic_is_gone(self):
+        words = "The requested topic does not exist."
+        gone = ('<div class="panel" id="message"><div class="inner"><h2 class="message-title">Information</h2>'
+                f'<p>{words}</p></div></div>')
+        self.assertTrue(phpbb.is_missing(gone))
+        self.assertEqual(phpbb.message(gone), words)
+        self.assertFalse(phpbb.is_missing(topic_page(5, 1, [(1, f"It says: {words} What now?")])))
 
 
 class CleanHtml(unittest.TestCase):
@@ -105,6 +128,16 @@ class CleanHtml(unittest.TestCase):
 
 # ---------------------------------------------------------------------------
 # A made-up board, in just enough prosilver markup for the reader.
+
+def page_links(total, word, address, step=20):
+    """The first page's links to the others, as the forum draws them for two to
+    six pages (2026-12-25, viewtopic.php?t=667): without the page-jump box."""
+    rest = [f'<li><a class="button" href="./{address}&amp;start={s}" role="button">{s // step + 1}</a></li>'
+            for s in range(step, total, step)]
+    return (f'<div class="pagination"> {total} {word} <ul><li class="active"><span>1</span></li>{"".join(rest)}'
+            f'<li class="arrow next"><a class="button button-icon-only" href="./{address}&amp;start={step}" '
+            'rel="next" role="button"><span class="sr-only">Next</span></a></li></ul></div>')
+
 
 def board_index(forums):
     rows = "".join(f'<li class="row"><dl><dt><div class="list-inner">'
@@ -151,16 +184,6 @@ class FakeFetch:
         if isinstance(page, Exception):
             raise page
         return page
-
-
-class Refusals(unittest.TestCase):
-    def test_a_block_says_who_and_why(self):
-        # The second run on GitHub got a bare "HTTP Error 403" for index.php.
-        e = archive.refusal("https://openxtalk.org/forum/index.php", 403, {"Server": "nginx"},
-                            "<html><body><h1>403 Forbidden</h1><p>Access denied by rule 42</p></body></html>")
-        self.assertIsInstance(e, archive.Refused)
-        self.assertIn("HTTP 403 from server 'nginx'", str(e))
-        self.assertIn("Access denied by rule 42", str(e))
 
 
 class Crawl(unittest.TestCase):
@@ -237,6 +260,145 @@ class Crawl(unittest.TestCase):
         archive.run(self.dir, fetch, now="A")
         self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 46)
 
+    def paged_topic(self, t, count, step=20):
+        """The pages of a topic too long for one page and too short for a page-jump box."""
+        pages = {}
+        for s in range(0, count, step):
+            page = topic_page(t, 1, [(100 + i, f"post {100 + i}") for i in range(s, min(s + step, count))])
+            links = page_links(count, "posts", f"viewtopic.php?t={t}", step)
+            page = page.replace(f'<div class="pagination">{min(step, count - s)} posts</div>', links)
+            pages[f"viewtopic.php?t={t}" + (f"&start={s}" if s else "")] = page
+        return pages
+
+    def test_a_topic_of_a_few_pages_is_read_to_its_end(self):
+        fetch = FakeFetch({"index.php": board_index([1]), "viewforum.php?f=1": forum_page(1, {12: (145, 45)}),
+                           **self.paged_topic(12, 46)})
+        r = archive.run(self.dir, fetch, now="A")
+        self.assertEqual([p["id"] for p in read_json(self.topic_file(12))["posts"]], list(range(100, 146)))
+        self.assertEqual(r["missing"], "")
+
+    def test_a_forum_list_of_a_few_pages_is_read_to_its_end(self):
+        topics = {t: (1000 + t, 0) for t in range(1, 46)}
+        fetch = self.board(topics)
+        for s in (0, 20, 40):
+            page = forum_page(1, {t: topics[t] for t in range(s + 1, min(s + 21, 46))})
+            page = page.replace(f'<div class="pagination">{min(20, 45 - s)} topics</div>',
+                                page_links(45, "topics", "viewforum.php?f=1"))
+            fetch.pages["viewforum.php?f=1" + (f"&start={s}" if s else "")] = page
+        archive.run(self.dir, fetch, now="A")
+        self.assertEqual(len(os.listdir(os.path.join(self.dir, "topics"))), 45)
+        self.assertEqual(read_json(os.path.join(self.dir, "forums.json"))["1"]["topic_count"], 45)
+
+    def test_a_copy_that_was_cut_short_is_read_again(self):
+        # As the archive's first runs left it: the first page, noted as all there is.
+        fetch = FakeFetch({"index.php": board_index([1]), "viewforum.php?f=1": forum_page(1, {12: (145, 45)}),
+                           **self.paged_topic(12, 46)})
+        archive.run(self.dir, fetch, now="A")
+        cut = read_json(self.topic_file(12))
+        cut["posts"] = cut["posts"][:20]
+        write_json(self.topic_file(12), cut)
+        archive.run(self.dir, fetch, refresh=0, now="B")
+        self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 46)
+
+    def test_a_topic_that_only_the_sitemap_names_is_read(self):
+        fetch = self.board({10: (101, 1), 11: (110, 0)}, {"viewforum.php?f=1": forum_page(1, {10: (101, 1)}),
+                           "app.php/sitemap.xml": "<urlset><url><loc>https://openxtalk.org/forum/viewtopic.php?t=10</loc>"
+                           "</url><url><loc>https://openxtalk.org/forum/viewtopic.php?f=1&amp;t=11</loc></url></urlset>"})
+        r = archive.run(self.dir, fetch, now="A")
+        self.assertTrue(os.path.exists(self.topic_file(11)))
+        self.assertEqual(r["missing"], "")
+
+    def test_a_copy_that_is_not_whole_says_so(self):
+        pages = self.paged_topic(12, 46)
+        fetch = FakeFetch({"index.php": board_index([1]), "viewforum.php?f=1": forum_page(1, {12: (145, 45)}), **pages})
+        archive.run(self.dir, fetch, now="A")
+        with open(self.topic_file(12), encoding="utf-8") as f:
+            whole = f.read()
+        # The forum has a new post, but the page it is on cannot be made out.
+        fetch.pages["viewforum.php?f=1"] = forum_page(1, {12: (146, 46)})
+        fetch.pages["viewtopic.php?t=12&start=40"] = "<html>markup of some later year</html>"
+        r = archive.run(self.dir, fetch, refresh=0, now="B")
+        self.assertEqual(r["missing"], "topics not read in full: 1, such as 12")
+        self.assertEqual(read_json(os.path.join(self.dir, "state.json"))["updated"], "A")  # so a new one is due
+        with open(self.topic_file(12), encoding="utf-8") as f:
+            self.assertEqual(f.read(), whole)  # not swapped for the shorter copy
+        # A new topic of the same kind is kept as far as it goes, and read again the next time.
+        os.remove(self.topic_file(12))
+        archive.run(self.dir, fetch, refresh=0, now="C")
+        self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 40)
+        fetch.pages.update(pages)
+        self.assertEqual(archive.run(self.dir, fetch, refresh=0, now="D")["missing"], "")
+        self.assertEqual(read_json(os.path.join(self.dir, "state.json"))["updated"], "D")
+        self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 46)
+
+    def test_a_refusal_keeps_what_was_read(self):
+        fetch = self.board({10: (101, 1), 11: (110, 0)}, {"viewtopic.php?t=11": archive.Refused("u", WAITING)})
+        with self.assertRaises(archive.Refused):
+            archive.run(self.dir, fetch, now="A")
+        state = read_json(os.path.join(self.dir, "state.json"))
+        self.assertEqual((sorted(state["topics"]), state.get("updated")), (["10"], None))
+        fetch = self.board({10: (101, 1), 11: (110, 0)})
+        archive.run(self.dir, fetch, refresh=0, now="B")  # on another machine
+        self.assertNotIn("viewtopic.php?t=10", fetch.asked)
+        self.assertTrue(os.path.exists(self.topic_file(11)))
+
+
+class Fetching(unittest.TestCase):
+    def answer(self, status, page):
+        client = mock.Mock(count=1)
+        client.get.return_value = archive_answer(status, page)
+        return archive.Fetcher(0, client=client)
+
+    def test_pages_and_missing_pages(self):
+        self.assertEqual(self.answer(200, "<html>page</html>").get("index.php"), "<html>page</html>")
+        gone = ('<div class="panel" id="message"><h2 class="message-title">Information</h2>'
+                '<p>The forum you selected does not exist.</p></div>')
+        with self.assertRaises(archive.Gone):
+            self.answer(404, gone).get("viewforum.php?f=9")
+
+    def test_another_no_of_the_forums_is_not_a_missing_page(self):
+        banned = ('<div class="panel" id="message"><h2 class="message-title">Information</h2>'
+                  '<p>You have been permanently banned from this board.</p></div>')
+        with self.assertRaises(archive.Refused) as e:
+            self.answer(403, banned).get("viewtopic.php?t=9")
+        self.assertIn("permanently banned", str(e.exception))
+
+
+def archive_answer(status, page):
+    return Answer("https://openxtalk.org/forum/x", status, {"Content-Type": "text/html"}, page.encode())
+
+
+class Main(unittest.TestCase):
+    """What the workflow is told."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.out = os.path.join(self.dir, "out")
+
+    def told(self, *args):
+        open(self.out, "w").close()
+        status = archive.main(["--data", self.dir, "--github-output", self.out, *args])
+        with open(self.out, encoding="utf-8") as f:
+            return status, f.read()
+
+    def test_due(self):
+        self.assertEqual(self.told("--due", "20"), (0, "due=yes\n"))  # no copy yet
+        for hours, due in ((19, "no"), (21, "yes")):
+            updated = (datetime.now(timezone.utc) - timedelta(hours=hours)).replace(microsecond=0).isoformat()
+            write_json(os.path.join(self.dir, "state.json"), {"topics": {}, "updated": updated})
+            self.assertEqual(self.told("--due", "20"), (0, f"due={due}\n"))
+
+    def test_how_a_run_went(self):
+        with mock.patch.object(archive, "run", return_value={"missing": ""}):
+            self.assertEqual(self.told(), (0, ""))
+        with mock.patch.object(archive, "run", return_value={"missing": "topics without a copy: 2, such as 5"}):
+            self.assertEqual(self.told(), (0, "missing=topics without a copy: 2, such as 5\n"))
+            self.assertEqual(archive.main(["--data", self.dir]), 1)
+        with mock.patch.object(archive, "run", side_effect=archive.Refused("u", "HTTP 403")):
+            self.assertEqual(self.told(), (0, "refused=yes\n"))
+            self.assertEqual(archive.main(["--data", self.dir]), 1)
+
 
 class FakeForumFiles:
     def __init__(self, files, pictures=None):
@@ -246,7 +408,10 @@ class FakeForumFiles:
 
     def download(self, aid):
         self.asked.append(aid)
-        return self.files.get(aid)
+        got = self.files.get(aid)
+        if isinstance(got, Exception):
+            raise got
+        return got
 
     def picture(self, url):
         self.asked.append(url)
@@ -312,7 +477,6 @@ class Attachments(unittest.TestCase):
         self.assertEqual(self.held(), {})
 
     def test_missing_files_are_retried_after_a_month(self):
-        from datetime import datetime, timedelta, timezone
         self.topic(1, '<a href="https://openxtalk.org/forum/download/file.php?id=5">x</a>')
         forum = FakeForumFiles({})
         day = datetime(2026, 12, 1, tzinfo=timezone.utc)
@@ -321,6 +485,40 @@ class Attachments(unittest.TestCase):
         attachments.run(self.dir, forum, FakeReleases(), now=day + timedelta(days=2))
         attachments.run(self.dir, forum, FakeReleases(), now=day + timedelta(days=31))
         self.assertEqual(forum.asked, [5, 5])
+
+    def test_a_refusal_says_nothing_about_a_file(self):
+        self.topic(1, '<a href="https://openxtalk.org/forum/download/file.php?id=5">x</a>'
+                      '<a href="https://openxtalk.org/forum/download/file.php?id=6">y</a>'
+                      '<img src="https://openxtalk.org/forum/images/smilies/a.gif">')
+        files = {5: (b"5", "5.zip", "application/zip"), 6: archive.Refused("u", WAITING)}
+        forum = FakeForumFiles(files)
+        r = attachments.run(self.dir, forum, FakeReleases())
+        self.assertEqual((r["refused"], r["copied"], r["left"], sorted(self.held())), (True, 1, 1, ["5"]))
+        self.assertEqual(forum.asked, [5, 6])  # and it stops there
+        r = attachments.run(self.dir, FakeForumFiles({6: (b"6", "6.zip", "application/zip")}), FakeReleases())
+        self.assertEqual((r["refused"], r["copied"], r["left"]), (False, 1, 0))
+
+    def test_what_the_forum_answers_for_a_file(self):
+        def ask(what, *args, **answer):
+            client = mock.Mock()
+            client.get.side_effect = [answer["raises"]] if "raises" in answer else [mock.Mock(
+                url="u", status=answer["status"], headers=answer["headers"], body=b"bytes")]
+            return getattr(attachments.Forum(0, client=client), what)(*args)
+
+        png = {"Content-Type": "image/png", "Content-Disposition": "inline; filename*=UTF-8''a%20b.png"}
+        html = {"Content-Type": "text/html; charset=UTF-8"}
+        self.assertEqual(ask("download", 5, status=200, headers=png), (b"bytes", "a b.png", "image/png"))
+        self.assertIsNone(ask("download", 5, status=404, headers=html))
+        self.assertIsNone(ask("download", 5, status=200, headers=html))
+        with self.assertRaises(archive.Refused):
+            ask("download", 5, status=206, headers=png)
+        self.assertEqual(ask("picture", "https://openxtalk.org/a.png", status=200, headers=png), (b"bytes", "image/png"))
+        self.assertIsNone(ask("picture", "https://openxtalk.org/a.png", status=404, headers=html))
+        # A dead address is that picture's trouble; the host's waiting page is not.
+        dead, waiting = archive.Refused("u", "gaierror"), archive.Refused("u", WAITING)
+        self.assertIsNone(ask("picture", "https://forums.openxtalk.org/a.png", raises=dead))
+        with self.assertRaises(archive.Refused):
+            ask("picture", "https://openxtalk.org/a.png", raises=waiting)
 
     def test_the_forums_own_pictures_are_copied(self):
         smile = "https://openxtalk.org/forum/images/smilies/icon_e_smile.gif"
