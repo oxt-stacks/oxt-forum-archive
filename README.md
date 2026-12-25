@@ -49,8 +49,8 @@ that says "One moment, please..." or with a bare "403 Forbidden". The
 archiver asks again until the forum itself answers, and then stays on
 the connection that reached it (`tools/forum.py` says why). When a
 machine gets nowhere, the job goes on on another one, four in all. It is
-also scheduled four times a day, and stops at once when there is a copy
-less than 20 hours old.
+also scheduled four times a day, and stops at once when there is a whole
+copy less than 20 hours old.
 
 The `data/` folder is the archive itself: its history shows every
 day's changes, and anyone can download it.

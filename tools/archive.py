@@ -29,7 +29,7 @@ Requests are spaced `--delay` seconds apart and say who is asking
 what it read until then is kept.
 
 With --due HOURS it reads nothing, and says whether the last copy that
-was finished is older than that.
+was whole is older than that.
 """
 
 import argparse
@@ -158,7 +158,7 @@ def posts_held(data):
 
 
 def hours_since(updated, now=None):
-    """How long ago the last finished copy was made; None if there is none."""
+    """How long ago the last whole copy was made; None if there is none."""
     if not updated:
         return None
     return ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(updated)) / timedelta(hours=1)
@@ -171,7 +171,7 @@ def main(argv=None):
     ap.add_argument("--refresh", type=int, default=250, help="unchanged topics to re-read per run")
     ap.add_argument("--limit", type=int, default=0, help="read at most this many topics (testing)")
     ap.add_argument("--due", type=float, metavar="HOURS",
-                    help="only say whether the last finished copy is older than this")
+                    help="only say whether the last whole copy is older than this")
     ap.add_argument("--github-output", help="a workflow step's output file: sets due=yes|no with --due, else "
                     "refused=yes when the forum could not be read from here, and missing=<what> when the copy "
                     "is not whole")
@@ -179,7 +179,7 @@ def main(argv=None):
     if args.due is not None:
         age = hours_since(load(os.path.join(args.data, "state.json"), {}).get("updated"))
         due = age is None or age > args.due
-        print("there is no copy yet" if age is None else f"the last copy was finished {age:.1f} hours ago")
+        print("there is no copy yet" if age is None else f"the last whole copy was made {age:.1f} hours ago")
         tell_github(args.github_output, due="yes" if due else "no")
         return 0
     fetch = Fetcher(args.delay)
@@ -263,8 +263,6 @@ def run(data, fetch, refresh=60, limit=0, now=None):
         # run, carries on from it.
         save(os.path.join(data, "state.json"), state)
 
-    state["updated"] = now
-    save(os.path.join(data, "state.json"), state)
     held = posts_held(data)
     absent = sorted((set(listed) | sitemap) - gone - set(held))
     missing = []
@@ -273,6 +271,9 @@ def run(data, fetch, refresh=60, limit=0, now=None):
     if short:
         missing.append(f"topics not read in full: {len(short)}, such as {min(short)}")
     missing = "; ".join(missing)
+    if not missing:
+        state["updated"] = now  # the last time that the archive was whole
+        save(os.path.join(data, "state.json"), state)
     print(f"done: {updated} topics written, {removed} removed, {fetch.count} requests", file=sys.stderr)
     print(f"the archive holds {len(held)} topics with {sum(held.values())} posts; "
           + (f"MISSING: {missing}" if missing else "nothing that the forum lists is missing"), file=sys.stderr)

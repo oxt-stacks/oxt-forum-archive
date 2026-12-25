@@ -319,6 +319,7 @@ class Crawl(unittest.TestCase):
         fetch.pages["viewtopic.php?t=12&start=40"] = "<html>markup of some later year</html>"
         r = archive.run(self.dir, fetch, refresh=0, now="B")
         self.assertEqual(r["missing"], "topics not read in full: 1, such as 12")
+        self.assertEqual(read_json(os.path.join(self.dir, "state.json"))["updated"], "A")  # so a new one is due
         with open(self.topic_file(12), encoding="utf-8") as f:
             self.assertEqual(f.read(), whole)  # not swapped for the shorter copy
         # A new topic of the same kind is kept as far as it goes, and read again the next time.
@@ -327,6 +328,7 @@ class Crawl(unittest.TestCase):
         self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 40)
         fetch.pages.update(pages)
         self.assertEqual(archive.run(self.dir, fetch, refresh=0, now="D")["missing"], "")
+        self.assertEqual(read_json(os.path.join(self.dir, "state.json"))["updated"], "D")
         self.assertEqual(len(read_json(self.topic_file(12))["posts"]), 46)
 
     def test_a_refusal_keeps_what_was_read(self):
