@@ -14,8 +14,9 @@ cleaned again on the way out (`phpbb.clean_html`), so a hand-edited
 data file cannot put script on a page either. Links between posts on
 the forum are pointed at the archive's own pages where it holds them;
 files attached on the forum are pointed at their copies
-(tools/attachments.py); each page names its original with rel=canonical, so search engines keep
-sending people to the forum itself while it is up.
+(tools/attachments.py), and a picture from another site is shown from
+there; each page names its original with rel=canonical, so search
+engines keep sending people to the forum itself while it is up.
 """
 
 import argparse
@@ -157,7 +158,7 @@ class Site:
                       if v.get("url", "").startswith("https://github.com/")}
         pics = os.path.join(data, "pictures.json")
         self.pictures = {k: v["url"] for k, v in (load(pics) if os.path.exists(pics) else {}).items()
-                         if v.get("url", "").startswith("https://github.com/")}
+                         if v.get("url", "").startswith("https://github.com/") and attachments.OWN_PICTURE.match(k)}
         self.topics = {}
         for path in glob.glob(os.path.join(data, "topics", "*.json")):
             t = load(path)

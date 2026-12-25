@@ -320,28 +320,56 @@ class Attachments(unittest.TestCase):
         attachments.run(self.dir, forum, FakeReleases(), now=day + timedelta(days=31))
         self.assertEqual(forum.asked, [5, 5])
 
-    def test_pictures_from_anywhere_are_copied(self):
+    def test_the_forums_own_pictures_are_copied(self):
         smile = "https://openxtalk.org/forum/images/smilies/icon_e_smile.gif"
-        far = "https://example.org/pics/a b.png?x=1&y=2"
+        own = "https://www.openxtalk.org/forum/a b.png?x=1&y=2"
         self.topic(1, f'<img class="smilies" src="{smile}" alt=":)">'
-                      f'<img src="https://example.org/pics/a b.png?x=1&amp;y=2">'
+                      '<img src="https://www.openxtalk.org/forum/a b.png?x=1&amp;y=2">'
                       '<img src="https://openxtalk.org/forum/download/file.php?id=34">'
-                      '<a href="https://example.org/big.zip">not a picture, left as a link</a>')
+                      '<a href="https://openxtalk.org/big.zip">not a picture, left as a link</a>')
         forum = FakeForumFiles({34: (b"png", "a.png", "image/png")},
-                               {smile: (b"gif", "image/gif"), far: (b"png", "image/png")})
+                               {smile: (b"gif", "image/gif"), own: (b"png", "image/png")})
         rel = FakeReleases()
         r = attachments.run(self.dir, forum, rel)
         self.assertEqual((r["copied"], r["pictures"]), (1, 2))
         pics = read_json(os.path.join(self.dir, "pictures.json"))
-        self.assertEqual(sorted(pics), sorted([smile, far]))
-        key = attachments.picture_key(far)
-        self.assertEqual(pics[far]["url"], f"https://github.com/o/r/releases/download/pictures-{key[0]}/{key[:16]}-a-b.png")
-        self.assertNotIn("https://example.org/big.zip", forum.asked)
+        self.assertEqual(sorted(pics), sorted([smile, own]))
+        key = attachments.picture_key(own)
+        self.assertEqual(pics[own]["url"], f"https://github.com/o/r/releases/download/pictures-{key[0]}/{key[:16]}-a-b.png")
+        self.assertNotIn("https://openxtalk.org/big.zip", forum.asked)
         # Gone with its post.
         self.topic(1, f'<img class="smilies" src="{smile}">')
         attachments.run(self.dir, forum, rel)
         self.assertEqual(sorted(read_json(os.path.join(self.dir, "pictures.json"))), [smile])
         self.assertEqual(len(rel.assets), 1)
+
+    def test_pictures_on_other_sites_are_never_copied(self):
+        others = ["https://example.org/pics/a.png", "http://example.org/b.jpg",
+                  "https://openxtalk.org.example.org/c.png", "https://notopenxtalk.org/d.png",
+                  "https://example.org/openxtalk.org/e.png", "https://example.org/?https://openxtalk.org/f.png"]
+        self.topic(1, "".join(f'<img src="{url}">' for url in others))
+        forum = FakeForumFiles({}, {url: (b"png", "image/png") for url in others})
+        rel = FakeReleases()
+        r = attachments.run(self.dir, forum, rel)
+        self.assertEqual((r["pictures"], r["pictures_left"]), (0, 0))
+        self.assertEqual(forum.asked, [])
+        self.assertEqual(rel.assets, {})
+        self.assertEqual(read_json(os.path.join(self.dir, "pictures.json")), {})
+
+    def test_copies_from_other_sites_are_removed(self):
+        # The archive copied them until December 2026.
+        smile = "https://openxtalk.org/forum/images/smilies/icon_e_smile.gif"
+        far, gone = "https://example.org/a.png", "https://example.org/gone.png"
+        self.topic(1, f'<img src="{smile}"><img src="{far}"><img src="{gone}">')
+        rel = FakeReleases()
+        write_json(os.path.join(self.dir, "pictures.json"), {
+            smile: {"type": "image/gif", "size": 3, **rel.upload("pictures-0", "smile.gif", b"gif", "image/gif")},
+            far: {"type": "image/png", "size": 3, **rel.upload("pictures-1", "a.png", b"png", "image/png")},
+            gone: {"missing": "2026-12-20T00:00:00+00:00"}})
+        r = attachments.run(self.dir, FakeForumFiles({}), rel)
+        self.assertEqual(r["removed"], 2)
+        self.assertEqual([a[1] for a in rel.assets.values()], ["smile.gif"])
+        self.assertEqual(sorted(read_json(os.path.join(self.dir, "pictures.json"))), [smile])
 
     def test_github_rate_limit_ends_the_run_cleanly(self):
         # The first full run died here: GitHub refused upload 3,882 with
@@ -470,13 +498,16 @@ class Build(unittest.TestCase):
                    '<a href="javascript:alert(3)">j</a>'
                    '<img src="https://openxtalk.org/forum/download/file.php?id=34" class="postimage">'
                    '<img src="https://openxtalk.org/forum/download/file.php?id=35">'
+                   '<img src="https://openxtalk.org/forum/a.png?x=1&amp;y=2">'
+                   '<a href="https://openxtalk.org/forum/a.png?x=1&amp;y=2">l</a>'
                    '<img src="https://example.org/a.png?x=1&amp;y=2"><a href="https://example.org/a.png?x=1&amp;y=2">l</a>')
         write_json(os.path.join(data, "attachments.json"), {
             "34": {"url": "https://github.com/o/r/releases/download/attachments-000/34-a.png"},
             "35": {"missing": "2026-12-01T00:00:00+00:00"},
             "36": {"url": "javascript:alert(5)"}})
         write_json(os.path.join(data, "pictures.json"), {
-            "https://example.org/a.png?x=1&y=2": {"url": "https://github.com/o/r/releases/download/pictures-a/a.png"}})
+            "https://openxtalk.org/forum/a.png?x=1&y=2": {"url": "https://github.com/o/r/releases/download/pictures-a/a.png"},
+            "https://example.org/a.png?x=1&y=2": {"url": "https://github.com/o/r/releases/download/pictures-b/a.png"}})
         topics = {5: [(500, "hello"), (501, hostile)], 6: [(600 + i, f"n{i}") for i in range(51)]}
         for t, posts in topics.items():
             write_json(os.path.join(data, "topics", f"{t}.json"), {"id": t, "title": f"T{t} </title><script>alert(4)</script>", "forum": 2,
@@ -522,7 +553,15 @@ class Build(unittest.TestCase):
         self.assertIn('<img src="https://github.com/o/r/releases/download/attachments-000/34-a.png" class="postimage">', page)
         self.assertIn('<img src="https://openxtalk.org/forum/download/file.php?id=35">', page)  # not copied yet
         self.assertIn('<img src="https://github.com/o/r/releases/download/pictures-a/a.png">', page)
-        self.assertIn('<a href="https://example.org/a.png?x=1&amp;y=2"', page)  # a link stays a link
+        self.assertIn('<a href="https://openxtalk.org/forum/a.png?x=1&amp;y=2"', page)  # a link stays a link
+
+    def test_pictures_on_other_sites_are_shown_from_there(self):
+        page = self.read("t/5.html")
+        # (even where a copy was made before the archive stopped copying them)
+        self.assertIn('<img src="https://example.org/a.png?x=1&amp;y=2">', page)
+        self.assertNotIn("pictures-b", page)
+        self.assertIn('<a href="https://example.org/a.png?x=1&amp;y=2"', page)
+        self.assertIn("img-src *", page)
 
     def test_index_says_when(self):
         self.assertIn("posts, last copied Dec 21, 2026 02:00 UTC.", self.read("index.html"))
