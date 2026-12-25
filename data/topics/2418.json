@@ -1,0 +1,57 @@
+{
+ "forum": 46,
+ "id": 2418,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Good evening (from here),<br>\n<br>\nTo save space and extend the life of the Pi's SD card, I wanted to move the extracted “nightly” folders—OXTB7-linux-arm64 and OXT-Beyond-0.2.9—to a USB drive. OXTB7 launched just fine from the USB drive, but Beyond 0.2.9 treated me to a massive error message that only a huge widescreen monitor—which I don’t have—could display <img alt=\"😅\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f605.svg\"><br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12549\" class=\"postimage\" alt=\"HugeErrorMessage.png\"></dt>\n\t\t\t\t\t\t<dd>HugeErrorMessage.png (1.59 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWell, I formatted part of the USB drive as ext4, since exFAT isn’t compatible with Beyond, so it works now. But the error message really could use some line breaks...<br>\n\n<blockquote class=\"uncited\"><div>OXT-Beyond: /media/pi/Data/OXT-Beyond_All_IDE/OXT-Beyond-0.2.9/OXT-Beyond is this launcher, <br>\nnot the engine: the folder /media/pi/Data/OXT-Beyond_All_IDE/OXT-Beyond-0.2.9 does not tell upper <br>\nfrom lower case (FAT, exFAT or a Windows drive), so extracting the package there replaced the engine <br>\nOXT-Beyond with the launcher oxt-beyond. Extract it onto a Linux file system (ext4, Btrfs, XFS).</div></blockquote>",
+   "id": 27888,
+   "notices": [],
+   "subject": "",
+   "time": "2026-12-23T19:13:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27888#p27888\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 23, 2026 7:13 pm</span></cite>\n<br>\nWell, I formatted part of the USB drive as ext4, since exFAT isn’t compatible with Beyond, so it works now. But the error message really could use some line breaks...\n</div></blockquote>\n\nOh? I wonder why that is? I used to run OXT DPE x86_64 build on Linux from on a ExFAT partition.<br>\nI know some things like permissions and symbolic links don't work with ExFAT but I think everything else should work. I wonder if that's why OXT-Beyond can't ( or it won't) run on Batocera.Linux while HyperXTalk does?",
+   "id": 27890,
+   "notices": [],
+   "subject": "Re: Beyond requires an ext4 partition, not OXTB7",
+   "time": "2026-12-23T22:06:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks LittleNemo, good find! Two things tripped it up: the launcher and the engine have the same name apart from upper/lower case, so one overwrote the other, and exFAT can't do hard links, so some files went missing. Both are fixed and going through the final test builds now, so a nightly soon should run straight from an exFAT stick. The error messages get proper line breaks too <img alt=\"😅\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f605.svg\"><br>\n<br>\nPaul, that's the why. Not sure if Batocera is the same thing. What do you see when you try to start it there?",
+   "id": 27895,
+   "notices": [],
+   "subject": "Re: Beyond requires an ext4 partition, not OXTB7",
+   "time": "2026-12-23T22:17:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27895#p27895\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 23, 2026 10:17 pm</span></cite>\nPaul, that's the why. Not sure if Batocera is the same thing. What do you see when you try to start it there?\n</div></blockquote>\n\nI get \"Error 255\" trying to launch from Emulation Station (via simple .sh script), I get nothing trying to launch form its FileManager. HXT can run, and <em class=\"text-italics\">SOME</em> versions of OXT-Lite could (with various degrees of graphics glitching)... still not sure why that is, but it's a very minimal Linux distribution. <br>\n<br>\nWhich reminds me I still haven't tried libreXT on my cab, which currently only depends on the having some sort of 'webview' as part of the system (for 'psuedo' Native standalones) or a modern web browser.",
+   "id": 27901,
+   "notices": [],
+   "subject": "Re: Beyond requires an ext4 partition, not OXTB7",
+   "time": "2026-12-23T22:46:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "If it's on an exFAT drive, there's a good chance it's this same problem, so give it another go once the fix is in a nightly. If it still won't start, run ./oxt-beyond from a terminal and paste what it says, and we'll go from there.<br>\n<br>\nI did create a <a href=\"https://www.youtube.com/watch?v=Vs0wLxxjFG0&amp;t=4s\" class=\"postlink\" rel=\"nofollow ugc noopener\">fully loaded 1TB Batocera</a> SD card for my Steam Deck, so I'll test it locally too, but likely not before Xmas.",
+   "id": 27903,
+   "notices": [],
+   "subject": "Re: Beyond requires an ext4 partition, not OXTB7",
+   "time": "2026-12-23T22:58:50+00:00"
+  }
+ ],
+ "title": "Beyond requires an ext4 partition, not OXTB7"
+}

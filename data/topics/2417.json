@@ -1,0 +1,87 @@
+{
+ "forum": 35,
+ "id": 2417,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "OXT-Beyond 0.2.9 (Make It So), build 202612100404, engine 9.7.1-BeyondEngine, macOS<br>\n<br>\nSubject: Intermittent failures in Copy/Paste functionality<br>\n<br>\nDescription:<br>\nThe Copy/Paste functionality is behaving inconsistently and is difficult to reproduce. Observed issues include:<br>\n<br>\nIncorrect Clipboard Content: The copy command fails to capture the currently selected text, causing subsequent paste commands to insert outdated or unwanted text.<br>\nDisabled Menu Items: The \"Copy\" option in the Edit menu is occasionally greyed out, even when text is selected.<br>\nIncomplete Data Transfer: The paste operation occasionally results in partial text being transferred to the destination.<br>\n<br>\nFor example I attempted to move code between two sub stacks, the line \"private command writeImageMetaData pPathJSON pFileList_txtPath\" is missing in the pasted text.<br>\n<br>\n<strong class=\"text-strong\">What should have been copied</strong>:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\nOn SaveExiftoolFiles pMetaDataA, pListOfImagePaths, pSaveFolder\n   # pMetaDataA : an array of metadata from Ai/LLM\n   # pListOfImagePaths : list of images that are to have metadata updated\n   local tRecNo, tJsonMetaA, tJsonString, tJsonFileName, tFileList, tListFileName\n   put 0 into tRecNo\n   /* loop the array building a new array */\n   # REVIEW : THIS Loop IS MAKING AN EXACT COPY --? IS IT NEEDED? \n   repeat for each key tKey in pMetaDataA\n      put tRecNo+1 into tRecNo\n      put pMetaDataA[tKey][\"AltTextAccessibility\"] into tJsonMetaA[tRecNo][\"AltTextAccessibility\"]\n      put pMetaDataA[tKey][\"ExtDescrAccessibility\"] into tJsonMetaA[tRecNo][\"ExtDescrAccessibility\"]\n      put pMetaDataA[tKey][\"Subject\"] into tJsonMetaA[tRecNo][\"Subject\"]\n      put pMetaDataA[tKey][\"SourceFile\"] into tJsonMetaA[tRecNo][\"SourceFile\"]\n   end repeat\n   // convert tJsonMetaA into JSON text\n   put ArrayToJson(tJsonMetaA) into tJsonString\n   put pSaveFolder &amp; \"MetaData.json\" into tJsonFileName\n   put tJsonString into URL(\"binfile:\" &amp; tJsonFileName)\n   \n   // Save the file paths to file observe that Exiftool require newlines\n   repeat for each line tLine in pListOfImagePaths\n      put tLine &amp; numtoChar(10) after tFileList\n   end repeat\n   delete char -1 of tFileList\n   put pSaveFolder &amp; \"FilePaths.txt\" into tListFileName\n   put tFileList into URL(\"binfile:\" &amp; tListFileName)\n   \n   writeImageMetaData tJsonFileName, tListFileName\n   \nend SaveExiftoolFiles\n\nprivate command writeImageMetaData pPathJSON pFileList_txtPath \n   local tcommand, tResult\n   if the environment is \"development\" then\n      set the defaultFolder to specialFolderPath(\"resources\")\n   else \n      set the defaultFolder to specialFolderPath(\"engine\")\n   end if\n   \n   put quote &amp; \"./ExifToolLib/Exiftool\" &amp; quote &amp; \" -overwrite_original -json+=\" &amp; quote &amp; pPathJSON &amp; quote &amp; \" -@ \" &amp; quote &amp; pFileList_txtPath &amp; quote into tcommand\n   \n   \n   ## Execute the shell command\n   put shell(tcommand) into tResult\n   put tResult\n   if it is empty then\n      --put cr &amp; cr &amp; \"No errors were reported.\" after field \"debug\"\n   else\n      answer \"Error : \" &amp; it\n   end if\n   \nend writeImageMetaData\n</code></pre></div>\n\n<strong class=\"text-strong\">What was pasted</strong>:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>On SaveExiftoolFiles pMetaDataA, pListOfImagePaths, pSaveFolder\n   # pMetaDataA : an array of metadata from Ai/LLM\n   # pListOfImagePaths : list of images that are to have metadata updated\n   local tRecNo, tJsonMetaA, tJsonString, tJsonFileName, tFileList, tListFileName\n   put 0 into tRecNo\n   /* loop the array building a new array */\n   # REVIEW : THIS Loop IS MAKING AN EXACT COPY --? IS IT NEEDED? \n   \n   put tRecNo+1 into tRecNo\n   put pMetaDataA[tKey][\"AltTextAccessibility\"] into tJsonMetaA[tRecNo][\"AltTextAccessibility\"]\n   put pMetaDataA[tKey][\"ExtDescrAccessibility\"] into tJsonMetaA[tRecNo][\"ExtDescrAccessibility\"]\n   put pMetaDataA[tKey][\"Subject\"] into tJsonMetaA[tRecNo][\"Subject\"]\n   put pMetaDataA[tKey][\"SourceFile\"] into tJsonMetaA[tRecNo][\"SourceFile\"]\nend repeat\n// convert tJsonMetaA into JSON text\nput ArrayToJson(tJsonMetaA) into tJsonString\nput pSaveFolder &amp; \"MetaData.json\" into tJsonFileName\nput tJsonString into URL(\"binfile:\" &amp; tJsonFileName)\n\n// Save the file paths to file observe that Exiftool require newlines\nrepeat for each line tLine in pListOfImagePaths\n   put tLine &amp; numtoChar(10) after tFileList\nend repeat\ndelete char -1 of tFileList\nput pSaveFolder &amp; \"FilePaths.txt\" into tListFileName\nput tFileList into URL(\"binfile:\" &amp; tListFileName)\n\nwriteImageMetaData tJsonFileName, tListFileName\n\nend SaveExiftoolFiles\n\n\nlocal tcommand, tResult\nif the environment is \"development\" then\n   set the defaultFolder to specialFolderPath(\"resources\")\nelse \n   set the defaultFolder to specialFolderPath(\"engine\")\nend if\n\nput quote &amp; \"./ExifToolLib/Exiftool\" &amp; quote &amp; \" -overwrite_original -json+=\" &amp; quote &amp; pPathJSON &amp; quote &amp; \" -@ \" &amp; quote &amp; pFileList_txtPath &amp; quote into tcommand\n\n\n## Execute the shell command\nput shell(tcommand) into tResult\nput tResult\nif it is empty then\n   --put cr &amp; cr &amp; \"No errors were reported.\" after field \"debug\"\nelse\n   answer \"Error : \" &amp; it\nend if\n\nend writeImageMetaData</code></pre></div>",
+   "id": 27869,
+   "notices": [],
+   "subject": "Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T13:20:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Have you tried doing an immediate paste into another app when this happens?  This would confirm what was on the clipboard to know if the error was on the copy side or the paste side.  The clipboard can hold multiple representations of data as well (e.g. plain/rich text).  Initially I was going to ask about the indent, but I'm guessing that is due to the SE reformatting when you did the paste.  Looks like the start of the repeat also was dropped which caused the indents to look off.<br>\n<br>\nAre you seeing this issue with copy/paste in any other area of the IDE or just in the script editor?",
+   "id": 27872,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T13:50:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Back in Bulgaria (a song the Beatles didn't make) I often noticed that to copy I had to perform the Ctrl-C thing twice [all my Macs have the CMD and Ctrl keys reversed (via system settings) so my pea-like brain can cope with flipping back and forth between Mac, 'Whack', and 'Lac'] . . .",
+   "id": 27875,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T14:34:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "If you want to see what is on the clipboard, you can create a stack with a field and a button and use this script for the button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   local tKeys\n   put empty into field 1\n   lock the clipboard\n   put the keys of the fullClipboardData into tKeys\n   repeat for each line tKey in tKeys\n      put \"=====\" &amp;&amp; tKey &amp;&amp; \"=====\" &amp; lf after field 1\n      put the fullClipboardData[tKey] &amp; lf after field 1\n   end repeat\n   unlock the clipboard\nend mouseup</code></pre></div>\nYou probably only really care about the \"text\" key though.",
+   "id": 27876,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T15:22:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Skids, and thanks Brian for that clipboard button, it's exactly the check we need.<br>\n<br>\nI ran your exact text through the Script Editor's own paste and auto-format on our engine and every line came through, so it looks like those lines were already gone before the paste. Funny thing: both missing lines are block openers (the repeat and the private command line). Next time it happens, paste straight into TextEdit (or hit Brian's button) before anything else. That tells us if it's the copy side or the paste side.<br>\n<br>\nFound a real one along the way: Cut and Copy were greyed out when exactly one character was selected. That fix is on its way to the nightlies (<a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/789\" class=\"postlink\" rel=\"nofollow ugc noopener\">#789</a>). Still digging on the rest.",
+   "id": 27879,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T18:30:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "The script I included was copied from textedit.  What I mean is that I initially copied the script and pasted it into a different stack script, noticed the error and pasted it into text edit with a view to creating a bug report.  I also made a second copy and paste of the good copy.<br>\n<br>\n# Richmond : Yes its not just in Bulgaria! I initially thought it was a problem with my keyboard.",
+   "id": 27898,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T22:28:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Skids! I will dig deeper into this tonight.",
+   "id": 27899,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T22:33:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Found it! If you triple-click a line and then hold Shift to extend the selection, that line can get copied as a blank one. We also got Copy to empty the clipboard, so the next paste came out blank. A fix for both is being tested now. If you still get old text pasted after that, please let us know.",
+   "id": 27905,
+   "notices": [],
+   "subject": "Re: Bug : Intermittent failures in Copy/Paste functionality",
+   "time": "2026-12-23T23:16:01+00:00"
+  }
+ ],
+ "title": "Bug : Intermittent failures in Copy/Paste functionality"
+}

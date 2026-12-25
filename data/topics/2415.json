@@ -1,0 +1,47 @@
+{
+ "forum": 2,
+ "id": 2415,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "This is directed to the experts.<br>\n<br>\nHas anyone ever used RAG with an Ai ?<br>\n<br>\nNot having a clue what RAG was I asked Claude (the free version).\n<blockquote class=\"uncited\"><div>**RAG (retrieval-augmented generation)** is a way of giving a language model relevant information at the moment you ask it something, so it doesn't have to rely only on what it learned in training.<br>\n<br>\nAn LLM's built-in knowledge is frozen in its weights. It stops at a training cutoff, it has never seen your private files, and when it's unsure it can produce a fluent but wrong answer. Retraining or fine-tuning to fix this is costly, and fine-tuning is better at changing how a model behaves than at teaching it facts reliably.<br>\n<br>\nRAG leaves the model unchanged and changes what goes into the prompt. It usually works like this:<br>\n<br>\n1. **Indexing** is done in advance. Your documents are split into chunks, and an embedding model turns each chunk into a vector, a list of numbers representing its meaning. These are stored in a vector index or database.<br>\n<br>\n2. **Retrieval** happens when you ask a question. The question is embedded the same way, and the system finds the chunks whose vectors are closest to it.<br>\n<br>\n3. **Augmentation** puts those chunks into the context window alongside your question, typically with an instruction such as \"answer using these sources\".<br>\n<br>\n4. **Generation** is the model writing its answer from that material, ideally saying which chunks it used.<br>\n<br>\nFrom the model's point of view there is no separate memory. The retrieved text is just more tokens in its context, so it's like an open-book exam: the model supplies the language and reasoning, and the retriever chooses which pages are open.<br>\n<br>\nThat also shows where it goes wrong. If the retriever fetches the wrong chunks, or splits an important passage badly, the model can't use what it never saw. It can also misread good sources or blend them with its training knowledge, so RAG reduces hallucination but doesn't eliminate it.<br>\n<br>\nEmbeddings aren't essential either. Keyword search, database queries, web search or a tool that reads files can all be the retrieval step. Many systems combine keyword and vector search, because vectors are good at meaning but can miss exact names, part numbers or function names.</div></blockquote>\n\nI was wondering if there is merit in \"indexing\" the Xtalk Dictionary and possibly the guide in an attempt to improve the performance of any given LLM.  I suspect that it could be useful but have no idea what it involves hence asking my question before I delve deeper.<br>\n<br>\nSkids",
+   "id": 27859,
+   "notices": [],
+   "subject": "A question about RAG",
+   "time": "2026-12-22T17:19:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Hi Skids,  that's exactly what we did, so you don't have to build it yourself.<br>\n<br>\n<strong class=\"text-strong\">Beyond Bot here on the forum</strong> uses RAG over the Dictionary, the glossary, the guides, the LiveCode Builder docs, the release notes and the xTalk Suite extension docs. We went with keyword search (BM25) rather than embeddings, for the reason your quote ends on. In xTalk the important words are exact names like [c]put[/c], [c]the date[/c], [c]mouseUp[/c] or [c]revXMLText[/c], and vector search is weakest at those. The bot has two tools. One fetches a Dictionary entry by its exact name, and the other searches all the docs by keyword. It looks things up as it writes, so its answers come with links to the entries it used. The index updates itself every week.<br>\n<br>\n<strong class=\"text-strong\">In the OXT-Beyond IDE</strong>, the xTalk Assistant gets the xTalk guide with every question and can look up any Dictionary entry. It also compiles its code before showing it to you, which catches made-up commands. That check matters as much as the retrieval does.<br>\n<br>\n<strong class=\"text-strong\">For other AIs</strong> like Claude Desktop, the xTalk MCP Bridge (Development &gt; Plugins) lets the AI look up the Dictionary and read the guide straight from your copy of OXT-Beyond.<br>\n<br>\nIf you want to try it by hand with any chatbot, paste in the Dictionary entries for the commands you're asking about. It's the same idea done manually, and you'll see the answers improve.",
+   "id": 27861,
+   "notices": [],
+   "subject": "Re: A question about RAG",
+   "time": "2026-12-22T18:16:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "# Seth.  I should have known that you are light years ahead of me <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nI am trying to see how useful small local models might be.  At present I don't think they should be asked to create code from scratch as they tend towards creating a python ish pseudo script.<br>\n<br>\nS",
+   "id": 27867,
+   "notices": [],
+   "subject": "Re: A question about RAG",
+   "time": "2026-12-23T10:32:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Ha, not light years, just a lot of trial and error! Agreed on small local models. They do a lot better if you paste in the Dictionary entries for whatever you're asking about, and if you check that the code actually compiles before trusting it. Without that they drift into that Python-ish pseudo script pretty fast. Would love to hear which ones you try and how they do.",
+   "id": 27886,
+   "notices": [],
+   "subject": "Re: A question about RAG",
+   "time": "2026-12-23T18:32:43+00:00"
+  }
+ ],
+ "title": "A question about RAG"
+}

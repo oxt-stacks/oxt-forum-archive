@@ -131,6 +131,36 @@
    "notices": [],
    "subject": "Re: Testing on Chromebook",
    "time": "2026-12-18T21:50:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@TerryL the snapshot export does work on the web, but the file lands in the browser's own storage (/openxtalk/Desktop), not your PC's real desktop. Export to specialFolderPath(\"downloads\") instead and the browser hands you the file. Also, specialFolderPath(\"downloads\") was empty in the desktop IDE and now works there too, in the nightlies.",
+   "id": 27856,
+   "notices": [],
+   "subject": "Re: Testing on Chromebook",
+   "time": "2026-12-22T16:29:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "jacque",
+   "author_id": 2126,
+   "html": "Okay. Note that Chromebooks have quick action keys by default where normally you'd expect function keys. While stepping through handlers I used the icons above the editor. I'm used to shortcuts on Mac and none of those work here.<br>\n<br>\nResults:<br>\n<br>\nEnvironment variables:<br>\nplatform=HTML5<br>\n processor=js<br>\n machine=<br>\n version=9.7.1-BeyondEngine<br>\n systemVersion=<br>\n environment=development<br>\n screenRect=0,0,2132,1048<br>\n working screenRect=0,0,2132,1048<br>\n<br>\nspecialFolderPath(\"desktop\") = /openxtalk/Desktop<br>\nspecialFolderPath(\"documents\") = /openxtalk/Documents<br>\nspecialFolderPath(\"resources\") = /openxtalk/Documents<br>\n<br>\nexport snapshot from btn 1 to file (specialfolderpath(\"downloads\") &amp; \"/Test.png\") as PNG = works great<br>\nExporting to \"desktop\": no errors but I'm not sure how to retrieve it<br>\n<br>\nmouseUp handler:<br>\n  No file dialog is shown, it goes directly to my downloads folder<br>\n  I put a breakpoint at \"if it is empty then...\" and could not step over; only thing active was abort. I used the icons to move through the handler since I don't have F-keys enabled.<br>\n  Choosing a text file worked fine, the first line appeared in msg box<br>\n<br>\nA test handler: Using \"downloads\" worked fine and stored the file correctly. Using \"documents\" put the file in an irretrievable place.<br>\non testFile<br>\n   put \"this is a test\" into tText<br>\n   put specialFolderPath(\"downloads\") &amp; \"/testText.txt\" into tFilePath<br>\n   put tText into url (\"file:\" &amp; tFilePath)<br>\n   put the result -- was empty<br>\nend testFile",
+   "id": 27907,
+   "notices": [],
+   "subject": "Re: Testing on Chromebook",
+   "time": "2026-12-23T23:51:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@jacque Thanks, this is super helpful! And you caught another real bug. Quick rundown:<br>\n\n<ul>\n<li>Stuck in the debugger: when a handler finished, the web IDE never left debug mode, so the step icons just sat there doing nothing. I think that's what you ran into. Fixed!</li>\n<li>Shortcuts: no F-keys needed anymore. While you're paused in the debugger, Ctrl+O steps over, Ctrl+I steps into, Ctrl+Shift+O steps out, Ctrl+Shift+. keeps running and Ctrl+Y stops.</li>\n<li>Files on \"desktop\" and \"documents\": those live inside the browser, not on your Chromebook, which is why you couldn't find them. There's a new File &gt; Download File menu that lists them and hands you a copy.</li>\n<li>No dialog when saving: that's normal in a browser, it goes straight to Downloads. Chrome has a setting to ask where to save each file if you'd like to pick.</li>\n</ul>\n\nThese are all live in the web IDE now, so give it a reload and let me know how it goes! If the debugger still gets stuck, let me know which line it was on.<br>\n<br>\nThanks again! <img alt=\"😁\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f601.svg\">",
+   "id": 27918,
+   "notices": [],
+   "subject": "Re: Testing on Chromebook",
+   "time": "2026-12-24T17:42:34+00:00"
   }
  ],
  "title": "Testing on Chromebook"

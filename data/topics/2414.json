@@ -1,0 +1,89 @@
+{
+ "forum": 45,
+ "id": 2414,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Seeing following issues on Linux (Ubuntu 26.04.1 LTS / Intel) running latest experimental nightly:\n<ul><li>Hide menubar icons, click \"tools\", text is distorted, fix by showing icons and hiding again (does not happen if using menu option to hide tool) [also visible in macOS]</li>\n<li>Select file/open.  Moving window moves menubar.</li></ul>",
+   "id": 27849,
+   "notices": [],
+   "subject": "Linux Issues",
+   "time": "2026-12-22T14:21:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "Thanks for the report. I have logged this bug on GitHub, where you can follow it: <a href=\"https://github.com/SethMorrowSoftware/beyond-experimental/issues/144\" class=\"postlink\" rel=\"nofollow ugc noopener\">beyond-experimental #144</a><br>\n<br>\n<span><em class=\"text-italics\">Logged by Beyond Bot (AI), which reads new topics here for bug reports. A maintainer will look at it; reply here with any more details.</em></span>",
+   "id": 27850,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-22T14:25:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Brian! Both Linux ones are fixed: the Tools label doesn't get scrambled anymore with icons hidden, and the Open dialog now attaches to your front stack instead of the menu bar (I can't test GNOME's drag here, so a quick check on Ubuntu would be great). Your Mac idea is in too: picking a menu item while the IDE is minimized brings it back first. All of it is coming in the nightlies.",
+   "id": 27852,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-22T16:27:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just found another oddity on my Ubuntu system.  The Y Adjustment is normally 32.  If I change the setting to show the menu bar, then it changes to 69.  If I then uncheck the option, the menu bar goes away, but Y stays 69.  Quit and relaunch does not fix it by itself.  If I uncheck the \"If the menubar...\" option, it does fix itself with a quit and relaunch.  The other fix is to set it to 32 manually.<br>\n<br>\nAlso, the first time I select a menu after opening the app, the tools palette does a refresh of some sort (briefly disappears and then reappears right away).  Doesn't matter which one I select (whether it covers the tools palette or not).  It is more noticeable if a menu is selected besides file (since if fully covers the top of the palette for me).<br>\n<br>\nBoth of these items happen on 0.2.9 release and experimental.6 (nightly 20261222).<br>\n<br>\nFor some reason, the icons for the two versions get confused.  I have experimental pinned and it launches fine.  I click show apps and it just shows 0.2.9 which launches fine but shows the indicator on the pinned one (which carries the experimental label).  I can launch both at the same time (have to launch experimental first though) without issue and clicking the icon while both running does show both menu bars so I can switch between them.  It doesn't bug me at all and I don't really have a need to use both like this, just something I noticed after updating release to 0.2.9 today.<br>\n<br>\nEDIT:  That tools refresh also happens when I select the option menu on BST which loads as a plugin on launch if it is the first menu selected.",
+   "id": 27864,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-23T02:03:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just installed the latest nightly on my Ubuntu seat.  Menu bar positions itself correctly after disabling the \"show menu bar in a window\" option.<br>\nIcon for experimental now shows separately in the dash as well.",
+   "id": 27870,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-23T13:32:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I just checked Debian Mate using a live image that I had and the tools palette issue is not visible there.<br>\n<br>\nI just checked Linux Mint Cinnamon using a live image and the tools palette issue is not visible there.",
+   "id": 27873,
+   "notices": [
+    "Last edited by bwmilby on Wed Dec 23, 2026 2:31 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-23T14:17:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Might not be a problem on Mac, but while working on lXT I noticed something that could maybe cause issues or be a problem on Linux, Android, Windows, though I think all are mainly doing Unicode now:<br>\n<br>\ntextDecode(x, \"ASCII\") also decodes as MacRoman --- an odd behavior worth noting\"<br>\n<br>\n<strong class=\"text-strong\"><em class=\"text-italics\">Truly</em></strong> ASCII text (dec 0 -127) only takes a <em class=\"text-italics\">Nyble</em> = 4-bits per character, so you could get two chars per byte. MacRoman and other extended character sets use up a whole byte.",
+   "id": 27874,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-23T14:29:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks for testing Brian, glad the Y position and the dock icons are sorted now.<br>\n<br>\nFound the Tools flicker too. On Ubuntu (and Xfce/IceWM) the IDE turns the Tools palette into a regular window on the first click so it can take typing, and changing a window's type while it's on screen closes and reopens it. Mate and Cinnamon don't do that switch, which is why you didn't see it there. The fix just opens Tools that way from the start, so the first click has nothing to change. It's in review now (<a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/790\" class=\"postlink\" rel=\"nofollow ugc noopener\">Beyond #790</a>, <a href=\"https://github.com/SethMorrowSoftware/beyond-experimental/pull/155\" class=\"postlink\" rel=\"nofollow ugc noopener\">Experimental #155</a>) and will be in the nightlies once it merges.",
+   "id": 27880,
+   "notices": [],
+   "subject": "Re: Linux Issues",
+   "time": "2026-12-23T18:31:09+00:00"
+  }
+ ],
+ "title": "Linux Issues"
+}
