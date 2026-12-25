@@ -2,6 +2,7 @@
 
     GITHUB_TOKEN=... python3 tools/attachments.py --repo oxt-stacks/oxt-forum-archive
         [--data data] [--delay 1.0] [--max-files 1500] [--max-bytes 1500000000]
+        [--clear-only]
 
 Every `download/file.php?id=N` that a post in data/topics names is
 downloaded once (as a guest) and stored as an asset of a GitHub release
@@ -23,7 +24,8 @@ from there too, and a link to anything elsewhere is left as a link.
 
 A file that is not wanted any more (its topic or post was removed from
 the forum, or it came from another site) is deleted from the release on
-the next run.
+the next run. With --clear-only that is all it does, and it asks the forum
+for nothing: the workflow uses it on a day when the forum cannot be read.
 
 Each run copies at most --max-files files and --max-bytes bytes, so the
 first runs spread the backlog over a few days instead of one long pull
@@ -289,21 +291,35 @@ class Releases:
                 raise
 
 
+def clear(data, releases):
+    """Delete the files that the archive does not want any more from the
+    releases, and their records from data/. What is wanted is read from
+    data/ alone, so this can be done on a day when the forum cannot be read."""
+    removed = 0
+    for name, wanted in (("attachments.json", {str(aid) for aid in referenced(data)}),
+                         ("pictures.json", referenced_pictures(data))):
+        path = os.path.join(data, name)
+        held = load(path, {})
+        gone = [key for key in held if key not in wanted]
+        for key in gone:
+            if held[key].get("asset_id"):
+                releases.delete(held[key]["asset_id"])
+            del held[key]
+        if gone:
+            save(path, held)
+        removed += len(gone)
+    return removed
+
+
 def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None):
     now = now or datetime.now(timezone.utc)
+    removed = clear(data, releases)
     path = os.path.join(data, "attachments.json")
     held = {int(k): v for k, v in load(path, {}).items()}
     wanted = referenced(data)
 
     def store():
         save(path, {str(k): v for k, v in sorted(held.items())})
-
-    removed = 0
-    for aid in sorted(set(held) - wanted):
-        if held[aid].get("asset_id"):
-            releases.delete(held[aid]["asset_id"])
-        del held[aid]
-        removed += 1
 
     def due(aid):
         if aid not in held:
@@ -342,11 +358,6 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
     ppath = os.path.join(data, "pictures.json")
     pics = load(ppath, {})
     pwanted = referenced_pictures(data)
-    for url in sorted(set(pics) - pwanted):
-        if pics[url].get("asset_id"):
-            releases.delete(pics[url]["asset_id"])
-        del pics[url]
-        removed += 1
 
     def pdue(url):
         if url not in pics:
@@ -390,11 +401,17 @@ def main():
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--max-files", type=int, default=1500)
     ap.add_argument("--max-bytes", type=int, default=1_500_000_000)
+    ap.add_argument("--clear-only", action="store_true",
+                    help="only delete what is not wanted any more; asks the forum for nothing")
     args = ap.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set")
-    run(args.data, Forum(args.delay), Releases(args.repo, token), args.max_files, args.max_bytes)
+    releases = Releases(args.repo, token)
+    if args.clear_only:
+        print(f"{clear(args.data, releases)} removed", file=sys.stderr)
+    else:
+        run(args.data, Forum(args.delay), releases, args.max_files, args.max_bytes)
 
 
 if __name__ == "__main__":

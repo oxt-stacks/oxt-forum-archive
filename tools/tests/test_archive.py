@@ -6,12 +6,14 @@ The fixtures/ pages are real pages of the forum as a guest saw them on
 fake fetcher, so they never touch the network.
 """
 
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -370,6 +372,47 @@ class Attachments(unittest.TestCase):
         self.assertEqual(r["removed"], 2)
         self.assertEqual([a[1] for a in rel.assets.values()], ["smile.gif"])
         self.assertEqual(sorted(read_json(os.path.join(self.dir, "pictures.json"))), [smile])
+
+    def test_clearing_needs_no_forum(self):
+        # What a day does when the forum cannot be read: nothing is asked of
+        # the forum, and everything that is still wanted stays, due or not.
+        smile = "https://openxtalk.org/forum/images/smilies/icon_e_smile.gif"
+        new, far = "https://openxtalk.org/forum/new.png", "https://example.org/a.png"
+        self.topic(1, f'<img src="{smile}"><img src="{new}"><img src="{far}">'
+                      '<img src="https://openxtalk.org/forum/download/file.php?id=34">'
+                      '<a href="https://openxtalk.org/forum/download/file.php?id=35">not copied yet</a>')
+        rel = FakeReleases()
+        kept = {"name": "a.png", "type": "image/png", "size": 3, **rel.upload("attachments-000", "34-a.png", b"png", "image/png")}
+        write_json(os.path.join(self.dir, "attachments.json"), {
+            "9": {"name": "old.zip", "type": "application/zip", "size": 3,
+                  **rel.upload("attachments-000", "9-old.zip", b"zip", "application/zip")},
+            "34": kept})
+        own = {"type": "image/gif", "size": 3, **rel.upload("pictures-0", "smile.gif", b"gif", "image/gif")}
+        write_json(os.path.join(self.dir, "pictures.json"), {
+            far: {"type": "image/png", "size": 3, **rel.upload("pictures-1", "a.png", b"png", "image/png")},
+            "https://example.org/gone.png": {"missing": "2026-12-20T00:00:00+00:00"},
+            smile: own})
+        self.assertEqual(attachments.clear(self.dir, rel), 3)
+        self.assertEqual(sorted(a[1] for a in rel.assets.values()), ["34-a.png", "smile.gif"])
+        self.assertEqual(self.held(), {"34": kept})
+        self.assertEqual(read_json(os.path.join(self.dir, "pictures.json")), {smile: own})
+        self.assertEqual(attachments.clear(self.dir, rel), 0)
+
+    def test_clear_only_asks_the_forum_nothing(self):
+        far = "https://example.org/a.png"
+        self.topic(1, f'<img src="{far}">')
+        rel = FakeReleases()
+        write_json(os.path.join(self.dir, "pictures.json"), {
+            far: {"type": "image/png", "size": 3, **rel.upload("pictures-1", "a.png", b"png", "image/png")}})
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t"}), \
+                mock.patch.object(attachments, "Releases", return_value=rel) as made, \
+                mock.patch.object(attachments, "Forum", side_effect=AssertionError("the forum was asked")), \
+                mock.patch.object(sys, "argv", ["attachments.py", "--repo", "o/r", "--data", self.dir, "--clear-only"]), \
+                mock.patch.object(sys, "stderr", io.StringIO()) as said:
+            attachments.main()
+        made.assert_called_once_with("o/r", "t")
+        self.assertEqual(rel.assets, {})
+        self.assertEqual(said.getvalue(), "1 removed\n")
 
     def test_github_rate_limit_ends_the_run_cleanly(self):
         # The first full run died here: GitHub refused upload 3,882 with
