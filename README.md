@@ -12,11 +12,16 @@ use the forum itself.
 
 Only what anyone can read without an account: forums open only to
 members stay private. Each post keeps its
-author, date and words, and every file attached to it and every
-picture it shows (from the forum or from any other site) is copied too. Those are kept as downloads of this repository's
-[releases](../../releases) (`attachments-000`, `attachments-001`, ...,
-a thousand files each, and `pictures-0` to `pictures-f`), because GitHub limits the size of a Pages site
-and of a repository's history but not of its releases.
+author, date and words, and every file attached to it is copied too, as
+are the forum's own pictures, such as its smilies. Those are kept as
+downloads of this repository's [releases](../../releases)
+(`attachments-000`, `attachments-001`, ..., a thousand files each, and
+`pictures-0` to `pictures-f`), because GitHub limits the size of a Pages
+site and of a repository's history but not of its releases.
+
+A picture that a post shows from another site is not copied, because it
+belongs to somebody else. The archive's page shows it from that site, as
+the forum does, for as long as it is there.
 
 When a topic is removed from the forum, it and its files are removed
 from the archive on the next run.
@@ -28,9 +33,9 @@ Once a day [`archive.yml`](.github/workflows/archive.yml):
 1. reads the forum's topic lists and re-reads every topic with a new
    post, plus the 250 topics checked longest ago (so every topic is
    read again about once a week and edits are caught), one page a second;
-2. copies any attached file or picture it does not have yet into the
-   releases (at most 1,500 a day unless a run is started by hand with a
-   higher number);
+2. copies any attached file, and any picture of the forum's own, that it
+   does not have yet into the releases (at most 1,500 a day unless a run
+   is started by hand with a higher number);
 3. commits what changed to [`data/`](data/), one JSON file per topic;
 4. builds the pages from `data/` and publishes them on GitHub Pages.
 
@@ -61,8 +66,9 @@ python3 -m http.server -d site                    # look at it on http://localho
 - `tools/phpbb.py` reads forum pages into data and cleans post HTML
   against an allowlist.
 - `tools/archive.py` decides what to read and writes `data/`.
-- `tools/attachments.py` copies attached files into the releases and
-  records them in `data/attachments.json`.
+- `tools/attachments.py` copies attached files and the forum's own
+  pictures into the releases and records them in `data/attachments.json`
+  and `data/pictures.json`.
 - `tools/build_site.py` writes the site. Every word from the forum is
   escaped and every post cleaned again, so nothing a post contains can
   run on the archive's pages.

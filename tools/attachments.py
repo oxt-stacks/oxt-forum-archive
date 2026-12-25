@@ -1,4 +1,4 @@
-"""Copy the forum's attached files, and every picture a post shows, into the archive.
+"""Copy the forum's attached files, and the forum's own pictures, into the archive.
 
     GITHUB_TOKEN=... python3 tools/attachments.py --repo oxt-stacks/oxt-forum-archive
         [--data data] [--delay 1.0] [--max-files 1500] [--max-bytes 1500000000]
@@ -11,15 +11,19 @@ Release assets, unlike the Pages site and the git history, have no
 total size limit, so the archive can hold every file however much the
 forum gathers. data/attachments.json records where each one went.
 
-Every other picture a post shows (`<img src=...>`: the forum's smilies,
-and pictures posted from other sites, which can vanish at any time) is
-copied the same way into `pictures-0` ... `pictures-f`, chosen by the
-hash of its address, and recorded in data/pictures.json. Only pictures
-are taken from other sites, at most 50 MB each; a link to a page or a
-download elsewhere is left as a link.
+Every other picture that a post shows from openxtalk.org (`<img
+src=...>`: the forum's smilies) is copied the same way into
+`pictures-0` ... `pictures-f`, chosen by the hash of its address, and
+recorded in data/pictures.json, at most 50 MB each.
 
-A file no topic names any more (its topic or post was removed from the
-forum) is deleted from the release on the next run.
+A picture that a post shows from another site is never copied. It is
+somebody else's, and showing it from their site, as the forum does, is
+all that the person who posted it chose. The archive's page shows it
+from there too, and a link to anything elsewhere is left as a link.
+
+A file that is not wanted any more (its topic or post was removed from
+the forum, or it came from another site) is deleted from the release on
+the next run.
 
 Each run copies at most --max-files files and --max-bytes bytes, so the
 first runs spread the backlog over a few days instead of one long pull
@@ -51,6 +55,7 @@ FILE_LINK = re.compile(r"(?:https?://(?:forums\.openxtalk\.org/|(?:www\.)?openxt
 
 
 IMG_SRC = re.compile(r'<img [^>]*?src="([^"]+)"')
+OWN_PICTURE = re.compile(r"https?://(?:(?:forums|www)\.)?openxtalk\.org/", re.IGNORECASE)
 MAX_PICTURE = 50_000_000
 
 
@@ -81,12 +86,13 @@ def referenced(data):
 
 
 def referenced_pictures(data):
-    """Every picture address a post shows that is not an attachment."""
+    """Every picture address on openxtalk.org that a post shows and that is
+    not an attachment."""
     urls = set()
     for text in _post_html(data):
         for src in IMG_SRC.findall(text):
             src = html.unescape(src)
-            if src.startswith(("http://", "https://")) and not FILE_LINK.match(src):
+            if OWN_PICTURE.match(src) and not FILE_LINK.match(src):
                 urls.add(src)
     return urls
 
@@ -139,7 +145,7 @@ class Forum:
 
 
     def picture(self, url):
-        """(bytes, content type) of a picture anywhere on the web, or None."""
+        """(bytes, content type) of one of the forum's own pictures, or None."""
         wait = self._last + self.delay - time.monotonic()
         if wait > 0:
             time.sleep(wait)
@@ -237,7 +243,7 @@ class Releases:
                     raise
                 if tag.startswith("pictures-"):
                     name = f"Forum pictures {tag.rsplit('-', 1)[1]}"
-                    body = ("Pictures shown in posts on the OpenXTalk forum, kept by the archive. "
+                    body = ("The OpenXTalk forum's own pictures, such as its smilies, kept by the archive. "
                             "data/pictures.json says where each came from.")
                 else:
                     first = int(tag.rsplit("-", 1)[1]) * PER_RELEASE
@@ -332,7 +338,7 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
     print(f"attachments: {copied} copied ({sent / 1e6:.1f} MB), {removed} removed, {left} still to copy",
           file=sys.stderr)
 
-    # Pictures from anywhere else, under what is left of this run's limits.
+    # The forum's own pictures, under what is left of this run's limits.
     ppath = os.path.join(data, "pictures.json")
     pics = load(ppath, {})
     pwanted = referenced_pictures(data)
