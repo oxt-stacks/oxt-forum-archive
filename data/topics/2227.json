@@ -1,0 +1,107 @@
+{
+ "forum": 6,
+ "id": 2227,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I should explain, since someone has asked me:\n<blockquote class=\"uncited\"><div>You already have Webtalk. Why make yet another IDE? I'm finding it so hard to keep track of them all now!</div></blockquote>\n\nI've not hit upon the \"secret sauce\" yet. Webtalk is okay, but the browser limitations are an issue. Yes, I have WebtalkHost mode, and that can provide shell and all the file utility commands you are likely to need?<br>\n<br>\nBut, it's not a conventional \"desktop\" program -- It's limiting factor is it's engine, the browser.<br>\nNow, I like it for that at times: it's a secure sandbox, and that's really appealing to a lot of people.<br>\n<br>\nHowever, what's currently missing from my lineup is an engine with no reliance on LiveCode which works like more of a traditional program.<br>\n<br>\nThat's where Dash comes in. (or will do).<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/dash-logo-64px.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nNow, this will look laughable, but it shows you how much I'm having to regress, just to begin GUI drawing.<br>\n<br>\nThis was my first attempt at rendering visuals to screen:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11909\" class=\"postimage\" alt=\"this-morning.png\"></dt>\n\t\t\t\t\t\t<dd>this-morning.png (17.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI have improved it a lot (now understands appearance themes out of the box), but look closely at the text. I still wasn't happy:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11910\" class=\"postimage\" alt=\"some-time-later.png\"></dt>\n\t\t\t\t\t\t<dd>some-time-later.png (20.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nRefined further. This has taken all day, but now looks like I'd expect:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11911\" class=\"postimage\" alt=\"even-later.png\"></dt>\n\t\t\t\t\t\t<dd>even-later.png (23.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 25573,
+   "notices": [],
+   "subject": "The point of this",
+   "time": "2026-10-28T21:16:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not using Pango or libSkia to do any of the drawing.<br>\nI'm taking a completely different path to the Livecode engine. This is also designed to be multi-threaded from the get-go. (doesn't run on one, or at the most 2, threads).<br>\nMore on this later as it's now midnight here.",
+   "id": 25577,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-28T23:49:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Currently, this reimagined engine consists of:<br>\n<br>\nA C++ (mode 17 compiler -- modern codeset standard)<br>\nCMake -- for the build script<br>\nNinja -- build tools only, not a requirement once the IDE is compiled.<br>\nlibX11 -- the display library<br>\n<br>\n<br>\n(No libpng, no zlib, no freetype, no fontconfig, no TLS library, no SDL/GLFW/Qt/GTK)<br>\n<br>\nCurrent plan is:<br>\n<br>\nraster.cpp -- hand-written software rasterizer: rect fills, blits, alpha blending, clipping, dirty-rect tracking<br>\npaint.cpp -- the object tree, and paints each control<br>\nfont.cpp / text.cpp -- my own TTF glyph rasterization and text layout code (what I spent all of yesterday on)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nimg.cpp -- self-contained zlib/deflate + PNG decoder written from the ground up, copied &amp; adapted from webtalk<br>\nx11.cpp -- uses Xlib to open stack windows, provides mouse/keyboard events, presents the finished frame buffer. <br>\n<br>\nrasterizer &gt; control painter (paint.cpp) &gt; X11 puts the pixels on screen. <br>\nMy current plan of attack is a GLES2/WebGL1 GPU backend layer. I can always add more platform backends (Win32/64, Mac Cocoa, Wayland, Emscripten, Haiku, Classic Mac even!), all behind the same platform.hpp -- but at the moment, I'm only testing software rendering.",
+   "id": 25596,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-29T08:50:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A bit of an all-nighter again.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> <br>\nIt now reads Webtalk stacks and is playing ball with recursive testing:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11925\" class=\"postimage\" alt=\"reading-webtalk.png\"></dt>\n\t\t\t\t\t\t<dd>reading-webtalk.png (123.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nToday, and probably tomorrow too, I'll add some kind of palette system as that's the next step (rather than driving all of this through the command line and terminal).",
+   "id": 25597,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-29T09:05:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "When you are working on the graphic bits could we please have SVG as a first class graphics format along with jpg, png etc.? It would be great to work with vector polygons etc to do shapes both as objects on the canvas and as glyphs in palettes and interface.",
+   "id": 25675,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-30T02:01:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, okay -- so you mean being able to right-click placed SVGs and choose \"Edit points\"<br>\n(like you can in graphic objects in webtalk currently), but each individual point of SVGs? -- that's a lot of work, but I like the idea.",
+   "id": 25725,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-30T18:12:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "I would love to see that, but even if I have to edit the SVG externally, I want to be able to load an SVG external file the same way I can add JPG, PNG, GIF, TIFF etc. Just another format that your engine understands and can work with.",
+   "id": 25734,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-30T20:15:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I looked into this for the last 3 hours. I think it would be doable, but it's fiddly.<br>\nThere are hooks in the existing engine to edit images by right-clicking on them in edit mode.<br>\nIt would be far easier to right-click SVGs and have an option to edit those in Inkscape, Illustrator, (vector image editor of your choice). That's the easier option.<br>\n<br>\nThat might seem like a bit of a cop-out (it kind of is), but I think it would make sense to hand off to a dedicated editor that's built for the purpose, rather than trying to get the IDE to do it.<br>\nIn Webtalk, things are a bit more isolated and behind sandboxes. (It's a pain to get it to update as you could export it, but you'd have to manually select the changed SVG again after editing -- cors restrictions), so it made sense to try to allow editing directly.<br>\n<br>\nHowever, in Dash, or the classic engine, it would be a different story: it could in theory relay straight to a vector editor.",
+   "id": 25737,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-30T23:38:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "Taking it out to the editor of choice would be fine by me. Some of the sophisticated vector tools can do some sophisticated things (gradient infills) that other editors can't deal with even though they are apparently within the spec for SVG, so you might have to parse carefully on import to catch anything your engine can't display. <br>\n<br>\nI think as a v1.0 external editing is quite acceptable. Don't beat yourself up.",
+   "id": 25738,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-30T23:52:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Moved the rest of that discussion <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=25809#p25809\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 25828,
+   "notices": [],
+   "subject": "Re: The point of this",
+   "time": "2026-10-31T22:30:10+00:00"
+  }
+ ],
+ "title": "The point of this"
+}

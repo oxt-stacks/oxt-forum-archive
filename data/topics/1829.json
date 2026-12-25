@@ -201,6 +201,56 @@
    "notices": [],
    "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
    "time": "2026-02-06T19:42:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19704#p19704\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 7:42 pm</span></cite>\nI wonder, could you use something like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put shell(\"touch ~/Desktop/.trigger_file &amp;&amp; rm ~/Desktop/.trigger_file\")</code></pre></div>\n(not on a mac at the moment, so you might want to double check my code).<br>\n<br>\nWould that invoke the permissions request dialog, by using the terminal to create a hidden file, then cleaning it up as a one-liner? I'm not sure if that is enough to trigger it, but I live in hope.\n</div></blockquote>\nThat might do the trick, i'll give it a whirl later.<br>\n\n<blockquote class=\"uncited\"><div>\nI was also wondering, even though the posix path of / (root of startup disk) is likely going to be locked (system integrity protection) - so you can't write to it any longer as default, would this be enough to also trigger a prompt for full disk access?:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put shell(\"touch /.trigger_file\")</code></pre></div>\n</div></blockquote>\n\nThis one I know for sure, will not work. Not only because the root / is going to be locked down, but also because from everything I've read on the subject, Apple does not under any circumstances allow anything, not shell commands, not apps, to trigger a \"full disk access\" entitlement request dialog. The only way to grant an app  \"full disk access\" is for the user to open the System Settings / Privacy and Security settings and manually add the app there.  The Terminal.app doesn't even have full disk access by default. I <em class=\"text-italics\">have</em> read that if you do grant Terminal full disk access then other unsigned/unnotarized cli apps would gain it by extension. I'm not sure how true that is and it would be like a security risk anyway I suppose. Anyway I think I can rule that out, with the exception of perhaps an some info-dialog explaining with an offering to auto-opening the System Setting to the Privacy Security panel. I'm fine with just going for the per-directory 'implied' accesss' method if the test-write file shell script will do that.",
+   "id": 19718,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-07T01:04:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Today I've been trying to reset the 'implied' app permissions that have now been granted to OXT IDE app, that is I've tried to revoke the app's privilege to access files in ~/Desktop/ so that I can test other methods for forcing the implied permission ( the app binary itself is unsigned with no embedded entitlements set ).<br>\nSo to do that for the IDE app you would run the command:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tccutil reset All org.openxtalk\n</code></pre></div>\n\norg.openxtalk is the app identifier I've used in my info.plist for the app.<br>\n<br>\nThis clears an app from all lists under Privacy and Security, disk access, but also camera, and microphone, etc.<br>\nHowever, when I try using shell from the message box, it does <em class=\"text-italics\">NOT</em> invoke the original behavior/error, so the implied permission is still there, <em class=\"text-italics\">somewhere</em>. I reset again and rebooted, still no change.<br>\n<br>\nI even did the full revoke option for all apps:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tccutil reset All\n</code></pre></div>\nWhich removes all apps from Privacy and Security, then I rebooted, tested shell() again and still no change for the IDE, but it did have the expected effect with Terminal app, which asked for permission to list files on the Desktop. So... I don't know, it must be getting set in a cache/database somewhere by the system that's not affected by the tccutil reset command.",
+   "id": 19736,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-08T01:16:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You could try resetting launchServices:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \\\n-kill -r -domain local -domain system -domain user\n</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9237\" class=\"postimage\" alt=\"mac-launchservices.jpg\"></dt>\n\t\t\t\t\t\t<dd>mac-launchservices.jpg (271.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19743,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-08T10:23:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19743#p19743\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 08, 2026 10:23 am</span></cite>\nYou could try resetting launchServices:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \\\n-kill -r -domain local -domain system -domain user\n</code></pre></div>\n</div></blockquote>\nResetting launch services also did not do the trick.<br>\nNeither did recursively resetting ACLs (accesss control list) for the user directory/sub directories:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo chmod -R -N ~</code></pre></div>\nFortunately the copy in my TahoeVM has not been granted any such entitlement yet, so at least I got another shot (I could always make a new test user account I suppose).<br>\n<br>\nSo on Tahoe VM I tested your write-file/remove-file suggestion:<br>\nput shell(\"touch ~/Desktop/.trigger_file &amp;&amp; rm ~/Desktop/.trigger_file\")<br>\nand then shell(\"ls ~/Desktop\"<br>\nUnfortunately it still returns :  Operation not permitted.<br>\nThere must be some other way to trigger it besides using 'open -R' command",
+   "id": 19752,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-08T15:40:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "After further testing on Tahoe, unlike on macOS 10.15 it seems that shell(\"open -R ~/Desktop\") does NOT work to trigger 'implied permission' on macOS 26.2. Also unlike on MACOS 15, on Tahoe if the IDE does not have 'Full Disk Access' or otherwise blocked file / folder access (Desktop,Downloads, etc.) then 'set the folder to ~/Desktop; put the files' returns empty, it doesn't fail/throw an error, it just returns empty.<br>\n<br>\nAs I've said this stuff is becoming more and more and more of a problem for apps with each major macOS release as Apple puts up more barriers in the name of \"security\". <br>\n<br>\nI spent what most of the time I had this weekend trying various ways I thought might trigger the entitlement request dialog on mac Tahoe, to no avail. And on Sequoia, I still don't know how to <em class=\"text-italics\">fully</em> remove the 'implied' desktop folder permission (it's not listed in the Privacy and Security panel at all.<br>\n<br>\nBottom line here I think is that the IDE , at least on first launch, should check for read/write permissions for Desktop/Downloads/etc. and then recommend the user adds the IDE to 'Full Disk Access' panel to avoid potential problem. That is the same way other development apps, like ScriptDebugger, have handled this problem.<br>\n<br>\nOf course if your stack/app is 'self contained', sticks to playing only in safe places, and never tries to break out of the sandbox, then you might never experience any of these problems.",
+   "id": 19770,
+   "notices": [],
+   "subject": "Re: macOS (>=10.15) Sandbox and un-Sandboxed",
+   "time": "2026-02-09T21:42:26+00:00"
   }
  ],
  "title": "macOS (>=10.15) Sandbox and un-Sandboxed"

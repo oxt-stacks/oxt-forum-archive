@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 1832,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Regarding the script sent recently, I realize that it does not work in webtalk:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1 into n\nput line (n+1) of fld F-- display nothing</code></pre></div>\nand no error message.<br>\nI read the doc wrong? <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"><br>\nThanks for your patience!",
+   "id": 19698,
+   "notices": [],
+   "subject": "Line number with an operator",
+   "time": "2026-02-06T17:35:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It \"might\" be a good idea to enclose the name of the field in double quote marks . . .",
+   "id": 19700,
+   "notices": [],
+   "subject": "Re: Line number with an operator",
+   "time": "2026-02-06T17:38:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I wonder why it's not working this out.<br>\nI bet it's that AST parser again, getting in the way.<br>\n<br>\nAt the moment, you have to treat it like an imbecile:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 1 into n\n   add 1 to n\n   put line n of fld \"F\"\nend mousedown</code></pre></div>\n\nI'll make sure you can do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 1 into n\n   put line n +1 of fld \"F\"\nend mousedown</code></pre></div>",
+   "id": 19702,
+   "notices": [],
+   "subject": "Re: Line number with an operator",
+   "time": "2026-02-06T17:51:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "I didn't succeed with your solution Tom but another tip:<br>\nIn a repeat handler\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>repeat with i = 1 to N\nput i+1 into j\nput line i of fld F &amp; lf &amp; line j of fld F\nend repeat</code></pre></div>",
+   "id": 19705,
+   "notices": [],
+   "subject": "Re: Line number with an operator",
+   "time": "2026-02-06T20:10:37+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9230\" rel=\"nofollow ugc noopener\">demo.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(989 Bytes) Downloaded 45 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I made the chunk-parser.js smarter:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"one\" &amp; return &amp; \"two\" &amp; return &amp; \"three\" into myList\nput 1 into n\nput line n +1 of myList</code></pre></div>\n\noutput is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>two</code></pre></div>\n(not error anymore)<br>\n<br>\nThat's updated in the live demo, and the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> version.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19705#p19705\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 8:10 pm</span></cite>\nI didn't succeed with your solution Tom but another tip:<br>\nIn a repeat handler\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>repeat with i = 1 to N\nput i+1 into j\nput line i of fld F &amp; lf &amp; line j of fld F\nend repeat</code></pre></div>\n</div></blockquote>\n\nYes, assuming you have a field \"F\", with multiple lines:<br>\none<br>\ntwo<br>\nthree<br>\nfour<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   repeat with i = 1 to the number of lines in field \"F\"\n      put i+1 into j\n      put line i of fld \"F\" &amp; return &amp; line j of fld \"F\"\n   end repeat\nend mousedown</code></pre></div>\n\nNot forgetting to put quotes around the fld \"F\"<br>\n<br>\nOutput is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>one\ntwo\ntwo\nthree\nthree\nfour\nfour\n</code></pre></div>",
+   "id": 19706,
+   "notices": [],
+   "subject": "Re: Line number with an operator",
+   "time": "2026-02-06T20:19:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Yes the quotes were in the original script of course.<br>\nI wrote a \"generic\" script",
+   "id": 19720,
+   "notices": [],
+   "subject": "Re: Line number with an operator",
+   "time": "2026-02-07T07:35:51+00:00"
+  }
+ ],
+ "title": "Line number with an operator"
+}

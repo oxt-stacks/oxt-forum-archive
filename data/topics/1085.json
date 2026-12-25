@@ -23,7 +23,7 @@
    "time": "2024-06-19T13:47:27+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3835\" rel=\"nofollow ugc noopener\">test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(426 Bytes) Downloaded 146 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3835\" rel=\"nofollow ugc noopener\">test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(426 Bytes) Downloaded 147 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "tperry2x",
    "author_id": 1657,
    "html": "This should already exist in a slightly different form:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on enterkey\n   set the backGroundColor of this stack to red\nend enterkey\n\non returnkey\n   set the backGroundColor of this stack to green\nend returnkey</code></pre></div>",
@@ -33,7 +33,7 @@
    "time": "2024-06-19T14:23:58+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3836\" rel=\"nofollow ugc noopener\">test 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.32 KiB) Downloaded 120 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3836\" rel=\"nofollow ugc noopener\">test 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.32 KiB) Downloaded 125 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "tperry2x",
    "author_id": 1657,
    "html": "You could also customise this further with alt, opt and function keys.<br>\nThe function key doesn't generate a message by itself - it's a modifier, but you can detect if it's down then customise further if you want:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on enterkey\n   set the backGroundColor of this stack to red\nend enterkey\n\non returnkey\n   set the backGroundColor of this stack to green\nend returnkey\n\non rawKeyDown theKey\n   if theKey is 65505 or theKey is 65506 then -- left or right shift\n      set the backGroundColor of this stack to yellow\n   end if\n   if theKey is 65513 or theKey is 65514 then -- left or right alt\n      set the backGroundColor of this stack to orange\n   end if\n   if theKey is among the items of \"65470,65471,65472,65473,65474,65475,65476,65477,65478,65479,65480,65481\" then\n      set the backGroundColor of this stack to purple\n       -- tFunctionKey theKey -- or you could customise this further\n   end if\n   \n   pass rawKeyDown\nend rawKeyDown\n\ncommand tFunctionKey theKey\n   put theKey\n   -- 65470  -- F1 key\n   -- 65471 -- F2 key\n   -- 65472 -- F3 key\n   -- 65473 -- F4 key\n   -- 65474 -- F5 key\n   -- 65475 -- F6 key\n   -- 65476 -- F7 key\n   -- 65477 -- F8 key\n   -- 65478 -- F9 key\n   -- 65479 -- F10 key\n   -- 65480 -- F11 key\n   -- 65481 -- F12 key\nend tFunctionKey</code></pre></div>",
@@ -56,7 +56,7 @@
    "attachments": "",
    "author": "tperry2x",
    "author_id": 1657,
-   "html": "You don't need the () at all because you aren't sending any arguments as functions to them.<br>\nYou can handle the enterkey and returnkey directly as in my example, or did I miss something?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyDown theKey\nif theKey is 65505 or theKey is 65506 then -- left or right shift\n      set the backGroundColor of this stack to yellow\n      put \"Shift is down\" into cd fld \"text\"\n   else\n      -- do something else\n      put \"Shift is not down\" into cd fld \"text\"\n end if\n   pass rawKeyDown\nend rawKeyDown\n   </code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3837\" rel=\"nofollow ugc noopener\">test 3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.69 KiB) Downloaded 145 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "html": "You don't need the () at all because you aren't sending any arguments as functions to them.<br>\nYou can handle the enterkey and returnkey directly as in my example, or did I miss something?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyDown theKey\nif theKey is 65505 or theKey is 65506 then -- left or right shift\n      set the backGroundColor of this stack to yellow\n      put \"Shift is down\" into cd fld \"text\"\n   else\n      -- do something else\n      put \"Shift is not down\" into cd fld \"text\"\n end if\n   pass rawKeyDown\nend rawKeyDown\n   </code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3837\" rel=\"nofollow ugc noopener\">test 3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.69 KiB) Downloaded 146 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
    "id": 9111,
    "notices": [],
    "subject": "Re: ENTER and RETURN",
@@ -86,7 +86,7 @@
    "attachments": "",
    "author": "tperry2x",
    "author_id": 1657,
-   "html": "Tested on MacOS and works (enter and return)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3838\" class=\"postimage\" alt=\"osx-test.png\"></dt>\n\t\t\t\t\t\t<dd>osx-test.png (96.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3839\" rel=\"nofollow ugc noopener\">test4.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(687 Bytes) Downloaded 135 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "html": "Tested on MacOS and works (enter and return)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3838\" class=\"postimage\" alt=\"osx-test.png\"></dt>\n\t\t\t\t\t\t<dd>osx-test.png (96.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3839\" rel=\"nofollow ugc noopener\">test4.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(687 Bytes) Downloaded 140 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
    "id": 9114,
    "notices": [],
    "subject": "Re: ENTER and RETURN",
@@ -201,6 +201,520 @@
    "notices": [],
    "subject": "Re: ENTER and RETURN",
    "time": "2024-06-20T21:35:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9157#p9157\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 9:35 pm</span></cite>\nI don't think the amount of use-cases people asked about in the last 35 years is a good measure of whether or not some syntax merits discussion, there could for example have been people with a desire to do some keyboard input tracking and didn't find an easy, sensible way to do it (using key code-numbers isn't sensible in an xTalk way, IMO) and so gave up.</div></blockquote>\nAnything is possible. The imagination is punished limitless. Observing the number of requests is one method of quantification. Open to better ones. <br>\n<br>\nBut if it's a personal interest, no argument there. Your project, your time; spend it as you find enjoyable.<br>\n\n<blockquote class=\"uncited\"><div>\nYes, recompiling the  OXT Mac engine as an Apple M-series native binary is still something OXT needs.<br>\nI was thinking maybe this could be crowd-funded and outsourced.\n</div></blockquote>\nYes, outsourcing is what I've been pursuing.<br>\n<br>\nWhich thread can I point interested devs to so they can understand the scope of the issue?",
+   "id": 9160,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T22:33:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9160#p9160\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 10:33 pm</span></cite>\nBut if it's a personal interest, no argument there. Your project, your time; spend it as you find enjoyable.\n</div></blockquote>\nWell yeah, fine control over keyboard input it is part of my own interest, but I can't imagine that Richmond and I are the only ones with that interest in that. Keyboard input seems more of a general use thing for app dev to me.<br>\n\n<blockquote class=\"uncited\"><div>\nYes, outsourcing is what I've been pursuing.<br>\n<br>\nWhich thread can I point interested devs to so they can understand the scope of the issue?\n</div></blockquote>\n\nI don't think there's is any recent threads about crowd-funding (maybe there was in the beginning?). There is a subform I made wayback that was meant for discussing issues/tips, 'Compiling The Engine From Source' but there has never been much activity there. Anyway, feel free to make a new thread for discussing crowd-funding ideas. <br>\n<br>\nOne thing I'd tell devs that might want to take on the task is that I <em class=\"text-italics\">think</em> the size of the repos make the problem look maybe bigger than it is(?) I've been able to compile some externals and libraries myself. I'm mostly concerned with getting the core IDE executable binary compiled. I still don't own an M-series CPU mac myself so I don't even have the hardware to test that on.",
+   "id": 9162,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-20T23:33:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I was banging on about this for a good while, but I decided to mention it no more.<br>\nThe last post I made was <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5790#p5790\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nAlso, from the '<a href=\"https://www.openxtalk.org/forum/viewtopic.php?f=8&amp;t=610\" class=\"postlink\" rel=\"nofollow ugc noopener\">bugs to fix</a>' page:\n<blockquote class=\"uncited\"><div>(Engine does not support ARM macs (only via Rosetta 2, but this will be dropped when Apple moves purely over to ARM - longer-term consideration). *I'm not mentioning this any more</div></blockquote>",
+   "id": 9169,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T08:37:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Here is something worth considering . . .<br>\n<br>\nI put out a 'begging letter' for money to buy a 'New-Fer-Me' iMac and the donations exceeded the sum requested within a week.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3878\" class=\"postimage\" alt=\"Appeal.png\"></dt>\n\t\t\t\t\t\t<dd>Appeal.png (160.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nNo offers of T-shirts, just a set of 'Thank Yous'.<br>\n<br>\nThere are a lot of very generous and helpful people around, and I would not doubt for a moment that if:<br>\n<br>\n1. You could find someone prepared to 'twiddle' a Mac ARM processor engine for OXT.<br>\n<br>\n2. They could name a price that was not 'off the blood pressure gauge'.<br>\n<br>\nWe could find people who would 'do their bit' to reach that sum inwith a sensible amount of time.",
+   "id": 9173,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T09:53:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>that number is one</div></blockquote>\n\nThe person who wrote that had best consider a few things:<br>\n<br>\n1. Hans Anderson's story about <em class=\"text-italics\"><strong class=\"text-strong\">The Emperor's New Clothes</strong></em>.<br>\n<br>\n2. If some people had NOT asked questions or requested things that had not been requested before we might very well be sitting around in caves wondering where all the Mammoths had gone and why (because some 'twonk' hadn't had ideas such as animal husbandry, and vegetable cultivation) we were starving to death.",
+   "id": 9179,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T10:07:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "On the Haiku website they have this:<br>\nI wonder about adding a small progress bar (horizontally though) to the top of this forum, showing funding status. When clicked, it'll take you to a funding goals page - showing what we require for the OXT project? <br>\n<br>\nSound like a good idea? <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3892\" class=\"postimage\" alt=\"Screenshot_20240621-161125_Opera.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20240621-161125_Opera.jpg (173.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9203,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T15:15:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I was thinking like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3893\" class=\"postimage\" alt=\"quite-easy-to-do.png\"></dt>\n\t\t\t\t\t\t<dd>quite-easy-to-do.png (108.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nWhich you can add in CSS:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>#start_here {\n  content: \"\";\n  display: block;\n  width: 20%;\n  margin: 1em auto 0;\n  border-bottom: solid;\n  border-color: green;\n}\n#start_here:before {\n  margin-left: 20px;\n  content: \"Funding goal: 20%\";\n}</code></pre></div>\n\nIn your file:<br>\n<a href=\"https://openxtalk.org/forum/styles/Absolution/theme/links.css\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/styles/Abso ... /links.css</a>",
+   "id": 9208,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T16:10:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9162#p9162\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 11:33 pm</span></cite>\nWell yeah, fine control over keyboard input it is part of my own interest, but I can't imagine that Richmond and I are the only ones with that interest in that. Keyboard input seems more of a general use thing for app dev to me.</div></blockquote>\nKeyboard entry is generally useful.<br>\n<br>\nUsing one specific key in a highly specific way the runs counter to half a century of ingrained usage patterns reinforced by many GUI toolkits is less general.<br>\n<br>\nTrue, we need not wait until others express a need to act on it. Much of open source, and innovation in general, comes from scratching one's own itch. <br>\n<br>\nWhat are you working on that it made more difficult by the current Enter key handling? <br>\n<br>\nOf course if the only one doing the work simply wants to do the work, it doesn't need to be justified to anyone else.<br>\n<br>\nI was just hoping to learn where this is needed. But no one's asking me to implement it, so my question can be safely ignored.<br>\n<br>\n\n<blockquote class=\"uncited\"><div><blockquote class=\"uncited\"><div>\nYes, outsourcing is what I've been pursuing.<br>\n<br>\nWhich thread can I point interested devs to so they can understand the scope of the issue?\n</div></blockquote>\nI don't think there's is any recent threads about crowd-funding</div></blockquote>\nI'm familiar with crowd sourcing. <br>\n<br>\nMy question was in search of a task definition so a potential bounty hunter could understand the scope of what's needed. <br>\n<br>\nI believe it has do to with missing required inclusions, but I wasn't able to provide the prospective bounty hunter with details on those or what efforts have already been attempted so we can avoid replicating those efforts. <br>\n<br>\nDoes this project maintain a bug DB to keep this sort of info centralized for moments like this? <br>\n<br>\nWhether at GitHub or these forums or Bugzilla or something else, any one-stop for tracking outstanding issues and logging relevant details for recipes and work-to-date would simplify work for contributors.",
+   "id": 9209,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T16:18:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9209#p9209\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 4:18 pm</span></cite>\nDoes this project maintain a bug DB to keep this sort of info centralized for moments like this? <br>\nWhether at GitHub or these forums or Bugzilla or something else, any one-stop for tracking outstanding issues and logging relevant details for recipes and work-to-date would simplify work for contributors.\n</div></blockquote>\n\nOnce again, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?f=8&amp;t=610\" class=\"postlink\" rel=\"nofollow ugc noopener\">link here</a><br>\nKnown bug tracker (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=971\" class=\"postlink\" rel=\"nofollow ugc noopener\">ones I care about</a>)",
+   "id": 9213,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T16:42:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9213#p9213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 4:42 pm</span></cite>\nOnce again, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?f=8&amp;t=610\" class=\"postlink\" rel=\"nofollow ugc noopener\">link here</a><br>\nKnown bug tracker (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=971\" class=\"postlink\" rel=\"nofollow ugc noopener\">ones I care about</a>)\n</div></blockquote>\nThank you. Bookmarked.",
+   "id": 9217,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T17:09:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9209#p9209\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 4:18 pm</span></cite>\nUsing one specific key in a highly specific way the runs counter to half a century of ingrained usage patterns reinforced by many GUI toolkits is less general.<br>\n<br>\nTrue, we need not wait until others express a need to act on it. Much of open source, and innovation in general, comes from scratching one's own itch. <br>\n<br>\nWhat are you working on that it made more difficult by the current Enter key handling? <br>\n<br>\nOf course if the only one doing the work simply wants to do the work, it doesn't need to be justified to anyone else.<br>\n<br>\nI was just hoping to learn where this is needed. But no one's asking me to implement it, so my question can be safely ignored.\n<blockquote class=\"uncited\"><div>\n<br>\nI just don't think that wanting an easy way to check the state of a specific key on a keyboard \"runs counter to half a century of ingrained usage patterns\". These key codes come from only one usage pattern AFAICT and that is an Xwin/Unix pattern from 35+ years ago.<br>\n<br>\nOK lets look at my particular needs / use cases: <br>\nWhat if my script is in the middle of performing some action that was triggered by the returnKey and I need to check if it's still down or if it has been released since the action was triggered? Perhaps the script needs to flushEvents() so that key-Repeats are canceled out so that they don't trigger the action again while it's already running causing the same action to repeat 20 or 50 times. I've had to do this sort of thing a bunch, thank goodness there is flushEvents(). The engine does provide ways to do this stuff already so surely there must have been other users who needed this level of control. <br>\n<br>\nWhat I was working on somewhat recently was an OnScreenKeyboard Widget, which I wanted to have auto-highlight the virtual keys of the virtual keyboard based on key messages that are already generated by the Engine, which would then be forwarded along with the key parameter to the widget (I've included with the Widget pre-made defaultScripts for all of the common keyboard message handlers) using syntax like: 'do pArbitraryString in widget 'OnscreenKeyboard' . One issue I ran into in doing this was that 'on optionKeyDown' doesn't get sent until an additional non-modifier key is also pressed. The optionKey being 'down' <em class=\"text-italics\">with no other being keys being down</em> can only be checked with optionKey() = 'down' or its key code-number being among the items of 'the keysDown'. <br>\n<br>\nHonestly, I'm not sure why Richmond was looking for a similar function version for 'enterKey()' and 'returnKey()'. You can use either keyDown/rawKeyDown or the keysDown to check their state. Those aren't special modifier keys, they're only keys for two 'non-printable' characters. If you need to check those keys frequently I would use a handler like the two that I posted.<br>\n<br>\nI also don't know why Richmond thought that this doesn't work on macOS, I've never had a problem doing checking these keys on macOS.</div></blockquote></div></blockquote>",
+   "id": 9231,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T21:34:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9209#p9209\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 4:18 pm</span></cite>\nUsing one specific key in a highly specific way the runs counter to half a century of ingrained usage patterns reinforced by many GUI toolkits is less general.<br>\n<br>\nTrue, we need not wait until others express a need to act on it. Much of open source, and innovation in general, comes from scratching one's own itch. <br>\n<br>\nWhat are you working on that it made more difficult by the current Enter key handling? <br>\n<br>\nOf course if the only one doing the work simply wants to do the work, it doesn't need to be justified to anyone else.<br>\n<br>\nI was just hoping to learn where this is needed. But no one's asking me to implement it, so my question can be safely ignored.\n</div></blockquote>\n\nI just don't think that wanting an easy way to check the state of a specific key on a keyboard \"runs counter to half a century of ingrained usage patterns\". These key codes come from only one usage pattern AFAICT and that is Xwin on Unix, which is where I tracked these specific 'rawKey' numbers down to in a .h header file from like 40+ years ago.<br>\n<br>\nOK lets look at my particular needs / use cases: <br>\nWhat if my script is in the middle of performing some action that was triggered by the returnKey and I need to check if it's still down or if it has been released since the action was triggered? Perhaps the script needs to flushEvents() so that key-Repeats are canceled out so that they don't trigger the action again while it's already running causing the same action to repeat 20 or 50 times. I've had to do this sort of thing a bunch, thank goodness there is flushEvents(). The engine does provide ways to do this stuff already so surely there must have been other users who needed this level of control. <br>\n<br>\nWhat I was working on somewhat recently was an OnScreenKeyboard Widget, which I wanted to have auto-highlight the virtual keys of the virtual keyboard based on key messages that are already generated by the Engine, which would then be forwarded along with the key parameter to the widget (I've included with the Widget pre-made defaultScripts for all of the common keyboard message handlers) using syntax like: 'do pArbitraryString in widget 'OnscreenKeyboard' . One issue I ran into in doing this was that 'on optionKeyDown' doesn't get sent until an additional non-modifier key is also pressed. The optionKey being 'down' <em class=\"text-italics\">with no other being keys being down</em> can only be checked with optionKey() = 'down' or its key code-number being among the items of 'the keysDown'. <br>\n<br>\nHonestly, I'm not sure why Richmond was looking for a similar function version for 'enterKey()' and 'returnKey()'. You can use either keyDown/rawKeyDown or the keysDown to check their state. Those aren't special modifier keys, they're only keys for two 'non-printable' characters. If you need to check those keys frequently I would use a handler like the two that I posted.<br>\n<br>\nI also don't know why Richmond thought that this doesn't work on macOS, I've never had a problem doing checking these keys on macOS.",
+   "id": 9232,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T21:34:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "As further proof that easy, very fine-control level keyboard polling must be a desired feature of the xT interpreter, in later engine versions additional 'event' forms of the modifier checking functions were introduced, eventOptionKey(), eventControlKey(), etc. which provide the state the key <em class=\"text-italics\">was</em> in when the handler it's used in began its execution, which may be different from the state the key is in by the time the engine gets to the script line that these functions are called from, which could be hundreds of milliseconds later.",
+   "id": 9237,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-21T23:30:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9232#p9232\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 9:34 pm</span></cite>\nI've had to do this sort of thing a bunch, thank goodness there is flushEvents(). The engine does provide ways to do this stuff already...\n</div></blockquote>\nThank you.  Good example, good solution.",
+   "id": 9238,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T03:46:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I never found out if it was the keyboard at fault, the OS, or something else.<br>\nI'd just like to know, if Richmond could find out - what was stopping the returnkey and enterkey messages from working as expected. Just out of curiosity more than anything, but also to know if it's another bug with certain keyboards we need to be mindful of.",
+   "id": 9245,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T09:47:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the returnkey and enterkey messages from working as expected</div></blockquote>\n\nHmm: they have always worked like that with MacOS.<br>\n<br>\nA rawKeyDown returns 65421 for ENTER, and 65293 for RETURN on MacOS.<br>\n<br>\nThe 'problem' is the inconsistency between what are termed the 'action' keys [ENTER, RETURN] and the 'modifier' keys [COMMAND, CONTROL, ALT/OPT, SHIFT].<br>\n<br>\none can write this sort of code with a modifier key:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if shiftKey() is down then\n-- do something\nend if</code></pre></div>\n\nBUT one cannot do that for either the ENTER or the RETURN key, so checking if either of those keys is pressed is rather difficult.<br>\n<br>\nOne cannot poll the <strong class=\"text-strong\">rawKeysDown</strong>, only <strong class=\"text-strong\">keysDown</strong>, and as the ENTER and the RETURN key ONLY return a rawKey signal . . .<br>\n<br>\nMy main 'beef' is that xTalk is inconsistent here (and with arrowKey).",
+   "id": 9246,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T10:02:47+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3906\" rel=\"nofollow ugc noopener\">ENTER Detect.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.99 KiB) Downloaded 220 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3905\" rel=\"nofollow ugc noopener\">Catcher.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(990 Bytes) Downloaded 224 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3904\" class=\"postimage\" alt=\"Screenshot 2024-06-22 at 13.27.32.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-06-22 at 13.27.32.png (124.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nDetecting whether one has presses the ENTER or RETURN key is neither here nor there.<br>\n<br>\nThe problem lies in, for the sake of argument, when one presses the 'Q' key how one detects whether at that moment the ENTER or RETURN key is being pressed.",
+   "id": 9248,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T10:31:19+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3907\" rel=\"nofollow ugc noopener\">return-and-q.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(2.5 KiB) Downloaded 224 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here's one possible way you could do it, but I now see what you meant.<br>\nIt's not as easy as it first appears.<br>\nYou can get the event with them down to fire, but you only see it briefly before it resets. This is sufficient to trigger another function of your choice though.",
+   "id": 9251,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:01:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9246#p9246\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 10:02 am</span></cite>\nOne cannot poll the <strong class=\"text-strong\">rawKeysDown</strong>, only <strong class=\"text-strong\">keysDown</strong>, and as the ENTER and the RETURN key ONLY return a rawKey signal . . .<br>\n<br>\nMy main 'beef' is that xTalk is inconsistent here (and with arrowKey).\n</div></blockquote>\n\nYES, you can, sort-of, just have to check if either number is 'among the items of the key<strong class=\"text-strong\">S</strong>Down' -- Note the 'S' in the middle!<br>\n<br>\nI posted two handlers previously in this thread that should work as stand-ins for lack of returnKeyDown() or enterKeyDown() on the engine level.",
+   "id": 9252,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:08:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>either number is 'among the items of the keySDown</div></blockquote>\n\nYou cannot poll those numbers as they are <strong class=\"text-strong\">rawKey</strong> numbers.",
+   "id": 9253,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:16:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9248#p9248\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 10:31 am</span></cite>\nThe problem lies in, for the sake of argument, when one presses the 'Q' key how one detects whether at that moment the ENTER or RETURN key is being pressed.\n</div></blockquote>\n\nAgain just check if either number is 'among the items of the key<strong class=\"text-strong\">S</strong>Down' -- Note the 'S' in the middle!<br>\nThis is the only way to check keyboard \"chords\". <br>\n<br>\nAlso note that because of the matrix of electrical contacts most (every?) modern keyboard uses, certain \"chords\" may not be physically possible for the keyboard HARDWARE to produce. Most Keyboards DO NOT have separate mechanical switches for every single key, it's a matrix of electrical contacts on a plastic sheet under the plastics keys that push down onto it to complete circuit (at least that's how I THINK it works, but I'm not an electrical engineer). If you've ever ripped apart a computer keyboard in the past 25 years then then you've probably seen what I'm talking about.",
+   "id": 9254,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:19:32+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3912\" rel=\"nofollow ugc noopener\">ENTER Down.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(847 Bytes) Downloaded 131 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: I apologise: you are quite correct:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on rawKeyDown RD\n   put empty into fld \"fKEE\"\n   if 65421 is in the keysDown then\n      put \"ENTER\" into fld \"fKEE\"\n   end if\n   if 65293 is in the keysDown then\n         put \"RETURN\" into fld \"fKEE\"\n      end if\n   end rawKeyDown\n\non preOpenCard\n   put empty into fld \"fKEE\"\nend preOpenCard\n</code></pre></div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3911\" class=\"postimage\" alt=\"Screenshot 2024-06-22 at 19.27.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-06-22 at 19.27.59.png (407 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9257,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:29:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here, I added 1 line to the handlers and tested this and it works, hold down \"Q\" and \"Return\" at the same time and you'll see in the message box \"113,65293\"\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3910\" rel=\"nofollow ugc noopener\">Catcher+TheKeysDown.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1012 Bytes) Downloaded 145 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 9258,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:31:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9257#p9257\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 4:29 pm</span></cite>\nOK: I apologise: you are quite correct:\n</div></blockquote>\n\nNo problem, glad you got something workable for what you're looking for.<br>\n<br>\nMy problem with the keySdown is it <em class=\"text-italics\">SHOULD</em> be named the rawKeySdown (because it contains key code-number) and there should be different the keySdown that returns actual characters or a 'keyName' (for non-printable chars like 'F1'). That would make it consistent with the way engine keyboard messages are named and their functionality.",
+   "id": 9263,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:40:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>That would make it consistent</div></blockquote>\n\nAn awful lot of things in xTalk are inconsistent.",
+   "id": 9265,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:43:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "How about setting up an alias-function / pointer to a renamed function instead.<br>\n<br>\nwe could potentially set up:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put MultipleRawKeyDown</code></pre></div>\nand \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put MultipleKeyDown</code></pre></div>\n\nMultipleRawKeyDown can return 97,112<br>\nand MultipleKeyDown can return a,z<br>\n<br>\nfor example?",
+   "id": 9266,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T16:50:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That sounds super.<br>\n<br>\nHow about also (pace Paul) introduce <span style=\"color:#FF0000\"><strong class=\"text-strong\">rawKeysDown</strong></span> and modify <span style=\"color:#FF0000\"><strong class=\"text-strong\">keysDown</strong></span>?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3915\" class=\"postimage\" alt=\"Screenshot 2024-06-22 at 20.09.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-06-22 at 20.09.51.png (501.88 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9267,
+   "notices": [
+    "Last edited by richmond62 on Sat Jun 22, 2024 5:11 pm, edited 1 time in total."
+   ],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T17:04:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That would have been the ideal method - (and the most logical) - please correct me Paul if not, but I think these are baked into the engine.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3916\" class=\"postimage\" alt=\"baked-in.jpg\"></dt>\n\t\t\t\t\t\t<dd>baked-in.jpg (43.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9268,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T17:05:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>baked into the engine</div></blockquote>\n\nIs there a list of what is 'locked up' inside the engine, and what is external?",
+   "id": 9270,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T17:16:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Pretty much everything, except for the functions myself and Paul have added. <br>\nFrom my point of view,...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put OSVersion()</code></pre></div>\n...is a good example. Just me testing stuff, this resides in the \"community.openxtalk.plugin.oxtlite\" plugin in OXT Lite - which you can edit the script of with the Application Browser. This is the preferred method - externalising all this sort of stuff.",
+   "id": 9271,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T17:20:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course, in an ideal world (pause for superior, cynical laughter) EVERYTHING that could be externalised and modularised would be.<br>\n<br>\nObjously time to get our mitts on someone who can seriously rejig the engine, and . . .<br>\n<br>\nMacintosh ARM processors.<br>\n<br>\nRISC machines.<br>\n<br>\n'Modern' Power PCs.",
+   "id": 9273,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T18:29:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9268#p9268\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 5:05 pm</span></cite>\nThat would have been the ideal method - (and the most logical) - please correct me Paul if not, but I think these are baked into the engine.<br>\nbaked-in.jpg\n</div></blockquote>\n\nCorrect, the xT interpreter would need to be modified to do that properly.",
+   "id": 9274,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T18:41:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9271#p9271\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 5:20 pm</span></cite>\nPretty much everything, except for the functions myself and Paul have added. <br>\nFrom my point of view,...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put OSVersion()</code></pre></div>\n...is a good example. Just me testing stuff, this resides in the \"community.openxtalk.plugin.oxtlite\" plugin in OXT Lite - which you can edit the script of with the Application Browser. This is the preferred method - externalising all this sort of stuff.\n</div></blockquote>\n\nAh cool, then other people can add to that too. I prefer the idea of putting our community additions into our own OXT library(ies) as well. I've been using the format 'org.openxtalk.whatever.whatever.whatever' as an extension identifier. community.HH I've used for HH because he's unfortunately no longer alive to approve of being to be part of OXT (although almost all of his work was put out as MIT license so we're good to include these works legally).",
+   "id": 9275,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T18:48:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Am I right in assuming code in those plugins can over-ride anything in the engine?<br>\n<br>\nPresumably to effect an over-ride that has to be stated somehow explicitly in a plugin.",
+   "id": 9276,
+   "notices": [
+    "Last edited by richmond62 on Sat Jun 22, 2024 6:55 pm, edited 1 time in total."
+   ],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T18:55:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for confirming Paul. I thought as much, this is all part of the way the lextable is assembled in the engine as far as I can tell. (I'm still learning C but it looks like that's indeed what it's doing if I'm interpreting it correctly).<br>\n<br>\nI think we spoke about it before, but functions that we've created ourselves - they have to be accessed with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put osversion() </code></pre></div>\nshowing the brackets. We can't just type:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put osversion</code></pre></div>\nbecause the message box will return the string 'osversion'.<br>\n<br>\nThe only way I found to do that was to load it into a global variable first, so you can also use tsystemversion without the brackets.<br>\nIs there a way to call a function without the brackets, Paul?<br>\n<br>\nI mean, sometimes you want the brackets for when you are passing variables to the handler - granted.<br>\nI just tried a test function:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function csvToList\n   put \"\" into tResponse\n   repeat with i = 1 to the paramCount\n      put param(i) &amp; \"\" into line i of tResponse\n   end repeat\n   return tResponse\nend csvToList</code></pre></div>\n\nThen in the message box I can call it with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put csvToList(\"ant\", \"bat\", \"cat\", \"dog\")</code></pre></div>\n\nAnd it'll return the output:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ant\nbat\ncat\ndog</code></pre></div>\n\nBut what about functions where no variables are needed, and you simply want to call the custom function in the plugin with no arguments?<br>\nI know, it sounds a bit basic, but it's eluded me so far.",
+   "id": 9277,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T18:55:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In short, I'm wondering how you get an externalised function to be treated like one embedded inside the engine.",
+   "id": 9285,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-06-22T20:16:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9285#p9285\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jun 22, 2024 8:16 pm</span></cite>\nIn short, I'm wondering how you get an externalised function to be treated like one embedded inside the engine.\n</div></blockquote>\n\nIf it doesn't need any arguments then maybe you could just have it be a 'command' handler instead of function handler, and can still set the result and the 'it' values.<br>\n<br>\nBut there's no way that I've found to create a new<strong class=\"text-strong\"> 'global/engine level property' </strong> from a script, it seems that's exclusively the domain of the engine. Like you I've used globals to get something similar to global property (like 'selectedSoundFont' used by my general music library), the difference is in readability of scripts because 'the' is the token that indicates a property. With a global I can't 'put THE selectedSoundFont', but I can 'put selectedSoundFont'.<br>\nNow that I think of it there might be a way I suppose to make a new 'global property' like with those .tsv tab separated value files, I think I did do some experimenting with a 'properties.txt' file.<br>\n<br>\nAnd to answer Richmond's question more specifically... no you can't override internal engine functions/commands, or keywords, or even some words that are simply reserved by the engine (deprecated nor 'for future use'), although you can set some of those that are 'stubs' or 'has no effect / for compatibility'(with other xTalks) keywords, sometimes with arbitrary values. Extension Builder language doesn't allow overriding any of the Engine's keywords/commandNames/functionNames either as far as I can tell.<br>\n<br>\nThis will get you a list of most of them... in the message box paste:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the functionNames; put cr &amp; the commandNames after msg;put cr &amp; the PropertyNames after msg</code></pre></div>\n\nOne of the things I really like about the way 'HyperCard Simulator' works is that the top-level (second level below interpreter in its message path) 'SimScript' functions that you add can be called as if they're 'global properties' (ie with 'the' in front of the function name and no ( parentheses ) needed. So I have a function that uses a mix of xT and JS, 'function darkMode' which returns a boolean and I can use it like 'if <em class=\"text-italics\">the</em> darkMode then ...'<br>\n<br>\nHyperCard (and OpenXION) allowed you to override almost <em class=\"text-italics\">every</em> keyword in the interpreter, which came in handy but could also get confusing (I used to override the 'play' command in HC). In OpenXION I was easily able to overide ask/answer with AppleScripts/Python script to implement graphical UI dialogs instead of its internal text/console based dialogs.<br>\n<br>\nI read a very old discussion about allowing this sort of thing from MetaCard Mail List archive, at least with some keywords, but that obviously never happened.",
+   "id": 9890,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-27T16:58:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9890#p9890\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 27, 2024 4:58 pm</span></cite>\nHyperCard (and OpenXION) allowed you to override <em class=\"text-italics\">everything</em> in the interpreter, which came in handy but could also get confusing (I used to override the 'play' command in HC). In OpenXION I was easily able to overide ask/answer with AppleScripts/Python script to implement graphical UI dialogs instead of its internal text/console based dialogs.\n</div></blockquote>\nI had a long conversation with Dr Raney about this back in the day. <br>\n<br>\nTL;DR: he didn't add overriding for performance and compatibility reasons. He felt that custom behavior merited a custom name, effectively encouraging overloading rather than overriding.<br>\n<br>\nFuller description of that conversation here: <br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=18522&amp;p=93186#p93186\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 186#p93186</a>",
+   "id": 9891,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-27T17:59:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Unfortunately what you mentioned in the seventh paragraph of your posting did not get anywhere:<br>\n\n<blockquote class=\"uncited\"><div>Because the proposed \"Open Language\" syntax will be, AFAIK, based on a system of well-defined prototypes, it may be able to take care of many of the current cases where parentheses are currently needed. But I'll have to see it before I get too excited about it beyond that and making externals and custom handlers more readable.</div></blockquote>",
+   "id": 9892,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-27T18:43:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9891#p9891\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 27, 2024 5:59 pm</span></cite>\nTL;DR: he didn't add overriding for performance and compatibility reasons. He felt that custom behavior merited a custom name, effectively encouraging overloading rather than overriding.<br>\n<br>\nFuller description of that conversation here: <br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=18522&amp;p=93186#p93186\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 186#p93186</a>\n</div></blockquote>\n\nThanks Richard. Now I recall that was the end of that Metacard list thread (I was reading a lot of historical sites and list posts for a while, but that was some time ago). <br>\n<br>\nPersonally, I think it would be good to allow overriding a subset of syntax that could/should be externalized, things that are peripheral to the core language, such as the play command.<br>\n\n<blockquote class=\"uncited\"><div>\nI argued with him, and he was ultimately willing to offer a compromise, in the form of a challenge: if I or anyone else could find a reason why it would be necessary to have custom behavior for a function that must have the name of a built-in function, he'd add support for that.\n</div></blockquote>\nAgain, the play command, the APIs that this command relied on have changed so much it's broken and virtually useless now on some platforms, and it never followed (what I call) 'standard' xTalk anyway. Play 'playSentence' form was never supported. I have to use 'PlayPMD' or (an alias name) PlaySentence to get that behavior but that doesn't read very English-like, which I always thought was the goal of xTalk.",
+   "id": 9900,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T14:57:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9890#p9890\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 27, 2024 4:58 pm</span></cite>\n...the difference is in readability of scripts because 'the' is the token that indicates a property. With a global I can't 'put THE selectedSoundFont', but I can 'put selectedSoundFont'.<br>\nNow that I think of it there might be a way I suppose to make a new 'global property' like with those .tsv tab separated value files, I think I did do some experimenting with a 'properties.txt' file.\n</div></blockquote>\n\nHow about we use a shorthand version for custom functions, something like 'eval'. As in:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4233\" class=\"postimage\" alt=\"eval.png\"></dt>\n\t\t\t\t\t\t<dd>eval.png (51.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAlthough, granted - that's not really gaining much - but puts a differentiator into custom functions. Perhaps? - What I mean is that we could use an alternative phrase instead of 'the[token]', we could use 'eval' in place of 'the'. Or even something like 'thefunc' as in \"get thefunc(osversion)\" or \"answer thefunc(osversion)\" - not very xTalk-ish though.",
+   "id": 9901,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T15:11:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9892#p9892\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jul 27, 2024 6:43 pm</span></cite>\nUnfortunately what you mentioned in the seventh paragraph of your posting did not get anywhere:<br>\n\n<blockquote class=\"uncited\"><div>Because the proposed \"Open Language\" syntax will be, AFAIK, based on a system of well-defined prototypes, it may be able to take care of many of the current cases where parentheses are currently needed. But I'll have to see it before I get too excited about it beyond that and making externals and custom handlers more readable.</div></blockquote>\n</div></blockquote>\n\nIf you look at the Extension builder source for its language modules (like com.livecode.canvas), and how it defines syntax for XB language, I think that is an argument to be made that 'open-language' initiative sort of went somewhere ( but of course wasn't documented ), although that system can only define new syntax for Extension Builder language, not for the scripting-engine side of things.",
+   "id": 9902,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T15:22:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It seems there are 2 potential ways forward:<br>\n<br>\n1. Crack open the engine and overhaul everything that has been sitting there since whenever and now doesn't function properly: and as that is a moving target . .  .<br>\n<br>\n2. Allow over-riding, both on an individual end-user basis and on a keepers of the sacred flame basis.<br>\n<br>\n#2 should win hands down: cheaper, cheaper, and, err, cheaper.<br>\n<br>\n#2 should allow everyone to have their own 'hairstyle' in a way that a hard-boiled, locked-up engine just won't.<br>\n<br>\n--------<br>\n<br>\nIn about 1968 (when I was 6) a very rich, elderly cousin of my father sent me a sizeable box of LEGO for my birthday with the strict instructions that my parents (who were strapped for cash) were to lie and say it was from them. Unbelievably generous!<br>\n<br>\nThere were 2 problems:<br>\n<br>\n1. As I was 6 I could read quite well.<br>\n<br>\n2. A booklet that came with the LEGO mentioned a motor.<br>\n<br>\nSo my father went over to the science labs where he worked and sweet talked one of the technicians into putting together a very simple battery motor glued onto a LEGO block.<br>\n<br>\nYears later I saw a real LEGO motor and worked out that my one was better, because, it being simpler, it was more flexible (used it a lot with some Meccano).<br>\n<br>\nSo I am well aware that the. simpler and more 'primitive' an engine, the more freedom is afforded the person who would use the engine.",
+   "id": 9903,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T15:28:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9900#p9900\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 28, 2024 2:57 pm</span></cite>\nAgain, the play command, the APIs that this command relied on have changed so much it's broken and virtually useless now on some platforms, and it never followed (what I call) 'standard' xTalk anyway.</div></blockquote>\nThe principle in play was custom behavior merits a custom name. If built-in functions can be altered by libraries, predictable engine behavior becomes an unpredictable runtime environment.<br>\n<br>\nThat conversation was part of what led to my xTalk mantra:<br>\n<br>\nKnow the engine. <br>\nTrust the engine. <br>\nUse the engine. <br>\n<br>\nBut of course that only works where the engine is well maintained. <br>\n<br>\nIf the play command worked (syntactic warts and all), there would be no need to overload. <br>\n<br>\nIndeed, given the syntactic warts, truly overloading the existing syntax isn't the desire here.<br>\n<br>\nBut without an engine that can play multimedia, any new syntax is dressing a corpse in a tuxedo: looks great, can't dance.<br>\n<br>\nScripting languages in general offer this value proposition: we handle the OS APIs so you can focus on application-specific functionality. <br>\n<br>\nMultimedia playback is fundamental. When it works in the engine, details about how to use it conveniently can be worked out with relative ease. <br>\n<br>\nBut if the engine doesn't do what it says on the tin, Dr Raney saw that as his responsibility.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>doesn't read very English-like, which I always thought was the goal of xTalk.\n</div></blockquote>\n<a href=\"https://en.m.wikipedia.org/wiki/Buffalo_buffalo_Buffalo_buffalo_buffalo_buffalo_Buffalo_buffalo\" class=\"postlink\" rel=\"nofollow ugc noopener\">\"Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo\"</a> reminds us of the challenges of attempting \"English-like\" in any language designed to send unambiguous instructions to a machine.<br>\n<br>\nThere is also conciseness, which usually increases learning/reading time up front, for the payoff of years of reduced typing.<br>\n<br>\nFor example, I'm grateful I can use the common syntax for arrays:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"10000\" into tBudgetA[\"expenses\"][\"vendors\"][\"newfees\"] </code></pre></div>\n...rather than a more conversational:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"10000\" into hashbucket \"newfees\" of hashbucket \"vendors\" of hashbucket \"expenses\" of variable tBudgetA </code></pre></div>\n\nCSS is an extreme of this sort of conciseness, at first mystifyingly sparse, but ultimately replacing hundreds or thousands of lines of code with a very few lean directives (think 2D and <a href=\"https://www.w3schools.com/css/css3_3dtransforms.asp\" class=\"postlink\" rel=\"nofollow ugc noopener\">3D transforms</a>, so elegant in CSS, so slow to execute back when we attempted those in JavaScript).<br>\n<br>\nOf course language design is a matter of taste, and there's no disputing taste. <br>\n<br>\nBut where any additional learning effort is more than offset by downstream usability, my own tastes tend to enjoy the learning. I no longer see it as \"I HAVE to learn that\", seeing it instead as \"I GET to learn that\".<br>\n<br>\nWhether code written for unambiguously telling a machine what to do also happens to read like a conversation with a friend over tea isn't something I think about often. I just want the machine to do what I want it to do so I can go get tea.",
+   "id": 9909,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T18:26:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"10000\" into hashbucket \"newfees\" of hashbucket \"vendors\" of hashbucket \"expenses\" of variable tBudgetA </code></pre></div>\n\nI'd actually prefer that in some situations, or at least prefer to have that as an option, and it shouldn't make any difference to an interpreter that's doing ahead of time compiling. <br>\n<br>\nIn fact that is basically what we already have as far as object referencing\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the imageData of \"My Image\" of group \"images\" of card \"image Previews\" of stack \"Images\" of stack \"Image Browser\" to myImageData </code></pre></div>\n\nBut I agree, to some degree. As I mentioned, it can get a bit confusing when scripts don't trap some message that's implementation is being overridden. I'm sure it wasn't easy to make a App-Engine DSL subset of English that still reads like English but is also a capable programming language.<br>\n<br>\nYou can also look at the \"Winkler Test\" to see how confusing it can get:<br>\n<a href=\"https://github.com/kreativekorp/openxion/blob/master/main/java/OpenXION/XIONStdTestSuite/WinklerTest.xn\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/kreativekorp/openxio ... lerTest.xn</a><br>\n<br>\nObviously it would be better if these things weren't neglected on the engine level, and that when things get fixed they get fixed on the engine level, but of course that has a higher barrier for entree than if we 'trust the script authors' allowing them to quickly work around some flaw or impliment some missing feature on their own without having to recompile the engine(s) and all that goes with that.<br>\n<br>\nConsider the opposite line of thinking in SmallTalk. The 'small' comes from the minuscule amount of reserved words there are, everything else in a SmallTalk environment is built up from that very tiny set of syntax.\n<blockquote class=\"uncited\"><div>Six \"keywords\" are reserved in Smalltalk: true , false , nil , self , super , and thisContext</div></blockquote>",
+   "id": 9912,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T22:16:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9912#p9912\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 28, 2024 10:16 pm</span></cite>\nYou can also look at the \"Winkler Test\" to see how confusing it can get:<br>\n<a href=\"https://github.com/kreativekorp/openxion/blob/master/main/java/OpenXION/XIONStdTestSuite/WinklerTest.xn\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/kreativekorp/openxio ... lerTest.xn</a></div></blockquote>\nOuch. That makes me grateful for Dr Raney's impatience with ambiguity. <br>\n\n<blockquote class=\"uncited\"><div>Obviously it would be better if these things weren't neglected on the engine level, and that when things get fixed they get fixed on the engine level, but of course that has a higher barrier for entree than if we 'trust the script authors' allowing them to quickly work around some flaw or impliment some missing feature on their own without having to recompile the engine(s) and all that goes with that.\n</div></blockquote>\nThe engine talks to the OS. We talk to the engine. <br>\n<br>\nOSes don't provide APIs for multimedia playback in oxTalk, so it falls on the engine to open that up for scripters.<br>\n<br>\nMaybe oxBuilder can help. That was the original design goal, anyway. I've never had occasion to use it, so I have no opinion about it's usefulness for this task. <br>\n<br>\nI did, however, use Toolbook, and was impressed with how easily they added FFI right into the main scripting language. I tried suggesting that with the LC engine crew in the early days of Builder design, but they were insistent that it be done in an entire new language.",
+   "id": 9913,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-28T22:41:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9913#p9913\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jul 28, 2024 10:41 pm</span></cite>\nI did, however, use Toolbook, and was impressed with how easily they added FFI right into the main scripting language. I tried suggesting that with the LC engine crew in the early days of Builder design, but they were insistent that it be done in an entire new language.\n</div></blockquote>\n\nI've never used Toolbook because it was Windows only, but it does seem like it was a pretty solid solution on that platform.<br>\n<br>\nYes I thought that as well, that they should have tried to add LCB features directly into the the scripting language, it may have had more adoption from users that way, although there would still be the low-level concepts (variable typing, memory pointers, OOP concepts, etc.) that users would've still had to wrap their heads around to use certain foreign APIs.<br>\n<br>\nIt seemed like they might've finally been moving in the direction of merging LCB with LCS somewhat. I gather that's why they've added things like Array-constants, new keyword that's like LCB's 'nothing' (undefined/null pointer), and on the other side allowing widgets to be created using LCS (which I'm starting to think the potential for creating objects of an arbitrary 'kind' was always present).<br>\n<br>\nI wonder what the reasoning was for not doing that? I imagine it was some technical reasons.<br>\nI know the idea at one point was to 'bootstrap' build everything, including the language interpreter, in itself (hence the name LiveCode Builder). Those language modules (undocumented as they are) allow use to add to the language, so guess that was the 'open-language' infrastructure.<br>\n<br>\nAnyway I'm grateful they added LCB &amp; FFI at all, previous method of extending the environment was 'externals' glue code, writing in some non-xTalk-like lower level language (C/C++, Pascal, etc.). In my opinion LCB is easier, and does not require Xcode, VSCode, etc. and it feels easier for iterative development.",
+   "id": 9915,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-29T13:33:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I used Toolbook in 1998 as where I worked had suddenly (on a whim of one of the hundreds of sons on the Sheikh) decided to dump Macintosh and go for Windows.<br>\n<br>\nIt struck me at the time as an awkward sort of HyperCard with better colour and media leverage.<br>\n<br>\nToolbook is now discontinued.",
+   "id": 9916,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-29T15:30:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9916#p9916\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 29, 2024 3:30 pm</span></cite>\nI used Toolbook in 1998 as where I worked had suddenly (on a whim of one of the hundreds of sons on the Sheikh) decided to dump Macintosh and go for Windows.<br>\n<br>\nIt struck me at the time as an awkward sort of HyperCard with better colour and media leverage.<br>\n<br>\nToolbook is now discontinued.\n</div></blockquote>\n\nAll I really I know about it is that it didn't use stack-of-cards metaphor as It was more for interactive 'book' (eBook) making, so more like Page Layout App I assume.",
+   "id": 9930,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-30T07:14:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Just nomenclature changes for differentiation. Functionally it was an xTalk, with stacks called \"books\" and cards called \"pages\".",
+   "id": 9933,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-30T08:30:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It took me about 3-4 hours to get things working in Toolbook after 4 years of HyperCard: as Richard says, just different words for the same sort of things.<br>\n<br>\nMy only real problem was that I didn't like Windows NT.<br>\n<br>\nI was moving back and forth between TB on Windows NT at work, and Windows 98 inside Virtual PC on MacOS 8.6.1 at home with a JAZ drive.<br>\n<br>\nSpent a longish time with the JAZ drive as it used a parallel port on the PC and a SCSI port on my G3 at home.<br>\n<br>\nMind you, I was making very basic EFL programs: most of which, after all the work, got flushed by the censor as not sufficiently Islamic. So didn't really do anything clever with FFI (Erm: Fancy Fairy Insects?).<br>\n<br>\nLater, some of my colleagues were working with HyperStudio just before it went \"Hold My Hand\" to such an extent it became not fit for educational program design.",
+   "id": 9934,
+   "notices": [],
+   "subject": "Re: ENTER and RETURN",
+   "time": "2024-07-30T09:00:22+00:00"
   }
  ],
  "title": "ENTER and RETURN"

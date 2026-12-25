@@ -1,0 +1,309 @@
+{
+ "forum": 28,
+ "id": 1726,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<blockquote class=\"uncited\"><div> Using recentcard variable go to the correct card with only background displayed. I tryed with the ID of the card but don't works neither. To go really I type \"go cd 1\" in the message box and RUN. Mistake 2?</div></blockquote>\n\nTo make sure I go back to the previous card, I declare the card name in a \"recentcard\" variable with a click. But on the way back, \"go to card recentcard\" leads to the correct card but with the background only. to refresh the appearance with images, buttons etc, I have to type \"go to card 3\" in the message box. It's a shame it doesn't work. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\">",
+   "id": 18423,
+   "notices": [],
+   "subject": "Re: Displaying images on iFrames",
+   "time": "2025-12-17T13:31:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you share your script, because this works for me:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the name of this card into myRecentCard\n-- now go to another card (any other card)\ngo card myRecentCard</code></pre></div>\n\nReturns to the correct card (which renders correctly) - background, objects, text, images etc",
+   "id": 18424,
+   "notices": [],
+   "subject": "Go recent Card",
+   "time": "2025-12-17T13:40:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "A bit complicated...<br>\nI put this script in a field that looks like hypertext.<br>\nAnd so the back button simply contains \"go cd myRecentCard\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousewithin\n   clear message box\n   if the mousechunk is  empty then exit mousewithin\n   put word 2 of the mousechunk into nChunk\n   if the textcolor of char nChunk of fld \"champ\" is not \"0,0,255\" then put empty into nChunk\n   put the mousetext into fld \"legende\"\nend mousewithin\non mousedown\nput the name of this card into myRecentCard\n   if nChunk is empty then exit mousedown\n   put \"&lt;iFrame frameborder=\" &amp; quote &amp; \"0\" &amp; quote &amp;&amp; \"scrolling=\" &amp; quote &amp; \"no\" &amp; quote &amp;&amp; \"src=\" &amp; quote &amp;  \"./../webtalk/IMGS/\" &amp; nChunk &amp; \".jpg\" &amp; quote &amp;&amp; \"height=\" &amp; quote &amp; \"765px\" &amp; quote &amp;&amp; \"width=\" &amp; quote &amp; \"1165px\" &amp; quote  &amp; \"&gt;&lt;/iFrame&gt;\" into fld \"cadre\"\n   go cd 2\n   set the htmltext of fld \"cadre\" to true\nend mousedown\non mouseenter\n   set the blendlevel of fld \"champ\" to 0\nend mouseenter\non mouseleave\n   set the blendlevel of fld \"champ\" to 50\nend mouseleave</code></pre></div>",
+   "id": 18433,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T16:18:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "AND if I type in the back button : \"put myRecentCard\" then it returns normally \"card 1\"",
+   "id": 18434,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T16:29:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Perhaps a message to place in the opencard of the destination card?",
+   "id": 18435,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T16:30:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I may just add: go recent card<br>\nThat would be easier for everyone  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18436,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T17:18:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just, just . . .<br>\n<br>\nReading the Dictionar as one does<br>\n\n<blockquote class=\"uncited\"><div>Whenever you switch cards, unless the lockRecent property is set to true, each card you've visited is added to the recent cards list. In card references, the recent keyword specifies the card most recently visited.</div></blockquote>\n\nso, I would jalouse, you could, should you so wish, get the recent cards list in a field . . .<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8677\" class=\"postimage\" alt=\"SS 2025-12-17 at 20.02.17.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-17 at 20.02.17.jpg (238.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n  put the recentCards of stack \"PISMO\" into fld \"CAIRDS\"\nend mouseup\n</code></pre></div>",
+   "id": 18438,
+   "notices": [
+    "Last edited by richmond62 on Wed Dec 17, 2025 6:05 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T17:56:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks all. Add \"recent\" at the vocabulary Webtalk and we will see......<br>\nBy the way, I saw on this forum a webtalk dictionary but I think it stops at 207. <br>\nIt will soon become essential.",
+   "id": 18439,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T18:04:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Aye, well, if you're adding <strong class=\"text-strong\"><span>recent</span></strong> you micht just as well add <strong class=\"text-strong\"><span>recentCards</span></strong> as well.<br>\n<br>\nAnd <strong class=\"text-strong\"><span>recentNames</span></strong> and <strong class=\"text-strong\"><span>lockRecent</span></strong> forbye.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 18441,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T18:07:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "To get back to my problem. Perhaps the difficulty does not come from the code since the \"go card &lt;variable&gt;\" code works, but the card is not refreshed. All objects are invisible. Perhaps the term \"recent\" will not solve the problem?",
+   "id": 18444,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T19:44:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18444#p18444\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 7:44 pm</span></cite>\nPerhaps the term \"recent\" will not solve the problem?\n</div></blockquote>\n\nNot on it's own, no.<br>\nI found the bug with this, and that is corrected when I release v219. Hopefully by the end of this week, if not early next week. I'm working on something else to go into it.<br>\n<br>\nI may add recentCards \"jalouse\" ?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8680\" class=\"postimage\" alt=\"Screenshot 2025-12-17 at 20.11.23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-17 at 20.11.23.png (10.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18441#p18441\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 6:07 pm</span></cite>\nAye, well, if you're adding <strong class=\"text-strong\"><span>recent</span></strong> you micht just as well add <strong class=\"text-strong\"><span>recentCards</span></strong> as well.<br>\nAnd <strong class=\"text-strong\"><span>recentNames</span></strong> and <strong class=\"text-strong\"><span>lockRecent</span></strong> forbye.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8681\" class=\"postimage\" alt=\"Screenshot 2025-12-17 at 20.18.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-17 at 20.18.59.png (8.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8682\" class=\"postimage\" alt=\"Screenshot 2025-12-17 at 20.19.08.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-17 at 20.19.08.png (17.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<strong class=\"text-strong\"><span>Mayhap'er I reckon not thar,-bren</span></strong>.<br>\nPerhaps I should start writing my posts in broad norfolk instead?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18439#p18439\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 6:04 pm</span></cite>\nThanks all. Add \"recent\" at the vocabulary Webtalk and <span style=\"color:#ff0000\"><span>we will see......</span></span>\n</div></blockquote>\nUm... please?<br>\n<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/water.png\" class=\"postimage\" alt=\"Image\"><br>\n...not like any of this is <em class=\"text-italics\">easy</em> you know?!<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18439#p18439\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 6:04 pm</span></cite>\nBy the way, I saw on this forum a webtalk dictionary but I think it stops at 207. <br>\nIt will soon become essential.\n</div></blockquote>\nAs much as <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17761#p17761\" class=\"postlink\" rel=\"nofollow ugc noopener\">that might be handy</a>, as I mentioned, there's <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf\" class=\"postlink\" rel=\"nofollow ugc noopener\">documentation</a> containing everything I ever added, then there's two <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page1.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing</a> <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">pages</a>, not to mention the many many examples on the <a href=\"https://www.tsites.co.uk/sites/webtalk/#livedemos\" class=\"postlink\" rel=\"nofollow ugc noopener\">live demos</a> and <a href=\"https://www.tsites.co.uk/sites/webtalk/#examplesection\" class=\"postlink\" rel=\"nofollow ugc noopener\">example stacks</a>....",
+   "id": 18445,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T20:11:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "No emergency for me Tom. I'm having so much fun.",
+   "id": 18446,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T20:18:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "I confirm the bug. My wife tested it on her MacBook: same thing.<br>\nMac OS Ventura / Safari or Firefox recent updates",
+   "id": 18447,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T20:21:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18446#p18446\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 17, 2025 8:18 pm</span></cite>\nNo emergency for me Tom. I'm having so much fun.\n</div></blockquote>\n\nI'm glad someone is. Every time I visit here of late, it makes me question why.",
+   "id": 18448,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T21:05:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Perhaps my requests and responses are awkwardly worded in English. I'm sorry.",
+   "id": 18449,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-17T22:12:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Its like the kiddos' party game: I spy someone beginning with . . . no, I shall control myself.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 18454,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T06:27:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18454#p18454\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 18, 2025 6:27 am</span></cite>\nIts like the kiddos' party game: I spy someone beginning with . . . \n</div></blockquote>\nIt's no wonder with so many 'requests' - or is that <em class=\"text-italics\">demands</em>?<br>\nIt's especially 'a fun party game' when someone says \"what's [new term]?\" -- it's in the documentation (like everything I add) and explained with examples. As I said, I may follow HyperCard / SuperCard / Livecode roughly - but I also might come up with (in my opinion) a clearer more straightforward way of doing some things.<br>\n<br>\nWhy would I put the complexity that we are having to now fight in the LCC engine into my implementation, only to have to backtrack and remote it all?<br>\n<br>\nSo asking to support some seldom used syntax is all well and good, but if it's only ever been used twice in 20 years, it's not going to be high up on the priority list.",
+   "id": 18455,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T06:41:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Completely agree. My apologies if I hurt you with my requests. I have no demands and I admire your achievements. I am almost 80 years old and I take a little intellectual pleasure. In all humility.<br>\n<br>\nAnd I'm a little clumsy in English!!!",
+   "id": 18456,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T06:55:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "C'est mervieulleux pour un vieillard, et de trop pour la tête.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nEt il y'un autre problem avec une femme où est une programmiste serieuse, qui a une bouche . . .",
+   "id": 18457,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T07:57:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18457#p18457\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 18, 2025 7:57 am</span></cite>\nC'est mervieulleux pour un vieillard, et de trop pour la tête.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nEt il y'un autre problem avec une femme où est une programmiste serieuse, qui a une bouche . . .\n</div></blockquote>\n\nIch verstehe nicht.<br>\nUm, if translated correctly, not sure what that has to do with anything  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">",
+   "id": 18458,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:09:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18456#p18456\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 18, 2025 6:55 am</span></cite>\nCompletely agree. My apologies if I hurt you with my requests. I have no demands and I admire your achievements. I am almost 80 years old and I take a little intellectual pleasure. In all humility.<br>\nAnd I'm a little clumsy in English!!!\n</div></blockquote>\n\nAs Richmond is not so subtly implying, it's me taking offence all too easily. I need to go for a walk and realise it's not something to get wound up about. My dog has never had so many walks in his life.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18459,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:12:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Have a good day Tom.",
+   "id": 18460,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:14:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>not sure what that has to do with anything</div></blockquote>\n\nPart 1 tells Paolo how marvellous it is for an 80-something bloke to be doing what he is doing, and how super it is for the brain.<br>\n<br>\nPart 2 refers to the 'fact' that another person (not me, oddly enough) is moaning more than they should be given their experience with xTalk.<br>\n\n<blockquote class=\"uncited\"><div>And I'm a little clumsy in English!!! </div></blockquote>\n\nA damn sight better than my French from school about 48 years ago!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18461,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:18:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Or my German, last really used 29 years ago.<br>\nxTalk / Hypertalk scripting <em class=\"text-italics\">is</em> good for the brain - that's also why I'm doing it now, before I lose the ability to do all of this one day. (I may add a footnote in the documentation as to why, as I've been asked a few times and other questions around this).",
+   "id": 18464,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:24:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am considering to retiring to Egypt, to an old people's home right by the river, so I can look out the window and say, \"See Nile.\"<br>\n<br>\nOr to Paris, so I can go swimming every day in the recently cleaned up river and shout, \"In Seine.\"",
+   "id": 18467,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T08:28:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Check the water temperature before diving <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18469,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T09:21:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<blockquote class=\"uncited\"><div>C'est mervieulleux pour un vieillard, et de trop pour la tête.</div></blockquote>\nRichmond, it's better to say :<br>\n\"C'est merveilleux pour une personne âgée (better than \"vieillard\" too pejorative), et c'est très bon pour le cerveau (better than \"tête\").<br>\n<br>\nSorry I don't undertand the rest of the post.<br>\n<br>\nThanks boys",
+   "id": 18477,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T15:15:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Thanks: I wisnae sure qhat the richt vocable fae harns wis.",
+   "id": 18478,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T15:25:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18479,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-18T15:32:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please try version 219, which you can download <a href=\"https://www.tsites.co.uk/sites/webtalk/#download\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\nSpecifically, I've added the \"go recent card\" command. Please test that out <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/multi-cards-nav.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 18489,
+   "notices": [],
+   "subject": "Re: Go recent Card",
+   "time": "2025-12-19T08:14:11+00:00"
+  }
+ ],
+ "title": "Go recent Card"
+}

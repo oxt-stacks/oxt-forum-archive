@@ -1,0 +1,67 @@
+{
+ "forum": 25,
+ "id": 1134,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK I found the New Topic button eventually! \"Read the manual, dummy\"<br>\n<br>\nThe LC Bugzilla number I reported for various problems with using fonts in Windows (et al) was 24151.<br>\n<br>\nIt included: after using \"stop using font\" the font engine behaves erratically. On Windows \"put the Fontnames\" gives empty  results, on Mac font metrics are not returned  correctly.<br>\n<br>\nI have prepared a stack listing the LC Bugzilla bugs since 2018, showing whether they have been resolved or not. Please just ask if that would be of use to anyone.<br>\n<br>\nNeville",
+   "id": 10011,
+   "notices": [],
+   "subject": "Windows font bugs",
+   "time": "2024-08-02T01:56:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Kind of like a stack version of a bug tracker?<br>\nYes - anything like this is always very much welcome. I take the approach that once we know what bugs are out there - we can try and do something about them. Otherwise, we might be blissfully unaware.<br>\n<br>\nSome things may be out of our control at present (depends if the bug originates in the engine or not), but if it's something that can be corrected in the IDE at script-level, then I'm sure we'll do our best to look into it as soon as we can. If nothing else, it'll draw it to everyone's attention on here as there's a diverse (&amp; growing) pool of expertise we can draw upon here. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  It's great to see new users and new suggestions for fixes are always welcome as far as I'm concerned. (even if they sometimes might be a bit of a headache to implement  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ) <br>\n<br>\nI do also have a bug tracker (of sorts) of known issues as I find them.<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?f=8&amp;t=610\" class=\"postlink\" rel=\"nofollow ugc noopener\">Bugs to fix</a><br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=971\" class=\"postlink\" rel=\"nofollow ugc noopener\">Known issues, as we find them!</a>",
+   "id": 10023,
+   "notices": [],
+   "subject": "Re: Windows font bugs",
+   "time": "2024-08-02T08:27:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This could be considered for a more general topic of 'OpenXTalk font issues'.<br>\nThat's because there appears to be font loading and/or listing glitches on all three desktop platforms.<br>\n<br>\nThe engine appears to use the open source library FreeType to do much of it's font loading and related stuff (at least it can on Mac, Linux, 'Unix-Like OS' cases)<br>\n<a href=\"https://github.com/search?q=repo%3Alivecode%2Flivecode%20FreeType&amp;type=code\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/search?q=repo%3Alive ... &amp;type=code</a><br>\n<br>\nThis has me thinking that this <em class=\"text-italics\">should</em> mean that we could expose more of the FreeType library to the scripting side by using FFI binding strings, and since the engine already depends on that library it should not increase the overall environment size much. Besides having a path to getting accurate font listings on Desktops, we might even be able to add a few cool new capabilities such as the ability to extract vector drawing paths of an individual character glyph from a font.<br>\nThis is the sort of common tasks that I want to have common library layer for to abstract away the underlying implementation which may differ on different platforms.<br>\n<br>\nTo follow this thinking in the direction recently proposed again of using a common UI toolkit for 'native' controls, wxwidgets does provide a nice simple prefab 'native' font picker control:<br>\n<a href=\"https://docs.wxwidgets.org/stable/classwx_font_picker_ctrl.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.wxwidgets.org/stable/class ... _ctrl.html</a><br>\n<br>\nI have to say in the screens here:<br>\n<a href=\"https://docs.wxwidgets.org/latest/page_screenshots.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.wxwidgets.org/latest/page_screenshots.html</a><br>\nSome of those wx controls widgets don't look very 'native', maybe the screenshots are just outdated.<br>\n<br>\nHang on, looks like wxWidgets can also handle the font loading from font file on disk.<br>\n<a href=\"https://github.com/wxWidgets/wxWidgets/blob/ed13a6d873207f52c8447e960536698d9114111d/include/wx/font.h#L387\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/wxWidgets/wxWidgets/ ... ont.h#L387</a><br>\n<a href=\"https://docs.wxwidgets.org/latest/classwx_font.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.wxwidgets.org/latest/classwx_font.html</a>",
+   "id": 10158,
+   "notices": [],
+   "subject": "Re: Windows font bugs",
+   "time": "2024-08-06T01:41:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I initially thought the same about their wxwidgets site, but looking at their more recent examples of things built with wxwidgets on MacOS, I think the UI is followed well - note the popup menu buttons here;<br>\n<img src=\"https://wxwidgets.org/about/screenshots/rocketcake-mac-2.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nSeemingly it 'degrades gracefully' too in lower versions of MacOS:<br>\n<img src=\"https://wxwidgets.org/about/screenshots/poedit-mac.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nI was also looking at <a href=\"https://capy-ui.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">capy.ui</a><br>\nParticularly how it's used online (<a href=\"https://capy-ui.org/zig-osm/\" class=\"postlink\" rel=\"nofollow ugc noopener\">OSM</a>)<br>\n(I'd been dabbling with it because my VERY elementary zig xTalk engine is using zig for cross-compiling, and this ties in nicely) - <a href=\"https://github.com/capy-ui/capy/blob/master/examples/osm-viewer.zig\" class=\"postlink\" rel=\"nofollow ugc noopener\">OSM zig source</a>.<br>\n<br>\n<a href=\"https://capy-ui.org/calculator/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Calculator demo</a>, and <a href=\"https://github.com/capy-ui/capy/blob/master/examples/calculator.zig\" class=\"postlink\" rel=\"nofollow ugc noopener\">zig source</a> - wondering if any of this can be used in your web-version of xTalk?",
+   "id": 10199,
+   "notices": [],
+   "subject": "Re: Windows font bugs",
+   "time": "2024-08-07T19:37:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10199#p10199\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 07, 2024 7:37 pm</span></cite>\nI initially thought the same about their wxwidgets site, but looking at their more recent examples of things built with \n</div></blockquote>\nIt turns out that the UI element images that are on the wxWidgets web page were somehow created in a way that macOS / Safari alters their appearance on the web page when in darkMode! Crazy, probably Apple bug report worthy, it should not do that! That's to a 'Feature' that any photo editor would want applied to their images. Anyway the point is the pictures look fine and much more like macOS Native controls when browsing to that page in 'light mode' ( mode which I rarely ever use anymore).",
+   "id": 10233,
+   "notices": [],
+   "subject": "Re: Windows font bugs",
+   "time": "2024-08-09T21:43:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "More discussion about fonts here:<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=10230#p10230\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.p ... 922#p10230</a><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10011#p10011\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 02, 2024 1:56 am</span></cite>\n</div></blockquote>",
+   "id": 10234,
+   "notices": [],
+   "subject": "Re: Windows font bugs",
+   "time": "2024-08-09T21:45:29+00:00"
+  }
+ ],
+ "title": "Windows font bugs"
+}

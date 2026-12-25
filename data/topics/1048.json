@@ -203,6 +203,46 @@
    "notices": [],
    "subject": "PlayLoudness",
    "time": "2024-11-24T14:07:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Coudn't find the other thread on Dictionary problems (I didn't look very hard).<br>\n<br>\nAs I may have mentioned, I still kind of prefer the inherited dictionary, which is basically a local web page, with Javascript for interactive functionality, running inside a Browser Widget (along with a \"header bar' widget for the tabs at the top). I also generally like OXT having the ability to manipulate web pages inside a stack, importantly being able to execute javascripts.<br>\n<br>\nWith the Browser Widget problems on Linux however it's not as convenient on that platform. The browser widget, has a problem with Keyboard-input focus on modern Linuxes (that's assuming it worked correctly on Linuxes of ten years ago).<br>\n<br>\nSo one work around for viewing this local-cached 'Dictionary' web site on Linuxes has been to edit the Dictionary scripts to reroute the IDE generated web-based Dictionary to open in the OS' default Browser. Which worked well enough for me (in fact there are some advantages to that)<br>\n<br>\nHowever, as mentioned in threads about web 'CORS', it seems security restrictions have recently been tightened up even more, at least with FireFox. Apparently opening this local website (without locally hosting it as an actual web site), is now a No-No.<br>\nTrying to open this:<br>\nfile:///home/paul/.openxtalk/documentationcache/9_6_3_community/api.html<br>\nin FireFox and I get a message:\n<blockquote class=\"uncited\"><div>\nAccess to the file was denied<br>\nThe file at /home/paul/.openxtalk/documentationcache/9_6_3_community/api.html is not readable.<br>\n    It may have been removed, moved, or file permissions may be preventing access.\n</div></blockquote>\nI beleive that there's two options for continued working-around this:<br>\n1) Modify the Dictionary stack, by adding a field object into the 'Header' area at the top and script it to use the revIDEGo* handlers already included in the Dictionary stack behavior scripts. I just now tested this idea and it seems to work fine, could be made better by adding some JavaScript to hide the in-web-page search from view. <br>\nAs mentioned many times, the Browser Widget <em class=\"text-italics\">DOES</em> work on Linux but there can be several issues (which seems to depend on the distro, like which window compositor is in use). Keyboard-focus seems to work correctly ONLY when a page first loads, but as soon as the Browser Widget looses Keyboard-focus there's no way to get it focused back inside the web page that I could find. Mouse Focus works fine, it's only keyboard focus that's a problem. <br>\nThe Browser Widget currently uses an older version (v74) of Chromium Embedded Framework (CEF) so I always advise against using Browser Widget for anything security critical such as online-banking, but it works just fine for <em class=\"text-italics\">rendering</em> a web page, cursor focus works fine, and bi-directional communication between the two scripting languages works fine, so the solution of having classic controls handling menus and search fields can work well.<br>\n<br>\n2) the other solution is to have the script create a temporary local web server and then serve the page up to the system default browser, exactly the way the Development menu item 'Test' menu works for testing Emscripten builds. We know that works, and can and actually have advantages of the browsers feature set (like drag-n-dropping text selections to create text clipping snippets for example).<br>\n<br>\nIMO it would be good to have both (I'm thinking obsure situations like launch engine in OpenELEC or other jeOS that has NO browser installed at all), or the IDE could include include third option of the stack based one developed for OXT Lite for people who prefer that.",
+   "id": 16760,
+   "notices": [],
+   "subject": "Re: Dictionary Edits, post edit suggestions here",
+   "time": "2025-11-01T16:33:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well . . .<br>\n<br>\nWe have:<br>\n<br>\n1. The inherited Dictionary . . . which if updated might not be a bad thing if it did not depend on an internet connexion for Linux (my crystal ball sees me teaching blobs OXT in some part of \"Darkest somewhere\" where if there is internet available it is at best 'lumpy').<br>\n<br>\n2. Tom's Dictionary . . . which I personally find bothers me to the extent that when I get stuck I either query the internet or open LC 963 and use its dictionary.<br>\n<br>\n3. My 'cut' on the dictionary which landed as a damp squib as no-one but myself evinced any enthusiasm for the thing (was it THAT bad? Maybe it was).<br>\n<br>\nUltimately ALL those options are like potatoes: black patches as well as good bits, with some green bits in between.",
+   "id": 16763,
+   "notices": [],
+   "subject": "Re: Dictionary Edits, post edit suggestions here",
+   "time": "2025-11-01T16:53:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16763#p16763\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 01, 2025 4:53 pm</span></cite>\n2. Tom's Dictionary . . . which I personally find bothers me to the extent that when I get stuck I either query the internet or open LC 963 and use its dictionary.\n</div></blockquote>\nI have to laugh, as I put this together with your consultation at the time!<br>\nWhat do you find bothers you about it to that extent?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16763#p16763\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Nov 01, 2025 4:53 pm</span></cite>\n3. My 'cut' on the dictionary which landed as a damp squib as no-one but myself evinced any enthusiasm for the thing (was it THAT bad? Maybe it was).\n</div></blockquote>\nOnly because it locks up the entire IDE.<br>\n<br>\nThere is <a href=\"https://www.tsites.co.uk/sites/other/classic-dictionary/api.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">yet another option</a>.",
+   "id": 16779,
+   "notices": [],
+   "subject": "Re: Dictionary Edits, post edit suggestions here",
+   "time": "2025-11-01T20:11:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "With the apparent better stability of using the binary from OXT Lite, having no window jittering or graphic glitching with the Browser Widget that I've seen, and the modifications of having search field coming from the outer stack control, this works well enough that I'm keeping it as my default for Dictionary viewing on Linux. <br>\n<br>\nI've added snippets of JavaScript via 'do tJS in widget' to hide the inner web search field, but that can only happen <em class=\"text-italics\">after</em> the web page loads into the widget, so I might just remove it from the dictionary template html.<br>\nWith the search being on the card level I can more easily play with ideas to try to make searching better like with popup lists of keywords, sorting into categories: commands, functions, properties, extensions, APIs, Guides, etc. However there would need to be a separate version if wanting to open the Dictionary page in an external web browser (<em class=\"text-italics\">plus</em> as mentioned previously. with recent Firefox updates and tightening of the sandbox, there would need to be script to create temporary web server to 'host' the Dictionary, unless the dictionary's web page is hosted on a remote server of course).<br>\n<br>\nAnother option with some extra entries like 'MIDI' and 'OpenXION', and some of the IDE API stuff (but no cool dark theme like Tom's <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":(\" title=\"Sad\"> ) Hosted via 'GitHub Pages':<br>\n<a href=\"https://openxtalk-org.github.io/OpenXTalk_Syntax_Dictionary/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTa ... ictionary/</a><br>\n<br>\nIn case anyone is interested, here's xTalk wrapped JS script to hide the inner search field &amp; button in the web-based Dictionary:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>do \"document.getElementsByClassName('navbar-form navbar-right col-md-4')[0].style.visibility = 'hidden';\" in widget \"Dictionary\" of stack revDictionary\n</code></pre></div>\nCan't simply use the .remove() method instead of hiding because the JS search functions in the Dictionary html are tied to that element.",
+   "id": 16895,
+   "notices": [],
+   "subject": "Re: Dictionary Edits, post edit suggestions here",
+   "time": "2025-11-05T00:28:02+00:00"
   }
  ],
  "title": "Dictionary Edits, post edit suggestions here"

@@ -1,0 +1,219 @@
+{
+ "forum": 28,
+ "id": 2053,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote class=\"uncited\"><div><a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22816#p22816\" class=\"postlink\" rel=\"nofollow ugc noopener\">setting tabStops or tabWidths (?) does nothing?</a></div></blockquote>\n\nWebtalk does not currently support tabStops or tabWidths.<br>\n<br>\nFields currently render with standard spaces, so \\t characters are shown with the browser's default tab stop (usually 8 characters seems to be the norm).<br>\n<br>\nSo when you run this:<br>\nset the tabStops of fld \"test\" to \"30,35\"<br>\n<br>\nAll you are currently doing is storing the value in a custom property on that field \"test\", but nothing ever reads it back to affect layout.<br>\n<br>\nThe setObjectProperty and getObjectProperty methods in objects.js have no handler cases for tabStops or tabWidths.<br>\nI'll see if I can add tabWidth support so that tab characters in fields align to the specified pixel positions, and make tabStops a synonym I suppose. It might be that browsers all have their own different way of representing this.",
+   "id": 22818,
+   "notices": [],
+   "subject": "TabWidths/TabStops",
+   "time": "2026-06-28T07:46:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, couple of hours later, but I've added <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/tabwidth-tabstop.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">tabWidths/tabStops</a> support.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/webtalk-glossary/?find=tabstops\" class=\"postlink\" rel=\"nofollow ugc noopener\">Think I've implemented it the way it was intended</a>.<br>\n<br>\nJust checked, works in Safari too (which is a pleasant surprise)<br>\n<br>\nI'm hanging-fire though because I don't know how multiple stops are intended to be handled.",
+   "id": 22820,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-28T09:17:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Perhaps go and fool around with multiple tabStops in LC 963.<br>\n<br>\nCome to think of 'things' what are <br>\n\n<blockquote class=\"uncited\"><div>multiple stops</div></blockquote> ?",
+   "id": 22821,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-28T11:02:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Let's see what \"Shri Smuggums\" and Co. have to say:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10444\" class=\"postimage\" alt=\"SS 2026-06-28 at 17.55.44.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-06-28 at 17.55.44.jpg (113.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10445\" class=\"postimage\" alt=\"SS 2026-06-28 at 17.58.58.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-06-28 at 17.58.58.png (162.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10446\" class=\"postimage\" alt=\"SS 2026-06-28 at 18.04.34.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-06-28 at 18.04.34.png (53.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nSurely once one has set a tab stop to, say, 40, it means that every time I hit the TAB button on one's keyboard one'll get a 40 pixel wide space before one's next bit of text?<br>\n<br>\nSo, what's that \"40, 80, 120, and so on\" for?",
+   "id": 22823,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-28T15:00:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Took me the best part of the day to figure out what the dictionary actually means.<br>\nI've settled on the explanation that multiple comma separated values mean different tab indents.<br>\nSo:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the tabStops of fld \"test\" to \"10,120,200\"</code></pre></div>\n\nWould look like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10451\" class=\"postimage\" alt=\"Screenshot 2026-06-28 at 20.55.14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-28 at 20.55.14.png (6.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen it took me the rest of the day to think how this was actually achievable... not easy, even though it sounds like it.<br>\nIf I've got the gist of it right, that's <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22817#p22817\" class=\"postlink\" rel=\"nofollow ugc noopener\">one off the list of requests</a>.<br>\n<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/webtalk-glossary/?find=tabstops\" class=\"postlink\" rel=\"nofollow ugc noopener\">I've also tried to write a better description, which actually makes more sense</a>)",
+   "id": 22833,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-28T19:56:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "You folks need to dig back into your memories of typing class (in High School 1971, in my case). <br>\n<br>\nManual typewriters had stops that you could set across the platten. One at 1\", one at 3\" and one at 4\" would give you three columns that were 1\", 2\" and 1\" wide across the page. The tab stops created invisible column lines on the page and you went to whatever the next one would be when you pressed the Tab key. This is great for creating TABles - you set the width of your columns once and the table below that setting is fixed. <br>\n<br>\nA Tab had no intrinsic width like it does on the computer where you tell your editor that all tabs everywhere will be 4 spaces wide. It is more like setting the width of a column in a spreadsheet where you set it at the top and everything below will follow that width.<br>\n<br>\nSo TabWidth is one setting - I usually set my editors to 4 to make nice indented code, but can go down to 2 if using a verbose language with long lines.<br>\n<br>\nTabStops is the spreadsheet like setting where you are creating columns for a tab delimited input/output file.<br>\n<br>\nIf I add a tab to a field that has no TabStops set, I will get the default number of spaces. if I add another tab I will get another default set of spaces.<br>\nIf TabStops are set, I willl get sent to whatever column the first tab stop is set at. Another tab will take me to the next TabStop column.<br>\n<br>\nClear as mud if you know the history!",
+   "id": 22838,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-28T20:32:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "On the eastern side of the pond we did not have typing classes.<br>\n<br>\nClear as mud if you're an American.",
+   "id": 22854,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-29T04:26:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yeah, we never had typing classes either. We were all self taught (mainly because the teachers didn't have a clue either). In fact, a trend that continued all my life!<br>\n<br>\nI've always been self taught, at pretty much everything.<br>\n<br>\ntabStops and tabWidth -- each character was always fixed width on a typewriter, so we'd just press space for the desired number of spaces  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\n(To this day, I'd never heard of tabStops and tabWidths). That's why Webtalk hadn't heard of them either!<br>\n<br>\nLibreOffice mentions <a href=\"https://help.libreoffice.org/latest/en-US/text/shared/guide/tabs.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">tabStops</a>, but not tabWidths.",
+   "id": 22855,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-29T05:17:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My last prolonged experience of a typewriter was with an Olivetti portable which my grandparents gave my mother for a 21st birthday present, (1951) and I lugged to Durham in 1983 (when I was 21) and used and abused over a 3 year period for my Philosophy BA:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10465\" class=\"postimage\" alt=\"1537877-main-68100099018ef.jpg\"></dt>\n\t\t\t\t\t\t<dd>1537877-main-68100099018ef.jpg (189.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n- <br>\nAs far as I recall it did not stretch to such 'sophisticated' gubbins as TAB keys . . . maybe I should fossick around in the attic of Mum's house when I am there at the end of July and see . . . might have missed something: 10 hour typing sessions on a roll of paper stoked to the eyeballs with coffee and tobacco (note: nothing illegal) may have clouded my judgement, even if the likes of John Locke, David Hume, and all the other usual suspects did not.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nUnfortunately, mother will NOT let me repossess the typewriter (such is the increasing clinginess of people in their old age who are, bizarrely, convinced that hanging onto material goods will save then from the 'joys' of reincarnation), and has told me I can have it when she is dead: which I will, as typing on it is a far more satisfying exercise in self-discipline than on some scaffy computer keyboard.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nOf course 'that photo' is fairly crappy as Mum's machine has the QWERTY layout, not the AZERTY one shown there.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10466\" class=\"postimage\" alt=\"HomageToQwertYuiop.jpg\"></dt>\n\t\t\t\t\t\t<dd>HomageToQwertYuiop.jpg (45.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd, Yes, before you ask: I do think that Anthony Burgess was a prize pillock who indulged himself in sexist remarks like there was no tomorrow, but I regard him as one of the most salient, significant, and stimulating writers in English of the twentieth century.",
+   "id": 22857,
+   "notices": [
+    "Last edited by richmond62 on Mon Jun 29, 2026 5:29 pm, edited 1 time in total."
+   ],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-29T10:31:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It took me a while to work out a huge difference between TABS on a typewriter and TABS on a computer. . .<br>\n<br>\nAs a typewriter is piece of mechanical something WITHOUT a memory, if one types ABC or ABCDEFGHIJKL and then hits a TAB key, the insertion point for the next character will always be a tab's width after the last letter.<br>\n<br>\nAs a computer is a piece of electronic something WITH a memory, whatever one types, hitting a TAB key will advance the insertion point to a set position that is not dependent on the length of any preceding string.<br>\n<br>\nSo the analogy is a bit dicky.",
+   "id": 22859,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-06-29T12:37:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22907#p22907\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jul 01, 2026 7:56 am</span></cite>\n[what are tabWidths by the way - haven't yet looked at your post on that one. I noted that tabStops now seem to be working though I haven't tested fully. Am I confusing tabWidths with tableWidths? But I don't know what they are either.]\n</div></blockquote>\n\nDon't know. I've still not got a straight answer.<br>\nI've set them as synonyms at the moment.",
+   "id": 22909,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-01T08:26:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "The tabStops and tabWidths properties in OXT-L are different. The tabWidths returns the relative widths of columns whereas the tabStops returns the absolute positions of tabs from the left edge of the field. At least that's my understanding.<br>\nset the tabWidths of a field \"A\" to \"40,40,40\" = set the tabStops of fld \"A\" to \"40,80,120\"<br>\n<br>\nset the tabStops of fld \"A\" to \"40\"  --every tabKey press moves cursor 40 pixels to right, THIS is similar to tabWidths.<br>\nset the tabStops of fld \"A\" to empty  --remove all existing tabStops<br>\nset the tabStops of field \"A\" to \"40,80,150,200\"  --explicit tabStops, to accomodate variable width<br>\nset the tabAlign to \"center\"  --left, center, right justified<br>\nset the tabWidths of fld \"A\" to \"100,150,50\"  --relative pixel widths of columns, easier to work with",
+   "id": 22930,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-01T18:49:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, have you given any more thought to tabStops vs tabWidths from my post above. Maybe implement an 'isTable' field property? I personally like tabWidths. No idea how difficult this would be to implement in WebTalk. OXT-L has a very convenient optional vertical line to visualize the columns created.",
+   "id": 23167,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-10T18:00:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, I see. I hadn't given it any more thought. It had slipped my mind completely.<br>\nHowever, your explanation above also makes it clearer. (I may still get it wrong though -- it's been a long day).<br>\n<br>\nI'm just going to grab this arrow off svgrepo, flip it vertical, and use that as the marker triangle for the tabs.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10652\" class=\"postimage\" alt=\"Screenshot 2026-07-10 at 22.50.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-10 at 22.50.59.png (26.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen just think about how I can actually make this work visually...",
+   "id": 23187,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-10T21:52:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hmm, it's proving a bit of a pain to implement.<br>\nText entry (manually editing the field) keeps messing up the tabWidths. This certainly does come under the heading of \"Tom is trying to be too clever\".... and failing currently.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10653\" class=\"postimage\" alt=\"Screenshot 2026-07-10 at 23.56.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-10 at 23.56.53.png (36.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n(Tom is obviously not that clever).... I need to attack this tomorrow and do the sleep thing, as it's midnight.",
+   "id": 23188,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-10T22:58:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, got it I think. I'll provide this test stack tomorrow... oh it already is!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  (you know what I mean).",
+   "id": 23189,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-10T23:34:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, this is what I was working on last night, through to the early-hours (and next morning if we are splitting hairs)... I'll probably not do much today.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10662\" class=\"postimage\" alt=\"Screenshot 2026-07-11 at 08.52.22.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-07-11 at 08.52.22.png (29.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nCaches in browser will be a major thing here, so please make sure they are cleared/refreshed (although hopefully I've squashed that now).<br>\n<br>\nPlease <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/tabStops.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">test here</a>. I expect there to be some problems and issues, but I'll see what you can find. Or, as mentioned at <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23195#p23195\" class=\"postlink\" rel=\"nofollow ugc noopener\">the bottom of this post</a>, I may have the complete wrong end-of-the-stick (so as normal, apologies to all if this is the case). I'm only human (so you'll all just have to put up with my thick-headedness).<br>\n<br>\nAt least I'm not hallucinating like an AI and taking things out without asking. That won't happen in Webtalk: all decisions on Webtalk <strong class=\"text-strong\"><em class=\"text-italics\">do</em></strong> have logic behind them, even if that logic is flawed at times and I'm bleary-eyed, tired, or otherwise not in the right mindset.",
+   "id": 23198,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-11T07:55:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If that all turns out to be okay, then I'll make the tabstops/tabwidth markers draggable (rather than only being able to position them via scripting).",
+   "id": 23200,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-11T10:10:26+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10667\" class=\"postimage\" alt=\"Table &amp; Tabs.jpg\"></dt>\n\t\t\t\t\t\t<dd>Table &amp; Tabs.jpg (24.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Nice work Tom, you've got the basics going fine, well done. In empty field, first set the tabStops to something 80+, then enter tab-delimited data, first line is header line. After all data is entered and the tabStops adjusted so everything fits, set the isTable property. Here's the before and after. Still playing with tabWidths/tabStops. The tabAlign property is working. Win11/Edge.",
+   "id": 23212,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-11T18:20:21+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10709\" class=\"postimage\" alt=\"Variable TabWidths.jpg\"></dt>\n\t\t\t\t\t\t<dd>Variable TabWidths.jpg (8.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "After further testing, I see a conflict with tabStops-tabWidths and isTable.<br>\n<br>\nIsTable. In a field with tabbed data, isTable automatically adjusts equal column widths and row heights to the field's dimensions. It ignores existing tabStops or tabWidths. This is a good feature, eliminating the need to fuss with tabStops or tabWidths as long as equal columns are acceptable.<br>\n<br>\ntabStops-tabWidths. If you don't want the equal column widths and formatting of isTable, then use tabStops or tabWidths. Using tabStops, if one tab triangle is adjusted, then all other tab triangles may need to be adjusted too. Using tabWidths, if one tab triangle is adjusted all other column widths remain as specified. There might be a conflict setting both tabStops AND tabWidths to a field; maybe any existing tabStops or tabWidths should be auto-removed before applying the other.<br>\n<br>\nAn example of plain field with variable tabWidths, populated by code. Can't edit the field directly yet without messing up text.",
+   "id": 23265,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-13T20:13:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23265#p23265\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 13, 2026 8:13 pm</span></cite>\nAn example of plain field with variable tabWidths, populated by code. Can't edit the field directly yet without messing up text.\n</div></blockquote>\nJust been trying to mess it up. Bottom version is Safari, top is Firefox (<a href=\"https://www.tsites.co.uk/otherstuff/edit-stops.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo vid</a>)",
+   "id": 23270,
+   "notices": [],
+   "subject": "Re: TabWidths/TabStops",
+   "time": "2026-07-13T21:46:01+00:00"
+  }
+ ],
+ "title": "TabWidths/TabStops"
+}

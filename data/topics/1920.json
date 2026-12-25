@@ -83,7 +83,7 @@
    "time": "2026-03-17T20:22:02+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9676\" rel=\"nofollow ugc noopener\">revmessagewatcher.rev</a></dt>\n\t\t\t\t\t\t<dd>(25.68 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9676\" rel=\"nofollow ugc noopener\">revmessagewatcher.rev</a></dt>\n\t\t\t\t\t\t<dd>(25.68 KiB) Downloaded 41 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "tperry2x",
    "author_id": 1657,
    "html": "Ah, so I haven't broken the engine.<br>\nWhat has happened somehow is that there's two copies of the \"revmessagewatcher\" in the tools folder (! how did that happen).<br>\n<br>\nNeither of these work, but deleting both of those and putting the revmessagewatcher from LCC 9.6.3 back in \"OpenXTalk-Lite.app/Contents/Tools/Toolset/palettes/revmessagewatcher.rev\" works a treat.<br>\n<br>\nNot sure why the other two are borked, but I attach the working one here.",
@@ -207,6 +207,246 @@
    ],
    "subject": "Re: Message Watcher",
    "time": "2026-03-18T13:10:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20848#p20848\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 12:10 pm</span></cite>\nNonmatching Lines (File revMessageWatcher.rev; Line 461:464; File revmessagewatcher.rev; Line 374:375)<br>\nNonmatching Lines (File revMessageWatcher.rev; Line 527; File revmessagewatcher.rev; Line 438)<br>\n<br>\nObviously somehow or other you did make some changes.\n</div></blockquote>\n\nNot necessarily any code was changed, because you're doing a Binary DIFF of binary stack format, so if someone modified the stack objects, to de-brand it or make it darkMode friendly, then it's going to find those differences ( those line numbers BBedit is reporting are going to be virtually meaningless there).<br>\n<br>\nBTW, if one has Xcode installed, that comes with a utility FileMerge.app that can do binary diff / merges. There's also on Homebrew, Mac-ports etc. 'Meld' and some others. (nothing against BBedit/TextWrangler, I'm just pointing out some FOSS alternatives).",
+   "id": 20853,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T13:11:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20852#p20852\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 1:10 pm</span></cite>\nOK: getting a spot OT at the moment. If I have this in a stackScript of a stack called 'Messidges' why doesn't it palettise the stack?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   palette stack \"Messidges\"\nend openStack</code></pre></div>\n\nwhile this does:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   set the style of me to palette\nend openStack</code></pre></div>\n</div></blockquote>\n\nMaybe because 'palette stack' the command, tries to open the stack but it's already in an open stack handler that's executing versus setting a window property to 'palette' ? I've had to do something similar to get resizable pallets (for IDE add-ins revSVGGlyphsBrowser and revColorSwatches palettes).",
+   "id": 20854,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T13:28:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My next question is how I might go about this sort of this:<br>\n<br>\n[pseudocode]<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the messages from the topstack into the lines of field \"Messes\" of stack \"Collector\"</code></pre></div>",
+   "id": 20855,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T14:01:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Hey I noticed the Extension module (and that <em class=\"text-italics\">IS </em>an <strong class=\"text-strong\">Extension</strong> library) that @tPerrry2x has added extra IDE things to, is logging <em class=\"text-italics\">a LOT</em> or rawKey messages when I use the scroll wheel (2-finger scrolling on laptop) it floods flight recorder with messages, quite rapidly like every 10-15 microseconds or so.<br>\n<br>\nI had to modify Flight Recorder UI for darkmode OS theme.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9682\" class=\"postimage\" alt=\"Screenshot 2026-03-18 at 9.56.36 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-18 at 9.56.36 AM.png (413.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20856,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T14:05:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20855#p20855\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 2:01 pm</span></cite>\nMy next question is how I might go about this sort of this:<br>\n<br>\n[pseudocode]<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the messages from the topstack into the lines of field \"Messes\" of stack \"Collector\"</code></pre></div>\n</div></blockquote>\n\nYou would probably want to use the IDE library that is set up to do that already, to subscribe to IDE messages so you can see what is happening to other stacks at a given moment. <br>\n'<br>\nNOTE to Tom:<br>\nI think that WebTalk would do well to add something like a central notifications publish/subscribe sort of thing that 'bolt<img alt=\"⚡\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/26a1.svg\">Ons' can use. A library thing like that could relay, track and receive messages from stack running in one window to a stack in another window (much like the OXT IDE does) which would allow for more than one stack running at a time (but also using more threads of CPU), could enable add-on IDE palettes and similar uses.",
+   "id": 20857,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T14:46:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20855#p20855\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 2:01 pm</span></cite>\nMy next question is how I might go about this sort of this:<br>\n<br>\n[pseudocode]<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the messages from the topstack into the lines of field \"Messes\" of stack \"Collector\"</code></pre></div>\n</div></blockquote>\n\nI was just looking to see how 4W Flight Recorder handles this...<br>\n<br>\nWhat in hell is 'the messageMessages'' ??? <br>\nClearly it's an Engine property but it's not in the docs anywhere I can find!!!<br>\nYet another undocumented thing, like the 'iconMenu' syntax I mentioned here recently (that's for doing a macOS 'dockTile' menu or Windows explorer running-apps icon-menu)<br>\n<br>\n'Marvin' claims 'the messageMessages' is the same as ''the pendingMessages', but I think it's lying to me again. The messageMessages returns true/false, not the same as what pendingMessages does.<br>\n<br>\nAlso what is ROSE or libROSE, is that the Pearl library?",
+   "id": 20858,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T14:54:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>pendingMessages</code></pre></div> is all well and good: BUT, HOW does one filter those?<br>\n<br>\nImagine, if you will, a palettised stack called \"Messidges\" with a pair of fields:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9683\" class=\"postimage\" alt=\"SS 2026-03-18 at 18.13.26.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-03-18 at 18.13.26.jpg (219.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nwith a <strong class=\"text-strong\">stackScript</strong> like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openStack\n   set the style of me to palette\n   put the short name of the topstack into fld \"stak\"\nend openStack</code></pre></div>\n\nand a <strong class=\"text-strong\">cardScript</strong> like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   put 1 into CYCLE\n   repeat until CYCLE &gt; 10000\n      put the pendingMessages into fld \"MESSES\"\n      add 1 to CYCLE\n   end repeat\nend openCard</code></pre></div>\n\napart from the fact that that locks up the IDE completely  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> how does one ONLY get pending messages relating to actions perfroemed on the topStack?<br>\n<br>\nAs well as filter out all that \"/Users/richmond/xTalk/ . . . \" crud.<br>\n<br>\nChanging 'things' to this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   put 1 into CYCLE\n   repeat until CYCLE &gt; 10000\n      put the pendingMessages into fld \"MESSES\"\n      add 1 to CYCLE\n   end repeat\nend openCard</code></pre></div>\n\nmakes things even more 'mental' than the legacy message watcher.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 20859,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T16:17:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20859#p20859\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 4:17 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>pendingMessages</code></pre></div> is all well and good: BUT, HOW does one filter those?\n</div></blockquote><blockquote class=\"uncited\"><div>\nAs well as filter out all that \"/Users/richmond/xTalk/ . . . \" crud.\n</div></blockquote>\n\nWith the <strong class=\"text-strong\">filter</strong> command and RegEx tokens, probably the easiest way. But any way you want to filter a line delimited list would work to filter or even cancel out individual messages from the queue:<br>\n<br>\nfilter lines of (the pendingMessages) without regex pattern \"*/richmond/*\" into tPndMsgs<br>\nThere's also the nuclear option: flushEvents(\"all\") for other (system) messages you might want to block.",
+   "id": 20862,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T17:07:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20858#p20858\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 2:54 pm</span></cite>\nWhat in hell is 'the messageMessages'' ???</div></blockquote>\nThe messageMessages is a global property which can be used to log all messages sent in the environment.<br>\n<br>\nOff by default, if set to true then for each message called it will send a messageHandled or messageNotHandled message, depending on whether a handler exists in the current message path to handle the message. Both messages are accompanied by arguments describing the message name and the caller. <br>\n<br>\nThis is useful for the sorts of event logging an IDE might include, such as MC's Message Watcher, which was carried over into Revolution and eventually LiveCode with little alteration.<br>\n<br>\nThis and other undocumented language elements (somewhere in my notes I have info on maybe half a dozen, including _revInternal and mode16 along with a few others) were added as ad hoc solutions by the vendor for vendor use only. As such, they're undocumented because they're considered subject to change; xTalks have an uncommon and valuable history of committing to backward compatibility, but these few undocumented features were implemented without that commitment. <br>\n<br>\nIn all my years with MC/Rev/LC I can recall only a very small number of devs who've needed it, possibly just Mark Wieder, Jan Schenkel, and myself.<br>\n<br>\nFor most event logging, the executionContexts provides more useful info.<br>\n\n<blockquote class=\"uncited\"><div>Yet another undocumented thing, like the 'iconMenu' syntax I mentioned here recently (that's for doing a macOS 'dockTile' menu or Windows explorer running-apps icon-menu)</div></blockquote>\nIIRC that was also flagged as \"experimental\" when released, though it's user-facing so I'd consider it a bug to limit documentation for that one to just the Release Notes for the version in which it premiered.<br>\n\n<blockquote class=\"uncited\"><div>Also what is ROSE or libROSE, is that the Pearl library?\n</div></blockquote>\nWhere did you come across references to those? That's some ancient software archeology.<br>\n<br>\n\"ROSE\" stands for \"Rev Open Source Editor\", which by any name smells just as sweet as an alternative to MC's built-in script editor. <br>\n<br>\nI made it to overcome some of the limitations of MC's editor, with Ken Ray adding some elements during his tenure on the MC IDE project.<br>\n<br>\nIt has few notable features, but in its time was the first publicly distributed LC editor that displayed line numbers (yes, that's how old it is, and yes, that's a sad statement about the state of script editing in those days).<br>\n<br>\nIf memory serves I'd implemented it as a library for portability, and used it within LC for a few years. The name of the library stack file is libROSE.<br>\n<br>\nPart of the motivation to move that to a library was to compliment the more useful ROSD (spoken \"rosdy\"), \"Rev Open Source Debugger\", implemented as a library from birth so it could be used in a standalone as well as in nearly any IDE (or at least the ones available at the time). I did the basic implementation, and Ken Ray added the included Variable Watcher.<br>\n<br>\nSome background on why these tools were made:<br>\n<br>\nIn the early days of MC, the Script Editor and Debugger were separate, as most such tools are in other IDEs given the very different tasks each needs to support.<br>\n<br>\nBut both editing and debugging have one thing in common: they display a script. And somehow that became a rationale for both MC and later Rev/LC to combine the two into a single stack.<br>\n<br>\nThis led to both editing and debugging UIs becoming encumbered with needing to account for which mode they're in, and hiding/showing a nontrivial number of UI objects to accommodate each. <br>\n<br>\nMoreover, even the one task they have in common is handled very differently, and for good reason: in a script editor a script is displayed in an editable field, but in a debugger it's more useful as a list.<br>\n<br>\nMC/Rev/LC are among the subset of xTalks that have enough confidence in their tooling to make the IDE itself in its own language, but this is a double-edged sword, esp. in a single-threaded system, mixing IDE messages and behavior with user messages and behavior. <br>\n<br>\nMost of the time this works out okay, but when it breaks it can break spectacularly. As Mark Lucas is fond of describing it, the exercise is like trying to fix a fan by sticking your fingers between the fan blades. <img alt=\"😁\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f601.svg\"><br>\n<br>\nSo the impetus behind ROSE and ROSD was to simplify the roles of each, a separation of concerns aiming to reduce the ways they might get caught up from mode-switching while the user's errors are being dealt with. <br>\n<br>\nOver time, those of us MC IDE holdouts eventually moved on to the the LC IDE, and after Mark Waddingham's rewrite of the script editor I eventually just used that. <br>\n<br>\nAnd despite my initial excitement at the prospect of ROSD providing debugging within a standalone, in practice I found I almost never used it.<br>\n<br>\nWhen designed and used well, one of the advantages of an xTalk is that it blurs, sometimes eliminates, the differences between development and runtime. Using this metafeature to its fullest advantage results in workflows where very few bugs show up in standalones that are not also evident in development where they're more easily resolved.<br>\n<br>\nAll that said, I am working with an old friend who's curious about runtime debugging, so we've discussed resurrecting ROSD. But so far, as we refine his workflow, we've eliminated any need for it, as his standalones don't exhibit any behavior unique to their environment.",
+   "id": 20863,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T17:18:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the vendor for vendor use only</div></blockquote>\n\nWell, there ain't no vendors nowadays: we're all good little Marxists, so we need to know those undocumented language elements (meaning they need to be documented) so we can get the means of production into the paws of the people.<br>\n\n<blockquote class=\"uncited\"><div>As such, they're undocumented because they're considered subject to change; xTalks have an uncommon and valuable history of committing to backward compatibility, but these few undocumented features were implemented without that commitment.</div></blockquote>\n\nI assume those undocumented language elements are still present, and the people who implemented without that commitment do not really concern us any longer.<br>\n<br>\nThis lack of documentation is another betrayal of the Open Source concept.",
+   "id": 20864,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T17:32:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20864#p20864\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 5:32 pm</span></cite>\n<blockquote class=\"uncited\"><div>the vendor for vendor use only</div></blockquote>\n\nWell, there ain't no vendors nowadays: we're all good little Marxists, so we need to know those undocumented language elements (meaning they need to be documented) so we can get the means of production into the paws of the people.<br>\n\n<blockquote class=\"uncited\"><div>As such, they're undocumented because they're considered subject to change; xTalks have an uncommon and valuable history of committing to backward compatibility, but these few undocumented features were implemented without that commitment.</div></blockquote>\n\nI assume those undocumented language elements are still present, and the people who implemented without that commitment do not really concern us any longer.<br>\n<br>\nThis lack of documentation is another betrayal of the Open Source concept.\n</div></blockquote>\nOpen source success requires community contribution. <br>\n<br>\nThe description provided above, along with the practical usage in the IDE's Message Watcher, are sufficient to inform an addition to the OXT language guide.<br>\n<br>\nWould you like to write it?",
+   "id": 20867,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T18:50:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20857#p20857\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 2:46 pm</span></cite>\nI think that WebTalk would do well to add something like a central notifications publish/subscribe sort of thing that 'bolt<img alt=\"⚡\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/26a1.svg\">Ons' can use. \n</div></blockquote>\nSeveral years ago I began prototyping a form of pub/sub I'd called a \"message bus\".<br>\n<br>\nWhat distinguished it from most pub/sub systems was being hierarchical: one could subscribe to an endpoint if they want only a specific message, or to any node in its<br>\nhierarchy to get triggered from an entire class of messages. <br>\n<br>\nI dropped it about the time the LC community began visibly diminishing, and with my current dev needs spread out across multiple tools I haven't needed it since (so it goes for the MBs of half-baked tool stacks on my hard drives).<br>\n<br>\nThis is an admittedly unusual idea, inspired by the flexibility of Linux DBus, and perhaps overkill for most needs. <br>\n<br>\nBut if the idea seems compelling enough to seriously consider building on, I'd take the time to dig it up from my archives.",
+   "id": 20868,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T19:04:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Would you like to write it?</div></blockquote>\n\nIf someone can send me a list of these undocumented things I can play around with them and try to understand how they work: until I have their names it would be impossible to document them.",
+   "id": 20869,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T19:30:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20867#p20867\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 6:50 pm</span></cite>\nOpen source success requires community contribution. \n</div></blockquote>\n\nDoh!...body blow,  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI'd like to point out that under the previous maintainers, the technical hurdles too high for most in this community, and (perhaps) important legal reasons for a company that also had a commercial edition of the same project, made it a real pain to contribute anything to the project. It was a pain even editing the docs, which is one big area where you don't need to be a C++ dev or even a Github user to contribute to.<br>\n<br>\nThat said...<br>\nI recently spent a little time splitting out the 'Builder.rev' stack and it's dependency (a modified revDocs library) and the Documentation 'source' folder (the .lcdoc markdown files) so that it can be moved into it's own repo, seperate from the IDE and Engine repos, so we can easily build the database and web files used by 'Dictionary' (including alternative dictionaries that read the dictionary DB directly), without the massive task of building the IDE/Engines part of it. I was doing that in preporation for rebuilding the Dictionary again, because I have a few changes already made (and a few copies of entrees with 'LC branding' that sneaked their way back in that I need to remove again)",
+   "id": 20874,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T20:42:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Richard, it would be <em class=\"text-italics\">really</em> helpful if <em class=\"text-italics\">YOU</em> would contribute some of those unfinished or 20 year old tool stacks (that aren't currently darkMode friendly) that you've got lying around. And I'd <em class=\"text-italics\">LOVE</em> to see that list of undocumented keywords. Although, I guess having the Source code to look through, we will probably find them all eventually but you could spare use the Easter egg hunt!",
+   "id": 20875,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T20:47:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20863#p20863\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 5:18 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20858#p20858\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 2:54 pm</span></cite>\nWhat in hell is 'the messageMessages'' ???</div></blockquote>\nThe messageMessages is a global property which can be used to log all messages sent in the environment.<br>\n<br>\nOff by default, if set to true then for each message called it will send a messageHandled or messageNotHandled message, depending on whether a handler exists in the current message path to handle the message. Both messages are accompanied by arguments describing the message name and the caller. <br>\n<br>\nThis is useful for the sorts of event logging an IDE might include, such as MC's Message Watcher, which was carried over into Revolution and eventually LiveCode with little alteration.<br>\n<br>\nThis and other undocumented language elements (somewhere in my notes I have info on maybe half a dozen, including _revInternal and mode16 along with a few others) were added as ad hoc solutions by the vendor for vendor use only. As such, they're undocumented because they're considered subject to change; xTalks have an uncommon and valuable history of committing to backward compatibility, but these few undocumented features were implemented without that commitment. <br>\n<br>\nIn all my years with MC/Rev/LC I can recall only a very small number of devs who've needed it, possibly just Mark Wieder, Jan Schenkel, and myself.<br>\n<br>\nFor most event logging, the executionContexts provides more useful info.<br>\n...\n</div></blockquote>\nThat's practically a dictionary entree right there.<br>\n<br>\nThanks for all of that info and background too. I really do appreciate it as there's parts of the history of OXT Community Engines progenitors from back then that I know nothing about (was mostly trying other things in the late 90s and early 2000s) and I am interested in all of xTalk history.<br>\n<br>\nI found mention of ROSE and libROSE in the filters in 4W Flight Recorder, for filtering those along with other IDE messages with MC*, rev*<br>\n<br>\nI did mention that the iconMenu messages in the Engine were added as 'experimental' feature (I think in RunRev 4.5, sooo long ago) but were never documented in the Dictionary (yet remain in the Engine). It' doesn't seem like the best way to implement that on macOS to me, it's rather slow to respond to user's dockTile clicks, so I can see why they never made it 'official' documented syntax. Emily and I may be the only people who ever even cared to look into that  :lol <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20798#p20798\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=20798#p20798</a>",
+   "id": 20876,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T21:15:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20869#p20869\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 7:30 pm</span></cite>\n<blockquote class=\"uncited\"><div>Would you like to write it?</div></blockquote>\n\nIf someone can send me a list of these undocumented things I can play around with them and try to understand how they work: until I have their names it would be impossible to document them.\n</div></blockquote>\nWe have three related candidates for inclusion already, where everything needed to document them is already here: messageMessages, messageHandled, and messageNotHandled.<br>\n<br>\nIf those get completed I'll be motivated to see if I can turn up my notes for things like _revinternal, mode16, and other things almost certain to be of lower value.",
+   "id": 20878,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T22:09:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20874#p20874\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 8:42 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20867#p20867\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 6:50 pm</span></cite>\nOpen source success requires community contribution. \n</div></blockquote>\n\nDoh!...body blow,  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> </div></blockquote>\nNot intended as such. It's just how open source works when it works well. <br>\n<br>\nIt's very easy to come up with lists of things for others to do, but when they can be done by the requester but are not, at very least that's an opportunity to understand how such things don't get done. <br>\n<br>\nIn all my decades with this language, I've seen only a few ever ask about messageMessages, and aside from 4W Flight Recorder I can't recall ever seeing anyone use it. <br>\n<br>\nLife demands so much of us that low-value tasks often get left undone, for understandable reasons.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>I'd like to point out that under the previous maintainers, the technical hurdles too high for most in this community, and (perhaps) important legal reasons for a company that also had a commercial edition of the same project, made it a real pain to contribute anything to the project. It was a pain even editing the docs, which is one big area where you don't need to be a C++ dev or even a Github user to contribute to.</div></blockquote>\nThe CLA required for submissions wasn't much different from the ones used for the MySQL or Ubuntu projects.<br>\n<br>\nOf course engine work requires C++ skills few scripters have, but there were many contributions to the IDE from scripters, and a multiple of this for docs.<br>\n<br>\nWhat issues did you run into? Or more actionably, what might this project do differently to make contributions more convenient?",
+   "id": 20879,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T22:19:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20875#p20875\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 8:47 pm</span></cite>\nRichard, it would be <em class=\"text-italics\">really</em> helpful if <em class=\"text-italics\">YOU</em> would contribute some of those unfinished or 20 year old tool stacks (that aren't currently darkMode friendly) that you've got lying around.</div></blockquote>\nAh, I'd love to be able to do that as well. With the decline of the LC audience I've had to expand what I'm doing, and now I've got my hands full with things from Node.js to WordPress to Nextcloud integrations to OLLama RAGs that I don't even have time to finish my board game designs for a while.<br>\n<br>\nI have to put my time where it will be most useful, and that's a function of ecosystem size. I'm more likely to be able to offer a few minutes' entertainment with a print-at-home tabletop game for a large multiple of the number of people still using xTalks where only a subset of which might find such tools useful.<br>\n<br>\nThat's why I asked about the perceived benefit of a message bus. It's fun to glance at just about any code, but only worth the time to find it and present it if there's a good chance it would actually be useful to any significant number of people. No harm if not, there's no shortage of things to do in this world.<br>\n<br>\nWhat's required for darkMode compatibility?<br>\n<br>\n\n<blockquote class=\"uncited\"><div>And I'd <em class=\"text-italics\">LOVE</em> to see that list of undocumented keywords. Although, I guess having the Source code to look through, we will probably find them all eventually but you could spare use the Easter egg hunt!\n</div></blockquote>\nThe original plan was to hide it as an Easter egg inside of LiveNet, under the obscure name \"mode16\". <br>\n<br>\nI can't recall all we'd collected notes on over the years, but there aren't many, and some of them may no longer be present in the engine. And among all of them the most useful was messageMessages, but as noted it's not really all that useful at all except for maybe three people across this planet. The others are even more obscure than that one.",
+   "id": 20880,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T22:35:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20880#p20880\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 10:35 pm</span></cite>\nWhat's required for darkMode compatibility?\n</div></blockquote>\nNot much, took about 2 seconds, just removed fld backgroundColor so that the object inherits the color from the OS dynamically.<br>\n<br>\nTime, I hear ya, I have had a handful of pure master piece musical compositions in the works for several decades now, <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> Not enough time in this world. <br>\n<br>\nWell, how about this, you just contributed to the Docs OK?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Name: messageMessages\n\nType: property\n\nSyntax: set the messageMessages to {true | false}\n\nSummary:\nmessageMessages is a global property that can be used to log all messages sent in the environment.\n\nIntroduced: 1.0\n\nOS: mac, windows, linux, ios, android\n\nPlatforms: desktop, server, mobile\n\nExample:\nset the lockMessages to false\n\nValue (bool):\nThe &lt;lockMessages&gt; is true or false\nBy default, the &lt;lockMessages&gt; &lt;property&gt; is set to false. It is &lt;reset&gt;\nto false when no &lt;handler|handlers&gt; are &lt;execute|executing&gt;.\n\nDescription:\nThe messageMessages is an engine global property which can be used to log all messages sent \nin the environment. Off by default, if set to true then for each message called it will send \na messageHandled or messageNotHandled message, depending on whether a handler exists in\nthe current message path to handle the message. Both messages are accompanied by arguments \ndescribing the message name and the caller. This is useful for the sorts of event logging \nan IDE might include, such as the IDE's Message Watcher, which has carried over since \nthe engine was known as MetaCard.\n\nNOTE: \nThis and other previously undocumented language elements were added as ad-hoc solutions by\nthe vendor for vendor use only. As such, they're undocumented because they're considered \nsubject to change; xTalks have an uncommon and valuable history of committing to backward \ncompatibility, but these few undocumented features were implemented without that commitment.\n\nReferences: reset (command), lock messages (command), message (glossary), \npendingMessages (function), property (glossary)\n\nTags: objects, messages\n</code></pre></div>",
+   "id": 20882,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-18T23:40:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20882#p20882\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 11:40 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20880#p20880\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 10:35 pm</span></cite>\nWhat's required for darkMode compatibility?\n</div></blockquote>\nNot much, took about 2 seconds, just removed fld backgroundColor so that the object inherits the color from the dynamically.</div></blockquote>\nSuper. Thanks.<br>\n\n<blockquote class=\"uncited\"><div>Well, how about this, you just contributed to the Docs OK?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Name: messageMessages\n\nType: property\n\nSyntax: set the messageMessages to {true | false}\n\nSummary:\nmessageMessages is a global property that can be used to log all messages sent in the environment.\n\nIntroduced: 1.0\n\nOS: mac, windows, linux, ios, android\n\nPlatforms: desktop, server, mobile\n\nExample:\nset the lockMessages to false\n\nValue (bool):\nThe &lt;lockMessages&gt; is true or false\nBy default, the &lt;lockMessages&gt; &lt;property&gt; is set to false. It is &lt;reset&gt;\nto false when no &lt;handler|handlers&gt; are &lt;execute|executing&gt;.\n\nDescription:\nThe messageMessages is an engine global property which can be used to log all messages sent \nin the environment. Off by default, if set to true then for each message called it will send \na messageHandled or messageNotHandled message, depending on whether a handler exists in\nthe current message path to handle the message. Both messages are accompanied by arguments \ndescribing the message name and the caller. This is useful for the sorts of event logging \nan IDE might include, such as the IDE's Message Watcher, which has carried over since \nthe engine was known as MetaCard.\n\nNOTE: \nThis and other previously undocumented language elements were added as ad-hoc solutions by\nthe vendor for vendor use only. As such, they're undocumented because they're considered \nsubject to change; xTalks have an uncommon and valuable history of committing to backward \ncompatibility, but these few undocumented features were implemented without that commitment.\n\nReferences: reset (command), lock messages (command), message (glossary), \npendingMessages (function), property (glossary)\n\nTags: objects, messages\n</code></pre></div>\n</div></blockquote>\nWell done - thanks!  <br>\n<br>\nFor the sake of completeness, is it worth documenting the related messages, messageHandled and messageNotHandled?<br>\n<br>\nI know what my own answer would be. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\n<br>\nMaybe it's enough to have them in this definition.  After all, they don't happen without this.",
+   "id": 20884,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-19T00:09:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20884#p20884\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Mar 19, 2026 12:09 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20882#p20882\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 11:40 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Example:\nset the lockMessages to false\n\nValue (bool):\nThe &lt;lockMessages&gt; is true or false\nBy default, the &lt;lockMessages&gt; &lt;property&gt; is set to false. It is &lt;reset&gt;\nto false when no &lt;handler|handlers&gt; are &lt;execute|executing&gt;.\n\nDescription:\nThe messageMessages is an engine global property which can be used to log all messages sent \nin the environment. Off by default, if set to true then for each message called it will send \na messageHandled or messageNotHandled message, depending on whether a handler exists in\nthe current message path to handle the message. Both messages are accompanied by arguments \ndescribing the message name and the caller. This is useful for the sorts of event logging \nan IDE might include, such as the IDE's Message Watcher, which has carried over since \nthe engine was known as MetaCard.\n\nNOTE: \nThis and other previously undocumented language elements were added as ad-hoc solutions by\nthe vendor for vendor use only. As such, they're undocumented because they're considered \nsubject to change; xTalks have an uncommon and valuable history of committing to backward \ncompatibility, but these few undocumented features were implemented without that commitment.\n\nReferences: reset (command), lock messages (command), message (glossary), \npendingMessages (function), property (glossary)\n\nTags: objects, messages\n</code></pre></div>\n</div></blockquote>\nWell done - thanks!  <br>\n<br>\nFor the sake of completeness, is it worth documenting the related messages, messageHandled and messageNotHandled?<br>\n<br>\nI know what my own answer would be. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"><br>\n<br>\nMaybe it's enough to have them in this definition.  After all, they don't happen without this.\n</div></blockquote>\n\nYeah, I was thinking of that too, those are messages not properties and so should to be seperate.<br>\n<br>\nI should also fix the stuff I forgot to change when I used the file for 'the lockMessages' as a template.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\">",
+   "id": 20887,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-03-19T01:18:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20880#p20880\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 18, 2026 10:35 pm</span></cite>\nAh, I'd love to be able to do that as well. With the decline of the LC audience I've had to expand what I'm doing, and now I've got my hands full with things from Node.js to WordPress to Nextcloud integrations to OLLama RAGs that I don't even have time to finish my board game designs for a while.<br>\n<br>\nI have to put my time where it will be most useful, and that's a function of ecosystem size. I'm more likely to be able to offer a few minutes' entertainment with a print-at-home tabletop game for a large multiple of the number of people still using xTalks where only a subset of which might find such tools useful.\n</div></blockquote>\nI know its an old thread, but wondered if you'd be willing to put some of you older stuff on GitHub in a repository that others could use to make updates available (and even submit PRs to get into your copy)?  Or allow someone else to steward some of these stacks to make the updates so they work well with dark mode and anything else that comes up.  I just loaded devolution, GoLiveNet, and 4wConsole.  I noticed quite a few things had crept into the last posted version of the console (jiberesh in the help file for example).  Looks like LiveNet is pulled down, so it can't be updated as easily.  I guess the one piece there that still has content that would be useful is the Stack Files tab.  I know that I used the folder watcher code to help me build Script Tracker.",
+   "id": 27534,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-12-11T16:34:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I second this request. There's some good stuff in Richard's old stacks, like this flight recorder (that's no quite darkmode friendly) MW alternative. Another example, I liked the idea behind DeskView so much that I had Claude make something along the same lines that supports multi-screen configurations (that stack is MIT licensed so have at it if you'd like).",
+   "id": 27650,
+   "notices": [],
+   "subject": "Re: Message Watcher",
+   "time": "2026-12-15T18:57:50+00:00"
   }
  ],
  "title": "Message Watcher"

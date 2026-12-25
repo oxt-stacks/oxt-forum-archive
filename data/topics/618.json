@@ -1,0 +1,87 @@
+{
+ "forum": 25,
+ "id": 618,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "[EDIT 3 months later:]  I Had all the included fonts already generated on my computer after much programming and testing and did not realize generating the preview images was at least a minute long hang up, <em class=\"text-italics\">per font</em><br>\n<strong class=\"text-strong\">Will have to rework this approach entirely.</strong><br>\n<br>\n<img src=\"https://i.imgur.com/Ssh94sS.png\" class=\"postimage\" alt=\"Image\"><br>\nSo here's a little project I worked on a month ago before burning out.<br>\n<br>\nIt's essentially an Xtalk version of <a href=\"https://www.pentacom.jp/pentacom/bitfontmaker2/\" class=\"postlink\" rel=\"nofollow ugc noopener\">BitFontMaker2 by pentacom.jp</a>, only I have no idea how to implement the actual TrueType font export , so this app lets you export the JSON format of the font and the BitFontMaker2 website can be used to generate the TTF format, then you can use open-source Fontographer to convert your TrueType font to the latest formats, if chunky bitmap fonts is what you are after.<br>\n<br>\nThe general  idea behind this was to create little mini mazes like you might see in an old Atari 2600 game and store the data as text (1s and 0s) and extruded into 3D or to make console based games using only interesting text characters like Z80 computers did. <br>\n<br>\nThe BitFontMaker2 JSON format is simply a binary representation of which columns per row are filled, this makes for cleaner text files as opposed to strings of 1s and 0s, especially if you end up with 256 characters.<br>\n<a href=\"https://imgur.com/a/HGXMIb5.png\" class=\"postlink\" rel=\"nofollow ugc noopener\">See where to put/get data into/from BitFontMaker2</a><br>\n<br>\nFeatures:\n<ul><li>Smooth drawing (required an image object \"image_0\" on top of the graphics to capture the mousedown/move)</li>\n<li>Import black and white images and translate into the 16x16 bitmap grid.</li>\n<li>Export images single, all, and/or a font map (all characters on one image)</li>\n<li>Load JSON font data from BitFontMaker2 (add a text file to JSON folder for the file to appear in list)</li>\n<li>Export JSON data compatible with BitFontMaker2</li> \n<li>A little script window for scripting things (for the binary users)</li>\n<li>Animate frames: with patterns, ie, : 1, 2, 8, 6,4 or sequentially: 1-10 etc.</li></ul>\n\nWhen you choose a JSON file from the list, there will be a delay as the PNG files are generated in <em class=\"text-italics\">Documents/BitFontMapEditor/&lt;JSON Font Name Folder&gt;/</em><br>\n<br>\nThe Drawing surface uses graphics rects to represent pixels while the Fontmap display uses images to represent the characters/icons, so I have to generate images for you to be able to select them. Theoretically they could be generated in engine and exported directly to image objects, skipping the disk access? <br>\n<br>\nYou'll note a little \"Todo\" list menu in there. I tried to make a separate stack window for this but got into all kinds of annoyances with the keyboard and mouse being captured/blocked and messages going to the wrong stacks. I settled with the little menu so I can keep working without fighting to finish a non-user feature. <br>\n<br>\nThe mainstack (\"GridDrawStack\") contains the bulk of the scripts. You'll note a whole lot of globals. I used to never use globals as they did not pass from one stack to a substack and back without some trickery, but this time around I got sick of chasing custom properties and so took a risk on globals, they seem to work okay.<br>\n<br>\nWell, have fun with it.",
+   "id": 5028,
+   "notices": [],
+   "subject": "BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-06T23:45:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Cool, thank you so much for sharing!<br>\n<br>\nEvery time I see stuff like this brings back fond memories of being a 10-year old kid punching away a game listing from COMPUTE! Magazine on my Atari 400 (man that 'chicklet' keyboard was terrible) or trying to build a TARDIS picture out of Atari BASIC font's various shapes characters.<br>\n<br>\nRebecca Betancourt (Author of the xTalk OpenXION), who seems to be really into the retro-font stuff, built something like this but used Java with a Swing UI to build it, it's in her repos on Github if you want to compare notes.<br>\n<br>\nAs far the file format of a bitmapped-only TrueType font goes, sorry I can't help you there. To me that idea seems antithetical to the TypeType format which was created as an alternative to Adobe's resolution independent Postscript fonts. On classic macOS separate bitmapped representation at various point sizes where stored in it's resource fork, in a 'Font Suitcase\" for the Font whole family, for Adobe PS fonts the bitmapped versions were stored in separate files.<br>\n<br>\nOR...Perhaps you mean to have the end result be actually be a vector font that just looks like it's a bitmap font, for that Retro-80s look?<br>\n<br>\nAt any rate your editor really looks nice and clean.<br>\n<br>\nI think we should have an 'OXT Shares' repo to collect nice community built tools like this, and as a replacement for the share-livecode site, because who knows when LC Ltd might shut that site down?",
+   "id": 5046,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-08T02:31:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Oh apparently I forgot to upload a file!<br>\n\n <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=1927\" rel=\"nofollow ugc noopener\">BitFontMaker2Like.zip</a></dt>\n\t\t\t\t\t\t<dd>(298.39 KiB) Downloaded 264 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 5109,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-12T06:40:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>open-source Fontographer</div></blockquote>\n\nI assume you mean FontForge, as Fontographer STILL costs $259, which for something that has not been updated for at least 10 years is a bit \"off\".<br>\n<br>\n<a href=\"https://www.fontlab.com/font-editor/fontographer/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.fontlab.com/font-editor/fontographer/</a><br>\n<br>\n<a href=\"https://fontforge.org/en-US/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://fontforge.org/en-US/</a><br>\n<br>\nThis is also worth a look:<br>\n<br>\n<a href=\"https://birdfont.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://birdfont.org/</a>",
+   "id": 5111,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-12T08:09:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Yeah FontForge is the open source one, silly me the name was in my head but the fingers reverted to muscle memory.",
+   "id": 5113,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-13T00:07:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=5111#p5111\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 12, 2023 8:09 am</span></cite>\n<blockquote class=\"uncited\"><div>open-source Fontographer</div></blockquote>\nI assume you mean FontForge, as Fontographer STILL costs $259, which for something that has not been updated for at least 10 years is a bit \"off\".\n</div></blockquote>\n\nI can't believe they still sell Fontographer, I know it was stuck at like very 4.7 or something like that for ages. Is it even 64bit?<br>\n<br>\nEDIT: Looked at their site and they did finally release a v.5, but it's obviously not 64bit since it says it only runs on 10.6 - 10.14.",
+   "id": 5152,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-14T00:28:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have Fontograpoher 4.5, which I was given by the UAE UNiversity in Al Ain about 23 years ago, and deploy it on a Mac Mini PPC running 10.4.11 with Classic as cannot see any reason for forking out vast sums for something newer, and while FontForge IS good, it IS clunky.",
+   "id": 5158,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-14T08:17:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "One thing I do not understand is that on the website the build automatically produces a TTF font with no apparent bitmap font in sight.",
+   "id": 5164,
+   "notices": [],
+   "subject": "Re: BitFontMaker2Like: A bitmap editor",
+   "time": "2023-12-14T10:27:15+00:00"
+  }
+ ],
+ "title": "BitFontMaker2Like: A bitmap editor"
+}

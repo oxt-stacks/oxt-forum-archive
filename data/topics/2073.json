@@ -1,0 +1,47 @@
+{
+ "forum": 28,
+ "id": 2073,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "bad string (sLocal test) -- this is the non-array version first off.<br>\n<br>\nI've actually taken your <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22816#p22816\" class=\"postlink\" rel=\"nofollow ugc noopener\">stack'o-errors</a>, and just focussing on this section of it at the moment:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10531\" class=\"postimage\" alt=\"section.png\"></dt>\n\t\t\t\t\t\t<dd>section.png (5.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've got it behaving as expected I think. There were actually two bugs.<br>\nThe first was to do with the way script local variables were persisting over function calls.<br>\n(They weren't) -- when the mouseup was triggered a second time, they were running afresh.<br>\nAs far as webtalk was concerned, the scope was correct (script-level local variables were available to all handlers when declared at the top level of a script), however when the script got to the end of all it's handlers, and nothing was running in there, these values were all cleared.<br>\n<br>\nThis meant that on the next mouseup/mousedown click, it was running afresh (which is why you always got \"new\" as a result each time.<br>\n<br>\nI've added this which will mean they persist across mouseclicks<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> // Install per-object script-local variables so they persist\n        let scriptLocalNames = new Set();\n        if (ownerObject) {\n            const ownerScript = WebTalkObjects.getScript(ownerObject);\n            if (ownerScript) {\n                scriptLocalNames = this.installScriptLocals(ownerObject, ownerScript);\n            }\n        }</code></pre></div>\n\nSecond part to this bug, the tokenizer needed a little nudge in the right direction.<br>\n<br>\nThe reason I'm doing this bit-by-bit in isolation is so I can ensure each isn't being affected by something else.<br>\n<br>\nUsing that \"bad string\" button above, I changed the myCall handler to be a bit more verbose and reveal what it's doing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function myCall\n   -- clearing any previous logs, then turn on logging\n   clear message box\n   clear browser console\n   set the debugLogging to true\n   if sLocal is not a number then\n      put 1 into sLocal\n      put \"Took the NOT A NUMBER path\"\n      return \"new\"\n   else\n      put \"Took the IS A NUMBER path\"\n      add 1 to sLocal\n      return \"old\"\n   end if\n   set the debugLogging to false\nend myCall</code></pre></div>\n\nFirst click of the button now gives:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Took the NOT A NUMBER path\nnew</code></pre></div>\nAs I would expect.<br>\n<br>\nSecond click of the button now gives:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Took the IS A NUMBER path\nold</code></pre></div>\n\nAgain, now is as I'd expect.<br>\n<br>\nClicking \"Reset\", then clicking the \"Bad\" button again gives:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Took the NOT A NUMBER path\nnew</code></pre></div>\n\nAs I would expect.<br>\nSo I think that's working now. I've still got the array side of this to do, so work on this continues.",
+   "id": 22953,
+   "notices": [],
+   "subject": "bad string (sLocal test)",
+   "time": "2026-07-02T10:26:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Actually, I want to tentatively suggest that I may have fixed all of them.<br>\nAt least, that's how it implies with my testing here. Seems to have been the same bug which was affecting the arrays.",
+   "id": 22963,
+   "notices": [],
+   "subject": "Re: bad string (sLocal test)",
+   "time": "2026-07-02T16:03:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hmm, I'm still getting incorrect results from the Bad string button (ie not using the script variable) in the various bugs stack , after the usual reload from Source and emptying caches.<br>\n<br>\n I think something in your modified version must be triggering the handler to use the script variable, just as there was something the Good string button which triggered it.<br>\n<br>\nAnd there also remained the\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 123 4\n</code></pre></div>\n--&gt; 123<br>\n<br>\nbug (it should give a syntax error)",
+   "id": 23021,
+   "notices": [],
+   "subject": "Re: bad string (sLocal test)",
+   "time": "2026-07-06T03:53:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I put your stack online <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/various+bugs.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nSo you are saying:\n<blockquote class=\"uncited\"><div>BUT the bad buttons always --&gt; new<br>\nso does not update sLocal</div></blockquote>\n\n<blockquote class=\"uncited\"><div>TO test hit the reset before testing then hit bad and good a few times in succession<br>\nThe buttons on the right exhibit the bug in an array script local, which is where I first found the bug</div></blockquote>\n\nThat's not what I get here:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>new\nold\nnew 1\nold 2</code></pre></div>\n\nBut I'm now very confused, and hope I've not got the gist of things wrong again. Can you provide a more straightforward example, showing the bug in a clearer fashion if possible?",
+   "id": 23327,
+   "notices": [],
+   "subject": "Re: bad string (sLocal test)",
+   "time": "2026-07-15T13:19:20+00:00"
+  }
+ ],
+ "title": "bad string (sLocal test)"
+}

@@ -1,0 +1,327 @@
+{
+ "forum": 28,
+ "id": 1742,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8730\" class=\"postimage\" alt=\"WT-222 Fields.jpg\"></dt>\n\t\t\t\t\t\t<dd>WT-222 Fields.jpg (68.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Had a nice holiday off-line, quiet and peaceful. As no one else has reported this, I reluctantly post unusual field behavior with WT-222, not appearing in WT-220. The html of the field is appearing in the field's display. Any ideas what's going on? Appears in both the on-line and off-line versions with pre-existing fields, not new fields.",
+   "id": 18628,
+   "notices": [],
+   "subject": "Unusual Field Behavior",
+   "time": "2025-12-29T18:33:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Try toggling the styledtext checkbox on the inspector for that field.<br>\nCan you send me a copy of that json stack (if you zip it, you can attach it). I'd like to see if I can replicate the issue.<br>\n<br>\nedit:<br>\nyes, I have to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the styledtext of fld \"test\" to false</code></pre></div>\n\nthen\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the styledtext of fld \"test\" to true</code></pre></div>\n\nThis is likely something I've done with all the text formatting / text chunk changes I've been making recently.<br>\n<br>\nAs for the vScroll issues, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/vscroll.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">can you try the test here</a> and see if that's working?<br>\n<br>\nIf your issues are when working with tables in fields, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/tabletest.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">can you see if this works too</a>?",
+   "id": 18629,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T18:38:10+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8731\" rel=\"nofollow ugc noopener\">Test Demo.zip</a></dt>\n\t\t\t\t\t\t<dd>(93.84 KiB) Downloaded 48 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "As requested, attached is a demo stack. Yes! clicking the styledText property off/on snapped all back to normal.<br>\nYour vScroll test worked fine for me, no issues, correctly reporting line clicked and vScroll position.<br>\nYour Table test worked fine too. I only see the strange extra line above/below table when re-loaded...sometimes. Can't faithfully reproduce it. See screenshot in the attachment.<br>\nAnd...thanks for looking it this. I'm not trying to be a pain. I know you want things to work as expected. Terry<br>\n<br>\nI've been working with slider, table, &amp; group. These are wonderful useful additions to WebTalk. The slider is accessed with the progress (scrollbar) property isSlider. The table is accessed with the field property isTable. (Enter tab-delimited data into the field first before converting with isTable). Grouping a control is accessed with right-click on selected control &gt; group, and select an existing group or create a new group.<br>\n<br>\nThere's also an updated WebTalk-222 Dictionary.txt with 87 commands, 162 functions. For anyone to use.",
+   "id": 18630,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T19:14:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay - please see <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/SliderTest.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo here</a>.<br>\nI made a few little tweaks.<br>\n<br>\nI've only implemented scrollbarDrag messages on fields currently.<br>\n<br>\nmousedown, mouseup messages on scrollbars (oops! - I missed that).<br>\n<br>\nJust been reading the other notes, I should explain:<br>\n<br>\nI can't get the stray line to appear on the table field data. Looks like this here:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8732\" class=\"postimage\" alt=\"Screenshot 2025-12-29 at 19.39.24.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-29 at 19.39.24.png (21.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe group submenu, the idea of this was that if you right-clicked a group in edit mode, you could see what group that object belongs to:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8733\" class=\"postimage\" alt=\"Screenshot 2025-12-29 at 19.40.24.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-29 at 19.40.24.png (18.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(that was my kind of logic) -- yes, there was some logic to it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 18632,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T19:32:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks for Demo. Very nice. Slider, checkbox, table field, regular field all now working as expected. Think you fixed it all. Thank you. Terry",
+   "id": 18633,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T19:48:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi<br>\nI've also observed this appearance in html code on older test stacks. But so much effort has been asked to Tom these days that I haven't reported.<br>\nAnother problem that happened to me is the inability to delete a field.<br>\nAfter using the delete key, the field remains visible, but if we click on it, we obtain the properties of the card. The field is no longer visible when the saved stack is reopened. <br>\nA 'delete' or 'clear' option in the context menu of an object?<br>\nMany thanks. We are now doing great things with WebTalk!<br>\nPaolo",
+   "id": 18634,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T20:10:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's really all I wanted - that people use it and find it useful.<br>\nThanks for mentioning this - I'll add the delete option for objects in the right-click contextual menu.<br>\n<br>\nedit: added that, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/slidertest.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">and fixed a few other things too</a>.",
+   "id": 18636,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2025-12-29T20:28:46+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8739\" class=\"postimage\" alt=\"Table Test.jpg\"></dt>\n\t\t\t\t\t\t<dd>Table Test.jpg (18.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "There are underlying issues with the field object in WT-223, especially the table field. Could this be an Edge browser thing? Cache is cleared. The jpg is your Table Test.json. I ran both buttons, saved the stack (field as table), and reloaded.<br>\n<br>\n- table field sometimes loses foregroundColor, reverting from set white to default black.<br>\n- table field develops what appears as empty line above first row and below last row, but there are no stray lines in text.<br>\n- table field sometimes adds extra tabs between items and at end of lines.<br>\n- I have seen the clone field on occasion: delete one, both disappear on reload.",
+   "id": 18671,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-02T18:54:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here's some tests in various browsers, various platforms:<br>\n<br>\nFirefox (MacOS) -- dark mode turned on:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8740\" class=\"postimage\" alt=\"Screenshot 2026-01-03 at 00.34.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-03 at 00.34.27.png (34.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nChrome (Windows):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8741\" class=\"postimage\" alt=\"Capture 23.png\"></dt>\n\t\t\t\t\t\t<dd>Capture 23.png (34.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nDo you still get the issue with decimal points for every measurement - is that Edge-specific too?<br>\n<br>\nEdge (Windows 10):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8742\" class=\"postimage\" alt=\"Capture 2.png\"></dt>\n\t\t\t\t\t\t<dd>Capture 2.png (143.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSafari (MacOS Sequoia):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8743\" class=\"postimage\" alt=\"Sequoia.png\"></dt>\n\t\t\t\t\t\t<dd>Sequoia.png (114.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust to rule out if it's specific to your machine, can you try going <a href=\"https://www.browserling.com/edge-testing\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a> and testing the page: <a href=\"https://webtalk.tsites.co.uk\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://webtalk.tsites.co.uk</a><br>\n<br>\nEdit: here's some more windows 11 tests.<br>\n<br>\nFirstly in Edge:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8744\" class=\"postimage\" alt=\"win11-edge.png\"></dt>\n\t\t\t\t\t\t<dd>win11-edge.png (46.34 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNote, measurements - can't seem to replicate decimal problem:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8745\" class=\"postimage\" alt=\"edge-measurements.png\"></dt>\n\t\t\t\t\t\t<dd>edge-measurements.png (36.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen in Firefox on Windows 11:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8746\" class=\"postimage\" alt=\"win11-firefox.png\"></dt>\n\t\t\t\t\t\t<dd>win11-firefox.png (40.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI wish I could replicate the issue, but all attempts to produce any weird formatting have failed.",
+   "id": 18672,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-03T00:11:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks for looking at this, with much effort you've made. I accept it's an Edge browser thing. And yes, the decimals for borderWidth are still there. Maybe time to switch to Chrome.",
+   "id": 18729,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-05T22:09:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There will be plenty of people still clinging onto Edge though, simply because it's the default in windows, and for a lot of people, the very reason they are on Windows in the first place is because they are (opposed/scared of/unaware of) swapping away from the defaults. I'd like to find out why it's not working as it should, if it's within my control (or if it's a Microsoft thing I can do nothing about).<br>\nThat said, all my tests with Windows and Edge here seem to be working fine, and via cloud VMs too. So not sure what's going on there.",
+   "id": 18733,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-06T07:59:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I imagine people rolling their eyes, so I won't belabor the point after this.<br>\n<br>\n* I tried Chrome browser. 64-bit Win11Pro/Chrome/Edge with no improvement, still seeing the same table field behavior of extra tabs and loss of foregroundColor in text after save/reload. BorderWidth with both browsers remain decimal. I did notice if I set the textSize to 20 the foregroundColor changes from black to white, don't know if this is a feature.<br>\n* I tried my old 32-bit Win10/Chrome with no improvement either. BorderWidth though was default 1px, no decimals, so that must be a Win11 issue.<br>\n<br>\nNeither Chrome nor Edge have any extensions, both at default settings. No other programs open at the time. I first noticed this behavior after WT-220 around the same time of the fix for html tags appearing in fields.<br>\n<br>\nI don't think this is a browser issue, but why no one else sees it is confusing. The table field is an attractive control similar in appearance to the data grid table and I'm sure to be popular. Any other ideas for me to try?",
+   "id": 18809,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-09T18:28:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18809#p18809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 09, 2026 6:28 pm</span></cite>\nI imagine people rolling their eyes, so I won't belabor the point after this.\n</div></blockquote>\nI don't mind - I want to sort this out.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18809#p18809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 09, 2026 6:28 pm</span></cite>\nI did notice if I set the textSize to 20 the foregroundColor changes from black to white, don't know if this is a feature.\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  haha, no - that's not a feature.<br>\nPlease see screenshot. MacOS Sonoma - Chrome on the left, Safari on the right...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8782\" class=\"postimage\" alt=\"Screenshot 2026-01-09 at 20.07.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-09 at 20.07.53.png (100.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nColours stay the same, no matter what font size (as intended), so can't replicate that one either. <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18809#p18809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 09, 2026 6:28 pm</span></cite>\nNeither Chrome nor Edge have any extensions, both at default settings. No other programs open at the time. I first noticed this behavior after WT-220 around the same time of the fix for html tags appearing in fields.\n</div></blockquote>\n\nYou did say at the top of this topic:\n<blockquote class=\"uncited\"><div>Appears in both the on-line and off-line versions with pre-existing fields, not new fields</div></blockquote>\n\nIf you right-click and edit the html of the field, is there any stray formatting?<br>\nIf you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put the arraydata(\"formattingCommands\") of fld \"text\" into tVar\n   put tVar\nend mousedown</code></pre></div>\n(Replacing the name \"text\" with your field name), does it show any stray formatting?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18809#p18809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 09, 2026 6:28 pm</span></cite>\nI don't think this is a browser issue, but why no one else sees it is confusing.\n</div></blockquote>\nThat's exactly it. I can't replicate it on Linux, MacOS, Windows, or even Android. I think it's an underlying system display thing that's coming in from somewhere... but where?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18809#p18809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 09, 2026 6:28 pm</span></cite>\nThe table field is an attractive control similar in appearance to the data grid table and I'm sure to be popular. Any other ideas for me to try?\n</div></blockquote>\nMakes me think there may be some odd formatting in your original field.<br>\n<br>\nDo you have any other machine to try this on - or a VM you can load up and try it on? Just to isolate it from the rest of the OS on that particular machine.<br>\n<br>\nThis is on WIndows 11, you can see the version of Edge in that screenshot. I did various fields, and you can see how they behave. No missing headers, or decimals, or changing of text colours - so my theory is there's something odd about that old field object somewhere.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8783\" class=\"postimage\" alt=\"edge-test.png\"></dt>\n\t\t\t\t\t\t<dd>edge-test.png (65.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18810,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-09T20:14:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh, and while I remember: not sure if I mentioned this.<br>\n<br>\n(As we were talking about groups <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18632#p18632\" class=\"postlink\" rel=\"nofollow ugc noopener\">further up</a>, and you were wondering how you could find what group a control belongs to).<br>\n<br>\nIf you have a group consisting of button \"A\" and button \"B\" for example, you can name your group. Then you can find out the name of the group that control belongs to (the parent of each child control), by using:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the group of button \"a\"</code></pre></div>\nWould output the group's name it belongs to.<br>\n<br>\nYou can also move any object into a group via script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the group of button \"New button 7\" to \"MyNewGroup\"</code></pre></div>\n\nor move it out of the group via script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the group of button \"New button 7\" to none</code></pre></div>\n\nIt's just occurred to me when writing this, I've not tested if you can nest groups (groups within groups). I think you'll properly confuse it if you did that...<br>\nEdit: ah, good: the parser is smart enough to realise this is not a good idea<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the group of button \"New button 7\" to \"test\"</code></pre></div>\nthen...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the group of group \"test\" to \"test2\"</code></pre></div>\n<span style=\"color:#ff0000\">Error: Unknown command: set the group of group \"test\" to \"test2\"</span>",
+   "id": 18811,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-09T20:46:46+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8800\" rel=\"nofollow ugc noopener\">Table Fld Test.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.44 KiB) Downloaded 50 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8799\" class=\"postimage\" alt=\"TableFld Before.jpg\"></dt>\n\t\t\t\t\t\t<dd>TableFld Before.jpg (18.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8798\" class=\"postimage\" alt=\"TableFld After.jpg\"></dt>\n\t\t\t\t\t\t<dd>TableFld After.jpg (12.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks Tom. Here's a before and after save/reload of table fields. Attached is the stack. Please don't lose sleep over this. I'm curious why it's just me.",
+   "id": 18834,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-10T18:49:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18834#p18834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 10, 2026 6:49 pm</span></cite>\nPlease don't lose sleep over this. I'm curious why it's just me.\n</div></blockquote>\nAll the same, I'd really like to pinpoint what's going on.<br>\nThanks for the stack. I can now duplicate the issue:<br>\n<br>\nI can see what you mean with the weird table.<br>\nIf I duplicate your table, colours don't change:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8812\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.00.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.00.35.png (20.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhen I run your \"arraydata test\" button, which has this script (which I can see is resetting the field):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   clear message box\n   --lock screen\n   set the isTable of fld \"Table1\" to false\n   put the arraydata(\"formattingCommands\") of fld \"Table1\" into tVar\n   put tVar\n   set the isTable of fld \"Table1\" to true\n   --unlock screen\nend mouseUp</code></pre></div>\n\nAfter that, the field realises that it should adapt (inherit) colours from the system, so changes to white text in dark mode:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8814\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.03.52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.03.52.png (16.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTo be fair, I haven't made a 'light mode' version of the table (ow, my eyes - just tried it). I work in dark mode because I value my eyesight, and light mode is \"searing\" for want of a better phrase. I'll make a light version of the table though, anyway... carrying on...<br>\n<br>\nIf I toggle \"off\" the isTable property on the inspector:<br>\nThe table shows this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8817\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.07.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.07.59.png (30.34 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nA stay return. If I remove that return, so it looks like this...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8815\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.09.05.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.09.05.png (13.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen set the isTable back to true...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8816\" class=\"postimage\" alt=\"Screenshot 2026-01-10 at 20.09.52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-10 at 20.09.52.png (29.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThen we seem to be fine again.",
+   "id": 18853,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-10T20:04:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Does that help at all? I think it may be an extra return and tab which is why it looks odd.<br>\nIt's seeing only 1 column heading, and line 2 as having no text for cell 1. (there's a tab with no text as far as it's concerned).<br>\n<br>\nI'm hoping that hit the nail on the head, and my conclusion was accurate.<br>\n<br>\nEdit: Coming back to tables, I would say this was photoshopped (more accurately, it's <a href=\"https://cttynul.github.io/gimpshop-reloaded/\" class=\"postlink\" rel=\"nofollow ugc noopener\">GimpShopped</a>) - but I'll support light-mode tables like this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8824\" class=\"postimage\" alt=\"table-mockup.png\"></dt>\n\t\t\t\t\t\t<dd>table-mockup.png (13.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat will be in the next version of webtalk (225). Hoping to release that before monday, just making sure I've crossed everything off my to-do list with it (plus I wanted to add a few things, as I'd been working on a few additions too).",
+   "id": 18854,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-10T20:15:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Nice 'light mode' appearance, looks good.<br>\n<br>\nBack to stray returns/tabs in table. When I'm typing in any field I have to make two returnKey presses for a new line. Maybe that's partly the problem...but the other lines don't fuss, so I don't know.<br>\n<br>\nHere's my theory. There may be something in the javascript Save routine that Windows 10/11 doesn't play nice with.<br>\n1) In Win10/11 load a stack with a table that was saved on another platform. The table should appear and behave normal.<br>\n2) Save the stack with a different name &amp; reload. The table should now be corrupted, implicating the Save routine. Maybe needs something like: if platform = windows then save tables this different way?",
+   "id": 18932,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-12T21:42:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I do know about the seemingly double return thing. Richmond mentioned it, back when we did the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/bugmaze-new2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">bug maze</a> demo.<br>\n<br>\nHowever, you don't (actually) need 2 returns.<br>\nIf you type something in a field, then press return - it'll look like it's not on the next line (but it is), it just doesn't update. Begin typing anyway - it'll be on line 2.<br>\n<br>\nIf you press return twice, you will actually get 2 returns in the field.<br>\n<br>\nIt's a refreshFieldAfterReturn that's needed. (I just keep forgetting to add it, and getting sidetracked)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> .<br>\n<br>\nI'll check the win 10 theory with the steps you mentioned, hopefully tomorrow.",
+   "id": 18933,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-12T21:55:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just adding that I fixed this errant return behaviour. That'll be in v226.<br>\nI'm now working on a few fixes, and a few extra tidbits.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 18943,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-13T11:04:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18932#p18932\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jan 12, 2026 9:42 pm</span></cite>\nHere's my theory. There may be something in the javascript Save routine that Windows 10/11 doesn't play nice with.<br>\n1) In Win10/11 load a stack with a table that was saved on another platform. The table should appear and behave normal.<br>\n2) Save the stack with a different name &amp; reload. The table should now be corrupted, implicating the Save routine. Maybe needs something like: if platform = windows then save tables this different way?\n</div></blockquote>\n\nAs well as fixing that new line return issue today, I made a point of testing this on Windows 10.<br>\n<br>\nThis is in Edge, Win 10. Build 22H4.<br>\n<br>\n1. Loaded the stack with a table (This table stack was created on Linux) - I also wanted to show you that I have no decimals, so inspected the button:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8860\" class=\"postimage\" alt=\"Screenshot (1).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (1).png (124.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n2. Saved the stack on Windows 10:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8861\" class=\"postimage\" alt=\"Screenshot (2).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (2).png (199.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nRefreshed the page, then loaded the stack on Windows 10:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8862\" class=\"postimage\" alt=\"Screenshot (3).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (3).png (106.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSeems to all be okay:<br>\n(picks up on light-mode)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8863\" class=\"postimage\" alt=\"Screenshot (4).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (4).png (102.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18950,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-13T15:03:46+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8864\" class=\"postimage\" alt=\"TableTest.jpg\"></dt>\n\t\t\t\t\t\t<dd>TableTest.jpg (19.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I just have to laugh, sorry. I give up. The light mode table is nice.",
+   "id": 18951,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-13T18:20:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay: If you click the \"back to text\" button in that stack, <br>\nchoose the edit tool, <br>\nand right click the field.<br>\n<br>\nNow choose \"edit as HTML\"<br>\n<br>\nWhat does that output show?<br>\n<br>\nIt should be this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Wire Colour\tConnection to PCB\nRed\tA1\nBlue\tB2\nGreen\tC3\nYellow\tVART+\nPink\tVART-\nGrey\tOBS\nBlack\tNEG\nBlue/White\tSENS\nGreen/White\tD4\nOrange\tTE (Thermal Event)\nGreen/Yellow\tEarth\nBlue/Red\tCOMMS+\nBlue/Black\tCOMMS-&lt;/span&gt;</code></pre></div>\n\nIf I look at that JSON file of the stack you have open in a text editor, you can see this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8867\" class=\"postimage\" alt=\"Screenshot 2026-01-13 at 20.35.12.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-13 at 20.35.12.png (56.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI know that might look like nothing, but it confirms what you SHOULD be getting.<br>\nIf you were to replace \\n with returns and \\t with tabs, it would read:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Wire Colour\tConnection to PCB\nRed\tA1\nBlue\tB2\nGreen\tC3\nYellow\tVART+\nPink\tVART-\nGrey\tOBS\nBlack\tNEG\nBlue/White\tSENS\nGreen/White\tD4\nOrange\tTE (Thermal Event)\nGreen/Yellow\tEarth\nBlue/Red\tCOMMS+\nBlue/Black\tCOMMS-</code></pre></div>\n\nThis should mirror the output of what you are seeing in the HTML editor in Webtalk.<br>\nIf it's different at all, then something else is getting in the way and inserting extra returns.<br>\n<br>\nDon't worry about keeping mentioning it - I want to get it sorted. I'm interested as to exactly what it could be as well!",
+   "id": 18957,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-13T19:25:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "* I tried the live-demo table field on a win11/chrome desktop at the local library: same corrupted result as my laptop, baffled. I'm not in a place to focus on your suggestions, I'll try tomorrow.<br>\n<br>\n* WT-225/226 additions are excellent, especially the text palette, radio button, and improved text cursor behavior with returnKey press in fields which dramatically improves user experience. Well done.<br>\n- propertyAtLoc. I think you meant: returns VALUE of specified custom property of object at specified x,y location.",
+   "id": 19075,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-16T23:23:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19075#p19075\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 16, 2026 11:23 pm</span></cite>\n* I tried the live-demo table field on a win11/chrome desktop at the local library: same corrupted result as my laptop, baffled. I'm not in a place to focus on your suggestions, I'll try tomorrow.\n</div></blockquote>\n\nI tried it with your \"WebTalk Introduction Stack\" -- there seemed to be stray invisible characters in your field, which I'm yet to pinpoint. I did tweak your example. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19062#p19062\" class=\"postlink\" rel=\"nofollow ugc noopener\">Do the tables appear for you correctly on my modified version</a>?<br>\n<br>\nEdit: I found something weird.<br>\nWhen I toggle the isTable property on the stacks which have come from your windows machine, I can see that your text (on the left) has stray returns (in the header row of both tables).<br>\nMy version (on the right, when I toggle the isTable property) does not have these stray returns. I'm not sure how they are being inserted.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8914\" class=\"postimage\" alt=\"Screenshot 2026-01-17 at 00.23.06.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-17 at 00.23.06.png (77.95 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI modified <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19062#p19062\" class=\"postlink\" rel=\"nofollow ugc noopener\">my copy of your stack</a> to insert the text in the tables on opencard. (you could do it via button handler too). While I was there, I made them look a bit snazzier with text colours which match the lesson you are on. <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19075#p19075\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 16, 2026 11:23 pm</span></cite>\n- propertyAtLoc. I think you meant: returns VALUE of specified custom property of object at specified x,y location.\n</div></blockquote>\n\nYes, that is a better way of phrasing it.<br>\nI said: \"<em class=\"text-italics\">returns any custom property of an object at a specific x,y location on the card</em>\" I think I was tired when I documented that. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 19077,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-16T23:49:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I tried the live-demo table field on my laptop again, clicked both buttons a few times, saved with isTable true, reloaded, corrupted table as expected. Opened with text editor. I think this is the part you were interested in. I see the \\n returns in the 'header line'.  I didn't add them. Maybe my 'save routine' theory is still in play.<br>\n<br>\n\"content\": \"Wire Colour\\n\\tConnection to PCB\\n\\nRed\\tA1\\nBlue\\tB2\\nGreen\\tC3\\nYellow\\tVART+\\nPink\\tVART-\\nGrey\\tOBS\\nBlack\\tNEG\\nBlue/White\\tSENS\\nGreen/White\\tD4\\nOrange\\tTE (Thermal Event)\\nGreen/Yellow\\tEarth\\nBlue/Red\\tCOMMS+\\nBlue/Black\\tCOMMS-\",",
+   "id": 19108,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-17T19:22:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Aha - that explains why it's rendering the way it is. So the obvious question I next have is where are the extra returns coming from?<br>\nThere might be some tweak I can make, - as I think this could be down to browser interference. leave it with me",
+   "id": 19109,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-17T19:26:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I tried populating the table field via code. No improvement.<br>\non mouseUp<br>\n   set the isTable of fld \"Table1\" to false<br>\n   put \"Color\" &amp;tab&amp; \"Name\" &amp;return&amp; \"Red\" &amp;tab&amp; \"Jim\" &amp;return&amp; \"Blue\" &amp;tab&amp; \"Lisa\" into fld \"Table1\"<br>\n   set the isTable of fld \"Table1\" to true<br>\nend mouseUp",
+   "id": 19113,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-17T20:25:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Got it - there's a browser bug I need to work around, which can be done easily with this one-liner:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>content = content.replace(/\\n\\n/g, '\\n').replace(/\\n\\t/g, '\\t');</code></pre></div>\n\n(it's all been about fields and text today - going to call it a day now)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_geek.gif\" width=\"17\" height=\"17\" alt=\":geek:\" title=\"Geek\">",
+   "id": 19114,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-17T20:48:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tested table field with wt-online. Created, saved, re-loaded: table appears and functions normal! Fantastic. Thanks Tom, that was a difficult sleuth but Windows users (especially me) are grateful. And cursor action with returnKey continues to work well. Terry",
+   "id": 19212,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-20T22:26:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tested table field with wt-online at the local library with desktop win11/chrome. Created, saved, re-loaded: table appears and functions normal. Again, fantastic! I noticed table and other objects did NOT have decimals for borderWidth, so that problem is with my laptop alone, not win11 or chrome/edge.",
+   "id": 19236,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-21T19:01:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19236#p19236\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jan 21, 2026 7:01 pm</span></cite>\nTested table field with wt-online at the local library with desktop win11/chrome. Created, saved, re-loaded: table appears and functions normal. Again, fantastic! I noticed table and other objects did NOT have decimals for borderWidth, so that problem is with my laptop alone, not win11 or chrome/edge.\n</div></blockquote>\n\nThat's good... and both bad - sorry that I can't put my finger on why you get the decimals. I still think that sounds like some kind of browser magnification scaling somewhere.",
+   "id": 19237,
+   "notices": [],
+   "subject": "Re: Unusual Field Behavior",
+   "time": "2026-01-21T19:10:00+00:00"
+  }
+ ],
+ "title": "Unusual Field Behavior"
+}

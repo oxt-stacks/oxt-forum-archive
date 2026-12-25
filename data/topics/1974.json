@@ -1,0 +1,117 @@
+{
+ "forum": 28,
+ "id": 1974,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "- Is 'local' interferring with container names? I sometimes get error: can't find &lt;tContainer&gt;. I test the container and contents right before the error and it's there. Seems to be triggered by sort or filter commands. I comment out --local tTemp1, tTemp2... at the top of the script and the then script runs as expected. Sorry I can't track this one down better as it only sometimes appears.<br>\n<br>\n- Add print commands from forum post to the Release Notes?<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=21280&amp;hilit=print#p21280\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.p ... int#p21280</a><br>\n<br>\n- How to play a referenced sound from a file path? answer sound does not return a file path to selected sound file, just the file name.extension. It seems WT will only play a sound in its 'sounds' folder. I see Paolo asked this to, don't understand the file path given.<br>\nplay \"boing.ogg\"  --works, sound included with WT<br>\nplay \"EN/blue.mp3\"  --works if EN folder is in webtalk &gt; sounds folder<br>\n<br>\n- I plan a major update for WebTalk Dictionary 245. When do you think OpenXTalk-Lite 115 will be released?",
+   "id": 21413,
+   "notices": [],
+   "subject": "A Few Questions",
+   "time": "2026-04-21T20:26:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21413#p21413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 8:26 pm</span></cite>\n- Is 'local' interferring with container names? \n</div></blockquote>\nLocal is referring to variables (if I think you mean what you mean, if you know what I mean?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> )<br>\nLocal specifies variables to use within the script context, which are cleared when the handler finishes (or should be).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21413#p21413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 8:26 pm</span></cite>\nI comment out --local tTemp1, tTemp2... at the top of the script and the then script runs as expected. Sorry I can't track this one down better as it only sometimes appears.\n</div></blockquote>\nIf you comment out the local variables declaration, and if your script puts things into those variable names further down, then they become global variables -- available to all scripts and the message path as default in Webtalk.<br>\nI mentioned that back in version 207 (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=96\" class=\"postlink\" rel=\"nofollow ugc noopener\">page 96</a>)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21413#p21413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 8:26 pm</span></cite>\n- Add print commands from forum post to the Release Notes?<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=21280&amp;hilit=print#p21280\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.p ... int#p21280</a>\n</div></blockquote>\nWe could do, although I was refining them still.<br>\nI've since modified \"print image\", so that it puts the image at the topleft of the printed page. It used to put it in relation to where it was in the card. I also tweaked \"print card\" to not print the card background.<br>\nYou can also use: print the script of this card, or, print the script of button \"myButton\" -- I've since changed it so it prints with an alternative printer-friendly (ink friendly) theme!<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21413#p21413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 8:26 pm</span></cite>\n- How to play a referenced sound from a file path? answer sound does not return a file path to selected sound file, just the file name.extension. It seems WT will only play a sound in its 'sounds' folder. I see Paolo asked this to, don't understand the file path given.<br>\nplay \"boing.ogg\"  --works, sound included with WT<br>\nplay \"EN/blue.mp3\"  --works if EN folder is in webtalk &gt; sounds folder\n</div></blockquote>\nYes, if the sound is inside the sounds folder, or even a subfolder within webtalk, then it'll play.<br>\nIf you want to play a sound from the filesystem, CORS browser restrictions will come into play.<br>\nThis is why <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/soundData3.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">in this stack</a>, I demo picking sounds. See the script of the \"Pick sound\" button. The special internal variable \"lastSound\" contains the actual soundData. This is stored inside the stack (embedded) in the waveform, so you then don't need to reference external files anymore. You play them from inside the stack itself. They become an AudioObject in web parlance, so don't need an external file.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21413#p21413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 8:26 pm</span></cite>\n- I plan a major update for WebTalk Dictionary 245. When do you think OpenXTalk-Lite 115 will be released?\n</div></blockquote>\n\nIs this possibly two different questions.<br>\nWebtalk version 245? You are a bit ahead of me. I'm still working on v244 currently. But you are right, there will be lots to add. As usual, I'll detail all that in the release notes (with example stacks as normal), and any new syntax in the release notes is always highlighted on each release.<br>\n<br>\nThe second part to that question -- OpenXTalk Lite 115? I'm not sure what anyone wants to see in version 115 of OXT Lite. Nobody has requested anything (except Richmond with a possible universal mac build of the engine and all externals need recompiling for universal binaries too) -- not a small project though.",
+   "id": 21416,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-21T21:01:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "- local. It's the error I occasionally get: can't find &lt;tContainer&gt;. If I comment out the local command, then the script runs as expected. There may be a bug hiding in there.<br>\n<br>\n- print. OK, you're still working on it, not overlooked.<br>\n<br>\n- referenced sound. OK, can't because of browser restrictions. That explains the lastsound method. Thanks.<br>\n<br>\n- OXT-L 115. Sorry, I thought you had additions yet to release. And when you get to WT 245 I'll post my updated WT Dictionary. Thanks for checking out these questions.",
+   "id": 21419,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-21T21:34:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No problem - happy to go through things.<br>\nSpeaking of dictionaries and such, the last one I have was <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../user-submissions/webtalk-dictionary.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">version 238</a>. There are lots of changes since.<br>\nPlease see the <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">recent updates</a> section. -- even things like all those buttons in v243 -- they can all take additonal appearance parameters. In 239, I added a slew of gradient options, patterns, etc.<br>\nIn v240 you have all the button icons, and iconGravity for icon placement, the backscripts, the pass command, barcodes in v241, (export image works across cards too).<br>\nIn v242, I added the progress dialog, selectedColor for changing list field highlights, custom dialogs (users can create them inside the stack as they wish now), exporting of sounds back to files (embedded sounds in a stack back as an actual file), you can edit the points of a graphic (although not really a scripting thing -- more a GUI kind of thing)..<br>\nYou can also export soundData too now as well.<br>\n<br>\nMore to come perhaps tomorrow! -- I appreciate your help, as having a dictionary is handy.<br>\nIs there anything you'd specifically like to see (things that you've run into that you can't do, and wish you could?)<br>\n<br>\nOh, also just noticed -- don't think the command: \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/notes/creating-standalones.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">saveasstandalone</a>\" is mentioned in the dictionary.",
+   "id": 21421,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-21T22:01:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Version <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">244, now live</a>, with <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=146\" class=\"postlink\" rel=\"nofollow ugc noopener\">a list of the changes here</a>.",
+   "id": 21426,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-22T07:14:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21419#p21419\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 9:34 pm</span></cite>\nAnd when you get to WT 245 I'll post my updated WT Dictionary. Thanks for checking out these questions.\n</div></blockquote>\n\nNo problem -- just to let you know that I'm now at <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk version 245</a>.",
+   "id": 21511,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-23T20:47:01+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9998\" rel=\"nofollow ugc noopener\">Sounds.aiff.zip</a></dt>\n\t\t\t\t\t\t<dd>(618.71 KiB) Downloaded 35 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "\"Is there anything you'd specifically like to see (things that you've run into that you can't do, and wish you could?)\"<br>\nSure Tom, here are a few suggestions.<br>\n<br>\n- find in field. There's the 'ignoreFind' field prop, but it might be useful to find in a specific field, especially searching through a background field in a multi-card stack.<br>\n- put the properties of btn \"MyBtn\"  --not working for me<br>\n- export image \"penguin\" to file \"MyPenguin\" as jpg  --or png, error: cardElement is not defined<br>\n<br>\n- Here are 50 short .aiff sounds I've collected, including some instruments. They work fine in oxt. Maybe you'll find a use for them. (Cow has one 'moo'). They'd need conversion for wt.",
+   "id": 21562,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-24T20:30:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21562#p21562\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 8:30 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21421#p21421\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 21, 2026 10:01 pm</span></cite>\nIs there anything you'd specifically like to see (things that you've run into that you can't do, and wish you could?)\n</div></blockquote>\nSure Tom, here are a few suggestions.<br>\n<br>\n- find in field. There's the 'ignoreFind' field prop, but it might be useful to find in a specific field, especially searching through a background field in a multi-card stack.\n</div></blockquote>\n\nHopefully <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/find.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this example demos the find command</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21562#p21562\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 8:30 pm</span></cite>\n- put the properties of btn \"MyBtn\"  --not working for me\n</div></blockquote>\nLet me check... <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/props-as-array.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this is only in the online version currently</a>.<br>\nI wonder if it's a cache thing again. Can you try clearing the cache and see if it works then?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21562#p21562\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 8:30 pm</span></cite>\n- export image \"penguin\" to file \"MyPenguin\" as jpg  --or png, error: cardElement is not defined\n</div></blockquote>\nCould that be a cache issue too? let me check...<br>\nAh, typo -- my fault. I spelt cardElement as cardElemment (corrected) -- <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/export-tests2.json%22\" class=\"postlink\" rel=\"nofollow ugc noopener\">should work now</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21562#p21562\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 8:30 pm</span></cite>\n- Here are 50 short .aiff sounds I've collected, including some instruments. They work fine in oxt. Maybe you'll find a use for them. (Cow has one 'moo'). They'd need conversion for wt.\n</div></blockquote>\n\nBrilliant, thank you for these -- I'll look through them now.",
+   "id": 21564,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-24T20:49:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "--Yes, put the properties...works in wt online. Good.<br>\n--'find in field \"MyText\"' would be different than 'find' so it could search in background field in a multi-card stack without using 'ignoreFind'. I tried making the example stack multi-card with a background field several times but failed, so couldn't test.",
+   "id": 21565,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-24T21:42:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh, I understand -- sorry. (It's been a long day).<br>\nI'll implement the find command to target a field as an optional parameter. Probably some time tomorrow now.",
+   "id": 21566,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-24T21:44:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21565#p21565\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 24, 2026 9:42 pm</span></cite>\n--'find in field \"MyText\"' would be different than 'find' so it could search in background field in a multi-card stack without using 'ignoreFind'. I tried making the example stack multi-card with a background field several times but failed, so couldn't test.\n</div></blockquote>\n\nIt was a long day yesterday, and I was fried.<br>\n<br>\nI've added that to the find command this morning: <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/find-in-field.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please see demo</a>.<br>\n<br>\nIn it's simplest form:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>clear message box\nfind \"life\" in field \"nowthough\"\nput the selectedLoc of field foundField -- foundField is a special variable for this purpose</code></pre></div>\n\nScript is all in the \"Find\" button on that demo stack.<br>\n<br>\nThis addition was initially just in the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">online version</a>, but I've produced a new <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> which I'd recommend you use (if using offline). It contains this new find addition, and is the most up-to-date version of things I'm currently working on.",
+   "id": 21577,
+   "notices": [],
+   "subject": "Re: A Few Questions",
+   "time": "2026-04-25T10:35:16+00:00"
+  }
+ ],
+ "title": "A Few Questions"
+}

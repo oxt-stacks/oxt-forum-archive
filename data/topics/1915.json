@@ -1,0 +1,167 @@
+{
+ "forum": 28,
+ "id": 1915,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, take a look at the attached WT stack. Sorry pushing all this on you at once. I try to make a thing and stumble across this stuff. Please try to tolerate tiny nit-picky details from idiots like me.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9640\" rel=\"nofollow ugc noopener\">BMI Test.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.33 KiB) Downloaded 58 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n- A repeat loop in the blood pressure's \"Calculate\" button freezes the stack. I've come across this before where complex code seems to confuse so it locks up. Save, buttons, msg box won't work. Closing browser/opening/reloading unsticks it.<br>\n- There are other troubles noted in both \"Calculate\" buttons, especially trying to test user input.<br>\n1) filter<br>\nfilter lines of tInput without empty  --not working in calculate btn but works in msg box<br>\n--<br>\nput \"10,,12,,14\" into tList<br>\nreplace comma with return in tList<br>\nfilter lines of tList without empty<br>\nput the number of lines in tList  --works in msg box, returns 3<br>\n<br>\n2) isNumber() and isAlpha()<br>\nput \"3\" into tTest<br>\nput isNumber(tTest)  --works, returns true<br>\nif isNumber(tTest) then put \"Yes\"  --works, returns yes<br>\nif isNumber(tTest) = \"true\" then put \"Yes\"  --*not working<br>\nput \"M\" into tTest<br>\nput isNumber(tTest)  --works, returns false<br>\nif isNumber(tTest) then put \"Yes\"  --*incorrectly returns yes<br>\nif isNumber(tTest) = \"false\" then put \"No\"  --*not working<br>\n<br>\n3) average(), geometricMean(), harmonicMean(), median(), max(), min() [maybe make \"mean\" a synonym of average?]<br>\nput \"10,11,12,13,14\" into tCommaList<br>\nput average(tCommaList)  --not working, error: invalid number<br>\nput sum(tCommaList)  --works<br>\nput standardDeviation(tCommaList)  --works<br>\nput variance(tCommaList)  --works<br>\n<br>\n4) If-then in a repeat not working, warning: will freeze the stack. Maybe not exiting the repeat?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"10,11\" &amp;lf&amp; \"11,12\" &amp;lf&amp; \"12,13\" &amp;lf&amp; \"14\" into tInput\nput the number of lines in tInput into tLines\nrepeat with i = 1 to tLines\nif the number of items in line i of tInput &lt;&gt; \"2\" or item 1 of line i of tInput &gt; item 2 of line i of tInput then\nanswer \"Sorry, please enter two items.\"\nexit mouseUp\nend if\nend repeat\n</code></pre></div>",
+   "id": 20669,
+   "notices": [],
+   "subject": "If-Then & Repeat Problems",
+   "time": "2026-03-12T18:22:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, firstly - thank you. This kind of stuff only makes WT better.<br>\n<br>\nLet me step through this bit by bit.<br>\n<br>\nI've started by putting this into a button script.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9641\" class=\"postimage\" alt=\"step1.png\"></dt>\n\t\t\t\t\t\t<dd>step1.png (50.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSo, this part works. Outputs 3.<br>\n<br>\nI'll continue, please bear with me...",
+   "id": 20670,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-12T18:46:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So I've split your issues into a test stack, with buttons for each of your points - so I could test them:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9642\" class=\"postimage\" alt=\"issues.png\"></dt>\n\t\t\t\t\t\t<dd>issues.png (13.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow seems to all work.<br>\nFor the average function, and the isNumber issue, it was caused by two stray single quotes.<br>\n(Oops!)<br>\n<br>\nAll tests now run, -- one thing though, this last test:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9643\" class=\"postimage\" alt=\"Screenshot 2026-03-12 at 19.49.42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-12 at 19.49.42.png (42.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI can see that it's the \"exit mouseup\" or \"exit mousedown\" in my test -- that's the bit that's locking everything up. I don't know why yet. That's a job for tomorrow!<br>\n<br>\nI also put <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/terryL-12-3-26.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">a test stack together here</a>.<br>\n<br>\nUpdating the rolling-release now...",
+   "id": 20672,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-12T19:55:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, definitely the exit statement.<br>\nIf I simplify it greatly:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"10,11\" &amp;lf&amp; \"11,12\" &amp;lf&amp; \"12,13\" &amp;lf&amp; \"14\" into tInput\n   put the number of lines in tInput into tLines\n   repeat with i = 1 to 5\n      put i\n      if i is 3 then\n         put \"exiting\"\n         -- exit mousedown -- freezes here too\n      end if\n   end repeat\nend mousedown</code></pre></div>\n\nSomething about using repeat, if and exit in this combination is confusing it.<br>\n<br>\nThe exit mousedown in itself works, and in an if statement.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put random(6) into myNum\n   if myNum is 3 then\n      put \"exiting\"\n      exit mousedown\n   end if\n   put myNum\nend mousedown</code></pre></div>\n\nIt's when \"exit\" gets called in a repeat statement, it gets itself confused.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put 0 into myNum\n   repeat 10\n      add 1 to myNum\n      if myNum is 3 then\n         put \"exiting\"\n         exit mousedown -- never breaks out of the repeat, so never exits!!\n      end if\n      put myNum\n   end repeat\nend mousedown</code></pre></div>",
+   "id": 20675,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-12T20:32:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Aha! - got it.<br>\nFound where the error was (and it was a bit of a nightmare) - but thank you for finding it.<br>\nThere should be no more browser page lockups when you exit a handler while in a repeat loop, while also in an if condition (phew!).<br>\n<br>\n(I need to go and find a darkened room for a lay down now)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nPlease refresh browser cache (as always), <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/terryL-12-3-26.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">and test again</a>. Much appreciated.",
+   "id": 20683,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-13T10:17:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Yes! All buttons/code working here with your test stack. Well done. Thank you Tom.<br>\n1) Tested isAlpha() and all variations work there too. Nice.<br>\n<br>\n2) Tested geometricMean(), harmonicMean(), median(), max(), min()  --still returns error<br>\n[and maybe make \"mean\" a synonym of average?]<br>\nput \"10,11,12,13,14\" into tCommaList<br>\nput max(tCommaList)  --error: arguments must be numbers. Tried with \"(10,11,12,13,14)\"  --also returns error<br>\n<br>\n3) A weird one for you, 0 (zero) evaluated as empty. Tried with o &amp; O (the letters) and wasn't faked out: returns nothing.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"10,11,12,0,14\" into tInput\n   replace comma with return in tInput\n   filter lines of tInput without empty  --all 5 lines ok\n   put the number of lines in tInput into tLines\n   repeat with i = 1 to tLines\n      if line i of tInput = empty then\n         put line i of tInput  --erroneously returns 0 (zero)\n      end if\n   end repeat\nend mouseUp\n</code></pre></div>\n\nIf not sick of me yet, I have more findings and suggestions. Or say 'pass for a while' and I'll be quiet.",
+   "id": 20696,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-13T21:17:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20696#p20696\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 13, 2026 9:17 pm</span></cite>\n2) Tested geometricMean(), harmonicMean(), median(), max(), min()  --still returns error<br>\n[and maybe make \"mean\" a synonym of average?]<br>\nput \"10,11,12,13,14\" into tCommaList<br>\nput max(tCommaList)  --error: arguments must be numbers. Tried with \"(10,11,12,13,14)\"  --also returns error\n</div></blockquote>\n\nCheck out the testing pages, specifically <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page1.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing page 1</a>.<br>\n<br>\n<span style=\"text-decoration:underline\">Geometric mean:</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put geometricMean(10,20,25) -- should be 17.1</code></pre></div>\n\n<span style=\"text-decoration:underline\">Harmonic mean</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put harmonicMean(10,20,25) -- should be 15.79</code></pre></div>\n\n<span style=\"text-decoration:underline\">Median</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put median(10,20,30) -- median should be 20</code></pre></div>\n\n<span style=\"text-decoration:underline\">Max</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put max(3, 7, 2, 9) -- should be 9</code></pre></div>\n\n<span style=\"text-decoration:underline\">Min</span><br>\n<a href=\"https://openxtalk.org/forum/put%20min%283,%207,%202,%209%29%20--%20should%20be%202\" class=\"postlink\" rel=\"nofollow ugc noopener\">put min(3, 7, 2, 9) -- should be 2</a><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"10,11,12,13,14\" into tCommaList\n   -- put max(tCommaList) --error: arguments must be numbers. Tried with \"(10,11,12,13,14)\" --also returns error\n   -- ah, I don't think the max command can currently process variables!\n   put max(10,11,12,13,14)\nend mousedown</code></pre></div>\n\nThat's the issue there -- the max command can't understand variables (yet!)<br>\nIn fact, that's the issue with all of those commands, they were implemented a long while ago to simply take raw numbers as inputs. I just hadn't implemented variable support for them. (but I will).",
+   "id": 20698,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-13T21:42:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20696#p20696\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 13, 2026 9:17 pm</span></cite>\n3) A weird one for you, 0 (zero) evaluated as empty. Tried with o &amp; O (the letters) and wasn't faked out: returns nothing.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"10,11,12,0,14\" into tInput\n   replace comma with return in tInput\n   filter lines of tInput without empty  --all 5 lines ok\n   put the number of lines in tInput into tLines\n   repeat with i = 1 to tLines\n      if line i of tInput = empty then\n         put line i of tInput  --erroneously returns 0 (zero)\n      end if\n   end repeat\nend mouseUp\n</code></pre></div>\n\n</div></blockquote>\n\nFrankly, this says more about me than anything else!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI simply don't use = for if operators. It's just not very xTalk to my mind, so I don't think I've implemented it everywhere.<br>\nInstead, try:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"10,11,12,0,14\" into tInput\n   replace comma with return in tInput\n   filter lines of tInput without empty  --all 5 lines ok\n   put the number of lines in tInput into tLines\n   repeat with i = 1 to tLines\n      if line i of tInput is empty then -- not using =, using is\n         put line i of tInput  -- this works\n      end if\n   end repeat\nend mouseUp</code></pre></div>",
+   "id": 20699,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-13T21:45:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20696#p20696\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 13, 2026 9:17 pm</span></cite>\nIf not sick of me yet, I have more findings and suggestions. Or say 'pass for a while' and I'll be quiet.\n</div></blockquote>\n\nThese are all handy to know!<br>\nI may not get around to fixing them / implementing them all in one go, but they can certainly go on the to-do list.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 20700,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-13T21:47:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "As requested, more findings &amp; suggestions to consider.<br>\n<br>\n- 'create card x' automatically goes to it, 'delete card x' goes to next card (deleting last cd goes to first cd), Currently, deleting last of three cards results in empty window with the msg box.<br>\n- delete this card  --error: unknown command<br>\n- add closeCard message for card script and closeStack message for stack script.<br>\n<br>\nThree suggestions to consider for Tools palette:<br>\n1) Capitalize first char of labels and remove 'add'? The divisions are fine. For example: Browse, Edit, Button, Field, Input, Label, Shapes, Image, Progress, Video, iFrame, Sound, Tests, Load..., Save...<br>\n2) Tool tip for Button icon could capitalize 'button'? Other tool tips are fine.<br>\n3) Toggle visibility with ctrl+T? (This would override the browser's ctrl+T for new tab).",
+   "id": 20710,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-14T17:23:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "All noted. Thank you.<br>\nUnfortunately I can't override a browsers ctrl-T (new tab) -- browsers take precedence, but I'll look into the other issues. <br>\n<br>\nEdit:<br>\nI've tweaked the tools palette as you requested. - so the tools are slightly shorter as we don't show the word \"Add\"<br>\n<br>\nI can't get that strangeness to appear with cards.<br>\nI made <a href=\"https://youtu.be/gudwpcR78rI\" class=\"postlink\" rel=\"nofollow ugc noopener\">a demo video of me messing around, and trying to confuse it</a>. (I set various colours of cards, just so we can visually tell we are on a different card).<br>\n<br>\nSo what is supposed to happen - and what happens on the video - is creating cards doesn't trigger any navigation in itself. So if I create card 2, then it doesn't go to card 2 automatically.<br>\nIf I happen to delete a card I'm currently on, then we are redirected off the card and we go to the previous card.",
+   "id": 20713,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-14T19:17:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As requested, I've updated the following so that they all also take variables. That will be in the rolling-release and the live demo later on today:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"10,20,25\" into myVar\nput geometricMean(myVar) -- Returns: 17.1\n \nput \"10,20,25\" into myVar\nput harmonicMean(myVar) -- Returns: 15.79\n \nput \"10,20,30\" into myVar\nput median(myVar) -- Returns: 20\n \nput \"3, 7, 2, 9\" into myVar\nput max(myVar) -- Returns: 9</code></pre></div>",
+   "id": 20758,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-16T10:08:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20710#p20710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 14, 2026 5:23 pm</span></cite>\n- add closeCard message for card script and closeStack message for stack script.\n</div></blockquote>\nI have already implemented closecard messages for cards.<br>\nWe don't really have a closestack analogy, since webtalk can only have one stack open at a time.<br>\nYou also can't prevent/block the closure of the tab or window in a browser (although you can use the preventClose command):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the preventClose of this stack to true -- only actioned when closing the tab or window</code></pre></div>\nThat's about as close as I come to being able to intercept it.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20710#p20710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 14, 2026 5:23 pm</span></cite>\nThree suggestions to consider for Tools palette:<br>\n1) Capitalize first char of labels and remove 'add'? The divisions are fine. For example: Browse, Edit, Button, Field, Input, Label, Shapes, Image, Progress, Video, iFrame, Sound, Tests, Load..., Save...\n</div></blockquote>\nDone.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20710#p20710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 14, 2026 5:23 pm</span></cite>\n2) Tool tip for Button icon could capitalize 'button'? Other tool tips are fine.\n</div></blockquote>\nDone.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20710#p20710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 14, 2026 5:23 pm</span></cite>\n3) Toggle visibility with ctrl+T? (This would override the browser's ctrl+T for new tab).\n</div></blockquote>\n\nCan't do unfortunately -- can't override browser behaviour. That gets blocked.",
+   "id": 20759,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-16T10:21:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20696#p20696\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 13, 2026 9:17 pm</span></cite>\n[and maybe make \"mean\" a synonym of average?]\n</div></blockquote>\n\nHave also just done this as well. Many thanks.",
+   "id": 20761,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-16T10:32:52+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9663\" rel=\"nofollow ugc noopener\">JS Tree.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.24 KiB) Downloaded 55 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, thank you. That's a lot of tolerance for me.<br>\n<br>\nI know you just overlooked this...all others are good.<br>\nput \"3, 7, 2, 9\" into myVar<br>\nput min(myVar) --error still<br>\n--<br>\nThe card gymnastics were just my to-do suggestions, like when creating a new card you go to that card, as in oxt. But it's your WebTalk and you can do what you want.<br>\n--<br>\nI was wondering if there might be pre-made javascript magic for a tree view? So I asked Edge's AI copilot...and it made something in a few seconds. I have no idea of it's useful or even works. Attached.<br>\nYou might make a 'isTree' field property using tabbed data, like the 'isMenu' button property for cascading menuItems.<br>\nput \"Color\" &amp;lf&amp;tab&amp; \"Red\" &amp;lf&amp;tab&amp; \"Blue\" &amp;lf&amp;tab&amp;tab&amp; \"Marine\" &amp;lf&amp;tab&amp;tab&amp; \"Navy\" &amp;lf&amp;tab&amp; \"Green\" into field \"MyTree\"<br>\nset the isTree of fld \"MyTree\" to true  --convert tabbed data to tree view<br>\n--",
+   "id": 20784,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-16T21:20:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20784#p20784\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 16, 2026 9:20 pm</span></cite>\nI know you just overlooked this...all others are good.<br>\nput \"3, 7, 2, 9\" into myVar<br>\nput min(myVar) --error still\n</div></blockquote>\nOops! - you are right. I remembered to do the max(), but totally forgot to do min()\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20784#p20784\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 16, 2026 9:20 pm</span></cite>\nI was wondering if there might be pre-made javascript magic for a tree view? So I asked Edge's AI copilot...and it made something in a few seconds. I have no idea of it's useful or even works. Attached.<br>\nYou might make a 'isTree' field property using tabbed data, like the 'isMenu' button property for cascading menuItems.<br>\nput \"Color\" &amp;lf&amp;tab&amp; \"Red\" &amp;lf&amp;tab&amp; \"Blue\" &amp;lf&amp;tab&amp;tab&amp; \"Marine\" &amp;lf&amp;tab&amp;tab&amp; \"Navy\" &amp;lf&amp;tab&amp; \"Green\" into field \"MyTree\"<br>\nset the isTree of fld \"MyTree\" to true  --convert tabbed data to tree view\n</div></blockquote>\n\nThat's a very good idea, however - (and you knew there would be a however)... <br>\nYou'd not be able to get a genuine file listing unless you were running on a server, or you were running webtalk via the --cgi switch via localhost, (or via a wrapper). But could still be handy, and exactly how we change a field into a table -- we can do the same with a isTree, exactly as you suggest.<br>\n<br>\nI'll try and get that added too.",
+   "id": 20830,
+   "notices": [],
+   "subject": "Re: If-Then & Repeat Problems",
+   "time": "2026-03-17T19:49:54+00:00"
+  }
+ ],
+ "title": "If-Then & Repeat Problems"
+}

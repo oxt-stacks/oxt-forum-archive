@@ -203,6 +203,66 @@
    "notices": [],
    "subject": "Re: Make Stack Name = New Stack FileName",
    "time": "2024-12-28T17:03:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Great Compromise!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12848,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T17:30:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, glad that's worked out.<br>\n<br>\nIf you manually check for updates and re-download last update, it'll be the new version.<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/btn-redownload.png\" class=\"postimage\" alt=\"Image\">",
+   "id": 12849,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T17:35:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "After a trial, I don't care for the naming dialog. Count me in the \"no\" column.<br>\n<br>\nThe revIDELibrary method names the file and stack simultaneously ensuring they're the same with a 6-line fix that's fast and effective, eliminating the need for an extra naming dialog. It's what other programs do. Give it a try.<br>\n<br>\nin stack \"RevIDELibrary\", at about line 7597, in Toolset &gt; Libraries:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code># Check if the stack has a filename. IF not, redirect to save as\n   if the effective filename of stack tStackName is empty then\n      revIDEActionSaveStackAs the long ID of stack tStackName\n--add the following code--------------\n      set the itemDel to slash\n      get item -1 of the effective filename of stack tStackName  --short name.extention\n      if it &lt;&gt; empty then  --user entered a name\n         set the itemDel to \".\"\n         set the name of stack tStackName to item 1 of it  --short name\n      end if\n--end add---------------------\n      exit revIDESaveStack\n   end if\n</code></pre></div>",
+   "id": 12850,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T17:48:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12850#p12850\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 28, 2024 5:48 pm</span></cite>\nAfter a trial, I don't care for the naming dialog. Count me in the \"no\" column.<br>\nin stack \"RevIDELibrary\", at about line 7597, in Toolset &gt; Libraries\n</div></blockquote>\nEdit: Got you, and I added a couple of small tweaks (credited you for this though):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- terryL's script for renaming the stack on save\n      put the itemDelimiter into tOldDelim\n      set the itemDelimiter to slash\n      get item -1 of the effective filename of stack tStackName  --short name.extention\n      if it &lt;&gt; empty then  --user entered a name\n         set the itemDel to \".\"\n         if the title of stack tStackName is \"\" then set the title of stack tStackName to item 1 of it\n         set the name of stack tStackName to item 1 of it  --short name\n      end if\n      set the itemDelimiter to tOldDelim\n      -- end terryL's script (28-12-24)\n </code></pre></div>\n\nThis way, it sets the title of the stack too (if it's empty) - no more * on stack titles (if the user hasn't set one).<br>\nIt also restores the itemDelimiter to whatever it was before this bit of script runs.",
+   "id": 12852,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T18:32:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've also made the rename on new stack a prefs setting. So those who like it can turn it on, those who don't can leave it off. (default is off)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5817\" class=\"postimage\" alt=\"prompt-rename.png\"></dt>\n\t\t\t\t\t\t<dd>prompt-rename.png (36.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you manually check for updates and re-download last update, it'll be the new version.<br>\n<img src=\"https://www.tsites.co.uk/otherstuff/btn-redownload.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nOh, almost forgot: I also added the check for curl (in case you run the updater on a linux distro without it). Thanks Richmond. (Still can't work out why Xubuntu doesn't include this).",
+   "id": 12855,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-28T21:38:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Herding cats would be easier than satisfying opinionated puds like me. I don't know how you do it. Thanks tperry.",
+   "id": 12937,
+   "notices": [],
+   "subject": "Re: Make Stack Name = New Stack FileName",
+   "time": "2024-12-31T20:16:32+00:00"
   }
  ],
  "title": "Make Stack Name = New Stack FileName"

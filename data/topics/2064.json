@@ -1,0 +1,27 @@
+{
+ "forum": 28,
+ "id": 2064,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In your <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22816#p22816\" class=\"postlink\" rel=\"nofollow ugc noopener\">stack'o-errors</a>, you have this as a bug example:<br>\n<br>\n<strong class=\"text-strong\">in each case below, answer should be 2</strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"in each case below, answer should be 2\"\n   put \"axya,dfg,smn,ras,234,hfg,a\" into x\n   put \"itemOffset of a in axya,dfg,smn,ras,234,hfg,a skip 2 is:  \" &amp;&amp; itemOffset(\"a\",x,2)\n   \n   put \"change commas to lines and test lineOffset with skip\"\n   replace comma with return in x\n   put \"lineOffset of a in the text skip 2 is:  \" &amp;&amp; lineOffset(\"a\",x,2)\n   \n   put \"change returns to spaces and test wordOffset with skip\"\n   replace comma with return in x\n   put \"wordOffset of a in the text skip 2 is:  \" &amp;&amp; lineOffset(\"a\",x,2)\n   \n   put \"byteOffset of a in the text skip 2 is:  \" &amp;&amp; byteOffset(\"a\",x,2)\n   \nput \"itemOffset is wrong\"   \nend mouseUp</code></pre></div>\n\nPreviously, Webtalk's itemOffset(needle, haystack [, wholeMatch]) only accepted true or false as its optional third param. This was the same for wordOffset too.<br>\n<br>\nBut, lineOffset supports a numeric skip as the 3rd param (and wholeMatch does also as the 4th param). So I suppose what you are pointing out is an inconsistency and you expect itemOffset and wordOffset to behave the same way?<br>\n<br>\nI've implemented that now, so it's not so much a bug -- more a feature request.<br>\n<br>\nIt now does this:\n<blockquote class=\"uncited\"><div>\nin each case below, answer should be 2<br>\nitemOffset of a in axya,dfg,smn,ras,234,hfg,a skip 2 is:   2<br>\nchange commas to lines and test lineOffset with skip<br>\nlineOffset of a in the text skip 2 is:   2<br>\nchange returns to spaces and test wordOffset with skip<br>\nwordOffset of a in the text skip 2 is:   2<br>\nbyteOffset of a in the text skip 2 is:   2</div></blockquote>\n\nitemOffset and wordOffset now supports integers as optional skips.<br>\n<br>\nThis will be in the next release.",
+   "id": 22873,
+   "notices": [],
+   "subject": "itemOffset error",
+   "time": "2026-06-30T10:43:07+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10479\" rel=\"nofollow ugc noopener\">Off Piste.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(743 Bytes) Downloaded 17 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10478\" class=\"postimage\" alt=\"SShot 2026-06-30 at 14.18.50.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2026-06-30 at 14.18.50.png (24.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put fld \"ff\" into FFF\n   set the itemDelimiter to \" \"\n   put itemOffset(\"cheese\", FFF)\nend mouseUp\n</code></pre></div>",
+   "id": 22879,
+   "notices": [],
+   "subject": "Re: itemOffset error",
+   "time": "2026-06-30T11:20:42+00:00"
+  }
+ ],
+ "title": "itemOffset error"
+}

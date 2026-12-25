@@ -205,6 +205,76 @@
    "notices": [],
    "subject": "Re: Road Test",
    "time": "2022-04-25T16:51:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1846#p1846\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Apr 25, 2022 4:51 pm</span></cite>\nAlso, documentation is seemingly loading:<br>\n-- SNIP--<br>\nI can also set it back to open in a browser, which works again, with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 0 into $LIVECODE_USE_CEF</code></pre></div>\n</div></blockquote>\nBack from much needed, relaxing vaca. Working on this stuff is a pleasure to me, so I used travel time and other down time to work on it. Have a nice vid clip of a dolphin that swam by about 10 ft from where I was swimming, the clip loops nicely so I may put my Douglas Adams reference there and use it as the Player controls default video clip,  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nYup, that was already in the IDE scripts I just found it in there. <br>\nIt <em class=\"text-italics\">seemed</em> to work for me too at first, so I added in a check for platform=Linux and processor=x86_64 and if both conditions are met it sets the $LIVECODE_USE_CEF environmental variable.<br>\n<br>\nBut I'm now having the IDE crashing from those changes (KDE Plasma / Ubuntu Studio 22? &lt;-have to check that), not sure what triggers it. I suspect there's issues that are related to some palette behavior script(s) applied to various IDE stacks and how they interact with each other and possibly certain window types (like palette vs topLevel windows).<br>\n<br>\nI also believe I that I left the stack itself saved as editable when I created that first app image so if you're not in Browse Mode you'll get the Browser Widget icon instead of the cached dictionary webpage. That should be easy fix, the cantModify prop gets set by script IIRC, need to remember to change it back before any future release.",
+   "id": 1847,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-25T22:05:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1843#p1843\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Apr 24, 2022 3:29 pm</span></cite>\nHave you released the MacOS version, Paul?<br>\n<br>\nMic\n</div></blockquote>\n\nNot yet, but I certainly will be! macOS is the platform I've always primarily used, so that's the version that inherently gets most testing from me and is probably the most stable version. <br>\n<br>\nThere's a couple of things that I'd like to work first out though. For instance, if the Tools palette is overlapping the MenuToolbar (those icons under the menubar) it results in mouseClicks Loc being offset from where the user actually clicked. I haven't noticed this problem on Linux or Windows so it may be a macOS specific issue. It's also an issue with vanilla LCCommunity 9.6.3 on mac.<br>\n<br>\nI'd really like to finish making the Tools palette all vector (instead of classic controls and such having pixel based icons) which will make it possible for 'darkMode' to go pitch black background with white line-art, if you so desired. Ultimately I'd like all of IDE colors to be user configureable.<br>\n<br>\nI might just release 2 macOS versions, one code-signed and one unsigned. I've found less issues with things like inter-application (such as via do as AppleScript)... The unsigned version brings up the dialog to ask permission to allow OXT to do that, just once and then you're good, where I've had issues with my signed version failing to, even though I was pretty sure I had the entitlements.plist set up correctly when I signed it, but maybe not (could be the problem).",
+   "id": 1848,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-25T22:33:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Today I spent most of my morning looking for where that 48x48px small (LC)C icon that shows up in the system's taskbar next to OXT windows on Linux (that's IF LCC was already installed on the machine). I can't seem to find where the task bar in the window manager is pulling that from. I found some LC icons in ~/.local/ tried replacing and deleted those with no joy, but it still gets the lime green icon from somewhere. I suspect it's a MIME filetype association (the icon for .livecode files, which is what the OXT menu is) the that's perhaps setup by the LCC installer, but I can't find any related MIME type info. It's also not in the XDG related, or The Free Desktop related folders / traditional icon search paths. It's driving me nuts! This is with Ubuntu Studio with KDE Plasma. <br>\n<br>\nOn another Ubuntu Studio install, a 10+ year old box with XFCE that never had LCC installed. I get a generic app window icon instead. <br>\n<br>\nI also did another quick build of the OXT AppImage and it shrunk by a few hundred megabytes! It seems that LCC installs a copy of the full installer into the installed IDE's directory, so I deleted it. Now the AppImage's compressed filesystem is down to around 900 MB, a bit better than 1.2+GB!",
+   "id": 1851,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-26T21:00:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>where that 48x48px small (LC)C icon that shows up in the system's taskbar</div></blockquote>\n\nAt the risk of sounding moronic, shouldn't your goal be to remove and/or replace ALL pictorial<br>\nelements from the thing?<br>\n<br>\nThere should be a way to suck out ALL pictorial elements and dump them into a directory . . .<br>\n<br>\nDrag and drop the LC installer package (this would be on a Mac) onto the Preview icon and you<br>\nshould get everything.<br>\n<br>\n-----  This bit added later after some thought -----<br>\n<br>\nMind you finding their 'points of origin' may be difficult.",
+   "id": 1852,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-27T07:08:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=368\" class=\"postimage\" alt=\"Screen Shot 2022-04-27 at 1.26.26 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2022-04-27 at 1.26.26 PM.png (374.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nCripes, I wish I hadn't looked.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 1854,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-27T10:31:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1852#p1852\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 27, 2022 7:08 am</span></cite>\n<blockquote class=\"uncited\"><div>where that 48x48px small (LC)C icon that shows up in the system's taskbar</div></blockquote>\n\nAt the risk of sounding moronic, shouldn't your goal be to remove and/or replace ALL pictorial<br>\nelements from the thing?<br>\n<br>\nThere should be a way to suck out ALL pictorial elements and dump them into a directory . . .<br>\n<br>\nDrag and drop the LC installer package (this would be on a Mac) onto the Preview icon and you<br>\nshould get everything.<br>\n<br>\n-----  This bit added later after some thought -----<br>\n<br>\nMind you finding their 'points of origin' may be difficult.\n</div></blockquote>\n\nNice method for quickly perusing a bundles picture files, now added to my tips and tricks bag, thanks!<br>\nFnding their 'points of origin' in the Linux file system, where they're placed post-install, that Linux desktop launchers and window manager things such as the task bar, pick up, and possibly cache the icon from, is what I was looking for. I thought I <em class=\"text-italics\">HAD</em> at least mostly already purged such picts from IDE folders (and some embedded into stacks as well). I believe what this is perhaps is a result of mapping .livecodescript to LCCs icon via some MIME/file type setup somewhere by the LCC installer. On Linux systems where I've never installed LCC, the AppImage does not have that icon showing. So I'd basically like to add my own filetypes to the linux systems awareness, equivalent with the way they're added to the registry on Windows or Launch Services on macOS (or the old Desktop DB of ancient times)",
+   "id": 1856,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-27T14:01:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK so Linux uses firstly \"magic number\" check in a files header to determine what kind of file something is based on databases that pairs them to mime types (vs. using the filename .extension). I should be able to over write/override the existing one, I'd rather not have to rename all of the IDE files to use .oxtstack/oxtscript and hope that doesn't mangle something else, just to not have that icon on the task bar. Of course if I overwrite the LCC existing filetype info, then OXT will be the default app for all .livecode/livecodescript (that's perfectly OK with me) as well as oxtstack, oxtscript, .stk and .rev. We could add a filter in the IDE file opening handlers that reroute to other apps based on a magic number check. This is how OXT handles HyperCard stacks and passes them to HyperCardPreview.app for viewing (instead of crashing the IDE) on macOS.",
+   "id": 1857,
+   "notices": [],
+   "subject": "Re: Road Test",
+   "time": "2022-04-28T02:15:26+00:00"
   }
  ],
  "title": "Road Test"

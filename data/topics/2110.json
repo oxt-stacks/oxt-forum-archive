@@ -1,0 +1,27 @@
+{
+ "forum": 28,
+ "id": 2110,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nnot exactly a bug, but a problem when doing drag and drop<br>\n<br>\ndragEnd is currently sent to BOTH the dragged control (dragsource) and the control to which it is being dragged (droptarget). But it is sent with different parameters (the target and the dragsource respectively ) This can be very confusing, and indeed the I would need to keep track separately of the dragsource so I know which is which for each message [because it can lead to the droptarget control being snapped back to the original position of the dragsource control].<br>\n<br>\nIt needs only to be sent to the dragsource control with parameter the  droptarget [there may not be a droptarget control; in which case the parameter sent is empty] . This single dragEnd can do any cleanup to the dragsource and if necessary the droptarget, and it knows which control is which.",
+   "id": 23533,
+   "notices": [],
+   "subject": "dragEnd",
+   "time": "2026-08-03T11:59:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, I will remove the dragEnd handler dispatch to the droptarget. So now only didDrop is sent to the droptarget instead. dragEnd is sent ONLY to the dragsource with the droptarget name (or empty string). Also I fixed the stale comment that referenced checkDrop.<br>\n<br>\nI'll update checkDrop() (it was currently unused, but kept for consistency previously) to match your request. It now fires only didDrop message on the droptarget, and no longer fires dragEnd on it.<br>\n<br>\ndidDrop still fires on the dropTarget (as it always did), which means <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/drag-and-drop.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this example</a> keeps working.",
+   "id": 23536,
+   "notices": [],
+   "subject": "Re: dragEnd",
+   "time": "2026-08-03T12:56:40+00:00"
+  }
+ ],
+ "title": "dragEnd"
+}

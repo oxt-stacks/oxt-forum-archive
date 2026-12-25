@@ -3,7 +3,7 @@
  "id": 2146,
  "posts": [
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11117\" rel=\"nofollow ugc noopener\">SSE.livecode.zip</a></dt>\n\t\t\t<dd><em>Simple Stack Editor</em></dd>\t\t\t<dd>(6.08 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11117\" rel=\"nofollow ugc noopener\">SSE.livecode.zip</a></dt>\n\t\t\t<dd><em>Simple Stack Editor</em></dd>\t\t\t<dd>(6.08 KiB) Downloaded 16 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "bwmilby",
    "author_id": 2134,
    "html": "Not too long ago Tom posted a thread about getting LC 7.1.4 compiled for a very wide range of platforms - including the new ARM Macs.  He also posted a folder of updated stacks for the IDE (Toolset).  I found a bug in home that prevented it from working well on my new Mac (Externals would not load due to a path issue).  I ended up going down a rabbit hole and here we are.  I created a repo on Codeberg for this project:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/main\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/branch/main</a><br>\nI used the tool I'm working on to export the scripts of the binary stacks (everything will be in the _bst folder).<br>\nNext I uploaded the Toolset changes and did the same export:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/Tom_toolset_updates\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... et_updates</a><br>\nDue to the number of changes, that diff is not really usable on the web site.  Even on a computer the large number of files makes it difficult.  The biggest factor is that when you edit the IDE in the IDE you end up with a bunch of churn in files because they do not clean themselves before saving.  A good example is the script editor.  \"revnewscripteditor 1\" is a clone of the \"revsetemplate\" substack and does not need to be saved.  There are trees and lists as well.  Because of this, I decided to take the original stack files and attempt to bring in the edits posted by Tom but without the churn.  My progress is here:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/Brian_toolset_updates\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... et_updates</a><br>\nI will be doing force pushes to keep each stack file edited in a single commit unless there are a large number of deletions.  If that is the case, I'll do one commit with the deletes and then a second with the actual changes.  You will see that right now there are 2 commits for the update to the script editor stack.  Once complete I'll merge it into main.  I'd like to get the changes necessary to build the engine posted as well eventually.<br>\nThat brings me to the other thing.  Editing IDE stacks in the IDE contributes to the churn.  I created a simple interface that allows me to swap out scripts and make changes from a standalone.  No error checking but it does have a field where you can enter commands and \"do\" them.  The other benefit is that control IDs will be stable which will make comparisons easier (lists/trees can cause quite a bit of churn even though nothing significant has changed).  I'm taking the opportunity to delete some of the unneeded things while doing this edit (externals and stackfiles of home for example).  Creating the tool was a bit easier on 7 since there are no widgets to worry about (but I do leverage the tree view widget).  If doing this on 8+ you would need to ensure the standalone had all of the widgets available so you didn't end up potentially corrupting the stack (I've not tested to see if the loaded widget state info is retained and saved when a widget is missing).",
@@ -201,6 +201,36 @@
    "notices": [],
    "subject": "Re: FLC7",
    "time": "2026-09-04T13:43:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I was really trying to get away from using gyp as much as possible, and had moved most of the build scripts to purely be self contained. The python 2 to python 3 is something I did with the OXT Lite engine build, but it was a pain.<br>\nIn the LCC7 engine, there was much more reliance on Python 2, so it was far easier just to make python2 static and reference that directly (no install needed). That way, even if Python 2 \"goes away\" tomorrow, doesn't matter. That was the thinking for all of this: it's all as self-contained as I could make it, so if a dependency disappears, we can still built it. In fact, that was also my \"mode of operation\" when changing the LCC 9.x/ OXT Lite engine source too. I assume HXT inherited this, but I don't know what Claude has done with it since.",
+   "id": 24259,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-04T17:41:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Understand.  I'll build Python2 and go that route.  Took me a minute to figure out how you built the \"install\" folder.<br>\n<br>\nJust found a path issue for the ICU download.  First alt position in URL should be \"-\", second alt position is \"_\" (I added the \"-\" as ALT2 in the script).  Built x86_64 fine.  Failed on the arm64 build of ICU, will have to investigate.  I'm running 15.7.4 on a 2019 MBP.<br>\n<br>\nThis is the error I'm seeing:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Invalid configuration `arm64-apple-darwin': machine `arm64-apple' not recognized</code></pre></div>\nLooking at <strong class=\"text-strong\">config.sub</strong> it does not appear to know about arm64 processor.  It has arm and aarch64.  I added it to line 375 and it seemed to finish.<br>\n<br>\nSince you copied some things from existing packages (I think... the compiled docs is what I'm thinking), I'll need to get that part figured out as well.",
+   "id": 24278,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-05T02:18:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I just wrote my own build scripts afresh:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>build-arm64.sh\nbuild-release.sh\nbuild-linux-x64.sh\nbuild-prebuilt-linux-x86.sh\nbuild-release.sh\nbuild-standalones-linux.sh\nbuild-standalones-mac.sh\nbuild-win-32-and-64.bat\nbuild-win-x64.bat</code></pre></div>\n\nand so on... It was too hard to work out what LC had done  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 24282,
+   "notices": [],
+   "subject": "Re: FLC7",
+   "time": "2026-09-05T09:52:50+00:00"
   }
  ],
  "title": "FLC7"

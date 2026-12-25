@@ -1,0 +1,57 @@
+{
+ "forum": 25,
+ "id": 1162,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Been busy working on an Extension Builder Editor this weekend, which is forcing me to catalog some features of xB, and spent some time looking at Property Inspector stuff. <br>\n<br>\nI just now realized that 'the styledText,  as found in field objects, is an array forma, different from the RTFText and the HTMLText of the styled text. I found out you can have a styledText property in a Widget (it's not really documented). The key/value format of this is kind of perfect in that it uses xTalk keywords for its keys (\"textFont',\"textColor\",etc), just need to figure out how to render it on the Widget canvas, hopefully there's a way to use it 'as is', or I'll have to write a my own text-style-Array-to-canvas formatting mechanism.",
+   "id": 10465,
+   "notices": [],
+   "subject": "The styledText is an Array",
+   "time": "2024-08-18T21:19:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Any demo stacks showing how this is implemented and works in practice would be brilliant. I can add them to my ever-growing <a href=\"https://mega.nz/folder/4O9zVLbQ#8LrRAQdF69cr1dghEfhIXg\" class=\"postlink\" rel=\"nofollow ugc noopener\">examples folder</a>.",
+   "id": 10886,
+   "notices": [],
+   "subject": "Re: The styleText is an Array",
+   "time": "2024-09-18T11:41:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10886#p10886\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 18, 2024 11:41 am</span></cite>\nAny demo stacks showing how this is implemented and works in practice would be brilliant. I can add them to my ever-growing <a href=\"https://mega.nz/folder/4O9zVLbQ#8LrRAQdF69cr1dghEfhIXg\" class=\"postlink\" rel=\"nofollow ugc noopener\">examples folder</a>.\n</div></blockquote>\n\nI meant to upload a screenshot at least, I kind of posted this as a place-holder, meaning to come back to it when I had time to.<br>\n<br>\nTo show what I'm talking about, here's a stack that provides a visual display of the structure of a field's styledText array in a Tree View widget to the right of it.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4662\" rel=\"nofollow ugc noopener\">The styledText is an Array.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(3.33 KiB) Downloaded 179 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4663\" class=\"postimage\" alt=\"Screen Shot 2024-09-24 at 1.57.24 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-09-24 at 1.57.24 PM.png (295.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10966,
+   "notices": [],
+   "subject": "Re: The styleText is an Array",
+   "time": "2024-09-24T17:56:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's actually really rather useful. I'll add that to my <a href=\"https://mega.nz/folder/4O9zVLbQ#8LrRAQdF69cr1dghEfhIXg\" class=\"postlink\" rel=\"nofollow ugc noopener\">sample stacks Library</a> if that's okay.<br>\nPreviously, I'd have had to inspect each character / line of a block of text to see if it had any formatting. This is handy as it gives you a tree view to see it at a glance whereas otherwise it might not be as obvious.<br>\nIt's handy to know how the IDE is internally handling styling text, so this is obviously it's preferred method behind the scenes. It might be good to write that into a modified inspector, eventually...",
+   "id": 10971,
+   "notices": [],
+   "subject": "Re: The styledText is an Array",
+   "time": "2024-09-25T08:56:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10971#p10971\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Sep 25, 2024 8:56 am</span></cite>\nThat's actually really rather useful. I'll add that to my <a href=\"https://mega.nz/folder/4O9zVLbQ#8LrRAQdF69cr1dghEfhIXg\" class=\"postlink\" rel=\"nofollow ugc noopener\">sample stacks Library</a> if that's okay.<br>\nPreviously, I'd have had to inspect each character / line of a block of text to see if it had any formatting. This is handy as it gives you a tree view to see it at a glance whereas otherwise it might not be as obvious.<br>\nIt's handy to know how the IDE is internally handling styling text, so this is obviously it's preferred method behind the scenes. It might be good to write that into a modified inspector, eventually...\n</div></blockquote>\nSure, that's why I made this demo!<br>\nIt makes sense that the engine would keep the data in some sort of Array / 'Dictionary' or struct(ured) format like this, but I haven't actually look at the structure in the Engine source (taking Richard's word on that). Arrays can be so much faster for searching through, vs text data, specially text that includes mark-ups that need parsing (the HTMLText, the RTFText).",
+   "id": 10972,
+   "notices": [],
+   "subject": "Re: The styledText is an Array",
+   "time": "2024-09-25T10:18:11+00:00"
+  }
+ ],
+ "title": "The styledText is an Array"
+}

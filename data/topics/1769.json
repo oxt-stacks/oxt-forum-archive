@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 1769,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8845\" class=\"postimage\" alt=\"Capture d’écran 2026-01-11 à 14.20.43.jpg\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-01-11 à 14.20.43.jpg (7.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Checkbox button<br>\n<br>\nBorderwidth = 0<br>\nBordercolor = white<br>\nBackGroundColor = Transparent<br>\nTextAlign = left (but sometimes persists center)",
+   "id": 18875,
+   "notices": [],
+   "subject": "Unexpected appearance of checkbox button",
+   "time": "2026-01-11T13:30:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Click the backgroundColor property, and choose \"transparent\", but you had to do it in a certain order.<br>\nPlease read <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18886#p18886\" class=\"postlink\" rel=\"nofollow ugc noopener\">further down</a>...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8846\" class=\"postimage\" alt=\"Screenshot 2026-01-11 at 13.52.29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-11 at 13.52.29.png (57.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTo elaborate:<br>\nThis comes about because someone asked for a visual highlight property on buttons.<br>\nThen someone asked for a checkbox.<br>\n<br>\nCombining checkbox and highlight together, you get both.<br>\nYou'd need to toggle one off, but if you didn't want the visual blue highlight of the checkbox, the easiest way is to set it's background fill to transparent.<br>\n<br>\nTrying to please everyone here.<br>\nSo if you wanted, you could also put this in a button's script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   if the hilite of me is true then\n      set the hilite of me to false\n   else\n      set the hilite of me to true\n   end if\nend mousedown</code></pre></div>\n\nDon't worry, I'll make it so that when \"isCheckbox\" is set to true, the backgroundColor gets set to \"transparent\" automatically.",
+   "id": 18876,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-11T13:52:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Fixed, so that you no longer need any specific button script, and the blue inner glow gets cancelled when you make a checkbox from a button.<br>\n<br>\nThis was my fix:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// If enabling checkbox, clear hilite and backgroundColor first to prevent blue inner glow\nif (isCheckbox) {\n   // Set hilite to false\n   if (!this.customProperties.has(objectName)) {\n      this.customProperties.set(objectName, new Map());\n   }\n   this.customProperties.get(objectName).set('hilighted', false);\n   // Set backgroundColor to transparent\n   element.style.backgroundColor = 'transparent';\n   // Set borderSize to 0\n   element.style.borderWidth = '0px';\n}</code></pre></div>\n\nSo the order is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the isCheckbox to false\nset the hilite to false\nset the backgroundColor to transparent\nset the borderSize to 0\nset the isCheckbox to true</code></pre></div>\n\n(This does it all for you now in the right order)<br>\n<br>\nI've also added a synoymn for hilite=highlight (as the incorrect spelling always bugged me)<br>\n<br>\nAs promised, <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">version 225 is now live</a>.",
+   "id": 18886,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-11T15:27:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<blockquote class=\"uncited\"><div> version 225 is now live.</div></blockquote>\n\nSorry Tom, the link is still to version 224.",
+   "id": 18923,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-11T20:17:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please hit reload a few times. Sounds like your browser has cached the page.",
+   "id": 18924,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-11T20:18:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Right. HUGE JOB.<br>\nThanks",
+   "id": 18928,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-12T05:29:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8859\" class=\"postimage\" alt=\"TitreCV24.jpg\"></dt>\n\t\t\t\t\t\t<dd>TitreCV24.jpg (92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "It's almost top level for my work stack now!<br>\nI would need the radio button but I assume that in your next work on groups it could be done. The repeat loops are very smooth and fast. There have been improvements. Huge !",
+   "id": 18929,
+   "notices": [],
+   "subject": "Re: Unexpected appearance of checkbox button",
+   "time": "2026-01-12T11:18:50+00:00"
+  }
+ ],
+ "title": "Unexpected appearance of checkbox button"
+}

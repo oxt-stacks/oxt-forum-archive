@@ -203,6 +203,216 @@
    "notices": [],
    "subject": "Re: Building for ARM",
    "time": "2026-01-30T09:49:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19500#p19500\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:49 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19498#p19498\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:16 am</span></cite>\n...if the engine can run the IDE why can't it build a standalone that works equally well?\n</div></blockquote>\n\n<em class=\"text-italics\">That</em> is the question. This is why I think the issue is within the standaloneBuilder stack (or behaviour/behavior) ...somewhere....\n</div></blockquote>\nAh, thanks.  Now that the OX engine runs on macOS ARM, maybe a better priority for me than fixing suboptimal error reporting would be to find out why the Standalone Builder doesn't work.  I'll see if I can make some time for that, but don't hold your breath, I've got my hands full with learning Vue and Electron right now so it won't be soon.",
+   "id": 19511,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-01-30T17:52:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm also researching how mach-o binaries are linked together / merged with other bytecode atm.",
+   "id": 19518,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-01-31T03:59:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I also have someone who I'd describe as a 'serious coder' looking into this. Perhaps not next week - but potentially the week after. (as a freebie) - no promises though, they said it depends on just how much of a mess it all turns out to be.",
+   "id": 19535,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-01-31T18:01:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19492#p19492\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 2:49 am</span></cite>\nWould it be possible to use the IDE engine as a \"standalone engine\" of sorts, simpy by replacing the auto-loaded \"Home\" stack with your custom stack (without the rest of the 'toolset' IDE libraries / palettes / etc.), then you give it a custom info.plist and custom icon and you have a 'new' app as far as macOS is concerned?\n</div></blockquote>\n\nI decided to test this theory this morning. I made an 'AppShell' with the most bare-minimum files from the IDE needed to launch the app and load a stack window. It works (as expected) it came to about 50mb, give or take a few mb (1/3rd the size of Emscripten app shell). About 20mb when zipped. The scriptOnly 'Home' stack I used only creates a new stack/window named  \"Hello\".<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9136\" class=\"postimage\" alt=\"Screenshot 2026-01-31 at 12.58.05 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-31 at 12.58.05 PM.png (133.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19536,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-01-31T18:07:50+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9154\" rel=\"nofollow ugc noopener\">OpenXTalkShell.zip</a></dt>\n\t\t\t\t\t\t<dd>(19.91 MiB) Downloaded 158 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It's basically the same idea as Tom's \"rebuild the IDE from the ground up\" challenge.<br>\nI changed the icon and info.plist to make it a unique app (as far as macOS is concerned).<br>\nWhen you do that you have to force macOS to update its launch-services database. You can force it to update by zipping the .app bundle and then unzipping it again.<br>\n<br>\nI have the script-only 'home' stack acting as a loader that opens a stack next to it called 'main.oxtstack, that can be easily replaced by any stack. Of course you'd need to include any other resources that main stack requires, that is Answer/Ask Dialog stacks, any images needed, and include libraries, externals, or extension modules this main stack uses.",
+   "id": 19537,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-01-31T18:20:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If you use this OXT App Shell, to turn stacks into (ARM64 native) .app bundes, keep in mind that it contains <em class=\"text-italics\">the IDE engine</em>, not a 'standalone' engine, so it may behave a bit differently from the normal standalone engine, and so you may have to add some script to 'set the cantModify of this stack to true' so that the stack window does not appear to need to be saved (Stack windows are 'Document' class windows, as far as the OS is concerned).  The engine 'the environment' property will report itself as \"development\".",
+   "id": 19691,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-06T00:43:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Success... kind of.<br>\nI've (edit: no WE'VE) got it building MacOS arm standalones.<br>\n<br>\nNot within the OXT IDE though - Quite frankly, wasn't able to make sense of the standaloneBuilder, so we wrote our own C program to take the blank standalone, copy it, embed the stack into the copy.<br>\n<br>\nThis works and results in a runnable ARM-native MacOS app.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9238\" class=\"postimage\" alt=\"works.png\"></dt>\n\t\t\t\t\t\t<dd>works.png (131.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI notice these standalones are big though. I'll see if they can be made smaller.<br>\n<br>\nHowever, putting them in a dmg (as is common on MacOS), makes them about 20MB - so that might be fine.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9239\" class=\"postimage\" alt=\"Screenshot 2026-02-08 at 12.01.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-08 at 12.01.53.png (36.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nedit:<br>\nThe bit I've been working on today; I got the Mac ARM engine to accept:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>_internal build MacARM \"test-stack\"</code></pre></div>\n\nSo now, you'd run that and it'll create an ARM binary on your desktop. I've now got to make this have some kind of UI, so that's on the to-do-list and some more testing required before I inflict this on the world!",
+   "id": 19745,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-08T12:02:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wow! More strength to your ARM (pun intended).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 19746,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-08T12:34:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I can't take all credit for this. Myself and my <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19535#p19535\" class=\"postlink\" rel=\"nofollow ugc noopener\">friendly serious-coder</a> were working on this on Friday (he was doing this, while I was looking at the Kubuntu build changes) - he was the one that instantly knew about the linker bug (as that really stumped me). Anyway, he sent through the revised build code this morning before he has to dash off to his next paid assignment (off to Denmark and server-farms now), so it might be a year or so until I catch up with him again.<br>\n<br>\nHe's helped move things along no end, in the space of a few days - and this is only in the evenings he said. He really knows his stuff. Can't thank him enough - this is all free/gratis.<br>\n<br>\nAll I did (I say, 'all'), was integrate his work into the engine today. If it was a separate utility/application to run on Mac, we'd have all issues with MacOS blocking another 'unknown' app and somesuch agro. This way, it's all embedded within the engine and I can call it from a stack script.<br>\n<br>\nI'll refine it and make it nicer, but this doesn't do anything fancy with version strings and setting icons and stuff. It makes the arm standalone - which was the stumbling block I couldn't get past with the revStandaloneBuilder.<br>\n<br>\nThe MacOS ARM button in the standalone builder is going to work very differently - it's going to close the revStandalone builder, then open my own stack for dealing with the creation of this.<br>\n<br>\nI'll probably do something very similar for linux and GTK3 building too, but small steps - let's get the MacOS ARM build to be a possibility first.",
+   "id": 19747,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-08T12:48:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "After a bit more shenanigans and kerfuffle, there's now a GUI to create an ARM standalone:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9241\" class=\"postimage\" alt=\"friendly-ui.png\"></dt>\n\t\t\t\t\t\t<dd>friendly-ui.png (315.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19756,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-08T20:22:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "Congratulations  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 19757,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-08T20:48:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19756#p19756\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 08, 2026 8:22 pm</span></cite>\nAfter a bit more shenanigans and kerfuffle, there's now a GUI to create an ARM standalone:<br>\n<br>\nfriendly-ui.png\n</div></blockquote>\nThat's a giant leap forward. Well done. Thank you (and to your friend as well).",
+   "id": 19759,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-09T00:43:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hats off Tom!",
+   "id": 19764,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-09T14:24:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19747#p19747\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 08, 2026 12:48 pm</span></cite>\nThe MacOS ARM button in the standalone builder is going to work very differently - it's going to close the revStandalone builder, then open my own stack for dealing with the creation of this.<br>\n<br>\nI'll probably do something very similar for linux and GTK3 building too, but small steps - let's get the MacOS ARM build to be a possibility first.\n</div></blockquote>\nAMAZING! Thanks again Tom, and please send your friend our thanks for their help as well!",
+   "id": 19810,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-02-10T21:56:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Is the following summary of this thread correct?<br>\n<br>\nIn early 2026 all versions of OpenXtalk IDE were attempting to enable the creation of standalone applications that would run on Apple ARM computers (aka Apple Silicon).  The issues were solved and later in the spring of 2026 OpenXtalkLite and HyperXtalk were able to build native Apple Silicon applications.<br>\n<br>\n(I have native apps that I built in June 2026 using HyperXtalk so my time line is very approximate).",
+   "id": 25161,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-19T07:54:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It was a while ago now.<br>\nI think I first got the standalone builder to build ARM MacOS apps in Feb 2026, after I had considerable pointers and invaluable help (who may have used Claude themselves, but I doubt it).<br>\n<br>\nBefore that, I slogged through getting the ARM MacOS build of the IDE to compile a lot earlier than that, over the process of about 6 months. I'll have to look back at previous posts on this forum to find out precise dates, because it's all documented in various posts throughout.",
+   "id": 25163,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-19T10:35:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Regarding Android builds: there's a simple addon folder you can setup, and point two paths in the IDE to it.<br>\nFrom that moment (even without a restart), building on Android 14 is possible.<br>\nHowever, I had plans to make this a lot easier.<br>\n<br>\nThe way the runtimes currently work (after lots of head scratching) is there's a section called a \"capsule\" inside it.<br>\nEssentially it's like this:<br>\n<br>\n&lt;application headers&gt;<br>\n-- describes per OS that it's an application<br>\n&lt;init code for platform&gt;<br>\n-- the glue which starts the application running<br>\n&lt;capsule&gt;<br>\n-- this is the copy of the user's oxtstack/livecode stack in it's entirety (it's even possible to extract this from a standalone).<br>\n&lt;end of capsule marker&gt;<br>\n&lt;footer&gt;<br>\n-- closing code for the application, null object terminators, memory deallocation, common handlers, cleanup and deferral of pointers back to the OS<br>\n<br>\nIn a nutshell (or capsule), that's the gist of it.<br>\nSo I'm thinking, why not have an Android apk (or xapk) which has all the header, through to the footer pre-compiled. All the engine then has to do is insert the script into the capsule, and presto -- you have Android building on any platform. (At the moment, it's curtailed to where Android Studio output folder lives, and only for platforms that support it -- Linux, Windows, MacOS). Using my suggestion, that opens up Android building on Haiku (and any others I want to add in future)... if I can think of any more. (does anyone want to run xTalk stacks on xBox or Playstation hardware?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\"> )",
+   "id": 25166,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-19T10:52:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25166#p25166\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 19, 2026 10:52 am</span></cite>\nUsing my suggestion, that opens up Android building on Haiku (and any others I want to add in future)... if I can think of any more. (does anyone want to run xTalk stacks on xBox or Playstation hardware?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\"> )\n</div></blockquote>\n\nI always Jailbreak and install custom firmwares on the older stuff when my kids have outgrown and moved on to the next latest greatest game console (actually now that they're older, they're all about Steam games). I have two hacked PS3, a fat and slim (half-way hacked, it can run home-brew), I think we might even have a PS4 collecting dust somewhere. I've still got three Wiis (not one working optical drive among them) and a WiiU that are all thoroughly hacked. I've been meaning to try running macOS X 10.4 on the WiiU, just because it can now (which also means I can run OXTL7 on the WiiU hah!!!)",
+   "id": 25196,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-20T01:12:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25166#p25166\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Oct 19, 2026 10:52 am</span></cite>\n&lt;application headers&gt;<br>\n-- describes per OS that it's an application<br>\n&lt;init code for platform&gt;<br>\n-- the glue which starts the application running<br>\n&lt;capsule&gt;<br>\n-- this is the copy of the user's oxtstack/livecode stack in it's entirety (it's even possible to extract this from a standalone).<br>\n&lt;end of capsule marker&gt;<br>\n&lt;footer&gt;<br>\n-- closing code for the application, null object terminators, memory deallocation, common handlers, cleanup and deferral of pointers back to the OS<br>\n<br>\nIn a nutshell (or capsule), that's the gist of it.<br>\nSo I'm thinking, why not have an Android apk (or xapk) which has all the header, through to the footer pre-compiled. All the engine then has to do is insert the script into the capsule, and presto -- you have Android building on any platform. (At the moment, it's curtailed to where Android Studio output folder lives, and only for platforms that support it -- Linux, Windows, MacOS). Using my suggestion, that opens up Android building on Haiku (and any others I want to add in future)... if I can think of any more. (does anyone want to run xTalk stacks on xBox or Playstation hardware?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\"> )\n</div></blockquote>\n\nYes I think you likely can use the same method to insert a stack into compiled executable for most any platforms ABI on most any platform as long as it writes all the correct info the ABI needs for a valid executable on target platform. Heck isn't that what HyperCard 2.x 'Standalones' was doing too? A bit like 'just the linker part' of a larger build process, where it glues together a bunch of separate binary already compiled code chunks combined into one exe binary (or code library).<br>\n<br>\nIsn't .apk just a zip file with different filename extension? I haven't built anything as Android standalone in a long time so I'm out of the loop, don't even know .xapk. I thought Android standalone engine had a bunch of java .jar inside? or is it 'JNI' C++ wrapper thing? I recall I once used some java disassembler thing to inspect some of it.",
+   "id": 25203,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-20T04:40:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Ooops!<br>\n<br>\nI hadn't meant to kick this thread into life, instead I was trying to provide a conclusion to a thread that started with an issue and ended with a fix.  Now its drifted into Android! Doh!! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nSkids",
+   "id": 25270,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-22T08:36:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=25270#p25270\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 22, 2026 8:36 am</span></cite>\n Now its drifted into Android! Doh!! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">\n</div></blockquote>\n\nWe do a lot of drifting here. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 25310,
+   "notices": [],
+   "subject": "Re: Building for ARM",
+   "time": "2026-10-23T21:37:14+00:00"
   }
  ],
  "title": "Building for ARM"

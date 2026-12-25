@@ -1,0 +1,327 @@
+{
+ "forum": 25,
+ "id": 1154,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "I'm thinking about the best way of adding documentation to a CustomControl.  <br>\n<br>\nI wonder if it is possible to take some htmltext that is stored within the CustomControl and have it displayed in the computers default web browser.  So I'm asking how to create a html file without actually saving the file to the hard drive?<br>\n<br>\nS",
+   "id": 10390,
+   "notices": [],
+   "subject": "Displaying htmltext outside of xtalk",
+   "time": "2024-08-16T12:09:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "To read html data, the browser will either want to read from a file or from an online URL. <br>\nCan I ask why you didn't want to write the html file to disk?",
+   "id": 10391,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-16T16:25:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Can I ask why you didn't want to write the html file to disk?</div></blockquote>\nBecause it does not seem very elegant which of course is me trying to gold plate the solution.<br>\n<br>\nMy thinking is to include a custom property in the group of a custom control to store the instructions as htmltext formatted text and have them displayed in a web browser.  I guess the next best thing is to save the text to a file and use the launch command but that may cause SIP issues.",
+   "id": 10392,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-16T16:32:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Adding a substack with a field to display the text would be simple enough, and may add less to the file size because field text style info is stored as binary data rather than serialized with XML tag pairs",
+   "id": 10394,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-16T16:47:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10392#p10392\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 16, 2024 4:32 pm</span></cite>\n<blockquote class=\"uncited\"><div>Can I ask why you didn't want to write the html file to disk?</div></blockquote>\nBecause it does not seem very elegant which of course is me trying to gold plate the solution.<br>\n<br>\nMy thinking is to include a custom property in the group of a custom control to store the instructions as htmltext formatted text and have them displayed in a web browser.  I guess the next best thing is to save the text to a file and use the launch command but that may cause SIP issues.\n</div></blockquote>\nWell you could use the mark-down format for the documentation system that's already in place for Extensions (that's for script extensions and for extension builder modules). It's mark-down based, has a system of key/values for common info (\"Author:\", \"Parameters:\", \"OS:\", etc.) already worked out, and it can be parsed from inline comments in scripts so you can document your scripts as you're writing them.<br>\n<br>\nOr if you want to do your own thing and keep that sort of with your custom control group or objects, you could store instructions as Text, styled RTFText, or styled as HTMLtext formatted text in a custom property, perhaps named \"customControlInstructions\" that is attached to the group/object itself, then place that into a field or whatever for display when the user asks to see it. Then your control could have a line of script like this: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if the optionKey is down then Answer information &amp;&amp; the customControlInstructions of me</code></pre></div>",
+   "id": 10398,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-16T21:34:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Well you could use the mark-down format for the documentation system that's already in place for Extensions (that's for script extensions and for extension builder modules).</div></blockquote>\n\nThats an interesting idea.  Would it be possible to get the mark-down text show in the dictionary as an entry as it does for extension builder modules?<br>\n\n<blockquote class=\"uncited\"><div>Or if you want to do your own thing and keep that sort of with your custom control group or objects, you could store instructions as Text, styled RTFText, or styled as HTMLtext formatted text in a custom property, perhaps named \"customControlInstructions\" that is attached to the group/object itself, then place that into a field or whatever for display when the user asks to see it. Then your control could have a line of script like this:<br>\nCode: Select all<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if the optionKey is down then Answer information &amp;&amp; the customControlInstructions of me</code></pre></div></div></blockquote>\n\nI had a brief attempt at this but only with plain text which did not look very good.  I will take another look to see if the answer dialog is capable of displaying styled text.  <br>\n<br>\nAt the moment the instructions may be viewed by Ctrl Clicking on the controls icon in my tools palette but it would be good if they travelled with the control in some way or appeared as an entry in the dictionary.",
+   "id": 10405,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T06:44:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Because it does not seem very elegant</div></blockquote>\n\nYou should see me now in front of my computer with a fan going like the clappers and 40 degrees Celsius outside: nothing round these parts<br>\nseems very elegant at the moment.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAlways wondered what the word 'elegant' means in the context of computer code.<br>\n<br>\nWhy do I wonder if htmlText from 'somewhere' inside a stack cannot be held in the clipboard of an operating system and then copied into a browser?<br>\n<br>\nSo: problem #1:<br>\n<br>\nDoes the OXT clipboard only work inside the IDE, or does it extend beyond it?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4401\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 11.03.15.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 11.03.15.png (262.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWell that didn't work.<br>\n<br>\nLet's try something else.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4402\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 11.07.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 11.07.35.png (234.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOnly as good as far as it goes, as<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>copy fld \"f2\"</code></pre></div> does NOT put anything into my MacOS 12 clipboard.<br>\n<br>\nTHIS works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put the htmlText of fld \"ff\" into fld \"f2\"\n   select the text of fld \"f2\"\n   copy\nend mouseup\n</code></pre></div>\n\nAnd I can paste it into a text editor:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4403\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 11.14.18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 11.14.18.png (48.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10410,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T07:56:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "HOWEVER:<br>\n<br>\n#1  I cannot then open that in a browser and see anything but raw HTML code.<br>\n<br>\n#2 I cannot paste directly into a web browser.<br>\n<br>\nTrying to understand this:<br>\n<br>\n<a href=\"https://livecode.com/use-the-web-browser/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/use-the-web-browser/</a>",
+   "id": 10411,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T08:17:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This question is ever so slightly off topic (or not):<br>\n<br>\nHOW do you paste HTML code into a web browser window?",
+   "id": 10412,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T08:23:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I must be a bit stupid (OK, OK: don't answer that), but in:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revBrowserSet *browser Instance id here*, \"url\", (\"file://\")</code></pre></div>\n\nI cannot understand <strong class=\"text-strong\">*browser Instance id here*</strong>.<br>\n<br>\nHmm:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4404\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 11.28.26.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 11.28.26.png (147.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThe 'chewy bit' seems to be that one can open a file, but it is NOT clear if one can open some code from inwith one's stack.",
+   "id": 10413,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T08:27:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "NOT a wholly origianl idea:<br>\n<br>\n<a href=\"https://use-livecode.runrev.narkive.com/BTCxsJdw/revbrowserset\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://use-livecode.runrev.narkive.com ... browserset</a><br>\n\n<blockquote class=\"uncited\"><div>I thought put revBrowserSet gBrowserID,”htmlText”,theContentsOfgFile might work, but it doesn’t.</div></blockquote>\n\n<blockquote class=\"uncited\"><div>As for the CEF browser I seem to remember reading something about it's the<br>\nway of the future but it is a work in progress. </div></blockquote>\n\n<strong class=\"text-strong\"><span>9</span></strong> years ago.<br>\n<br>\nAND, needless-to-say: <a href=\"http://quality.runrev.com/show_bug.cgi?id=13831\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://quality.runrev.com/show_bug.cgi?id=13831</a>  has mysteriously vanished.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":(\" title=\"Sad\">",
+   "id": 10414,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T08:41:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why is this throwing 'a bluey'?<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4405\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 11.58.31.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 11.58.31.png (160.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<a href=\"https://livecode.fandom.com/wiki/RevBrowserSet\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/RevBrowserSet</a>",
+   "id": 10415,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T09:00:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: changing<br>\n<br>\n<a href=\"https://quality.runrev.com/show_bug.cgi?id=13831\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://quality.runrev.com/show_bug.cgi?id=13831</a><br>\n<br>\nto<br>\n<br>\n<a href=\"https://quality.livecode.com/show_bug.cgi?id=13831\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://quality.livecode.com/show_bug.cgi?id=13831</a><br>\n<br>\nwon't let me in as I don't have a current licence.<br>\n<br>\nOf course (!) there is probably a way with someone with a current LC licence to export the whole bug database in a way that is is accessible to all.<br>\n<br>\nShouldn't a bug database that contains bug reports re open source software also be open?",
+   "id": 10417,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T10:38:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4410\" class=\"postimage\" alt=\"Screenshot 2024-08-17 at 14.32.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-17 at 14.32.43.png (589.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10420,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T11:33:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10412#p10412\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 17, 2024 8:23 am</span></cite>\nThis question is ever so slightly off topic (or not):<br>\n<br>\nHOW do you paste HTML code into a web browser window?\n</div></blockquote>\nWhere would it go? <br>\n<br>\nI can't recommend strongly enough the joys of discovery to be found with even a cheap managed hosting account to learn how the web works. <br>\n<br>\nStart with a simple hand-coded HTML file displaying \"Hello World\". Then add a little JS with alert and prompt to get the feel of how answer and ask work in that world. Then make an editable field with a submit button, and a CGI on the server to store it. <br>\n<br>\nThe web is a marvelous resource and ecosystem.<br>\n<br>\nIt is for the 21st century what HC was for 1987: a scriptable rich-media engine preinstalled on every GUI device. <br>\n<br>\nAdd a $5/mo managed hosting account and the world is your oyster.",
+   "id": 10445,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-17T18:07:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I know of a couple of ways to do this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4427\" class=\"postimage\" alt=\"browser-oxt.png\"></dt>\n\t\t\t\t\t\t<dd>browser-oxt.png (10.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThe first button just opens whatever your default browser is, and goes to a URL.<br>\n<br>\nThe second button writes and html file and opens it in your default browser.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4428\" class=\"postimage\" alt=\"browser.png\"></dt>\n\t\t\t\t\t\t<dd>browser.png (22.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4429\" rel=\"nofollow ugc noopener\">browser.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.26 KiB) Downloaded 120 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nBut I know Skids didn't want to generate a file. Most browsers won't navigate to a page from having HTML code pasted into them from the clipboard, as this is seen as code injection. Far better to load from a file if at all possible.<br>\n<br>\nSkids did also mention \"outside of xtalk\" in the title, so to me - that's in your default browser, rather than inside a htmlfield inside of the IDE or in a revBrowser widget-container-instance thing.<br>\n<br>\nYou could also set your xTalk script to delete the file in the background once the page is loaded:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put the temporary folder into tTmpFolder\n   put tTmpFolder &amp; slash &amp; \"hPassedURLdata.htm\" into tWebFile\n   put \"&lt;h1&gt;Here's some text&lt;/h1&gt;&lt;p&gt;This is some text, you could pass this to the browser from script&lt;/p&gt;\" into tDataToWrite\n   delete file tWebFile\n   open file tWebFile\n   write tDataToWrite to file tWebFile\n   close file tWebFile\n   -- go to a URL\n   revGoURL \"file://\" &amp; tWebFile\n   set the tCleanupThis of me to tWebFile\n   send tCleanupData to me in 10 seconds -- give time for the browser to launch, and load a file.... on slow systems\nend mousedown\n\non tCleanupData\n   put the tCleanupThis of me into tFilename\n   if there is a file tFilename then\n      delete file tFilename -- the file is now gone\n   end if\nend tCleanupData</code></pre></div>\n\nThis would then delete the file after it's loaded by the browser - no file exists on disk after that, and works on all platforms.<br>\n<br>\n(if you try and reload the page after my 10 second delay, the file will be gone and you'll get:)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4430\" class=\"postimage\" alt=\"gone.png\"></dt>\n\t\t\t\t\t\t<dd>gone.png (19.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10452,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T07:45:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Skids did also mention \"outside of xtalk\" in the title, so to me - that's in your default browser, rather than inside a htmlfield inside of the IDE or in a revBrowser widget-container-instance thing.</div></blockquote>\n\nYes thats exactly what I meant  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\"> <br>\n\n<blockquote class=\"uncited\"><div>You could also set your xTalk script to delete the file in the background once the page is loaded:</div></blockquote>\n\nThis is what I concluded.  I will give it a try once I get back from sailing.  I'm thinking of a handler named showInstructions or similar that opens the html formatted text that is stored in a custom property in the default browser.  Thanks for writing it for me!<br>\n<br>\nAnother idea is to have the instruction text added to the dictionary but I suspect that this involves another file written in the correct format that is read when OpenXtalk loads.  Again I shall investigate later.<br>\n<br>\nSimon",
+   "id": 10456,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T14:05:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "If the text is instructional material explaining how to use a tool in the IDE, what benefit leaving the IDE to display it? <br>\n<br>\nOXT is very good at delivering rich media presentations. Simple text displays well. It can even include embedded images.",
+   "id": 10458,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T16:10:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>If the text is instructional material explaining how to use a tool in the IDE, what benefit leaving the IDE to display it?\n</div></blockquote>\n\nGood question and I am open to suggestions.  As you may know I am working on a palette stack to hold a collection of custom controls (built from script).  The palette is capable of displaying instructions as shown in this example:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4433\" class=\"postimage\" alt=\"Screenshot 2024-08-18 at 18.59.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-18 at 18.59.40.png (203.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWorking on the idea that a custom control should be self contained I am planning to include the instructions in a custom property and I was investigating how the text could be displayed.  I'll probably just tell the end user to display the custom property in a field or possible have the control create a new stack on the fly and display the text there.<br>\n<br>\nThoughts?<br>\n<br>\nSimon",
+   "id": 10460,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T18:08:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10460#p10460\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Aug 18, 2024 6:08 pm</span></cite>\nThoughts?\n</div></blockquote>\nMaybe just include a substack with a field? <br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10394#p10394\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=10394#p10394</a>",
+   "id": 10461,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T18:48:25+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4436\" rel=\"nofollow ugc noopener\">text-formatting.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.77 KiB) Downloaded 108 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Alternatively, If you wanted to format the text <strong class=\"text-strong\">inside of</strong> the xTalk IDE, how about something like this? :\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4437\" class=\"postimage\" alt=\"format.png\"></dt>\n\t\t\t\t\t\t<dd>format.png (79.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe nice thing about this, is it'll adhere to whatever you have your script editor colour formatting set to in the preferences (whichever colour scheme you are using). It'll also work with whatever appearance mode (dark, light, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10364#p10364\" class=\"postlink\" rel=\"nofollow ugc noopener\">GTK Yellow</a>) system theme you might have chosen.",
+   "id": 10463,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-18T21:00:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Thanks for your post, I shall see what I can come up with.<br>\n<br>\nS",
+   "id": 10466,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-19T06:04:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>Maybe just include a substack with a field?</div></blockquote>\n\nDo you mean add a sub stack to  stack that is the target of the drag drop of the custom control ?<br>\n<br>\nS",
+   "id": 10467,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-19T06:12:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10467#p10467\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 19, 2024 6:12 am</span></cite>\n<blockquote class=\"uncited\"><div>Maybe just include a substack with a field?</div></blockquote>\n\nDo you mean add a sub stack to  stack that is the target of the drag drop of the custom control ?\n</div></blockquote>\nI wouldn't copy it into the user's stack, just the delivery stack.",
+   "id": 10468,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-19T07:37:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I would have an invisible substack attached to your palette with a scrolling text field or a browser object to 'dump &amp; display' the relevant info for whichever object an end-user selects on your palette.",
+   "id": 10469,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-19T07:48:08+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4447\" rel=\"nofollow ugc noopener\">Toolz.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(26.99 KiB) Downloaded 84 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4446\" class=\"postimage\" alt=\"Screenshot 2024-08-21 at 14.50.09.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-21 at 14.50.09.png (311.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10493,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-21T11:52:20+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4449\" rel=\"nofollow ugc noopener\">Toolz2.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(27.24 KiB) Downloaded 81 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4448\" class=\"postimage\" alt=\"Screenshot 2024-08-21 at 16.19.44.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-21 at 16.19.44.png (287.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10495,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-21T13:21:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://learninglivecode.blogspot.com/2015/12/exporting-livecode-to-html5-this-could.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://learninglivecode.blogspot.com/2 ... could.html</a>",
+   "id": 10496,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-21T15:35:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "If you append to the htmlText copied from a field into a string:<br>\n<br>\n<span style=\"color:#FF8000\"><strong class=\"text-strong\">data:text/html,<br>\n</strong></span><br>\nyou should be able to paste it into the field at the top of your browser to display that in the browser window.<br>\n<br>\nOf course that does NOT open your htmlText at 'the flick of a switch' in a browser directly from an OXT button.<br>\n<br>\nHOWVER, having tried that, I cannot get it to work.",
+   "id": 10497,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-21T15:47:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm pretty sure the 'Answer' can display styled text.<br>\nBut you could also make a sub-stack in your palette that's like 'Answer', or that is a transient stack created on-the-fly that display's your styled text in a field and destroys itself from memory when it's closed.<br>\n<br>\nBut if you really want the text to be displayed in externally, in a browser you'd typically want to write an HTML doc to a file and then launch it with the systems default browser. You could also write the RTFtext of styled feild text to a file and then open in the systems default rich text editor, with a fairly high degree of certainty there will be some default app that can open rtf. Hell, if you really want to get fancy you could make docs as a PDF file and embedded into a customprop as binary data attached to your group, when needed have your palette write that data to file.pdf in your temp storage and launch it in the systems default PDF viewer. Doing any of these should not trigger any security warnings because you're app is only writing to it's temp folder, which should have the proper privileges allow for your app to write to it (even on mobile devices, maybe even when running on the Emscripten Engine).<br>\n<br>\n<strong class=\"text-strong\">If you wanted to have the docs added to at the dictionary</strong> (and I'm talking about the Browser Widget based Dictionary here), you would need to write that data with the appropriate .lcdoc flavored markdown tags, keywords, etc. and then call some handlers in the revDocsParser IDE library. I'll try to make some instructions for doing that. <br>\n<br>\nNormally Widgets, xBuilder or XTScript Library Extensions are installed from a<strong class=\"text-strong\"> compressed package</strong> (<strong class=\"text-strong\">.lce</strong> which is actually a zip file), and when it does it extracts the file \"<strong class=\"text-strong\">API.lcdoc</strong>\" from the package and then revDocsParser parses it adding it's data to the dictionary immediately. API.lcdoc is usually created by the extension builder stack when you use it to compile or package an extension. It scrapes the .lcb source file for any inline documentation comments to create it. You can also create that file manually instead of using inline code comments. Markdowns are typically very simple formatting tags, which is basically the whole point of their existence, something else (like GitHub for example) is typically used to processes the .md into styled text. Another advantage to this format is that it has an established system of asscoiative keywords that are used to create links to other related dictionary entries (or even 'glossary' terms). You can also add a guide .md file including images to a docs folder in the package, that should gets automatically added to the 'Guides' section tab in the Dictionary stack. <br>\n<br>\nI'm not sure if the stack versions of the fast alternative version of Dictionary or Guides that's in OXT Lite supports adding these files when a new package is installed. <br>\nIf all Linux distros were fully compatible with the BowserWidget, then there would be no need for alternative documentation viewers in my opinion.",
+   "id": 10500,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-21T21:21:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10500#p10500\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 21, 2024 9:21 pm</span></cite>\nIf all Linux distros were fully compatible with the BrowserWidget, then there would be no need for alternative documentation viewers in my opinion.\n</div></blockquote>\nIndeed, but we are where we are with that. Unfortunately, I don't think that's going to happen any time soon. So, I <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10547#p10547\" class=\"postlink\" rel=\"nofollow ugc noopener\">added the glossary terms</a> to the text version of the dictionary.",
+   "id": 10546,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-24T17:52:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10546#p10546\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 24, 2024 5:52 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10500#p10500\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 21, 2024 9:21 pm</span></cite>\nIf all Linux distros were fully compatible with the BrowserWidget, then there would be no need for alternative documentation viewers in my opinion.\n</div></blockquote>\nIndeed, but we are where we are with that. Unfortunately, I don't think that's going to happen any time soon. So, I <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10547#p10547\" class=\"postlink\" rel=\"nofollow ugc noopener\">added the glossary terms</a> to the text version of the dictionary.\n</div></blockquote>\nI thought Mark Wielder was able to compile Linux version including updated Chromium CEF? <br>\nI suppose that might not help at all with weirdness between various window managers that don't like 'Native Layer'/FFI based widgets (which is what the BrowserWidget is). Do we have a list yet of exactly which window managers freak out, and which don't? I mean I have had usable Browser Widget on certain Linux distros.<br>\nAlso before Widgets, wasn't there a revBrowser External for Linux like there was for macOS/Win? I'm curious if that external from v7 or v8 couldn't be pulled in and work with OXT/LCCE 9.x and if that would behave any better than Widget's 'Native Layer mechanism. That External basically just rendering the same 'browser factory' instances, but without the Extension Builder, into a rectangle <strong class=\"text-strong\">on-top</strong> of a card, which is similar to the way 'Native Layer' works.<br>\n<br>\nOf course we can continue to launch the HTML/JS version Dictionary in the OS' default web-browser on Linux, or use the stack/DB based version 'Dictionary', which does have the advantage of being far more easily editable by IDE users.",
+   "id": 10553,
+   "notices": [],
+   "subject": "Re: Displaying htmltext outside of xtalk",
+   "time": "2024-08-25T10:54:33+00:00"
+  }
+ ],
+ "title": "Displaying htmltext outside of xtalk"
+}

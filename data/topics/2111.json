@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 2111,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Love your new script editor with multiple tabs possible. There had to be bugs of course. Unfortunately this one is an absolute killer.<br>\n<br>\nI have a mouseup in a control, which calls a handler in the card script.<br>\n<br>\nThere is a simple syntax bug in the card handler (because I'm tired, but not yet emotional).<br>\n<br>\nThe script editor opens, not at the card script, but at the script of mouseUp of the target control - because that's where the debugger says the error has occurred - that's always been a small bug but until now it is normally not a big problem to track down where the real error has occurred. <br>\n<br>\nBut now the stack is dead in the water. The script editor will do nothing and won't go away. Anything typed into the message box will go into the script of the target. \"Apply\" or \"Close\" do nothing, clicking on the tab of the card script does nothing. You can try to close the script editor, but anything you do in the interface immediately re-opens the script editor. You can sometimes get the script editor to open the script of the card from the popup menu, but anything typed immediate reopens the script of the target control instead and is typed there. Close the browser page, reload the stack, and guess what .. the script editor from hell is back again. The only way out I have found is to open the json file for the stack (hopefully that has been saved) and edit the json manually in BBEdit. !!!!! Which is a task in itself since the script is one long line in BBEdit (I suppose the \\n could be replaced by returns...) But right now I really am tired and emotional so I am going to bed and will tackle this tomorrow.",
+   "id": 23538,
+   "notices": [],
+   "subject": "new script editor bug",
+   "time": "2026-08-03T13:14:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "can you upload the stack so I can take a look?<br>\nPlease don't be emotional.",
+   "id": 23539,
+   "notices": [],
+   "subject": "Re: new script editor bug",
+   "time": "2026-08-03T13:16:40+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10866\" rel=\"nofollow ugc noopener\">Bisley.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.54 MiB) Downloaded 18 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here it is ... see what you can do with it [the syntax error is a missing \"control\" before a control name]<br>\n<br>\nI have really fought the logic bugs, the if myFunctionCall not working - I swear it didn't work for me - the dragEnd thing and now this so I am still somewhat \"emotional\"  <br>\n<br>\n[BTW it seems you didn't recognise the reference ... the phrase \"tired and emotional\" was used to be used in the Press as a euphemism for \"drunk\" - I swear I haven't had a drink, officer, but I swear I am about to have one.]",
+   "id": 23542,
+   "notices": [],
+   "subject": "Re: new script editor bug",
+   "time": "2026-08-03T13:42:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, so silly question time.<br>\n(don't take this personally: I always struggle following anyone's stacks).<br>\n<br>\nFirst thing is, how do I trigger the error?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10875\" class=\"postimage\" alt=\"Screenshot 2026-08-03 at 22.36.57.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-03 at 22.36.57.jpg (193.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSecond (small thing), is I'd probably have some script somewhere that ran:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the scaleFactor to fit</code></pre></div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10876\" class=\"postimage\" alt=\"Screenshot 2026-08-03 at 22.39.09.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-03 at 22.39.09.jpg (218.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23556,
+   "notices": [],
+   "subject": "Re: new script editor bug",
+   "time": "2026-08-03T21:42:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In fact, I'll just focus on the aesthetic considerations for a moment (since I can't produce an error):<br>\n<br>\nI'd probably add this to the bottom of the card script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on opencard\n   set the backgroundPattern of image \"baize\" to the imageData of image \"baize-tile\"\n   set the rect of image \"baize\" to the rect of this card\n   set the bottomleft of image \"back\" to 20,the height of this card -20\n   set the scaleFactor to fit\nend opencard</code></pre></div>\n\nI added an image called \"baize-tile\", and set that to repeat in the image \"baize\"<br>\nThen I set the rect of the image \"baize\" to that of the card.<br>\n<br>\nThis means that when I set the scaleFactor to fit, your stack content fits the browser properly:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10877\" class=\"postimage\" alt=\"Screenshot 2026-08-03 at 22.53.02.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-03 at 22.53.02.jpg (225.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis also results in a much smaller file incidentally. I see you went with individual card images (for each card). If you had <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/card-pack.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">generated them in-stack</a> and cleaned up before saving, you could probably get this entire stack down to 300kb ish.<br>\n<br>\nAnyway, I'll await further info on how to cause the error.<br>\nI should add something, which you'll likely laugh at. I have a confession: I never learnt how to actually play cards.<br>\nThe reason, you probably already guessed correctly: I am that socially inept.<br>\nSome have tried to teach me how, and failed. It's one of those things I will just never understand. I'll stick to computers.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10878\" rel=\"nofollow ugc noopener\">Bisley-adj.7z</a></dt>\n\t\t\t\t\t\t<dd>(1.11 MiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 23557,
+   "notices": [],
+   "subject": "Re: new script editor bug",
+   "time": "2026-08-03T21:59:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The aesthetics cleanup was all to be done a  lot later,  - but thanks for the tip about scaling, I wasn't sure how I was going to do that.<br>\n<br>\nAs for the images - you never explained to me how I was going to generate an image such as the court cards in webtalk code - the sgf for the Queen of Spades for example is very complex. Because I would not be satisfied with the quite nice but oversimplified images as in your examples, using just the four suit pips, some text and simple lines.<br>\n<br>\nBut to the matter in hand. To generate the script editor problem - drag the Ace of Clubs (either one, but start with the one at the top of the screen) around the screen, dropping it onto  the blue graphic with the Diamond suit symbol for example. That should generate the error.<br>\n<br>\nThat said, the script editor seems to be behaving a *little* bit better this morning, so I thought you must have been doing some changes. When I open the stack now, it doesn't seem to immediately go into the \"script editor from hell\" mode, where it says there is an error but won't let me get to the script tab which actually contains the error. What it allows me to do this morning is to open just the script for the card, which means I can make a correction. Until the next bug occurs. [It may have something to do with the drag state being left unresolved, so just about any mouse action caused a drag message which triggers the bug] Whatever is causing the problem I think it could be avoided if (and both of these things would improve the interface anyway...)<br>\n<br>\n1. The debugger could actually identify the actually handler where the error occurred, rather than reporting the handler that initiated the execution context. That may be a lot easier said that I done (and my request may not be all that clear to you ... say a mouseDown handler calls a function myFunction in the card script, and that function has a bug - the Error reported is usually something like \"line 1 of handler mouseDown\" and the script for the control is shown, instead of the true precise of the error. Compare the OxT debugger execution stack report which gives the full list of all the handlers from the initiating target to the currency executing line of code). Async operations probably make this identification of errors hard I guess.<br>\n<br>\n2 As a fail-safe - it should always be possible to force quit the script editor entirely.",
+   "id": 23561,
+   "notices": [],
+   "subject": "Re: new script editor bug",
+   "time": "2026-08-04T02:21:43+00:00"
+  }
+ ],
+ "title": "new script editor bug"
+}

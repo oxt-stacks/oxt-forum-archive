@@ -1,0 +1,77 @@
+{
+ "forum": 14,
+ "id": 441,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm currently using ChatGPT as much as possible to do the rather tedious work of wrapping lots and lots of API methods, properties, tons of constants, those sorts of things while there's a free preview available to the public to use/test. It's extremely helpful.<br>\n<br>\nSo using that I've been getting into some CoreImage stuff via Extension Builder on macOS.<br>\nWhich prompted a new Extension Builder library to translate some Python Script I had tried out (ran the Python from a script in OXT). This is likely the beginnings of a much larger library for Image related tasks using the macOS APIs. I'm considering using it to also wrap something in a more cross platform library, such as ImageMagick/GrahicsMagick. But some of the macOS stuff is already functional.<br>\n<br>\nThe AI dutifully hammered out the constants declarations for all of the <em class=\"text-italics\">official</em> NSImageNamed images provided by macOS for use in apps built for Apple platforms. However I found a much cooler list on GitHub that included undocumented constants as well. The demo stack retrieves these into a image PNG data (and can also write out all available resolution \"representations\" to a TIFF file)<br>\n<br>\n<a href=\"https://hetima.github.io/fucking_nsimage_syntax/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hetima.github.io/fucking_nsimage_syntax/</a>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=598\" class=\"postimage\" alt=\"Screen Shot 2023-02-15 at 10.47.11 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2023-02-15 at 10.47.11 AM.png (585.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nKinda funny to see that macOS still includes NeXT icons, lol.",
+   "id": 2595,
+   "notices": [],
+   "subject": "NSImage ChatGPT etc.",
+   "time": "2023-02-15T17:24:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=600\" class=\"postimage\" alt=\"Screen Shot 2023-02-17 at 10.04.08 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2023-02-17 at 10.04.08 AM.png (217.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo once I figured out how to pass image data between an image control, to NSImage-&gt;NSBitmappedImageRep-&gt;CGImageRef-&gt; and finally CIImage, where Apple's Core Image framework can do all sorts of things to that data, and then how to convert the CI image object back to data fit for placing back into the image control (formatted as PNG,GIF,JPEG data blob) or writing to disk (TIFF format, for example, is not supported by our image control but you can write the data out to a .tif file just fine), Things are moved along rather quickly, and now we have some bolder plate code for applying CIFilters to an image in a image control (or from the disk file if it's a 'reference control'). It renders effects on 128x128pxel image in basically realtime so moving a slider knob is fairly in sync with what is being displayed in my output image object. <br>\n<br>\nBottom line is the image on the right was created by script from the one to its left without any Photoshop being involved.<br>\nLike the existing CoreImage effects support in the visual effects command, this doesn't function on non-Apple platforms, however theoretically at least some of this (and maybe some other Builder libraries ) could work on other platforms if we included bindings for GNUStep's UI library, which does contain open-source implementations of some of the objects this uses like NSImage / NSBitmappedImageRepresentations.<br>\n<br>\nI guess I should take some time to look again at how CoreImage syntax was previously implemented in the visual effects command (which still works fine, but has anyone even use it beyond demo stacks?). I'd like to try to stay consistent with syntax any long-time xTalk scripted might be already familiar with. The library needs a way to chain these filters together so we can apply multiple filters in a singe pass though so it will probably wind up being some sort of strings items/lines or a array (I'd prefer an easily inspectable text formatting).<br>\n<br>\nfrom the dictionary:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- MacOS only.\nvisual effect \"CIPageCurlTransition\" slow with Angle 1.0 and Radius 70 and Extent \"30,30,300,300\"\ngo next card\nlock screen for visual effect in rect \"30,30,300,300\"\ngo previous card\nunlock screen with visual effect \"CIModTransition\" with Angle -1 and Radius 70</code></pre></div>",
+   "id": 2599,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-17T15:45:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "MacOS containing NeXT icons is no odder than human embryos having tails, or humans having non-functional appendixes.",
+   "id": 2600,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-17T18:53:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=2600#p2600\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 17, 2023 6:53 pm</span></cite>\nMacOS containing NeXT icons is no odder than human embryos having tails, or humans having non-functional appendixes.\n</div></blockquote>\n\nI just would have thought someone at Apple would've tried to trim some fat at some point since the macOS Installer just kept getting more and more bloated over the years. But it's cool that that's still there after three decades, felt a bit like finding an Easter Egg!<br>\n<br>\nCore Image filtering is working nicely, just added a handler for passing arbitrary amount of filters and parameters in as strings.<br>\nUsed from a stack Scrollbar script it looks like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on scrollbarDrag pNewPosition\n   put the short name of (the owner of me ) into tFilterName\n   get CoreImageFilterWithParamsList( the long id of image \"Test Image\", \\\n        \"CIMotionBlur inputRadius=\"&amp; pNewPosition &amp;\" inputAngle=\" &amp; the thumbPosition of scrollbar \"ScrollbarB\")\n   set the text of image \"Test Image Out\" to it    \nend scrollbarDrag\n</code></pre></div>",
+   "id": 2606,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-21T18:40:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=607\" class=\"postimage\" alt=\"Filtered Image 1.png\"></dt>\n\t\t\t\t\t\t<dd>Filtered Image 1.png (44.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=608\" class=\"postimage\" alt=\"Filtered Image 2.png\"></dt>\n\t\t\t\t\t\t<dd>Filtered Image 2.png (29.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThis might seem like I'm having too much fun here, but I can tell you I've used image manipulating scripts and automation stuff for decades in real-world production work-flows with PhotoScript (early 1990s), then PhotoShop Scripting/Actions later. This here is a lot like adding Photoshop filters to the OpenXTalk arsenal of capabilities, and the 'CIColor objects' are CMYK (printing press) color aware. But it certainly is a lot of fun to play with filters too!<br>\n<br>\nI want to try wrap the text recognizer filter to get some basic OCR (optical character recognition) capability.<br>\n<br>\nI will probably put this aside after the still image filter category (which is like 100 or so filters), but Core Image Filters can also be used with CoreVideo for filtering movies.",
+   "id": 2607,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-21T19:00:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why does the URL in the first posting contain the 'F' word?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 2608,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-21T19:11:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=2608#p2608\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 21, 2023 7:11 pm</span></cite>\nWhy does the URL in the first posting contain the 'F' word?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> That's how I found it. You would have to ask the person who created that list to be sure but I imagine it's due to frustration with Apple's documentation!<br>\n<br>\nI found this better site from the author of DropDMG created and it's a much more complete documentation of CIFilters than Apple's official (and no longer updated) docs: <br>\n<a href=\"https://cifilter.io\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://cifilter.io</a> born of same sort of frustration <a href=\"https://mjtsai.com/blog/2019/04/16/core-image-filter-reference/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mjtsai.com/blog/2019/04/16/core ... reference/</a> <br>\nAnd his docs are open-source <a href=\"https://github.com/noahsark769/cifilter.io\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/noahsark769/cifilter.io</a> so maybe I'll contribute to it if I find some info is missing.<br>\n<br>\nI was more curious about how they found all of those undocumented constants names (like the NeXT ones), like did they manually sift though every .h header file in the OS collecting them all or what?<br>\n<br>\nANARCHY IN THE OXT!\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=609\" class=\"postimage\" alt=\"Filtered Image.png\"></dt>\n\t\t\t\t\t\t<dd>Filtered Image.png (38.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 2609,
+   "notices": [],
+   "subject": "Re: NSImage ChatGPT etc.",
+   "time": "2023-02-22T00:03:06+00:00"
+  }
+ ],
+ "title": "NSImage ChatGPT etc."
+}

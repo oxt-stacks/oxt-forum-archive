@@ -1,0 +1,57 @@
+{
+ "forum": 6,
+ "id": 1353,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This might be old news, and I might be late to the party (again), but has anyone tried this?<br>\n<a href=\"https://copy.sh/v86/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://copy.sh/v86/</a><br>\n<br>\nApart from loading a few obscure OS versions, and even some OS projects, it caught my eye because you can attach an iso.<br>\nYou see where I'm going with this. If I made an absolutely minimal 32-bit linux iso with OXT Lite already inside it, it seems like it would boot it up and we have a web version of OXT running in our browsers. In a platform agnostic way. We get to keep the IDE as is (it also means I can change it and the changes appear on the web instance too).<br>\n<br>\nThought it might be a plan?<br>\nCertainly the theory is there - just needs refinement as to what ISO I feed it.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6231\" class=\"postimage\" alt=\"os-test.png\"></dt>\n\t\t\t\t\t\t<dd>os-test.png (256.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI'm very interested in how they've managed this, and what kind of overhead this generates on a server somewhere. It's pretty impressive.",
+   "id": 13616,
+   "notices": [],
+   "subject": "Web'ifying our existing engine",
+   "time": "2025-02-02T20:12:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "A while later...<br>\n<br>\nI fed it a 32-bit iso with OXT Lite included.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6232\" class=\"postimage\" alt=\"indeed-you-can.png\"></dt>\n\t\t\t\t\t\t<dd>indeed-you-can.png (142.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhy is this important?<br>\nBecause if you were on an Arm mac, loaded up this page, you could attach the iso and you have a working web implementation of OXT Lite.<br>\nNow, imagine if that web page could be run offline too... we instantly have a fully formed, platform agnostic, web IDE.<br>\n<br>\nIncidentally, if anyone also wants that 32-bit iso for use on old computers (1996 upwards) - then it's all <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=590\" class=\"postlink\" rel=\"nofollow ugc noopener\">on the download page</a>.",
+   "id": 13618,
+   "notices": [],
+   "subject": "Re: Web'ifying our existing engine",
+   "time": "2025-02-02T23:32:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "The browser engine is pretty great, and already preinstalled on every GUI device. If the goal is to add a second scripting language and object model, those are much smaller tasks for implementers, and a smoother experience for end users .<br>\n<br>\nDan Gelder's xTalk/objects -&gt; JavaScript/DOM transpiler makes an excellent starting point, efficient and written with good style.",
+   "id": 13619,
+   "notices": [],
+   "subject": "Re: Web'ifying our existing engine",
+   "time": "2025-02-03T00:10:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "dandandandan",
+   "author_id": 1703,
+   "html": "That same person you refer to also made a \"proof of concept\" to see if xTalk could run as a first class script language in HTML, in the same function and variable pool as the javascript on the page. Turns out it is possible, which is neat. Try the page and check out the source to see what it's doing.<br>\n<br>\n<a href=\"https://hypervariety.com/Wink/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hypervariety.com/Wink/</a>",
+   "id": 13631,
+   "notices": [],
+   "subject": "Re: Web'ifying our existing engine",
+   "time": "2025-02-04T05:24:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13618#p13618\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 02, 2025 11:32 pm</span></cite>\nA while later...<br>\n<br>\nI fed it a 32-bit iso with OXT Lite included.\n</div></blockquote>\n\nI have tried some web hosted OSes with that v86 emulation and it's pretty OK performance-wise (that was on a fairly recent 10 Core i9) with lite-weight OS like TinyCore Linux or Damn Small Linux.<br>\n<br>\nBut great to have the portability for the existing Linux OXT desktop engine.<br>\n\n<blockquote class=\"uncited\"><div>platform agnostic, web IDE.</div></blockquote>\nDan has the right plan there I think, an interpreter that uses web browser engine / DOM as directly as possible, and javascript/web APIs or web assembly wrapped in xTalk style calling syntax (some mechanism like Dan's HC Sim's 'SimScript' edibility) for anything else. <br>\n<br>\nMost modern GUI based OSes do already have a browser engine as part of the OS so there's our hypermedia runtime 'engine' preinstalled.<br>\n<br>\nThere are many efforts to bring other scripting languages (<a href=\"https://pyscript.net\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://pyscript.net</a> <a href=\"https://skulpt.org\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://skulpt.org</a>) to the web browser-as-platform as first class citizens more and more these days (including _HyperScript + HTMX <a href=\"https://hyperscript.org/docs/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hyperscript.org/docs/</a> <a href=\"https://hyperscript.org/cookbook/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://hyperscript.org/cookbook/</a>). And I Dan's work and the OXT Emscripten engine and some others have already proven that we can have a full-on xTalk/xCard style 'IDE' inside a web browser.<br>\n<br>\nI would work my ass off for free as much as I possiblly could in order to help such an initiative for the greater good of xTalk available for all, so long as it's got a clear FOSS license.",
+   "id": 13855,
+   "notices": [],
+   "subject": "Re: Web'ifying our existing engine",
+   "time": "2025-02-28T01:34:29+00:00"
+  }
+ ],
+ "title": "Web'ifying our existing engine"
+}

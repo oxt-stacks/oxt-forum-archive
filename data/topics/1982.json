@@ -201,6 +201,446 @@
    "notices": [],
    "subject": "Re: transparent objects, resize, labels, groups",
    "time": "2026-04-28T09:02:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for the detailed stack on the array problem.<br>\nIt's helped me work out what I did wrong.<br>\n<br>\n(I really have a blank with Arrays sometimes). I had a test function which converted all objects to JSON strings via JSON.stringify(value) -- this was part of the saving operation test I left in a long time ago.<br>\nUnfortunately, regarding arrays, this returned a text format that was parsed back -- which meant it would lose type/property information.<br>\n<br>\nI've commented out my test function that was causing the issue. So now, arrays and objects are copied as-is without conversion. This means: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>aa[\"delta\"]</code></pre></div>\n...is a proper array object that can be accessed as:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>aa[\"delta\"][\"gamma\"][\"alpha\"]</code></pre></div>\n\nTrying your test stack again, It now returns:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>array aa read as array - NICE\nsubarray aa[delta] read as array - VERY NICE</code></pre></div>\n\nI'll update <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/arrayPropertyExample.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">the online version now, and include a link to your test</a>. I'll hold off updating the rolling-release until you confirm it's working as expected (I might have missed something else).",
+   "id": 21662,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T10:28:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Another bug - or maybe a feature, but IMHO an inadvisable one...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   repeat with i=1 to -1\n   put i   \n   end repeat\nend mouseUp\n</code></pre></div>\n--&gt;<br>\n1<br>\n0<br>\n-1<br>\n<br>\nSeems you used this syntax to loop *down* from startValue to endValue if endValue&lt;startValue.<br>\nBut most programmer would rely on a loop like that to do nothing if endValue&lt;startValue (when those values are actually variables)<br>\nYou really need a <br>\nrepeat .. down to ..  <br>\ncommand",
+   "id": 21663,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T10:55:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thank you for fixing the array problem -- yes it worked for me to",
+   "id": 21664,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T10:59:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21663#p21663\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 28, 2026 10:55 am</span></cite>\nAnother bug - or maybe a feature, but IMHO an inadvisable one...\n</div></blockquote>\n\nNot something I specifically added. This is the parser purely working on numeric logic alone.<br>\n<br>\nIn OXT Lite, you are right -- essentially negative loops in this repeat form simply don't register:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10047\" class=\"postimage\" alt=\"in-oxt-lite.png\"></dt>\n\t\t\t\t\t\t<dd>in-oxt-lite.png (35.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIn Webtalk, they are (but then, this is a different beast):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10048\" class=\"postimage\" alt=\"neg-loops-1.png\"></dt>\n\t\t\t\t\t\t<dd>neg-loops-1.png (42.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI wonder, if the programmer didn't want negative loops, why not simply implement this 1-liner in the repeat statement?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10049\" class=\"postimage\" alt=\"neg-loops-2.png\"></dt>\n\t\t\t\t\t\t<dd>neg-loops-2.png (40.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTo me, being able to loop backwards is logical, (and obviously to the parser!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\nI'll go and check what Hypertalk of yesteryear did, but I'm not decided either way what to do about that yet.<br>\n<br>\nEdit: well, fair play...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10050\" class=\"postimage\" alt=\"Screenshot at 2026-04-28 13-10-01.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-04-28 13-10-01.png (8.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut, I think it should work. Other languages do allow negative counts in repeats:<br>\n<br>\nPython:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>out = []\n\n# up loop\nfor i in range(1, 6):\n    out.append(f\"up {i}\")\n\n# down loop\nfor i in range(10, -2, -1):   # down to -1\n    if i &lt; 1:\n        break\n    out.append(f\"down {i}\")\n\nprint(\"\\n\".join(out))</code></pre></div>\n\nJavascript:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>let out = [];\n\n// up loop\nfor (let i = 1; i &lt;= 5; i++) {\n    out.push(`up ${i}`);\n}\n\n// down loop\nfor (let i = 10; i &gt;= -1; i--) {\n    if (i &lt; 1) break;\n    out.push(`down ${i}`);\n}\n\nconsole.log(out.join(\"\\n\"));</code></pre></div>\n\nPHP:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;?php\n\n$out = \"\";\n\n// up loop\nfor ($i = 1; $i &lt;= 5; $i++) {\n    $out .= \"up $i\\n\";\n}\n\n// down loop\nfor ($i = 10; $i &gt;= -1; $i--) {\n    if ($i &lt; 1) {\n        break;\n    }\n    $out .= \"down $i\\n\";\n}\n\necho $out;\n?&gt;</code></pre></div>\n\nOutputs:\n<blockquote class=\"uncited\"><div>up 1<br>\nup 2<br>\nup 3<br>\nup 4<br>\nup 5<br>\ndown 10<br>\ndown 9<br>\ndown 8<br>\ndown 7<br>\ndown 6<br>\ndown 5<br>\ndown 4<br>\ndown 3<br>\ndown 2<br>\ndown 1</div></blockquote>\n\n... and in C<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>#include &lt;stdio.h&gt;\n\nint main(void) {\n    \n    /* up loop */\n    for (int i = 1; i &lt;= 5; i++) {\n        printf(\"up %d\\n\", i);\n    }\n\n    /* down loop */\n    for (int i = 10; i &gt;= -1; i--) {\n        if (i &lt; 1)\n            break;\n\n        printf(\"down %d\\n\", i);\n    }\n\n    return 0;\n}</code></pre></div>\n\nSo the short version is, if I'm trying to recreate Hypertalk or faithfully reproduce the behaviour of LCC/OXT, then it should simply (ignore?) negative repeats for this (you'd think you'd get an error, or something)...<br>\n<br>\nHowever, If I had my javascript head on, I'd expect that negative loops could (and should) work.<br>\n<br>\nShould we (I?) come to the conclusion that Hypertalk is the odd-one-out here?: that it perhaps <strong class=\"text-strong\"><em class=\"text-italics\">should</em></strong> support negative repeats? Perhaps it's playing catchup? After all, the last few updates LC did to \"Community\" was to allow things like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"abcde\" into mystring\nput char -2 of mystring</code></pre></div>\n\nSo they were obviously thinking about negative integers?",
+   "id": 21666,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T11:43:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21664#p21664\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 28, 2026 10:59 am</span></cite>\nThank you for fixing the array problem -- yes it worked for me to\n</div></blockquote>\nI'm glad that worked. Stupid of me that I left that old test function in. My apologies.",
+   "id": 21667,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-28T11:44:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "clickThrough works well.<br>\n[case sensitive properties are driving me mad BTW - might it be an idea to change to lowercase on set and get, or something?]<br>\n<br>\nApologies for bombarding you with posts. This segmentedButton project is my first real stress testing of webtalk.<br>\n<br>\nNext thing I need is a <br>\ncontroldidMove<br>\nmessage<br>\n<br>\n(when my controller resizes OR just moves, I want to redraw the other components to move and fit)<br>\n<br>\nAnd a question, rather than a bug report or feature request:<br>\nI can't get SVG resizing to work as I want. I thought I had worked out the graphic properties <br>\noriginalpoints<br>\noriginalwidth<br>\noriginalheight<br>\nthe last two evidently defining the SVG \"viewBox\" coordinates. If I change the rect of a graphic using the GUI, I see the originalwidth and original height change, AND the points of the graphic change to scale using all three. Works fine.<br>\nNow I try changing the width and rect programmatically. The originalwidth and original height change to the new values (?), BUT the points don't reflect the changes so the display is a weirdified - wrong size and clipped. I tried setting the originalwidth and height back to initial values 1000,1000  after setting the actual width and height, BUT that change doesn't redraw the svg path. <br>\n Something about the order in which these things are set?? or is there some hidden command that need to be sent to a graphic if I change the width and height programmatically to redraw the svg properly?<br>\n[I had it working nicely, without setting those 3 properties, except that my widget just scaled with the same aspect ratio rather than resizing to fill the new rect size]",
+   "id": 21680,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T01:46:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nIn OXT Lite, you are right -- essentially negative loops in this repeat form simply don't register:\n</div></blockquote>\n\nYou see that i++ and i-- in c code - yes downward loops are supported in c and javascript, and Pascal and Basic and...<br>\n but you must explicitly declare whether it counting up or down<br>\n<br>\nAnd of course also in OxT with the syntax<br>\nrepeat with i=17 down to 1 <br>\n<br>\nAnd if you are counting UP and the start value is greater than the end value, then the loop should do nothing (silently); and conversely for a DOWN loop. Because you definitely need a loop syntax which does not do the first step if the conditions are not satisfied. (cf WHILE and UNTIL syntax in Swift and Basic) <br>\n<br>\nVery often you need to do something ONLY if there are things \"left to do\". In OXT syntax<br>\nrepeat with i=1 to (total number of things to do - the number already processed)<br>\n<br>\nbut the analog in c or js would behave the same way<br>\n<br>\nYour syntax will always do at least the i=startvalue step<br>\n<br>\nof course you can make the user check the start and values first, if you want stick with the current syntax. But OxT users will get a nasty surprise.",
+   "id": 21681,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T04:44:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nput char -2 of mystring\n</div></blockquote>\n\ngee, doesn't that go back to the original Hypercard? I thought you could always refer to the last character in a string using char - 1 rather than having to calculate the string length. I seem to remember using it well back before the Community Edition.",
+   "id": 21682,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T05:12:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21682#p21682\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 29, 2026 5:12 am</span></cite>\ngee, doesn't that go back to the original Hypercard?\n</div></blockquote>\nYeah, you are right. I do remember though in their release notes, towards the end of \"community\", they did list a change being that negative (somethings) were now possible... I'm probably thinking of that. I'll have to dig it out.",
+   "id": 21683,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T06:32:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21680#p21680\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Apr 29, 2026 1:46 am</span></cite>\n[case sensitive properties are driving me mad BTW - might it be an idea to change to lowercase on set and get, or something?]\n</div></blockquote>\n\nThis is the thing -- they were always an issue, just failing silently most of the time before!<br>\nSo, this orange warning I put in -- although it's annoying (I've annoyed myself with it), I was thinking I have various ways of handling it.<br>\n<br>\nThe first way would be to just let this fail silently: not good, as the user might wonder why their script isn't producing predictable results.<br>\n<br>\nThe second way is to leave that message in the output of the message box, but instead of making it orange, make it dark grey (would people miss it altogether?)<br>\n<br>\n3rd suggestion: Flag the case error at the point of the user saving the script in the script editor? (perhaps equally as annoying?)<br>\n<br>\n4th option: all variables are essentially looked up using insensitive matching, as long as the characters are the same, then variables don't care. Would create issues with property setting possibly. I would need to experiment.<br>\n<br>\nI also want to take this opportunity to say thank you. You are really helping me to improve things here, so certainly don't worry about giving me requests -- it's hard to innovate in a vacuum, so I welcome your feedback.",
+   "id": 21688,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T18:28:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I'd go with 4. <br>\n<br>\nI currently have graphics with both<br>\nlinesize<br>\nand <br>\nlineSize<br>\n<br>\nwhich I cannot seem to get rid of (Clear property may be getting confused??) so I keep getting that orange error warning",
+   "id": 21693,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T21:53:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for getting back to me so quickly. Okay, that sounds reasonable. That'll be one for the list towards the end of the week.<br>\n<br>\nI see what you mean, this is just more cleanup to do since I had a habit of declaring everything lowercase as I thought that was the direction I wanted to go in at one point. It just means I've got to go through and get rid of all these incorrectly named properties (that will improve the inspector reliability too since it's kind of half-way between using lowercase and camelCase at the moment).<br>\nOf course, if someone specifies a lowercase property and applies it to an object, nothing I can do about that. Just got to make sure it's understood not to be 'nasty' and camelCase it for them!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  (that would really annoy people!)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10066\" class=\"postimage\" alt=\"Screenshot 2026-04-29 at 23.14.23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-29 at 23.14.23.png (26.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21694,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-29T22:00:30+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10067\" rel=\"nofollow ugc noopener\">segmentedButton-16.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.24 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "All sounds good.<br>\n<br>\nRe my scaling SVG problem, I attach a stack with my segmentedButton widget. The problem is when I try to resize by dragging a bounding box in the GUI, it resizes the components keeping their aspect ratio. For it all to work properly I want them to resize to fill. I think I am missing some command which needs to sent to the svg graphic after a bounds change. If you have some time to look at the script for btn \"segmentedButtonController\" I would be grateful. <br>\n<br>\n(and as mentioned,  a \"controlDidMove\" message would be useful)<br>\n<br>\nOh, is there a property to avoid a table field selecting on a user double click (it has lockText set to true, so the text cannot be edited, but it still gets focus and hilites on double-click. Disabled I guess if/when that works, but I don't want it greyed out. acceptFocus or some such would be good)<br>\n<br>\nOh. a reminder about buttons autohiliting on mouseDown to give feedback when they have been clicked - or have I missed this update.<br>\n<br>\nAll this is just to set up a custom object to use as an test case for <br>\n.  archiving a collection of objects as a JSON (as you do for the whole stack)<br>\n     ---- suggestion: set the properties of &lt;object&gt; to &lt;myPropertiesArray&gt;<br>\n           as a bulk property setter. Agreed a user could badly corrupt an object this way, but that's their problem<br>\n           the ID key would need to be ignored (cleared from  myPropertiesArray)<br>\n.  loading that JSON as a custom extension in any stack, somehow resolving name and handler calls to allow for multiple instances of the extension being loaded (I have some thoughts on the \"somehow\"; which may depend on how you come down on whether names of controls will need to be unique to avoid webtalk having a fit.)<br>\n<br>\n(and *then* I can get back to the database library extension!!!)<br>\n<br>\nSay hello to your beautiful greyhound, and tell him/her to keep the beer in moderation.",
+   "id": 21696,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-30T01:21:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you Neville.<br>\nYes, he's a brilliant dog - so good with the kids too.<br>\n<br>\nI think I've fixed everything on the list.<br>\nPlease try the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> and the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">online version</a>.<br>\n<br>\nI've also removed the errant propery from your stack, and tweaked it a bit:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10068\" rel=\"nofollow ugc noopener\">segmentedButton-adj.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.99 KiB) Downloaded 40 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10069\" class=\"postimage\" alt=\"adj.png\"></dt>\n\t\t\t\t\t\t<dd>adj.png (43.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSee the script of the orange button. Clicking it once will now distort the graphic as you'd expect. (I put it back afterwards).<br>\n<br>\nI've also implemented the moveControl message -- also in that orange button.<br>\n<br>\nOh, and autoHighlight is also implemented for buttons too -- sorry I missed that, genuinely forgot about it.",
+   "id": 21702,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-30T12:13:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nA little hard for me to see what is going on with the rolling release, <br>\n<br>\n1. because the output box seems to have been disabled <br>\ntype<br>\nput \"hello\"<br>\nin the messagebiox, and Run<br>\n--&gt;<br>\n<br>\nnothing!<br>\n<br>\n2. because I can't see any autohilite happening for buttons<br>\n<br>\nThanks for moveControl implementation. From the script it appears to be realtime as opposed to resizeControl ?? hard to judge because output from the Distort button is disabled. <br>\n<br>\n[minor quibble: the names for the messages seem to me a little strange as they are notifications sent by the system rather than user commands: the OxT style controlDidMove, controlDidResize are more transparent. They inform you that something has already happened. moveControl sounds like a command I would invoke when I want to move a control.]<br>\n<br>\nAnd thanks for your thoughts on the red graphic, but that is not what I meant was the problem with my stack:<br>\nThe red button already behaves as I wanted in  the GUI: when resized in the GUI by dragging, it fills the new bounding box, changing the aspect ratio width/height. <br>\n<br>\nBut when resized by code - actually as demonstrated by your distort button, much simpler example, no need to bother with the segmentedButton - it does not do that: it scales, keeping the same aspect ratio. Your Distort button sets the height to 600 leaving the width the same: the result does not fill the bounding box ie the path in the graphic does not have height 600. Since the width is the same, and the aspect ratio has not changed the drawn path looks exactly the same, just moved to the loc of the new bounding box.<br>\n<br>\nWhich gave me the idea that maybe one had to change both the width and the height simultaneously :<br>\nset the rect of graphic \"AA\" to newvalue<br>\nNope, that does work either, the path maintains its original aspect ratio .<br>\n<br>\nSo what is different about changing the path via GUI -- seems to me some extra command must be being sent to the path.<br>\n<br>\nAnd by the way, bug report<br>\nset the rect of graphic \"AA\" to 100,100,200,200<br>\ndoes not work - the coords string has to be first put into a variable",
+   "id": 21706,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-04-30T22:19:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "must have been something corrupted with the download, I reloaded webtalk and output is now working.<br>\nThe send multiple parameters bug is fixed, thanks.<br>\nThe moveControl message works in realtime, thanks.<br>\nButton autohilite not in the rolling release yet?<br>\n<br>\nAnd any help with the scaleToFit versus aspectFit for paths would be highly appreciated, 'cause I have run out of ideas.<br>\n<br>\nSeems to me it must be something you are doing when an object resizes, because when the GUI resizes, the points of the graphic change, whereas they stay fixed if you just set height or width programatically. Which probably means the viewBox of the SVG is/is not changing, but you don't expose this, instead you have originalPoints/originalWidth/originalHeight properties for the graphic, which I *think* are yours rather than svg library thingies (?)",
+   "id": 21708,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T01:30:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThe moveControl message works in realtime, thanks.\n</div></blockquote>\n\nbut I have just realised that moveControl is not sent when the control is moved in Edit mode in the IDE, only when it is  in browser drag mode (or maybe moved by programming - I trust not??)<br>\n<br>\nwhereas resizeControl is a notification of an edit - not sent when the control is programatically changed, but sent when the use drags the bounding box control points in edit mode to change its width or height.<br>\n<br>\ngetting a realtime notification of an object drag move is indeed a Good Thing (best if it also sends the loc of the control, as dragMove in OxT) - no doubt the other Oxt drag events like dragStart, dragDrop and dragEnd would be good-, <br>\n<br>\nbut I needed a notification as for resizeControl, so the code has a chance to redraw stuff for the new position.",
+   "id": 21712,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T03:37:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21706#p21706\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 30, 2026 10:19 pm</span></cite>\nAnd thanks for your thoughts on the red graphic, but that is not what I meant was the problem with my stack:<br>\nThe red button already behaves as I wanted in  the GUI: when resized in the GUI by dragging, it fills the new bounding box, changing the aspect ratio width/height. \n</div></blockquote>\n\nI think you must have a cache issue, please try refreshing/clearing.<br>\nThis is done via script, and distorts like I thought you were looking for? Have I got the wrong end of the stick?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10070\" class=\"postimage\" alt=\"should-do-this.gif\"></dt>\n\t\t\t\t\t\t<dd>should-do-this.gif (9.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe autoHighlight is there (I just chose to spell it correctly!)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10071\" class=\"postimage\" alt=\"should-be-there.png\"></dt>\n\t\t\t\t\t\t<dd>should-be-there.png (23.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21712#p21712\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 01, 2026 3:37 am</span></cite>\n<blockquote class=\"uncited\"><div>\nThe moveControl message works in realtime, thanks.\n</div></blockquote>\n\nbut I have just realised that moveControl is not sent when the control is moved in Edit mode in the IDE, only when it is  in browser drag mode (or maybe moved by programming - I trust not??)\n</div></blockquote>\nI only have it sending the moveControl message in browse mode currently. I also did wire it to send the moveControl when you change it's position or loc -- example, you can see when I change the loc of that orange button, it's sending the moveControl event to it:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10072\" class=\"postimage\" alt=\"moves.png\"></dt>\n\t\t\t\t\t\t<dd>moves.png (25.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21713,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T06:40:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I should also mention, you can optionally use two parameters on the moveControl handler:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on moveControl newX newY\n   clear message box\n   put \"moving\" &amp;&amp; the milliseconds\n   put newX &amp; \",\" &amp; newY\nend moveControl</code></pre></div>\n\nWould output (example):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>moving 1777618435364\n488,41</code></pre></div>\n\nYou can see in the script of the orange button, in that demo stack, I use the mouseStillDown handler to grab and the moveControl is sent whenever the position of the button changes:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousestilldown\n   grab me\nend mousestilldown</code></pre></div>\n\nSo, the short answer is - yes: I did intend for it to send the moveControl whenever the control moves in browse mode. Whether that's through the user dragging it with the grab command, or when the user changes it's loc or position via scripting, if the moveControl is specified in the script of the object, it should get sent to it.<br>\n<br>\nI had not intended it to send the moveControl messages in edit mode, because I thought that might be annoying if the user has script executing like this while in edit mode -- they might have scripted it to do something when being moved/resized, and [probably?] don't want that to happen when they are trying to edit the button. (That was my logic to it... whether that's flawed or not, not sure)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 21714,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T06:55:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have no real idea why but suddenly resizing my segmented button does fill the resized bounds rather aspect filling. I did make a change to my resizeControl handler but not to do directly with redrawing the segment. The only thing I can think of would be a timing issue since asynchronous stuff is going on; my change may have taken out some gui processing that interrupted the graphic update.",
+   "id": 21717,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T07:50:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n had not intended it to send the moveControl messages in edit mode\n</div></blockquote>\n\nOK I can see the logic of that, if it is real time. But I think a message should be sent when the move completes, like resizeControl. Consider my proposed extension. A user installs it and needs to resize and move it into position. So In edit mode they select, do the resize of (the covering clickthrough controller) - my code gets the resizeControl and resizes all the other components - and she then moves it into the desired position - my code needs to get a message so it can move the rest of the components.<br>\n<br>\nSo maybe a different message controlDidMove ?<br>\n<br>\nI am still mystified by the resizing suddenly working, because evidently it always worked at your end, nothing to do with my subsequent changes. Let's put it down to a caching issue, which seems to be the mantra whenever something weird happens in a browser.",
+   "id": 21719,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T10:59:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21719#p21719\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 01, 2026 10:59 am</span></cite>\n<blockquote class=\"uncited\"><div>\n had not intended it to send the moveControl messages in edit mode\n</div></blockquote>\n\nOK I can see the logic of that, if it is real time. But I think a message should be sent when the move completes, like resizeControl. Consider my proposed extension. A user installs it and needs to resize and move it into position. So In edit mode they select, do the resize of (the covering clickthrough controller) - my code gets the resizeControl and resizes all the other components - and she then moves it into the desired position - my code needs to get a message so it can move the rest of the components.<br>\n<br>\nSo maybe a different message controlDidMove ?\n</div></blockquote>\n\nOkay, makes sense.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21719#p21719\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 01, 2026 10:59 am</span></cite>\nI am still mystified by the resizing suddenly working, because evidently it always worked at your end, nothing to do with my subsequent changes. Let's put it down to a caching issue, which seems to be the mantra whenever something weird happens in a browser.\n</div></blockquote>\n\nThat's normally the case. A bit like the old IT-Support mantra: \"Turn it off and on again\"<br>\nThe cause is the same: something is stuck in memory that needs to be unloaded.",
+   "id": 21725,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T13:35:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21719#p21719\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 01, 2026 10:59 am</span></cite>\nSo maybe a different message controlDidMove ?\n</div></blockquote>\n\nHere we go, just got back in (pondering how to do this while was a passenger in the car on the way back from the beach).<br>\n<br>\nAdded, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/controlDidMove-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try the demo here</a>. This message fires off to controls in both browse and edit mode.",
+   "id": 21729,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T20:16:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "great. (I've run out of languages, \"oishi des'\" is the closest I can dredge up in Japanese)<br>\n<br>\nThanks. (domo)<br>\n<br>\n[Time for Richmond to chime in: what is thank you in Bulgarian?]",
+   "id": 21733,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-01T22:34:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "blagodarya (or благодаря)<br>\n<br>\nI've also heard merci (or mерси) is a more informal way to say \"thanks\" but I've not any actual experience of that to be any reliable source.",
+   "id": 21747,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-02T19:21:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You are welcome. Good to see it taking shape (1 year, 3 months in the making)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 21748,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-02T19:43:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I almost never hear anyone say 'благодаря', 'мерси' или 'мерси много' is standard. Although, unlike English speakers who cannot stop saying 'thank you', these words in Bulgarian are not used to the rathet fakely effusive way 'thank you' is overused by the English.<br>\n<br>\nAlthough the relevance of thanking anyone in any language apart from in the 'commonly tolerated language' in this thread escapes me.",
+   "id": 21749,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T00:01:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thank you, grumpy old Richmond <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">. From grumpy old Neville.<br>\n<br>\nHowever Tom I am having some problems, I think arising from controlDidMove<br>\n<br>\nWorks fine when I move the control in the Edit mode GUI.  I don't get realtime updating of the components of the widget, just as for resizing, but that's not a problem.<br>\n<br>\nHowever if I have code which changes the height , width or location of the object, webtalk waits for 5 seconds or more to actually do the change. I think what must be happening is that controlDidMove is called  and that triggers my code to fix the other components of the widget. 5 seconds is a lot of processing time. I don't know why webtalk is running its wheels, unless I am getting multiple messages; it's not a recursion problem because it does eventually finish.<br>\n<br>\nIf I try to debug by putting<br>\nput \"controlDidMove called\"<br>\ninto the handler for controlDidMove, the browser hangs, which is nasty! <br>\n<br>\n[which raises the problem of webtalk debugging in general - the OxT debugger is pretty nice - but that's a huge new project if you haven't built in provision for that from scratch. In the meantime inline comments usually get the job done. But not here.]<br>\n<br>\nSo I think controlDidMove should not be called when the move is caused programmatically, only when the user initiates the move by dragging the control points in Edit mode and only when the mouse is up, or in a drag operation in real time.<br>\n<br>\nresizeControl did not cause me problems, at least before I implemented controlDidMove (and I will have to think about the fact I am presumably getting both when the height or width changes ...<br>\n<br>\n---- in fact possibly we don't need controlDidMove in Edit mode at all, but instead use resizeControl when the object is moved (just loc changes) in Edit mode, leaving controlDidMove for the user dragging in Browser mode (which would have the extra benefit of avoiding overloading).",
+   "id": 21750,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T01:17:53+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10086\" rel=\"nofollow ugc noopener\">segmentedButton-7.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.48 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The attempt to debug controlDidMove causing a hang is a bug, but on further investigation controlDidMove doesn't appear to be the source of the 5 (or 10) second wait for my code to finish.<br>\n<br>\nIt happens when I send a message (from the message box, or from code)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send setMainProperty(\"height\",50) to btn \"segmentedButtonController\"\n</code></pre></div>\n--&gt; long wait before the height processing finishes<br>\n<br>\nIt does not happen if I send to the same handler but different parameters\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send setMainProperty(\"hilitedSegment\",3) to btn \"segmentedButtonController\"\n</code></pre></div>\n--&gt; immediate change to the hilite<br>\n<br>\nThe difference is that the first invokes code which change the height of the object to which I am sending the message, and then does some consequent stuff; the second changes stuff but not the target object btn \"segmentedButtonController\". So the first one will be doing some interface changes to the object before continuing - necessary because the consequent stuff does need the new height. Hmm, webtalk is asynchronous so the interface change is going on while the consequent stuff is processing... relevant??<br>\n<br>\nOn the other hand another send command\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send initialise to btn \"segmentedButtonController\"\n</code></pre></div>\n--&gt; immediate response<br>\neven though the initialise handler changes the width and height of the target btn<br>\n<br>\nI attach the stack in case you have any time to have a look.",
+   "id": 21752,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T04:08:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I had a look at your stack. It does seem to mostly work here, but I think it's getting confused with the arrays. Not really sure as I can get it to resize (I adjusted the property names to camelCase throughout) but when I clicked on a tab, the entire control turned black. Not really sure what's going on there without further investigation.<br>\n<br>\nHowever, please don't take this the wrong way, but I think you may be over thinking it somewhat.<br>\n<br>\nI've produced a quick version of how a segmentedControl could work (attached). Any improvements/suggestions welcome.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10088\" class=\"postimage\" alt=\"seg-control.png\"></dt>\n\t\t\t\t\t\t<dd>seg-control.png (17.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: hang on, just spotted an error -- please try this link (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/segmented-control.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">live demo</a>).<br>\n<br>\nNow should adjust to your system's highlightColour",
+   "id": 21753,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T06:07:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oh, you think you are grumpy: well if, as is the next logical step, we change the dominant language of these forums to Scots, you'd see just how grumpy I can be.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21754,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T06:11:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21754#p21754\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 03, 2026 6:11 am</span></cite>\n... as is the next logical step, we change the dominant language of these forums to Scots...\n</div></blockquote>\nHang you on! -- how's that the next logical step??  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21755,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T06:39:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oh, that should be clear, as the step that comes after pulling your leg.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 21756,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T07:53:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI adjusted the property names to camelCase throughout. but when I clicked on a tab, the entire control turned black\n</div></blockquote>\n\nthat would be a consequence of changing to camelCase - it is setting the fillColor to black because it is getting an empty value from the array [it is expecting the key fillcolor], and interpreting that as black.  I was standardising to lower case <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_sad.gif\" width=\"15\" height=\"17\" alt=\":-(\" title=\"Sad\">(<br>\nD****d case-sensitivity strikes again.<br>\n<br>\nThe  command<br>\nsend initialise to btn \"segmentedButtonController\"<br>\n<br>\n* should* restore the fillColors for all segments.<br>\n <br>\nIf it doesn't (or you get a runtime scripting error,) it is because somewhere fillcolor has not been changed. I think you have to use fillColor for actually setting the colour of the graphic, but I was using fillcolor for the internal property name. Changing ALL instances to camelCase in the code is OK but you also need to change the properties stored in the segmentProperties array of the controller, which will be lower case. initialise should do this<br>\n<br>\n[ in the version I sent you I think the script of the initialise button was changed to expose the long delay problem- change the commented / commented  lines to get the button back to working as originally intended]<br>\n\n<blockquote class=\"uncited\"><div>\n I think you may be over thinking it somewhat\n</div></blockquote>\n\nAbsolutely! I've certainly been thinking about bells and whistles rather than the original impetus for this thing, which was to provide a test case for custom extensions. It was *supposed* to be a simple example, but It did have to be complex enough to send internal messages between components, for testing the extension installation process (in particular installing multiple instances)<br>\n<br>\nWhat I wanted was a self-contained \"widget\" that hid internal details of drawing etc, but exposed an interface so that user could easily configure things like position and size, labels, label text styles, and positions, hilite and fill colours, relative widths of segments including setting it to be a 2 segment button, keep track of the hilited segment ...<br>\n<br>\nSo let me look at your version to see what it simplifies. Definitely a lot simpler and cleaner to use just standard buttons, and also to just leave all configuration of individual segments to the user. <br>\n<br>\nBut. The goal wasn't just to get a quick segmented button for my own one-time use. Buttons make the segment shapes different from the internal squared off endcaps standard for segmentedButtons - not a major defect as long as you restrict fillcolors for all segments to be the same. Implementation of a custom button gets you into a graphic with a label. I definitely wouldn't want the user to be able to easily destroy the overall setup by moving  an individual segment in edit mode, they should all move as a group -- but groups as objects are not (yet) implemented, hence my use of the protecting transparent Controller, which also serves as the target for user configuration messages. And I wouldn't have an external button which would have to be clicked to enable moving as a group. So that explains how I got from an early version which was pretty much like yours to my overengineered version; custom buttons, a controller overlay, and then extra code which is all about configuration options and acting as a single entity - bells and whistles.<br>\n<br>\nAnd along the way I've been stress-testing webtalk. So not wasted effort as far as the development of webtalk is concerned. We have fixed (some of the) problems with properties and the propertiesArray, provided controlDidMove etc<br>\nThe bug(?) in controlDidMove, and the latest one of the long processing delay do need investigation, there is something fundamental underlying problem there I think. <br>\n<br>\n[I haven't mentioned problems I have been encountered with switch statements - sometimes objecting to a break statement for unknown reasons - and if .. else if .. else if statements failing. The stuff that that works in simple examples but fails when stress-testing. But I'd need to isolate these bugs - and confirm they are not my errors - before I raise them with you.]",
+   "id": 21758,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T10:10:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As <strong class=\"text-strong\"><span>camelCase</span></strong> seems to be fairly standard across xTalks, can you stop WebTalk (webTalk, Webtalk ???) objecting to upper-case letters?<br>\n<br>\nAND, re the tartan army:<br>\n<br>\nThere's an Englishman rolls up to a hotel in Glasgow and asks, \"Can I have the Tartan room?\"<br>\n<br>\nTo which the reply is, \"Yes, you can have the room, but in Scotland we eat pies not tarts.\"",
+   "id": 21759,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T10:13:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21758#p21758\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 03, 2026 10:10 am</span></cite>\n[I haven't mentioned problems I have been encountered with switch statements - sometimes objecting to a break statement for unknown reasons - and if .. else if .. else if statements failing. The stuff that that works in simple examples but fails when stress-testing. But I'd need to isolate these bugs - and confirm they are not my errors - before I raise them with you.]\n</div></blockquote>\n\nAh, so what you are saying is there's more to come  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nThat's fine: don't hang up the red robes yet -- although that was only Monty Python I gather, and they didn't wear this getup in real life. Pity.",
+   "id": 21761,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T11:50:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21759#p21759\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 03, 2026 10:13 am</span></cite>\nAs <strong class=\"text-strong\"><span>camelCase</span></strong> seems to be fairly standard across xTalks, can you stop WebTalk (webTalk, Webtalk ???) objecting to upper-case letters?\n</div></blockquote>\nWill look into that one as well. I've noticed you like to use uppercase for variables.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21759#p21759\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 03, 2026 10:13 am</span></cite>\nAND, re the tartan army:<br>\nThere's an Englishman rolls up to a hotel in Glasgow and asks, \"Can I have the Tartan room?\"<br>\nTo which the reply is, \"Yes, you can have the room, but in Scotland we eat pies not tarts.\"\n</div></blockquote>\nUnless they meant:<br>\nCan I have the tart 'n room. They might have wanted both.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21762,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T11:52:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Tut, tut: that was the original joke, and I softened it for the snowflakes hereabout.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 21766,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T17:13:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I do use upper case for variables because of my BASIC and FORTRAN background.<br>\n<br>\nHOWEVER, in an ideal situation, I'd use 'Headcase'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21767,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T17:15:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21767#p21767\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 03, 2026 5:15 pm</span></cite>\nI do use upper case for variables because of my BASIC and FORTRAN background.<br>\nHOWEVER, in an ideal situation, I'd use 'Headcase'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\nJust checking, but I inadvertently fixed that issue. (I'll run on a bit about that, further down)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10094\" class=\"postimage\" alt=\"uppercase-variables.png\"></dt>\n\t\t\t\t\t\t<dd>uppercase-variables.png (104.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/uppercase-variables-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Live demo here</a>.<br>\n<br>\nSo, the run-on part...<br>\nAt one stage, I had every variable being converted to lowercase. (Yes, I recognise this was the wrong approach -- it was easier at the time, and I was still thinking of how to handle it in one place, rather than having to change it everywhere).<br>\n<br>\nSo when I mention I'd inadvertently fixed it: I made it so it doesn't touch the case for variables. It only tries to check that for property names which have already been set as recognised ones defined in the syntax. In v248/(rolling release soon-to-be-v249). So it now doesn't do any variable case correction. <br>\nThe only other thing it now does -- it checks to see if a variable with the same name has been already created. If it has, then it'll prompt you (with the orange text) to ensure you are being consistent.<br>\nThis means that uppercase characters, lowercase, a MiXtUrEoFcAse is absolutely not interfered with.",
+   "id": 21768,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T17:44:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Re <strong class=\"text-strong\"><span>camelCase</span></strong>; I show this too my pupils at my school to encourage them to stop vaping: as I say, \"If you want to shorten your life at least do it in a cool way.\" Hey: you'd be surprised: I've had a good half-a-dozen children puking all over the floor!<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10095\" class=\"postimage\" alt=\"516944705_18466740019074380_6719659981509196042_n.jpg\"></dt>\n\t\t\t\t\t\t<dd>516944705_18466740019074380_6719659981509196042_n.jpg (182.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nA real Camel Case.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nI follow it up with this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10096\" class=\"postimage\" alt=\"horny.png\"></dt>\n\t\t\t\t\t\t<dd>horny.png (511.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd point out that my late, Bulgarian father-in-law, got quite a nasty bite from a horny male camel at the market in Al Ain, UAE.<br>\n<br>\n(no accounting for tastes.)",
+   "id": 21769,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-03T17:50:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI had every variable being converted to lowercase. (Yes, I recognise this was the wrong approach\n</div></blockquote>\nwell no I wouldn't want my tThisIsALLMINE to be changed into tthisisallmine or even tThisIsAllMine in my scripts if that's what you mean - but I would dearly love for those to all mean the same thing whenever the variable is parsed,' cos I hate case-sensitive variables - but will live with it.<br>\n<br>\nand I really really REALLY hate textColor and textcolor being different properties, and I'm not sure I can live with it. So much time wasted on whacking those moles.",
+   "id": 21783,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-04T13:21:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21783#p21783\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 04, 2026 1:21 pm</span></cite>\nand I really really REALLY hate textColor and textcolor being different properties, and I'm not sure I can live with it. So much time wasted on whacking those moles.\n</div></blockquote>\n\nI may not have explained myself at all well here.<br>\nFor known syntax, such as in this example, it now won't care (will output the computed RGB value of 'Red')<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the backgroundColor of me to \"Red\"\n   put the backgroundcolor of me\nend mousedown</code></pre></div>\n\nNo orange warning would result.<br>\nBut it would for something that is a non-standard (custom property) like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"why\" into myBreadIsStale\n   put mybreadisstale\nend mousedown</code></pre></div>\n\nThis would still work, but it would be <strong class=\"text-strong\">intentionally</strong> annoying:<br>\n<em class=\"text-italics\"><span style=\"color:#ffa502\">Did you mean \"myBreadIsStale\" instead of \"mybreadisstale\"? [in button \"New button 1\", mousedown, line 2]</span></em>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>why</code></pre></div>",
+   "id": 21787,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-04T14:50:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "actually it's not case sensitive variables so much as properties - but probably only because I have been working so much with settings properties. Maybe it's the fact we are somewhere between strict case sensitive and case insensitive that I sometimes get confused. Never mind, I shall get used to it.",
+   "id": 21808,
+   "notices": [],
+   "subject": "Re: transparent objects, resize, labels, groups",
+   "time": "2026-05-05T12:16:36+00:00"
   }
  ],
  "title": "transparent objects, resize, labels, groups"

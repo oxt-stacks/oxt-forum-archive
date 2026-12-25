@@ -1,0 +1,47 @@
+{
+ "forum": 28,
+ "id": 2122,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10914\" rel=\"nofollow ugc noopener\">locBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(63.2 KiB) Downloaded 10 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here is a bug which is rather amusing<br>\n<br>\nI have an image \"Jack\". I run the following script. What do you expect happens to the image?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   repeat with i=1 to 50\n      put the loc of image \"Jack\" into tLoc\n      set the loc of image \"Jack\" to tLoc\n   end repeat\nend mouseup\n</code></pre></div>\nI bet you didn't guess the image moves 50 pixels right.<br>\n<br>\nReason: I guess because the image has odd width.<br>\nWorkaround until fixed: use the topLeft instead of the loc, thus avoiding accumulated rounding errors",
+   "id": 23621,
+   "notices": [],
+   "subject": "loc bug",
+   "time": "2026-08-07T13:43:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I can confirm exactly that.<br>\nAnd it is exactly as you say. Make the image 66px and it's fine.<br>\nThis is because webtalk and browsers can indeed do sub-pixel rendering, but this is turned off (it's set to round) to stop you having to see: 44.43 in the inspector for example. There are also many Microsoft Edge fixes in place to force rounding to be on and decimals to be off.<br>\n<br>\nSo yes, when it tries to split 67 (as using the loc would get the mid-point), it'll come down on either side and visually hop-across when in a repeat loop. I don't have an immediate answer of how best to fix this, other than to store the loc before the repeat loop and set it back afterwards. A bit hacky though.<br>\n<br>\nEither that or we do bit-wobbling  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> <br>\nso that if we are in a repeat loop, we move 1px to the left then 1px to the right (back and forth / wobbling)",
+   "id": 23663,
+   "notices": [],
+   "subject": "Re: loc bug",
+   "time": "2026-08-08T13:53:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I now see things like<br>\n25.5,100<br>\nin the loc property - so did you change this? This fixes the bug of course<br>\n<br>\nI don't see anything wrong with have reals as values for loc co-ordinates; surely that is what LCC does, certainly what for example is done in Swift for Mac apps. For high resolution screens that is what you surely *must\" do . Leave it to the OS or Browser engine to locate the correct position on the screen.",
+   "id": 23689,
+   "notices": [],
+   "subject": "Re: loc bug",
+   "time": "2026-08-10T13:48:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23689#p23689\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 10, 2026 1:48 pm</span></cite>\nI now see things like<br>\n25.5,100<br>\nin the loc property - so did you change this? This fixes the bug of course\n</div></blockquote>\nNope, I haven't touched it.<br>\n<br>\nAttempting to run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the loc of button \"New button 1\" to 25.5,100</code></pre></div>\n\nThis is set to 25,100 which I can confirm with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the loc of button \"New button 1\" -- 25,100</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23689#p23689\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 10, 2026 1:48 pm</span></cite>\nI don't see anything wrong with have reals as values for loc co-ordinates; surely that is what LCC does, certainly what for example is done in Swift for Mac apps. For high resolution screens that is what you surely *must\" do . Leave it to the OS or Browser engine to locate the correct position on the screen.\n</div></blockquote>\n\n<br>\nThere was a reason I didn't, it was related to a bug report. I'll see if I can find it.",
+   "id": 23692,
+   "notices": [],
+   "subject": "Re: loc bug",
+   "time": "2026-08-10T14:25:30+00:00"
+  }
+ ],
+ "title": "loc bug"
+}

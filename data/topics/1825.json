@@ -201,6 +201,890 @@
    "notices": [],
    "subject": "Re: Can't install OXT Lite 1.14 on Linux",
    "time": "2026-02-04T20:26:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, something I've done then  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> <br>\nBut then, may have just been something I've caused simply by rebuilding the engine with updated libraries.<br>\n<br>\nI have set up a Kubuntu 25 Plasma linux machine, so will crack on with debugging the engine there - (that'll probably begin on Friday).",
+   "id": 19660,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-04T20:43:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have been busy today - messing around (playing?) with the Linux engine source.<br>\n<br>\nFirstly, didn't realise how broken this was under Kubuntu until you told me.<br>\n<br>\nSecondly, discovered that the GTK2 version was a 'non starter'. Literally. Would not start at all.<br>\n<br>\nSimilarly, I can't run LiveCode Communuty 9.6.3 either on Kubuntu 25.10, Plasma 6, (Wayland).<br>\n<br>\nSo, have been busy with what I hope is a successful GTK3 build now:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9226\" class=\"postimage\" alt=\"Screenshot_20260206_143151.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260206_143151.png (370.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9227\" class=\"postimage\" alt=\"Screenshot_20260206_142553.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260206_142553.png (545.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nParticularly, I focused on eliminating the crashes when clicking through the preferences, and the script editor. Seems stable.<br>\n<br>\n<a href=\"https://mega.nz/file/9S0WWD5R#OjLtu3EKEoNaeAuNeXKHztWKX2waoFIuQ1US3s6OshM\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please can you test, by putting this engine</a> in the normal place, the OpenXTalk root folder (replacing the defunct GTK3 version if you like).<br>\n<br>\nI'm off to go test this same GTK3 build back on Mate linux a bit later, just to check I've not borked something there.",
+   "id": 19697,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T16:36:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As our friends were ONLY testing LC against Ubuntu 14 something while claiming LC would work on 'Linux' (a bit like stating size X shoes will fit everyone) we should not be surprised.",
+   "id": 19699,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T17:37:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "...Oops, I did it again!....<br>\n(sing along if you like)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nI fixed this in Kubuntu (I think). Works a treat on my test system here.<br>\nSo, took the compiled engine back over to my Linux mate system.<br>\n<br>\nFirst issue - that distro currently uses glibc2.39 (although 2.41 is available, I just haven't updated yet).<br>\nBecause I compiled the engine on Kubuntu with glibc 2.42, it now needs glibc 2.42.<br>\n<br>\nHmph....<br>\nOkay then - copied the source back over to the linux mate machine. Compile there. Okay, builds fine.<br>\nBut, then won't run. Says there's an invalid linker symbol all of a sudden.<br>\n<br>\nThen I found out why:<br>\n<br>\nThe linker, the last step in compiling and building the engine - the ld program version 2.42 in Mate Linux has a bug where it incorrectly relaxes binary symbol relocations on push instructions. (You might think: eh?) - but essentially, It was converting:<br>\n<br>\npush [GOT address of linkei] &gt; call linkei (jumping to a static variable in BSS as if it were code)<br>\npush [GOT address of linksi] &gt; call linksi (same problem)<br>\n<br>\nThis caused a SIGSEGV (Segmentation fault) in MCField::mdown() when calling locmark() — the reference param's addresses were being \"called\" instead of \"pushed\". Nothing had changed in code. This is purely the difference between compiling under Mate Linux and Kubuntu linux (with different ld versions). (MADDENING!)<br>\n<br>\nI added \"-Wl,--no-relax\" to the linker flags in engine.gyp for both the IDE and standalone targets. This disables the buggy linker relaxation optimisation. (stops \"R_X86_64_GOTPCRELX\" errors).<br>\n<br>\nIn english, this means that there's yet another binary for me to go and now copy BACK to the Kubuntu machine and test it again over there, to make sure it runs in the other direction... I will not be beaten by this.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19699#p19699\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 5:37 pm</span></cite>\nAs our friends were ONLY testing LC against Ubuntu 14 something while claiming LC would work on 'Linux' (a bit like stating size X shoes will fit everyone) we should not be surprised.\n</div></blockquote>\n\nThere's a specific reason they kept to a really old version of Ubuntu 14. Well, several in fact.<br>\nUbuntu 14 pre-dated any GTK3 stuff.<br>\nThey were only aiming for GTK2 - so they could continue to compile on the oldest version of ubuntu quite happily, knowing that everyone would likely have a newer glibc in their system by that point (when everyone else moved on to Ubuntu 16, 18 and so on...) This sidestepped the problem of making sure they didn't use a higher glibc than what their users had.<br>\n<br>\nThis has the negative side effect that the compile machine they used has to stay on Ubuntu 14, so all other libraries are also out of date too - so if there were any security patches (which of course, there were), these never made it into the compiled version. Even LCC 9.6.3 seems to have been built by an old Ubuntu. That explains why.<br>\n<br>\nThis also meant that they never had any ld linker version errors, because they were always aiming for a really old version. The bar was set intentionally low, if you like. <br>\n<br>\nBecause glibc can't be embedded, it's a system component. (The alternative would be a bit like trying to embed the equivalent of Quartz or the entire Metal framework on MacOS within each app!) -Not practical. As well as a whopping file size, there's license restrictions preventing that.<br>\n<br>\nSO... what to do.<br>\nCompile for GTK3 on a slightly older version of linux which is GTK3 capable, but not bleeding-edge. With glibc 2.39, <a href=\"https://mega.nz/folder/kbFUwApK#0IGw6Zq43BckUI1wHC5DLw\" class=\"postlink\" rel=\"nofollow ugc noopener\">which Is what I've just done</a>.<br>\n<br>\nThen, later on, I'll go test this engine compiled with glibc 2.39 on the newer kubuntu machine again... just to make 100% sure that BOTH now work....  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"><br>\n<br>\nAh, you might think - but what about people on old versions of Linux?<br>\nLike anyone with older gLibc 2.36 (glibc doesn't move that fast in version numbers, as you can tell).<br>\nFor people with older linux distros, this is why I'll still supply the older GTK2 version. This will eventually be phased out. Not by me, but when GTK2 support is fully dropped by various distros (I'm just getting pre-prepared for the change).",
+   "id": 19701,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T17:41:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19701#p19701\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 5:41 pm</span></cite>\nThen, later on, I'll go test this engine compiled with glibc 2.39 on the newer kubuntu machine again... just to make 100% sure that BOTH now work....  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">\n</div></blockquote>\n\nYes, my logic holds true (for this at least), so can confirm the last build works on Mate Linux with GTK3 and also Kubuntu Plasma in GTK3 (wayland) too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9228\" class=\"postimage\" alt=\"Screenshot_20260206_190954.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260206_190954.png (641.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTest and compile machine for this last engine version:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9229\" class=\"postimage\" alt=\"Screenshot_20260206_191649.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260206_191649.png (59.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo, if in doubt - the short version of all this is: <a href=\"https://mega.nz/folder/kbFUwApK#0IGw6Zq43BckUI1wHC5DLw/file/JekmSSKY\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try this in Kubuntu</a> (or any other GTK3 compatible distro WITH glibc 2.39 or greater). Let me know if you have a distro it's NOT working in (I'm sure there are others!)<br>\n<br>\nHow do you know what version of glibc you're running?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ldd --version</code></pre></div>",
+   "id": 19703,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T19:17:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Tom, I tried the new exe in Kubuntu/Plasma and it worked fine - many thanks! No crashing, can use Preferences, no more freezing/stuttering in SE and Message Box. <br>\n<br>\nI would just say that although there have been problems, in general switching from Windows to Linux has made a great difference with OXT (or LC) as far as performance is concerned - much snappier, also font rendering is better. <br>\n<br>\nOne thing: my Preferences seem to have gone all fixed-width:<br>\n<br>\n<img src=\"https://i.postimg.cc/nh4bPWw8/Screenshot-20260206-204723.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nThe problem with scrolling through the script editor is much, much better. There's still some \"momentum\" if you hold down the up or down arrow for a length of time - ie when you stop, the scrolling keeps going. This will sound odd, but it seems to be worse when scrolling up than scrolling down... <br>\n<br>\nBut this is all quite minor. Basically it's improvements all round. Cheers!",
+   "id": 19707,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:02:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The fixed width font thing... is um, interesting  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nHope it remains stable for you, but please let me know if not. The GTK3 version is something I'm still actively adding to.<br>\n<br>\nI think it's important to bring the linux engine up-to-par with MacOS / Windows. The script editor is lightning fast on Mint Linux, MX Linux, and Void linux - so there might be something there in Kubuntu, slowing down UI rendering. Are you using a software or hardware compositor at the moment?<br>\n<br>\nI wonder, if you type this in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the effective textFont of the mouseControl</code></pre></div> -- but don't press ctrl &amp; return yet.<br>\n<br>\nPosition your mouse over that fixed-width / monospaced text in the preferences window, then press ctrl &amp; enter to trigger the message box command.<br>\n<br>\nWhat does the font name come back with?",
+   "id": 19708,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:09:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "It tells me \"Helvetica.\" Which I don't have of course. I also don't have Verdana or Calibri (any more), but that's what the effective font is of a number of fields in my stack, I have now learned, and these also show fixed width. (That's a very neat technique by the way - \"the property where the mouse is\").",
+   "id": 19709,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:32:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In the revPreferencesGUI stack, there's this script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>## Bug 17034\n   ## Restore the fixed-font-and-size settings that the stack was originally designed for\n   ## The theming changes in 8 make text too large to fit in available space\n   if the platform is \"Linux\" then\n      set the theme of this stack to \"legacy\"\n   else\n      set the theme of this stack to \"native\"\n   end if</code></pre></div>\n\nNot sure what this 'bug' relates to, but what happens if you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the theme of stack \"revPreferencesGUI\" to \"native\"</code></pre></div>\nDoes that 'fix' it? (if only temporarily until it's opened again?)",
+   "id": 19710,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:33:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Not sure where to get compositor settings. Used inxi to get this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Display: wayland server: X.org v: 1.21.1.18 with: Xwayland v: 24.1.6\n    compositor: kwin_wayland driver: X: loaded: modesetting unloaded: fbdev,vesa\n    dri: crocus gpu: i915 display-ID: 0</code></pre></div>\n\nIs that the kind of thing?",
+   "id": 19711,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:43:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19710#p19710\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 9:33 pm</span></cite>\nIn the revPreferencesGUI stack, there's this script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>## Bug 17034\n   ## Restore the fixed-font-and-size settings that the stack was originally designed for\n   ## The theming changes in 8 make text too large to fit in available space\n   if the platform is \"Linux\" then\n      set the theme of this stack to \"legacy\"\n   else\n      set the theme of this stack to \"native\"\n   end if</code></pre></div>\n\nNot sure what this 'bug' relates to, but what happens if you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the theme of stack \"revPreferencesGUI\" to \"native\"</code></pre></div>\nDoes that 'fix' it? (if only temporarily until it's opened again?)\n</div></blockquote>\n\nYes, this fixes it - and yes, just until you open it again.",
+   "id": 19712,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:47:07+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9231\" rel=\"nofollow ugc noopener\">revpreferencesgui.rev</a></dt>\n\t\t\t\t\t\t<dd>(305.67 KiB) Downloaded 85 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not sure why that if/else statement is there, referencing that bug. (It's part of the inherited mess of the IDE), however- I'd made that entire preferences stack wider and taller quite a while ago - so we can probably get rid of that 'theme' setting statement altogether.<br>\n<br>\nReplace:<br>\nrevpreferencesgui stack in:<br>\n/Toolset/palettes/revpreferencesgui.rev",
+   "id": 19713,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T21:53:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Seems erratic. Closed OXT, reopened, made new stack, set the \"native\" theme, Preferences now are still fixed width and stay like that. <br>\n<br>\nAs is  the confirmation button:<br>\n<br>\n<img src=\"https://i.postimg.cc/zfJR6979/Screenshot-20260206-215920.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nHovering with the mouse tells me the effective font here is \"usesystemfont\".",
+   "id": 19714,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T22:01:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Unfortunately, all over the IDE, there's mention of setting the textfont to \"helvetica\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textFont of this stack to \"Helvetica\"</code></pre></div>\n\nThis is in \"revanswerdialog.rev\", line 113, card 1 - which would explain the answer dialog.<br>\n<br>\nThere's also this in line 173 of card 1 of stack \"revaskdialog.rev\":\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textFont of this stack to \"Helvetica\"</code></pre></div>\n\nStupidly enough, in revCommonLibrary, line 1301:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>      case \"Linux\"\n         return \"Helvetica\"\n         break</code></pre></div>\n\nWhich is of course wrong!<br>\n<br>\nSo I've found those three instances, and that probably explains a lot of it.<br>\n<a href=\"https://freefontsfamily.com/helvetica-font-family/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Might be worth just downloading helvetica</a>! haha  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 19715,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T22:09:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "The new revpreferences file doesn't change things (so neither presumably would a new revanswerdialog.rev etc)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19715#p19715\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 06, 2026 10:09 pm</span></cite>\n<a href=\"https://freefontsfamily.com/helvetica-font-family/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Might be worth just downloading helvetica</a>! haha  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">\n</div></blockquote>\n\nThat sounds like much the easiest (and therefore best) solution! Been meaning to get some \"non-Linux\" fonts onto my system anyway.",
+   "id": 19716,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T22:15:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm writing this on MacOS Catalina at the moment, however - I'll attach these (so I can try them out in Kubuntu):<br>\n<br>\nThese go in:<br>\n/Toolset/palettes/\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9232\" rel=\"nofollow ugc noopener\">revaskdialog.rev</a></dt>\n\t\t\t\t\t\t<dd>(50.89 KiB) Downloaded 84 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9233\" rel=\"nofollow ugc noopener\">revanswerdialog.rev</a></dt>\n\t\t\t\t\t\t<dd>(56.88 KiB) Downloaded 70 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAnd this goes in:<br>\n/Toolset/libraries/\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9234\" rel=\"nofollow ugc noopener\">revcommonlibrary.livecodescript</a></dt>\n\t\t\t\t\t\t<dd>(58.26 KiB) Downloaded 80 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nI'll try them tomorrow at some point. I've gone for \"Liberation Sans\" in revCommonLibrary, as I'm guessing it's the most common - better than \"Helvetica\" anyway.",
+   "id": 19717,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-06T22:20:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Helvetica was the font I wrote my first Masters thesis with in 1995 . . .<br>\n<br>\nWhich is (no, surely not) a long time ago.<br>\n<br>\nWasn't Helvetica one of the standard fonts on MacOS 7.1?<br>\n<br>\nSo, why the fudge OXT should be looking for Helvetica on systems that do not resemble MacOS 7.1 in the slightest escapes me.<br>\n<br>\nThose 'funny' messages about setting the textfont to Helvetica (what 'cheese brain' ever thought there'd be Helvetica present on a Linux system?) can, surely, just be commented out.",
+   "id": 19721,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-07T09:14:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yeah, helvetica was never a standard font in Linux (the closest to a 'standard' font in linux, not that it really exists between various distros, is \"<a href=\"https://www.1001freefonts.com/d/9252/liberation-sans.zip\" class=\"postlink\" rel=\"nofollow ugc noopener\">Liberation Sans</a>\" these days) which is what I've gone with. (at least it's open source), whereas Helvetica is commercial.<br>\n<br>\n<img src=\"https://i.pinimg.com/originals/20/3b/6d/203b6db61edb38ecd60fcb9ccc74a781.png\" class=\"postimage\" alt=\"Image\">",
+   "id": 19722,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-07T09:58:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why 'go with' any font?<br>\n<br>\nSooner or later that will cause more blips.<br>\n<br>\nJust comment out all the 'set the textfont' gubbins and let the IDE fall back to everyone's system's default font.",
+   "id": 19725,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-07T12:37:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Not necessarily.<br>\nI tried that. If I don't specify a font, it seems to render the IDE in a sans font, like Times.",
+   "id": 19726,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-07T13:14:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Does that matter?<br>\n<br>\nOr can that be set in the preferences?",
+   "id": 19728,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-07T13:41:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "I jotted down a few notes as I used 1.14 on Kubuntu. This was using the current version as referenced here:  <a href=\"https://openxtalk.org/forum/viewtopic.php?t=1837\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?t=1837</a>. <br>\n<br>\nPrefererences now no longer using a fixed font (nor Helvetica), which is good. Ask and Answer still use fixed font.<br>\n<br>\nThe alt-tab process doesn't seem right (something I have never quite got used to, having to alt-tab <em class=\"text-italics\">within</em> an application).  The setup is: a stack, the script editor and the message box are all open. If I am in the script editor I can't alt tab back to the stack. Or rather: the stack has focus when I alt-tab to it, as I can see if I move the windows around, but the script editor stays in the foreground. So to get at the stack you have to either close the editor, or move it out of the way.<br>\n<br>\nThe message box doesn't appear in the alt-tab list at all, so if it's open you can't alt-tab back to it once you move away. If it's open and something else has focus I get it back by pressing ctrl-M twice. <br>\n<br>\nI checked this against LC 9.6.3. Alt-tabbing there works, ie it brings each window to the front as you alt-tab. The message box is shown in the alt-tab list. <br>\n<br>\nThere were some oddities. As part of the process of trying to get back to the window I wanted to be in, and moving other windows out the way, I minimised the script editor (you can set shortcuts per-window for this kind of thing. Linux is good for windows management, which comes in handy in this scenario). Went to the stack, minimised it as well - and it vanished. Checked this with \"put the visible of mystack\" and it was false. Somehow minimising the window had made it invisible... So I set the visible back to true. Panic over. This happened twice.<br>\n<br>\nPossibly related: there were a number of times when clicking in the message box sent it to the back. Again, you then have to shuffle windows around so you can get to it. The same thing happened a few times with the Property Inspector.<br>\n<br>\nStill on the Message Box. When it comes up whatever text was in it before is selected and the cursor is frozen. You have to click on the selected text before you can start using the cursor. This also happens sometimes when the cursor reaches the end of the current text.<br>\n<br>\nThis is all without using Backdrop. I have found Backdrop helps visually pull all the \"bits\" together, but there are still issues when alt-tabbing so I prefer not to use it.<br>\n<br>\nA few formatting issues: <br>\n<br>\n - the selection highlight is very nearly the same colour as the background (in Dark Mode), so you can't tell if something has been selected. I noticed LC uses the system-wide selection colour, which works well with Dark Mode.<br>\n<br>\n- the \"ghosted\" text in the message box looks very like the regular text, so it's hard to tell if what you see there is actual text waiting to be executed or just the proposed autocompletion<br>\n<br>\n-  the colours in the Project Browser are very low-contrast and hard to read:<br>\n<br>\n<img src=\"https://i.postimg.cc/43HXNXKH/Screenshot-20260213-200401.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nThese were just things I jotted down as I went along. It's turned out to be a bit more extensive than I anticipated... I haven't tried to fix anything or delve into the innards of .rev files or anything like that. Anyway hope it's of some use.",
+   "id": 19889,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-13T20:17:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is all of use - thank you for testing this out.<br>\nI have to admit, Kubuntu isn't my 'daily driver', so it's always handy to see what it's doing on other Linux distros.<br>\n<br>\nI've not really ever used alt-tabbing at all within the IDE. I suppose I have the luxury of a large enough screen that I don't have to worry about continuously moving things out of the way. But that's not really an answer.<br>\n<br>\nI'm surprised if the message box doesn't appear in the \"Window\" menu. (That should track whatever window is open), so that having to move windows out of the way to get to them, shouldn't ever be something you have to do. <br>\nIn fact, I specifically made sure that the \"Message box\" would always be listed in this \"Window\" menu:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local tWindow\n   -- added a few checks to return the visibility of the following 3 stacks in the window menu (tperry 26-4-24)\n   put sWindowMenuWindows into tWdListToShow\n   if revIDEPaletteIsVisible(\"Message Box\") is true then put tWdListToShow &amp; return &amp; \"!nMessage Box/|stack \" &amp; QUOTE &amp; \"Message Box\" &amp; QUOTE into tWdListToShow\n   if revIDEPaletteIsVisible(\"Tools\") is true then put tWdListToShow &amp; return &amp; \"!nTools/|stack \" &amp; QUOTE &amp; \"revTools\" &amp; QUOTE into tWdListToShow\n   if revIDEPaletteIsVisible(\"Project Browser\") is true then put tWdListToShow &amp; return &amp; \"!nProject Browser/|stack \" &amp; QUOTE &amp; \"revIDEProjectBrowser\" &amp; QUOTE into tWdListToShow\n   filter lines of tWdListToShow without empty\n   --</code></pre></div>\n\n(The \"Message Box\", the \"Tools\", and the \"Project Browser\") -- then it lists all the other windows you might have open.<br>\nAll that needs to be added here is the alt-Tab thing again.<br>\n<br>\nI seem to remember there was an issue with alt-tab at one stage. I seem to remember it might have been axed from the revMenubar at one time because it did strange things on MacOS. (Conflicting with something)...<br>\n<br>\nPerhaps worth seeing if I can add alt-tab back in as a shortcut in the window menu, essentially triggering the eqivalent of \"go next open stack\".<br>\n<br>\nThe script editor vanishing is a new one. I wonder if this is Kubuntu-specific? The reason I wonder that is I noticed that under my default test install of Kubuntu Plasma the other day, all minimised windows minimised down to a single icon (in what you could call the 'dock' / 'taskbar') - but is actually a panel with an \"applications\" applet - to be more accurate.<br>\n<br>\nI don't see that behaviour with Linux Mint, XFCE, or on Arch Linux (haven't tried Fedora) - but these minimise each window to their own respective icon. (There's probably a setting for how windows belonging to the same app are grouped - haven't investigated this in Kubuntu yet though).<br>\n<br>\nI think adding back the alt-tab would be really helpful there.<br>\n<br>\nWith the weird colours of the 'project browser', I would like to replace this with the updated version of the <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18413#p18413\" class=\"postlink\" rel=\"nofollow ugc noopener\">project browser lite</a> eventually, which Skids was working on - just need to know what to copy and where.<br>\n<br>\nI'll see if I can get the alt-tab thing to work again. (I am 90% it was removed for a good reason, and I'm another 5% sure that was due to a MacOS problem - but it was a few years ago now!)",
+   "id": 19892,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-13T21:34:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I know this is on MacOS and you specifically asked for Kubuntu - however there's a reason.<br>\n<br>\nMacOS is the most sensitive to IDE menu changes (so it makes sense to test this on MacOS -- if it works there without crashing, it'll work on Linux and Windows). - did this before with a small revmenubar change and completely caused an engine panic with a warning that the engine MUST shut down. (so I know it's a very real thing to watch for on MacOS) -- can't find the post now though as it's been lost amongst a load of other unrelated detritus and crapola.<br>\n<br>\nedit: aha, found it! (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5880#p5880\" class=\"postlink\" rel=\"nofollow ugc noopener\">took some digging</a>)<br>\n<br>\nAs you can see, I've added the alt-tab window cycling option, and I was thinking of grouping the windows like so:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9292\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 09.04.47.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 09.04.47.png (30.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow just spending time refining it...",
+   "id": 19900,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T09:30:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Are you going to upload the MacOS &amp; Linux versions of that so I can see what I can see?",
+   "id": 19903,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T12:55:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please check for updates again, specifically this button:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=9286\" class=\"postimage\" alt=\"Image\"><br>\n(This way, I don't have to get people to update the whole thing from Mega each time).<br>\n<br>\nSHOULD work on Linux (use the GTK3 version), and for MacOS too.<br>\n<br>\nI changed my mind. Using those grey submenus in my first window menu screenshot (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19900#p19900\" class=\"postlink\" rel=\"nofollow ugc noopener\">above</a> -- \"Open stacks:\",\"Common IDE windows:\") was problematic for MacOS.<br>\nI've gone back to this simpler approach:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9296\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 16.33.47.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 16.33.47.png (23.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: ALT-Tab (at least on Linux Mint) seems to work the same as it always did - shows the tab-switcher between open windows. I'll have to check on Kubuntu when I next get a chance.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9297\" class=\"postimage\" alt=\"alt-tab-mint.jpg\"></dt>\n\t\t\t\t\t\t<dd>alt-tab-mint.jpg (277.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19906,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T16:38:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Right:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9298\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.32.17.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.32.17.png (106.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMind you, that dark blue of Charcoal makes my eyes go all . . .  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9299\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.34.24.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.34.24.png (46.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOn quitting, restarting, and checking for updates again, I got a non-draggable windows down the bottom-right of my main monitor, and this uniformative thing under the MenuBar stacK;<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9300\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.35.50.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.35.50.png (55.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMacOS 12<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9301\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.38.25.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.38.25.png (51.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19907,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 5:39 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:35:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Keep going. You need to keep updating until this changes  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\nYou've not got the engine from the 10th of Feb if you get that error.<br>\nAs mentioned <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19872#p19872\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nPlease 'get info' in the finder on the OpenXTalk Lite version you are opening.<br>\nWhat does that say?",
+   "id": 19908,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:38:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This is what I get with that error message:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9302\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.39.55.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.39.55.png (58.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19909,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:40:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well that's bloody helpful. Your dock doesn't get out of the way!<br>\nJust hide your dock a second, then retry (I'll have to try and make it go over the top of the dock! -- oh, haha, you can't -- of course you can't!!)<br>\n<br>\n(I forgot that some strange people on MacOS don't have their dock set to auto hide)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nPlease also turn \"Script Debug Mode\" back on, so we can actually see the error, instead of that crappy revErrorDisplay dialog.<br>\n<br>\n(or just wait until v115, as it seems you are in a muddle).",
+   "id": 19910,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:42:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Well that's bloody helpful.</div></blockquote>\n\nThat's my prayer.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9303\" class=\"postimage\" alt=\"SS 2026-02-14 at 19.47.09.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 19.47.09.png (38.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMind you. bunging the dock away on the right-hand side of my right-most monitor didn't make that message any easier.<br>\n<br>\nAND that annoying error stack still crops up giving a fairly neg. impression.",
+   "id": 19911,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 5:50 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:49:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Try checking from the Window menu &gt; Check for updates.<br>\nWhat then?",
+   "id": 19912,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:50:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Try checking from the Window menu &gt; Check for updates.</div></blockquote>\n\nThat's how I did all the things I did above.<br>\n<br>\nStage 1: downloads 10 updates (as indicated).<br>\n<br>\nStage 2: quit and restart.<br>\n<br>\nStage 3: try updates from menu again.<br>\n<br>\nStage 4: daft error stack, and message about no updates in an unhelpful place.",
+   "id": 19913,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:52:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19913#p19913\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 5:52 pm</span></cite>\nThat's how I did all the things I did above.<br>\nStage 1: downloads 10 updates (as indicated).\n</div></blockquote>\nShould be 12.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9305\" class=\"postimage\" alt=\"12.png\"></dt>\n\t\t\t\t\t\t<dd>12.png (11.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nugh, what fun.<br>\nRight - please can you try this.<br>\n<br>\nReplace with this stack <strong class=\"text-strong\">attached</strong> in:<br>\nOpenXTalk-Lite.app/Contents/Tools/Toolset/palettes/updates/<strong class=\"text-strong\">updates.livecode</strong><br>\n<br>\nRestart and check for updates.<br>\nIf you get an error again, please let me know. You are looking for the \"Re-download\" button.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9304\" rel=\"nofollow ugc noopener\">updates.livecode</a></dt>\n\t\t\t\t\t\t<dd>(29.16 KiB) Downloaded 78 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nIf you get an error (either a script error, or the revErrorDisplay error), then I know what that is, but can go through that.<br>\nFailing all that, you'll just have to wait  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> - the fun of 'bleeding edge' updates eh?",
+   "id": 19914,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T17:57:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9306\" class=\"postimage\" alt=\"SS 2026-02-14 at 20.21.30.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 20.21.30.png (35.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis dialogue is above my dock.<br>\n<br>\nThe button 'Close' is unresponsive.<br>\n<br>\nThat dialogue took 4 minutes to close.<br>\n<br>\nSo, something not quite right there.",
+   "id": 19916,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 6:27 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:24:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you run this in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>_internal respring</code></pre></div>\n\nWhat happens?<br>\n<br>\nJust another thought - do you ALSO have pendingMessages turned OFF?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9308\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 18.30.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 18.30.20.png (5.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19917,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:26:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9307\" class=\"postimage\" alt=\"SS 2026-02-14 at 20.29.13.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 20.29.13.png (55.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThat's not rockabilly, that's square.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 19919,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 6:34 pm, edited 2 times in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:31:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>do you ALSO have pendingMessages turned OFF?</div></blockquote>\n\nNo: why would I: as have never understood what that's for anyway.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 19920,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:32:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah then despite downloading v1.14 - you downloaded it before the 10th of feb.<br>\n(I was changing it hourly at one point).<br>\nPlease get <a href=\"https://mega.nz/folder/EHkVSYCJ#QskoQCVTFZma2QXeCRPG9Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">the updated one from Mega</a>.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9309\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 18.34.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 18.34.17.png (15.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19921,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:32:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Objously: doing that right now.<br>\n<br>\n<a href=\"https://youtu.be/NCRhngn0P0Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/NCRhngn0P0Q</a>",
+   "id": 19922,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:35:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm still trying to work out why on earth it would take 4 minutes (!) to close that dialog (as opposed to 5 seconds!)",
+   "id": 19923,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:36:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "'Tis not my day:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9310\" class=\"postimage\" alt=\"SS 2026-02-14 at 20.37.34.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 20.37.34.png (23.88 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9311\" class=\"postimage\" alt=\"fruz.jpeg\"></dt>\n\t\t\t\t\t\t<dd>fruz.jpeg (7.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nDamn, Am I glad that I don't have children of that age to drag to the cinema to watch that sort of thing.<br>\n<br>\nCome to think of things, when our children were that age we lived in a small, quiet, Arabic town, so our Thursday morning (Islamic weekend Thursday-Friday) was to take the boys down to the market and pick out a cow, and while the boys held its ears the slaughterman would cut its throat, and we'd help butcher the beast and pack the meat into the boot of our car and go home, and invited our Indian friends from across the way for a slap-up barbeque: always best slow cooked on a big pile of camel dung . . . a whole lot better, and a whole lot better than Disney distortions with preternatural big eyes.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nAha: unfruzz and downloaded:<br>\n-<br>\n<a href=\"https://youtu.be/BJQSpmVBUSw?list=RDg5aHCh-5CR8\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/BJQSpmVBUSw?list=RDg5aHCh-5CR8</a><br>\n<br>\nOooer:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9312\" class=\"postimage\" alt=\"SS 2026-02-14 at 20.41.59.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 20.41.59.png (41.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nGoing to bung my current thing in a folder first . . .",
+   "id": 19924,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 6:48 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:40:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19924#p19924\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 6:40 pm</span></cite>\n'Tis not my day:\n</div></blockquote>\n\nWhat version of MacOS were you running again?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nNot Tahoe is it?<br>\n<br>\nAh, good - that's encouraging.<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=9312\" class=\"postimage\" alt=\"Image\"><br>\nThat implies you definitely had an older version. (you were super-keen on that download button!)",
+   "id": 19925,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:43:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No: this machine is running MacOS 12 (American ripoff Cheddar Cheese) . . .<br>\n<br>\nRight: starting that up now: as usual, first start is always a slow thing.<br>\n<br>\nBlast, again:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9313\" class=\"postimage\" alt=\"SS 2026-02-14 at 20.54.54.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 20.54.54.png (218.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nthat I used <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo spctl --master-disable</code></pre></div>\n\nshould mean that that works.",
+   "id": 19926,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 6:56 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:49:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19926#p19926\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 6:49 pm</span></cite>\nNo: this machine is running MacOS 12 (American ripoff Cheddar Cheese) . . .\n</div></blockquote>\nAh, okay - that's a relief. I'd head Tahoe also had lots of networking issues... so I did wonder.<br>\nI'm on Snowman here, but also tested on Catalina.",
+   "id": 19927,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T18:51:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "See, this gatekeeper inferference from Apple is exactly what is going to put people off using OXT Lite on MacOS.<br>\nUntil we get a developer certificate, I can't see a nice way around that.<br>\n<br>\nI wonder why you can't open it? - you were right, really not your day today!",
+   "id": 19928,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:00:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Turns out that, after having done the 'sudo spctl --master-disable' you have to lock the privacy settings . . .<br>\n<br>\ni.e. do everything in a rigid, fixed order.<br>\n<br>\nWell, futter me with a fishfork:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9314\" class=\"postimage\" alt=\"SS 2026-02-14 at 21.03.02.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-14 at 21.03.02.png (47.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAgain, having run your Applescript . . .",
+   "id": 19929,
+   "notices": [
+    "Last edited by richmond62 on Sat Feb 14, 2026 7:04 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:02:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19929#p19929\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 7:02 pm</span></cite>\nTurns out that, after having done the 'sudo spctl --master-disable' you have to lock the privacy settings . . .<br>\ni.e. do everything in a rigid, fixed order.\n</div></blockquote>\n\nThat's ridiculous. (No, I <strong class=\"text-strong\"><em class=\"text-italics\">do</em></strong> totally believe you - but ridiculous that it's THAT controlled!)<br>\nPerhaps we should have tested this on Linux first?<br>\n<br>\nDoes MacOS also need a restart, or is it confused because you've now got multiple copies of the same app?<br>\nIf anyone wonders why I went the browser route with Webtalk, well this kind of stuff really speaks volumes.<br>\n<br>\nWe do need a better plan for MacOS though - that's evident if it's going to run without all this BS each time.<br>\n<br>\nCuriously, on my CrapOS Snowman, I've not disabled System Integity Protection (didn't have to go that far), just have it set to allow from anywhere (same as you).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9315\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 19.18.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 19.18.02.png (74.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<img src=\"https://www.tsites.co.uk/otherstuff/crapOS.png\" class=\"postimage\" alt=\"Image\">",
+   "id": 19930,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:03:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19928#p19928\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 7:00 pm</span></cite>Until we get a developer certificate</div></blockquote>\n\nI'd be willing to chip in a few dollars towards this.",
+   "id": 19931,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:19:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "hi Tom<br>\n<br>\nglad my notes were of use and thanks for taking a look at this. <br>\n<br>\nI updated my OXT Lite installation (glad to become aware of this feature!) and opened up a session. This has a stack (\"Scratch\"), message box and script editor all jostling for elbow room on my 14\" screen... I've taken a screenshot of the screen as I press alt-tab:<br>\nopen and<br>\n<img src=\"https://i.postimg.cc/ydPYn6C4/Live-Code-002.png\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nYou can see that although the message box is open, it does not appear in the alt-tab list. As I alt-tab between the windows that do appear in the list, they each get focus, but do not come to the fore (obviously this does not apply visually to the command bar - I know it has focus because commands like alt-F, alt-E etc now become operative). Effectively it's a contest between the stack window and the script editor window. Usually it's the script editor that ends up in the foreground and won't budge, but sometimes it's the stack window.<br>\n<br>\nUsing native KDE commands to list all open windows, the message box does not appear. However when I used Shutter to take the screenshot, it has an option to take a screenshot of a specific window, and in that popup box the message box is listed. <br>\n<br>\nTo clarify: it was the stack that \"disappeared\", ie had  its visibility set to \"false\" after being minimised. I can pretty reliably reproduce it by having the stack and the script editor both open, then minimising both of them. The stack then becomes invisible and no longer appears in the list of windows. I get it back by doing \"set visible of stack 'Scratch' to true\".",
+   "id": 19932,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:29:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Let me switch over to Kubuntu and give this a whirl.... I'll come back to you on this...",
+   "id": 19933,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:33:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Right, so did the updates - all good (this machine hasn't been used for a week - and the battery is bad):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9316\" class=\"postimage\" alt=\"Screenshot_20260214_194456.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260214_194456.png (792.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI called up a new stack, the message box, a script editor window:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9317\" class=\"postimage\" alt=\"Screenshot_20260214_194820.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260214_194820.png (468.37 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nLike you, I notice that the \"Message Box\" window does not appear in the alt-tab menu at all:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9318\" class=\"postimage\" alt=\"Screenshot_20260214_194926.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260214_194926.png (913.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever, I don't have the option to minimise the \"Message Box\" at all:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9319\" class=\"postimage\" alt=\"Screenshot_20260214_195040.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260214_195040.png (84.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThankfully, the \"message box\" button on the toolbar can at least hide and show it reliably it seems.<br>\nI can't minimise it here, so I don't know if it becomes visible after it's been minimised for you - when you click that toolbar button?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9321\" class=\"postimage\" alt=\"Screenshot_20260214_201127.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260214_201127.png (41.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19934,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T19:54:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It's my bed time in these parts: but I'll definitely have a go at getting that version up and running on MacOS 12 tomorrow.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9320\" class=\"postimage\" alt=\"bedtime.jpeg\"></dt>\n\t\t\t\t\t\t<dd>bedtime.jpeg (7.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19935,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T20:06:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just checking in Windows 11.<br>\nUpdates fine, but again - alt and TAB, brings up the Windows window switcher. No message box. (or updates stack), so these window types don't get included.<br>\n<br>\nPerhaps need to make it another shortcut other than ALT-Tab for other OS's?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9322\" class=\"postimage\" alt=\"Screenshot 2026-02-14 212309.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 212309.png (495.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19936,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T21:26:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Might as well go for MacOS Catalina too (back when the OS was good!)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9323\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 21.38.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 21.38.27.png (377.54 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nALT-TAB working as intended here. (and updates, and no gategeeper shizzle)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9324\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 21.47.24.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 21.47.24.png (15.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo ALT-TAB seems to work on MacOS, but that's all. Will need to come up with an alternative shortcut so that it follows the same pattern on all other OS's tested above - and one that doesn't conflict with anything else...",
+   "id": 19937,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T21:47:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "... and coming back full-circle, completing my testing journey for tonight - Sonoma (ARM mac):<br>\n<br>\nSeems to be working as I'd expect.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9325\" class=\"postimage\" alt=\"Screenshot 2026-02-14 at 21.53.16.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-14 at 21.53.16.png (628.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19938,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T21:54:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In none of that testing though, did I find that minimising the stack I was working on, made it disappear.<br>\nNot even on Kubuntu. But then I seem to have a slightly different Kubuntu setup than you? I notice my alt-tab switcher shows icons, whereas yours is a list (but that's probably just an option somewhere that I've not gone into).<br>\n<br>\nI did note there were lots of additional options (rulesets) of how Kubuntu can also control a window (making it appear/disappear from the switcher) - essentially being able to override any window pattern with any behavior you want. -- setting visibility, opaqueness, even custom outer glows/drop shadows/desaturation filters etc.<br>\n<br>\nDidn't seem to do much in testing within OXT Lite and the IDE windows, so not sure if it knows how to handle these.<br>\n(I had hoped that it might be a way to solve it for that distro).<br>\n<br>\nI hope that changing the shortcut from alt-tab to something else would help. Do you have any suggestions as to what you'd like that to be? - as always, open to suggestions on that.<br>\n<br>\nThe only other Linux OS I've got access to, but not tried it on yet, would be Sparky Linux. But that's perhaps for another day. I have no reason to doubt it would work though - that's always been as solid as a rock.",
+   "id": 19939,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:08:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19934#p19934\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 7:54 pm</span></cite>\nHowever, I don't have the option to minimise the \"Message Box\" at all:<br>\n<br>\nScreenshot_20260214_195040.png<br>\n<br>\nThankfully, the \"message box\" button on the toolbar can at least hide and show it reliably it seems.<br>\nI can't minimise it here, so I don't know if it becomes visible after it's been minimised for you - when you click that toolbar button?<br>\n<br>\nScreenshot_20260214_201127.png\n</div></blockquote>\n\nNo, I can't minimise the message box either, as in your screenshot that option is greyed-out. There's no problem with the message box button or ctrl-M. <br>\n<br>\nWhen I was using LiveCode and OXT Lite on Windows I had similar problems with the command bar - is that the right term? The menu bar along the top. As I was alt-tabbing about it would sometimes get \"lost\" - this happened especially if I was using the Backdrop I think. So I created a plugin where F12 would turn the command bar off and on again. Effectively it was a \"bring back the command bar\" key. I was quite happy with that - I may make something similar for the message box and the script editor for when there are focus problems. I've also made a keyboard shortcut in Plasma for \"keep window on top\", so if a focused window is staying in the background I can bring it to the front.  Basically as long as I've got hotkeys I'm happy.",
+   "id": 19940,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:14:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "So I suppose basically what I'm saying is that although I would like alt-tabbing to work, from my own point of view I'm happy to find ways round it. KDE Plasma and OXT both provide such ways (shortcuts and the like) so that's fine. But from a general usability perspective you may come to a different conclusion.",
+   "id": 19941,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:18:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I would love ALT-Tab to work on Linux and on Windows - for individual windows within the IDE. However, I seem to be fighting the OS on both Linux and Windows (a battle I will never win), so the only way I can think around it currently is to have some kind of alternative shortcut. Can't use FN (function), but could possibly use ctrl shift tab... not sure how the other OS's would play with that (or if it's taken by anything else).",
+   "id": 19943,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:27:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "CTRL+TAB and CTRL+SHIFT+TAB cycle through the open tabs in script editor",
+   "id": 19944,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:37:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hmmm, okay - can't use that then!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 19945,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-14T22:38:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Good afternoon (12.15 round these parts): even if nothing else I had a good night's sleep, followed by some necessary woodwork . . .<br>\n<br>\nSo:<br>\n<br>\n1. Restarted my iMac MacOS 12 and attempted to start up OXT Lite 1.14 latest version and got the \"it's bust\" message again.<br>\n<br>\n2. Deleted OXT Lite 1.14 latest version.<br>\n<br>\n3. Installed OXT Lite 1.14 latest version, again, from the DMG.<br>\n<br>\n4. 'Usual' initial slow startup . . .<br>\n<br>\n5. The \"it's bust\" message again.<br>\n<br>\n6. Reverted to OXT Lite 1.14 previous version.<br>\n<br>\n7. Deleted DMG of OXT Lite 1.14 latest version.<br>\n<br>\n8. Poured myself a glass of whisky: it being Sunday, a spot of spirituality never went amiss.",
+   "id": 19947,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T10:19:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I would like to suggest that on the MEGA page the previous version replaces the latest version for Mac licketty-split, at least until that problem has been sorted out.<br>\n<br>\nThis sort of 'happening' will bend a fair few potential new users' willies out of shape (regardless of their gender).",
+   "id": 19948,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T10:26:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19948#p19948\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 15, 2026 10:26 am</span></cite>\nI would like to suggest that on the MEGA page the previous version replaces the latest version for Mac <strong class=\"text-strong\">licketty-split</strong>\n</div></blockquote>\n<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\nReplacing the intel version now (with the NEW one though) -- not convinced it's a problem with the OXT Lite version at all, rather it being a specific thing with your mac. Will test tomorrow on MacOS 12 since that's the system you are also on. (give it about 30 minutes from when you read this post before downloading), as everone is bored and online here - so internet is crawling.",
+   "id": 19949,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:01:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>it being a specific thing with your mac.</div></blockquote>\n\nEscapes me as I had no problem whatsoever installing the previous version.<br>\n<br>\nMind you . . . quite why the \"Install anything from anywhere\" setting vanished from Security &amp; Privacy this morning also escapes me.<br>\n<br>\nSo, B*gger a Badger, doing the old<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo spctl --master-disable</code></pre></div>\n\nagain . . .<br>\n<br>\nDownloading the DMG again . . .<br>\n<br>\nWell: the thing works:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9327\" class=\"postimage\" alt=\"SS 2026-02-15 at 13.27.50.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-15 at 13.27.50.png (138.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nBut, only seriously <strong class=\"text-strong\"><span>Hardboiled Types</span></strong> are going to be prepared to gothrough all (or even part) of that rigmarole.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<strong class=\"text-strong\"><span><br>\nNow</span></strong>: let's try the updater . . .",
+   "id": 19950,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:10:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9328\" class=\"postimage\" alt=\"SS 2026-02-15 at 13.31.33.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-15 at 13.31.33.png (43.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nBut, again, that appeared in the bottom-right hand corner of my main monitor, and I feel sure it would be much better to appear 'slap-bang' under the MenuBar stack.",
+   "id": 19951,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:33:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Maybe I'm a bit thick, but previously doing this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo spctl --master-disable</code></pre></div>\n\nhas meant that this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9329\" class=\"postimage\" alt=\"SS 2026-02-15 at 13.35.56.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-02-15 at 13.35.56.png (93.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nhas persisted between reboots.<br>\n<br>\n<strong class=\"text-strong\"><span>?</span></strong>",
+   "id": 19952,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:37:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19931#p19931\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 7:19 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19928#p19928\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 14, 2026 7:00 pm</span></cite>Until we get a developer certificate</div></blockquote>\nI'd be willing to chip in a few dollars towards this.\n</div></blockquote>\nI think all mac users experiencing the OXT agro with Apple's OS would probably chip in a few dollars. (And that's exactly what Apple wants of course) - $<a href=\"https://developer.apple.com/support/compare-memberships/\" class=\"postlink\" rel=\"nofollow ugc noopener\">99</a> (I doubt that translates to £72.50 though).<br>\n<br>\nOh yeah, of course - that's per year. (Guaranteed revenue stream again  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">)",
+   "id": 19953,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:40:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am not sure how many of us Europeans feel like chipping in 1¢ to anything that is currently in Trumpland.<br>\n<br>\n<a href=\"https://www.axios.com/2025/01/03/tim-cook-apple-donate-1-million-trump-inauguration\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.axios.com/2025/01/03/tim-co ... auguration</a><br>\n\n<blockquote class=\"uncited\"><div>Apple CEO Tim Cook will personally donate $1 million to President-elect Trump's inaugural committee, sources with knowledge of the donation tell Axios.<br>\n<br>\nWhy it matters: The donation reflects a long, collaborative relationship between Trump and Cook that included many meetings during Trump's first term, and dinner at Mar-a-Lago last month.</div></blockquote>\n\nIf you want to pay for Donald Trump's Gold Lamé posing briefs; be my guest, but count me out.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9331\" class=\"postimage\" alt=\"Trump-Cook-Love.jpg\"></dt>\n\t\t\t\t\t\t<dd>Trump-Cook-Love.jpg (380.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis is probably why, in recent photos, Tim Cook has orange patches on his cheeks . . .",
+   "id": 19955,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T11:52:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "<a href=\"https://github.com/alienator88/Sentinel\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/alienator88/Sentinel</a><br>\n<br>\nThis is a smart app that goes behind the MacOS to unlock unsigned apps without CLI or searching through settings. Since it is open source, perhaps one of our resident wizards could peer into the entrails and figure out how it does the magic and copy the technique to build and \"installer\" for the Mac.<br>\n<br>\nI just downloaded the latest 1.14, ignored the script and installation instructions and just dropped the app from the DMG onto Sentinel. It offered me several options including turning off Gatekeeper completely, but just chose to liberate OXT, and then dropped it into my Applications folder. It then ran happily on Tahoe 26.3 without any warnings or dialogues. <br>\n<br>\nThis really takes the sting out of running whatever you want on your own hardware, so I hope the same technique can be used to simplify OXT on Mac without going through Apple.",
+   "id": 19974,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T18:48:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That is really magical!<br>\n<br>\nIf you do a bit of poking around you'll find earlier versions that work for earlier versions of MacOS.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\nVersion 2.0 functions on MacOS 12 Monterey.",
+   "id": 19976,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T19:02:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's very interesting. (Good find!)<br>\nThere's a catch-22 with any app \"inspired by this\". If Sentinel runs without being challenged on MacOS, then it's probably codesigned with a developer certificate itself (otherwise, how could it run unchallenged).<br>\n<br>\nIf we made some OXT installer code \"inspired by\" Sentinel, I may be able to work that into a MacOS installer - but then it becomes an app itself which Apple will put up the same gatekeeper warning for, so we go around in circles.<br>\nI wonder at least if it's possible to add Sentinel (or a perma-link URL mirror to it at least), so that the readme can talk people through removing the restriction for OXT.",
+   "id": 19981,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T19:34:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "That would be second best, but more straightforward than the current juggling. <br>\n<br>\nI understand your point about Sentinel being signed already to allow the magic, so maybe we can’t borrow it. But for now it works like a charm for me.",
+   "id": 19982,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T19:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like this too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9352\" class=\"postimage\" alt=\"Screenshot 2026-02-15 at 19.44.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-15 at 19.44.27.png (32.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo as long as we don't modify it, we can probably include it on the MacOS DMG directly!<br>\n<br>\nCreating a DMG of the unmodified program\t<img alt=\"✅\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg\"><br>\nDistributing that DMG for free\t\t\t\t<img alt=\"✅\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg\"><br>\nCharging for the DMG itself\t\t\t\t<img alt=\"❌\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/274c.svg\"> (due to Commons Clause “no selling”)<br>\nIncluding in a paid commercial product\t\t<img alt=\"❌\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/274c.svg\"><br>\n<br>\nSo I think we are all good. Sounds brilliant!<br>\n<br>\nHave added copies to the OXT Lite downloads area in Mega:<br>\n<img alt=\"📁\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4c1.svg\"> <a href=\"https://mega.nz/folder/EHkVSYCJ#QskoQCVTFZma2QXeCRPG9Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">install-helper tools (MacOS)</a>",
+   "id": 19983,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T19:45:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "davidf",
+   "author_id": 2204,
+   "html": "Further problems in Kubuntu-land. This is the usual sequence right now:  I'm trying to get a referenced image to display there. JPEG doesn't work, will not display. Only PNG displays. Bizarre. So I'm working a lot in the Property Inspector. Sooner or later it freezes. Or I can't change to another tab within it. Or I can't close it.   Then the whole app freezes and has to be killed.<br>\n<br>\njpegs display OK if I embed them, but not if using a file path.<br>\n<br>\nThe stack where I have these problems works fine in LC. The jpeg images that won't display in OXT display here. Haven't used it extensively enough to be sure, but to the extent I've used it I haven't had these focus/freezing/interface problems with it, in Linux.<br>\n<br>\nAnyway this is probably where  I give up.",
+   "id": 19990,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-15T23:54:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh <img alt=\"💩\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4a9.svg\">, that's a weird one. <br>\nI've not knowingly disturbed any image-handling code in the engine, but I'll take a look at this later this evening (it's 7:45am here currently). <br>\nI'll try your steps above and see what I can recreate here. Thanks for letting me know though.",
+   "id": 20007,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T07:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Interestingly enough this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9355\" class=\"postimage\" alt=\"SShot 2026-02-16 at 14.39.45.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2026-02-16 at 14.39.45.png (29.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\ndownloaded the 12 updates without a hitch on MacOS 15 Intel.<br>\n<br>\nA second attempt at an update produced the 'No updates available' window where the CLOSE button didn't work, and after 4 minutes the window still had not closed, and the silly blank error stack.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9356\" class=\"postimage\" alt=\"SShot 2026-02-16 at 14.44.41.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2026-02-16 at 14.44.41.png (25.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20009,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T12:45:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think you must be going wrong with what you are downloading, and what you are opening.<br>\nYou show this about window:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9358\" class=\"postimage\" alt=\"SShot 2026-02-16 at 14.39.45.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2026-02-16 at 14.39.45.png (29.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever, I replaced that yesterday - so if you did indeed download it again, it will be this version:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9357\" class=\"postimage\" alt=\"Screenshot 2026-02-16 at 13.42.31.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-16 at 13.42.31.png (124.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you are seeing 1326 at the end, then you are either downloading or opening an old version of OXT Lite.<br>\n<br>\nTo be clear: downloading that last updated intel version, the build number is ALREADY higher than what you show in that screenshot, before you even open the program - so you must be running an old version by mistake.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9360\" class=\"postimage\" alt=\"Screenshot 2026-02-16 at 14.00.13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-16 at 14.00.13.png (79.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20009#p20009\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 16, 2026 12:45 pm</span></cite>\nA second attempt at an update produced the 'No updates available' window where the CLOSE button didn't work, and after 4 minutes the window still had not closed, and the silly blank error stack.\n</div></blockquote>\nThat 'silly blank error' stack is because you don't have \"Development\" Menu &gt; \"Script Debug mode\" on. If it is <em class=\"text-italics\">still</em> unchecked/off - you are using the old revErrorDisplay stack -- (which never handled all error messages gracefully) It doesn't catch _internal IDE messages. If you turned that back ON, you'd probably see the correct script error - something about _internal respring not being recognised. This would also confirm you are using an OLD download of OXT Lite. (and hence the older engine, and also hence the script error -- but we can't see that because you persist using the old error dialog, which doesn't catch the error - also hence the 4 minute timeout)<br>\n<br>\nAnyway, carrying on...<br>\n<br>\n(Tested on MacOS 12 -- as promised, said I would test -- works and re-downloads updates without a hitch).<br>\n<br>\nSince I'm here, off to test the linked-jpeg-image on kubuntu.<br>\nBehaves here on MacOS, so not sure if it's an IDE change I messed up -- will see if it's something kubuntu / engine specific.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9359\" class=\"postimage\" alt=\"Screenshot 2026-02-16 at 13.50.30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-16 at 13.50.30.png (712.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20010,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T13:45:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Check back, and you will see I have posted 2 pictures of version numbers: one before, and one after upgrading. The second image has the same number as the one you posted after that.<br>\n\n<blockquote class=\"uncited\"><div>That 'silly blank error' stack is because you don't have \"Development\" Menu &gt; \"Script Debug mode\" on.</div></blockquote>\n\nOh, Aye.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 20011,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T14:25:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20011#p20011\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 16, 2026 2:25 pm</span></cite>\nCheck back, and you will see I have posted 2 pictures of version numbers: one before, and one after upgrading. The second image has the same number as the one you posted after that.\n</div></blockquote>\n\nYes, but the point is - the first one CAN'T have been that, unless you have an old version of OXT and an OLD engine without the \"_internal respring\" command, and THAT'S why you are getting your 4 minute timeout error.<br>\n<br>\nPlease '<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19917#p19917\" class=\"postlink\" rel=\"nofollow ugc noopener\">check back</a>' here.",
+   "id": 20012,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T14:56:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The problem with a respring was on the machine running MacOS 12: the recent upgrade was performed on the machine running MacOS 15.",
+   "id": 20013,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T16:09:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Be that as it may, you need to replace the BINARY - the entire ENGINE!<br>\nActually, don't worry about it. Just wait until v1.15",
+   "id": 20014,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T16:13:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Actually, don't worry about it. Just wait until v1.15</div></blockquote>\n\nI'm not worrying at all as 1.14 is already more than sufficient for my requirements.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 20015,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T16:25:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2204\" rel=\"nofollow ugc noopener\">davidf</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19990#p19990\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 15, 2026 11:54 pm</span></cite>\nFurther problems in Kubuntu-land. This is the usual sequence right now:  I'm trying to get a referenced image to display there. JPEG doesn't work, will not display. Only PNG displays. Bizarre. So I'm working a lot in the Property Inspector. Sooner or later it freezes. Or I can't change to another tab within it. Or I can't close it.   Then the whole app freezes and has to be killed.<br>\n<br>\njpegs display OK if I embed them, but not if using a file path.<br>\n<br>\nThe stack where I have these problems works fine in LC. The jpeg images that won't display in OXT display here. Haven't used it extensively enough to be sure, but to the extent I've used it I haven't had these focus/freezing/interface problems with it, in Linux.<br>\n<br>\nAnyway this is probably where  I give up.\n</div></blockquote>\n\nPlease can you <a href=\"https://mega.nz/file/0OdmVK4S#f1iFvoMj6tWNrHVolh5q0hhN0WzHkUO6KtWHAMs7444\" class=\"postlink\" rel=\"nofollow ugc noopener\">download the revised engine binary from here</a>, replacing the old one.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9361\" class=\"postimage\" alt=\"Screenshot_20260216_184030.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260216_184030.png (936.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9362\" class=\"postimage\" alt=\"Screenshot_20260216_190250.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20260216_190250.png (1.07 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9363\" class=\"postimage\" alt=\"2026-02-17-06-47-54.png\"></dt>\n\t\t\t\t\t\t<dd>2026-02-17-06-47-54.png (466.86 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9366\" class=\"postimage\" alt=\"Screenshot at 2026-02-17 14-19-00.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-17 14-19-00.png (459.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20018,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-02-16T18:45:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Pork Luncheon Meat methinks.",
+   "id": 26966,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-11-26T11:59:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=26966#p26966\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 26, 2026 11:59 am</span></cite>\nPork Luncheon Meat methinks.\n</div></blockquote>\n\nI've been waiting to see if that was a bot. I kind of recalled a similar username from other forums, but wanted to wait until there was proof. He has been removed.",
+   "id": 26969,
+   "notices": [],
+   "subject": "Re: Can't install OXT Lite 1.14 on Linux",
+   "time": "2026-11-26T14:14:52+00:00"
   }
  ],
  "title": "Can't install OXT Lite 1.14 on Linux"

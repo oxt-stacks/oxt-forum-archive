@@ -201,6 +201,326 @@
    "notices": [],
    "subject": "Re: Mac standalone woes",
    "time": "2025-04-05T12:03:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Paul<br>\n<br>\nI do have an LC licence but I do not intend to renew it when it expires, so my eggs are now in the OxT basket.<br>\n\n<blockquote class=\"uncited\"><div>The same binary patch that fixed the menu bug in the IDE engine with Sonoma+, if I remember correctly (and I might not be), could also be applied to the standalone binary. The only problem I was aware of with that patch for standalones is there were report of certain compressed images not being rendered properly (but a workaround may be to use the syntax 'prepare image' with the problem images), but it sounds like that patch has not been applied to mac standalone binary in OXT Lite. I vaguely recall Tom saying he removed the patch from OXT Lite stand-alones due to that image rendering problem.</div></blockquote>\n\nHmm,  The splash stack does have a menu and it opens OK, the crash comes when trying to open a data stack - which does have a more extensive  menu I admit, so I suppose it could be --- in fact the data stack doesnt have a File menu -- could be on to something. <br>\n<br>\nStill: Tom: It sounds like it would be a good thing to reapply the patch to the standalone  binary (a patch for menu causing a problem with rendering images sounds very far-fetched - and if there is a workaround for that dubious problem anyway...",
+   "id": 14549,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T12:08:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14549#p14549\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Apr 05, 2025 12:08 pm</span></cite>\nHmm,  The splash stack does have a menu and it opens OK, the crash comes when trying to open a data stack - which does have a more extensive  menu I admit, so I suppose it could be --- in fact the data stack doesnt have a File menu -- could be on to something. <br>\n<br>\nStill: Tom: It sounds like it would be a good thing to reapply the patch to the standalone  binary (a patch for menu causing a problem with rendering images sounds very far-fetched - and if there is a workaround for that dubious problem anyway...\n</div></blockquote>\n\nYou could download the LAMEOdition release of OXT DPE RC5 here:<br>\n <a href=\"https://drive.google.com/file/d/17fqfuVvQ_IJPyH6DZN6Wc3M2MnB0IPnC/view\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://drive.google.com/file/d/17fqfuV ... 0IPnC/view</a><br>\nI put that online a while back sort of as a joke (<a href=\"https://openxtalk.org/forum/viewtopic.php?p=4227#p4227\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?p=4227#p4227</a>) and to prove a point about how much 'bloat' I was adding (actually very little, it's the Browser Widget CEF engine that's the 'bloat').<br>\nIt has a bare minimum as far as widgets and libraries that I've added to OXT DPE, and some notes and extra files cleaned out from the IDE directories, but it does look like it has the latest mods to Standalone Builder as it can save macOS 32bit using 9.6.1 engine for building apps that run on really old macOS like 10.7 Lion. I'm pretty sure it also includes the menu-patched 64bit mac standalone in the runtime folders too. <br>\n<br>\nSo you could try that, but again that binary may cause problems in you standalone.app with certain compressed images (there's a workaround). <br>\nActually there's other graphical and rendering differences that I've noticed that must be from changes made between LC CE 9.6.1 and 9.6.3, for me 9.6.1 actually had better rendering performance in certain situations, and on macOS 11+  standalone.apps that use a custom windowShapes stopped working but if you apply the windowShape from script in the standlone 'on preOpenStack' it works.<br>\n<br>\nThere's another gray area option that <em class=\"text-italics\">you</em> could possibly do since you have a valid license file which expires on a certain date... time travel! A computer's clock can be manually set to a date other than the actual date, but network connection probably won't work with the wrong date set, so take it offline/ disable wifi/ethernet, set date to a time when it was all good, do what you need to as far as building app, then reset computers clock / network connection back to normal once you've done the deed.  If YOU (<em class=\"text-italics\">we</em> can't because it's not FOSS) just replace the binary in the app bundle for the standalone in the runtime folder, that might work too, I don't know.",
+   "id": 14553,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T16:50:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Unfortunately providing the working stack with a File menu didn't seem to help.<br>\n<br>\nCan someone give me some detail about the menubar problem? What can you not do - Richmond said \"don't muck with the menubar? [Because as noted my splash stack does open and it has a menubar]",
+   "id": 14564,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-05T23:44:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The problem is indeed pretty definitely with the menubar. I removed the attempt to open the working stack, so now the standalone just opens the splash stack - which it does.But as soon as you attempt to access any menu, other than the apple menu, it crashes.<br>\n<br>\nI will try your RC5 Paul. Also if necessary your other suggestion which we won't talk about",
+   "id": 14566,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-06T05:36:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is entirely possible, and comparatively easy, to have a home-grown menubar along the top of your stack: this is how I have circumvented that problem a couple of times.",
+   "id": 14567,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-06T06:40:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK latest report:<br>\n<br>\nThanks Paul for the link to RC5. It launches on my Mac Air under Sequoia, and is looking pretty good with the smaller pallette icons . However the standalone produced has the same effect as the OxTLite version - the app opens, shows the splash window but crashes as soon as you touch the File menu. I shall move on to your next suggestions ;-(<br>\n<br>\nRichmond wrote\n<blockquote class=\"uncited\"><div>It is entirely possible, and comparatively easy, to have a home-grown menubar along the top of your stack: this is how I have circumvented that problem a couple of times.</div></blockquote>\n\nYes, but Mac users would have the same objection as to a port from Windows - it doesn't look like a Mac application. This would be my last resort.",
+   "id": 14568,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-06T09:00:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "next episode.<br>\n<br>\nso it looks like Paul's RC5 does *not* have the Sonoma menu patch installed in the Mac standalone engine (?)<br>\n<br>\nit does not seem to be possible to just drop a later Mac standalone.app engine into the IDE Tools runtime x86-32 directory (note not x86-64 !!) : the internal name needs to be changed to standalone-community and that I presume upsets the codesigning, - or maybe its the 64bit difference, anyway the app produced won't even launch. <br>\n<br>\n[so no-one in this list is producing true Mac standalones for the current os?? are we talking to ourselves Tom,Paul and Richmond?]<br>\n<br>\nNext idea: set the menubar to be a Windows style non-mac menu by setting the editmenus of the stack to true. Won't compile, and the property resets to false when it's done not-compiling (which I find odd!). I understand why Richmond has to resort to a deep-fake menubar to get a Windows-port look-alike.<br>\n<br>\nI would really really like to get this sorted, my legacy Mac apps which have been waiting in the wings are facing a lingering death when my LC licence expires. (The time-travel proposal is not going to be practical in my situation, apart from - ahem - other considerations.)<br>\n<br>\nTom: can you confirm the current OxTLite does not have the patch applied to the standalone runtime - I am 99% sure that is the source of the problem. And if that is the case could a patched version be made? (or of course the same question for Paul and DPE)",
+   "id": 14576,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-06T12:29:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14576#p14576\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Apr 06, 2025 12:29 pm</span></cite>\nTom: can you confirm the current OxTLite does not have the patch applied to the standalone runtime - I am 99% sure that is the source of the problem. And if that is the case could a patched version be made? (or of course the same question for Paul and DPE)\n</div></blockquote>\n\nYes, the IDE has the patch - so you can open it and mess about with menus. Strangely the image corruption bug only rears it's head in standalones.<br>\n<br>\nThe standalones aren't patched.<br>\n<br>\nIf you wanted the patched ones, they are <a href=\"https://mega.nz/folder/AS1ixTYT#Nv_6kZwo1cjIhwKphGd7oQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nI wish you luck with them. As Paul said, you'll have to use preload image if you experience image corruption.",
+   "id": 14584,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-07T23:52:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I still can't help wondering if this could be worked around completely by creating an LCB extension that builds macOS Native menubar's using standard methods in Cocoa APIs (rather that the engine's custom method that is obviously incompatible) and sends the same messages. The IDE already included an extension that creates a mac-global-status-menu- menu, it would function similar to that.<br>\n<br>\nBut honestly at this point I'd rather spend the time I would've spent testing that theory instead working on an xTalk of our own.",
+   "id": 14587,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T00:26:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Hmm, I'll have to test DP5 again, I thought I had that patch in there.<br>\nNot sure what you meant by the 32 bit runtime folder? The 32bit Mac app builds do not work on any macOS above 10.14 Mohave (last to support 32bit), I wouldn't expect them to launch Sonoma+. <br>\nReplacing the full app bundle in the runtime folder, like I said, I didn't know if that would work (I kind of doubted it would but worth a try I guess, the clock roll back does though <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> ).",
+   "id": 14588,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T00:33:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Many thanks Tom, I shall try it out in the next couple of days. Hopefully it will save my bacon - image corruption if it happens would seem to have a workaround, crash on launch doesn't.<br>\n<br>\nI shall also be trying another tack. While I still have my LC Licence I shall make a stackRunner whose purpose is simply to open another stack. The stack runner can be compiled to standalones using LC9.6.13 so it will have the latest (last ever useful) engine, but the target stacks it opens could be written in OXt or LC; and they can be dropped into the stackRunner bundle/Resources directory to customise it. In fact OxT stacks could then take advantage of libraries not in OXT such as latest database, svg, encryption libraries for which the OxT ones are not yet updated. Seems to me it might even be possible to make the stack runner behave, without recompiling, so it looks/behaves like a real standalone of the target stack - that is have the desired name,  icons and even possibly(?) app signature on a Mac and auto launch custom data files though I am not too confident of the latter two. If the last two are not achievable then multiple copies of the generic stack runner targeting would look to the os to be the same app which might confuse the Mac Finder, and data stacks would have to have a common format for the target stacks. I'd put in a codesigning safeguard on the main target stack so it would be (a bit) harder for a malicious agent to substitute their own target. Thinking aloud here but I think it should work. And I think it is legal, ie does not violate the terms of service - it would be if the target stack was an IDE to itself create stacks as I think that amounts to reverse engineering, there is some such wording in the agreement as I vaguely recall (I presume it is OK to run a stack written in OxT in an LC engine?)",
+   "id": 14590,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T00:54:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>Not sure what you meant by the 32 bit runtime folder? </div></blockquote>\n\nMerely that in the Tools/MacoS directory the folder is named x86-32<br>\nwhereas in LC there is now both x86-32 and x86-64<br>\n<br>\nThe x86-32/standalone-community.app is presumably a fat binary",
+   "id": 14591,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T00:58:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks to Tom, I have patched LC CE with the Sonoma patch to the IDE and the runtime Mac engine. The Mac Standalone launches and behaves perfectly in Sequioa. <br>\n<br>\nNo problems with images far (I think it was something to do with \"compressed\" images (?) which I do not use).<br>\n<br>\nI would recommend the OxTLite and OXT DPE versions apply the patch to the next version",
+   "id": 14592,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T03:34:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14592#p14592\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 08, 2025 3:34 am</span></cite>\nNo problems with images far (I think it was something to do with \"compressed\" images (?) which I do not use).\n</div></blockquote>\n\nI'm not sure if it's compression or if it's being in an index color (as opposed to being RGB pixels) that triggers this problem. I've encountered the problem using GIF formatted image data which is both an index color format, and can also have lzw compression (hence the patent issues back in the day before they expired).<br>\nI've also seen problems when using the image control as a container for SVG data using the drawing libraries SVG Compile functions.<br>\nIt seems to not be handling the image data correctly when it first loads an image into an image control. What the 'preload image' syntax can do is handle image loading before it needs to be rendered (like in a 'start' or 'preOpenStack' handler). I think the syntax was probably added (in 6.x) specifically to address issues like these where it needs to decompress data first.",
+   "id": 14593,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T03:58:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div><blockquote class=\"uncited\"><div>Not sure what you meant by the 32 bit runtime folder? </div></blockquote>\n\nMerely that in the Tools/MacoS directory the folder is named x86-32<br>\nwhereas in LC there is now both x86-32 and x86-64<br>\n<br>\nThe x86-32/standalone-community.app is presumably a fat binary\n</div></blockquote>\n\nOK thanks, that's strange because my current copy has two folders in there, x86-32 folder actually has a FAT binary 32 &amp; 64 bit binary (extracted from v9.6.1), while the x86-64 folder contains the 64bit-only binary (from 9.6.3). I'll have to test that out on Sonoma+ when I get a chance. <br>\nThere's extra binaries that are loose in there too because I was doing other testing with 9.6.1 on the rendering differences between that version and 9.6.3.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6816\" class=\"postimage\" alt=\"Screen Shot 2025-04-08 at 12.48.25 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2025-04-08 at 12.48.25 AM.png (73.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14591#p14591\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Apr 08, 2025 12:58 am</span></cite></div></blockquote>",
+   "id": 14594,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-04-08T04:58:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have not yet been able to apply the Sonoma patch to OxtLite in such a way that the Mac standalone work, although the patch worked for LC 9.6.3; I am hoping that the next release of OxT will be patched (or Tom can provide me with a patched version) but the LC9.6.3 version will suffice for now.<br>\n<br>\nOn my other tack, I have been able to \"future-proof\" my legacy (and current OxT stacks) by creating a stack launcher app compiled under my current and soon to expire LC9.6.13 licence. The advantages are:<br>\n. I will be able to open any stack old or new, .rev .livecode or .oxtstack, under Apple Silicon and Windows and Linux when I next upgrade (or conceivably on iOS or Android or although I don't plan any mobile development) even after my LC development licence expires<br>\n. the libraries are more up to date than the current OxT ones. In particular eg the database libraries recognise regex and math functions which are really useful.<br>\n<br>\nThe nsStackLaunch app in basic form asks for a stack to open. But it also allows insertion of stacks and files into its Resources directory so that<br>\n.  it behaves largely as if it were a standalone for the target stack. The splash stack it opens is protected from user changes and from malicious replacement just as if it were the real splash stack, the name of the app in the Finder is whatever I want it to be, the Finder icons are the same as a standalone created from the target stack as are the grevAppIcon and grevSmallAppIcon icons used in the answer dialogs.<br>\n<br>\nDisadvantages: <br>\n. It is not a complete deep fake of a target standalone, because the name of the app as displayed in the application menu cannot be changed, it remains \"nsStackLaunch\". Codesigning prevents changing the pList.<br>\n. the app takes a moment to launch, because to accommodate all possible future apps I have included all conceivably useful libraries",
+   "id": 14717,
+   "notices": [],
+   "subject": "Re: Mac standalone woes - progress",
+   "time": "2025-04-17T02:23:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14717#p14717\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 17, 2025 2:23 am</span></cite>\n<br>\nOn my other tack, I have been able to \"future-proof\" my legacy (and current OxT stacks) by creating a stack launcher app compiled under my current and soon to expire LC9.6.13 licence.<br>\n<br>\nThe nsStackLaunch app in basic form asks for a stack to open. But it also allows insertion of stacks and files into its Resources directory so that<br>\n.  it behaves largely as if it were a standalone for the target stack. The splash stack it opens is protected from user changes and from malicious replacement just as if it were the real splash stack, the name of the app in the Finder is whatever I want it to be, the Finder icons are the same as a standalone created from the target stack as are the grevAppIcon and grevSmallAppIcon icons used in the answer dialogs.<br>\n<br>\nDisadvantages: <br>\n. It is not a complete deep fake of a target standalone, because the name of the app as displayed in the application menu cannot be changed, it remains \"nsStackLaunch\". Codesigning prevents changing the pList.<br>\n. the app takes a moment to launch, because to accommodate all possible future apps I have included all conceivably useful libraries\n</div></blockquote>\n\nI have only just spotted your post.  Please would you expand on your explanation of how your stack launcher works.  <br>\n<br>\nIts been a while since I used a splash stack but from memory I used a start using command for some stacks and issued an open stack \"stackname\" command to open the main stack.  <br>\n<br>\nHow does your stack runner get the names it has to open ?  I can imagine using a text file to store the name of the target stack but I would have thought this would cause code signing issues.  <br>\n<br>\nAre you willing to share your stack launcher nsStackLaunch ?<br>\n<br>\nbest wishes<br>\nSimon",
+   "id": 16362,
+   "notices": [],
+   "subject": "Re: Mac standalone woes - progress",
+   "time": "2025-10-10T19:09:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Simon<br>\n<br>\nWhen nsStackLaunch starts up, it reads a file \"stackInfo\", which is distributed in a subfolder of the resources special folder (ie in appBundle/Contents/_MacOS/Resources/Resources on a Mac, in the appFolder/Resources on Windows or Linux). This file tells nsStackLaunch where to find the \"real\" splash stack for the app. The splash stack and other data needed by the app are also included in this folder.<br>\n<br>\nThe Resources folder can be modified, it is meant to hold current data for the app, so it is not covered by the codeSignature for nsStackLaunch provided by the LC compiler; neither is the name of file name of the app which after all can be set the user, nor the settings for the gRevIcons. The app icon I think cannot be changed, so it is set in concrete once I can no longer compile nsStackLaunch, so I have one version for each of my legacy apps, as well as a generic version for future apps. The Mac will happily  launch the app - well grudgingly, once you bypass the gatekeeper with the magic terminal incantation and set any app to be launch able. If you want to distribute through the Apple Store, I see no reason why the app could not be notarised and stapled however to produce a \"respectable\" app.<br>\n<br>\nActually I want the splash stack to be not modifiable by the user, just like a normal standalone, and to be authenticated so it can't be maliciously replaced. So the stackInfo file actually consists of more than just the location of the splash stack. First I construct an array pData with entries <br>\n     pData[mainstackPath] = the name of the splash stack to be found in Resources<br>\n     pData[signature] = the messageDigest of the splash stack<br>\nThis array is converted to binary data with arrayEncode, and then encrypted using an aes-256 cipher<br>\nThe cipher is then itself encrypted using an RSA private key, and this is placed before the encrypted array separated by a comma. Finally the binary file is base64Encoded to avoid platform dependancy problems to produce the final stackInfo text file.<br>\n<br>\nnsStackLaunch has built-in the RSA public key which will decrypt the cipher and therefore the array [evidently rsa encodings only work efficiently on small amounts of data, which is the reason for the two steps], but you cannot produce a valid stackInfo without knowing the private key so the stackInfo is not fakeable. nsStackLaunch can then find the correct stack to launch, and check its messageDigest to ensure it has not been corrupted. This all happens with no discernible delay.<br>\n<br>\nI also have a \"virtual compiler\" utility stack: when I need to produce an updated version, this utility makes a copy of the precompiled nStackLaunch app for each platform, constructs the new stackInfo file, inserts it and the updated splash stack together with other data resources into the Resources folder for each, zips them and uploads them to a server.<br>\n<br>\nThe nsStackLaunch standalones have minimal code themselves apart from authentication and opening the splash stack. There is a small window that opens to provide an interface if anything goes wrong, but closes immediately the splash stack opens successfully. It provides a few useful globals like the paths to special folders. It has a log stack and errorDialog for crash reports. The generic version is compiled with just about every library inclusion, just in case I use something in the future. However I will be removing the \"browser\" inclusions - turns out the Windows standalone has a memory footprint of over 300MB if you include any browser library!!!! (it includes what looks like a complete copy of Chrome!)<br>\n<br>\nIf this is not enough information I am happy to provide you with a copy of the nsStackLaunch source code (you would need to replace the rsa keys with your own of course).",
+   "id": 16379,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-11T10:26:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is all very clever, but presumably you are going to need an Arm64 mac version from 2027 onwards.<br>\nAll being well, that will be something I can compile nearer the time. You won't need any Sonoma patch now, just so you are aware. I've fixed that properly in the engine source, and <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=16147#p16147\" class=\"postlink\" rel=\"nofollow ugc noopener\">will be part of v114 when it's ready</a>.",
+   "id": 16380,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-11T10:47:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>That is all very clever, but presumably you are going to need an Arm64 mac version from 2027 onwards.</div></blockquote>\n\nNo, that is the point - the current LC standalone does compile for Apple Silicon (M1 I guess, so that will also run out eventually). <br>\n<br>\nActually it is half the point. I also want to use a couple of features of the engine not [yet <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">] available in OxT: tsNet and also regex and math syntax in sqlite.<br>\n\n<blockquote class=\"uncited\"><div>All being well, that will be something I can compile nearer the time. </div></blockquote>\n\nWonderful. Hope at last?<br>\n<br>\nSimon: I left out an important step in the previous post. The aes encryption cypher key is based on the messageDigest for the splashStack, and this is also checked by nsstackLaunch. So knowing the key for the real splashStack does not give you the key for a fake version. Actually, looking over what I wrote, it seems I have over-engineered the process; this last bit about rsa encryption of the splashStack checksum is all that is needed for authentication,  the aes encryption step doesn't add anything except obfuscation.",
+   "id": 16390,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-11T22:41:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16390#p16390\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Oct 11, 2025 10:41 pm</span></cite>\nNo, that is the point - the current LC standalone does compile for Apple Silicon (M1 I guess, so that will also run out eventually). \n</div></blockquote>\n\nCan you elaborate on this - does apple have 'tiers' of ARM app depreciation? (It will send me mad if they do!)<br>\nAs in, if I get OXT Lite working on ARM processors natively, are they going to turn around and say \"nope, when we said ARM - we actually meant M4 Max (only)!\"<br>\nAs far as I can work out, there's: M1, M1 Pro, M1 Max, M1 Ultra, M2, M2 Pro, M2 Max, M2 Ultra, M3, M3 Pro, M3 Max, M3 Ultra, M4, M4 Pro, M4 Max, (no M4 ultra?)<br>\nI hope we aren't suggesting we need to factor in specific processor fixes for all of these!",
+   "id": 16393,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T07:22:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi Neville,<br>\n<br>\nMany thanks for your two detailed replies to my request.  I won't pretend that I understand all of the details of the encryption that you employ but plan to start experimenting today.<br>\n<br>\nbest wishes<br>\n<br>\nSimon",
+   "id": 16394,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T09:08:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "good heavens are they up to M4?<br>\n<br>\nI have no idea whether they differ in instruction sets, which might mean code for older ones might become eventually become deprecated, need a rosetta for some years, or whatever. If not then not I guess. In any case once you have an Xcode setup configured to compile OxT for one, it should just need a later version of Xcode to recompile for a later chip version. I note that the Mac desktop LC standalone setting just refers to \"Apple Silicon\" rather than \"M1\" so that might indicate that they do use the same instruction sets. Googling the subject is confusing but again I think indicates an app compiled for M1 will work on a Mac with any M-series chip (though not other platforms with ARM chips, from which Apple has definitely diverged)",
+   "id": 16395,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T09:24:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Simon wrote <blockquote class=\"uncited\"><div>I won't pretend that I understand all of the details of the encryption</div></blockquote>\n\nJust have a look at the Dictionary entries for rsa encryption and aes, they are pretty easy to follow. And you don't need to do any encryption and authentication if you just want a  stack launch standalone and are not worried about hackers. My apps are such an unlikely target that I'm sure my authentication stuff is overkill.",
+   "id": 16396,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T09:32:10+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7741\" rel=\"nofollow ugc noopener\">My_Launcher_E.zip</a></dt>\n\t\t\t\t\t\t<dd>(7.98 MiB) Downloaded 49 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Being a bear of a small brain I went back to the beginning and looked at the lesson about launcher stacks.  I also limited my initial investigation to a simple desktop application that is a single stack.  I am pretty certain that applications that use multiple stack files and other resources can work as long as the folder paths used are correct.<br>\nThe following lesson is a good starting point <a href=\"https://lessons.livecode.com/m/4071/l/17375-how-do-i-save-custom-properties-in-a-standalone-application\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lessons.livecode.com/m/4071/l/1 ... pplication</a><br>\n<br>\nI created a very simple launcher application written in Livecode version 10.  The launcher could be script only but I used a normal stack as I want to investigate the special folder paths.  The stripped down code of the launcher application is :\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on preOpenStack\n   LoadAndRunTargetStack\nend preOpenStack\n\n\nOn LoadAndRunTargetStack\n   # Read in name of target stack\n   put specialFolderPath(\"resources\") &amp; \"/TargetStackName.txt\" into tFilePath\n   put url(\"binfile:\" &amp; tFilePath) into tNameOfmainStack\n   \n   # Run Target Stack\n   put specialFolderPath(\"resources\") &amp; \"/\" &amp; tNameOfmainStack into tStackPath\n   open stack tStackPath\n   \n   # Close Launcher Stack aka splash stack\n   close stack \"My_Launcher\"\n   \nend LoadAndRunTargetStack</code></pre></div>\n\nNow in a real world application some error checking would be a good idea.  The code above reads the name of a stackfile which is stored in a text file named TargetStackName.txt.  This file is stored inside the resources directory and I included it in the list of files before I built the first version.  The launcher stack is then built as an Arm application and given a catchy name : My_Launcher_E.app.  The result is an Arm application.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7739\" class=\"postimage\" alt=\"Screenshot 2025-10-12 at 16.30.36.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-12 at 16.30.36.png (33.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI created a new stack file/app using OpenXtalk, tested it and saved it to disk.  I named this stack file \"MyMainStackOXT\" and changed the extension to .livecode.  This file has to be added to the resources directory inside the launcher application.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7742\" class=\"postimage\" alt=\"Screenshot 2025-10-12 at 16.39.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-12 at 16.39.34.png (48.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nLastly the name of the OXT stack file has to be written into the text file.  At this point the ARM application will run the stack file that originated from OXT or LC Community.<br>\n<br>\nI have attached my very basic launcher application.  It is an Arm application and its payload was written in OXTLite.<br>\n<br>\nOne thing of note is that if I include a command that is LCv10 specific then as expected the OXT IDE flags the line as an error with the result that the .livecode file does not work.  If however the same stack is saved from the LC 10 IDE the file runs as expected.  Commenting out the line in OXT then using a text editor to remove the comments does not work either which is a pity.<br>\n<br>\nI've yet to look at making the system more robust with the use of encryption but know it can be done thanks to Neville.<br>\n<br>\nS",
+   "id": 16401,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T15:57:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote class=\"uncited\"><div>The app icon I think cannot be changed, so it is set in concrete once I can no longer compile nsStackLaunch, so I have one version for each of my legacy apps, as well as a generic version for future apps.</div></blockquote>\n\nI just created a png in OmniGraffle and pasted it into the app info pane. It is probably a bit of a kludge but it means that you can have different icons for different app launchers.<br>\n<br>\nS\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7743\" class=\"postimage\" alt=\"Screenshot 2025-10-12 at 18.08.10.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-10-12 at 18.08.10.png (139.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16402,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T17:12:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "More on icons.<br>\n<br>\nCreate an icons file named Standalone.icns and save it to the resources directory.  Next open the app info pane and set any png as the app icon.  Now delete the .png from the info pane.  The action to delete will force the system to read the icns file in the resources directory of the application.",
+   "id": 16404,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T17:22:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16404#p16404\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 12, 2025 5:22 pm</span></cite>\nMore on icons.<br>\n<br>\nCreate an icons file named Standalone.icns and save it to the resources directory.  Next open the app info pane and set any png as the app icon.  Now delete the .png from the info pane.  The action to delete will force the system to read the icns file in the resources directory of the application.\n</div></blockquote>\n\nUnfortunately that will break codesigning (trust me, I know how to break it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )",
+   "id": 16408,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T19:12:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>One thing of note is that if I include a command that is LCv10 specific then as expected the OXT IDE flags the line as an error with the result that the .livecode file does not work. If however the same stack is saved from the LC 10 IDE the file runs as expected. Commenting out the line in OXT then using a text editor to remove the comments does not work either which is a pity.</div></blockquote>\n\nYes, syntax or libraries specific to LC10 will have to be accounted for , eg with an environment check and a dialog saying \"Sorry this feature is not available in the OxT IDE\", but they can still be used in the standalones. For example I use tsnet. It means that part of the code can't be debugged in the IDE, so it's back to old-fashioned code, compile, test, fix the code, compile... routine. But at least compiling is a *lot\" faster!",
+   "id": 16409,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T21:06:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16408#p16408\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 12, 2025 7:12 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16404#p16404\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 12, 2025 5:22 pm</span></cite>\nMore on icons.<br>\n<br>\nCreate an icons file named Standalone.icns and save it to the resources directory.  Next open the app info pane and set any png as the app icon.  Now delete the .png from the info pane.  The action to delete will force the system to read the icns file in the resources directory of the application.\n</div></blockquote>\n\nUnfortunately that will break codesigning (trust me, I know how to break it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )\n</div></blockquote>\n\nI thought it would as well but so far its fine, if you look at some of the screen shots I posted above you will see versions of the Launcher application each with a different icon.  All these icons were set after the build by either adding icons to the resource folder or just using the file inspector.   The resources directory and which is not covered by code signing. This is why only one launcher app is required to be built.  Once built the programmer can drop in different stack files as required.  <br>\n<br>\nS",
+   "id": 16410,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T21:30:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16409#p16409\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Oct 12, 2025 9:06 pm</span></cite>\n<blockquote class=\"uncited\"><div>One thing of note is that if I include a command that is LCv10 specific then as expected the OXT IDE flags the line as an error with the result that the .livecode file does not work. If however the same stack is saved from the LC 10 IDE the file runs as expected. Commenting out the line in OXT then using a text editor to remove the comments does not work either which is a pity.</div></blockquote>\n\nYes, syntax or libraries specific to LC10 will have to be accounted for , eg with an environment check and a dialog saying \"Sorry this feature is not available in the OxT IDE\", but they can still be used in the standalones. For example I use tsnet. It means that part of the code can't be debugged in the IDE, so it's back to old-fashioned code, compile, test, fix the code, compile... routine. But at least compiling is a *lot\" faster!\n</div></blockquote>\n\nInitially I thought that there was an issue with a stack file saved by OXT that included command syntax from version 10 of Livecode but I think that I made some errors when testing because when I repeated the test it all worked.  The test was to use OXTLite's IDE to write data into an array using the line: <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put { \"cat\": \"Suki\", \"dog\": \"Prince\" } into tNames</code></pre></div>  OXTLite's IDE marks this as a syntax error but when launched from the LC10 based launcher the code works as expected.<br>\n<br>\nDoes anyone know if the windows version of OXTLite produces the same stack files as the MacOS versions?  Or to put it a different way can a windows machine be used to write stacks that a OSX launch application can launch ?<br>\n<br>\nS",
+   "id": 16411,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T21:41:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In theory they should be the same, but I've never done a byte-for-byte diff compare on stacks saved on windows to a supposedly identical stack saved on MacOS.<br>\n<br>\nI do know you can open a stack made in the windows version of LCC/OXT on MacOS, and vice-versa - a MacOS stack made in LCC/OXT works fine in the windows version too.<br>\n<br>\nJust done a test, and LCC/OXT likes the array to either be in two lines - or a single line like so:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"Suki\" into tNames[\"cat\"] put \"Prince\" into tNames[\"dog\"]</code></pre></div>\n\nPerhaps in LC 10 they simplified it as per your example, which is why it works in LC10.<br>\nDoes my example above with the two inline put commands work in LC10?",
+   "id": 16412,
+   "notices": [],
+   "subject": "Re: Mac standalone woes",
+   "time": "2025-10-12T21:46:17+00:00"
   }
  ],
  "title": "Mac standalone woes"

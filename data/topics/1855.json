@@ -1,0 +1,167 @@
+{
+ "forum": 28,
+ "id": 1855,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, would you take a look at webtalk's Input Field. I've been trying to tabKey/returnKey between a column of them, looping back to the first after tab/return out of the last. I've noted three things.<br>\n<br>\n- a returnInField message handler might be useful, or is that what the multiline prop is for?<br>\n- multiline default is true (as it should, but not ticked in inspector), and can't be set to false with inspector or code.<br>\n- autoTab default is false (as it should), but no action when set to true.",
+   "id": 20047,
+   "notices": [],
+   "subject": "Input Field",
+   "time": "2026-02-17T21:36:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20047#p20047\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 17, 2026 9:36 pm</span></cite>\nTom, would you take a look at webtalk's Input Field. I've been trying to tabKey/returnKey between a column of them, looping back to the first after tab/return out of the last. I've noted three things.<br>\n<br>\n- a returnInField message handler might be useful, or is that what the multiline prop is for?\n</div></blockquote>\nIf you set the multiline prop to false, this stops scroll events (vscroll) from being calculated. It should also have blocked the return key to prevent multi-line text. (fixed). The idea of this was for things like input fields, where you don't want the user to be able to insert a return (like in a search field for example).\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20047#p20047\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 17, 2026 9:36 pm</span></cite>\n- multiline default is true (as it should, but not ticked in inspector), and can't be set to false with inspector or code.\n</div></blockquote>\nAre you sure? I seem to be able to toggle it fine here with the checkbox in the inspector. Can I ask which browser you are using please?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20047#p20047\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 17, 2026 9:36 pm</span></cite>\n- autoTab default is false (as it should), but no action when set to true.\n</div></blockquote>\nI've modified this too in the rolling release.<br>\nFields now support the returnInField message and the tabInField message. (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/flds.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo</a>) -- please refresh cache as normal.<br>\n<br>\nThis is also in the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling release</a> version.",
+   "id": 20049,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-17T23:23:40+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9408\" rel=\"nofollow ugc noopener\">Input Fld Demo.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.48 KiB) Downloaded 42 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks, Tom. You're almost there. I wasn't sure how you wanted to implement a series of input fields.<br>\nIt seems now:<br>\nPlain field preconfigured multiline on, autoTab off.<br>\nInput field preconfigured multiline off, autoTab off (manually select autoTab on for multiple input flds).<br>\n<br>\nGood so far. Only two more things needed:<br>\n1) With autoTab on, I think an inserted cursor should move to the next input field with tabKey OR returnKey.<br>\n2) I think the cursor should be inserted after last char of existing text, rather than before first char.<br>\nWhat do you think? And the cursor looping back to the first input field automatically is a nice touch.<br>\n<br>\n- I just tried selecting text from the msg box without luck: select text of field \"Input field 1\"  --not working on win11/edge.<br>\n- There will be critics who complain what's done here is simplistic or too easy. Isn't that the point? If they want hard, look to C++ and javascript, or pay for the privilege. Tom and Paul are doing the hard so we have it easy, maintained and improved for free by volunteers with day jobs.",
+   "id": 20125,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-19T18:21:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, okay - I probably want to align more with Hypertalk convention here.<br>\nAt the moment, you can select text by char chunk and by string:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9410\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.10.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.10.28.png (15.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9411\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.11.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.11.02.png (15.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20127,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-19T19:12:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've added some synonms (as they are synonyms, they are simpler to do):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9412\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.18.54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.18.54.png (26.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9413\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.19.37.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.19.37.png (27.06 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9414\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.22.44.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.22.44.png (26.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9415\" class=\"postimage\" alt=\"Screenshot 2026-02-19 at 19.25.28.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-19 at 19.25.28.png (19.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThese will all be part of version 232 in due course (hopefully before the weekend).",
+   "id": 20129,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-19T19:44:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20125#p20125\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 19, 2026 6:21 pm</span></cite>\n1) With autoTab on, I think an inserted cursor should move to the next input field with tabKey OR returnKey.\n</div></blockquote>\nThat <em class=\"text-italics\">should</em> already happen with tabkey (famous last words  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">). Try making mutiple fields with their autoTab turned on.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20125#p20125\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 19, 2026 6:21 pm</span></cite>\n2) I think the cursor should be inserted after last char of existing text, rather than before first char.<br>\nWhat do you think? \n</div></blockquote>\nI was wondering the same thing. I decided against it, and to select before char 1 - only because my logic was:<br>\nIf the field we tab into has text which scrolls, and the text scrolls out of view (is longer than the field I mean), would the idea be that the text scrolls vertically downward and the insertion point is inserted at the end of the text?<br>\nI wondered if this would be annoying - only because if you'd tabbed through fields, you'd have to go through them all scrolling them back up to the top manually. So instead, I just placed the insertion point before char 1.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20125#p20125\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 19, 2026 6:21 pm</span></cite>\nAnd the cursor looping back to the first input field automatically is a nice touch.\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n<br>\nEdit: please try <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/select.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this new select demo</a> (refreshing cache as normal)",
+   "id": 20131,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-19T19:56:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm also hoping I've fixed the other issues with Edge too.<br>\nPlease test <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/field-compare.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nEdge doesn't like<em class=\"text-italics\"> computedStyles()</em> -- so have amended this.",
+   "id": 20146,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T09:25:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> Edge</div></blockquote>\n\nI suppose browsers are a bit like operating systems: moving targets.<br>\n<br>\nI also suppose it will not be possible to get webTalk running in all browsers, so I wonder if you will be able shortly to produce a relatively definitive list of those that 'will'.<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Oregano_%28web_browser%29\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Oregano_(web_browser)</a>",
+   "id": 20147,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T09:31:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anything based on Firefox, so that's (Firefox - obviously, but can also be ESR releases for legacy hardware), Waterfox, Powerfox... etc.<br>\nSafari (but has to be version 17 and above).<br>\nEdge - although I do keep running into browser interference issues with Edge.<br>\nChrome (version 112+ - but will double check). Chrome/Chromium seems a bit laggy<br>\nOpera (and others, like Brave) -- largely untested<br>\nLess mainstream ones - (Like WebPositive in Haiku etc) - probably don't work because they don't support all javascript APIs and commands. (Best to use IceWeasel in Haiku -- which is as you might guess, a fork of Firefox)<br>\n<br>\nYes, browsers are a moving target (like anything), but NOT as much as the operating systems seem to be currently. (Shifty-side-glance in Apple's direction and also XFCE...)",
+   "id": 20150,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T09:42:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>(Shifty-side-glance in Apple's direction and also XFCE...)</div></blockquote>\n\nI have a mind to try OXT Lite 1.14 on the 'pure' Xubuntu boxes I run in my school.",
+   "id": 20151,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T09:44:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20151#p20151\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 9:44 am</span></cite>\nI have a mind to try OXT Lite 1.14 on the 'pure' Xubuntu boxes I run in my school.\n</div></blockquote>\nIf you do, please use the GTK3 one. The GTK2 one I'm considering 'legacy'/historic/depreciated (other condescending terms).<br>\n<br>\nI have also had reason to recently download <a href=\"https://cdimage.debian.org/cdimage/release/current/amd64/iso-dvd/debian-13.3.0-amd64-DVD-1.iso\" class=\"postlink\" rel=\"nofollow ugc noopener\">Debian 13 \"Trixie\" Intel-x64</a> (needed a semi-minimalist OS), and configured it to use XFCE as it's desktop (as you have a few choices at install time). I can report that OXT Lite v114 (latest) works fine there. (<a href=\"https://cdimage.debian.org/cdimage/release/current/\" class=\"postlink\" rel=\"nofollow ugc noopener\">other architectures available</a>) - in fact, it's orders of magnitude faster than ubuntu/xubuntu, and you could do worse than give it a go... (No, I am not sponsored by Debian!).<br>\n<br>\nThe \"window juggling\" issue (which I've hopefully largely eliminated now), was something specific to the XFCE you find in Ubuntu &amp; XUbuntu -- still haven't tracked down what it is. There were also issues with IceWM window manager (on distros like TinyCore linux), but I think I've squashed that bug too (the engine was trying to handle raising all windows/palettes itself, and fighting with the OS continuously). The OS knows best - the engine... um, doesn't... so I let this 'fall through' to the OS, like it does on MacOS and Windows)<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9421\" class=\"postimage\" alt=\"trixie.png\"></dt>\n\t\t\t\t\t\t<dd>trixie.png (258.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(Debian \"Trixie\" 13 XFCE, with OpenXTalk Lite v114, engine updated feb 2026)",
+   "id": 20152,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T10:02:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, sorry TerryL - this got WAAAAY off topic. So please jump <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20146#p20146\" class=\"postlink\" rel=\"nofollow ugc noopener\">back to this part</a>. If you could try that in Webtalk and Edge, it would be very much appreciated.",
+   "id": 20157,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T12:25:38+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9427\" class=\"postimage\" alt=\"Input Demo.jpg\"></dt>\n\t\t\t\t\t\t<dd>Input Demo.jpg (44.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks Tom, for checking my WT demo, Win11/Edge.<br>\nPlain Field: returnKey now working, all good.<br>\nLabel Field: all good.<br>\nSave/Reload: borderWidths stable, same as when saved, good.<br>\n* Input Field: returnKey not moving cursor to next input fld. Everything else good.<br>\nBorderWidth: still decimal on my cursed laptop. Thanks for trying, don't fret.",
+   "id": 20165,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T22:01:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20165#p20165\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 10:01 pm</span></cite>\n* Input Field: returnKey not moving cursor to next input fld. Everything else good.\n</div></blockquote>\n\nAh, good stuff - glad the majority seems to be working.<br>\nI haven't yet added the ability for the returnKey to move the cursor to the next input field. I've only implemented that with the tab key so far. Does returnKey tab to the next field in OXT? I'll have to check...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20165#p20165\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 10:01 pm</span></cite>\nBorderWidth: on my cursed laptop: still decimal. Thanks for trying, don't fret.\n</div></blockquote>\n\nThat's going to bug me  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI wish I knew why it's doing that. I still think there must be some kind of browser display scaling coming from somewhere.<br>\n<br>\nEdit: Ah- you mean \"tab on return\", like in OXT:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9428\" class=\"postimage\" alt=\"tab-on-return.png\"></dt>\n\t\t\t\t\t\t<dd>tab-on-return.png (22.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nOkay, I've not implemented that yet.",
+   "id": 20166,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-20T22:08:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "From OXT-L Dictionary: autoTab, \"Use the autoTab property to make data entry easier for single-line fields. If the autoTab property of a field is false, pressing the Return key moves the insertion point to the next line of the field. If the autoTab of a field is true, and the insertion point is already at the last visible line of the field, then pressing Return advances to the next field on the card.\"<br>\nWebTalk input field is slightly different, but the intent is similar.",
+   "id": 20202,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-21T19:06:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, okay - there's more custom LC coding on field objects here.<br>\nNormally, when text is selected in a field (in any other program you care to mention) - if the text is selected, pressing ANY key including return would clear that text.<br>\n<br>\nNot so in LC/OXT.<br>\nNote, first field contains \"a\" but is selected when we use the \"Tab on return option\"\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9449\" class=\"postimage\" alt=\"Screenshot 2026-02-21 at 21.32.36.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-21 at 21.32.36.png (114.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs I say, in any other program - if you press return with this selection, you'd expect the text to be cleared.<br>\n<br>\nIt's especially true with the second field in my screenshot, it selects all the lines when we \"tab on return\" into it.<br>\nThen pressing \"Return\" doesn't clear the text, it moves the selection (as you rightly show in the dictionary entry). But this is inverse to how the rest of the OS works - and is more custom code (field objects aren't actually genuine 'fields' in LC/OXT, but a \"roll-your-own\" LC solution -- because of behaviour like this).<br>\n<br>\nMy point? - browsers will try and block this behaviour at every turn. Fighting a browser never ends well, so I hope there's some kind of API I can lever to allow this. The challenge is normally Edge (and a few other browsers) as they work differently to Chrome and Firefox. Safari is largely compliant (depending on version).<br>\n<br>\nSo, coming back to Webtalk - it may (or may not) be possible to emulate a similar LC-field behaviour.",
+   "id": 20206,
+   "notices": [],
+   "subject": "Re: Input Field",
+   "time": "2026-02-21T21:54:10+00:00"
+  }
+ ],
+ "title": "Input Field"
+}

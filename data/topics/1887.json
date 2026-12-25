@@ -16,7 +16,7 @@
    "attachments": "",
    "author": "tperry2x",
    "author_id": 1657,
-   "html": "Very nice.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20392#p20392\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 01, 2026 9:39 pm</span></cite>\nCan your OpenXTalk do this?\n</div></blockquote>\n\nKind of, but limited to MacOS only of course:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9546\" class=\"postimage\" alt=\"Screenshot 2026-03-01 at 23.32.56.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-01 at 23.32.56.png (49.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nDoes your upcoming version work on Linux and Windows? - that would be exceptionally handy.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9547\" rel=\"nofollow ugc noopener\">toast notification.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(996 Bytes) Downloaded 53 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "html": "Very nice.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20392#p20392\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Mar 01, 2026 9:39 pm</span></cite>\nCan your OpenXTalk do this?\n</div></blockquote>\n\nKind of, but limited to MacOS only of course:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9546\" class=\"postimage\" alt=\"Screenshot 2026-03-01 at 23.32.56.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-01 at 23.32.56.png (49.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nDoes your upcoming version work on Linux and Windows? - that would be exceptionally handy.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9547\" rel=\"nofollow ugc noopener\">toast notification.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(996 Bytes) Downloaded 60 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
    "id": 20394,
    "notices": [],
    "subject": "Re: UNUserNotifications",
@@ -201,6 +201,66 @@
    "notices": [],
    "subject": "Re: UNUserNotifications",
    "time": "2026-03-03T19:10:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20443#p20443\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 03, 2026 7:03 pm</span></cite>\nunless your script calls something else that sends the app to the background, before calling for the notification.\n</div></blockquote>\n\nIn my sample stack I put a one second pause to give a chance to switch to another application/Finder to have the notifications appear.",
+   "id": 20448,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-03T20:59:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20445#p20445\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 03, 2026 7:10 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>import UserNotifications\n\nfunc checkNotificationAuthorizationStatus() {\n    let center = UNUserNotificationCenter.current()\n    center.getNotificationSettings { settings in\n        DispatchQueue.main.async {\n            switch settings.authorizationStatus {\n            case .authorized:\n                // Notification permission granted (full authorization)\n                print(\"Status: Authorized\")\n            case .denied:\n                // Notification permission denied, direct user to app settings\n                print(\"Status: Denied\")\n            case .notDetermined:\n                // Notification permission not yet requested\n                print(\"Status: Not Determined\")\n            case .provisional:\n                // Notification permission provisionally granted (delivered quietly)\n                print(\"Status: Provisional\")\n            case .ephemeral:\n                // Notification permission granted for a limited time (e.g., in a specific focus mode)\n                print(\"Status: Ephemeral\")\n            @unknown default:\n                // Future cases\n                print(\"Status: Unknown\")\n            }\n        }\n    }\n}\n// Call the function to check the status\ncheckNotificationAuthorizationStatus()\n</code></pre></div>\n</div></blockquote>\n\nI got this working, but it only writes to the xBuilder log as I can't seem to get the following to work<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\t-- Dispatch the result back to LiveCode script layer as a message on the current card.\n\t-- Scripts can trap 'notificationAuthorizationStatus' and act on the pStatus parameter.\n\tvariable tScriptObject as ScriptObject\n\tresolve script object \"this stack\"\n\tput the result into tScriptObject\n\tsend \"notificationAuthorizationStatus\" to tScriptObject with [tStatusString]</code></pre></div>",
+   "id": 20451,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-03T23:01:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "After looking at Paul's URLSession extension, I see that I was calling it on another thread and had to get the script object beforehand. Thanks Paul <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 20453,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-04T02:28:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20453#p20453\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 04, 2026 2:28 am</span></cite>\nAfter looking at Paul's URLSession extension, I see that I was calling it on another thread and had to get the script object beforehand. Thanks Paul <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">\n</div></blockquote>\nCool, I'm just glad someone else even looked at it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> ! Yeah you have to be aware of what thread something is running in, the main thread or the script engine thread and also things get weird inside block callback handlers, things that fail may fail silently in those handlers and something as simple as a bad 'log' statement can muck things up.",
+   "id": 20454,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-04T05:05:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20451#p20451\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 03, 2026 11:01 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20445#p20445\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 03, 2026 7:10 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>func checkNotificationAuthorizationStatus() {\n</code></pre></div>\n</div></blockquote>\n\nI got this working, but it only writes to the xBuilder log as I can't seem to get the following to work<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\t-- Dispatch the result back to LiveCode script layer as a message on the current card.\n\t-- Scripts can trap 'notificationAuthorizationStatus' and act on the pStatus parameter.\n\tvariable tScriptObject as ScriptObject\n\tresolve script object \"this stack\"\n\tput the result into tScriptObject\n\tsend \"notificationAuthorizationStatus\" to tScriptObject with [tStatusString]</code></pre></div>\n</div></blockquote>\n\nBecause it's a xBuilder library extension module, 'this stack' is not likely to work since there may not even be any stacks open when it's called (besides special IDE stacks like 'tools' or 'message box'). Libraries (and xBuilder language 'modules' extensions) are not like Widgets where there's inherently going to be a 'stack' that the Widget is placed on a card in.<br>\n<br>\nIf you use 'the caller' instead, then 'the target' for a message will be dynamically located.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>variable tScriptObject as ScriptObject\nput the caller into tScriptObject</code></pre></div>\n\nTry using 'post' instead of 'send':\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>post \"notificationAuthorizationStatus\" to tScriptObject with [tStatusString]</code></pre></div>\n\nI'm not 100% certain the difference, but I think 'post' doesn't set 'the result' the way 'send' does, post seems to be only for messages. While 'send' seems to add messages to pendingMessages(? I have to test this theory). The docs for lcb 'send' indicate it can be used with commands or functions that get evaluated, I guess in the context of whatever tScriptObject is, and sets 'the result'. Getting 'the result' back might be impossible inside a ^block (closure) being handled in a different context. Things can get weird in those callback block handlers. <br>\nThere's also 'execute script' so you could maybe do something like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>execute script \"return the long id of this stack\"\nput the result into tScriptObject\n</code></pre></div>\nThat's sometimes useful for xT-script based work-arounds, but I see that as kind of like cheating. I try to only use that as a last resort for when there's something just hasn't been implemented in xBuilder language yet.",
+   "id": 20455,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-04T05:50:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20454#p20454\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 04, 2026 5:05 am</span></cite>\nCool, I'm just glad someone else even looked at it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> !</div></blockquote>\n\nYeah, I used it for the block callbacks as well. Lots to learn from in there.",
+   "id": 20462,
+   "notices": [],
+   "subject": "Re: UNUserNotifications",
+   "time": "2026-03-04T14:51:43+00:00"
   }
  ],
  "title": "UNUserNotifications"

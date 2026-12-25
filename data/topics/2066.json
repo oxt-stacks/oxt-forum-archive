@@ -1,0 +1,17 @@
+{
+ "forum": 28,
+ "id": 2066,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In your <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22816#p22816\" class=\"postlink\" rel=\"nofollow ugc noopener\">assorted stack-o bugs</a>, you mentioned this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"   \" into x\n   put \"test number of words in a string of spaces\"\n   put the number of words of x &amp;&amp; \"(should be 0)\"\n   put \"*\" &amp; word 1 of x &amp; \"*\"\nend mouseUp</code></pre></div>\n\nI can reproduce this error. The output from this is currently:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>1 (should be 0)</code></pre></div>\n\nWhereas you should rightly expect:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>0 (should be 0)</code></pre></div>\n\nI've corrected this. My error was in the function getWordCount. <br>\nWhen the \" \" is trimmed it becomes \"\", and \"\".split(/\\s+/) produces [\"\"] with length 1<br>\n<br>\nPreviously:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>return text.trim().split(/\\s+/).length;</code></pre></div>\n(space-only strings were counted as having one word, because of how they were being split).<br>\n<br>\nI've changed it to:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const trimmed = text.trim();\nif (!trimmed) return 0;\nreturn trimmed.split(/\\s+/).length;</code></pre></div>\nNow getWordCount returns 0 for strings that are empty or contain only whitespace chars",
+   "id": 22878,
+   "notices": [],
+   "subject": "Number of words in a string of spaces",
+   "time": "2026-06-30T11:09:19+00:00"
+  }
+ ],
+ "title": "Number of words in a string of spaces"
+}

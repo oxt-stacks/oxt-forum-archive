@@ -201,6 +201,990 @@
    "notices": [],
    "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
    "time": "2026-12-02T15:37:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Could you set up a local runner for Mac?<br>\n<br>\nEDIT:  Just noticed Seth beat me to it <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 27236,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T15:40:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: for us bottom feeders: what's a 'local runner'?",
+   "id": 27238,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T15:49:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27238#p27238\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 3:49 pm</span></cite>\nOK: for us bottom feeders: what's a 'local runner'?\n</div></blockquote>\n\n<a href=\"https://docs.github.com/en/actions/concepts/runners/self-hosted-runners\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.github.com/en/actions/conc ... ed-runners</a>",
+   "id": 27241,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T15:59:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks guys, I'll definitely look into setting up a local runner since I'm running on m4pro that should speed things up (copilot could probably set that up for me). In the mean time I told it to split things up and only build Mac binary when there's macOS platform specific changes to test, I'm doing a lot of test builds right now to get all the syntax working.<br>\n<br>\nStill this is coming much more quickly than I had expected (although I'm not learning very much about Rust this way), and I'm very pleased with the results so far. Still no platform native UIs (it deploys web-app wrappers only at the moment) but that's coming up soon.<br>\n<br>\nHere's a standalone 'web-stack' of the 'Tour' stack with the current .wasm engine embedded (and actually working this time): <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12399\" rel=\"nofollow ugc noopener\">tour.html.zip</a></dt>\n\t\t\t\t\t\t<dd>(566.01 KiB) Downloaded 12 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nUnzip that and open in any modern HTML5 web browser to run. <br>\nI like that it's only 1.6mb uncompressed!<br>\nFeedback much appreciated.",
+   "id": 27244,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T16:21:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh the test page now gets preloaded with script showing off some new syntax additions.<br>\nOne that may be of significant interest is that JSON is a first-class data format. <br>\nThere should be interoperability stand-ins for the existing syntax (JSONtoArray / ArrayToJSON) but in xt you can also use 'the JSON of &lt;ArrayVar | Part-object-reference &gt;'",
+   "id": 27247,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T16:27:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Most importantly it's HyperTalk 'play &lt;'playSentence&gt;' form works much like it does in HyperCard:<br>\n<br>\nThis now works in the web .wasm build:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>play boing C5 E4 B4 es.. e4e3 e e..</code></pre></div>\nIt plays all of the notation on the rest of the line (not just the first note) <em class=\"text-italics\">AND</em> also important, it includes that familiar sound (previously it synthesized one out of thin air, which I kept as 'synthboing')",
+   "id": 27262,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T18:14:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Styled Text will be coming up next, libreXT is getting more compatible by the minute!<br>\n<br>\nI still have some architectural decisions that will need to be made at some point<br>\n<br>\nOne of the choices is wether or not to try to support xBuilder and all of it's language modules that go with it WITHOUT peeking at ANY of it's source code, or possibly it could just include compatibility with .lcm bytecode format (which would be BIG COMPUTE, it needs to be reverse engineered because 'clean-room') within lXT's own bytecode format (which is on the roadmap).<br>\n<br>\nI asked Claude to get some idea of how much COMPUTE it will cost:\n<blockquote class=\"uncited\"><div>\n❯ How feasible would it be to add in support for the LiveCode Builder Language and it's Bytecode format for compatibility without using any LiveCode source code?<br>\n<br>\nLiveCode Builder: feasible, but large. The difficulty is mostly in the libraries LCB code uses,<br>\nnot the language. I'd treat it as two separate pieces.<br>\n<br>\n1. LCB source code: feasible, from the documentation.<br>\n- The language is described in LiveCode's published LCB language reference. Working from<br>\n  documentation is allowed under the clean-room rules, as long as we don't copy its text.<br>\n- LCB is a typed, handler-based language with modules and use statements. It could be read by a<br>\n  second front end that compiles into the same bytecode and VM we already have.<br>\n- This fits the dialect-profile plan, so it wouldn't be a second engine.<br>\n- Its syntax ... end syntax definitions are close to the syntax-extension mechanism we've planned<br>\n  (guide section 5.9), so building that first serves both.<br>\n<br>\nThe real cost is the libraries LCB code calls:<br>\n- the com.livecode.* standard modules: math, strings, lists, arrays and so on;<br>\n- the canvas API, which widgets draw with; it maps fairly well onto the HTML5 canvas;<br>\n- the widget API: properties, events and the widget's place in the message path;<br>\n- foreign handlers that call C, Objective-C or Java directly. These need the libffi work that's<br>\n  still planned (R3), and they can't work in the browser at all.<br>\n<br>\nA useful first target is running the source of simple widgets, the ones that only draw on the<br>\ncanvas and handle the mouse.<br>\n<br>\n2. The compiled .lcm bytecode: possible, but the riskiest part.<br>\n- As far as I know there's no published specification of the module format. Its definition lives<br>\n  in the GPL engine and compiler source, which we can't read.<br>\n- The clean-room way is black-box study:<br>\n  - write our own small LCB programs;<br>\n  - compile them with LiveCode's lc-compile;<br>\n  - compare the output files, as we did for the OXT samples.<br>\n- That's slow, the format may change between LiveCode versions, and every rule would need<br>\n  recording in CLEANROOM.md.<br>\n- I'd only do it if you have extensions that come without their .lcb source. Most .lcext packages<br>\n  I'd expect to include it, but that's worth checking in your collection.<br>\n<br>\nLicensing. Running someone's LCB widget, GPL or not, is like running their stack: it's data, not<br>\ncode we copy into the engine. But we must never read GPL widget source to learn how to build our<br>\nside.<br>\n<br>\nA decision for you first. The guide records \"extensible like LiveCode Builder, but without a<br>\nsecond, side-car language.\" I read that as how libreXTalk itself is extended, not as ruling out<br>\nimporting LCB for compatibility. Running LCB as a compatibility dialect would still mean shipping<br>\na second language, though, so it's your call.<br>\n<br>\nMy recommendation is to build the syntax-extension mechanism first, which we need anyway. Then an LCB source front end with the core modules and the canvas, aimed at simple widgets, and the .lcm loader only if real extensions need it. Want me to write a design draft in docs/design/, or start<br>\non styled text as planned?\n</div></blockquote>",
+   "id": 27267,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T19:02:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "FWIW, none of the <a href=\"https://sethmorrowsoftware.github.io/xtalk-suite/\" class=\"postlink\" rel=\"nofollow ugc noopener\">xTalk suite extensions</a> are GPL.",
+   "id": 27268,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T19:06:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27267#p27267\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 7:02 pm</span></cite>\n<blockquote class=\"uncited\"><div>\n2. The compiled .lcm bytecode: possible, but the riskiest part.<br>\n- As far as I know there's no published specification of the module format. Its definition lives<br>\n  in the GPL engine and compiler source, which we can't read.<br>\n- The clean-room way is black-box study:<br>\n  - write our own small LCB programs;<br>\n  - compile them with LiveCode's lc-compile;<br>\n  - compare the output files, as we did for the OXT samples.<br>\n- That's slow, the format may change between LiveCode versions, and every rule would need<br>\n  recording in CLEANROOM.md.<br>\n- I'd only do it if you have extensions that come without their .lcb source. Most .lcext packages<br>\n  I'd expect to include it, but that's worth checking in your collection.\n</div></blockquote>\n</div></blockquote>\n\nIf only someone in that other room could document .lcm bytecode format it could help save a bunch of compute for reverse engineering in this room here. Nudge, nudge, wink, wink, know what I mean, eh? Are YOU ah... a 'go-er', eh?<br>\nIf not that's fine, I can produce .lce packages with no source .lcb included manually, or use one or two closed source modules from HH, I'm sure he won't mind.",
+   "id": 27269,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-02T19:11:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "When it comes time to making UI decisions, I hope you decide on a common look across all platforms and not try to mimic the current lock of each one. Those are moving targets the change yearly for sure or even vary across distributions, so even if you get it right the first time, it will never stay right for very long.<br>\n<br>\nI offered this opinion to Tom for Dash as well: My two cents is that chasing the look and feel of other systems is a dead end in that you can never catch up. I think you need to roll your own look with clean SVG trimmings that become the DASH look across all platforms. The web version is always going to look different because of browser restrictions so maybe use that as the starting point and then carry it across everything else. You’re doing enough already! Why tie yourself to something arbitrary and completely out of your control?<br>\n<br>\nDo your own thing because this doesn't belong to any one platform and the sky is the limit on a fresh page!",
+   "id": 27273,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T00:07:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=65\" rel=\"nofollow ugc noopener\">Kdjanz</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27273#p27273\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 12:07 am</span></cite>\nWhen it comes time to making UI decisions, I hope you decide on a common look across all platforms and not try to mimic the current lock of each one. Those are moving targets the change yearly for sure or even vary across distributions, so even if you get it right the first time, it will never stay right for very long.\n</div></blockquote>\n\nYeah, I've considered this in the past, like that Morphic UI toolkit often used for window frames/decorations in web SmallTalk/Squeak VMs. But what I'm trying to do here is make the UI toolkit a seperate concern, a model + a view, which under the hood the view (card) part only renders our stacks/objects and passes along input events messages to our engine.<br>\n<br>\nlXT is not even a week old, so currently the only GUI available is web DOM based back-end, where it's currently using mostly standard web objects for buttons, fields, as well as html canvas drawing. That includes the mac/win/linux builds, which are currently using a OS's web views in a native window, basically a 'web-app wrapper' like Electron. That's one option. <br>\n<br>\nAnd you can always test the latest web.asm build with that web-based UI back-end online here: <br>\n<a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a><br>\nCurrently it's a heavily in flux, being worked nightly, it will be a new build by tomorrow.<br>\n<br>\nThe lXT dictionary likewise is in flux, some syntax may be listed but not yet implimented:<br>\n<a href=\"https://openxtalk-org.github.io/LibreXTalk/dictionary\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/dictionary</a><br>\n<br>\nOne of the next steps is creating a native GUI toolkit back ends for mac/win/linux, if all goes well then our apps <em class=\"text-italics\">should</em> look like any other app on each platform.<br>\nIF the back end is truly using REAL 'native' GUI APIs that is, like Cocoa, GTK, Win32, etc. then those controls should have the same appearances as everything else using them on the current system. <br>\n<br>\nOne problem with that though is that not all GUI toolkit's support everything that xTalk/xCards have supported, for example Apples Cocoa doesn't include any way to get a <em class=\"text-italics\">vertically</em>-oriented ProgressBar (for a level-meter for one use-case), but that's something that xTalks <em class=\"text-italics\">have</em> supported. The point is I don't think it's possible for an xCard to be purely all-native <em class=\"text-italics\">and</em> still be compatible with stacks made on OS UIs from 35 to 40 years ago!<br>\n<br>\nThe problem with the 35 year old legacy app engine is that it's not deigned for native, it <em class=\"text-italics\">was</em> designed for early 1990s Unix X11 with <em class=\"text-italics\">emulated</em> Motif appearance built-into it (and also mac-classic and windows95, look up the 'lookAndFeel' syntax). For example, in LC CE those weren't quite 'native' Mac 'NSButton' on your stacks/cards, they were <em class=\"text-italics\">still</em> emulating appearance, but stopped keeping it up to date with Apple at some point, still emulating an old CARBON appearance like 2005 era OS X. That's probably part of why they were adding LCB / FFI to have real 'Native Layer' UI controls provided by the OS APIs. Maybe they thought 'the community' would help do some of that work for them, but it seemed that the community mostly hostile about xBuilder, oh well.<br>\n<br>\nAnyway, the point is I'm trying to designed all of this to be modular, so we can do things like swap-out the entirety of one GUI toolkit for another with minimal hassle.<br>\nTo that point, you can <em class=\"text-italics\">run xt on a command line prompt without ANY GUI back-end </em>, and yet script can still create objects, buttons, field containers, cards, stacks and they exist in memory (just like a templateField, templateButton, etc. exist in OXT) you just can't see them, but they're there. The GUI Toolkit's role(s) are only to realizes parts on screen in a tangible form and to pass user input events to the xTalk interpreter. The screen-shot a few posts back, was 'GUI' standing in for the command-line version Ask/Answer using AppleScript's Dialog OSAX (which is bit like an XCMD), it's basically the same concept but with all of the xTalks UI controls.",
+   "id": 27277,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T02:12:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27277#p27277\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 2:12 am</span></cite>\nThat's probably part of why they were adding LCB / FFI to have real 'Native Layer' UI controls provided by the OS APIs. Maybe they thought 'the community' would help do some of that work for them, but it seemed that the community mostly hostile about xBuilder, oh well.\n</div></blockquote>\n\nUnlike half the hater's in 'the community', I <em class=\"text-italics\">am</em> a fan of the non-native canvas drawn widgets controls, in xBuilder those are rendered by libSkia and (all fonts being the same) <em class=\"text-italics\">should</em> render identically on <em class=\"text-italics\">any</em> platform.<br>\n<br>\nI recently spotted somewhere that there's a trimmed down fork of libSkia that might be a good option for making a back-end for custom, platform generic controls (like Morphic), for a back-end that doesn't care what the 'native' GUI toolkit look is.<br>\n<br>\nI've also been keeping an eye on the bgfx project for potential use on all the platforms: <br>\n<a href=\"https://github.com/bkaradzic/bgfx\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/bkaradzic/bgfx</a><br>\n<a href=\"https://bkaradzic.github.io/bgfx/overview.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://bkaradzic.github.io/bgfx/overview.html</a>\n<blockquote class=\"uncited\"><div>Cross-platform, graphics API agnostic, \"Bring Your Own Engine/Framework\" style rendering library.</div></blockquote>\nSeems perfect for this project. There's Rust API bindings for it and it's a BSD licensed library with an active development community.<br>\n<br>\nDid the web UI back-end first to make things easier for testing out the basics and to have an online version so people can try in their browsers.",
+   "id": 27278,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T03:23:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Posting this so I remember to fix it later, currently the lXT browser-part (widget) can be moved with script to a position outside of the card and it still renders it floating outside of the card/stack window area (there's no 'window manager' in html5 platform, this is using a 'fake' window manager).<br>\n<br>\nEdit: fixed now",
+   "id": 27279,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T03:55:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Importing / opening .oxtstack/.rev/.livecode works better now to some degree, except for script-protected stacks and substacks, it just skips those protected parts of a stack now (I'm sure pretty sure that the AI could [k]rack those but I won't waste the tokens on that... <em class=\"text-italics\">maybe</em> I will add it for protected HyperCard stacks since that was already [k]'d decades ago using HyperCard itself)<br>\n<br>\nAlso in this morning's build, Styled Text including 'the RTFText', 'the HTMLText', and a brand new one 'the markdownText of &lt;fld&gt;'...<br>\n<br>\nALSO, 'replace' replaces text WITHOUT replacing a text chunk's formatting styles (bold, italic, etc.) NO Crowd Funding campaign and 'stretch goal' needed!",
+   "id": 27283,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T12:15:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "A small web-stuff library I built for OXT-Beyond's wasm engine now loads and is mostly functional (there's some tricks like 'make glow around active window' that count on the way that the Community engine names its web elements)  <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12404\" class=\"postimage\" alt=\"Screenshot 2026-12-03 at 9.01.16 AM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-03 at 9.01.16 AM.jpg (355.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTheoretically the engine could, via the existing JS&lt;&gt;xTalk bridging, already be used to make an 'app' using purely web-based UI without using the whole xCard  'Stack of Cards' metaphor.",
+   "id": 27287,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T14:09:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm getting better about maxing my tokens  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  so that's some learnin' there.<br>\n<br>\nThere should be at least xt script compiler warning if there are more than one handler with the same (case-insensitive) name in the same script or part-object, don't you think? The community engine hasn't done that, at least not since I've been using it (12+yrs now) and that flaw has bitten me more than once, leaving me scratching my head as to why, before I'd find the duplicate-named handler I'd pasted into a different section of a long script. The Community engine simply ignores the second handler of the same name that it finds without reporting a word about the duplicate to the script author. lXT should now still compile the scripts, ignoring the second duplicate handler name, but it will now log a warning about the duplicate.",
+   "id": 27288,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T14:53:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "EVERY Visual Effect transition in Tom Perry's Visual Effect v2 tester stack now works, even effect 'page curl' that previously only worked on mobile (I have no idea why mobile had different effects from the desktop engines).",
+   "id": 27293,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T16:41:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a 'native' macOS app build of Tom's VisFX v2 test stack, I put 'native' in quotes because card surfaces are still being rendered as web pages in a 'native' web-view canvas, so your OS needs some kind of WebKit or similar framework built-into it for this to work, and controls may not match the appearance of your OS (ie. the Mac builds are NOT using ObjC Cocoa NSButton etc.)<br>\n<br>\nA thing that was really refreshing to me was to see that the standalone .app bundle is a minuscule 3.4 megabytes! 1.3 with zip compression. Totally NOT Heavy!<br>\n<br>\nIt would be great if any of you guys with a Mac could give the app a quick try and report back. I signed it with my Apple Dev, but if that doesn't work just drop it on Sentinel to add-hoc sign it yourself. As always I make no guarantees about the suitability of this software for any use. That said, this is a super simple app:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12406\" rel=\"nofollow ugc noopener\">Visual Effects v2.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.29 MiB) Downloaded 6 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nOr better yet, try out the current libXT and use it to make a test standalone build of one of your stacks, not everything is implemented, For example all 'widgets' show up as grey rectangles, same as if the Extension is not installed in Community Engine.",
+   "id": 27298,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T17:56:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>Widgets show up as grey rectangles same as if the Extension is not installed in Community engine).</div></blockquote>\nWidgets instances <em class=\"text-italics\">DO import</em> the data from widget instances on cards, and puts its saved property array in a property of that rectangle (which theoretically could be used to reimplement the missing 'widgets' with the new 'part' syntax, 'part/end part' control-structure).",
+   "id": 27299,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T18:07:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "This is great progress for something that's only a couple of weeks old, and it's good to see a real test suite and CI behind it already. My one concern is pace versus depth. New features are landing faster than they can be proven, and CI only tests Linux by default. If lXT is going to win users beyond any willing test subjects here, I'd focus next on behavior checked against real stacks on every platform before adding much more.<br>\n<br>\nThe other thing I'd think hard about is licensing. I see CLEANROOM.md, but a clean-room claim is strongest when the people building it have <strong class=\"text-strong\">never</strong> worked in the original source, and you've spent years deep in the GPL engine. The same applies to Dash. If the former mothership ever decided to push back, that history is the first thing they'd point to, whatever the actual process was. The GPL engine does not have these thorny legal issues.<br>\n<br>\nWhile I love the idea, I also feel that building a new engine from scratch is a bit of a quixotic quest, especially given how rapidly the software development landscape is evolving.",
+   "id": 27300,
+   "notices": [
+    "Last edited by SethMorrow on Thu Dec 03, 2026 6:35 pm, edited 1 time in total."
+   ],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T18:18:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh when I get to doing libFFI for REAL native and add on dynamic library loading stuff, I'm going to try to make some sort of mechanism that extracts the public symbol names from dynamic libraries so that we won't need to manually concoct API binding strings, and foreign record types, aliased pointer types, or custom block record types by trying to derive them from documentation from other languages (the ones in Community engine are loosely based on JAVA JNI bindings if I recall correctly).",
+   "id": 27301,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T18:23:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Quixotic quest? <br>\n<br>\nHaving just built a Mac app from a <strong class=\"text-strong\">real</strong> test stack, and having it come out working <em class=\"text-italics\">BETTER</em> than that previous engine, which didn't run on Apple Silicon at all when Tom, <em class=\"text-italics\">not me</em>, started working on that engine on its source code level (I've looked at bits of the source a few years ago maybe, but I've never worked on the engine, I'm still a beginner to novice at best with C++ code), AND having that standalone come in at 3.4mb, I'd say that is most definitely FALSE! <br>\n<br>\nClaude is doing almost all of this coding anyway, and it claims it hasn't looked at ANY GPLv3 source (only documentation of which there is plenty and is allowed by clean-room method). I'm in more like a technical director's role here really (although I am trying to learn some Rust).<br>\n<br>\nA lot of the real work will be 'clean-room' building a brand new IDE (which I have worked on the GPLv3 IDE quite a bit which makes me pull my hair out with its spaghetti wiring) to go with this engine that's NOT AT ALL BASED ON LC's IDE, but it CAN be based on MC's which is open-source and X11 (MIT) licensed. That could be built up by <em class=\"text-italics\">THE COMMUNITY</em><em class=\"text-italics\"> if </em>we actually have such a thing as a 'Community'.<br>\n<br>\nFrom MetaCard (Thank's Dr. Scott Rainey):\n<blockquote class=\"uncited\"><div>When the MetaCard IDE (mctools.mc, mchelp.mc, and mchome.mc) was open-sourced following Runtime Revolution Ltd.'s (RunRev) acquisition of the MetaCard engine in 2003, it was released under the X11 License (also commonly known as the MIT License).</div></blockquote> <br>\n<br>\nOR it could be based on defunct xTalks like SuperCard which 'borrowed' much from HyperCard, which MC in turn borrowed much from, and then Plus / Oracle Media Objects, HyperNext (still around as Eggplant iirc), or a bunch of others. The point is THEY DO NOT OWN and have no real claim to 'Intelectual property' over xTalk/xCard that was let loose in 1987 not even the idea of xTalk clones which SuperCard started doing in 1989.<br>\n<br>\n(NOTE: I've personally never liked the way SuperCard IDE was set up, but I know there's people sill around that did, they can customize this to fit SC aesthetic if they'd like).",
+   "id": 27302,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T18:48:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "To be clear, when libreXT engine is fully working, stacks that WE created are OURS <em class=\"text-italics\">right NOW</em> no longer bound by any tethering to 'over-there'. That's if the stack or script works with lXT already, no promises it will. <br>\n<br>\n <span><span></span></span>",
+   "id": 27303,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T19:03:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Fair enough. But you forked LiveCode the moment the community edition closed, and you've run the OpenXTalk org, with the GPL engine and IDE source in its repos, for five years, plus done a lot of hands-on work in that GPL IDE. I'm not saying you copied anything. I'm saying that if anyone ever wanted to challenge it, that history is an easy place to start, so it's worth documenting carefully now. Building the IDE from the MIT-licensed MetaCard tools seems like a decent way to sidestep most of that.<br>\n<br>\nAnd \"<em class=\"text-italics\">quixotic</em>\" wasn't a knock on what you've built. A 3.4 MB standalone that runs Tom's effects stack better is very cool. It was about the size of the job: a full engine, IDE and compatibility layer, maintained long term, while the ground keeps shifting under all of us. Then attracting more than a single-digit user base is another mountain to climb altogether.<br>\n<br>\nI thought the goal here was keeping an open-source version available, moving it forward, and hopefully attracting new users, but that seems to have taken a back seat for the last five years. There were hundreds of unapproved users who wanted to join the forums, who have likely moved on since they were never granted access.<br>\n<br>\nI genuinely think what you and Tom are doing is cool. I just think it's unrealistic to expect anything approaching a production-ready environment anytime soon. OXT was the same: I couldn't use it in real-world projects for a variety of reasons. Beyond swapped out the old bundled libraries for current ones (<strong class=\"text-strong\">OpenSSL 3.5</strong>, <strong class=\"text-strong\">curl 8.22</strong>, <strong class=\"text-strong\">SQLite 3.54</strong>, a 2026 <strong class=\"text-strong\">Chromium</strong> for the browser widget), added TLS 1.3 for MySQL and safer server sessions and cookies. With that plus modern features, I've already used it in a couple of real-world paying projects with real users. It will take years to get any nascent xTalk to the point where it's more than a fun toy for those of us with nostalgia for the good old days.",
+   "id": 27304,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T19:04:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>There were hundreds of unapproved users who wanted to join the forums, who have likely moved on since they were never granted access.\n</div></blockquote>\nI should've been on top off that more, I just had too much real world and family issues going on, and too many damn bots (reason why they couldn't register easily) to sift through.<br>\n<br>\nI think MIT/BSD will make adoption more attractive to devs that want to use xTalk scripting for commercial work.<br>\nWe'll see how long it takes I guess.",
+   "id": 27305,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T19:15:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27305#p27305\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 7:15 pm</span></cite>\nI think MIT/BSD will make adoption more attractive to devs that want to use xTalk scripting for commercial work.<br>\nWe'll see how long it takes I guess.\n</div></blockquote>\n\n<br>\nI agree wholeheartedly. I just think we need to be realistic about the timeline. Chasing fun features before the foundation is fully set in stone seems like a recipe for disaster, or at least wasted time (and tokens)",
+   "id": 27306,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T19:21:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27305#p27305\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 7:15 pm</span></cite>\nI just had too much real world and family issues going on\n</div></blockquote>\n\nI get it. That's why I was basically a silent benefactor for the last several years. It just kinda sucks that now that I have the time to move <em class=\"text-italics\">the thing we already have</em> <strong class=\"text-strong\"><span style=\"text-decoration:underline\">forward</span></strong> significantly, everyone seems to have decided overnight that the GPL engine must go and run off to do their own thing, further fragmenting an already minuscule and fragmented user base.",
+   "id": 27307,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T19:28:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "That’s the thing that’s puzzling me, this is NOT MY own thing, and  it won’t be THEIR thing either (although there’s nothing stopping them over there from rebasing their IDE to use lXTs modern engine if they wanted to  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\n<br>\nFrankly I find it just a tad bit insulting that anyone here might think that I’m NOT trying to build a strong foundation for the future of xTalk (that’s IF there’s a future for any programming languages). Yes, I’m making ‘fun’ things like playSentence music notation or visual effects working from the start, but it’s because that’s the way they should’ve ALREADY worked but didn’t. <br>\n<br>\nI’ve (we’ve?) basically been planning something like this for 5 years. It’s all documented in these very forums, which also has documentation about various other <strong class=\"text-strong\">preexisting</strong> xTalks both open source and closed source spanning 40 years (next year). <br>\n<br>\nAlso, Claude is doing a great job documenting its not-GPLv3 sources and making a brand new dictionary (not GPLv3 dictionary). Some of the sources HyperCard documentation (where the majority of xTalk came from) is OpenXION &amp; documentation (Becky made an xTalk reference platform), and other xTalks. Clean room method says it’s OK to look at the public documentation, from Community edition too, it just can’t copy directly from it.<br>\n<br>\nI’ve been scripting and making XCMD/XFCN and coding xTalk add ons in other languages since 1987, when Kevin and Mark were probably still in diapers. It was my preexisting understanding of xTalk(s) and coding that attracted me to LC open source development to begin with, and the fact that it was free and open source. That’s all well documented.<br>\n<br>\nLXT can truly be OUR thing and it will be as fully compatible as I can make it without using any GPLv3 code. My aim is so that neither your work (which has been fantastic thanks) nor my work is tied legally to someone else’s broken-ass property, not down with OPP! Your excellent new tools palette, for example, could now be FREED to use with THIS engine, if you allow it to be, it’s your work and the stack wouldn’t require GPLv3 engine any longer to be functional so it would not be bound by that license. (Keep in mind I’m not a lawyer of course).<br>\n<br>\nIf no one ever gets on board with me on this, then so be it, it’s only cost me $20 and a bunch of my time so far (and I’m quite happy with that cost so far). But it would be very disappointing to me. I’m not trying to do this for ME. I could’ve already ‘natural language’/ vibe coded AI to build the things I personally want to build without ANY xTalk engine at all.",
+   "id": 27312,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:08:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "No insult intended. Obviously you have skills and good intentions. The forum would not still exist today without you. I just think we should be realistic about what's actually possible in the near term. I don't see any of these recent offshoots being viable for real-world, mission-critical applications for quite some time. I don't think it's unreasonable or insulting to say so.",
+   "id": 27314,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:10:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Sorry about all the reposting that rant. I’m on my phone in a parking lot with bad WiFi / 5G signal. Not sorry about my ranting though. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nAnyway, I hear ya in regards to the a long road to being a tight and compatible new engine, but I think it could pan out in the long run. And it’s already going much faster than I’d imagined it could. Hell it would be even further if I didn’t cheap out on the Claude code subscription tier.",
+   "id": 27315,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:15:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27315#p27315\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 9:15 pm</span></cite>\nSorry about all the reposting that rant. I’m on my phone in a parking lot with bad WiFi / 5G signal. Not sorry about my ranting though. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> \n</div></blockquote>\n\nHa! I thought I didn't post, and posted again. Will clean it up now.",
+   "id": 27316,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:18:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27315#p27315\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 9:15 pm</span></cite>\nHell it would be even further if I didn’t cheap out on the Claude code subscription tier.\n</div></blockquote>\n\nIf you use an IDE with an AI assistant plugin for this project, I could add you to my Anthropic Console org with your own API key and a spending cap. I have quite a bit of leftover credit that expires soon, so you might as well put it to use.",
+   "id": 27317,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:32:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27317#p27317\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 9:32 pm</span></cite>\nIf you use an IDE with an AI assistant plugin for this project, I could add you to my Anthropic Console org with your own API key and a spending cap. I have quite a bit of leftover credit that expires soon, so you might as well put it to use.<br>\n<br>\nEDIT: Actually I'm pretty sure you can use it in Claude Code CLI as well, as \"extra usage\" credits\n</div></blockquote>\nThat’s a generous offer, thanks. I’m not sure if I’ll have the time to use it, but probably could make the time if I sleep even less, I’m at 45% of this weeks tokens though already, since Tues. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 27318,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:40:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "If it could convert the lcm byte code format into its own bytecode, then all of your great xTalk Suite you’ve created could work too.<br>\nWhich reminds me, re claims, I’ve probably said this before… that a LOT of the Community engines functionality relies on libraries (like libFFI for example) that are liberally licensed, those and operating system APIs, so realistically I don’t think it’s going to be all that hard to match or improve functionality while unlocking more functionality too.",
+   "id": 27319,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T21:50:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27317#p27317\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 9:32 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27315#p27315\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 9:15 pm</span></cite>\nHell it would be even further if I didn’t cheap out on the Claude code subscription tier.\n</div></blockquote>\n\nIf you use an IDE with an AI assistant plugin for this project, I could add you to my Anthropic Console org with your own API key and a spending cap. I have quite a bit of leftover credit that expires soon, so you might as well put it to use.\n</div></blockquote>\n\nYou know what might be a better use of those spare tokens?<br>\nMight be if I stay in 'over in room B' and keep plugging away at the xt-core, while you stayed 'over in room A' and use your spare tokens to generate some documentation and/or improve the existing since that's OK for Claude to read, Claude just can't word for word copy any of that documentation based on the Clean Room rules in place (I'm actually <em class=\"text-italics\">glad </em>I it generated a brand new dictionary).<br>\n<br>\nYou might've missed this post:<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=27269#p27269\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27269#p27269</a>  <br>\n<br>\nOtherwise I'm going to need Claude to reverse engineer the .lcm byte-code from files (that' I'll need to create with LCB source manually removed from the .lce package), which is going to cost <em class=\"text-italics\">a lot of compute.</em>. <br>\n<br>\nI'd rather work on getting the interpreter more complete, and then adding Native controls UI back-ends for the builds for people who want to use real native appearance API controls.<br>\n<br>\nBTW, a LOT of real world stacks, originating across decades (including HC and MetaCard .mc files) that it went and found on my disk were used to test this so far. That was chewing through tokens due to the massive amount it did find, so now I'm giving is specific stacks to test against, which uses much less compute and is more effective at finding gaps.",
+   "id": 27320,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T22:27:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27320#p27320\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 10:27 pm</span></cite>\nI'd rather work on getting the interpreter more complete, and then adding Native controls UI back-ends for the builds for people who want to use real native appearance API controls.\n</div></blockquote>\n\nUse they key I sent for this then, I will see about getting you an .lcm bytecode spec doc made.",
+   "id": 27321,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T22:35:11+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12408\" rel=\"nofollow ugc noopener\">lcm-format-spec.zip</a></dt>\n\t\t\t\t\t\t<dd>(31.32 KiB) Downloaded 12 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12407\" rel=\"nofollow ugc noopener\">lcm-format-spec.zip</a></dt>\n\t\t\t\t\t\t<dd>(31.32 KiB) Downloaded 11 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<em class=\"mention\">@OpenXTalkPaul</em> Here it is. Written by Opus 5.5, then audited and corrected by Fable 5.2.",
+   "id": 27324,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-03T23:42:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27324#p27324\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 03, 2026 11:42 pm</span></cite>\n@OpenXTalkPaul Here it is. Written by Opus 5.5, then audited and corrected by Fable 5.2.\n</div></blockquote>\n\nOh wow, thank you so much!<br>\nNow I can use those extra tokens to further hammer out the xt-core and xt-std library into a more solid state.<br>\nBytecode conversion and our own FFI system will have to come later, but now it's more ready for that when It does get there!<br>\n<br>\nSpeaking of being ready, as MetaCard's original IDE is MIT (X11) licensed since RunRev purchased the engine from under it, as mentioned we could use that as a starting point for the new IDE, so I'll be feeding <em class=\"text-italics\">THAT</em> IDE to Claude to chew on and possibly polish up to a nice shine.<br>\n<br>\nI just did a quick test of importing some of MC IDE bits into the wasm test page...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12409\" class=\"postimage\" alt=\"Screenshot 2026-12-03 at 6.56.46 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-03 at 6.56.46 PM.png (178.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nLook at that, there's already an File&gt;Import menu item in there, well isn't that convenient!",
+   "id": 27326,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T00:14:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think the xTalk suite's MCP extension is saving us a <em class=\"text-italics\">LOT</em> of compute in this process, (thanks again for building that Seth!). It helps our clean room with observe behaviors, which Claude needs to do a lot of because it's <em class=\"text-italics\">NEVER</em> allowed to read Community IDE stack source scripts. Only MetaCard IDE stacks are allowed to be read since that's X11/MIT license.<br>\n<br>\nYes! Doing scrolliable cards next! That's something the Community Engine DOES NOT DO, that HyperCard DID do.\n<blockquote class=\"uncited\"><div>\n❯ does 'card' have 'the formatted' or 'the effective' forms for it's rectangle? Because controls on a card can be outside of a stack window's rectangle. Also, are our 'cards' able to be scrolled like the way they used to do in HyperCard? Some HyperCard stacks used card scrolling a an  animation technique so it would be good if our engine could do that too.<br>\n<br>\nOXT's formattedRect covers a card's or group's visible objects, including those outside the window, while effective rect includes a window's title bar and border. Scrolling a card isn't supported in OXT, so I'll model it on HyperCard once I've finished the timing results. · summary\n</div></blockquote>",
+   "id": 27331,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T14:28:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Hah! I went to pull in Icon and Pattern images from MetaCard IDE (MIT), but some are being flagged because they're NON-MIT/BSD compatible copyrighted images, they're in Community too unless those Icons were removed (I've seen them so no they're still in there):\n<blockquote class=\"uncited\"><div>\nSeveral icon ranges look like they come from Windows XP, Mac OS, Windows 95 and Visual Basic, and 402 and 447 are Ghostbusters and Pac-Man, so the X11 license may not cover them. I'm checking the IDE's text for credits before deciding anything.\n</div></blockquote>\nNot surprising really, graphic artists were the first to get run over on the 'information super high-way\", now it's Software Engineers turn to get wrecked.",
+   "id": 27333,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T15:54:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Obviously those icons that 'Mr Fast-Loose' left in LC hot-sauce that are proprietary need to be removed from ALL open source derivatives.",
+   "id": 27336,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T16:34:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27336#p27336\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 04, 2026 4:34 pm</span></cite>\nObviously those icons that 'Mr Fast-Loose' left in LC hot-sauce that are proprietary need to be removed from ALL open source derivatives.\n</div></blockquote>\nThose are now quite old versions of the rights holder's Icons, so I would hope those are by now considered historical images, but I don't know if that provides any protection, like 'fair-use' laws (I am not a lawyer). I highly doubt Apple or Microsoft would be concerned enough to bother.<br>\n<br>\nBut I think it <em class=\"text-italics\">does show</em> just how good Claude has gotten at doing 'clean-room' building, like it's actually using 'computer vision' to detect copyrighted images.",
+   "id": 27338,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T16:44:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Removed 1 stupid inappropriate comment regarding an extra-space-typo I'd already corrected.<br>\n<br>\nThis morning a bunch of lXT's xTalk dialect gaps were filled in, particularly syntax needed before work on an IDE could begin. Then started working on a basic IDE using bits and pieces from MetaCard IDE for now. <br>\n<br>\nI might have gotten further but couldn't figure out how to use the extra credits Seth tried to hook me up with. Anyway while I was trying I realized you can buy additional credits for as low as $5 USD, so that's good to know. I'm down to about 35% of my account's weekly allotment, which resets on Tues. each week.",
+   "id": 27346,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T21:46:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "Take a look at your usage page as they some times give a full reset incase you hit your limit",
+   "id": 27347,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T22:13:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27347#p27347\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 04, 2026 10:13 pm</span></cite>\nTake a look at your usage page as they some times give a full reset incase you hit your limit\n</div></blockquote>\n\nI'm not sure what that means, but I am hitting that 5 hr 'compute' limit an hour ahead of time,  sometimes twice a day, chewing through tokens. I am learning some techniques to optimize usage though. I might start buying credits $5 at a time like a crack-head  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 27348,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T22:44:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27348#p27348\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 04, 2026 10:44 pm</span></cite>\n I might start buying credits $5 at a time like a crack-head  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\nAnthropic HEAVILY subsidizes tokens in the subscription plan. Tokens for \"extra usage\" get used up about 5x faster than your subscription limit.",
+   "id": 27349,
+   "notices": [
+    "Last edited by SethMorrow on Sat Dec 05, 2026 3:16 am, edited 1 time in total."
+   ],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-04T23:12:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27348#p27348\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 04, 2026 10:44 pm</span></cite>\nI'm not sure what that means, but I am hitting that 5 hr 'compute' limit an hour ahead of time,  sometimes twice a day, chewing through tokens. I am learning some techniques to optimize usage though. I might start buying credits $5 at a time like a crack-head  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\n\nSo you can see at the bottom of the picture, I have one free reset that expires December 10th. Keep an eye as they give them out occasionally (this is my second one)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12412\" class=\"postimage\" alt=\"Screenshot 2026-12-04 at 18.59.31.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-04 at 18.59.31.png (84.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 27351,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-05T00:01:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2215\" rel=\"nofollow ugc noopener\">Emily</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27351#p27351\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 05, 2026 12:01 am</span></cite>\nSo you can see at the bottom of the picture, I have one free reset that expires December 10th. Keep an eye as they give them out occasionally (this is my second one)\n</div></blockquote>\nAh OK, cool, thanks for the tip! I'll look out for that!<br>\nPictures help (they're worth 1000 words).",
+   "id": 27352,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-05T00:29:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Speaking of pictures...<br>\nOne of the things that needed for importing is support various graphics formats.<br>\n<br>\nlXT so far supports the usual PNG, JPG, GIF. It also supports the rarely used in modern times 'NetBPM' formats (I like the ascii BPM formats), just as MetaCard-&gt;Community engines have done since its Unix-only days. I'm putting WebP support on the road-map too.<br>\n<br>\nFor SVG drawSVGCompile data in image controls (where it doesn't really belong IMO). lXT does not yet support that \"SVGcompile\" format <em class=\"text-italics\">yet</em>, but it does already support 'the SVGXML of &lt;image&gt;' which takes an SVG XML file data and renders it as pixels to fit the image part's bounds, and from there you can treat it like you would any <em class=\"text-italics\">pixel</em> image, so 'put the text of &lt;image&gt;' still gives PNG file data (the default I believe), while 'the SVGXML of &lt;image&gt;' gives back the original SVG XML.<br>\n<br>\nThe big snag is escaping all the quotes used in most SVG files, but since that format was designed to be able to exist inside HTML, we can safely replace double-quotes with single-quotes and then wrap the whole thing in double quotes for a string we can an image's SVGXML with.<br>\n<br>\nI just got to real world-testing that, it works!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12413\" class=\"postimage\" alt=\"Screenshot 2026-12-04 at 10.10.53 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-04 at 10.10.53 PM.png (508.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 27359,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-05T03:51:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "What about Unicode compliance?",
+   "id": 27360,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-05T07:37:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27360#p27360\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 05, 2026 7:37 am</span></cite>\nWhat about Unicode compliance?\n</div></blockquote>\nIts file format is HTML based so I think it’s inherently going to support Unicode  already, but whether the syntax you want for a language researcher tools is implemented yet is another matter, it will eventually have my svg icon and unicode glyphs browsing/placing palette in its IDE. As well as other palette stacks I’ve worked on over the last few years, scattered as they may have been.",
+   "id": 27377,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-06T00:26:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Graphics controls got more work today, they're backward compatible with the OXT engine, but they also allow using svg path strings instead of points lists, like SVG Icon widget does, in fact that Widget is now importable by using a <em class=\"text-italics\">sub-classed</em> Graphic Object using that part/end part structure I described, which line up nicely with 'Widgets'. BUT WAIT, THERE'S MORE! editMode works on graphics now, INCLUDING CURVED Points in the SVG Path strings! It's got Bézier curve 'handle bars'.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12420\" class=\"postimage\" alt=\"Screenshot 2026-12-05 at 8.15.35 PM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-05 at 8.15.35 PM.jpg (335.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe beginnings of an IDE are there now too, building an iDE is helping find gaps missing in lXT dialect, just as building importers has helped. Unfortunately I did so much on it today I ran out of 'compute' until Tuesday. That left off with a wonky message box stack, and no <em class=\"text-italics\">easy way</em> to open the window of a stack you imported (you can open the imported with scripting though).<br>\n<br>\nI won't be including 'Font Awesome' due to its license (should still be OK for GPLv3 Community engine though), I'll include the ones like 'Material Icons' set which is a much larger set, and some others that 'shipped' with OXT libSVGIcons (like Boxicons set and my OXT set). My OXT libSVGIcons library should also be easily ported over, since I originally wrote it as a purely scriptOnly library before converting it to xBuilder.",
+   "id": 27382,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-06T03:11:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I may have it supporting Externals interface much sooner than there’s any sort of xBuilder LCB / LCM bytecode compatibility. Adding support for the XCMD ‘inspired’ MC externals interface is orders of magnitude easier to do. SVG Icon widgets already map over to a subclass of lXTs of enhanced graphics objects, and I could make some more stand-ins for other IDE included Widgets like the TreeView widget (very useful). This way we could use externals builds from Seth’s excellent xTalk suite with lXT’s engine (if he’s OK with that).",
+   "id": 27397,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-06T18:50:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27397#p27397\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 06, 2026 6:50 pm</span></cite>\nThis way we could use externals builds from Seth’s excellent xTalk suite with lXT’s engine (if he’s OK with that).\n</div></blockquote>\n\nOf course. I released them as MIT with some exceptions. Each one's page has it's requirements, but I wanted them to be as permissive as possible.",
+   "id": 27398,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-06T19:37:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Reving up to get back to this some more, I'll be filling in a bunch of important gaps in it's interpreter first. Currently it has no concept of 'window modes', which means palettes, modal, modeless, systemWindow, etc. don't work as they should which makes it harder to build and test any IDE bits. There is an xtGeometryManager of sorts in place so that will help. Window Modes on the Desktop for the most part line up with X-Windows (probably because of MetaCard being Unix-only originally ) and most other Desktop Environments (actually I think there's some new window 'modes' that could be created for X-Free Desktop Linux WMs).<br>\n<br>\nThanks to Seth donating some spare compute, I've got some soon to be IDE stacks in the works, My TextPalette (inspired by QuarkXPress measurements palette) has been rebuilt and polished up, and most of an lXT Tools palette, looking similar to what Seth built for OXT-Beyond, has been built. <br>\n<br>\nThat reminds me it needs to be made aware of its template objects by the alias names... templateGraphic, templateImage, templateButton, templateFeild etc. for compatibility. And needs some missing variations on the basic parts set... Square Buttons with Bevels (1990s style), Default Buttons, Table Fields / SpreadSheet Grids, etc.<br>\n<br>\nI think the 'classic' set of controls for lXT will include stand-ins for select 'Widgets' that came with LC CE. I've already got the two most commonly used \"SVG Icon\" and \"Browser Widget\", its going to need a gradient ramp editor for gradients anyway so something like that's going to be needed, a header-bar / pallette-bar, and hierarchical tree-view (I used that one a lot to view graphically representation of arrays), others will be left behind (at least for now) like 'color swatch' widget is kind of 'basic'.<br>\n<br>\nSpeaking of 'Classic' I need to give it a higher version number, that is 'the version' must be equal or higher than the number some stacks that check 'the version' of the engine expect. Currently that returns 0.1 so some stacks that check that fail (i.e \"This stack requires version of HyperCard 1.2 or higher\" <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_razz.gif\" width=\"15\" height=\"17\" alt=\":P\" title=\"Razz\"> ). I think I might just start with v.27.<br>\n<br>\nEach thing added brings more compatibility for existing stacks.<br>\n<br>\nPixel painting tools I think might have to wait, but maybe Claude can just go lift that from PhotoCraft since it's MIT licensed and also built in Rust. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> It would be nice to have some basic pixel painting tools that are better than what looked to me to be 35+ year old pixel brushes and erasing tools.IMO, a user should not need to open another app, a full-blown image editor like PhotoCraft, just to make a few small adjustments to a handful of pixels on a card. I do think it would be cool to have a pixel-cloning tool though, and brush-multiples/brush symetry (HyperCard 1.2 had those).",
+   "id": 27450,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-09T00:53:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "To be clear, again, this is a brand-new xTalk engine and VM, not some other xTalk, so it doesn't have to follow any one particular xTalk implementation. I'm trying for One xTalk To Rule Them All!<br>\nAs such I've spent a lot of time brushing up on xTalk's past and present, and I've collected data on what syntax each implemented. The 'xt-core' in LibreXT is meant for syntax that's implemented by most of them and whatever else that might be require for basic operations in a command-line-only environment (UI is a separated out layer).<br>\n<br>\nNow that I'm getting more into the graphical side of it, and having just read again about how HyperCard IIGS (IIGS index color palette) used color index numbers for Color, and MacroMedia Lingo could handled early 1990s hardware graphics limitations (4,8,16 bit color palettes), and how that lines up with my colorswatch-lists Palette and the GIF format and NetBPM. I've started thinking it could have a a retro-render-mode 'the colorPaletteList of &lt;stack&gt;' as HC IIGS did (will make it's syntax match HCIIGS, where the whole card would be rendered in index color using that color list, and then the color list can be swapped with a diffent set of colors to effect stacks using that index-color mode.<br>\n<br>\nSome of the xTalk Syntax additions we take for granted now came from Director's Lingo, Lingo had Lists/Array syntax that looks identical to what's used in OpenXION and other xTalk use ( [ 1:\"SomeThing\",2,3 ] ), that came from <strong class=\"text-strong\">Lingo</strong>. Director Lingo didn't use Card/Stack/Controls metaphor though since it was geared towards interactive movies and games, Lingo used Movie Stage(=Stack) and Frames (=Cards) and Cast Members (Parts/Controls/Video and Sounds clips ) on a timeline (MetaCard's Animation Palette was clearly based on that).<br>\n<br>\nAnyway the point I'm getting at is that If I want (and I do) to support <em class=\"text-italics\">ALL</em> xTalk(s) if at all possible, that means it would need to support 256 color index mode. Not sure how easy that would be to do. I've already collected data on HyperCard II GS stack format for a possible importer for those. ScummVM has some really good documentation on Lingo xTalk and Director's bytecode format, so maybe Macromedia Director file import some day too!<br>\n<br>\nTo head off the criticism, that's not strictly about 'Retro Fun' things. It's about being compatible with ALL xTalk present and past!",
+   "id": 27456,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-09T03:54:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Since I think I need to be tighter in my documentation of what I'm trying to do here ...<br>\n<br>\nThis is Lingo code from 1996:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set myFamily = [] - - starts with an empty list array\nadd myFamily, [ name: \"Pharaoh', age: 5 ]\nadd myFamily, [ name: \"Nile\", age: 2 . 5 ]\nadd myFamily, [ name: \" R a j n i ' , age: 0 . 5 ]\nput myFamily\n[ [name: \"Pharaoh\", age: 5 1 ,\n[ name: \" N i l e \" , age: 2 . 5 ] ,\n[ name: \" R a j n i \" , age: 0 . 5 ] \n</code></pre></div>\nThat looks a <em class=\"text-italics\">LOT</em> like lists and arrays I've seen in other xTalk dialects I've seen... things that make ya go hmmmmmmm.<br>\n<br>\nI intend for libreXT to support as much xTalk syntax as it possibly can, I want to be able to instantly change any colorize script/syntax using classic keywords like 'the scriptTextFont' to set script editing font as it did in HyperCard, not having to go digging through layers of a huge mess of preferences settings to find it.<br>\nI want that cool animated show all cards cardPicture preview grid from our patron Saint Bill back!<br>\nI want 'the card picture' and 'the background picture' back (as specifically-named image layers).<br>\nI wanted (and already added) scrollable card surfaces, without having to mess about with grouping controls, as it did in HyperCard. I need to read up on some (ToolBook? EggPlant?).<br>\n<br>\nHowever, I know that in trying to merge all xTalks, there will inevitably be conflicting implementations that will require design decisions.  Take those element names in the list-array sample above, they look like literal element-names + a colon ( I never used Lingo much, learning a lot about more about it now in historical context). But other xTalks also implemented arrays, there were even a couple of XCMD/XFCNs for using Arrays in HyperCard iirc. That Decker (xCard) has an xTalk-ish (I don't care if he says is not) language 'lil' syntax entirely oriented to using arrays! So I will look to see what jives up the most with what, and which formatting style has most common style, and any differences could then be handled by importer and/or exporter modules.<br>\n<br>\nDecker ... also purposely limited its graphics to 16 color palette, with is a color list based on Mac II, a mere 16 colors, that's much easier to do things with than HDR color pixel data, and you can change that palette to effect all of the graphics instantly. It gets at that retro look,  and it's how you can do spite effects 'animations' just by changing the color palette. MetaCard (and descendants) support Index color, and 8 colors, returned by 'the Colors'.<br>\n<br>\nEven if adding 2,4,8 bit palette modes is near impossible to do, I still like the idea of colorlists. In fact that Color Swatch palette I built already reads GIMP color palette files, which are a nice simple line delimited lists of RGB colors, optionally with names attached. GIF format support inherently means some support, up to 256s indexed colors pallete, that's per frame for ani-gifs.",
+   "id": 27459,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-09T05:52:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's an example of documenting where various xTalk things came from, their similarities, their differences\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12439\" rel=\"nofollow ugc noopener\">xTalk Arrays.pdf</a></dt>\n\t\t\t\t\t\t<dd>(72.39 KiB) Downloaded 19 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nOne thing I am learning more about in this process is the History of xTalks (which has long interested me, many real people who know me well for a long time can attest, I've never not been interested in HyperTalk/HC 'natural language coding' things, and visual representation of 'objects' and vis-block coding too, blither on about this stuff at parties for decades now  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\n<br>\nI was a little unclear on the various Unix world xTalk's, because like most regular people back then I didn't have a super expensive NeXT Cube, Sun SPARC, or SGI Indy workstation sitting in my home office (you can get those much cheaper now though, and SGI's had really stylish computer cases I liked).<br>\n<br>\nFor example I didn't realize that HyperNext and HyperSense were two different xTalks, I thought they were the same linage but they aren't. Eggplant, which is still commercially available, uses SenseTalk the language of  HyperSense (Eggplant dropped the xCard UI parts I believe). HyperNext was something different that I need to research more, obvious by its name, it was xTalk built for running on NeXTstep OS (IF ONLY ATKINSON HAD JOINED STEVE AT NEXT!).",
+   "id": 27466,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-09T13:46:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "For the sake of completeness, LiveCode and OpenXTalk Beyond now do support a distinction between sequences and dictionaries (look up \"strictly\" in the dictionary - latest dp or experimental) within the array type.  The type is retained natively and can be checked.  Also on ordering - if you have a purely numerically keyed array (or a sequence) with keys from 1 to n with no gaps, then repeat for each will return the keys/elements in order.",
+   "id": 27469,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-09T15:09:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27469#p27469\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 09, 2026 3:09 pm</span></cite>\nFor the sake of completeness, LiveCode and OpenXTalk Beyond now do support a distinction between sequences and dictionaries (look up \"strictly\" in the dictionary - latest dp or experimental) within the array type.  The type is retained natively and can be checked.  Also on ordering - if you have a purely numerically keyed array (or a sequence) with keys from 1 to n with no gaps, then repeat for each will return the keys/elements in order.\n</div></blockquote>\n\nOK cool, thanks for the info, I guess the AI summary wasn't so up to date on the latest language specifics.<br>\n<br>\nI was just trying to find out more about Toolbook's xTalk that used Book/Pages instead of Stack/Cards or Movie/Frame. Apparently Toolbook found a niché market in Aviation Training Materials that sustained it for 30 years, but officially went extinct at the end of 2021 (coincidentally, or not, around the same time OXT project began). TBs .tbk binary file format is undocumented. It did have an export to a zip+xml based format .tbkx, so I if we had some of those we could possibly make an xTalk importer for Toolbook eBooks/Training Materials. TB could also export as .DHTML, but the other format retains TB's OpenScript xTalk scripts and all.",
+   "id": 27495,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T01:41:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Toolbook has some significantly non-standard (if there ever was a standard) different suntax, and SenseTalk does (still) too but it mostly sticks to commonly used syntax, or allows for multiple formats that mean the same thing.<br>\nI don't think it would be much problem to support them:<br>\n<br>\nput 1 into tCnt -- means the same as <br>\nset tCnt to 1<br>\n<br>\nfunction &lt;functionName&gt; -- means the same as<br>\nto get &lt;functionName&gt;",
+   "id": 27500,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T03:59:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "That's interesting.  I wonder if that is partially why some AIs get confused and want to use set instead of put.  For our version (talking the LiveCode branch), set is only for properties.",
+   "id": 27508,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T13:04:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27508#p27508\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 10, 2026 1:04 pm</span></cite>\nThat's interesting.  I wonder if that is partially why some AIs get confused and want to use set instead of put.  For our version (talking the LiveCode branch), set is only for properties.\n</div></blockquote>\nYeah, that seems s bit AppleScript-ish to me. I'm debating whether to stay with that rule ('set' is only for properties) for consistency, adding alternate forms like that to lXT interpreter would only add to AIs confusions. There's other languages AIs tend to mix up with xTalk, like ones that use 'puts' (the s is for 'string').<br>\n<br>\nI've also been thinking about allowing possessive forms, AppleScript and Dan Gelder's SerfTalk let you reference an objects properties using apostrophe-s form, like: \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer color the background's backColor</code></pre></div>\n\nToday I did actually did add a few new syntax additions meant for more-human readable and easier tab/csv delimited data scripting, and for compatibility with Oracle Media Objects MediaTalk script. Adding any new syntax is something I'm trying to do judiciously and with as much cross-xTalk consistency as possible. I'll get to explaining them below...<br>\n<br>\nI added a basic table field, a (subclass) part based on 'Feild' (primitive/parent) part, and then used that for another second style 'part', dataSheet. basing it on a combination of OMO dataSheet, and data in stacks files that DG instances create in stacks and then set dataSheet to act as <strong class=\"text-strong\"><em class=\"text-italics\">a stand-in</em></strong> to display that DataGrid data. I haven't done any real world testing yet though. <br>\n<br>\nI also left open the possibility of later adding a second grid part that's more of a 1:1 complete replacement for DGs. Personally, I think the DG was always overly-complicated for its main use-case (displaying, sorting, and editing tabular data like a spread sheet) and I've heard the same complaint about that from other people so I know I'm not alone. On the other hand the DG's 'cludge' that Trevor Invented are extremely flexible and can be and infinitely customizable by editing the substack row/column templates the DG creates and uses. Anyway I think creating something more like the DG is something to consider for down the road.<br>\n<br>\nGetting back to the new syntax... so while researching xTalk's with spreadsheet-like controls I realized that OMO not only had a nice dataSheet part, but it also has chunk expressions specifically for referencing tabular/CSV data:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- row 2, column 3 (OMO dataSheet counts rows first)\nput cell 2,3 of field \"Sheet\"\n-- the number of a row or column\nrow 2 of... \ncolumn 3 of... \n\nrepeat for each line tPrice in column 3 of field \"Sheet\"\n\npick \"Which fruit?\" from column 1 of field \"Sheet\"\n\n--- table to an array and back, OXT can do this too:\nsplit t by column... combine t by column (or by row)... \n\nthe columnDel and the rowDel -- tab and return unless a script sets them\n\nsr or softreturn -- a line break inside a cell (Shift-Return types one)\n\non closeCell pRow, pColumn -- sent when an edited cell changed\n</code></pre></div>\n\n 'sr' as a new global-constant/keyword for soft returns, is unique to lXT (as far as I know), it's in the same vein as the 'cr'/'return' keywords for carriage return characters, but soft-returns. Using it produces the same non-printable-ASCII character that's used by Indesign, MS Word, RTF, etc. use for a non-paragraph break. It's equivalent to HTML's &lt;br&gt; and Unicode U+2028 (Line Separator, LS). I added it to make it easier to put some multi-line text into a single spreadsheet cell because rows are normally delimited with 'cr', a normal carriage-return.<br>\n<br>\n'Pick' is a command Oracle Media Objects had, similar to 'Answer/Answer', The command asks the user to pick line(s) from a list of items in a dialog with a list field and up to three buttons (there were many HC XFCN/XCMD around that did this too). I extended that to up to six buttons, and also its buttons are in stacked columns to match the dialogs in more recent macOS versions (where those legacy dialogs stick-out like a sore thumb, IMO).",
+   "id": 27520,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T22:21:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Paul<br>\n<br>\nI'm not clear on how you intend to implement arrays. For me the sine qua non is speed over readability or easy conversion to JSON, so LC-style hashed keys.<br>\n<br>\nOh, and OT but out of interest, are you using utf-8 or utf-16 internally? Brian might know .. what was the reason MW chose utf-16?",
+   "id": 27521,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T23:01:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "It just occurred to me - if you use utf-16 for strings, (and you are not bound by legacy) you could have a true NULL = chr(0) which is different from the empty string = chr(0)chr(0).",
+   "id": 27522,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-10T23:11:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27521#p27521\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 10, 2026 11:01 pm</span></cite>\nHi Paul<br>\n<br>\nI'm not clear on how you intend to implement arrays. For me the sine qua non is speed over readability or easy conversion to JSON, so LC-style hashed keys.<br>\n<br>\nOh, and OT but out of interest, are you using utf-8 or utf-16 internally? Brian might know .. what was the reason MW chose utf-16?\n</div></blockquote>\n\nIt already has Arrays and JSON support including syntax compatibility with LC/OXT, JSON actually gets first class status, you can get 'the JSON of tArray' <em class=\"text-italics\">AND </em> 'the JSON of &lt;partObject&gt;' and there's modifiers 'the prettified JSON' and 'the minified JSON of...', there's also functions with names that match Monty's mergJSON inluded with LC Community: ArrayToJSON, JSONtoArray<br>\n<br>\nCheck out where it's at, be heard before I get back to working on it (tomorrow), I'm already at 40% of this weeks worth. The more related things I can combine the better.<br>\n<br>\nUnicode, I will have to see where it's at but the file format for it is .html based, which can support setting UTF-16 reading with a byte order marker or in html &lt;header&gt; (although the standards org recommend not using UTF-16 to encode your html because instantly doubles your file sizes, and html has Instead Numeric Character References (NCRs) based on the character's universal Unicode code point, so under the hood it would create UTF-16 characters using html entities like so:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;!-- U+1F600 (Grinning Face) --&gt;\n&lt;p&gt;&amp;#x1F600;&lt;/p&gt;\n</code></pre></div>\nSo html normally store .html as UTF-8, the single byte standard that includes the 127 ASCII range plus extended characters, but html <em class=\"text-italics\">can</em> support UTF-16 encoding too, its just that it is a waste of space unless you actually use UTF-16 range code points a lot like Richmond's projects, the .html entities gives the engine a way around encoding the full 'stack' document as UTF-16 and the us end users don't see the entities gobblygook (&lt;p&gt;&amp;#x1F600;&lt;/p&gt;) unless we want to.<br>\n<br>\nAs far as I remember, 'null' is a constant for a single (UTF-8) byte with decimal value 0 (zero), pretty sure that's correct since I've successfully used it in writing scripts that write binary file formats (like MIDI) where an extra byte would result in a 'corrupt' file. I'm going to eventually  need to add keywords for C,C++ primitive variable types like Integer/CInt and unsigned/CUint long integers, floating point, etc. when I get to adding the libFFI stuff, and when I do, a 'null' had better produce a single byte with the value 0. <br>\n<br>\nEmpty returning two char(0)&amp;char(0)??? That seems odd too, maybe it's because of UTF-16 encoded content in the text in the feild? I don't know what that engine does but in lXT empty = \"\" (no characters) and a numeric value of (0) zero.",
+   "id": 27523,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T01:22:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "You could always try it out latest test build here: <br>\n<a href=\"https://openxtalk-org.github.io/LibreXTalk/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXTalk/</a>",
+   "id": 27524,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T01:28:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Microsoft is the only company's OS holding on to the carriage return but they pair it with a line feed.  Everyone else just uses the line feed.  I understand the backward compatibility issue, but CR never really stood for the actual CR in LiveCode, it always was LF... unless it was the CRLF constant. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 27525,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T02:00:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Using chr(0)chr(0) as a string ending was just a thought bubble, that wouldn't work, it would have to be encoded as eof+nul = chr(4)chr(0) or some such. Or more sensibly use something other than chr(0) for NULL (as in javascript) My point was not having a true NULL object in the language, with the empty string having to do double-duty, does occasionally cause some awkwardness. But anyway you are way past such design considerations, with your decision to go with html compatibility in mind. Which basically means utf8 by default. I guess it's the AI doing all the stuff under the hood anyway. Ignore me, I'll go back to sleep now.",
+   "id": 27526,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T02:44:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27525#p27525\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 11, 2026 2:00 am</span></cite>\nMicrosoft is the only company's OS holding on to the carriage return but they pair it with a line feed.  Everyone else just uses the line feed.  I understand the backward compatibility issue, but CR never really stood for the actual CR in LiveCode, it always was LF... unless it was the CRLF constant. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">\n</div></blockquote>\nYeah I've noticed that <strong class=\"text-strong\">CR</strong> = return char, <strong class=\"text-strong\">LF</strong> <em class=\"text-italics\">also =</em> return char, and CRLF gives a real return + linefeed bytes... it's another one of those quirky things I feel that I'm forced to keep for the sake of dialect compatibility. That's how I've added those as constants for working in xBuilder projects because it lacks those by default.<br>\n<br>\nAs I said I've added <strong class=\"text-strong\">SR</strong> and used the same byte as Word, Indesign, etc. use for that (I think that's control char with decimal value 12), and it made sense to me for doing line breaks inside a grid cells without too much hassle.",
+   "id": 27528,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T02:56:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "As far as unicode a quick test with an emoji as a UTF-16 string literal:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put byte 1 of ⚡️&amp; cr &amp; byte 2 of ⚡️</code></pre></div>\nResult:<br>\nâ<br>\n<br>\n<br>\nThere's two characters/bytes there but the forum can't display the second one of those.<br>\n<br>\nThat's encouraging, will try to get to a closer look at unicode support soon.<br>\nDo we need UTF-32 encoding too?<br>\n<br>\nMy Font Glyphs browser palette opens and <em class=\"text-italics\">looks</em> right (but something else is missing so the interpreter isn't quite there yet.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12462\" class=\"postimage\" alt=\"Screenshot 2026-12-10 at 10.15.53 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-10 at 10.15.53 PM.png (154.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 27529,
+   "notices": [],
+   "subject": "",
+   "time": "2026-12-11T03:05:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Lots of additions last night and this morning. <br>\n<br>\nI've updated Array support to include ordered 'list' as a synonym for 'sequence', indexed ordered lists/arrays already existed in other xTalk dialect by that name ('list') so it's that's the same as a 'sequence'. Each form uses the fastest look up method Claude could come up with in Rust (like hash tables). I haven't done any bench marking, can worry about speed later. The documentation on these additions to the language was a little sketchy so hopefully lXT's matching the syntax came out in a compatible way. Needs testing.<br>\n<br>\nUTF-16 encoded text should be handled well now, without keeping the entire stack format encoded as UTF-16, so that overall it remains as disk space efficient as it can be. UTF-32 might need more work, but check out what's there so far if you can and let me know what's still needed, specially people like <em class=\"mention\">@richmond62</em>  who need good unicode support for their use cases.<br>\n<br>\nThere's a semi-functional tools palette now, most of it should work, items in 'additions' section are just for reference, some of those may get replacement parts.<br>\n<br>\nPainting tools work, and image controls have optional brush multiples / brush mirrors. Painting <em class=\"text-italics\">new</em> pixels on a 'image part' that's backed by 'the svgxml' property, is destructive edit in that it empties the svgxml leaving only pixel image related data in the controls property array. <br>\n<br>\nOther things were updated and the 'Tour' demo stack reflects some of the highlights.<br>\nIt should be compatible with more stacks now, you can try importing stacks from its IDE's menubar on test page.<br>\n<br>\nI'm out of 'compute until later, off to a holiday luncheon, will resume work later this evening. (I'm at 60% of my weeks worth of Claude Code though so will think carefully about what gaps to prioritize filling in.<br>\n<br>\nI've also started collecting information about bad docs, figure it could help the community maintainers while it's doing all of this, lXT is compatibly licensed (MIT/BSD) including its docs.",
+   "id": 27533,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T16:29:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wishing you all the best for the last day of Hanukkah.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 27536,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T18:39:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oh, pardon the naivety, but where can I download a Mac Intel build?",
+   "id": 27537,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T19:08:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks (although I’m not religious it’s the thought that counts, the luncheon is more of an obligation, but can be fun)",
+   "id": 27538,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T19:23:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27537#p27537\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 11, 2026 7:08 pm</span></cite>\nOh, pardon the naivety, but where can I download a Mac Intel build?\n</div></blockquote>\n\nFrom the release tab on the GitHub page, but I recommend testing against the web build, the “Mac Native” builds are currently only wrappers for the web build anyway, and I’m doing frequent builds but the web test page is almost always the latest changes.",
+   "id": 27539,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-11T19:26:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Using the links you posted way back I could ONLY get the web interface, and I could find no TABS, and I really do want to test a desktop version.<br>\n<br>\nSo I would be grateful if you could post the direct link.",
+   "id": 27545,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-12T10:15:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "it’s still all in progress, the web version and the current desktop version are the same (wasm) engine, the only differences (currently) are in the engines the sandboxing, the desktop build can do shell() commands if it has permission to, and (optionally) stacks ware rendered in their own windows or in a single window (just like the web test page but without the browser sandbox restrictions. I worked on the two versions of html backedend “desktop” versions today. I’m at like 89% of this weeks compute though, so refining it may have to wait ‘Til Tuesday (that was a band back in the 1980s). I’ll try to post some links for prebuilt desktop apps by tomorrow.",
+   "id": 27556,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-12T22:37:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "There's now new test builds including 'Desktop' builds backed by the same web assembly engine with Javascript bridging between windows, and separate builds that are one-window builds (the web test page in web view) the difference being the sandboxing only applies to running inside a web browser, so these builds can do shell() if the user enables it. <br>\n<br>\nThese are only first test builds of an IDE, and they are being rebuilt several times per week ( if not several times per day), use at your own risk. Linux and Windows builds have only been tested by automated testing, so if any human could test them and let me know how it works, that would be great.<br>\n<br>\nThe binaries labeled 'xt' are command-line versions of just the xt engine with core syntax and template primitive 'part' (controls) that are in-memory but without any canvas for graphical rendering.<br>\n<br>\nThe latest multi-platform multi-options builds downloads here:<br>\n<a href=\"https://github.com/OpenXTalk-org/LibreXTalk/releases/tag/test-c3b80cf\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/LibreX ... st-c3b80cf</a><br>\n<br>\nAll new test releases are listed here: <a href=\"https://github.com/OpenXTalk-org/LibreXTalk/releases/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/LibreXTalk/releases/</a><br>\n'Pre-release test' builds may not be listed in with the 'regular test' build releases.<br>\n<br>\nThe xTscript dictionary:  <a href=\"https://openxtalk-org.github.io/LibreXTalk/dictionary#defaultButton-property\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/LibreXT ... n-property</a><br>\nalso viewable from within the lXT IDE.<br>\n<br>\nSo I noticed that:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the default of button 1 to true\nput the short name of the defaultButton of this card\n</code></pre></div>\nThose do not seem to do anything in Community Engine but make style cosmetic change, maybe they once did? The docs are clearly outdated, acceleratorKeys don't seem to do anything on macOS in my experience either, I've always had to make my own keyDown/keySDown handlers to have fine enough control for my needs and have it work the way users expect. It used to be more of an automatic thing, like in HyperCard days iirc it was just a button property to set to get messages firing (a clickAt the defaultButton). I don't remember default buttons ever 'throbbed programmatically' like the way earlier versions of Mac native 'Aqua' buttons did, even back in LC CE 6.5.x on Snow Leopard.",
+   "id": 27596,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-13T18:58:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Quick rebuild pre-release, add some of standard keys, command+D to duplicate the selectedObjects / currentCard (if no objects are selected and the cantModify is false).<br>\n<a href=\"https://github.com/OpenXTalk-org/LibreXTalk/releases/tag/test-916faac\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/LibreX ... st-916faac</a><br>\n<br>\nI''m at 93% for the week so testing to see if I notice anything small to fix, trying to be as efficient as I can be to get the most done a quickly as possible, most used syntax first (sorry, but it's going to be inherently biased towards how I use xTalk scripting unless people have stacks they want me to test this against, that helps speed up the process too. In fact Claude was treating some of my unfinished experimental stacks as if they were 100% working examples when many of them were half-finished experiments that may have had already not-working scripts in them.",
+   "id": 27599,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-13T21:34:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Personally I love that even the CLI REPL version (xt) can:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Play Boing C4q e3 es3 e e e e e e e e e e e </code></pre></div>\n\nThe 'Play' command will be expanded in significant ways in LibreXT, I can guarantee that, It's going to have engine level support for UDIs super-set of '&lt;playSentence&gt;' notation, but that's all later, I need a solid mordern foundation first.<br>\n<br>\nHell, it might get parts of PhotoCraft for it's paint tools too  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <br>\nIt's going to have an animation editor and sprite object based on Macromedia Director Lingo script.<br>\n<br>\nConsider this, with the MetaCard based engine's we've had 'the HCAddressing of &lt;stack&gt;' property that imported HyperCard stacks get set on, and it effects what the interpreter does for object references.<br>\n<br>\nlXT now also has a new similar property in LibreXT, the mediaTalkAddressing, which effects the order that rows and columns are addressed for newly supported tab-separated chunk expressions. It only switches which comes first, row or column is a chunk like 'put cel a,b of dataSheet &lt;dataSheet&gt; ...'<br>\n<br>\nSo following on with that we could have:<br>\n<br>\n 'the lingoAddressing' (Director), <br>\nWhere a stacks could be referenced as 'Movie'<br>\nWhere a cards can be referenced as 'Frame'<br>\nI'm already playing a 'Sprite' part/control.<br>\n<br>\n'the openScriptAddessing' (Toolbook)<br>\nWhere a stacks could be referenced as 'Book'<br>\nWhere a cards can be referenced as 'Page'<br>\n<br>\nWhat say we all?",
+   "id": 27600,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-13T21:46:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "I'll test this evening on Windows 11, and tomorrow on Kubuntu. I'll also have a Fable agent audit the project and write up its findings for you.<br>\n<br>\nEDIT: Good news and bad news. The good news is that Fable 5.2 is running an in-depth audit of the project and should produce some useful intel for you. The bad news is that on Windows 11, launching the executable briefly opens two console windows, and then nothing happens.",
+   "id": 27601,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-13T22:37:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<strong class=\"text-strong\">LibreXTalk audit, 2026-12-13</strong><br>\n<br>\nCommit read: <em class=\"text-italics\">916faac</em> (main, 2026-12-13), version 26.0.0-alpha.1. Scope: security, crashes, dependencies, build and CI. Nothing was changed in the repository. The full report with details and fixes is in the attached PDF.<br>\n<br>\n<strong class=\"text-strong\">Overall</strong><br>\n<br>\nThe code is in good shape for an alpha. There is no <em class=\"text-italics\">unsafe</em> code. The binary file readers (LiveCode and OpenXTalk stacks, HyperCard stacks, PNG, gzip) took about 1.9 million fuzzed inputs without a single crash. The web page builds its DOM without innerHTML, saved stack files escape hostile text correctly, and the engine has no advisories against its dependencies.<br>\n<br>\n<strong class=\"text-strong\">1. Why the Windows app doesn't start (W-1, high)</strong><br>\n<br>\n<em class=\"text-italics\">apps/xt-app/src/toolkit/window.rs</em> gives the page to the web view with <em class=\"text-italics\">with_html(html)</em>. On Windows, wry passes that to WebView2's NavigateToString, and wry's own docs say the string can't be larger than 2 MB. The page is about 3.7 MB (the engine alone is 2.9 MB as base64), so the call fails, the app prints \"can't start the web view\" and exits with code 1. Every Windows standalone is affected, since every one carries the engine.<br>\n<br>\nThis was read from the code, not run on Windows. To confirm, start the exe from a Command Prompt and read what it prints.<br>\n<br>\nFix: serve the page through <em class=\"text-italics\">with_custom_protocol</em> plus <em class=\"text-italics\">with_url</em>, which has no size limit.<br>\n<br>\nAlso (W-2): the app has no <em class=\"text-italics\">#![windows_subsystem = \"windows\"]</em>, so a console window opens with it. CI starts the app only on Linux; the same step on Windows would have caught this.<br>\n<br>\n<strong class=\"text-strong\">2. The shell gate doesn't hold (S-1, high)</strong><br>\n<br>\nWithout <em class=\"text-italics\">--allow-shell</em>, a script can still read and write any file and open sockets:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put url \"file:/etc/hostname\" into x            -- reads\nput \"x\" into url \"file:/tmp/t/noshell.txt\"     -- writes\nopen socket to \"127.0.0.1:9\"                   -- connects\nput shell(\"id\")                                -- only this is refused\n</code></pre></div>\n\nWriting a shell startup file is enough to run commands. In the native app it is shorter: shell access is on whenever a file named <em class=\"text-italics\">allow-shell</em> exists in the app's settings folder (<em class=\"text-italics\">settings.rs</em>), and a stack can create that file itself, so the system dialog is never shown.<br>\n<br>\n<strong class=\"text-strong\">3. The restricted user level can be bypassed (S-2, S-3, medium)</strong><br>\n<br>\nWith <em class=\"text-italics\">--max-user-level 5</em>:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer folder \"pick\"                               -- person picks /tmp/t/ok\nput url (\"file:\" &amp; it &amp; \"/../secret.txt\")          -- reads outside the folder\nsave stack \"zz\" as \"/tmp/t/zz.xtstack.html\"        -- written, no check\n</code></pre></div>\n\nThe granted-path check (<em class=\"text-italics\">require_url</em> in <em class=\"text-italics\">interp.rs</em>) compares text, so <em class=\"text-italics\">..</em> walks out. <em class=\"text-italics\">save stack ... as</em> and <em class=\"text-italics\">open stack</em> call the host without that check.<br>\n<br>\n<strong class=\"text-strong\">4. Two inputs stop the browser engine (C-1, C-2, medium)</strong><br>\n\n<ul>\n<li>JSON: <em class=\"text-italics\">json.rs:310</em> does <em class=\"text-italics\">self.pos += 1</em> after a backslash. If the next character is longer than one byte, the error message slices inside it and panics. Fix: <em class=\"text-italics\">self.pos += e.len_utf8();</em>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put JSONToArray(\"{\" &amp; quote &amp; \"a\" &amp; quote &amp; \":\" &amp; quote &amp; \"x\\é\")</code></pre></div></li>\n<li>Parser: no depth limit. About 180 nested parentheses, 200 nested array brackets or 800 nested <em class=\"text-italics\">if</em> blocks stop the WebAssembly engine (a few thousand overflow the stack in <em class=\"text-italics\">xt</em>). This applies to stack scripts, <em class=\"text-italics\">do</em> and <em class=\"text-italics\">value</em>. JSON is already limited to 500 levels; the parser needs the same.</li>\n</ul>\n\n<strong class=\"text-strong\">5. Build and CI</strong><br>\n\n<ul>\n<li>B-1 (medium): <em class=\"text-italics\">test-release.yml</em> publishes a pre-release from every push to main without running tests or waiting for CI.</li>\n<li>B-2 (medium): no job starts the native app on Windows or macOS.</li>\n<li>B-3 (low): actions are pinned to tags and one branch (<em class=\"text-italics\">dtolnay/rust-toolchain@stable</em>), not commits.</li>\n<li>B-4 (low): <em class=\"text-italics\">ci.yml</em> sets no token permissions, and CI builds without <em class=\"text-italics\">--locked</em>.</li>\n</ul>\n\n<strong class=\"text-strong\">Lower findings</strong><br>\n\n<ul>\n<li>S-4: <em class=\"text-italics\">do ... as javascript</em> runs in the page, so in the native app it can wrap JSON.stringify and take the bridge key. The file checks need to be in the program, not the page.</li>\n<li>S-5: in the web IDE every stack shares one origin and its localStorage, and the Pages origin is shared with the organization's other Pages sites.</li>\n<li>S-6: <em class=\"text-italics\">accept connections</em> listens on 0.0.0.0.</li>\n<li>S-7: predictable temporary sound file name in the temp folder.</li>\n<li>S-8: <em class=\"text-italics\">runInBrowserPart</em> doesn't check which frame answered.</li>\n<li>C-3: <em class=\"text-italics\">decompress</em> and the PNG reader inflate with no size limit.</li>\n<li>C-5: Markdown and RTF readers have quadratic cases (40 KB took 3.3 seconds).</li>\n<li>D-1: the native app's lock file has glib 0.18.5 (RUSTSEC-2024-0429, unsound) and four yanked versions (serde 1.0.229 and its two companions, pin-project-lite 0.2.18).</li>\n</ul>\n\n<strong class=\"text-strong\">Suggested order</strong><br>\n\n<ol>\n<li>W-1 and W-2, then a Windows start test in CI.</li>\n<li>C-1 (one line) and C-2 (a depth counter).</li>\n<li>S-2 and S-3.</li>\n<li>S-1 with S-4: decide what a stack from someone else may do, and check it in the host programs.</li>\n<li>B-1, B-3, B-4.</li>\n</ol>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12479\" rel=\"nofollow ugc noopener\">librextalk-audit.pdf</a></dt>\n\t\t\t\t\t\t<dd>(173.96 KiB) Downloaded 17 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 27602,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-13T23:08:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27601#p27601\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 13, 2026 10:37 pm</span></cite>\nI'll test this evening on Windows 11, and tomorrow on Kubuntu. I'll also have a Fable agent audit the project and write up its findings for you.<br>\n<br>\nEDIT: Good news and bad news. The good news is that Fable 5.2 is running an in-depth audit of the project and should produce some useful intel for you. The bad news is that on Windows 11, launching the executable briefly opens two console windows, and then nothing happens.\n</div></blockquote>\n\nThanks a lot! There's some really helpful information there.<br>\nTo be clear JSON does not have a 500 level deep limit.<br>\n500 seemed like a rather arbitrary number to me, but it's not exactly:\n<blockquote class=\"uncited\"><div>\nWhy a 500-Level Limit Exists<br>\nParsers enforce maximum recursion or nesting depths to prevent stack overflow crashes and Denial-of-Service (DoS) attacks caused by malicious or malformed payloads. If your application hits this limit, it is usually due to one of the following:<br>\n• Java JSONTokener (org.json) &amp; SAP. Recent versions of the standard org.json library—as well as enterprise tools built on it, such as the SAP REST Adapter—enforce a hard default recursion depth of 500.<br>\n• Other Common Runtimes. Many other engines impose similar defaults, such as PHP's json_decode() (512 levels), .NET's System.Text.Json (64 levels), and IBM DataPower (64 default, 256 max).<br>\n• Unintentional Data Cycles. Legitimate data rarely requires 500 nested objects or arrays; hitting this ceiling often points to a circular reference during serialization or malformed input.\n</div></blockquote>\n\nAs you can see, it's not exactly an actual 'native' app on the desktop yet, it's all the wasm compiled engine (except for maybe xt cli), and you might notice Windows gets third-tier position as far as testing at the moment, since I run macOS (and a few, mostly single purpose, Linux distros). The real native builds are probably going to start building those this coming week, there's still plenty of language, part/control, and properties gaps to fill in first. The GUI interactive sorts of things that AI surveying the code may not notice are important to have real humans testing for.<br>\n<br>\nI targeted web / wasm first since it's the most platform agnostic target which means the engine/inepreter could be tested anywhere there's a modern web browser. I also wanted to test the theory I had that it's possible to have a web-app wrapper that's custom made for xTalk so that each stack window gets its own window and the wrapper facilitates the message path send/receiving so that the thing operates like it would if it were a 'real' (ie. not a back-end built on web DOM / .wasm build of the engine) native desktop app. I also wanted to test how the menuBar would work on macOS since in that OS the menuBar is a OS API created object. Anyway, that's why there's a separate single-window build and a 'regular' build at the moment.<br>\n<br>\nI've got 7% of compute left until tomorrow night. I'm using it for doing some planning and other prep work this morning, so this is perfect timing. Thanks again.",
+   "id": 27612,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-14T13:26:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Something I happened to notice from comparing implementations.<br>\n<br>\nIn OXT-Beyond (and likely other IDEs based on LC Community), the hGrid and showLines don't appear in the property inspector for fields, every time I want to see the text line's lines I have to remember how to get them to show. And also I think it's weird that they implemented those as two separate things, I mean I think 'the HGrid of fld...\" should've been a synonym of 'the showLines of feild' but they're treated as two different lines, with the showLines lines being drawn just above the HGrid lines but only for lines that contain actual text in them (not on lines of blank text in the same feild). Neither property produces the exact same sort of result as HyperCard did (dotted lines for every line of a field empty or not), so I guess it's because MetaCard wasn't ever overly concerned with HyperCard compatibility. IMO, it should've used existing 'the showLines' as synonym with 'the HGrid' and have some stroke options for the line like 'solid,dotted,dashed,gray50', but now for compatibility sake I think I'm stuck with MC's decision on that.",
+   "id": 27616,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-14T14:30:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK as I've said, I'm not building a MC/LC/OXT Clone or and HC Clone, I am trying to build in as much compatibility as I can with all xTalk dialects....<br>\n<br>\nI'm going to start working on actual native builds of lXT, so now I'm brewing another plot... the FFI interface to libreXTalk, since 'native' is going to need to use System UI toolkits like Cocoa, GTK, etc. I think now's the time to also start integrating FFI since it's very much related.<br>\n<br>\nI've been looking into how other xTalk's have approached it ( I mean besides XCMD/Externals glue)...<br>\n<br>\nHaving found xBuilder's methods for that rather unpleasant, I won't be following that unreadable mess for binding syntax. I'm looking for user input, I want to make loading and using dynamic libraries and system APIs as xTalk-English-Like as I possibly can to try to demystify what can sometimes an un-avoidably complex thing (depending on the dynamic lib or API you're binding to)...<br>\nOr possibly even have much of that done for us either automatically or ahead of time by a tools that would build a library ecosystem for us for each platforms system APIs, then we just load our (for simple example) AVMIDIPlayer Library stack that has the foreign library declaration blocks already made.<br>\n<br>\nI looked up Sybase GainMomentum (later renamed RadBuilder), an xTalk that @FourthWorld has raved about, but which has largely slipped away into digital obsolescence as far as I can tell... Here's what plastic pal Gemini says about it (BTW, it considers THIS site, to be an xTalk preservationist \"community archives\", which I like to think it's right about):<br>\n\n<blockquote class=\"uncited\"><div>\nGain Momentum (originally styled GainMomentum) was a commercial cross-platform multimedia authoring environment in the 1990s whose scripting language, GEL (Gain Extension Language), belonged to the HyperTalk/xTalk family.<br>\n<br>\nDeveloped by Gain Technology (later acquired by Sybase in 1992 and eventually handed off to Triton Services / rebranded around RadBuilder in the late 1990s), it targeted UNIX workstations (Solaris, HP-UX, IBM AIX) alongside Windows NT and Windows 95. Unlike consumer-focused xTalks like HyperCard, Gain Momentum was pitched as an enterprise multimedia database front-end capable of storing and retrieving rich media blobs from SQL Server, Oracle, and DB2.<br>\n<br>\nThe Dialect: GEL (Gain Extension Language)<br>\n<br>\nWhile Gain Momentum used a card/page, stack/book, and message-passing metaphor directly inspired by HyperCard, its scripting dialect GEL was engineered as a more structured, fourth-generation language (4GL):<br>\n• Syntax &amp; Structure: It preserved the readable, English-like event handlers (on mouseUp ... end mouseUp) and chunk expressions characteristic of xTalks, while adding stricter typing options, object-oriented extensions, and built-in SQL/database primitives.<br>\n<br>\n• Compilation: Unlike early interpreted HyperTalk, GEL scripts were compiled into an intermediate bytecode/p-code representation to handle heavy enterprise GUI and multimedia workloads on UNIX and Windows workstations.<br>\n<br>\nHow Foreign Code Bindings Worked<br>\n<br>\nBecause Gain Momentum ran primarily on UNIX/X11 and Windows NT rather than Classic Mac OS, it did not use Apple's XCMD/XFCN resource-fork architecture. Instead, its foreign function interface (FFI) relied on native dynamic linking and explicit script-level declarations:<br>\n<br>\n1. Native Shared Libraries: External routines were written in C or C++ and compiled into standard platform-native dynamically linked libraries—.so (Shared Objects) on Solaris/UNIX systems and .dll (Dynamic-Link Libraries) on Windows.<br>\n<br>\n2. External Function Declarations in GEL: Rather than automatically discovering entry points via resource headers (as HyperCard did with XCMDs), GEL required you to explicitly declare foreign C functions inside your script—similar to Visual Basic's Declare Function or OpenScript's linkDLL. You specified the library path/name, the C symbol name, the parameter types, and the return type so the GEL runtime could marshal its internal variant/string types onto the C call stack.<br>\n<br>\n3. Host Callbacks &amp; C API: For deeper integration—such as custom UI widgets, video hardware control, or manipulating Gain Momentum objects directly from C — Gain Momentum exposed a C/C++ Application Programming Interface (API). Foreign code linked against Gain's runtime headers could query object properties, allocate GEL-managed memory, and post xTalk messages back into the Gain Momentum message hierarchy.<br>\n<br>\n4. Embedded SQL &amp; IPC: Because enterprise database integration was its primary selling point, developers rarely had to write C bindings just for data access; GEL included native bindings to Sybase Open Client / DB-Library and ODBC, as well as UNIX inter-process communication (pipes/sockets) for controlling external workstation processes.<br>\n<br>\n(Note: Because Gain Momentum was a niche commercial UNIX/enterprise tool that was discontinued in the late 1990s, surviving public documentation is scarce—most surviving details come from 1990s trade press, Multimedia Authoring Systems FAQs, and <strong class=\"text-strong\">community archives like the OpenXTalk Forums</strong>.)\n</div></blockquote>\n\nUnfortunately there's no documentation available online for 'GEL's apparently massive xTalk dialect (Richard said it came in a giant 3-ring binder form so probably no one would ever take the time to scan all of that).<br>\n<br>\nI'm looking at other dialects FFI too like OpenScript (Toolbook), SenseTalk (Eggplant), and non-xTalk languages like AppleScriptObjC (AppleScript is like xTalk's weird cousin), and Basic, Xojo, VBscript, etc. searching for the most readable and English-like way to do it.<br>\n<br>\nHere's what my plastic pal Claude thinks after ingesting lots of historical xTalk info:<br>\n\n<blockquote class=\"uncited\"><div>\nBetter way to do dynamic loaded library and system API bindings? I think LC modeled theirs on JAVA JNI FFI Bindings? I mean what to other scripting languages, Python, Lua, various BASIC use for that sort of thing? I want bindings to be high-level readable and undertandable, the way xTalk scripting is practically 'psuedo code' that actually executes. Obviously we're going to need pointers, structs/records, foreign type declarations etc. but if those could be made more xTalk-english-like that would be great.<br>\n<br>\nYou're right to push on this. LiveCode Builder's binds to strings aren't really modeled on JNI; only its java: bindings use JNI's signature strings. They are terse, and the &gt;, .+ and @ punctuation is the opposite of xTalk's readability. Other languages have tried four main approaches.<br>\n<br>\n1. Readable declarations in the language itself. This is the closest to xTalk.<br>\n<br>\n- Visual Basic and Xojo (REALbasic): Declare Function GetTickCount Lib \"kernel32\" () As Long. One English-like line names the function, its library, its parameters and its result type. Xojo adds Soft Declare, which doesn't fail until called, and Structure blocks for records. Generations of non-programmers used this.<br>\n<br>\n- AppleScriptObjC: Objective-C reads almost like xTalk: use framework \"Foundation\", then current application's NSString's stringWithString:\"hi\". It's the best existing proof that system APIs can be called in English-like syntax.<br>\n<br>\n2. Pasting the real C declaration.<br>\n- LuaJIT's FFI: ffi.cdef[[ int strlen(const char *s); ]], then ffi.C.strlen(\"hi\").<br>\n- Python's cffi: the same idea.<br>\n<br>\nThis is the most reliable, because you copy the prototype straight from the documentation and the tool works out the types. But it puts C text inside scripts, which sits awkwardly with your \"one language\" rule.<br>\n<br>\n3. Building declarations in code.<br>\n- Python's ctypes: lib.strlen.argtypes = [c_char_p], with Structure classes for records.<br>\n- Ruby's FFI: attach_function :puts, [:string], :int.                                   <br>\nIt's flexible, but wordy and not readable.<br>\n<br>\n4. Generated from metadata the system already ships. This is the biggest win.           <br>\n<br>\n- GNOME/GTK: GObject Introspection describes the whole API in files on disk. <br>\nPython, JavaScript and Lua all bind GTK from those, with no declarations written by hand.     <br>\n<br>\n- macOS: BridgeSupport files describe Cocoa's C functions, structures and constants.<br>\n  Objective-C classes can also be queried at runtime.                                   <br>\n<br>\n- Windows: Win32 metadata (.winmd) describes the whole Win32 API; Rust's windows crate is<br>\n  generated from it.<br>\n<br>\nWhat I'd suggest for libreXTalk: <br>\nreadable declarations as the main form, with generated bindings so nobody has to write most of them.<br>\n<br>\nReadable declarations, in the VB and Xojo tradition but in xTalk's words:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>declare function sqliteVersion from library \"sqlite3\" named \"sqlite3_libversion\" returns text\n\ndeclare command showAlert from library \"user32\" named \"MessageBoxW\" \\\n   with tWindow as a handle, tText as wide text, tTitle as wide text, tFlags as an integer \\\n   returns an integer\n\nrecord Point\n   x as a number\n   y as a number\nend record\n\nput a new Point into tPoint\nput 10 into the x of tPoint\n</code></pre></div>\n\nPointers and records would read like xTalk too:                                     <br>\n- Records are declared like part ... end part and used with the x of tPoint.       <br>\n- A pointer is a handle the engine owns: put the address of tBuffer into … and a hand  to a Point.                                                                      - Raw bytes are bytes 1 to 4 of tBuffer, through the binary chunks we already have.<br>\n<br>\nObjective-C, in AppleScriptObjC's spirit:                                                                                                                              <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>use framework \"Foundation\" \nput the result of sending \"stringWithUTF8String:\" with \"hi\" to class \"NSString\" inttString                                                                             -- or, more briefly: \n put NSString's stringWithUTF8String:\"hi\" into tString\n </code></pre></div>\n\nGenerated bindings: <br>\nA tool would read GObject Introspection, BridgeSupport or Win32 metadata and write library stacks of those readable declarations. Then start using \"Foundation\" would give a script all of Cocoa without anyone writing a declaration. That makes the readable form practical even for large APIs.<br>\ncompatibility: LCB's binds to strings would be accepted only where an imported module uses them, not as the way libreXTalk users write bindings.<br>\n<br>\nTrade-offs: <br>\nReadable declarations can't express everything C can, such as unions, function-pointertypes and bit fields. That needs an escape hatch, either a few more record keywordsgenerated bindings for those cases.                                                   The generated-binding tool is a sizeable project of its own, one importer for each metadata format. I'd start with BridgeSupport or Objective-C's runtime queries, since you're on macOS, and do GObject Introspection next.<br>\n<br>\n- Pasting C declarations, as LuaJIT does, would be easier to build but breaks the one-language rule, unless we allow it as text passed to a function, the way do ... as javascript passes JavaScript.                                                     \n</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>foreign library \"sqlite3\"\n   function sqliteVersion named \"sqlite3_libversion\" returns text\nend foreign library\n</code></pre></div>\n<blockquote class=\"uncited\"><div>\n<br>\nforeign library says plainly that it's outside code, and it matches the \"foreign\" wording already in the design notes. The two ideas also fit together naturally: generated bindings would be library stacks full of foreign library blocks, so start using stack \"Foundation\" loads them. The stack gets libraryStack as usual, and its handlers can wrap the raw calls in friendlier xTalk commands.<br>\n<br>\nShould I record it that way in §2a (foreign library ... end foreign library, with library stacks as the way generated bindings are delivered), together with adding OpenScript and GEL to the audit's dialect list?\n</div></blockquote>\n\nSo anyone have any thoughts on syntax for this stuff?<br>\nRecord declaration blocks? <br>\nImport? Declare? Use (xBuilder's uses 'use &lt;org.openxtalks.identifier&gt;)<br>\nforeign library / end library ?<br>\n<br>\nThis doesn't mean I won't also try to support lc-compile's bytecode by importing compiled modules into lXT's own VM and bytecode format, I may even add some language level support of xBuilder's dialect since that's all fairly well documented publicly (on the technical level, not so well documented for end users).",
+   "id": 27649,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-15T18:31:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm back in full swing with this...<br>\n<br>\nI just was filling in timing related syntax, I add 'the microseconds' because HyperXTalk and OXT-Beyond both did  I imagine to stay compatible with LC 10 (11? I stopped paying attention over there).<br>\n<br>\nI also, reluctantly, added '<em class=\"text-italics\">the long</em> microseconds' form too, personally I think that should just be 'the nanoseconds' (and ten years from now we add 'the picoseconds'). I doubt the engine could currently keep accurate timing with nanoseconds granularity. kernel / system clock is usually microseconds iirc, but I suppose that would change in the not too distant future if it hasn't already. <br>\nAnyhow, I'm keeping lXT up with the Joneses, and might add nanoseconds for the helluvit.",
+   "id": 27674,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-16T14:43:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "You have just been attacked by the Queen of Sheba:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=27679#p27679\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27679#p27679</a>",
+   "id": 27680,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-16T16:06:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27680#p27680\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 16, 2026 4:06 pm</span></cite>\nYou have just been attacked by the Queen of Sheba:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=27679#p27679\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27679#p27679</a>\n</div></blockquote>\nOk great, thanks for testing. I did some big gap filling push (es) last night and this morning, I did a lot of pre planning so when the week kicked in I use up about 30% in about 6 hrs. But obviously there’s still some things missing. I’ll test against it. I did do a little work on scrollbars appearance today, so I’m not sure what version you tested. Images should be able to receive mouse messages, I’ll get that in tonight.<br>\nMetaCard stacks should import better now, it did a bunch of filling in holes when I started picking through the old MC 2.5+ (BSD licensed) IDE.<br>\nSpeaking of that, I pulled in some of the basic bits of the script editor from MC, and started to modernize it. So the IDE has a script editor now. Best of all it has a built in pro autocomplete, based on Pulsar’s way of doing that, that is it creates its completion words lists on the fly, from the rest of the text already in your script, from the syntax of the xTalk script language, and from snippets that can be added to and customized.",
+   "id": 27690,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-16T23:22:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>So anyone have any thoughts on syntax for this stuff?<br>\nRecord declaration blocks?<br>\nImport? Declare? Use (xBuilder's uses 'use &lt;org.openxtalks.identifier&gt;)<br>\nforeign library / end library ?</div></blockquote>\n\nIt's confusing the new scriptEditor, because you can have multiple handlers of the same sort with the same name, due to the its 'part / end part' structure, so inside part/object definitions I may use the alternate forms like SenseTalk and OpenScript inside definition blocks.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>to handle &lt;msgname&gt; -- (as a synonym for 'on &lt;msgname&gt;')\nto get &lt;name&gt; -- (as a synonym of 'getProp &lt;name&gt;')</code></pre></div>\nMostly to differentiate the inner 'part' block handlers from the rest of the scripts outside of that block (which would remain the same). Of course when I get to it more I'll have lXTs scriptEditor indicate the difference in the side-bar handlers list. Best to keep 'parts' definitions separate from the rest of your stacks/card script logic I think, maybe in a 'Resources' sub-stack that would get loaded first (I'd like that as a sort-of stand-in for the classic Mac 'Resource Fork\").",
+   "id": 27696,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-17T04:01:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@OpenXTalkPaul hGrid and showLines are in the field Inspector, on the Table tab, as \"Horizontal grid\" and \"Text baselines\". Agreed the labels hide the property names though.",
+   "id": 27708,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-17T23:21:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27708#p27708\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 17, 2026 11:21 pm</span></cite>\n@OpenXTalkPaul hGrid and showLines are in the field Inspector, on the Table tab, as \"Horizontal grid\" and \"Text baselines\". Agreed the labels hide the property names though.\n</div></blockquote>\n\nYou mean how they're listed in the bare-bones Inspector window (which basically came directly from the MC IDE without any modifications yet)?<br>\n<br>\nI mentioned these two properties previously in this thread because I think that MetaCard's HGrid and HyperCard's showLine should've been synonyms of each other because they basically mean the same thing, although they are separate properties and treated slightly differently in the MC-based engine.",
+   "id": 27713,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-18T01:57:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Speaking of the The MetaCard IDE, that IDE <em class=\"text-italics\">almost</em> compiles completely and runs on the lXT engine, with the exception of one missing sysInfo() which may have been an XFCN/External (for all I know).<br>\n<br>\nAdded lots of things today and yesterday, there's better Graphics, Gradients and a Gradient Ramp Editor, Graphical Effects (soft DropShadows and such), Paint modes, a color swatch palette based (loosely) on my Color Swatch Palette that can import GIMP's .gpl color set files (you can find lots of those to use here: <a href=\"https://lospec.com/palette-list\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://lospec.com/palette-list</a>):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12515\" class=\"postimage\" alt=\"Screenshot 2026-12-17 at 5.05.31 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-17 at 5.05.31 PM.png (90.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12516\" class=\"postimage\" alt=\"Screenshot 2026-12-17 at 3.42.19 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-17 at 3.42.19 PM.png (163.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nlXT Tools palette the Drawing and Paint options need some work, they were built before a lot of GUI related gaps were filled, they'll be looking more like what PhotoCraft and other graphics editors use some time soon.<br>\n<br>\nNotice that there's some Gradient Swatches in there now, not sure if that works for me, that was Claude's idea, probably Gradient Swatches should be combined with the Colors Swatches palette, rename it just \"Swatches\", could add a general-properties \"Styles\" section later perhaps.<br>\n<br>\nI also tested this out on my iPhone and it was easier to work with on the small portrait oriented screen than the other web xTalk options I've tried, probably based it's tour stack size on HyperCard default stack size (made for tiny 1980s mac screens). If you set the scaleFactor of the stack to 0.75 the full stack width fits the iPhone screen with room for Tools or Message Box below it.",
+   "id": 27714,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-18T02:09:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The lXT WASM Engine has it's own a virtual file system (as web apps, including OXT-Beyond Web Engine, often do). I was just adding support for folders to this lXT virtual file system and wanted a way to distinguish it from the real file system for the 'web-app-wrapped as 'Native' apps builds, so those builds could still take advantage of that folder while still access the real file-system's files and folders too...<br>\n<br>\nAs such lXT adds <strong class=\"text-strong\">specialFolderPath(\"xtVFS\")</strong> which will now returns a path to reference the virtual files / folders contained in the VM's storage, the files and the folders syntax continues to work as expected on desktop builds (depending on sandbox/userLevel setting of course).",
+   "id": 27728,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-18T16:25:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have just had a problem with a <strong class=\"text-strong\"><span>preOpenCard</span></strong> script:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=27748#p27748\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27748#p27748</a>",
+   "id": 27751,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-19T09:48:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27751#p27751\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 19, 2026 9:48 am</span></cite>\nI have just had a problem with a <strong class=\"text-strong\"><span>preOpenCard</span></strong> script:<br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=27748#p27748\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=27748#p27748</a>\n</div></blockquote>\n\nI wish I'd seen this before I got going again, I'll have to wait until Tuesday to look into this (and 'preOpenStack' I think 'before &lt;eventMessage&gt;' works. I'll be working on IDE palettes until then. Most of the work on lXT the second half of this week was graphics related things which was a lot of work (expensive token wise). <br>\n<br>\nI'm aware that there's still a few significant gaps that negatively affect a lot of imported stacks. It will get there fairly soon. In next couple of weeks I think most stacks should work, and look correct so long as they don't use any GPL Icons which can't be bundled due to licensing (not FontAwesome nor revIcons, MetaCard graphics <em class=\"text-italics\">are</em> included though since that's X11/BSD license). IMO, there's better SVG icon sets that are compatible license), the default set is OXTide iconFamily (which is mostly my hand-traced vector versions of HyperCard Tools).<br>\n<br>\nI've tentatively added one new feature that Richmond and others (myself included) should appreciate, Glyphs from fonts can be converted into editable SVG Paths.",
+   "id": 27777,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-20T16:21:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Just about at the 500th push for this project, trying to take advantage of Holiday 2X usage on Claude (I screwed up and wasted half of the free reset  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"> )...<br>\n<br>\nSomething like 98% of Hypercard stack / scripts run now, lXT has an enhanced 'hcAddressing' that actually changes the interpreters behavior, allowing for weird looking scripts that were all too common with HC users: put \"Foo\" into line LINE of fld FLD, I was probably guilty of doing that as well back when. That's because HyperTalk interpreter was smarter than MC's and others, it did look-ahead and considered context and didn't explicitly reserve hardly any of it's own language keywords so it was much more forgiving in that regard and so people took advantage of that fact.<br>\n\n<blockquote class=\"uncited\"><div>\nDoes OXT read words by context? No. I compiled a few lines in OXT-Beyond with check_code, which only compiles and runs nothing. Even put 2 into LINE fails there (\"missing factor\"), and so do go cd LINE and go cd line. OXT reserves every chunk word. libreXTalk was already a bit more lenient: put 2 into LINE and repeat with LINE worked before. What failed was a chunk word naming an object, like go cd LINE, which is what the HyperCard scripts do.<br>\n<br>\nWhat #498 does: in a stack with hcAddressing on, a chunk word counts as a variable when nothing after it could make it a chunk. That means the end of the line, of, into, then, an operator or a closing bracket. So go cd LINE and get the script of bg fld LINE now work, and line 2 of x is still a chunk. Imported HyperCard stacks have hcAddressing on, so they get this rule. Every other stack keeps OXT's rule, and a new test checks both.\n</div></blockquote>\n\nHC 1.2 format had not been completed, only HC 2.x format stacks imported previously. Since HC IIGS stack format is largely the same as HC Mac v1.x format except for having a different saved byte-order, and thanks to Hutchboy we have something else we can look at and check against, I'm letting Claude take a crack at an HC IIGS importer since its related to work currently getting done./<br>\n<br>\nUnlike on Mac,  HC for IIGS  had built-in color support, but it's a 16 slot index-color palette and could also do weird things with CRT scan lines that could effect their appearance, so might not be perfect there. (not sure if he fixed it by now, but Hutchboy's HC \"IIGS scope\" was distorting parsed images, probably due to that oddness). I'm thinking it might need its own hc2gsAddressing mode for using its 16-color palettes instead of R,G,B values we xTalker authors have become accustomed to.",
+   "id": 27911,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-24T14:58:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Seasons Greetings, Merry Christmas, and Happy Holidays to all!<br>\nI kept Claude running pretty much all day yesterday, and a lot of work got done on lXT.<br>\nAs a bonus when we got to fixing HyperCard 1.2x import, since it's almost the same format, I had Claude take that a step further and begin importing HyperCard IIGS, somewhat based on Hutchboy's HC IIGS scope (MIT licensed, thank you!) . So now it can import HC II GS stacks, and there's a new stack property 'the hc2gsAdressing', but don't get too excited as there are additional syntax gaps to fill to support differences for HCIIGS stack support that still need to be made functional (basically a per-stack the 16-index color palette, which is used to paint all images/cards/controls):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12566\" class=\"postimage\" alt=\"Screenshot 2026-12-25 at 12.37.23 AM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-12-25 at 12.37.23 AM.jpg (208.48 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe un-needed scrollbars on single-line fields should already be fixed.<br>\n<br>\nMy sons (and their better halves), as a Christmas present to me, are paying for a Year of Claude Pro, so rest assured I will be continuing to build / maintain libreXTalk for the next year at least (provided no stray bus gets me).<br>\n<br>\nOh and as a present to myself, I had built a 'stand-in' part of my own Piano Widget (which Claude handled like a champ in no time at all), so now on the Music card of the Tour stack that's a 'Piano Part'  instead of a bunch of loose graphic objects, an its capable of all the extra features of Piano Widget and its very own place in the standard Parts section of lXT's Tools palette.<br>\n<br>\nThe HyperCard Monty Python Sounds stacks from Archive.org all play at the correct pitches now, based on base-(midi)note number (and any sample loop regions) of the original 'SND ' sample resources. Many HyperCard stacks that don't use bunches of 3rd party XCMDs/XFCNs work fine now! That makes me happy!",
+   "id": 27931,
+   "notices": [],
+   "subject": "Re: libreXTalk user-first xTalk engine and IDE building in Rust",
+   "time": "2026-12-25T16:54:35+00:00"
   }
  ],
  "title": "libreXTalk user-first xTalk engine and IDE building in Rust"

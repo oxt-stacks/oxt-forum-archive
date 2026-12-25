@@ -201,6 +201,26 @@
    "notices": [],
    "subject": "Re: CustomControls - Style Guide ?",
    "time": "2024-08-25T09:33:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1722\" rel=\"nofollow ugc noopener\">Skids</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10552#p10552\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Aug 25, 2024 9:33 am</span></cite>\nThe library and test stack work fine when run in OXT DPE on OS Big Sur.  I believe that when run under Sonoma any standalones will run but running within the IDE does not work unless some hoops are jumped through.  These \"hoops\" are described in the dictionary entry about the calendar library (Follow these instructions at entirely your own risk!).  The instructions call for an additional line to be added to two plist files within the IDE which is simple.  Next the IDE needs resigning which is a little more of an issue.<br>\n<br>\nOf course it is possible that it is not an issue at all from OXT.<br>\n<br>\nbest wishes<br>\n<br>\nSimon<br>\nReadCalendarEvents.lcb.zipTest_Dual_Access_to_Eventkit.oxtstack\n</div></blockquote>\n\nOK cool. I'll take a look into it, maybe there's an Apple API method for asking for the appropriate permission 'on the fly', but we certainly can add the appropriate key in the plist and make new code signature. Also, I beleive Standalone Builder has an option for including a custom info.plist when building a Mac OS standalone (doesn't it?), but that doesn't do any good when you're in the IDE trying to developing stacks with it.",
+   "id": 10586,
+   "notices": [],
+   "subject": "Re: CustomControls - Style Guide ?",
+   "time": "2024-08-27T01:31:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "From my notes the IDE plists (there are two) have the line:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;key&gt;NSCalendarsUsageDescription&lt;/key&gt;\n\t&lt;string&gt;LiveCode requires permission to access your Calendars&lt;/string&gt;</code></pre></div>\n\t<br>\nThis is deprecated on macOS 14.0, and it is replaced by <br>\n\n<blockquote class=\"uncited\"><div>NSCalendarsFullAccessUsageDescription.\n</div></blockquote>\nThe new key value pair are :\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;key&gt;NSCalendarsFullAccessUsageDescription&lt;/key&gt;\n\t&lt;string&gt;LiveCode requires permission to access your Calendars&lt;/string&gt;</code></pre></div>\n\t<br>\nNote: There are 2 plist files where you have to try this change:<br>\n\n<blockquote class=\"uncited\"><div>/Applications/LiveCode &lt;version&gt;.app/Contents/Info.plist</div></blockquote>  -&gt; This is for granting access to the LiveCode IDE<br>\n\n<blockquote class=\"uncited\"><div>/Applications/LiveCode &lt;version&gt;.app/Contents/Tools/Runtime/Mac OS X/x86-64/Standalone.app/Contents/Info.plist</div></blockquote>  --&gt; This is for the standalone<br>\n<br>\nAll quite simple except that the modifications in Livecode break the IDE's security signature meaning that the OS will refuse to open the IDE.<br>\n<br>\nFor those who are really interested (sad?!) here is a link to Apple's documentation that describes the most recent version of the EkEventStore : <a href=\"https://developer.apple.com/documentation/eventkit/ekeventstore/4162272-requestfullaccesstoeventswithcom?language=objc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... guage=objc</a><br>\nwhich replaces :<br>\n<a href=\"https://developer.apple.com/documentation/eventkit/ekeventstore/1507547-requestaccesstoentitytype?language=objc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... guage=objc</a><br>\n<br>\nenjoy!<br>\n<br>\nSimon",
+   "id": 10591,
+   "notices": [],
+   "subject": "Re: CustomControls - Style Guide ?",
+   "time": "2024-08-27T06:42:14+00:00"
   }
  ],
  "title": "CustomControls - Style Guide ?"

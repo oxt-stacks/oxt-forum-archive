@@ -1,0 +1,187 @@
+{
+ "forum": 28,
+ "id": 2012,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I suppose it's expected when adopting something new. Things shift, what once worked now doesn't. I don't know where to start. Tom, please check out this stack first, maybe fixing will help with other stacks. The testing pages didn't catch these more complex issues. Sorry for posting while concurrently working on oxt-l v115.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10192\" rel=\"nofollow ugc noopener\">Test Stack.zip</a></dt>\n\t\t\t\t\t\t<dd>(35.03 KiB) Downloaded 21 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n1) Btn \"Sort\", error: line 31, container tData not found.<br>\n2) Cursor shows I-beam in locked fld \"Data\". Shouldn't it be arrow like buttons?<br>\n3) Btn \"Cmds-...\", error: line 15, invalid expression: add the points. And line 31 must still set the dontWrap true after putting data into a locked field with dontWrap already true.<br>\n<br>\nAnd other unrelated issues...<br>\n1) Should 'behave as background' in the Inspector be changed to the actual name of the property: 'asBackground'?<br>\n2) The properties doesn't return all object properties &amp; repeat loop problem\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put the properties of me into tProps  --doesn't recognize fld 1, does recognize fld \"New field 1\"\n   put the number of lines in tProps into tLines\n   put empty into tCommaList\n   repeat with i = 1 to tLines\n      put word 1 of line i of tProps &amp;\", \" after tCommaList   --skips the &amp;\", \" or &amp;lf or &amp;return\n   end repeat\n   put tCommaList into fld 1\nend mouseUp\n</code></pre></div>\n3) List field.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --list field and 'me' and tContainer\n   --should 'isList' property auto-select 'lockText' property?\n   put the selectedLine of me into tLine  --works\n   put tLine  --works\n   put line tLine of me  --not working  --error: variable tLine not found\n   put line tLine of fld \"Test\"  --not working  --error: variable tLine not found\nend mouseUp\n</code></pre></div>\n4) Visual effect.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   on mouseUp  --visual effect doesn't respond to tContainer and...\n--iris/venetian blinds/barn door not working for all cards. (cd 1 to cd 2 works, cd 2 to cd 1 not working)\n   --put the selectedLine of fld \"Effects\" into tLine  --works\n   --put line tLine of fld \"Effects\" &amp;&amp; \"very slow\" into tEffect  --works\n   put line (the selectedLine of fld \"Effects\") of fld \"Effects\" into tEffect  --works\n   clear msg box\n   put tEffect\n   lock screen\n   unlock screen with visual effect tEffect  --all effects display as dissolve\n   --unlock screen with visual effect wipe right very slow  --works if written out\nend mouseUp\n</code></pre></div>",
+   "id": 22107,
+   "notices": [],
+   "subject": "Complex Issues",
+   "time": "2026-05-22T17:36:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\nI suppose it's expected when adopting something new. Things shift, what once worked now doesn't. I don't know where to start. Tom, \n</div></blockquote>\nA good place to start is at the start  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\nplease check out this stack first, maybe fixing will help with other stacks. The testing pages didn't catch these more complex issues. Sorry for posting while concurrently working on oxt-l v115.<br>\nTest Stack.zip<br>\n<br>\n1) Btn \"Sort\", error: line 31, container tData not found.\n</div></blockquote>\nI never implemented:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> sort lines of tData by item 1 of each</code></pre></div>\nThat's why it doesn't work.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI've implemented these so far:<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/sort.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">sort examples</a>)<br>\n<br>\nLet me go through the other issues, one by one...",
+   "id": 22108,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T18:27:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\n2) Cursor shows I-beam in locked fld \"Data\". Shouldn't it be arrow like buttons?\n</div></blockquote>\n\nYes, and no. (Don't you love a response like that!)<br>\nIn locked fields, the cursor is an arrow pointer -- that is, until you move over text. It changes to an i-Beam when you are over text (so that you can still select and copy text accurately).",
+   "id": 22109,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T18:29:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\n3) Btn \"Cmds-...\", error: line 15, invalid expression: add the points. And line 31 must still set the dontWrap true after putting data into a locked field with dontWrap already true.\n</div></blockquote>\n\nErroneous error, caused by the use of your brackets:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put (item 1 of line i of tList) &amp;lf after tFinalList  --extract choice</code></pre></div>\n\nUse this instead:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of line i of tList &amp;lf after tFinalList  --extract choice</code></pre></div>\n\nor better still:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of line i of tList &amp; return after tFinalList  --extract choice</code></pre></div>",
+   "id": 22110,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T18:35:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\n1) Should 'behave as background' in the Inspector be changed to the actual name of the property: 'asBackground'?\n</div></blockquote>\n\nI chose to rename this for a reason: because asBackground might not make sense to someone, but I also didn't want someone to have to type:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the behave as background of [object type] [object name] to true</code></pre></div>\n-- most people will likely use the checkbox in any case was my thinking. It was a conscious decision.",
+   "id": 22111,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T18:38:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\n2) The properties doesn't return all object properties &amp; repeat loop problem\n</div></blockquote>\n\nCan you be a bit more specific? Which properties is it not returning, and what repeat loop problem?",
+   "id": 22112,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T18:50:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\nAnd other unrelated issues...<br>\n3) List field.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --list field and 'me' and tContainer\n   --should 'isList' property auto-select 'lockText' property?\n   </code></pre></div>\n</div></blockquote>\n\nNot necessarily. What if someone wants to test the list field while also changing the text? They would obviously lock the text when they are ready?<br>\n<br>\nMy thinking with this was, yes -- it should be locked, but I equally shouldn't interfere with the user's setting or try to second-guess them, as this could be really annoying.",
+   "id": 22113,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T19:01:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It may have been missed, but I'm changing away from a regex-matching parser to tokenizers-lexers and parsers. This is bound to break more than it fixes initialy, so none of this is an immediate surprise.<br>\n(I can't use regex matching indefinitely, as I ran into the regex-soup problem).<br>\n<br>\nThis brings me to the next part, and is exactly the reason this is failing:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22107#p22107\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 22, 2026 5:36 pm</span></cite>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put line tLine of me  --not working  --error: variable tLine not found\n   put line tLine of fld \"Test\"  --not working  --error: variable tLine not found\nend mouseUp\n</code></pre></div>\n</div></blockquote>\nThis was previously handled by the legacy regex parser, but now I'm using the tokenizer, it's being caught at the chunk-parser stage, and getting stuck . I just need to find out why, likely going to be something I initially put in the legacy regex, but I probably didn't include a lexer definition for something in the new parser... looking into that one now. I have a rough idea where to look right away.<br>\n<br>\nEdit: done. In field-fix.js, it was missing a definition in the new tokenizer, so failing.<br>\n<br>\nYou might wonder why move away from regex matching if it was working? The thing is, it will have only worked up until a point. I realised that I was actually repeating the same issue that we have with the classic engine. The problem of interwoven code, so that changing one thing directly breaks something else (and you don't find out until later). That's always going to be an issue to some extent, and is what you find all the time with any program. Using a tokenizer minimises this happening, but can still be broken.<br>\n<br>\nFor example, I might add a feature such as clickLine to a field. That's great and I can have it working.<br>\nBut what about later when I add things like font sizes? Is the clickLine being worked out based on the font size of the overall field -- does it take into account that a few lines up, line 5 might have a huge font size and then does it calculate the clickLine or the vScroll correctly? -- adding anything can have consequences that aren't immediately obvious, so it's no surprise that adding a feature might break another. Not necessarily through bad coding (although I am still learning), but mainly because I simply didn't realise at the time that changing something small might have an unforseen impact on something else. This is also why I'm trying to write self-contained functions where possible -- so that I don't ever assume a value/variable is set to something -- increasingly, I check it first with multiple stage parsers to be sure. This adds a nanosecond or two, but it's worth it to try and catch varied xTalk syntax.<br>\n<br>\nAnd xTalk syntax is probably about as varied as you can get.<br>\n<br>\nWith the greatest respect to all concerned, and everyone testing Webtalk (and ultimately making it better): this is what is needed because otherwise I'm not aware of the issues potentially, and sometimes I can be too close to a problem and not see the wood for the trees. This is what a \"Quality Assurance\" department would have done for software previously. An example of that (to use Linux as an example) are it's huge amount of testers. Otherwise the authors are blissfully unaware of the issue -- just like me with Webtalk.<br>\n<br>\nThis is also why MacOS and especially Windows are having quality issues, since the quality assurance seems to be scaled back massively.<br>\nThe difference being that Webtalk is a free piece of software (no, that's not an excuse), but it's a hobbyist project -- not one I plough ANY money into and it's done in my free time (just like Linux essentially). Commercial offerings (especially ones not in Beta) should be held to account for any bugs, but free and especially beta software should be expected to shift about constantly.<br>\n<br>\nThis is why I've added a <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page3.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">graphical test page 3</a>, so I can hopefully add all tests there with UI objects and ensure that what I add isn't breaking anything. (That's in progress)<br>\n<br>\nOtherwise, when I tweak anything, the alternative is loading each one of these stacks to check what I might have broken. A huge task each time there's a change -- just because of the same issue above, is the lexer matching as I expect, is the tokenizer splitting correctly (or have I forgot to give it a keyword definition), and is the parser actually doing what I expect it to do -- or is it failing and going off and doing something else? The alternative is to check <a href=\"https://www.tsites.co.uk/sites/webtalk/sample-stacks/\" class=\"postlink\" rel=\"nofollow ugc noopener\">each and every stack</a> upon each change.",
+   "id": 22115,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T19:34:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, enough of my ramblings above: I also added the\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sort lines of field \"thelist\" by item 1 of each</code></pre></div>\nto the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/sort.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">sort</a> stack example.<br>\n<br>\nPlease ensure you refresh your cache and the page, it's the last button option on the right.<br>\n<br>\nI also made the left-list clickable to check that:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put line tLine of me</code></pre></div>\nwas now working.",
+   "id": 22116,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-22T20:41:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks Tom, for looking into those issues and the fixes. No need to explain, I understand it's complicated. Users want stability but WT is a beta thing... patience. I'll eventually test other stacks with updated WT. There's a current problem with if-then-else taking a value and returning something if the value is within specified ranges. I'll work on that.<br>\n<br>\n- On 'the properties', check the code posted below it. I tried with both button and field. The repeat loop is skipping the &amp;\", \" part of the command line. If I place it in the next line of the repeat loop then it works again.<br>\n<br>\n- \"And line 31 must still set the dontWrap true after putting data into a locked field with dontWrap already true.\" I thought you fixed this already, but it showed up again. (btn \"Sort\")<br>\n<br>\n- Visual effect problems. See posted code.",
+   "id": 22120,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-23T17:58:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22120#p22120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 23, 2026 5:58 pm</span></cite>\n- Visual effect problems. See posted code.\n</div></blockquote>\nAh, yes - the:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>unlock screen with visual effect tEffect  --all effects display as dissolve</code></pre></div>\nI had it default to dissolve if it found an effect that didn't make sense.<br>\nSimilar to OXT/LCC, you can't use variables here.<br>\n<br>\nIn OXT, this just fails silently:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10193\" class=\"postimage\" alt=\"Screenshot 2026-05-23 at 19.16.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-23 at 19.16.43.png (24.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo I thought it better to do some kind of visual effect if the xtalk script was malformed, rather than nothing.",
+   "id": 22121,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-23T18:17:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22120#p22120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 23, 2026 5:58 pm</span></cite>\n- On 'the properties', check the code posted below it. I tried with both button and field. The repeat loop is skipping the &amp;\", \" part of the command line. If I place it in the next line of the repeat loop then it works again.\n</div></blockquote>\n\nI'm sorry, I'm being incredibly dense here. Can you give me an example stack with a property it's not reporting. I'm afraid I don't follow what you mean.",
+   "id": 22122,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-23T18:19:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22120#p22120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 23, 2026 5:58 pm</span></cite>\n- \"And line 31 must still set the dontWrap true after putting data into a locked field with dontWrap already true.\" I thought you fixed this already, but it showed up again. (btn \"Sort\")\n</div></blockquote>\nI can't replicate this one. Does <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/dontwrap-field-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this demo</a> work for you as per this screenshot?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10194\" class=\"postimage\" alt=\"Screenshot 2026-05-23 at 19.24.25.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-23 at 19.24.25.png (12.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22120#p22120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 23, 2026 5:58 pm</span></cite>\n- Visual effect problems. See posted code.\n</div></blockquote>\n\nI <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/visual-effects-2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">did some work on this first thing this morning</a>. Is it still acting up?<br>\nI've <a href=\"https://www.tsites.co.uk/otherstuff/visual-effects-webtalk.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">just posted a demo video, and in it, I change visual effects</a> (card 2 to card 1)",
+   "id": 22123,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-23T18:25:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, both example stacks are working as expected here on win11/edge. Go figure. Terry",
+   "id": 22124,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-23T18:45:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "1) I'm out of ideas on how to make this if-then-else work in WT 251. OXT-L has no problem with it. And choosing \"Cancel\" doesn't exit the handler.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --returns \"High\" instead of \"Normal\", \"Cancel\" not working for me.\n   answer \"Hello\" &amp; return &amp; the long date with \"Cancel\" or \"OK\"\n   if it = \"Cancel\" then exit mouseUp\n   put \"120\" into tBloodGlucose\n   if tBloodGlucose &lt; \"70\" then\n      put \"Low\" into tEval\n   else if tBloodGlucose &lt;= \"140\" then\n      put \"Normal\" into tEval\n   else if tBloodGlucose &lt;= \"180\" then\n      put \"High\" into tEval\n   else if tBloodGlucose &gt; \"180\" then\n      put \"Very High\" into tEval\n   end if\n   put tEval\nend mouseUp\n</code></pre></div>\n\n2) The repeat loop skips the '&amp; return' building a new list.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --repeat loop skips the '&amp; return'\n   put \"apple red,banana yellow,orange orange,grape purple\" into tFruitColors\n   replace \",\" with return in tFruitColors  --linelist\n   put the number of lines in tFruitColors into tLines\n   put empty into tFruit\n   repeat with i = 1 to tLines\n      put word 1 of line i of tFruitColors &amp; return after tFruit  --fruit only\n   end repeat\n   delete char -1 of tFruit  --last return\n   replace return with \",\" in tFruit  --commalist\n   put tFruit\nend mouseUp\n</code></pre></div>",
+   "id": 22189,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-27T20:20:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, I know you've been sick lately and may have missed my post above. If you have time (which you never have enough), take a look, or anyone else with ideas. Thanks, Terry.",
+   "id": 22235,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-30T17:50:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22235#p22235\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 5:50 pm</span></cite>\nTom, I know you've been sick lately and may have missed my post above. If you have time (which you never have enough), take a look, or anyone else with ideas. Thanks, Terry.\n</div></blockquote>\n\nSorry Terry, this one completely got past me and I just didn't see it.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/TerryL-cancel-repeat-processor.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try again with this test</a>, refreshing caches of course.",
+   "id": 22246,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-05-31T00:00:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom, thank you. Each example now works as expected. I don't know what you had to go through to make them work but I assume it had something to do with the transition from regex to tokenize. Well done on these basic xtalk code strategies.",
+   "id": 22287,
+   "notices": [],
+   "subject": "Re: Complex Issues",
+   "time": "2026-06-01T17:49:30+00:00"
+  }
+ ],
+ "title": "Complex Issues"
+}

@@ -1,0 +1,77 @@
+{
+ "forum": 3,
+ "id": 297,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Hi there<br>\n<br>\nUsing CE 9.6.3<br>\n<br>\nIm seeing this error message:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=293\" class=\"postimage\" alt=\"Skærmbillede 2022-01-12 kl. 16.31.03.png\"></dt>\n\t\t\t\t\t\t<dd>Skærmbillede 2022-01-12 kl. 16.31.03.png (55.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI do understand recursion problems, but the handler mentioned is not mine (it starts with rev)<br>\n<br>\nThe stack is an old stack that worked fine in macOS High Sierra.<br>\nI have recently changed to macOS Catalina.<br>\n<br>\nWhat do you make of it?<br>\n<br>\nThanks<br>\nMichael",
+   "id": 1586,
+   "notices": [],
+   "subject": "Don't understand this error message",
+   "time": "2022-01-12T15:48:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "All I can think of is that there is something somewhere going round in ever-decreasing circles,<br>\namd most likely it is a script.<br>\n<br>\nBeen there, done that . . .<br>\n<br>\n<a href=\"https://www.mail-archive.com/use-livecode@lists.runrev.com/msg86523.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.mail-archive.com/use-liveco ... 86523.html</a>",
+   "id": 1587,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-12T19:58:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Thank you Richmond!<br>\n<br>\n...and thank you for quoting the listinfo thread.<br>\n<br>\nThere was a lot of good information in there.<br>\n<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nMichael",
+   "id": 1588,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-13T07:27:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's the docs for that IDE handler that's in that answer alert screenshot with the recursion problem:<br>\nIf you could post the stack that's doing that then we could take a look. I'm guessing there's an \"Plugin\" involved or something similar like a script extension involved that tries to integrate with the IDE via it's \"revIDE\" API. <br>\n\n<blockquote class=\"uncited\"><div>revIDEStackNameIsIDEStack<br>\n<br>\nType: function<br>\nSyntax: revIDEStackNameIsIDEStack(pStackName)<br>\n<br>\nAssociations: IDE library<br>\nSummary: Determines whether a stack is considered part of the IDE<br>\n<br>\nParameters:<br>\npStackName : The short name of the stack<br>\nReturns Boolean (not listed in the inline-docs, someone should fix that)<br>\n<br>\nDescription<br>\nUse the revIDEStackNameIsIDEStack function to determine whether a stack is considered part of the IDE, according to the name of the stack.<br>\n<br>\n<strong class=\"text-strong\">A stack is considered part of the IDE if any of the following are satisfied:<br>\nIts name begins with \"rev\"<br>\nIt was loaded by the initialisation library<br>\nIts name begins with \"com.livecode.\"<br>\nIts name is \"message box, answer dialog, ask dialog, or home\"<br>\nIts _ideoverride property is true</strong>\n</div></blockquote>\nThere is also a similar IDE function : revIDEStackIsIDEStack()<br>\n<br>\nI don't think this revIDE.. handler is the root of this problem, but it might help you figure out what is. I'm sure that it's used in the loop that is causing the problem.",
+   "id": 1590,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-13T15:19:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's the actual code for that handler from \"revidelibrary.8.livecodescript\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/**\nfunction revIDEStackNameIsIDEStack pStackName\n   -- call revStackNameIsIDEStack in revcommonlibrary\n   return revStackNameIsIDEStack(pStackName)\nend revIDEStackNameIsIDEStack\n</code></pre></div>\n<strong class=\"text-strong\">here's the code it calls from \"revcommonlibrary\"</strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function revStackNameIsIDEStack pStackName\n   if there is a stack pStackName and the _ideoverride of stack pStackName then\n      return true\n   else if pStackName is among the items of \"message box,answer dialog,ask dialog,home\" then\n      return true\n   else if pStackName begins with \"com.livecode.\" then\n      return true\n   else if pStackName is among the lines of revInternal__ListLoadedLibraries() then\n      return true\n   else\n      return pStackName begins with \"rev\"\n   end if   \nend revStackNameIsIDEStack\n</code></pre></div>\nrevInternal__ListLoadedLibraries() used in that last 'else if' should return a return delimited list that looks like this:\n<blockquote class=\"uncited\"><div>\ndevguides<br>\ndiff<br>\ndrawing<br>\ndropbox<br>\nextension-utils<br>\ngetopt<br>\nhttpd<br>\nmessageauthentication<br>\nmime<br>\noauth2<br>\nqr<br>\nrevanimationlibrary<br>\nrevbackscriptlibrary<br>\nrevcommonlibrary<br>\nrevdatabaselibrary<br>\nrevdebuggerlibrary<br>\nrevdeploylibrary<br>\nrevfrontscriptlibrary<br>\nrevgeometrylibrary<br>\nrevhtml5urllibrary<br>\nrevidedocumentationlibrary<br>\nrevideextensionlibrary<br>\nrevidelibrary<br>\nrevidemessagehandlerlibrary<br>\nrevliburl<br>\nrevmetadatalibrary<br>\nrevprintlibrary<br>\nrevprofileslibrary<br>\nrevsblibrary<br>\nrevshortcutslibrary<br>\nrevtablelibrary<br>\nrevxmlrpclibrary<br>\nws.goulding.script-library.mergjson\n</div></blockquote>",
+   "id": 1591,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-13T15:53:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Thank you for your attention Paul<br>\n<br>\nI have solved it now. <br>\n<br>\nYou mentioning Plugins led me to look in the Development menu.<br>\n<br>\nScript Debug Mode was on. When I turned it off the problem went away.<br>\n<br>\nI do not remember turning it on, maybe it is on by default in new installations.<br>\n<br>\nThanks to both of you!!!<br>\n<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nMichael",
+   "id": 1592,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-13T18:44:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=1592#p1592\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 13, 2022 6:44 pm</span></cite>\nThank you for your attention Paul<br>\n<br>\nI have solved it now. <br>\n<br>\nYou mentioning Plugins led me to look in the Development menu.<br>\n<br>\nScript Debug Mode was on. When I turned it off the problem went away.<br>\n<br>\nI do not remember turning it on, maybe it is on by default in new installations.<br>\n<br>\nThanks to both of you!!!<br>\n<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nMichael\n</div></blockquote>\n\nGlad you got it sorted.",
+   "id": 1593,
+   "notices": [],
+   "subject": "Re: Don't understand this error message",
+   "time": "2022-01-14T16:04:39+00:00"
+  }
+ ],
+ "title": "Don't understand this error message"
+}

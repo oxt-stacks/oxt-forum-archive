@@ -201,6 +201,266 @@
    "notices": [],
    "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
    "time": "2025-12-02T13:33:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17692#p17692\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 02, 2025 1:33 pm</span></cite>\nThe biggest problem with Arm build I see now is that the macOS new native-'classic control' button is not right, it looks like a drop-down menu button instead of a regular button\n</div></blockquote>\n\nThis is going to be a change because of the move from depreciated hiTheme over to NSObjects on MacOS (which I needed to change for the ARM compile to work).<br>\nI have an idea what's causing that though. Turn off the \"show border\" of that button to fix it temporarily.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17692#p17692\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 02, 2025 1:33 pm</span></cite>\n, and the geometry manager tab in PI windows are broken as a result, and some of the other 'classic' controls seem a bit off as well. It's easy enough to change them to custom roundRect buttons, and obviously the canvas-drawn widgets controls are fine too, but this is a problem still.\n</div></blockquote>\n\nworking on that now...<br>\nTry replacing it with this:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8395\" rel=\"nofollow ugc noopener\">com.livecode.pi.geometry.behavior.livecodescript</a></dt>\n\t\t\t\t\t\t<dd>(20.76 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nGoes in:<br>\nOpenXTalk-Lite.app/Contents/Tools/Toolset/palettes/inspector/editors/com.livecode.pi.geometry.behavior.livecodescript<br>\n<br>\nI will fix it in the engine, but that will sort it in the meantime.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8394\" class=\"postimage\" alt=\"Screenshot 2025-12-02 at 20.03.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-02 at 20.03.27.png (57.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 17701,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-02T19:45:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks, I really appreciate the effort! <br>\nBut... <br>\nI'm testing with OXT 'Heavy' (which at this point is maybe closer to LC Community IDE than it is to OXT Lite) and I suspect this must be a multi-file thing where other changes in OXT Lite are involved? Because when I use that pi.geometry.behavior file as a drop-in replacement, I get nothing at all in the Geometry Manager tab of PI. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8401\" class=\"postimage\" alt=\"Screenshot 2025-12-02 at 9.44.55 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-02 at 9.44.55 PM.png (94.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMaybe don't worry about any work arounds for that, I can live without it until you have a chance to fix it in the engine. If I <em class=\"text-italics\">really</em> need to use it I can always just set it on the stack from a different build.<br>\n<br>\nThanks.",
+   "id": 17706,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-03T02:50:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17706#p17706\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 03, 2025 2:50 am</span></cite>\nI get nothing at all in the Geometry Manager tab of PI. \n</div></blockquote>\n\nHang on! <br>\n<br>\nThere's something else going on, on my end. If I <em class=\"text-italics\">manually</em> open the Geometry Manager Editor's UI stack and <em class=\"text-italics\">then</em> open a Property Inspector, it displays the elements in that Geometry Manager tab as expected (and in darkMode), but the squiggly-line bars still aren't working. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8402\" class=\"postimage\" alt=\"Screenshot 2025-12-02 at 10.05.06 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-02 at 10.05.06 PM.png (1.2 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm not sure why it would be not loading that editor's UI stack now, it was loading normally the other day when I posted about this problem the first time.",
+   "id": 17707,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-03T03:10:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As the datagrid is an \"LC perversion\" (nothing much wrong with a tableField), and the current datagrid is LC's second version . . .<br>\n<br>\n. . . asking questions as to when datagrid 2 replaced 1, and where I could access datagrid 1 resulted in the usual silence.<br>\n<br>\nWhy not rewrite everything EXCEPT for the datagrid?",
+   "id": 17713,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-03T09:19:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17713#p17713\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 03, 2025 9:19 am</span></cite>\nAs the datagrid is an \"LC perversion\" (nothing much wrong with a tableField), and the current datagrid is LC's second version . . .<br>\n<br>\n. . . asking questions as to when datagrid 2 replaced 1, and where I could access datagrid 1 resulted in the usual silence.<br>\n<br>\nWhy not rewrite everything EXCEPT for the datagrid?\n</div></blockquote>\n\nThe idea hopefully would be that datagrid 1, or datagrid 2, or datagrid 3 (our version) could simply be a plugin if we went this route. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=1665\" class=\"postlink\" rel=\"nofollow ugc noopener\">Opened a new topic</a>.",
+   "id": 17716,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-03T09:46:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Fixed, built for ARM, just got to build the intel mac version when I get a moment.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8412\" class=\"postimage\" alt=\"Screenshot 2025-12-03 at 18.08.29.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-03 at 18.08.29.png (55.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nYou'll also notice I found a way for buttons to be taller than Apple's default now. (This only works on \"rectangle\" buttons).<br>\nStandard buttons are... well.... standard  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 17727,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-03T18:19:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17727#p17727\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 03, 2025 6:19 pm</span></cite>\nFixed, built for ARM, just got to build the intel mac version when I get a moment.<br>\nScreenshot 2025-12-03 at 18.08.29.png<br>\nYou'll also notice I found a way for buttons to be taller than Apple's default now. (This only works on \"rectangle\" buttons).<br>\nStandard buttons are... well.... standard  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">\n</div></blockquote>\nExcellent! I can't wait to give it a whirl.<br>\nThank you!<br>\n<br>\nI just spent a good part of this afternoon reverting some previous modifications to the IDE and controls default properties, which were intended as mitigations for the problems with Carbon HiTheme 'classic' controls and darkMode.<br>\n<br>\nI had to read up on Carbon 'HITheme'. It is kind of brilliant they way that helped smooth the transition from Classic macOS (Graphite/Brush Metal) to macOS X Aqua and other changes. Controls that adapted themselves to changes in underlying OS theme! Of course eventually Apple deprecated Carbon and it began to bit-rot and be out-of-sync with the OS, and then darkMode introduction really made it obvious how out of sync with the OS that the engine's 'classic' controls based on HITheme really were. <br>\n<br>\nI wonder why LC never updated to using Cocoa on the Engine level, well after 10.15 came out which removed the last remnants of Carbon API. They did introduced a 'native button' widget instead, which was pretty much useless with nothing but basic properties to set, and worse than that, you can only see how the 'native button' actually it looks when you're in Browse mode (I suspect that is due to the way 'native layer' widgets work).I'm sure they were forced. to change it since then (Sept 1st.'21) for. the same reason you've now done that.",
+   "id": 17729,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-04T01:52:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This guide to different NSButton styles might be helpful:<br>\n<a href=\"https://mackuba.eu/2014/10/06/a-guide-to-nsbutton-styles/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mackuba.eu/2014/10/06/a-guide-t ... on-styles/</a><br>\n<br>\nNot sure how accurate this information is since it's from AI but here's what it says about changing an NSButton height:\n<blockquote class=\"uncited\"><div>\nAI Overview<br>\n<br>\nThe height of an NSButton in a macOS application can be influenced by several factors, and directly setting it might require specific approaches depending on the NSButton's configuration.<br>\nFactors Affecting NSButton Height:<br>\n\t•\tBezel Style: Certain bezel styles, like NSTexturedRoundedBezelStyle, have a fixed height and may not allow for direct height modification. Switching to a different bezel style, such as NSTexturedSquareBezelStyle, can enable height adjustments.   <br>\n\t•\tBordered Property: In newer Xcode versions, unchecking the \"Bordered\" property in the Interface Builder or setting isBordered = false programmatically can be necessary to allow height changes.   <br>\n\t•\tCustom Images: When using custom images for the button's appearance, the height of the NSButton will be determined by the height of the image itself.   <br>\n\t•\tNSStackView and Constraints: If the NSButton is placed within an NSStackView or uses Auto Layout constraints, its height will be governed by the stack view's distribution, spacing, and the button's own constraints (e.g., vertical hugging priority).   <br>\n\t•\tProgrammatic Creation: When creating an NSButton programmatically, the height is set during initialization using NSMakeRect(x, y, width, height).   <br>\nMethods for Adjusting NSButton Height:<br>\n\t•\tInterface Builder: For visual adjustments, you may need to experiment with the bezel style, bordered property, and constraints in the Xcode Interface Builder.<br>\n\t•\tProgrammatic Adjustment:<br>\nCode<br>\n<br>\n    // Example of setting height during programmatic creation<br>\n    int x = 100;<br>\n    int y = 100;<br>\n    int width = 130;<br>\n    int height = 40; // Desired height<br>\n    NSButton *myButton = [[[NSButton alloc] initWithFrame:NSMakeRect(x, y, width, height)] autorelease];<br>\nCode<br>\n<br>\n    // Example of setting height for an existing button<br>\n    myButton.frame.size.height = 40 // Desired height<br>\n\t•\tCustom Images: Design custom button images with the desired height and assign them to the NSButton.<br>\nConsiderations for Button Height:<br>\n\t•\tUser Interface Guidelines: Adhere to A</div></blockquote>",
+   "id": 17732,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-04T03:06:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I tried changing the defaultButton[normal] and defaultButton[defaulted] -- as soon as I did that in the engine, it lost it's fill completely (rendered transparent).<br>\nThe \"standard\" buttons are (for the moment) going to have to render in standard appearance. I've fixed the rectangle button to not draw the downward ᐯ arrow on rectangle buttons. I'll no doubt revisit this, but it could all be completely wrong as far as MacOS Tahoe is concerned. I hate to think what it'll do on there. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">",
+   "id": 17766,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-04T22:42:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Almost there!<br>\nButton and other classic controls are now usable (and the Geometry tab in Props Inspector works again). <br>\nButtons and fields in pre-existing stacks might need to be adjusted. <br>\nOne problem is that mod6 (?) is that \"combo box\" drop-down menu button, menu items are white on white (in darkMode):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8429\" class=\"postimage\" alt=\"Screenshot 2025-12-04 at 10.17.51 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-04 at 10.17.51 PM.png (39.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt's obvious that these are 'native', the controls pick up the correct highlight colors and properly adjust. themselves to light/dark modes!<br>\nI'm freakin' lovin' it! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8431\" class=\"postimage\" alt=\"Screenshot 2025-12-04 at 10.38.03 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-04 at 10.38.03 PM.png (95.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8430\" class=\"postimage\" alt=\"Screenshot 2025-12-04 at 10.37.51 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-04 at 10.37.51 PM.png (91.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNote. that the tab-panel there still has a 'mitigation' set of default properties (my IDE) so I have to revert that still (although that doesn't look like a native panel view anyway)",
+   "id": 17775,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T03:52:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I know this is going to sound obvious, and I'm not meaning to teach you to suck eggs.<br>\nHowever, are you sure that stack doesn't have a white foregroundColor set on the stack or the card?<br>\nOr there's still some other mitigation somewhere in OXT heavy?<br>\nOr there's the dark mode extension perhaps interfering with it in 'heavy'?<br>\n<br>\nI ask because the switching is handled natively by the OS now, so it's a theme-aware MacOS application.<br>\n<br>\nHere's <a href=\"https://www.tsites.co.uk/otherstuff/switch/\" class=\"postlink\" rel=\"nofollow ugc noopener\">a demo of me switching between the two</a> in my engine compiled as of 4-12-2025.<br>\n<br>\nThe engine obviously respects the colours specified by people for their own stacks, so the switching only comes into play if colours aren't specified (only if the colours are 'unset'), as you'd expect.<br>\n<br>\nThe tab-button control group is very much a work in progress, and I think I will have to look at that for MacOS again. Initially the control would bring down the entire IDE on ARM macs, so I have moved forward with this a lot (although to anyone from the outside looking in, it might seem like some of these are backwards regressions). Rest assured they aren't, just that the classic controls needed modernising (so they are <em class=\"text-italics\">less classic</em>  and more current <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> )",
+   "id": 17777,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T08:18:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17777#p17777\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 8:18 am</span></cite>\nHowever, are you sure that stack doesn't have a white foregroundColor set on the stack or the card?\n</div></blockquote>\nIt was a newly created stack so it shouldn't have had any foreColor or other properties set.<br>\n\n<blockquote class=\"uncited\"><div>Or there's still some other mitigation somewhere in OXT heavy?</div></blockquote>\nNo, I checked, it had all default color property ( empty )<br>\n\n<blockquote class=\"uncited\"><div>\nOr there's the dark mode extension perhaps interfering with it in 'heavy'?\n</div></blockquote>\n\nNot likely, those handlers in the macOS Native Tools extension simply sets the property on the <strong class=\"text-strong\">shared, singleton</strong>, NSApplication object, or on individual stack (NSWindow objects) windows.<br>\n<br>\nAll of the other menu buttons meus look fine, this problem was only effecting the combo-box controls (the ones that are both a search filed and a drop down menu combined).<br>\n<br>\nI'm about to test the Intel mod6 in BigSur so I'll double check if it's not caused by something else.<br>\n<br>\nIf I have time today I want to try to test it with 10.14 Mohave too.",
+   "id": 17794,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T16:04:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"My IDE\" . . . far too much \"my\": are you ever going to release a build of your IDE: because unless you do you will increasingly look like a boy peeing in the corner, and your postings will make about as much sense as the current LC ones about features of Create which no-one can try out without an initial payment.",
+   "id": 17796,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T18:02:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17796#p17796\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 6:02 pm</span></cite>\n\"My IDE\" . . . far too much \"my\": are you ever going to release a build of your IDE: because unless you do you will increasingly look like a boy peeing in the corner, and your postings will make about as much sense as the current LC ones about features of Create which no-one can try out without an initial payment.\n</div></blockquote>\n\nYou've been here since the beginning (and have had various complaints the entire time), so you might recall I did do a good amount of work early on 'my IDE' ('DPE' which you've since renamed 'Heavy'), some of which is also in OXT Lite. <br>\n<br>\nI do want to release a OXT DPE IDE v1.0 on github, specially now that Tom has largely cleared the Engines re-compile hurtle (Ipreviously I wasn't sure that anyone would ever be able to make that happen), but the Engine source code repo needs to also be updated (which will be a pain) to satisfy the GPLv3 license agreement.<br>\n<br>\nI care about the project and work on things for it when I can (which I've told you some personal details of why I can't do that nearly much as I used to be able to). It's all free/volunteer work, so sorry if I don't really give '2S' anymore of what I look like to you or anyone else as far as OXT project is concerned. I'm just going to keep plugging away at DPE and also try to help Tom as much as I can too. <br>\n<br>\nNow I'm off to do some testing of 'mod6' Intel build on macOS BigSur...",
+   "id": 17797,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T18:39:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<em class=\"text-italics\">Someone</em> should upload mac10.9+ previous builds OXT DPE/OXT Lite to Macintosh Garden / Archive.org, since the new builds require macOS 10.14+",
+   "id": 17798,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T18:43:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>\nHowever: the situation between 'Heavy' and 'Lite' looks increasingly odd insofar as 'heavy' seems to \"just sit there\", erm, heavily, tot he extent that one wonders why the 'Lite' in OXT Lite is necessary at all.</div></blockquote>\nTom was making some changes that I approached differently, and he had an initial goal of removing things you all felt were making things 'heavy' / bloated, like DataGrid, and the handful of extensions that I added. As has been discussed, the things <em class=\"text-italics\">really</em> making it a bloated file size are the multiple platform-specific versions of CEF Framework which are used for 'Browser Widget' on Win and Linux. <br>\n<br>\nOXT Lite at this point is definitely the much more heavily modified IDE now, so really that should be the version considered 'Heavy' in my opinion. OXT DPE's IDE has remained closer to the previous LC Community version (but without the LC branding in every nook and cranny). That is <em class=\"text-italics\">not</em> because I wanted it to stay that way, more that I felt it was important (maybe too much so) to really understand how all of that spaghetti wiring in the IDE worked before I cut any of the wires.<br>\n<br>\nNow I'm incredibly impressed with all of the massive amount of insanely great work Tom has been doing, and maybe his more aggressive approach to making changes, and less worrying about breaking things, is exactly what was needed to push this monster forward. But even if that is true I could not have been the one to do it, I simply do not have the free time currently (and that's after I've pretty much put any other hobbies on hold long ago).",
+   "id": 17799,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T18:51:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've tested mod6 intel engine build on macOS 11 BigSur and it's the same problem, just with those combo-box button's drop down menu. I tested it in both 'my IDE' as well as in OXT 'Lite' with the same result.",
+   "id": 17802,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T19:21:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is odd, so I was thinking perhaps I'd made an error and only made it work for MacOS Sonoma.<br>\nI don't think that's the case - just been testing on the lowest MacOS this will now run on which I have access to: (MacOS Catalina 10.15).<br>\n<a href=\"https://www.tsites.co.uk/otherstuff/switch-catalina/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Seems to be working there as well</a> (if a bit slower, but that could be the old mac). There must be something else going on. <br>\n<br>\nUnless Big Sur does something that other MacOS versions between Catalina and Sonoma don't?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\"> <br>\nI also tested this on MacOS Monterey today as well, and comboboxes / pulldowns are behaving there too.<br>\n<br>\nI can't help wondering if that dark mode extension is perhaps interfering with something, as I've removed that from OXT Lite in v114. That's the only thing I can think of that you might be using that I'm not.",
+   "id": 17803,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T20:12:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17803#p17803\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 8:12 pm</span></cite>\nUnless Big Sur does something that other MacOS versions between Catalina and Sonoma don't?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_question.gif\" width=\"15\" height=\"17\" alt=\":?:\" title=\"Question\"> <br>\nI also tested this on MacOS Monterey today as well, and comboboxes / pulldowns are behaving there too.\n</div></blockquote>\n\nIn the videos you posted you aren't clicking to make the menu show.  The 'search field' part of the combo button does honor the dark/light mode, it's non-highlighted menu items in its drop down menu that appear. to be 'white on white', and I can't mitigated that by setting the back/foregroundColors the way I could with previous HITheme based controls<br>\n<br>\nUnfortunately I didn't have time this afternoon to test on my macOS 10.14 Mohave rig.<br>\nI've kept a 'Garage Band' rig, that is literally in my garage, on Mohave for things like certain 32bit music plugins and other old software (like SuperCard) for which there is no 64bit builds of.",
+   "id": 17808,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T20:56:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ahh! - got you.<br>\nThat's still attempting to draw using hiTheme, and is failing. (I put in a null check so if the engine tried to load something it couldn't, it wouldn't crash), but this explains why the control isn't being painted properly. I never thought to look in there - it must be being rendered by a different method than the main menus are being rendered with.",
+   "id": 17809,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T21:24:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17799#p17799\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 6:51 pm</span></cite>\nHowever: the situation between 'Heavy' and 'Lite' looks increasingly odd insofar as 'heavy' seems to \"just sit there\", erm, heavily, tot he extent that one wonders why the 'Lite' in OXT Lite is necessary at all.</div></blockquote>\n<blockquote class=\"uncited\"><div>Tom was making some changes that I approached differently, and he had an initial goal of removing things you all felt were making things 'heavy' / bloated, like DataGrid, and the handful of extensions that I added. As has been discussed, the things <em class=\"text-italics\">really</em> making it a bloated file size are the multiple platform-specific versions of CEF Framework which are used for 'Browser Widget' on Win and Linux. <br>\n<br>\nOXT Lite at this point is definitely the much more heavily modified IDE now, so really that should be the version considered 'Heavy' in my opinion. OXT DPE's IDE has remained closer to the previous LC Community version (but without the LC branding in every nook and cranny). That is <em class=\"text-italics\">not</em> because I wanted it to stay that way, more that I felt it was important (maybe too much so) to really understand how all of that spaghetti wiring in the IDE worked before I cut any of the wires.<br>\n<br>\nNow I'm incredibly impressed with all of the massive amount of insanely great work Tom has been doing, and maybe his more aggressive approach to making changes, and less worrying about breaking things, is exactly what was needed to push this monster forward. But even if that is true I could not have been the one to do it, I simply do not have the free time currently (and that's after I've pretty much put any other hobbies on hold long ago).</div></blockquote>\nI think this might all have got a bit garbled.<br>\nYes, in OXT Lite, as I've always said - my version would be full of lots of incremental edits and changes (a testbed) - subject to the whims and wants of other people, compared to longer term releases of 'heavy'. It says as much <a href=\"https://www.openxtalk.org/OXTDownloads.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">on the download page</a>, which I didn't even write.",
+   "id": 17810,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-05T21:36:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17810#p17810\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 9:36 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17799#p17799\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 6:51 pm</span></cite>\nHowever: the situation between 'Heavy' and 'Lite' looks increasingly odd insofar as 'heavy' seems to \"just sit there\", erm, heavily, tot he extent that one wonders why the 'Lite' in OXT Lite is necessary at all.</div></blockquote>\n<blockquote><div><cite>OpenXTalkPaul wrote:</cite>Tom was making some changes that I approached differently, and he had an initial goal of removing things you all felt were making things 'heavy' / bloated, like DataGrid, and the handful of extensions that I added. As has been discussed, the things <em class=\"text-italics\">really</em> making it a bloated file size are the multiple platform-specific versions of CEF Framework which are used for 'Browser Widget' on Win and Linux. \n</div></blockquote>\nYes, in OXT Lite, as I've always said - my version would be full of lots of incremental edits and changes (a testbed) - subject to the whims and wants of other people, compared to longer term releases of 'heavy'. It says as much <a href=\"https://www.openxtalk.org/OXTDownloads.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">on the download page</a>, which I didn't even write.\n</div></blockquote>\n\nSorry if I misrepresented your goals there. There was at the time some push from people, perhaps understandably, to slim things down in the IDE. The point is the two versions diverged, and also my personal life had changed in a way that forced me to cut back on developing OXT DPE IDE, while you continued on making changes in OXT Lite. I'm extremely grateful that you did, OXT Lite has made fantastic progress. Thanks!",
+   "id": 17860,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-06T16:11:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Now back to work! <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17809#p17809\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 05, 2025 9:24 pm</span></cite>\nAhh! - got you.<br>\nThat's still attempting to draw using hiTheme, and is failing. (I put in a null check so if the engine tried to load something it couldn't, it wouldn't crash), but this explains why the control isn't being painted properly. I never thought to look in there - it must be being rendered by a different method than the main menus are being rendered with.\n</div></blockquote>\n\nOh good, then it's definitely not something weird on my end!<br>\n<br>\nI just found another new-classic control problem in mod6, the radio buttons do not auto-highlight. Manualy toggling them from Props Inspector works fine though, and the similarly toggling checkbox buttons work fine too. Probably something out of wack with mouse click handling.<br>\n<br>\nI just happened to notice because I'm working some updating of that set of basic controls as widgets (many of which we inherited, apparently left-overs still in the repo since around 2014 from early LCB/Widget development ). I want them to be customize-able enough that they can match <em class=\"text-italics\">any</em> UI theme and so I was comparing the looks to your newly more native-ish radio buttons.",
+   "id": 17861,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-06T16:17:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Please see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17877#p17877\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 17933,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-07T16:30:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=17933#p17933\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 07, 2025 4:30 pm</span></cite>\nPlease see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=17877#p17877\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.\n</div></blockquote>\n\nTHANKS! <br>\nI will test and report back asap!<br>\nParticularly interested in your Gradients Ramp editor, that's always been wonky. <br>\n<br>\nI had code to add toggle menu item in revMenubar for editing the gradient ramp on objects using those handles with mouse, the same way there is a menu item for \"reshape polygon\", I'lll try to remember to dig it out and post it later.",
+   "id": 18033,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-09T02:34:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The radio button auto highlight working same as checkbox buttons, right on!<br>\n<br>\nCan Rectangle buttons be non-native, non-NScontrol based? I don't think macOS uses any rectangle buttons in the UI these days anyway. The rectangle buttons are now in mod6 engine, you can't assign like a '3d' bevel as previous, actually you can but it only effects the buttons <em class=\"text-italics\">hilited</em> state now on macOS.",
+   "id": 18034,
+   "notices": [],
+   "subject": "Re: Bug Report - unable to load library file into OXTLite ARM version.",
+   "time": "2025-12-09T04:02:39+00:00"
   }
  ],
  "title": "Bug Report - unable to load library file into OXTLite ARM version."

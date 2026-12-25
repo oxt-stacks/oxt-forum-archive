@@ -201,6 +201,306 @@
    "notices": [],
    "subject": "Re: recursive handlers",
    "time": "2026-05-10T10:25:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21929#p21929\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 10:25 am</span></cite>\nPlease can you post your code as very interested.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\nYes, but the changes needed were just in javascript (webtalk engine) -- \"if-handler.js\"\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>class IfHandler {\n    constructor(interpreter) {\n        this.interpreter = interpreter;\n        \n        // Stack-based if architecture - each if gets unique ID\n        this.ifContexts = new Map();        // id -&gt; if context object\n        this.ifCollectionStack = [];        // Stack of if IDs being collected (parsing phase)\n        this.ifExecutionStack = [];         // Stack of if IDs currently executing\n        this.nextIfId = 1;                  // Incrementing counter for unique IDs\n        this.finishedIfs = new Set();       // Track finished if IDs for 'end if' deduplication\n    }\n\n    /**\n     * Check if we're currently collecting commands for an if block\n     */\n    isCollectingIf() {\n        return this.ifCollectionStack.length &gt; 0;\n    }\n\n    /**\n     * Get the current if ID being collected\n     */\n    getCurrentIfId() {\n        if (this.ifCollectionStack.length === 0) return null;\n        return this.ifCollectionStack[this.ifCollectionStack.length - 1];\n    }\n\n    /**\n     * Get the current if context being collected\n     */\n    getCurrentIf() {\n        const ifId = this.getCurrentIfId();\n        if (!ifId) return null;\n        return this.ifContexts.get(ifId);\n    }\n\n    /**\n     * Start collecting commands for a new if block\n     */\n    startIfCollection() {\n        const ifId = this.nextIfId++;\n        const ifContext = {\n            id: ifId,\n            type: null,\n            condition: null,\n            conditionType: null,\n            conditionParams: null,\n            thenCommands: [],\n            elseIfNodes: [],\n            elseCommands: [],\n            isUnless: false,\n            inElse: false,\n            nestingLevel: 0,\n            finished: false\n        };\n        this.ifContexts.set(ifId, ifContext);\n        this.ifCollectionStack.push(ifId);\n        return ifId;\n    }\n\n    /**\n     * Add a command to the current if block being collected\n     */\n    addCommandToCurrentIf(command) {\n        const ifCtx = this.getCurrentIf();\n        if (ifCtx) {\n            if (ifCtx.inElse) {\n                ifCtx.elseCommands.push(command);\n            } else {\n                ifCtx.thenCommands.push(command);\n            }\n            return true;\n        }\n        return false;\n    }\n\n    addCommandToCurrentElseIf(command) {\n        const ifCtx = this.getCurrentIf();\n        if (ifCtx &amp;&amp; ifCtx.inElseIf &amp;&amp; ifCtx.currentElseIfCommands) {\n            ifCtx.currentElseIfCommands.push(command);\n            console.log('DEBUG: added command to current else if block:', command);\n        }\n    }\n\n    /**\n     * Add an else if node to the current if block\n     */\n    addElseIfNode(condition, thenCommands) {\n        const ifCtx = this.getCurrentIf();\n        if (ifCtx) {\n            ifCtx.elseIfNodes.push({\n                condition: condition,\n                thenCommands: thenCommands\n            });\n            return true;\n        }\n        return false;\n    }\n\n    /**\n     * Handle the end of an if block collection\n     * Returns { isNested: boolean, ifId: number }\n     */\n    endIfCollection() {\n        if (this.ifCollectionStack.length === 0) {\n            return { isNested: false, ifId: null, error: 'No if block to end' };\n        }\n\n        const ifId = this.ifCollectionStack.pop();\n        const ifCtx = this.ifContexts.get(ifId);\n        \n        const isNested = this.ifCollectionStack.length &gt; 0;\n        \n        return { isNested, ifId, ifCtx };\n    }\n\n    /**\n     * Check if a script line is an if statement start\n     */\n    isIfStart(script) {\n        return /^if\\s+/i.test(script) || /^unless\\s+/i.test(script);\n    }\n\n    /**\n     * Check if a script line is an else if statement\n     */\n    isElseIfStart(script) {\n        return /^else\\s+if\\s+/i.test(script);\n    }\n\n    /**\n     * Check if a script line is an else statement\n     */\n    isElseStart(script) {\n        return /^else$/i.test(script) &amp;&amp; !/^else\\s+if/i.test(script);\n    }\n\n    /**\n     * Check if a script line is an end if statement\n     */\n    isEndIf(script) {\n        return /^end\\s+if$/i.test(script);\n    }\n\n    /**\n     * Handle nested if detection during collection\n     * Returns { handled: boolean, ifId: number|null }\n     */\n    handleNestedIf(script) {\n        if (!this.isCollectingIf()) {\n            return { handled: false, ifId: null };\n        }\n\n        if (this.isIfStart(script)) {\n            const innerIfId = this.startIfCollection();\n            return { handled: true, ifId: innerIfId, isNested: true };\n        }\n\n        return { handled: false, ifId: null };\n    }\n\n    /**\n     * Tokenize and process a single line of script\n     * Returns an action object telling the interpreter what to do\n     *\n     * Possible return values:\n     * - { action: 'none' } - Not an if-related line, process normally\n     * - { action: 'collect', command: string, inElseIf: boolean } - Add to current if block's commands\n     * - { action: 'startIf', type: 'if', ifId: number, isNested: boolean, inElseIf: boolean } - Start new if collection\n     * - { action: 'endIf', ifId: number, isNested: boolean, inElseIf: boolean } - End if collection\n     * - { action: 'executeIf', ifId: number } - Execute if block (outermost finished)\n     */\n    processLine(script) {\n        const trimmed = script.trim();\n        const lower = trimmed.toLowerCase();\n\n        // Check if we're currently collecting an if block\n        const isCollecting = this.isCollectingIf();\n\n        // Check for if statement start (must check before end if/else)\n        // First check for inline if (with content after \"then\")\n        const inlineIfMatch = trimmed.match(/^(if|unless)\\s+((?:\"[^\"]*\"|[^\"])*?)\\s+then\\s+(.+)$/i);\n        if (inlineIfMatch) {\n            const [_, keyword, condition, cmd] = inlineIfMatch;\n            const isUnless = keyword.toLowerCase() === 'unless';\n            \n            // If we're collecting an if block, return this as an inline if command\n            // to be executed immediately rather than collected\n            if (isCollecting) {\n                return { action: 'inlineIf', condition, cmd, isUnless };\n            }\n            \n            // Not collecting - execute it immediately (same as block if)\n            const ifId = this.startIfCollection();\n            const ifCtx = this.ifContexts.get(ifId);\n            ifCtx.type = isUnless ? 'unless' : 'if';\n            ifCtx.condition = condition;\n            ifCtx.isUnless = isUnless;\n            ifCtx.thenCommands = [cmd];\n            this.ifCollectionStack.pop(); // Immediately end since it's inline\n            return { action: 'executeIf', ifId, isNested: false, inElseIf: false, thereIsInfo: null };\n        }\n        \n        // Check for block if statement start (then at end of line)\n        const ifMatch = trimmed.match(/^(if|unless)\\s+(.+?)\\s+then$/i);\n        if (ifMatch) {\n            const [_, keyword, rest] = ifMatch;\n            const isUnless = keyword.toLowerCase() === 'unless';\n            const condition = rest.replace(/\\s+then$/i, '');\n            const ifCtx = this.getCurrentIf();\n            const inElseIf = ifCtx &amp;&amp; ifCtx.inElseIf;\n\n            // Check for \"there is\" or \"not there is\" conditions\n            const thereIsMatch = condition.match(/^(not\\s+)?there\\s+is\\s+(?:a|an)\\s+(\\w+)\\s+(.+)$/i);\n            let thereIsInfo = null;\n            if (thereIsMatch) {\n                const [_, not, objectType, objectRef] = thereIsMatch;\n                // Try to resolve the objectRef immediately if it's a variable\n                let resolvedObjectRef = objectRef.trim();\n                if (!objectRef.startsWith('\"') &amp;&amp; !objectRef.toLowerCase().startsWith('id ')) {\n                    // It's a variable - try to resolve it now\n                    try {\n                        // Check if it's a variable in the interpreter's variable map\n                        if (this.interpreter.hasVariable(objectRef.trim())) {\n                            resolvedObjectRef = this.interpreter.getVariable(objectRef.trim());\n                            console.log('DEBUG: resolved variable from variable map:', objectRef, 'to:', resolvedObjectRef);\n                        } else {\n                            // Try evaluating as expression\n                            resolvedObjectRef = this.interpreter.evaluateExpression(objectRef.trim());\n                            console.log('DEBUG: resolved variable at collection time:', objectRef, 'to:', resolvedObjectRef);\n                        }\n                    } catch (e) {\n                        console.log('DEBUG: could not resolve objectRef at collection time, will try later:', objectRef);\n                    }\n                }\n                thereIsInfo = {\n                    isThereIs: true,\n                    isNot: !!not,\n                    objectType: objectType.toLowerCase(),\n                    objectRef: objectRef.trim(),\n                    resolvedObjectRef: resolvedObjectRef\n                };\n                console.log('DEBUG: detected there is condition:', thereIsInfo);\n            }\n\n            console.log('DEBUG: if statement encountered, condition:', condition, 'isCollecting:', isCollecting, 'inElseIf:', inElseIf, 'ifCtx.type:', ifCtx?.type, 'thereIsInfo:', thereIsInfo);\n\n            if (isCollecting) {\n                if (ifCtx &amp;&amp; ifCtx.type !== null) {\n                    // True nested if\n                    if (inElseIf) {\n                        // If we're in an else if block, don't start a new collection\n                        // Return a special action to tell the interpreter to collect this manually\n                        console.log('DEBUG: nested if in else if block, returning collectNestedIf');\n                        return { action: 'collectNestedIf', type: isUnless ? 'unless' : 'if', condition, inElseIf, thereIsInfo };\n                    } else {\n                        // Not in else if, start new collection as normal\n                        const innerIfId = this.startIfCollection();\n                        const innerIfCtx = this.ifContexts.get(innerIfId);\n                        innerIfCtx.type = isUnless ? 'unless' : 'if';\n                        innerIfCtx.condition = condition;\n                        innerIfCtx.isUnless = isUnless;\n                        innerIfCtx.thereIsInfo = thereIsInfo;\n                        console.log('DEBUG: starting nested if, returning inElseIf:', inElseIf);\n                        return { action: 'startIf', type: isUnless ? 'unless' : 'if', ifId: innerIfId, condition, isNested: true, inElseIf, thereIsInfo };\n                    }\n                } else {\n                    // Initial if for current block - set type\n                    ifCtx.type = isUnless ? 'unless' : 'if';\n                    ifCtx.condition = condition;\n                    ifCtx.isUnless = isUnless;\n                    ifCtx.thereIsInfo = thereIsInfo;\n                    console.log('DEBUG: setting initial if type, returning inElseIf:', inElseIf);\n                    return { action: 'startIf', type: isUnless ? 'unless' : 'if', ifId: ifCtx.id, condition, isNested: false, inElseIf, thereIsInfo };\n                }\n            } else {\n                // Not collecting - start new if\n                this.startIfCollection();\n                const ifCtx = this.getCurrentIf();\n                ifCtx.type = isUnless ? 'unless' : 'if';\n                ifCtx.condition = condition;\n                ifCtx.isUnless = isUnless;\n                ifCtx.thereIsInfo = thereIsInfo;\n                return { action: 'startIf', type: isUnless ? 'unless' : 'if', ifId: ifCtx.id, condition, isNested: false, inElseIf: false, thereIsInfo };\n            }\n        }\n\n        // Handle end if\n        if (this.isEndIf(trimmed)) {\n            if (!isCollecting) {\n                return { action: 'error', message: 'Found \"end if\" without a matching if statement' };\n            }\n            const ifCtx = this.getCurrentIf();\n            const inElseIf = ifCtx &amp;&amp; ifCtx.inElseIf;\n            // Finalize any pending else if before ending\n            if (ifCtx.inElseIf &amp;&amp; ifCtx.currentElseIfCommands &amp;&amp; ifCtx.currentElseIfCommands.length &gt; 0) {\n                ifCtx.elseIfNodes.push({\n                    condition: ifCtx.elseIfCondition,\n                    thenCommands: ifCtx.currentElseIfCommands\n                });\n                ifCtx.inElseIf = false;\n                ifCtx.elseIfCondition = null;\n                ifCtx.currentElseIfCommands = null;\n            }\n            const ifId = this.ifCollectionStack.pop();\n            const isNested = this.isCollectingIf();\n            return { action: 'endIf', ifId, isNested, inElseIf };\n        }\n\n        // Handle else if\n        if (this.isElseIfStart(trimmed)) {\n            if (!isCollecting) {\n                return { action: 'error', message: 'Found \"else if\" without a matching if statement' };\n            }\n            const ifCtx = this.getCurrentIf();\n            if (ifCtx.inElse) {\n                return { action: 'error', message: 'Cannot have \"else if\" after \"else\"' };\n            }\n            // Parse the else if condition\n            const condition = trimmed.replace(/^else\\s+if\\s+/i, '').replace(/\\s+then$/i, '');\n            console.log('DEBUG: else if encountered, condition:', condition, 'inElseIf:', ifCtx.inElseIf, 'currentElseIfCommands:', ifCtx.currentElseIfCommands);\n            // If we were already collecting an else if, finalize it first\n            if (ifCtx.inElseIf &amp;&amp; ifCtx.currentElseIfCommands &amp;&amp; ifCtx.currentElseIfCommands.length &gt; 0) {\n                console.log('DEBUG: finalizing previous else if, commands:', ifCtx.currentElseIfCommands);\n                ifCtx.elseIfNodes.push({\n                    condition: ifCtx.elseIfCondition,\n                    thenCommands: ifCtx.currentElseIfCommands\n                });\n            }\n            // Start a new collection for the else if block\n            ifCtx.inElseIf = true;\n            ifCtx.elseIfCondition = condition;\n            ifCtx.currentElseIfCommands = [];\n            console.log('DEBUG: started new else if collection, elseIfNodes count:', ifCtx.elseIfNodes.length);\n            // Return 'collect' but without the command (structural keyword, not a command)\n            return { action: 'collect' };\n        }\n\n        // Handle else\n        if (this.isElseStart(trimmed)) {\n            if (!isCollecting) {\n                return { action: 'error', message: 'Found \"else\" without a matching if statement' };\n            }\n            const ifCtx = this.getCurrentIf();\n            if (ifCtx.inElse) {\n                return { action: 'error', message: 'Multiple \"else\" statements not allowed' };\n            }\n            // If we were collecting an else if, finalize it first\n            if (ifCtx.inElseIf) {\n                ifCtx.elseIfNodes.push({\n                    condition: ifCtx.elseIfCondition,\n                    thenCommands: ifCtx.currentElseIfCommands\n                });\n                ifCtx.inElseIf = false;\n                ifCtx.elseIfCondition = null;\n                ifCtx.currentElseIfCommands = null;\n            }\n            ifCtx.inElse = true;\n            // Return 'collect' but without the command (structural keyword, not a command)\n            return { action: 'collect' };\n        }\n\n        // If we're collecting, add command to current if block\n        if (isCollecting) {\n            const ifCtx = this.getCurrentIf();\n            // If we're in an else if block, add to current else if commands\n            if (ifCtx.inElseIf &amp;&amp; ifCtx.currentElseIfCommands) {\n                ifCtx.currentElseIfCommands.push(script);\n                return { action: 'collect', inElseIf: true };\n            } else {\n                this.addCommandToCurrentIf(script);\n                // Return 'collect' so caller knows this was collected\n                return { action: 'collect', command: script, inElseIf: false };\n            }\n        }\n\n        return { action: 'none' };\n    }\n\n    /**\n     * Execute an if block by its ID\n     */\n    async executeIf(ifId) {\n        const ifCtx = this.ifContexts.get(ifId);\n        if (!ifCtx) {\n            throw new Error('If block not found: ' + ifId);\n        }\n\n        console.log('DEBUG: executeIf', ifId, 'condition:', ifCtx.condition, 'isUnless:', ifCtx.isUnless);\n        console.log('DEBUG: thenCommands:', ifCtx.thenCommands);\n        console.log('DEBUG: elseCommands:', ifCtx.elseCommands);\n\n        // Push this if onto execution stack\n        this.ifExecutionStack.push(ifId);\n\n        try {\n            // Finalize any pending else if\n            if (ifCtx.inElseIf &amp;&amp; ifCtx.currentElseIfCommands) {\n                ifCtx.elseIfNodes.push({\n                    condition: ifCtx.elseIfCondition,\n                    thenCommands: ifCtx.currentElseIfCommands\n                });\n                ifCtx.inElseIf = false;\n            }\n\n            // Evaluate the condition\n            let conditionResult;\n            let isTrue;\n            if (ifCtx.thereIsInfo) {\n                // Special handling for \"there is\" conditions\n                console.log('DEBUG: evaluating there is condition:', ifCtx.thereIsInfo);\n                const { isThereIs, isNot, objectType, objectRef, resolvedObjectRef } = ifCtx.thereIsInfo;\n\n                // Use the resolvedObjectRef if available, otherwise fall back to objectRef\n                const objectRefToUse = resolvedObjectRef || objectRef;\n                console.log('DEBUG: using objectRefToUse:', objectRefToUse);\n\n                // Check if objectRef is an ID, a quoted name, or a variable\n                let objectExists = false;\n                if (typeof objectRefToUse === 'string' &amp;&amp; objectRefToUse.toLowerCase().startsWith('id ')) {\n                    const objectId = objectRefToUse.substring(3).trim();\n                    const obj = window.WebTalkObjects.getObjectById(parseInt(objectId));\n                    if (obj) {\n                        objectExists = obj.type === objectType;\n                    }\n                } else if (typeof objectRefToUse === 'string' &amp;&amp; objectRefToUse.startsWith('\"') &amp;&amp; objectRefToUse.endsWith('\"')) {\n                    // It's a quoted name\n                    const objectName = objectRefToUse.slice(1, -1);\n                    const obj = window.WebTalkObjects.getObjectByType(objectName, objectType);\n                    objectExists = !!obj;\n                } else if (typeof objectRefToUse === 'number') {\n                    // It's an ID (numeric)\n                    const obj = window.WebTalkObjects.getObjectById(objectRefToUse);\n                    if (obj) {\n                        objectExists = obj.type === objectType;\n                    }\n                } else {\n                    // It's a name (string or resolved value)\n                    console.log('DEBUG: calling getObjectByType with objectRefToUse:', objectRefToUse, 'objectType:', objectType);\n                    console.log('DEBUG: WebTalkObjects.objects map:', window.WebTalkObjects.objects);\n                    const obj = window.WebTalkObjects.getObjectByType(objectRefToUse, objectType);\n                    console.log('DEBUG: getObjectByType returned:', obj);\n                    objectExists = !!obj;\n                }\n\n                // Apply negation if \"not there is\"\n                conditionResult = isNot ? !objectExists : objectExists;\n                isTrue = this.interpreter.isTruthy(conditionResult);\n                console.log('DEBUG: there is condition result:', conditionResult, 'isTrue:', isTrue);\n            } else {\n                // Normal condition evaluation\n                console.log('DEBUG: evaluating condition:', ifCtx.condition, 'with variable i value:', this.interpreter.getVariable('i'));\n                conditionResult = this.interpreter.evaluateExpression(ifCtx.condition);\n                isTrue = this.interpreter.isTruthy(conditionResult);\n                console.log('DEBUG: conditionResult:', conditionResult, 'isTrue:', isTrue);\n            }\n\n            // Handle unless (negate the condition)\n            if (ifCtx.isUnless) {\n                isTrue = !isTrue;\n                console.log('DEBUG: after unless, isTrue:', isTrue);\n            }\n\n            let result = '';\n\n            if (isTrue) {\n                console.log('DEBUG: executing then branch');\n                // Execute then commands\n                for (const cmd of ifCtx.thenCommands) {\n                    console.log('DEBUG: executing then command:', cmd);\n                    let cmdResult;\n                    // Check if this is a nested if object\n                    if (typeof cmd === 'object' &amp;&amp; cmd.type === 'nestedIf') {\n                        // Execute nested if through the if-handler\n                        console.log('DEBUG: executing nested if object');\n                        const nestedIfId = cmd.ifContext.id;\n                        cmdResult = await this.executeIf(nestedIfId);\n                    } else {\n                        // Execute regular command through interpreter\n                        cmdResult = await this.interpreter.interpret(cmd);\n                    }\n                    if (cmdResult) {\n                        result += cmdResult + '\\n';\n                    }\n                }\n            } else {\n                console.log('DEBUG: executing else branch, elseIfNodes:', ifCtx.elseIfNodes);\n                // Check else if nodes - execute ALL matching conditions\n                let elseIfExecuted = false;\n                for (const elseIfNode of ifCtx.elseIfNodes) {\n                    console.log('DEBUG: checking else if node, condition:', elseIfNode.condition, 'thenCommands:', elseIfNode.thenCommands);\n                    const elseIfResult = this.interpreter.evaluateExpression(elseIfNode.condition);\n                    if (this.interpreter.isTruthy(elseIfResult)) {\n                        // Execute then commands, handling nested if objects\n                        for (const cmd of elseIfNode.thenCommands) {\n                            console.log('DEBUG: executing else if command:', cmd);\n                            let cmdResult;\n                            // Check if this is a nested if object\n                            if (typeof cmd === 'object' &amp;&amp; cmd.type === 'nestedIf') {\n                                // Execute nested if through the if-handler\n                                console.log('DEBUG: executing nested if object in else if');\n                                const nestedIfId = cmd.ifContext.id;\n                                cmdResult = await this.executeIf(nestedIfId);\n                            } else {\n                                // Execute regular command through interpreter\n                                cmdResult = await this.interpreter.interpret(cmd);\n                            }\n                            if (cmdResult) {\n                                result += cmdResult + '\\n';\n                            }\n                        }\n                        elseIfExecuted = true;\n                        // Don't break - continue to check other else if conditions\n                    }\n                }\n\n                // If no else if executed, execute else commands\n                if (!elseIfExecuted) {\n                    for (const cmd of ifCtx.elseCommands) {\n                        console.log('DEBUG: executing else command:', cmd);\n                        let cmdResult;\n                        // Check if this is a nested if object\n                        if (typeof cmd === 'object' &amp;&amp; cmd.type === 'nestedIf') {\n                            // Execute nested if through the if-handler\n                            console.log('DEBUG: executing nested if object in else');\n                            const nestedIfId = cmd.ifContext.id;\n                            cmdResult = await this.executeIf(nestedIfId);\n                        } else {\n                            // Execute regular command through interpreter\n                            cmdResult = await this.interpreter.interpret(cmd);\n                        }\n                        if (cmdResult) {\n                            result += cmdResult + '\\n';\n                        }\n                    }\n                }\n            }\n\n            console.log('DEBUG: executeIf result:', result);\n            return result.trim();\n        } finally {\n            // Pop this if from execution stack\n            this.ifExecutionStack.pop();\n\n            // Mark as finished\n            ifCtx.finished = true;\n            this.finishedIfs.add(ifId);\n\n            // Schedule cleanup\n            setTimeout(() =&gt; this.finishedIfs.delete(ifId), 0);\n        }\n    }\n\n    /**\n     * Check if we're currently inside an if execution\n     */\n    isInIfExecution() {\n        return this.ifExecutionStack.length &gt; 0;\n    }\n\n    /**\n     * Get the current executing if ID\n     */\n    getCurrentExecutingIfId() {\n        if (this.ifExecutionStack.length === 0) return null;\n        return this.ifExecutionStack[this.ifExecutionStack.length - 1];\n    }\n\n    /**\n     * Check if an if has finished\n     */\n    isIfFinished(ifId) {\n        return this.finishedIfs.has(ifId);\n    }\n}</code></pre></div>\n\nThe short version of this, is previously I counted how many times a user had used \"if\" and trailing \"then\"s -- this gave me my level as to how many \"end if\"s I was expecting.<br>\nBut that approach is flawed, because you can drop an \"else\", \"else if\", next repeat, exit [handler], and somesuch... This then confused the interpreter no end, because it was operating at the wrong loop and branch.<br>\n<br>\nPlus (the big thing for this stack), was that it couldn't process recursive calls on itself, so calling doit i-1 was getting confused and losing it's context. This was occasionally crashing/locking up (because it got into an endless cycle) -- a fight with itself.<br>\n<br>\nSo now, each \"if\" statement gets it's own internal ID (purely used by webtalk as an internal property), to check which loop we are 'in' currently. This also avoids the problem of not being able to track the context of where and when we are currently executing.<br>\n<br>\nThis also got me thinking of introducing <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/mouseEvents-for-graphics.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">executingHandler, executionContext</a>, and <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/executingHandler-callingHandler.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">callingHandler</a><br>\n<br>\nAs for the stack, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/recursion.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I kept it <em class=\"text-italics\">almost</em> exactly the same</a>.<br>\nI get:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>2\n1\n1</code></pre></div>\n\nAs neville mentioned, I changed:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"result\"\n   doit 2 -- changed this from 1 to 2 to test\nend mouseUp</code></pre></div>\n\nDidn't change the doit handler, because I wanted to debug why it wasn't working.<br>\nAll that javascript above wasn't just to fix this one issue. It was a complete refactor of the if, else statement parser in Webtalk, which took most of saturday afternoon, through to Sunday lunchtime. (With bits of OXT Lite thrown in between when I reached a mental block)",
+   "id": 21960,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-10T17:38:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThis also got me thinking of introducing executingHandler, executionContext, and callingHandler\n</div></blockquote>\n\nYay, the target ! <br>\n<br>\nand somewhat more but the sound of it. I am always somewhat confused by HyperCard's <br>\nthis, me and the target<br>\nalthough I have often need them.<br>\n<br>\ndetails please  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_razz.gif\" width=\"15\" height=\"17\" alt=\":P\" title=\"Razz\"> <br>\n<br>\nDo we get the Params (even better, as always, the ParamsArray) so we can have handler with an indeterminate number of parameters?",
+   "id": 21974,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-11T11:33:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21974#p21974\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:33 am</span></cite>\n<blockquote class=\"uncited\"><div>\nThis also got me thinking of introducing executingHandler, executionContext, and callingHandler\n</div></blockquote>\n\nYay, the target ! <br>\n<br>\nand somewhat more but the sound of it. I am always somewhat confused by HyperCard's <br>\nthis, me and the target<br>\nalthough I have often need them.<br>\n<br>\ndetails please  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_razz.gif\" width=\"15\" height=\"17\" alt=\":P\" title=\"Razz\"> \n</div></blockquote>\n\nexecutingHandler -- use this to echo the handler the current script is running inside of:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put the executingHandler -- would return moousedown\nend mousedown</code></pre></div>\n\nexecutionContext -- the name of the control running the script when it's called (button \"New button 1\", card \"Card-1\" for example)<br>\n<br>\ncallingHandler, so for example in a button script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   send pFunc to this card\nend mousedown</code></pre></div>\n\nThen in the card script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on pFunc\n   clear message box\n   put the callingHandler -- would actually return \"mousedown\" because it's been sent by the mousedown handler in the button\nend pFunc\n</code></pre></div>\n\nI suppose it'd also be helpful to return the callingContext too (just thought of that), so that it would return the name of the button that sent it.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21974#p21974\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:33 am</span></cite>\nDo we get the Params (even better, as always, the ParamsArray) so we can have handler with an indeterminate number of parameters?\n</div></blockquote>\n\nCan you give me sudo-script of how you envisage this working (just so I don't go off cross-purposes).",
+   "id": 21978,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-11T14:26:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the Params<br>\n<br>\nis a function in OxT, returning a list (really should be an array, but it's a legacy thing from Hypercard I guess) of the parameters passed to the current handler. much the same as you can get the parameters in a shell. See the dictionary for details, but it is useful to access parameters beyond those actually declared given a name) in the handler declaration. <br>\n<br>\n(webtalk may currently give a parsing error if you pass more parameters than were declared??)",
+   "id": 21988,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-12T02:19:59+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10160\" rel=\"nofollow ugc noopener\">recursive test.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.92 KiB) Downloaded 30 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10159\" rel=\"nofollow ugc noopener\">recursionTest.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.39 KiB) Downloaded 34 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here is a stressful stress test for recursion with nested switch repeat if then else statements, to test all your latest changes (again, great job) <br>\n<br>\nCouldn't get it to work, but that is probably more a case of getting the translation from OxT working than bugs<br>\n<br>\n[exit to top, default case for switch, throw all needed attention and webtalk doesn't like my attempts] <br>\n<br>\nI attach the webtalk stack and the oxtstack it is supposed to copy.",
+   "id": 21989,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-12T02:26:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here my latest version of recursive test for webtalk<br>\n<br>\nI think this one *should* work, in that I have tried to make it as compatible as possible with webtalk syntax, and I *think* I don't have any errors (there was a missing \"end if\" in the previous version which the script Formatter didn't pickup, the handler appeared to have the correct indentations at the end [noting that the Formatter should indent<br>\ncase <br>\n     statement<br>\nbreak<br>\n]<br>\n<br>\nBut it seems there are real problems .. the output makes no sense<br>\nThe first line of output in the msg box should be<br>\n*7*7*<br>\nas the initial entry to doit, but I get<br>\n*6*6*<br>\nand \"7 green bottles of 0\" instead of \"7 green bottles of 7\" in the field<br>\n<br>\nThe declaration of sSum as a script variable<br>\nlocal sSum<br>\ndoesn't work - tho it used to<br>\nglobal sSum<br>\ndoes appear to work as a global variable in that I get things added to it<br>\n<br>\nThe recursion never happens, at I=1 it throws a weird error that pWhich is not a number. The stack is then in a confused state where some buttons work and some not, the only recourse being to reload the browser page.",
+   "id": 21994,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-12T11:47:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, at least it's consistent: I'm getting the same thing here. Okay, thanks for the updated test... thinking cap on. I'll be back in probably a day or two.",
+   "id": 21997,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-12T12:33:24+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10162\" rel=\"nofollow ugc noopener\">recursion testStack.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.64 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "recursion seems to be completely broken currently; I think it did work in simple cases before but recent changes have done things to it. <br>\n<br>\nThe \"10 green bottles\" stress test is too complicated to start investigating, it was intended to be for looking at problems in coding involving nested compound commands - repeat, switch, if then else.<br>\n<br>\nHere is a test stack which does some classic recursion algorithms (factorial, triangular numbers, double factorial) without the complication of nested command structures, which I have relegated to the \"stress test\" button. I do include a local script variable versus global test, as I suspected something had gone wrong there (you are in the process of changing all this, but I declare everything here. Declaring the iteration counter seemed to cause the stack to behave differently too.)<br>\n<br>\nThese work in OxT; and for start value 7 you should get\n<blockquote class=\"uncited\"><div>\nFactorial 1: 1<br>\nFactorial 2: 2<br>\nFactorial 3: 6<br>\nFactorial 4: 24<br>\nFactorial 5: 120<br>\nFactorial 6: 720<br>\nFactorial 7: 5040<br>\n<br>\n<br>\nTriangular 1: 1<br>\nTriangular 2: 3<br>\nTriangular 3: 6<br>\nTriangular 4: 10<br>\nTriangular 5: 15<br>\nTriangular 6: 21<br>\nTriangular 7: 28<br>\n<br>\n<br>\nDoubleFactorial 1: 1<br>\nDoubleFactorial 2: 2<br>\nDoubleFactorial 3: 3<br>\nDoubleFactorial 4: 8<br>\nDoubleFactorial 5: 15<br>\nDoubleFactorial 6: 48<br>\nDoubleFactorial 7: 105<br>\n\n</div></blockquote>\n\nCurrently what you get in webtalk is\n<blockquote class=\"uncited\"><div>\nFactorial 1: do1(i)<br>\nFactorial 2: do1(i)<br>\nFactorial 3: do1(i)<br>\nFactorial 4: do1(i)<br>\nFactorial 5: do1(i)<br>\nFactorial 6: do1(i)<br>\nFactorial 7: do1(i)<br>\n<br>\n<br>\nTriangular 1: do2(i)<br>\nTriangular 2: do2(i)<br>\nTriangular 3: do2(i)<br>\nTriangular 4: do2(i)<br>\nTriangular 5: do2(i)<br>\nTriangular 6: do2(i)<br>\nTriangular 7: do2(i)<br>\n<br>\n<br>\nDoubleFactorial 1: do3(i)<br>\nDoubleFactorial 2: do3(i)<br>\nDoubleFactorial 3: do3(i)<br>\nDoubleFactorial 4: do3(i)<br>\nDoubleFactorial 5: do3(i)<br>\nDoubleFactorial 6: do3(i)<br>\nDoubleFactorial 7: do3(i)\n</div></blockquote>\n\nthat output looks like it cannot find the do1, do2 and do3 functions. But if  try in the msgbox\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send do1(7) to btn \"classic recursions\"\nput the result\n</code></pre></div>\n--&gt; n*do1(n-1)<br>\nso it can find the function, but spits the dummy on the recursion. or maybe the syntax?",
+   "id": 22007,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-13T04:40:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I was just going to ask you if you could test recursion again, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/recursive-testing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">with this stack -- refreshing caches of course</a>!<br>\n<br>\n<br>\nThen I saw your post above!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> <br>\nHaven't tried it yet -- that's a job for tomorrow! (or Friday)...<br>\n<br>\nEdit: I couldn't let it be, and had to test.<br>\nI think the stress test is working, but the factorials need a lot more work.<br>\n(you <em class=\"text-italics\">shouldn't</em> encounter any page lockups now)",
+   "id": 22017,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-13T22:30:02+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10165\" class=\"postimage\" alt=\"Screenshot 2026-05-14 at 8.59.02 am.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-14 at 8.59.02 am.png (556.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Interesting that the stress test works but the simple recursion ones don't --- <br>\n<br>\nbut unfortunately something bad has happened - the script editor now doesn't work",
+   "id": 22018,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-13T23:04:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "phew -  yes it was a caching problem",
+   "id": 22019,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-13T23:59:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "exit to top works to extract the code from deep nesting - excellent!<br>\n<br>\nThere is something odd about stress test however<br>\n\n<blockquote class=\"uncited\"><div>\n1 green bottles of  39\n</div></blockquote>\n\nthat's not supposed to happen - I have an if statement that tests for the number of bottles and if i=1 outputs<br>\n1 green bottle of  39<br>\n<br>\nSo (unless I have logic error) if then else still has a problem",
+   "id": 22020,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-14T02:09:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22020#p22020\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 14, 2026 2:09 am</span></cite>\nThere is something odd about stress test however<br>\n\n<blockquote class=\"uncited\"><div>\n1 green bottles of  39\n</div></blockquote>\n\nthat's not supposed to happen - I have an if statement that tests for the number of bottles and if i=1 outputs<br>\n1 green bottle of  39<br>\n<br>\nSo (unless I have logic error) if then else still has a problem\n</div></blockquote>\n\n<br>\nYou might have.<br>\nMoving the script into OXT Lite, same thing:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10166\" class=\"postimage\" alt=\"Screenshot 2026-05-14 at 06.16.03.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-05-14 at 06.16.03.png (184.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: I was half-asleep. I see; you mean it deals with plurals in script, because 1 should be following the first if branch. I wonder why it's not. It might be that somehow 1 is getting transformed to \"1\", or some other randomness by the loop.<br>\n(<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/recursive-testing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">since my other tests would indicate no obvious issues with matching 1</a>).<br>\nI'll look into that, (along with the factorials)<br>\n<br>\nYou can have default cases, and you can have local variables scoped, so I've tidied up your comments in this version.<br>\nYou can also do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>switch tBang=1</code></pre></div>\nThat should be fine.<br>\n<br>\nBut yes, stale caches will always do odd things -- due to the rate at which I'm changing it all.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10169\" rel=\"nofollow ugc noopener\">recursion-testStack-2.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.76 KiB) Downloaded 30 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 22022,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-14T05:16:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The test stack 2 above (I adjusted some comments, as most things are implemented now).<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/recursive-testing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try these tests again</a>.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>1 green bottle of  29</code></pre></div>\n\nI was trying to test your factorials too, but I can't even get OXT to do that at the moment. How did you run these to get the predicted results?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10170\" class=\"postimage\" alt=\"factorial-fail-oxt.png\"></dt>\n\t\t\t\t\t\t<dd>factorial-fail-oxt.png (188.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 22026,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-14T19:09:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the failed factorial test: seems I left in an edit that I made trying to see if there was handler name caching issue ; I changed<br>\non do1 n<br>\nto <br>\non doA n<br>\n<br>\nbut failed to change the call<br>\nreturn n * do1(n-1)<br>\nto<br>\nreturn n * doA(n-1)<br>\n<br>\nso my bad",
+   "id": 22027,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-15T00:25:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "These factorial tests, they might have to stay unfixed.<br>\nI can't get my head around why they are failing, and I've been trying most of the week.<br>\n<br>\nI don't want to accept defeat with them, but perhaps this is just too complex.<br>\nI will continue a little while longer before putting this on the back-burner.",
+   "id": 22041,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-16T17:04:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "A long time syne I was told that a large part of RR/LC was written in itself (i.e. xTalk used to write xTalk) . . .<br>\n<br>\nWould it not be possible (and maybe simpler) to write a lot of your dialect of xTalk in xTalk: or is Javascript too near the surface?",
+   "id": 22042,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-16T18:55:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22042#p22042\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 16, 2026 6:55 pm</span></cite>\nWould it not be possible (and maybe simpler) to write a lot of your dialect of xTalk in xTalk: or is Javascript too near the surface?\n</div></blockquote>\nA lot of it is written in itself. (most of the tools palette, the majority of the testing pages). It's not quite as simple as that. It's the recursion loops -- exactly what this test is designed to flag up as a problem. It's doing it's job, just that I don't know if it's possible to go this in-depth with recursion tests yet. I may be getting near the limit of what I can do. May have to run this by an AI (hate to say it), to make any progress. I've reached the limit on what I can work out here myself I think.",
+   "id": 22043,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-16T19:48:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThese factorial tests, they might have to stay unfixed.<br>\nI can't get my head around why they are failing,\n</div></blockquote>\n\nSorry I can't help with this. All I can say is that when resursive handler calls first became a possibility back in the day it seemed a mystery how it was possible, until we learnt about execution stacks (HyperTalk \"stacks\" came later!)<br>\n<br>\nRecursion is pretty important, so I hope you come up with a solution.",
+   "id": 22044,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T02:33:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Very odd the more complex recursion in the stress test seems to work, but not the much more straightforward examples. That seems to indicate a parsing error rather than recursion per se",
+   "id": 22045,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T07:09:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "In fact the classic recursion test doesn't even work with starting value 1. And there is no recursion there --- each subroutine simply returns 1 immediately - or should. <br>\n<br>\nIf one only had a step debugger...<br>\n<br>\nbut we do have the Java Console, and I see you have *lots* of debugging code in there (surprising it is still so fast!).<br>\n<br>\nThe code \n<blockquote class=\"uncited\"><div>\nput doA(tNum) into tVal\n</div></blockquote>\n\ndid call the factorial handler, doA(1) for tNum=1, and started to loop with iterator i=1, and correctly did not go on to the recursive step (which is for i&gt;1) However not sure what it returned ...<br>\n\n<blockquote class=\"uncited\"><div>\n[SETVAR DEBUG]\"tVal\"\"&lt;=\"\"\\\"\\\"\"\n</div></blockquote>\nwhich I don't understand<br>\n<br>\nand the line where it prints the result gives  error<br>\n\n<blockquote class=\"uncited\"><div>\n[EVAL DEBUG] New parser FAILED:\"\\\"Factorial\\\" &amp;&amp; i &amp;\\\":\\\" &amp;&amp; tVal &amp; return\"\"Error:\"\"Unexpected character '&amp;' at position 12\"\n</div></blockquote>\n\nso tVal is not an string or number evidently",
+   "id": 22046,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T08:07:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I gave it to Claude AI to assess.<br>\nThose in the know, could probably tell me. If I used chatGPT for anything, the results (right or wrong) are usually pretty instantaneous.<br>\n<br>\nClaude AI took over 3 hours, 45minutes to provide a fix.<br>\nThis was the \"Claude AI 4.6 (Thinking) 1K context\" model.<br>\n<br>\nAfter it's fixes, it tweaked the else if loop behaviour (adding 30+ lines which I'm yet to properly trace what it's done).<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/factorials2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">It does mean that this seems to succeed though</a>.<br>\n<br>\nI very much had to work \"with it\", keep feeding it console logs, and I wouldn't say the process was at all streamlined or easy, but it seems to have managed to get further in almost 4 hours than I did in 4 days.<br>\nIt was incredibly frustrating to work with, since it would keep trying to go off on a tangent. LIke conversing with someone with absolutely no attention span whatsoever.",
+   "id": 22051,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T15:27:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "My experience with Claude, as in my \"laugh\" thread produced rapid results that didn't work followed by a 'confession' that had no knowledge of xTalk.",
+   "id": 22056,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T15:50:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22056#p22056\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 17, 2026 3:50 pm</span></cite>\nMy experience with Claude, as in my \"laugh\" thread produced rapid results that didn't work followed by a 'confession' that had no knowledge of xTalk.\n</div></blockquote>\n\nSo I should be glad that it took almost 4 hours I think. This was a \"free trial\" version of the pro model. It only lasted a day, so I decided to throw it into confusion  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nIt actually did a good job, so I can see how Emily can get the results she can with a pro / paid model.",
+   "id": 22058,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T16:11:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10175\" class=\"postimage\" alt=\"SS 2026-05-17 at 20.53.51.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-17 at 20.53.51.png (130.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis would be easier to understand if you could post the EXPECTED results.",
+   "id": 22059,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T17:55:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22059#p22059\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 17, 2026 5:55 pm</span></cite>\nThis would be easier to understand if you could post the EXPECTED results.\n</div></blockquote>\n\nThe very fact that the interpreter neither:<br>\nA: crashes<br>\nB: flags a script error<br>\nC: outputs a failure message in the message box output<br>\n<br>\n...tells you that all is succeeding. It was only a test to verify repeat loop logic, whether that fails within switch&gt;case statements, and if it failed when being called with parameters (local handlers, local script-level handlers (entire control), and global handlers).<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/factorials2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">This other test which Neville devised</a>, is again, only a validation test to check that the same thing behaves as expected between Livecode/OXT and Webtalk.",
+   "id": 22060,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T18:18:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>The very fact that the interpreter neither:<br>\nA: crashes<br>\nB: flags a script error<br>\nC: outputs a failure message in the message box output</div></blockquote>\n\nErm: how can you use 'neither' when there are 3 things in thy list?",
+   "id": 22061,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T18:49:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22061#p22061\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 17, 2026 6:49 pm</span></cite>\nErm: how can you use 'neither' when there are 3 things in thy list?\n</div></blockquote>\n\n<br>\nOh, I see what kind of mood you are in  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n(And to think, I ignored syne).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10176\" rel=\"nofollow ugc noopener\">recursive-testing.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(11.1 KiB) Downloaded 23 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nThis should produce the same as the webtalk tests, so the point being we are on the same page.",
+   "id": 22062,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-17T18:51:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That is great work Tom. I would imagine that the new code has fixed other hidden problems, not just recursion, so well worth the effort spent.<br>\n<br>\nRather like Richmond, my own attempts to use ChatGPT have produced meagre and dubious results, which I have put down to <br>\na) being too mean to fork out money for a paid version (of Claude, which seems better suited to coding than ChatGPT)<br>\nb) not having enough exerience, time or patience, to ask the right questions to guide it<br>\nc) prejudice (mine)<br>\nd) it knows about c) and doesn't like me<br>\n<br>\nI am somewhat confused that while the copy of my test stack you just posted has the classic recursions working, in my copy of the stack, running in the online webtalk site, after many cache empties and option-refreshes, they don't. Something for me to track down. But it looks like ticket closed.",
+   "id": 22064,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-18T05:40:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah I see. My stack which is not working is running in my local host, not your website as I claimed. (having 3 or 4 versions running at the same time gets very confusing). So I hadn't updated to the latest rolling-version (if indeed *that* has yet been updated). So it will all sort itself out soon.",
+   "id": 22065,
+   "notices": [],
+   "subject": "Re: recursive handlers",
+   "time": "2026-05-18T08:48:19+00:00"
   }
  ],
  "title": "recursive handlers"

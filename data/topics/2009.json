@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 2009,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local tText\nput \"a\" &amp; return &amp; \"b\" into tText\nput \"--\" before line 2 of tText\nput tText\n</code></pre></div>\n--&gt;<br>\na<br>\n--<br>\nb<br>\n<br>\nIt should return<br>\na<br>\n--b",
+   "id": 22032,
+   "notices": [],
+   "subject": "line edit bug",
+   "time": "2026-05-15T06:15:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Does that happen in OXT?<br>\n<br>\nStrike that, just tried it.<br>\n<br>\nLooks like 'before' in WebTalk bungs a 'return' after the stuff inserted.<br>\n<br>\nChanging things to :<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"--\" after line 1 of tText</code></pre></div>\n\nproduces the same result.",
+   "id": 22033,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T10:59:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"--\" &amp; line 2 of tText into line 2 of tText</code></pre></div>\n\nproduces the desired result.",
+   "id": 22034,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T11:27:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "that's hardly point Richmond!!! I know how to work around the bug. The point is, it is a bug.",
+   "id": 22035,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T12:59:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I know it is a bug: don't get stroppy.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 22036,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T13:33:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Found the bug, added this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (prep === 'into') {\n            lines.splice(start, end - start, value);\n        } else if (prep === 'before') {\n            lines[start] = value + lines[start];\n        } else if (prep === 'after') {\n            lines[end - 1] = lines[end - 1] + value;\n        }</code></pre></div>\n\nPlease can you try <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/line-edit-bug.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 22037,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T15:24:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "yep that works, thx<br>\n<br>\nThought it didn't work in the field, until I realised the textColor for the field was set to white",
+   "id": 22038,
+   "notices": [],
+   "subject": "Re: line edit bug",
+   "time": "2026-05-15T23:14:23+00:00"
+  }
+ ],
+ "title": "line edit bug"
+}

@@ -1,0 +1,177 @@
+{
+ "forum": 28,
+ "id": 2052,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10442\" rel=\"nofollow ugc noopener\">various bugs.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.94 KiB) Downloaded 20 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "As promised, a number (12+) of bugs and a couple of feature requests.<br>\n<br>\nI have dumped them all into a stack (attached). Each button when clicked should expose a bug, with the output self-explanatory I hope. Plus a text field listing some problems with fields. You should be able to use the stack to check them as each is squashed!<br>\n<br>\nThe bugs range from trivial to major. The nastiest for me at the moment, in that I cannot work around it, is that script locals (and I believe globals) do not behave consistently - sometimes scripts within their scope don't recognise them as persistent variables.",
+   "id": 22816,
+   "notices": [],
+   "subject": "various bugs",
+   "time": "2026-06-28T03:43:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, this is a lot to work through.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10532\" class=\"postimage\" alt=\"stack-o-issues.png\"></dt>\n\t\t\t\t\t\t<dd>stack-o-issues.png (127.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt's both helpful and not at the same time. A bit overwhelming to be confronted with all that in one go. So much so that I can't really see what to tackle first.<br>\n<br>\nI'll try and wade through it and make sense of it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"><br>\n<br>\nDon't expect anything soon, until I try and unpick this.",
+   "id": 22817,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T06:59:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Let's start with the seemingly easier one in your list, or what makes the most sense:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22818#p22818\" class=\"postlink\" rel=\"nofollow ugc noopener\">TabWidths/TabStops</a>",
+   "id": 22819,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T07:48:14+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10443\" rel=\"nofollow ugc noopener\">set colours bug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.85 KiB) Downloaded 16 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That is why I put them all into a stack, so you can work through them at your own pace, and they won't get lost in this forum thread. I did not expect you drop everything to fix all of them at once. Tomorrow is soon enough.<br>\n<br>\nBut here's another ... setting the colours of lines of text in a field only changes the colours of the visible lines of the field (mostly; may work the first time). See the attached stack. <br>\n<br>\nSeems like a caching issue, though emptying caches didn't help. Redrawing the whole field may be necessary. Possibly we need a Refresh object or Redraw object command, that might allow a user to overcome caching issues like this ??<br>\n<br>\nI came across this bug while developing a stack which had 770 lines of text (dictionary stack). At one point I had changed each line to red. The resulting field had a very long formattingCommands property, so much so that loading the stack took ages to load - I suspect it may have been setting a line, redrawing the field, setting  the next line, redrawing the field ... --and when finally loaded seemed to corrupt things - output box stopped working for example. But that's a bug for another day. <br>\n<br>\nOh, and one more. I thought I could restore the lines to factory default by \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put fld \"test\" into fld \"test\"\n</code></pre></div>\n--- bad mistake, stack hangs, and the only way out is to kill the browser, losing the stack. That line when interpreted correctly shouldn't cause an infinite loop, but I guess that is what is happening.<br>\n<br>\nThe inverted colours in Safari in Light Mode problem is still here, but I think goes away when I load a saved stack; I need to do more testing.",
+   "id": 22822,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T13:56:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "For both of those things, I think it's the same bug.<br>\nYou can clear the formatting commands of the field one of two ways:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>  remove formatting of field \"A\"</code></pre></div>\nor\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the arrayData(\"formattingCommands\") of field \"a\" to empty</code></pre></div>\n\nEither approach should reset the field.",
+   "id": 22835,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T20:06:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Next one on the list:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22836#p22836\" class=\"postlink\" rel=\"nofollow ugc noopener\">Text colours on different lines (Safari)</a>",
+   "id": 22837,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T20:15:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Onto the next one.<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22840#p22840\" class=\"postlink\" rel=\"nofollow ugc noopener\">Field bugs (1)</a>",
+   "id": 22841,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T21:22:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Next bug, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22842#p22842\" class=\"postlink\" rel=\"nofollow ugc noopener\">field bugs (2)</a>",
+   "id": 22843,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T21:25:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Next bug (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22844#p22844\" class=\"postlink\" rel=\"nofollow ugc noopener\">field bugs #3</a>)",
+   "id": 22845,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T21:46:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Save stack name (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22846#p22846\" class=\"postlink\" rel=\"nofollow ugc noopener\">feature request</a>)",
+   "id": 22847,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T21:50:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Case statement indentation bug (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22848#p22848\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>)",
+   "id": 22850,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T22:00:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Expand the usefulness of \"me\" (feature request)  -- <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22851#p22851\" class=\"postlink\" rel=\"nofollow ugc noopener\">think it's already implemented.</a>",
+   "id": 22852,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-28T22:05:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22862#p22862\" class=\"postlink\" rel=\"nofollow ugc noopener\">foundChunk</a> bug (feature request)",
+   "id": 22863,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-29T21:34:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In your <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22816#p22816\" class=\"postlink\" rel=\"nofollow ugc noopener\">big stack'o-problems</a>, you use the example of setting the backgroundColor (backgroundColour) behind a span of text. I'd not implemented this previously, so <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22865#p22865\" class=\"postlink\" rel=\"nofollow ugc noopener\">it's more of a feature request</a>.",
+   "id": 22866,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-29T22:05:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2063\" class=\"postlink\" rel=\"nofollow ugc noopener\">Put bug</a>, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2065\" class=\"postlink\" rel=\"nofollow ugc noopener\">\"Original\" property</a>, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22836#p22836\" class=\"postlink\" rel=\"nofollow ugc noopener\">Line colours of text</a>, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2066\" class=\"postlink\" rel=\"nofollow ugc noopener\">Number of words in a string of spaces</a>, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2064\" class=\"postlink\" rel=\"nofollow ugc noopener\">itemOffset error</a> and <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2068\" class=\"postlink\" rel=\"nofollow ugc noopener\">Implicit control names</a> are all addressed (as far as I can test).<br>\n<br>\nLeft to do:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10483\" class=\"postimage\" alt=\"left-to-do.png\"></dt>\n\t\t\t\t\t\t<dd>left-to-do.png (31.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust those left to do now, another day.",
+   "id": 22885,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-30T14:38:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "... <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22889#p22889\" class=\"postlink\" rel=\"nofollow ugc noopener\">last one for today</a> (then I'll perhaps have the energy to face more of the arrays tomorrow)...",
+   "id": 22891,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-06-30T16:43:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The last few parts to that stack o'issues above, is the \"bad\" buttons with their sLocal variables.<br>\nI've been making some progress on this (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22953#p22953\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>), but there's still more to do. (This is only part 1 of many).",
+   "id": 22954,
+   "notices": [],
+   "subject": "Re: various bugs",
+   "time": "2026-07-02T10:28:48+00:00"
+  }
+ ],
+ "title": "various bugs"
+}

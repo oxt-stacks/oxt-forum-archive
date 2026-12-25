@@ -201,6 +201,210 @@
    "notices": [],
    "subject": "Re: OXT/LCC binary to plaintext",
    "time": "2026-08-25T20:07:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I just did a round trip test on home.rev and the files match, so whatever you fixed addressed the issue I saw.<br>\n<br>\nIs there a reference for the format yet?  An example is arrays.  For each entry in the array, there is a \"vr\" key with a numeric value that seems to indicate the type of value.  13 seems to be an array, 8 is stored as text, 7 is null.  The ones I've not tried to decipher are flags and addflags.  I guess the source code/header files will have the information.",
+   "id": 24032,
+   "notices": [
+    "Last edited by bwmilby on Tue Aug 25, 2026 9:36 pm, edited 1 time in total."
+   ],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T21:09:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Brilliant news.<br>\nI have a feeling this format is going to take some unpicking  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\nThank you for testing and feeding this back to me so quickly.<br>\n<br>\nIt was an early return in the stack decode and encode, which meant that it was never properly processing certain types of encoding for images, and truncating the stacks when they contained imagedata.<br>\n<br>\nI have been playing around with it some more, and the only hurdle I'm running into now is:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11139\" class=\"postimage\" alt=\"Screenshot 2026-08-25 at 22.52.04.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-25 at 22.52.04.png (24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nLivecode 5 format stacks inside Livecode 7 (seems like nobody ever bothered to update them to the newer format).<br>\nPotentially it's 61 of them, so this may just take me a few days to resave them (as I have other Ideas I want to implement in Webtalk now)...",
+   "id": 24033,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-25T21:20:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "A standalone could spin through a whole folder in a matter of seconds.  Even using my SSE tool would just be an open and save for each one.  And some are older than 5.5 - the script editor was still saved in MetaCard 2.4 format.  I didn't think to include the stack file version in my initial BST export but will probably add it now.  I may have missed it, but I didn't see a way to get it directly in the IDE.  Here's what I have:<br>\n<br>\nMetaCard 2.4<br>\nrevcolorchooser.rev, revexecutionerror.rev, revgeneralpatterns.rev, revlauncher.rev, revmaccursors.rev, revpagesetup.rev, revrulersh.rev, revrulersv.rev, revscripteditor.rev<br>\n<br>\nREVO2700<br>\nrevcursors.rev, reverrordisplay.rev, reviconchooser.rev, revimagelibrary.rev, revlinuxcursors.rev, revmessagewatcher.rev, revmobiledeployer.rev, revpagesetupdialog.rev, revpreferences.rev, revpreferencestemplate.rev, revprintdialog.rev, revprinterchooser.rev, revProjectBrowser.livecode, revsearch.rev, revsearchengine.rev, revtemplatechooser.rev, revupdatechecker.rev, revvariablewatcher.rev<br>\n<br>\nREVO5500<br>\nideCore.livecode, ideMessageLibrary.livecode, ideProjectBrowser.livecode, ideProjectInformationLibrary.livecode, revabout.rev, revaddlibrarystack.livecode, revanswerdialog.rev, revapplicationoverview.rev, revaskdialog.rev, revCore.livecode, revdatagridlibrary.rev, revdictionary.rev, revdocumentationlibrary.rev, revfileselector.rev, revgeneralicons.rev, revicons.rev, revmenubar.rev, revmenumanager.rev, revmessagebox.rev, revMessageLibrary.livecode, revonline.rev, revonlinelibrary.rev, revpalette.rev, revplugineditor.rev, revpreferencesgui.rev, revprofileoptions.livecode, revProjectInformationLibrary.livecode, revreplicate.rev, revresourcecenter.rev, revrestore.livecode, revsaving.livecode, revstandalonesettings.rev, revstartcenter.livecode, revtools.rev<br>\n<br>\nI was able to update all except one: MetaCard 2.4 - revcolorchooser.rev<br>\n<br>\nFiles posted to repo in the main branch:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/main/ide/Toolset/palettes\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... t/palettes</a><br>\n<br>\nI also did the same thing to the branch with your updates:<br>\n<a href=\"https://codeberg.org/bwmilby/flc7/src/branch/Tom_toolset_updates/ide/Toolset/palettes\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://codeberg.org/bwmilby/flc7/src/b ... t/palettes</a><br>\nA number of the ones that were edited were still in an earlier version.  You can see which ones in that last commit on that branch.",
+   "id": 24034,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-26T01:44:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24034#p24034\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 26, 2026 1:44 am</span></cite>\nI was able to update all except one: MetaCard 2.4 - revcolorchooser.rev\n</div></blockquote>\n\nThank you for all these, downloaded and working well.<br>\nI'll add them to my online sync tool.<br>\nHere's the resaved revcolorchooser (attached).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=11140\" rel=\"nofollow ugc noopener\">revcolorchooser.rev.tar.gz</a></dt>\n\t\t\t\t\t\t<dd>(5.87 KiB) Downloaded 15 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nEdit: so if anyone would like a login to this, and would like to begin editing a revised IDE/Toolset for the LCC7 remake, please let me know and I'll set you up a login. Everything is currently backed up, just in case.<br>\nServer logs are pretty much emptied, just with my test activity on there.<br>\n<br>\nFeedback from anyone using it is much appreciated, all changes are instant as soon as they are applied. I also added an online lightbox-style viewer for image files, so you can preview any images through this interface too.<br>\n<br>\nI've split this post and will continue it <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=24036#p24036\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 24035,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-26T06:25:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I've updated my repo with the new `revcolorchooser` file (rebased both other branches as well).",
+   "id": 24056,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-26T12:35:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24056#p24056\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 26, 2026 12:35 pm</span></cite>\nI've updated my repo with the new `revcolorchooser` file (rebased both other branches as well).\n</div></blockquote>\n\nBrilliant.<br>\nI like <a href=\"https://codeberg.org/bwmilby/flc7/src/branch/main/ide/Toolset\" class=\"postlink\" rel=\"nofollow ugc noopener\">your Codeberg repo</a> (and my filestore-editor), for the simple reason they both offer this option:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11171\" class=\"postimage\" alt=\"Screenshot 2026-08-27 at 13.07.48.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-27 at 13.07.48.png (46.4 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24097,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T12:08:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I wasn't even aware of that feature.  I think I've done one too many force pushes on main which means my current branches are going to be more trouble than worth to rebase.  At this point it will be easier to cherry pick into a new branch.  I'm going to create a new branch specifically to track the filestore-editor version of the Toolset folder.  My thought is that I'd do a daily commit as long as changes are relatively small.  If there are a bunch of deletes (like when I updated the script editor), I'd do one commit for the deletes just to make the other one easier to see what is going on.",
+   "id": 24100,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T13:09:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Richmond's Monster Naivety Time <span style=\"color:#FF0000\">again</span> . . .</span></strong><br>\n<br>\nI just opened my <strong class=\"text-strong\"><span>Devawriter</span></strong> source stack with <strong class=\"text-strong\"><span>BBEdit</span></strong> (that's a plain text editor for those who are not in a kinky relationship with Macintosh computers).<br>\n<br>\nI edited one line:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11175\" class=\"postimage\" alt=\"SS 2026-08-27 at 17.27.19.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-08-27 at 17.27.19.png (51.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11176\" class=\"postimage\" alt=\"SS 2026-08-27 at 17.28.03.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-08-27 at 17.28.03.png (111.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOn attempting to open the modded stack with<strong class=\"text-strong\"><span> OXT Lite 1.15</span></strong> the stack would NOT open.<br>\n<br>\nWhat on earth was changed that I was unaware of?<br>\n<br>\nHitting the 'Peek' button gave me this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11177\" class=\"postimage\" alt=\"SS 2026-08-27 at 17.33.25.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-08-27 at 17.33.25.jpg (111.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nScrolling through that told me nothing.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11178\" class=\"postimage\" alt=\"solp.jpeg\"></dt>\n\t\t\t\t\t\t<dd>solp.jpeg (28.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24104,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T14:26:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, you can't edit a binary stack file with bbedit. All those red ¿ will mean the stack is corrupted as soon as you hit save.",
+   "id": 24107,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T15:04:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Can one edit a binary stack with any type of text editor?<br>\n<br>\nRobot he say:<br>\n\n<blockquote class=\"uncited\"><div>Safe Alternatives for Text Editing. Use Script-Only Stacks: Convert your code to modern script-only stacks (saved as plain text files with .livecodescript extensions) which are designed explicitly for external text editors</div></blockquote>\n\n(Don't you just love that word 'modern'?)<br>\n<br>\n<a href=\"https://legacy.livecode.com/script-only-stacks/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://legacy.livecode.com/script-only-stacks/</a><br>\n<br>\nAll very charming, but what that does NOT do is explain perhaps the most salient question:  binary stack &lt;-&gt; script-only stack.<br>\n<br>\n<span><strong class=\"text-strong\">AND</strong></span> (a huge <span><strong class=\"text-strong\">AND</strong>)</span>:<br>\n<br>\n<strong class=\"text-strong\"><span>scriptOnly</span></strong> stacks only save the stack name and script; so any pretty pictures and so forth will disappear down the pan.<br>\n<br>\nAnd how one converts a script-only stack back into a binary stack . . .<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=34323\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=34323</a><br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=32121\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=32121</a><br>\n<br>\n<a href=\"https://github.com/livecode/livecode-ide/blob/develop/Documentation/guides/Extending%20LiveCode.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode-id ... iveCode.md</a>",
+   "id": 24108,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T15:19:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24108#p24108\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 3:19 pm</span></cite>\nCan one edit a binary stack with any type of text editor?\n</div></blockquote>\n\nNo.<br>\n<br>\nThat's the entire point of this topic, and the entire point of why my <strong class=\"text-strong\"><em class=\"text-italics\">filestore-edit</em></strong> online tool exists. So that you can.<br>\n<br>\nThat might sound a little bit abrupt. It's not meant to. That's just \"the-short-and-long-of-it\" as they say. (or as I say).<br>\nScript only stacks are all very well, but essentially everything is created from afresh each time. You build the script thinking in a command-line mentality. You import images from file each time (like the revmenubar.livecodescript in LCC9/OXT Lite with v9 engine). It's a different way of thinking, and doesn't suit everybody.<br>\nThe trade off is that you get a text file you <strong class=\"text-strong\"><em class=\"text-italics\">CAN</em></strong> edit in BBEdit-et-al, but none of that contains your images and such.<br>\nIf you make a \"livecode\" or \"oxtstack\", then it's a binary stack where everything is embedded. The trade off there is no text editor can handle it.",
+   "id": 24109,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T15:46:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>That might sound a little bit abrupt.</div></blockquote>\n\nWell, Yes, it does.<br>\n<br>\nBut, on the other hand, a 'kick in the pants', in my case at least, is often quicker-and-cleaner than some long-winded explanation with obscure terms.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 24110,
+   "notices": [
+    "Last edited by richmond62 on Thu Aug 27, 2026 9:40 pm, edited 1 time in total."
+   ],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T15:58:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wayback-when (well 2004 to be precise) I attended a dump in Dundee and got a Mickey-Mouse MA (most of the material was at about the level of when I was 13-14 at high school), and had to wrestle with Visual BASIC 5 (imagine the BASIC I learned in 1976 wrapped up in a substandard GUI),<br>\nand remember the worst aspect of the thing was that, to edit script, one ended up without MODULARISED scripts, just a great-long list exactly like all the terminal programming languages I had been running away from since about 1989.<br>\n<br>\nBecause of this, working out which bit of a script was associated with which object was a real pain-in-the-bum.<br>\n<br>\nSurely, editing a binary stack as plaintext is almost exactly that?<br>\n<br>\nThe ONLY benefits I got from that course were:<br>\n<br>\n1. Every night I went home and did the exercises I had been given in xTalk (Runtime Revolution).<br>\n<br>\n2. I developed an extremely primitive form of AI (i.e. an agent-led GUI that 'learnt') in xTalk (Runtime Revolution) for my thesis.",
+   "id": 24111,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T16:06:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24111#p24111\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 4:06 pm</span></cite>\n...working out which bit of a script was associated with which object was a real pain-in-the-bum.<br>\nSurely, editing a binary stack as plaintext is almost exactly that?\n</div></blockquote>\n\nSome people prefer it, whereas some people like a GUI. After all, this is why the command line isn't dead (in fact, there are entire distros that are just minimal command-line-only).<br>\n<br>\nBesides, if you were ever editing the engine, you'd just be staring at C code there.<br>\n<br>\nBut, my online editor is more than this. Hence why it's called filestore-editor (it's a file store <em class=\"text-italics\">and</em> an editor). People can download the files, edit them offline through the IDE, then pop them back into the online version (of course, making sure they don't obliterate what someone else has done), but this is where you'd read the chat and comments (or diffs) of course.<br>\nIf anyone gets their stack replaced by yours, they put their version back online (replacing yours). It's all about communication, otherwise it's a battle of wills  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nBut this is the 'fun' of collaborative editing, but it's deeper than even that: it's the whole 'everyone has to agree' thing.<br>\nThis is why everyone can take a downloadable snapshot at any given time.",
+   "id": 24112,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T16:16:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://forums.livecode.com/viewtopic.php?t=40740\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=40740</a>",
+   "id": 24115,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T19:06:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24115#p24115\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 7:06 pm</span></cite>\n<a href=\"https://forums.livecode.com/viewtopic.php?t=40740\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?t=40740</a>\n</div></blockquote>\n\nEchos what I'd said, no?",
+   "id": 24117,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T19:37:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Да, I mean Yes.</div></blockquote>\n\n<a href=\"https://youtu.be/hwkyuWcLfJ0\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/hwkyuWcLfJ0</a><br>\n<br>\n2.56 in that clip.",
+   "id": 24119,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T19:51:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Some people prefer it, whereas some people like a GUI.</div></blockquote>\n\nI suppose 'the clever thing' might be to work up a script editor that would concatenate all the scripts of all the objects into one 'super' script editor.<br>\n<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2124\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtopic.php?t=2124</a><br>\n<br>\nThat stack can be easily modified to collect a load of scripts and put them into a field.",
+   "id": 24120,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T20:11:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24120#p24120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 8:11 pm</span></cite>\n<blockquote class=\"uncited\"><div>Some people prefer it, whereas some people like a GUI.</div></blockquote>\nI suppose 'the clever thing' might be to work up a script editor that would concatenate all the scripts of all the objects into one 'super' script editor.<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2124\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.openxtalk.org/forum/viewtopic.php?t=2124</a>\n</div></blockquote>\nAs handy as that is (which it is), it's not collaborative editing.<br>\nI'm not sure if it was missed, but there's another part to my binary-stack to text-stack converter where <a href=\"https://mega.nz/folder/nGZ2DYRQ#5ayQOQqW51cHSXuPJmdTXQ\" class=\"postlink\" rel=\"nofollow ugc noopener\">you can use it offline, on your computer</a> (currently at v3). That will decode and encode (because the LC format is an encoding of it's own making), and once you decode it, you CAN open in a text editor (although lesser text editors will choke at the prospect). (please <a href=\"https://mega.nz/file/6HI2yAxK#CogJiApZCP_54L-cPu_-ZoBVaBNHOyP4oApnqO9CiGk\" class=\"postlink\" rel=\"nofollow ugc noopener\">see the demo vid</a>)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24120#p24120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 8:11 pm</span></cite>\nThat stack can be easily modified to collect a load of scripts and put them into a field.\n</div></blockquote>\n\nYes, and mentioning of the collab side (as above), the online filestore-editor does already show you multiple scripts of multiple things:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11182\" class=\"postimage\" alt=\"Screenshot 2026-08-27 at 21.54.40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-27 at 21.54.40.png (135.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24123,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T21:01:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24120#p24120\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 8:11 pm</span></cite>\nThat stack can be easily modified to collect a load of scripts and put them into a field.\n</div></blockquote>\nThat takes you back to VB with all scripts in one place.  Tom's filestore-editor is actually better than that since the whole stack is in one scrolling window with each script in a frame (shown in his image).  If you just want to be able to quickly go through all the scripts in a stack and make edits in an external text editor, you could use ScriptTracker - it exports all scripts and runs as an extension.  It watches for changes and will import them into the stack.  It uses some widgets, so it wouldn't work in a v7 IDE though.  BST will eventually do that as well and I'll probably have a version that will work with 7.  (No real reason that ScriptTracker has to use widgets, just did it that way since I started it during the LC9 days.)",
+   "id": 24126,
+   "notices": [],
+   "subject": "Re: OXT/LCC binary to plaintext",
+   "time": "2026-08-27T23:58:03+00:00"
   }
  ],
  "title": "OXT/LCC binary to plaintext"

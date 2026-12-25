@@ -1,0 +1,37 @@
+{
+ "forum": 28,
+ "id": 2098,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Whether you like case sensitivity or not, mixing modes leads to the following nasty situation, which I think qualifies as a bug<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fillcolor\" into tVar\nput tVar = \"fillColor\"\nput tVar is among the items of \"fillColor\"\n</code></pre></div>\n--&gt;<br>\ntrue<br>\nfalse<br>\n<br>\nif you are comparing strings which are values of variables or happen to be handler names, you want case-insensitive; if they are variable names or properties of objects or array keys you need to compare case-sensitive. All rather awkward. I *suppose* one could eventually get used to doing something like ... \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put toLower(\"fillcolor\") is among the items of toLower(\"fillColor\")\n</code></pre></div>\ninstead of asking if the first is among the second, if you want case insensitive<br>\n<br>\nor \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fillcolor\" is among the items of \"fillcolor\"\n</code></pre></div>\ninstead of asking if they are equal, if you want case sensitive!<br>\n[The last one is particularly unnatural]<br>\n[I know there is matchText to the rescue; I am just pointing to the gotchas in the simpler syntax]<br>\n<br>\nWhile camelCase might be slightly easier to read, it's a particular pain for coding properties of objects. With variables if  you use the unintended case you usually quickly get an error, or even a warning. Variant case settings for properties of objects are happily accepted as different properties, but then using them seems to confuse the parser (or just confuse me).  I know this has been visited before, but it really would be simpler and lead to fewer coding errors if at least all properties of objects were converted to lower-case (because there is no \"toCamelCase\" function).",
+   "id": 23419,
+   "notices": [],
+   "subject": "case sensitivity revisited",
+   "time": "2026-07-19T13:46:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fillcolor\" into tVar \nput tVar = \"fillColor\" \nput tVar is among the items of \"fillColor\"</code></pre></div>forgive me if I'm missing something but in the last line, aren't you asking whether a variable's contents are among the items of a string literal.  Which won't have items hence the outcome being false. Or does the literal \"fillColor\" qualify as a one item list?. I'm not sure whether this test is to do with being case sensitive or not?",
+   "id": 23428,
+   "notices": [],
+   "subject": "Re: case sensitivity revisited",
+   "time": "2026-07-19T21:41:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n...variable's contents are among the items of a string literal\n</div></blockquote>\n\nYes that what is what I am asking. I don't see a problem ... the string literal \"a,b,c\" has three items, the string literal \"fillColor\" has one item, that being the string fillColor. <br>\n<br>\nin OxT\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fill\" is among the items of \"Fill\"\n</code></pre></div>\n\nproduces<br>\ntrue<br>\n<br>\nin webtalk it produces<br>\nfalse<br>\n<br>\nWhich is perfectly fine if webtalk is a case sensitive language, which was your design choice. A choice I understand since  javascript is case sensitive. But if that is the case\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"fill\"=\"Fill\"\n</code></pre></div>\nshould produce<br>\nfalse<br>\n<br>\ninstead of true, the same as OxT.<br>\n<br>\nFurthermore I should not whinge about properties of objects of being case sensitive and just get used to the fact;<br>\n<br>\nand maybe handler names should be enforced case sensitive, rather than being relaxed about it;<br>\n<br>\nand maybe for case insensitive comparison there could be a relaxed version of equality<br>\n =~<br>\nso that \"aB\" =~ \"Ab\" returns true<br>\nwith synonym <br>\nis~<br>\n<br>\nSynonyms of \"not case insensitive equal\" might be somewhat gauche  &lt;&gt;~     !=~     is~ not <br>\n<br>\n[I note that OxT is consistently case insensitive even for  \"replace\" which when I come to think about is not what one would normally want for text editing:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"aAå\" into tText; replace \"a\" with \"x\" in tText; put tText\n</code></pre></div>\n--&gt;<br>\nxxå<br>\n]",
+   "id": 23430,
+   "notices": [],
+   "subject": "Re: case sensitivity revisited",
+   "time": "2026-07-19T23:08:47+00:00"
+  }
+ ],
+ "title": "case sensitivity revisited"
+}

@@ -1,0 +1,357 @@
+{
+ "forum": 28,
+ "id": 2015,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I am getting an error apparently triggered by the following line of code<br>\n\n<blockquote class=\"uncited\"><div>\nput XMTypeAlternates(tLookup<em class=\"text-italics\">[\"type\"]) &amp;\"\\s+\"&amp; \"ID\" &amp;\"\\s+\"&amp; tLookup<em class=\"text-italics\">[\"ID\"] into tRegex</em></em>\n</div></blockquote><em class=\"text-italics\"><em class=\"text-italics\"><br>\nError in extensionManager XMCreate handler: Maximum call stack size exceeded<br>\n<br>\nI wouldn't have thought the depth of calls to function and array resolution was *very* deep, but of course I can break up the internal references if necessary. The handle completes, it doesn't exit at this point, so I'm not sure if the error message is real or not. Would this line be triggering a max constraint error?</em></em>",
+   "id": 22149,
+   "notices": [],
+   "subject": "maximum call stack size",
+   "time": "2026-05-26T03:05:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you post an example stack please, as I'd need to see more background and surrounding script.",
+   "id": 22150,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T05:51:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That warning about maximum stack size is seriously misplaced.",
+   "id": 22151,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T06:26:18+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10204\" rel=\"nofollow ugc noopener\">extensionManager-3.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.84 KiB) Downloaded 21 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "It seems the error message may not or may not have been connected with that line (simplifying it didn't help) but the actual text of the message is probably not relevant.<br>\n<br>\nAt the end of my handler I write out a JSON to file<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   write JSON to file aa[\"name\"]&amp;\".wtex\"\n   put \"write result\"  -- debug\n   put the result\n   \n   if the result is not empty then\n      answer \"There was an error writing aa[\"name\"]&amp;\".wtex\" with OK\n   else\n      answer aa[\"name\"]&amp;\".wtex\" &amp;&amp; \"written to disk\" with OK\n   end if\n</code></pre></div>\nI had assumed the write command would return an error message in \"the result\" if it failed, empty if it succeeds, which would be the normal (OxT) procedure. Evidently it puts <br>\nSaved to myExtension.wtex<br>\ninto the message box when it succeeds! <br>\n<br>\nWhich is very annoying for someone doing this from code  rather than command-line. <br>\n<br>\nBut there was something in the result -- it's the result from a function call  way at the top of my handler (I had called other functions since, why this value for the result? Mysterious. Whatever). So I would then expect the answer dialig to appear. Instead I get an error message:\n<blockquote class=\"uncited\"><div>\nSaved to myExtension.wtex<br>\nwrite result <br>\n{<br>\n  \"0\": \"XM extensionManager\",<br>\n  \"XM extensionManager\": 0,<br>\n  \"XM last index\": 0<br>\n}<br>\nError executing line 87: end if Maximum call stack size exceeded.\n</div></blockquote>\n\nThere *is* something going wrong near, not at, line 87. I have\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the propertyArray of control tControlName into tProperties\n</code></pre></div>\n\ntProperties is empty; which is wrong. If I execute that line in the message box (with tControlName the appropriate value) it works fine!<br>\n<br>\nTearing my hair out on this one.<br>\n<br>\nThe stack is getting quite complex, but I will post it as I doubt I can isolate the problem very easily, The problem is occurring in the script for btn \"extensionManager\", handler XMCreate",
+   "id": 22152,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T07:05:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "the line of code should read<br>\n<br>\nwrite tJSON to file aa[\"name\"]&amp;\".wtex\"<br>\n<br>\nnot<br>\n<br>\nwrite JSON to file aa[\"name\"]&amp;\".wtex\"<br>\n<br>\nin the stack at line 104. Seems the t got dropped when I copied and pasted to write the previous post. That is definitely not the source of the problem(s), that's just me with a clumsy mouse handling.",
+   "id": 22153,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T07:14:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Actually it appears to be the answer dialog which is causing the odd error message! If i comment out those lines, I don't get the error; with the lines I get no dialog but I do get the error message.<br>\n<br>\nThe XMCreate handler is called with<br>\nsend XMCreate to btn \"extensionManager\"<br>\n<br>\nThis triggers an answer with list dialog, processes the objects listed by the user, and then supposedly finishes with the answwr dialog reporting on the status of the write operation. Evidently this (two answer dialog calls in the same handler??) causes the Maximum call stack error??<br>\n<br>\nSo this isolates that problem from what is what is most causing me grief, why in code I can't get the propertyArray  of a control(or the properties for that matter, if you are averse to arrays) - again deeply embedded in a repeat loop inside an if then else statement - but I thought that stuff had been sorted.",
+   "id": 22159,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T11:27:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22159#p22159\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 26, 2026 11:27 am</span></cite>\nSo this isolates that problem from what is what is most causing me grief, why in code I can't get the propertyArray  of a control(or the properties for that matter, if you are averse to arrays) - again deeply embedded in a repeat loop inside an if then else statement - but I thought that stuff had been sorted.\n</div></blockquote>\n\nThank you for isolating that. That was going to be a job for me this evening, but you've saved me a huge task.<br>\nIt's not that I'm completely averse to arrays (well, maybe a little bit  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), but the lack of support for them in Webtalk is mainly due to the fact that webtalk is based on my knowledge of xTalk -- and I probably just haven't thought of all the interesting ways you could use them!<br>\n<br>\nIf something is missing from Webtalk, it's because I had no knowledge of it. I'm not starting with anyone's code, this is a complete remake after all. (and I'm attempting to copy 20+ (30+?) years of previous development... okay, that's scary).<br>\nWebtalk is aware of what I'm aware of. If I'm not aware of it, then neither is Webtalk currently.<br>\n<br>\nIf you can produce a couple of bare-bone example stacks which show these issues, I'll gladly go through and try and fix them. If you don't mind producing those example stacks, it'll give me a great starting point.",
+   "id": 22160,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-26T13:56:55+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10218\" rel=\"nofollow ugc noopener\">extensionManager-7.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.01 KiB) Downloaded 25 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom<br>\n<br>\nI'll have a go at producing simpler examples, but, unless I have a syntax problem in my stack that I am not picking up, I have the feeling the problems may result from the complexity of the code.<br>\n<br>\nSo to start: the problems I have identified<br>\n<br>\n1. the write command. --- not a bug but a request for a behaviour change<br>\nIt seems write puts a string \"Saved ...\" into the message box when iot succeeds (and may be something if it fails). This is not optimal behaviour. it would be preferable to follow OXT (and other languages): <br>\n<br>\nif it succeeds, it should be silent, putting empty into the result global so the user can check if needed; if it fails, it should no throw an error, but should return the error message in the result. <br>\n<br>\n[If the command is issued from the command-line message box, there could be a case for issuing the success message, but having two different behaviours is questionable]<br>\n<br>\nCompare the read command - return the data in \"it\" and empty in \"the result\" if it succeeds, empty in \"it\" and error message  in  \"the result\" if it fails; never throws an fatal error, and never write to the message box (which is n iot there in a standalone)<br>\n<br>\n1a. While were on the subject: have you considered (or even already implemented?)<br>\nreturn for error<br>\nreturn for value<br>\nTo be honest I only recently learnt about these OxT variants of the function return command, after 30+ years of using xTalk. Really useful (inspired of course by the shell output redirection operators)<br>\n<br>\n2. The Maximum call stack size message:<br>\nThis appears to have been triggered in my stack by the final answer dialog call. Which seems unlikely, but as mentioned, the error message goes away if I don't try to call answer. I don't know exactly what this maximum refers to, assuming it is the actual source of the problem, not a consequence of some other error.  Because there is is something else going, a prior call to get the properties fails silently. One way to test would be to up the maximum size - but you would know where this lives.<br>\n<br>\n3. Failing to get the properties of a control:<br>\nhere is a way for you to test using the current stack:<br>\n<br>\nin the message box use<br>\nsend XMCreate to btn \"extensionManager\"<br>\n<br>\nIn the ask with list dialog which appears enter anything in the name field (eg \"myExtension\") , and an asterisk \"*\" in the objects field; leave the backscripts field blank. You should immediately see the errors. I have debug lines which show that the code is producing empty property lists for each object.<br>\n<br>\nThe only code involved is the the XMCreate handler and I think two functions it calls (getRegistry() is not a problem;l XMTypeAlternates() looks OK to me). The rest of the script can be ignored. A file myExtension.wtex will be written to Downloads, contents a JSON; note the values for the \"properties\" keys are empty.<br>\n<br>\nTo suppress the \"Maximum call stack error\" (assuming you get it at your end) comment out everything after the write command. [Hey I just thought - that error message comes up after the write command outputs something to the message box. That is very similar to the error we saw before where a complex script which wrote to a field seemed to lose focus and produced an error.][Moreover my debug lines are outputting to the messagebox too! hmmm]<br>\n<br>\nI attach another copy of the stack to make sure I have not corrupted it...",
+   "id": 22181,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-27T00:26:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nwhich is n iot there in a standalone\n</div></blockquote>\n\nMay I apologise to readers once and for all for my appalling typing and proofreading skills which used to be reasonably good and seem to be degenerating into mush. I will try to remember to make posts mostly readable before hitting the Submit button.",
+   "id": 22182,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-27T00:40:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm currently stumped by your example. Not sure I follow your script at all at the moment, but I'm also suffering from a terrible headcold, so feeling pretty rotten.<br>\n\n<blockquote class=\"uncited\"><div>See  \"XMExtensionManager ReadMe.txt\" for further details</div></blockquote>\n\n<strong class=\"text-strong\">Do you have the \"XMExtensionManager ReadMe.txt\" file please.</strong><br>\n<br>\nMeanwhile, I'll modify the binary file saving blob to use this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"meh\" into tJSON\n   write tJSON to file \"test.wtex\"\n   put the result -- 'the result' will output: \"file 'test.wtex' was written successfully\"\n   -- or if there's an error: \"file 'test.wtex' could not be saved\"\nend mousedown</code></pre></div>\n\nIf there's no error, and if you don't use \"put the result\", then there's no output in the message box output area now.<br>\n(it will now remain silent on success)<br>\n<br>\nThe other thing I noticed (in my fever-induced state) was this (potentially):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function XMCall pExtension,pObject,pHandler\n   local tRegister\n   put getXMRegister() into tRegister\n   put tRegister[pExtension] into tPrefix\n   if tPrefix is empty then put \"ERROR\"\n   put \"§\" &amp; tPrefix &amp; \"§\" &amp;&amp; pObject into tObject\n   send pHandler to control tObject\n   if it not empty then\n      return the result\n   else\n      return it --???\n   end if\nend XMCall</code></pre></div>\n\nOn the \"ERROR\" line, should there be an if/else for error handling? Such as:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function XMCall pExtension,pObject,pHandler\n   local tRegister\n   put getXMRegister() into tRegister\n   put tRegister[pExtension] into tPrefix\n   if tPrefix is empty then\n      put \"ERROR\"\n      exit XMCall\n   else\n      put \"§\" &amp; tPrefix &amp; \"§\" &amp;&amp; pObject into tObject\n      send pHandler to control tObject\n      if it not empty then\n         return the result\n      else\n         return it --???\n      end if\n   end if\nend XMCall</code></pre></div>\n\nAlso, something else I noticed. In the \"XMCreate\" handler, you have:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> write tJSON to file aa[\"name\"]&amp;\".wtex\"\n   put \"write result\"\n   put the result -- (result should now be set correctly)\n   if the result is not empty then\n      answer \"There was an error writing aa[\"name\"]&amp;\".wtex\" with OK\n   else\n      answer aa[\"name\"]&amp;\".wtex\" &amp;&amp; \"written to disk\" with OK\n   end if\n</code></pre></div>\n\nThe double quotes here will cause an error. A simpler example:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"fish\" into aa[\"name\"]\n   answer \"Write \" &amp; aa[\"name\"] &amp; \".wtex\" with OK\n   -- not:\n   -- answer \"Write aa[\"name\"]&amp;\".wtex\" with OK -- will cause a recursion error\nend mousedown</code></pre></div>",
+   "id": 22186,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-27T07:05:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nThanks for looking into this. It's got me stumped too.<br>\n<br>\nThe change in write is welcome, thanks.<br>\n<br>\nAnd the double quotes in the answer line was a good pickup, it explains the Max call stack error. So that's a recursion limit error, I didn't recognise as such! Actually  don't quite see why it causes a recursion at all, I'll have to think about that. But certainly an error. One which is all too simple to make. Why didn't the formatter pick that up?? Shouldn't<br>\n\"There was an error writing aa[\"name<br>\ncause a parser errror, rather han a run-time error? <br>\n<br>\nLeaving my main problem:<br>\n\n<blockquote class=\"uncited\"><div>\nDo you have the \"XMExtensionManager ReadMe.txt\" file please.\n</div></blockquote>\n\nNo , doesn't yet exist! The code is still in development. However the help file, which is the text of the field \"Help\", may give you some idea what I am planning.<br>\n<br>\nXMCall is not complete code, I know it wouldn't work as I left it (hence the ?? comments). Most of the other handlers are just skeletons waiting to be fleshed.<br>\n<br>\nSo, please completely ignore the script other than the handler XMCreate <br>\n( it calls getRegister and XMTypeTypeAlternatives, but you don't need to bother with what they do either - in fact the value getRegister is not actually used yet).<br>\n<br>\nTo explain what XMCreate does:<br>\n<br>\n0) the purpose is to allow the user to create an archive of a collection of objects, and an optional backscript, to be used as a custom extension in any wt stack. The archive is saved as JSON in a file with suffix .wtex, looking very much like a stack JSON file.<br>\n<br>\n1) the user is asked to provide<br>\n     a name for the extension; this name will be used to save the JSON file, and also stored in the JSON itself<br>\n     a list of objects on the current card, which they want to include in the extension<br>\n         the list can just be a comma separated list of control names to be included<br>\n         OR a list starting with * (meaning all card controls) then optionally  followed by a list of controls to exclude<br>\n    optionally, the name of a control, or \"this card\", whose script is to be used as a backscript in the receiving wt stack<br>\n<br>\n2) XMCreate then creates an array aa [which will be the content of the JSON] as follows<br>\n     puts the name of the extension into array element aa[\"name\"]<br>\n     puts the requested backscript,if any, into aa[\"backscript\"]<br>\n     creates the list of object names to include, verifies that each exists and sets up the array aa[\"objects\"]<br>\n         aa[\"objects\"]<em class=\"text-italics\"> is the i-th object; it is itself an array with keys<br>\n            name: the object name, with a template prefix \"§?§\". This prefix will be replaced by an instance number when<br>\n                      the extension gets to be installed in a target stack (there could be multiple instances)<br>\n            properties: the current properties of the object, to be used when the object is recreated in the target stack<br>\n                      &gt;&gt;&gt;&gt;&gt;THIS is the bit that fails, I just get empty here&lt;&lt;&lt;&lt;&lt;<br>\n            script: the script of the object<br>\n                      &gt;&gt;&gt;&gt;&gt;it gets this correctly&lt;&lt;&lt;&lt;&lt;<br>\n     + an implementation technicality, a lookup array which stores the old ID and name of each object. This will be used to modify the scripts of objects, which may have to reference other objects in the collection. When the extension gets to be instanced in a target stack, these references will no longer be valid. The commented bit in the XMCreate code does this modification, replacing references with template names, which will later be filled in using actual instance numbers. It is currently commented out because although it works as far as it goes, there is an edge case which I have not yet provided for: what to do with quoted references, which look like but are not real object references. (I have the regex to deal with that, but it is a bit complicated)<br>\n<br>\n3. XMCreate then converts the array into a JSON using arrayToJSON, and writes it to file.<br>\n<br>\nHopefully that explanation makes sense!<br>\n<br>\nAnd I hope you are feeling better soon.</em>",
+   "id": 22195,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-28T00:11:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22195#p22195\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 28, 2026 12:11 am</span></cite>\n<blockquote class=\"uncited\"><div>\nDo you have the \"XMExtensionManager ReadMe.txt\" file please.\n</div></blockquote>\n\nNo , doesn't yet exist! The code is still in development. However the help file, which is the text of the field \"Help\", may give you some idea what I am planning.\n</div></blockquote>\n\nAh, I see. Okay -- makes sense. Hopefully I've fixed what you need to carry on with things.<br>\nIf you find anything else, or if I've missed something (quite likely), then please let me know.",
+   "id": 22200,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-28T17:01:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Actually sorry Tom,no<br>\n<br>\n1. the write command still appears to output a message (a different message) on success:\n<blockquote class=\"uncited\"><div>\nfile 'myExtension.wtex' was written successfully\n</div></blockquote>\n\n<br>\n2. My main problem remains. the properties of objects are not being found, I get an empty list<br>\n<br>\nin the code (within an if-then and repeat loop)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"debug properties\" &amp;&amp; i &amp;&amp; tCName\nput the properties of control tCName\n</code></pre></div>\n--&gt;\n<blockquote class=\"uncited\"><div>\ndebug properties 1 extensionManager<br>\n\n</div></blockquote>\n\nwhile in the message box\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the properties of control \"extensionManager\"\n</code></pre></div>\n gives the correct properties list<br>\n<br>\nThe code correctly gets the script of the control, so I don't think I have any syntax errors (after fixing the one you found later in the code)",
+   "id": 22218,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T00:03:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK isolated it. the properties and the propertyArray cannot recognise  a variable :<br>\n<br>\nCreate a button \"extensionManager\" with code\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put \"extensionManager\" into tCName\n   put tCName\n   put the properties of control tCName\nend mouseUp\n</code></pre></div>\n--&gt;<br>\nextensionManager<br>\n<br>\nbut no property list",
+   "id": 22219,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T00:19:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22218#p22218\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 12:03 am</span></cite>\nActually sorry Tom,no<br>\n1. the write command still appears to output a message (a different message) on success:\n<blockquote class=\"uncited\"><div>\nfile 'myExtension.wtex' was written successfully\n</div></blockquote>\n\n</div></blockquote>\n\nI'm wondering if you have a caching issue again.<br>\nIf I run:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>write \"meh\" to file \"aar.wte\"</code></pre></div>\n-- this just succeeds silently<br>\n<br>\nif I use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>write \"meh\" to file \"aar.wte\"\nput the result</code></pre></div>\n-- then I get: <blockquote class=\"uncited\"><div>file 'aar.wte' was written successfully</div></blockquote>",
+   "id": 22224,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T08:18:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22219#p22219\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 12:19 am</span></cite>\nOK isolated it. the properties and the propertyArray cannot recognise  a variable\n</div></blockquote>\n\nAh, thank you for spotting this. Sorry, it was still wired up to only look for global variables (back when things were all just globals).<br>\nShould now work. <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/custom-properties-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try this test</a>.",
+   "id": 22225,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T08:23:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks for fixing the properties bug, that was the main problem for me.<br>\n<br>\nAs for write ...<br>\n<br>\n .. no caching isssue. What I don't like is the result being non-empty if the write succeeds. I objected to it putting anything in the message box, so I am happy with that change, but not so happy with the new version. <br>\n<br>\nIt is not a bug. But why differ from the Hypercard convention? A command such as write which is not a function (so no return value expected) will usually only return an error mesage in the result, not a success message. That way a user can always check the result being empty for success. <br>\n[The error message returned in the result for failure doesn't always start with \"Error\"  - for example it could be \"File is locked\" - so checking the result for failure rather than success isn't usually a good option]",
+   "id": 22227,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T10:13:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22227#p22227\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 10:13 am</span></cite>\nWhat I don't like is the result being non-empty if the write succeeds. I objected to it putting anything in the message box, so I am happy with that change, but not so happy with the new version. <br>\n<br>\nIt is not a bug. But why differ from the Hypercard convention? A command such as write which is not a function (so no return value expected) will usually only return an error mesage in the result, not a success message. \n</div></blockquote>\n\nI think I just wasn't understanding what you meant.<br>\nSo you want no success message sent to \"the result\", and it only to be populated when there's a failure of any kind.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22227#p22227\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 10:13 am</span></cite>\nThat way a user can always check the result being empty for success. \n</div></blockquote>\n\nThat seems absolutely terrible to me. Why would you want the result of a successful command to be empty? You'd want to specifically know if it succeeded.<br>\n<br>\nA better syntax would be:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the errorResult -- If I implemented that, I'd expect THAT to be empty?</code></pre></div>\nWouldn't that make more sense, or is it just me being odd again?",
+   "id": 22228,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T10:40:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That's the way HyperCard does it, so yes.",
+   "id": 22230,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T11:47:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22230#p22230\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 11:47 am</span></cite>\nThat's the way HyperCard does it, so yes.\n</div></blockquote>\n\nBut then perhaps Bill didn't implement \"put the errorResult\" and instead just \"the Result\" because of personal preference, perhaps there were other technical limitations to HyperCard (buffer memory available), or perhaps it would have been something on his 'to-do-list' if we'd only have been able to ask. Who knows. We will never know now unfortunately.<br>\n<br>\nSo this would be my personal preference, the result should be just that: a result<br>\nThe errorResult would show if there's an error in the result (and empty if no error). That seems more logical to me.<br>\n<br>\nIf I asked someone a question, I'd expect a yes or no (or even a maybe), not silence. That would strike me as either rude, a personality defect concerning the person I asked, or perhaps they didn't hear or understand the question. To get back silence would not be the desired response.",
+   "id": 22232,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T13:09:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, stating 'That is the way HyperCard does it' is a bit odd.<br>\n<br>\nBetter to start with 'That is the way HyperCard DID it.' Then pause and reflect on a few things:<br>\n<br>\n1. The way services are conducted in the Scottish Presbyterian church in 2026 is not the same as the way services were conducted in the Catholic church in 1320 (date picked at random): but they are both identifiable as types of Christian ritual.<br>\n<br>\nSo stating that 'things' were done in such-and-such a way in HyperCard is almost like promoting cow sacrifice to a modern Hindu because their Vedic progenitors went in for it 3,000 years ago.<br>\n<br>\nOr, in linguistic terms suggesting we use 'yclept' instead of 'called' because 'yclept' was standard in English in about 1250.<br>\n<br>\nWho gives a 'fudge' about how things were done in HyperCard? HyperCard has been dead and buried for quarter of a century.",
+   "id": 22236,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-30T17:54:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You could also argue (and I probably will  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), that Webtalk has many many more features and additional syntax than Hypercard ever did. That's not intended as a dig at the late Bill Atkinson in any way, just that he didn't have all the features at his disposal when he created HyperCard originally. He didn't even have colour (sorry, \"color\") to worry about.<br>\n<br>\nBut he was also likely curtailed and constrained by the limitations of the hardware at the time. Which makes what he did produce all the more incredible back then. So that's not a dig at all, just that things move on and we should adjust things as we see fit, or what makes more sense now with extra things to consider.",
+   "id": 22247,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-31T00:06:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I think putting empty into the result for success was a very considered decision. The reason I gave (that you can't reliably test the result global for failure of the command if both success and failure contain strings of indeterminate format) is convincing, IMO.<br>\n<br>\nHowever indeed I (like Bill) did not know about <br>\n<br>\nput the errorResult<br>\n<br>\nwhich does not seem to be mentioned in the documentation, and - if it exists?- I agree does change matters. Favourably, avoiding overloading the result. I  will - if it exists?-  comment it as a significant Oxt/wt programmimg difference in the wtGlossaryt , since OxT  programmers would assume the OxT behaviour.<br>\n<br>\nSo ... can the errResult be set in a user handler, or is it only set by built-in functions (for that matter can the result be set in a user function?) <br>\n<br>\nBy comparison I am thinking of the commands (which seem to have been added to LiveCode in version 8.1.x)<br>\nreturn x for value -- return x as function value, put empty into the result<br>\nreturn x for error  -- return empty as function value, put x into the result<br>\n as variants of the standard  Hypercard <br>\nreturn x -- return x as function value and put x into the result<br>\n<br>\nBTW Richmond: when I invoked \"Hypercard does it that way\" I could have said \"OxT CURRENT usage\" or LiveCode\", so the comment was relevant. I am not at all averse to wt diverging from OxT usage, but there should be good reason to do so, even where the newer usage may seem closer to plain language. Why make it more complicated to bring code over from existing stacks?<br>\n<br>\n[Note to Tom and Terry and self : Would be useful if the  documentation/dictionary/glossary could highlight features of wt which are not available in OxT, and those features which appear to be common but differ from OxT - and maybe even those which are not implemented/implementable in wt.]",
+   "id": 22250,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-31T01:38:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22250#p22250\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 31, 2026 1:38 am</span></cite>\nHowever indeed I (like Bill) did not know about <br>\nput the errorResult<br>\nwhich does not seem to be mentioned in the documentation...\n</div></blockquote>\n\nThe errorResult doesn't currently exist. I'm just pondering about adding it potentially:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22232#p22232\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 30, 2026 1:09 pm</span></cite>\nThe errorResult would show if there's an error in the result (and empty if no error). That seems more logical to me.\n</div></blockquote>\n\nIt does get complicated adding this, because you'd need to test every returned and parsed statement for success/error which would slow down parsing and flood the output queue with recursive calls to an evaluation function. I can see why Bill wouldn't have done that in Hypercard, because it would have meant Hypercard would have been laggy (the problem would have been even more obvious on hardware with limited ram and CPU, like a Mac classic, or IIcx and a Performa like I had!).<br>\n<br>\nSo, no -- doesn't exist yet and I was just offering it up as a possibility.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22250#p22250\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 31, 2026 1:38 am</span></cite>\n[Note to Tom and Terry and self : Would be useful if the  documentation/dictionary/glossary could highlight features of wt which are not available in OxT, and those features which appear to be common but differ from OxT - and maybe even those which are not implemented/implementable in wt.]\n</div></blockquote>\n\nParticularly useful for the bits that aren't implemented yet, as mentioned, it's by no means feature complete as far as matching syntax goes. It may never be, just because there aren't browser analogies for some of the older Hypercard/Metacard/(even some Supercard 'compatibility ' syntax) which found it's way into LCC.<br>\n<br>\nAs I mention <a href=\"https://www.tsites.co.uk/sites/webtalk/#intro\" class=\"postlink\" rel=\"nofollow ugc noopener\">on the WT page</a>:\n<blockquote class=\"uncited\"><div>Webtalk is loosely based on the HyperTalk scripting language, and the goal is to be compatible in most major respects. There are additions to it and perhaps things missing from it. The boring bit is I'm not implying it's fit for any particular purpose...</div></blockquote>\n\nThat's not supposed to sound like a free get-out-of-jail card or an excuse, but it's also why I still class Webtalk as a 'Beta' at this time.",
+   "id": 22251,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-31T05:19:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I woiuld have been happy with <br>\nthe errorResult <br>\nBut if is too complex then we are back to using <br>\nthe result<br>\n In which case IMSO it should return empty for commands such as write to indicate success; to reiterate, for two reasons<br>\n.  to standardise the test for success, since the current messages for both success and failure do not have any fixed format, such as always starting with \"Success\" or \"Error\" or 0 or 1 (cf shell exit values, 0 indicating false=no error)<br>\n.  for backwards compatibility",
+   "id": 22284,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-31T22:31:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I still don't see the harm with doing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   write \"stuff\" to file \"test.wte\"\n   if the result contains \"success\" then\n      -- it worked\n      put \"Yay!\"\n   else\n      -- it didn't\n      put \"Boo, hiss\"\n   end if\nend mousedown</code></pre></div>\n\n... but I shall go through, checking all the places where I've added \"return the result\", and see how they get populated. That will break this script above, so you'd have to use the inverse:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   write \"stuff\" to file \"test.wte\"\n   if the result contains \"error\" then\n      -- it didn't work\n      put \"Boo, hiss\"\n   else\n      -- it worked\n      put \"Yay!\"\n   end if\nend mousedown</code></pre></div>",
+   "id": 22286,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-05-31T23:04:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Because it is a pain for programmers. <br>\n<br>\nIn Hypercard, runrev, LC, OxT it has always been possible to check for success for a command such as write by just checking if the result is empty (perhaps differently from shell processing, you would hope the command would just succeed silently, you *only* want to be advised of an error) . Furthermore you couldn't expect such commands to produce an error message in a fixed format, such as starting with \"Error\" - in fact  write didn't, it gave various messages such as \"file not written\" or \"file locked\".  In this context the result is only required to be interpreted as an  errorResult [if we had such, as you pointed out!]<br>\n<br>\nNow you propose that success also produces a non-empty result, certainly different for each similar command, probably undocumented, and certainly not memorable whatever it is. So back to the dictionary to check, or even do a test case to see what message is expected... and then back to finishing your programming. <br>\n<br>\nWhy not go with the way it has been done for years, and as a by-product make it just that much easier to port from OxT to wt. By all means change things if they make things better, but I see no valid reason to change this.<br>\n<br>\nBut we are in your hands. If I cannot convince you, then please please ensure that error messages all being with \"Error:\" It think it would be a bit weird for all success messages to start with  \"Success\" (with emojis and a trumpet fanfare?).",
+   "id": 22290,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-02T07:39:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think we might be talking cross-purposes:<br>\n<br>\nIf I had this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   write \"stuff\" to file \"test.wte\"\n   exit mousedown -- if we exit here, then no output to message box\n   if the result contains \"error\" then\n      -- it didn't work\n      put \"Boo, hiss\"\n   else\n      -- it worked\n      put \"Yay!\"\n   end if\nend mousedown</code></pre></div>\n\nWhen you check for the result, surely you'd not expect just \"\" back? You'd want to specifically know if something succeeds or fails? The main reason being, what if your script which is supposed to populate something into the result is so overly complex that it fails to be parsed completely, not even caught as an error. Something that well and truly confuses the interpreter. This would also return \"\", but using your logic of returning \"\" for success, you'd be under the impression that it succeeded.<br>\n<br>\nYes, I know the answer to that is to make the parser handle every possible nuance of strange exotic hypertalk scripting (I'm trying!), but you could probably get some to slip through the net completely uncaught by an error expression.<br>\n<br>\nThat's the point of specifically returning a success or error (true or false) result. Not \"\" or false since \"\" is ambiguous.<br>\n<br>\nI don't want to be completely immovable on the subject though. I'm simply just querying it, so hope that this doesn't come across with the wrong tone. Either way, it would require changes, but I just want to check we are on the same page.<br>\n<br>\nUsing this as an example, just because it populates the result:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>write \"stuff\" to file \"test.wte\"</code></pre></div>\n\nIt stays silent currently. Mainly because the browser will auto-rename the download if \"test.wte\" exists (which I can't do anything about).<br>\nIt'll only output anytihng if you were to query the result after running it.<br>\nAt which point it gives:\n<blockquote class=\"uncited\"><div>file 'test.wte' was written successfully</div></blockquote>\n(so that you know it succeeded rather than \"\")<br>\n<br>\nSo the result is an actual result of what happened currently.<br>\nIf, however I also populated the errorResult -- which would be \"\" in this example (because there is NO error, so it's effectively empty), that keeps everyone happy?",
+   "id": 22291,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-02T11:33:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Having<br>\nthe errorResult<br>\nwould certainly keep me happy<br>\n<br>\nThe existing OxT method overloads the result, using it for two different purposes (which is at the heart of why we have  been going back and forth). So a good solution, and indeed this would be a definite improvement on OxT. [Did you decide it wouldn't be too complicated to implement?]<br>\n<br>\nJust to have one last word (because it's me)\n<blockquote class=\"uncited\"><div>\nfile 'test.wte' was written successfully\n</div></blockquote>\nI would concede that would be useful information if the file name was NOT what you expected, given that the browser can rename it, and even decide where to put it.\n<blockquote class=\"uncited\"><div> <br>\nfile 'test.wte-437' was written successfully to folder \"Downloads\"\n</div></blockquote>\nBut I doubt the browser gives you that information (?)",
+   "id": 22294,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T01:09:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22294#p22294\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 03, 2026 1:09 am</span></cite>\nJust to have one last word (because it's me)\n<blockquote class=\"uncited\"><div>\nfile 'test.wte' was written successfully\n</div></blockquote>\nI would concede that would be useful information if the file name was NOT what you expected, given that the browser can rename it, and even decide where to put it.\n<blockquote class=\"uncited\"><div> <br>\nfile 'test.wte-437' was written successfully to folder \"Downloads\"\n</div></blockquote>\nBut I doubt the browser gives you that information (?)\n</div></blockquote>\n\nYou are spot on. It doesn't feed that information back.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const a = document.createElement('a');\na.href = url;\na.download = filenameValue;   // this is really just a browser hint only, a nudge to the browser\na.click();</code></pre></div>\n\na.download is a suggestion to the browser, not a guarantee. The browser handles all renaming silently in its download manager and annoyingly, provides no callback or return value -- JavaScript never learns what the file was actually named.<br>\n<br>\nThe only real solution I can think of, is to use \"showSaveFilePicker\" api. Something like:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const handle = await window.showSaveFilePicker({ suggestedName: filenameValue });\n// handle.name === the filename the user actually confirmed\nconst writable = await handle.createWritable();\nawait writable.write(dataValue);\nawait writable.close();\nthis.result = `file '${handle.name}' was written successfully`;</code></pre></div>\n\nThere is a trade-off with this though: it opens a \"Save As\" dialog every time, which means no silent background save. The user would have to perform the steps through the dialog UI.<br>\n<br>\nThe current method -- \"the result\" reports the requested name (as it does now). The actual OS rename is invisible to the script; the user sees the renamed file in their downloads folder but the script can't know about it.<br>\n<br>\nSo here's a suggestion (although it does get more complex):<br>\nAdd a write to file with dialog variant -- a new command syntax that uses showSaveFilePicker, returns the REAL filename, but always shows the OS save dialog. <br>\n<br>\nThis means the existing silent write to file stays unchanged, but there's a second variant which could be used to report the ACTUAL name the browser chose (or the full path the user chose, if they decided to save it to their desktop for example)",
+   "id": 22296,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T05:44:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "showSaveFilePicker sounds like a good idea, but one would also need the silent write. So a variant form with dialog would seem to be the solution.<br>\n<br>\nOn another tack: I can now successfully save a library of objects, waiting to be imported as a custom extension, as a file with extension .wtex. But now I want to implement reading the .wtex file into a stack... I thought we had a corresponding read file command, or a variant of load which allowed specifying a file suffix but not yet? I can only load a stack, a textile or an extension .wte",
+   "id": 22299,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T07:32:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You can write tJSON to file \"library.wtex\", but there is no HyperTalk/Webtalk syntax to read that .wtex back into a variable or into the stack.<br>\nOnly way currently is something like this: (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/load-save-text.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">example stack</a>) as you rightly point out.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   -- Load a text file\n   load textfile\n   put it into tfilename -- tfilename is selected file\n   if it is empty then\n      clear message box\n      put \"text file loading cancelled.\"\n   else\n      put textfileData into mydata -- textfileData contains the content of the file\n      put mydata into field \"text\"\n   end if\nend mousedown</code></pre></div>\n\nI could implement a read from file counterpart to the existing write to file. I can model it based on \"write to file\" — evaluate a filename expression, prompt the user to select the file, read it as text, and store the content in \"the result\" (or a variable).<br>\n<br>\nWhat I can't do, because of browser restrictions, is make this automatic -- so that the script automatically reads from a file without prompting the user. (CORS restrictions again).<br>\n<br>\nHere's where it gets trickier:<br>\n<br>\nI have the \"same-origin fetch\" problem: If the .wtex file is served from the same server/host as a WebTalk app (wrapper), you could fetch('library.wtex') silently. Or, you could start it via the localhost method. But this is server-hosted, and would not work locally through local filesystem (browser-only mode).",
+   "id": 22300,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T08:40:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Looking into this today, I've come up with:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Handle write to file with dialog command (uses File System Access API)\n            // Supports: write myData to file myFilename with dialog\n            const writeFileDialogMatch = script.match(/^write\\s+(.+?)\\s+to\\s+file\\s+(.+?)\\s+with\\s+dialog$/i);\n            if (writeFileDialogMatch) {\n                const [_, dataExpr, filenameExpr] = writeFileDialogMatch;\n                const dataValue = this.evaluateExpression(dataExpr.trim());\n                const filenameValue = this.evaluateExpression(filenameExpr.trim());\n\n                if ('showSaveFilePicker' in window) {\n                    // Chrome / Edge / Opera — native OS save dialog\n                    try {\n                        const handle = await window.showSaveFilePicker({\n                            suggestedName: filenameValue || 'untitled.txt'\n                        });\n                        const writable = await handle.createWritable();\n                        await writable.write(dataValue);\n                        await writable.close();\n                        this.result = `file '${handle.name}' was written successfully`;\n                        this.errorResult = '';\n                    } catch (error) {\n                        if (error.name === 'AbortError') {\n                            this.result = `error: save dialog was cancelled`;\n                        } else {\n                            this.result = `error: file '${filenameValue}' could not be saved — ${error.message}`;\n                        }\n                        this.errorResult = this.result;\n                        if (this.outputHandler) this.outputHandler(this.result, true);\n                    }\n                } else {\n                    // Firefox / Safari fallback — silent &lt;a download&gt;, no dialog available\n                    try {\n                        const blob = new Blob([dataValue], { type: 'text/plain' });\n                        const url  = URL.createObjectURL(blob);\n                        const a    = document.createElement('a');\n                        a.href = url;\n                        a.download = filenameValue || 'untitled.txt';\n                        document.body.appendChild(a);\n                        a.click();\n                        document.body.removeChild(a);\n                        URL.revokeObjectURL(url);\n                        this.result = `file '${filenameValue}' was written successfully`;\n                        this.errorResult = `file was saved successfully, however this browser does not support showing a 'Save as' dialog for files`;\n                    } catch (error) {\n                        this.result = `error: file '${filenameValue}' could not be saved — ${error.message}`;\n                        this.errorResult = this.result;\n                        if (this.outputHandler) this.outputHandler(this.result, true);\n                    }\n                }\n\n                return '';\n            }</code></pre></div>\n\nTLDR version: Chrome, Edge and Opera support asking the user where to save the file.<br>\nFirefox and Safari always download the file regardless, potentially renaming it as they see fit.<br>\nSo I added the errorResult into this too to show:\n<blockquote class=\"uncited\"><div>file was saved successfully, however this browser does not support showing a 'Save as' dialog for files</div></blockquote>\n\nAlso, quoting myself above:\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22300#p22300\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 03, 2026 8:40 am</span></cite>\nI could implement a read from file counterpart to the existing write to file. I can model it based on \"write to file\" — evaluate a filename expression, prompt the user to select the file, read it as text, and store the content in \"the result\" (or a variable).\n</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   read from file\n   put \"filename:\" &amp;&amp; it -- this is the chosen filename\n   put fileData into myData -- the fileData variable holds the data\n   if the errorResult is not empty then\n      put \"errorResult:\" &amp;&amp; the errorResult -- only populated on error, otherwise empty or \"\"\n   else\n      put \"result:\" &amp;&amp; the result -- \"file 'library.wtex' was read successfully\"\n      -- myData now contains the full file text\n      put myData into field \"data\"\n   end if\nend mousedown</code></pre></div>\n\nNow, you might be thinking -- why am I going straight to \"read from file\"<br>\nThat's because I can't specify a file to open in a browser -- the user MUST choose it.<br>\nAlso, you then can't tell the browser to read the data -- it does that in one go, in \"one hit\" (CORS), so I combined the \"answer file\" and \"read\" into \"read from file\" -- I didn't have much choice.<br>\n<br>\nI've <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/load-file.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">just produced a demo</a> -- please let me know if you want it tweaked at all.",
+   "id": 22304,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T17:27:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nWhat I can't do, because of browser restrictions, is make this automatic\n</div></blockquote>\n\nI realised this would be so, but I'm fine with that, it doesn't pose a problem as far as I am concerned. wt users will recognise this as part of the \"ecosystem\". I look forward to testing it later today. I'm hoping this will be the last obstacle in getting the extensionManager finished.<br>\n<br>\nInteresting about Chrome and Opera - that could be sufficient reason for me to change from Safari  (I didn't know Opera was still in existence). Is it still the case that Chrome has to use the same web engine as Safari? In which case Safari *could* be more user-friendly if Apple wanted it to be. <br>\n<br>\nBut I presume even with Chrome you can't overwrite a file? Clearing out those multiple versions of saved stacks has to be one the main drawbacks of wt which could put off new users. Nothing you can do about it; if the user was running wt from a localhost  one could use an external to write files but I don't see how that could be automated or built in.",
+   "id": 22309,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-03T23:23:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22309#p22309\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 03, 2026 11:23 pm</span></cite>\nInteresting about Chrome and Opera - that could be sufficient reason for me to change from Safari  (I didn't know Opera was still in existence). Is it still the case that Chrome has to use the same web engine as Safari? In which case Safari *could* be more user-friendly if Apple wanted it to be. \n</div></blockquote>\n\nNo, Chrome uses Blink and Safari uses WebKit.<br>\nFirefox uses it's own engine, Gecko.<br>\n<br>\nHowever, Apple requires all browsers to use WebKit on iOS -- so ALL browsers under iOS use WebKit, it's WebKit or nothing.<br>\n<br>\nFirefox is now the only main large-scale independent engine outside of Blink/WebKit.<br>\nOpera used to use it's own rendering engine, called Presto. It now uses Blink just like Chrome.<br>\nThis is also why I have one eye on <a href=\"https://www.netsurf-browser.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">NetSurf</a> -- I'm a fan of not putting all your eggs in the same basket, so a bit of browser engine variety is can actually be a good thing.<br>\n<br>\nYou could come to the conclusion that there's no difference if you use Chrome, Edge, Opera, Brave, Arc, Vivaldi, (and many others), since they are all the same under the surface and just using Blink. The only difference there is the level of telemetry, advertising, and other \"diagnostic\" information they gather about the user and their browsing habits.<br>\n<br>\nMy Webtalk wrappers use Webkit under MacOS, WebView2 under Windows, and WebKitGTK 4.1 under Linux. (Even though 6 is available, but I've chosen to try and be more compatible for older distros).<br>\n<br>\nWebKitGTK is simply the GTK Linux port of the WebKit engine.<br>\n<br>\nWhat's WebView2 you might ask: WebView2 is Microsoft’s built-in Chromium-based web rendering component for Windows applications. So it's kind of Chromium (blink) but under a different name (although it <em class=\"text-italics\">does</em> have some internal Microsoft changes and tweaks to it where it can behave slightly differently). The idea is It lets Windows apps render  web content without having to download a huge supplemental engine -- which is how I reduced the size of the windows wrapper for Webtalk drastically. (My plan is probably to move CEF from the windows build of OXT Lite over to WebView2 at some point).<br>\n<br>\nFor anyone reading who's totally confused at this point, CEF is essentially Chromium packaged as an embeddable framework. (Blink rendering engine), but the implementation in OXT Lite / LCC for Windows is super-ooooooold. It needs replacing.<br>\n<br>\nAlso, even if CEF was updated, why duplicate the same thing twice since the WebView2 is intrinsically part of Windows anyway?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22309#p22309\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 03, 2026 11:23 pm</span></cite>\nBut I presume even with Chrome you can't overwrite a file? Clearing out those multiple versions of saved stacks has to be one the main drawbacks of wt which could put off new users. Nothing you can do about it; if the user was running wt from a localhost  one could use an external to write files but I don't see how that could be automated or built in.\n</div></blockquote>\n\nYes, absolutely. Spot on.<br>\nI thought about this, there could be an autosave which copies the entire stack JSON into browserStorage, using the name of the stack as the key (or actually, a unique random identifier string would be safer). Then when the user clicks save, this goes through the normal saving path. However, that doesn't do anything to deal with the multiple file versions. (I suppose at the very least, it gives you a version history of sorts) even if it does end up with clutter in the downloads folder.",
+   "id": 22319,
+   "notices": [],
+   "subject": "Re: maximum call stack size",
+   "time": "2026-06-04T11:09:46+00:00"
+  }
+ ],
+ "title": "maximum call stack size"
+}

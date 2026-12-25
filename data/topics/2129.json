@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 2129,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "o BalloonText<br>\nI'm seeing balloonText firing only when the mouse arrow touches the button border, not when hovering within, no 'on mouseEnter' handler used. Then if that balloonText is removed (set to empty) and I add an on mouseEnter: no balloonText at all. The Inspector shows both balloonTexts, so the parser may be confused. No errors. Can't remove either balloonText from the Inspector, just rename. Renaming to empty no help. WT online, Win11/Edge.<br>\n<br>\non mouseEnter<br>\n   set the balloonText of me to \"Howdy There!\"<br>\nend mouseEnter",
+   "id": 23705,
+   "notices": [],
+   "subject": "BalloonText bug",
+   "time": "2026-08-11T17:50:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you, I'll work this out and will try and fix it for the release at the end of the week (moved to <a href=\"https://www.openxtalk.org/forum/viewforum.php?f=28\" class=\"postlink\" rel=\"nofollow ugc noopener\">Webtalk Bug Reports</a>)",
+   "id": 23706,
+   "notices": [],
+   "subject": "BalloonText bug",
+   "time": "2026-08-11T17:57:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think as soon as you move the mouse after the balloontext is active, even though there's a 5px threshold, the [hide balloontext] is being triggered almost instantly on Win 11 and Edge.<br>\n<br>\nI've increased this to 8px, but I've also made it configurable:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the balloonthreshold to 60</code></pre></div>\n\nI'm going to experiment on Windows 11 and Edge with this shortly. This will be in v260.",
+   "id": 23713,
+   "notices": [],
+   "subject": "Re: BalloonText bug",
+   "time": "2026-08-11T19:07:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, it's odd... that's my finding. The short version is that I can't replicate the issue.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/balloon-help.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I'm using this old test stack to try this out.<br>\n</a><br>\nThis is with Webtalk v259, so doesn't have that new syntax command yet.<br>\n<br>\nHere I can position my cursor right in the middle of the control.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10955\" class=\"postimage\" alt=\"Screenshot (1).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (1).png (106.51 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere I inspect a button. The balloontext has been set with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseenter\n   set the balloonDelay to 500\n   set the balloontext of me to \"Use balloon help like tooltips. This has lots of text in, and just testing how it splits.\"\nend mouseenter</code></pre></div>\n\nThat is what the inspector shows. I don't get a double/duplicate property in the inspector.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10956\" class=\"postimage\" alt=\"Screenshot (2).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (2).png (125.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAs you can see, this is on Windows 11 and Edge. At the moment, seems to work the same as Chrome and Firefox.",
+   "id": 23715,
+   "notices": [],
+   "subject": "Re: BalloonText bug",
+   "time": "2026-08-11T20:02:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Hi Tom. Thanks for checking balloonText. Here's what I see in WT260 online. The mouse arrow can enter a bit farther into the button now before the balloon disappears, so your mod has helped. This is with no 'on mouseEnter' handler. Acceptable to me.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10993\" class=\"postimage\" alt=\"BalloonText.jpg\"></dt>\n\t\t\t\t\t\t<dd>BalloonText.jpg (7.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nUh-oh. Object selection handles are wonky. Button handles are in UL corner, other objects show on 4-corners of card. Objects can be moved but not resized. Tried twice clearing cache each time.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10994\" class=\"postimage\" alt=\"BalloonText2.jpg\"></dt>\n\t\t\t\t\t\t<dd>BalloonText2.jpg (6.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: just checked with your Balloon-Help.json example online...same two problems in my cursed Win11/Edge.",
+   "id": 23807,
+   "notices": [],
+   "subject": "Re: BalloonText bug",
+   "time": "2026-08-14T18:39:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll see if I can replicate this on Windows 11 and Edge. I had immediately thought cache, but I see you'd tried that.<br>\n<br>\nEdit, can confirm the bug on Windows 11 and Edge.<br>\nOn the left: Edge, on the right: Firefox<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10995\" class=\"postimage\" alt=\"Untitled.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled.png (150.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAll I did was to raise the zindex of the selection handles, so they kept out of the way of the blur. I'll have to think why Edge has a specific issue.",
+   "id": 23809,
+   "notices": [],
+   "subject": "Re: BalloonText bug",
+   "time": "2026-08-14T18:54:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh wow! that was annoying.<br>\nI'll post the screenshot on windows, then jump back over to Linux where I'm writing the rest of this post<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10996\" class=\"postimage\" alt=\"Untitled2.png\"></dt>\n\t\t\t\t\t\t<dd>Untitled2.png (130.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdge is stricter than Firefox/Chrome about the inline-style and can return \"\" for properties. I used a function called setAttribute. While this works absolutely fine for Chrome and Firefox, I specifically have to tell edge to use pixel px values, otherwise it defaults to 0,0 (which is what you are seeing).\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>overlay.style.left = element.offsetLeft + 'px';\noverlay.style.top = element.offsetTop + 'px';\noverlay.style.width = element.offsetWidth + 'px';\noverlay.style.height = element.offsetHeight + 'px';</code></pre></div>\n\nI've updated the online version, I'll just add this to the v260, and rolling release.<br>\n<br>\n... and now you know what I'm going to say next.<br>\nBecause this is a styling change, this change I've just made will require another flush of those caches that browsers just love to hang onto.<br>\nJust to make life easier, here's some extensions that make the task of clearing caches a single-click exercise:<br>\n<a href=\"https://chromewebstore.google.com/detail/hard-refresh/ichmdelihgokllcnibkcpciljnggojkj?hl=en\" class=\"postlink\" rel=\"nofollow ugc noopener\">Chrome</a>, <a href=\"https://addons.mozilla.org/en-US/firefox/addon/reload-skip-cache-button/\" class=\"postlink\" rel=\"nofollow ugc noopener\">Firefox</a>, <a href=\"https://microsoftedge.microsoft.com/addons/detail/hard-refresh/ffgcpmbnekafmmemlimpkcoehliidoek\" class=\"postlink\" rel=\"nofollow ugc noopener\">Edge</a><br>\n<br>\nThank you for finding that bug.",
+   "id": 23810,
+   "notices": [],
+   "subject": "Re: BalloonText bug",
+   "time": "2026-08-14T19:33:47+00:00"
+  }
+ ],
+ "title": "BalloonText bug"
+}

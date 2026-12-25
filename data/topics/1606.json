@@ -6,7 +6,7 @@
    "attachments": "",
    "author": "Skids",
    "author_id": 1722,
-   "html": "While surfing the internet I came across a custom control stack named bnAccordion.  \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7910\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4.livecode</a></dt>\n\t\t\t\t\t\t<dd>(64.41 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nWhen run on my ageing MacBookPro and Big Sur in any flavour of OXT/community the open and close actions are very obvious and undesirable.  Bernd's code sets two constants :\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if the processor is \"wasm\" then\n      ## stepcount is the number of steps to open or close a tile\n      ## higher values make smoother animation\n      \n      put 10 into tStepCount\n      \n      ## waitTimesMs is the time to wait between each step when opening/closing(milliseconds)\n      ## lower values speed animation up\n      \n      put 1 into  tWaitTimeMs\n   else\n      put 3 into tStepCount  --15\n      put 0 into  tWaitTimeMs  -- 5\n   end if</code></pre></div>\nMacOS is set in the else statement and Bernd's default are 15 and 5.<br>\nWith my settings I can count \"One\",\"Two\",\"Three\" as the second panel of the accordion opens or closes i.e. it is pretty slow.<br>\nThe same stack loaded into LC 9.6.6 performs much much faster and with my values the open and close actions are near instant revealing the reason Bernd added the tWaitTimeMs constant.<br>\nThe reason for the step change in performance is that a bug was introduced in 9.6.2. RC3  see bug report 23117<br>\n<br>\nMark Waddingham's comment sheds some light on the bug:\n<blockquote class=\"uncited\"><div>This bug is solely related to a change we had to make to correct window update issues on macOS Big Sur (and later) where only portions of windows would update when there a lot of window updates in quick succession (i.e. by executing many commands which require a window update one after the other without using lock screen).<br>\n<br>\nThe reason the slow down occurs is because the engine currently waits explicitly for macOS to flush the requested updates to the screen before it continues execution - as macOS will only update the screen at most 1/60th second this means that any command which causes a screen update appears to take longer.<br>\n<br>\nHowever, we think we have now found an alternative way to fix this issue which we are going to start testing, so all being well things will return to a similar speed as they were prior in 9.6.1 and earlier on all versions of macOS.<br>\n<br>\nWarmest Regards,<br>\n<br>\nMark.<br>\n<br>\nP.S. My initial testing of the original (confidential) stack provided by Eric shows:<br>\n<br>\n   - 9.6.0: 3m40s<br>\n   - 9.6.4: 6m04s<br>\n   - 9.6.6-rc-1 (currently in development): 2:21s</div></blockquote>\n\nI think that this bug should be added to the todo list as it has a marked effect on graphics performance on Big Sur and later.",
+   "html": "While surfing the internet I came across a custom control stack named bnAccordion.  \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7910\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4.livecode</a></dt>\n\t\t\t\t\t\t<dd>(64.41 KiB) Downloaded 43 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nWhen run on my ageing MacBookPro and Big Sur in any flavour of OXT/community the open and close actions are very obvious and undesirable.  Bernd's code sets two constants :\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if the processor is \"wasm\" then\n      ## stepcount is the number of steps to open or close a tile\n      ## higher values make smoother animation\n      \n      put 10 into tStepCount\n      \n      ## waitTimesMs is the time to wait between each step when opening/closing(milliseconds)\n      ## lower values speed animation up\n      \n      put 1 into  tWaitTimeMs\n   else\n      put 3 into tStepCount  --15\n      put 0 into  tWaitTimeMs  -- 5\n   end if</code></pre></div>\nMacOS is set in the else statement and Bernd's default are 15 and 5.<br>\nWith my settings I can count \"One\",\"Two\",\"Three\" as the second panel of the accordion opens or closes i.e. it is pretty slow.<br>\nThe same stack loaded into LC 9.6.6 performs much much faster and with my values the open and close actions are near instant revealing the reason Bernd added the tWaitTimeMs constant.<br>\nThe reason for the step change in performance is that a bug was introduced in 9.6.2. RC3  see bug report 23117<br>\n<br>\nMark Waddingham's comment sheds some light on the bug:\n<blockquote class=\"uncited\"><div>This bug is solely related to a change we had to make to correct window update issues on macOS Big Sur (and later) where only portions of windows would update when there a lot of window updates in quick succession (i.e. by executing many commands which require a window update one after the other without using lock screen).<br>\n<br>\nThe reason the slow down occurs is because the engine currently waits explicitly for macOS to flush the requested updates to the screen before it continues execution - as macOS will only update the screen at most 1/60th second this means that any command which causes a screen update appears to take longer.<br>\n<br>\nHowever, we think we have now found an alternative way to fix this issue which we are going to start testing, so all being well things will return to a similar speed as they were prior in 9.6.1 and earlier on all versions of macOS.<br>\n<br>\nWarmest Regards,<br>\n<br>\nMark.<br>\n<br>\nP.S. My initial testing of the original (confidential) stack provided by Eric shows:<br>\n<br>\n   - 9.6.0: 3m40s<br>\n   - 9.6.4: 6m04s<br>\n   - 9.6.6-rc-1 (currently in development): 2:21s</div></blockquote>\n\nI think that this bug should be added to the todo list as it has a marked effect on graphics performance on Big Sur and later.",
    "id": 16833,
    "notices": [],
    "subject": "Screen updating - Mac OS",
@@ -127,7 +127,7 @@
    "time": "2025-11-04T21:38:18+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7935\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.07.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.07.59.png (238.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7934\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.04.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.04.35.png (287.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7933\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.03.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.03.43.png (288.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7932\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4_SpeedTestVersion.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(65 KiB) Downloaded 24 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7931\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4_SpeedTestVersion.livecode</a></dt>\n\t\t\t\t\t\t<dd>(65 KiB) Downloaded 44 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7935\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.07.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.07.59.png (238.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7934\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.04.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.04.35.png (287.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7933\" class=\"postimage\" alt=\"Screenshot 2025-11-04 at 22.03.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-04 at 22.03.43.png (288.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7932\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4_SpeedTestVersion.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(65 KiB) Downloaded 29 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7931\" rel=\"nofollow ugc noopener\">bnAccordion_0.5.4_SpeedTestVersion.livecode</a></dt>\n\t\t\t\t\t\t<dd>(65 KiB) Downloaded 49 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "Skids",
    "author_id": 1722,
    "html": "Modified stack attached.  Along with some screen shots.  Intel MacBookPro 2013",
@@ -157,7 +157,7 @@
    "time": "2025-11-04T22:48:15+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7936\" rel=\"nofollow ugc noopener\">SpeedTest_bnAccordion_0.5.4_SpeedTestVersionWIP.livecode</a></dt>\n\t\t\t\t\t\t<dd>(61.84 KiB) Downloaded 33 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7936\" rel=\"nofollow ugc noopener\">SpeedTest_bnAccordion_0.5.4_SpeedTestVersionWIP.livecode</a></dt>\n\t\t\t\t\t\t<dd>(61.84 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "Skids",
    "author_id": 1722,
    "html": "I have edited Bernd's script so that the speed test stack will run on versions of Livecode that precede 9.6.3.<br>\n<br>\nThese versions are unable to read the name of the svg icon widget which Bernd's original code uses to determine if the tile is open or closed.<br>\n<br>\nIt appears that at some point Bernd was planning on using a custom property because he had set one up, so I have just used it.  I have NOT TESTED every function of the modified Accordion custom control meaning more testing is needed if it is to be used in Livecode projects using Livecode v9.6.2 and earlier.<br>\n<br>\nThe changes will not change the speed of execution but they may have broken some of the editing and drag drop functions so my advice is to only use the modified custom control for testing the speed of operation.  The custom control uses an SVG icon so it will not run on versions of Livecode that do not use the SVG widget.<br>\n<br>\nSimon",
@@ -205,6 +205,116 @@
    "notices": [],
    "subject": "Re: Screen updating - Mac OS",
    "time": "2025-11-05T11:34:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Hi Richmond,<br>\n<br>\nThanks for the times.  Are they all MacOS ?  I ask because your OXT times are far quicker than mine.<br>\n<br>\nSimon",
+   "id": 16905,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T11:43:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7944\" class=\"postimage\" alt=\"SS 2025-11-05 at 13.55.37.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 13.55.37.png (37.16 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16906,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T11:56:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Thanks for the times.</div></blockquote>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7945\" class=\"postimage\" alt=\"SS 2025-11-05 at 13.57.30.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 13.57.30.png (116.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16907,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T11:58:19+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7948\" rel=\"nofollow ugc noopener\">SpeedTest_bnAccordion_0.5.4_SpeedTestVersionWIP.livecode</a></dt>\n\t\t\t\t\t\t<dd>(62.14 KiB) Downloaded 52 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "Updated the speed test to include more information about the machine it is being run on.  N.B. its not obvious how to determine computer type : Apple three integers, Windows - \"NT ??\", Linux not described in dictionary, Android two integers.<br>\n<br>\nSimon",
+   "id": 16909,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:16:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7949\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.16.17.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.16.17.png (45.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nRight . . . err . . . I'll download your new stack and . . .",
+   "id": 16910,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:17:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Skids",
+   "author_id": 1722,
+   "html": "So is this \"issue\" might just be confined to Big Sur.  If that is the case then it is probably not that significant.<br>\n<br>\nSimon",
+   "id": 16911,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:19:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7950\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.18.42.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.18.42.png (75.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7951\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.20.16.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.20.16.png (75.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7952\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.20.57.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.20.57.png (75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16912,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:19:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7953\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.22.59.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.22.59.png (73.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7954\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.23.50.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.23.50.png (175.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7955\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.26.09.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.26.09.png (93.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16913,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:25:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7956\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.27.59.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.27.59.png (59.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7957\" class=\"postimage\" alt=\"SS 2025-11-05 at 14.28.36.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-11-05 at 14.28.36.png (70.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 16914,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-05T12:29:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I can't quite match LC10's times, but I have improved it (better than 409 milliseconds!):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8054\" class=\"postimage\" alt=\"Screenshot 2025-11-12 at 22.46.48.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-12 at 22.46.48.png (278.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've put the links back on the <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10998#p10998\" class=\"postlink\" rel=\"nofollow ugc noopener\">OXT download page</a> under the 114 section. You'll want to delete your already downloaded versions and get the new ones.",
+   "id": 17107,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-12T23:07:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "27 milliseconds on the latest AppleSilicon build (shoe horned into OXT 'Heavy') on M4 MacStudio (a full loaded workstation)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8058\" class=\"postimage\" alt=\"Screenshot 2025-11-12 at 9.46.34 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-11-12 at 9.46.34 PM.png (279.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe more text that has to get rendered, like in those upper disclosure tabs, the slower the times. I was getting around 55 milliseconds for the top 'tab' but as low as 22 milliseconds for the bottom tab that which contains far less text to render.<br>\n<br>\nAny engine issues aside, if that grouped custom control is building up a queue of waiting screen redraws faster than the engine can do screen updates faster than every 16.7 milliseconds (according to LCMark), then it would probably be good to have a strategy for controlling exactly when any screen redraws should happen, and eliminate any updates that aren't absolutely necessary. (Actually I would try to build a Widget for that sort of control, if there isn't one available already  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> , in which case devs are kind of forced to manage redraws)",
+   "id": 17112,
+   "notices": [],
+   "subject": "Re: Screen updating - Mac OS",
+   "time": "2025-11-13T02:51:45+00:00"
   }
  ],
  "title": "Screen updating - Mac OS"

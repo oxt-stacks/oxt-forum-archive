@@ -1,0 +1,37 @@
+{
+ "forum": 28,
+ "id": 2132,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The parser is having difficulties with compound logic statements with items that need to evaluated. The following may be two separate bugs.<br>\n<br>\nI have a button \"New button 1\" with script whose output is shown for each line\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local a,b,tName\n   put 1 into a\n   put 2 into b\n   put the name of me into tName\n   \n   put (char 1 of tName is \"N\")                                --&gt; true CORRECT\n   put (b=a+1)                                                        --&gt; true CORRECT\n    put (a=1) and (b=2)                                            --&gt; true CORRECT compound statement\n   put (char 1 of tName is \"N\") and (b=a+1)             --&gt; false WRONG!!!\n   put (a=1) and (b=2) and (char 1 of tName is \"N\") --&gt;Error, invalid expression EVEN WRONGER!\nend mouseUp\n</code></pre></div>\n\nThe parser is happy if you break the statement down into components:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put (char 1 of tName is \"N\") into B1 \n   put (b=a+1)  into B2 \n    put (a=1) and (b=2) into B3\n    put B1 and B2 and B3\n</code></pre></div> <br>\n--&gt; true",
+   "id": 23814,
+   "notices": [],
+   "subject": "compound logic bug",
+   "time": "2026-08-15T14:20:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put (char 1 of tName is \"N\") and (b=a+1)</code></pre></div>\nand\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put (a=1) and (b=2) and (char 1 of tName is \"N\")</code></pre></div>\n\nShould both be False. Using LCC/OXT to test, both output false.<br>\nI can see the issue I've made within the interpreter for the last line. I've updated the online version and the rolling-release. Live demo of the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/compound-logic-bug.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">compound logic bug here</a> (now fixed).",
+   "id": 23816,
+   "notices": [],
+   "subject": "Re: compound logic bug",
+   "time": "2026-08-15T15:45:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Actually as run as I described from a button named \"New button 1\" they should both be True . I guess you were running the script in the message box.<br>\n<br>\nWhatever, the execution now works correctly without error. Another one bites the dust.",
+   "id": 23822,
+   "notices": [],
+   "subject": "Re: compound logic bug",
+   "time": "2026-08-15T22:56:04+00:00"
+  }
+ ],
+ "title": "compound logic bug"
+}

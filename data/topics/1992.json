@@ -201,6 +201,216 @@
    "notices": [],
    "subject": "Re: after bug and other stuff",
    "time": "2026-05-05T12:49:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm going to completely rewrite how loops work, more to follow on this (probably about 6 hours later!)",
+   "id": 21811,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T13:22:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, not quite 6 hours, but a good while:<br>\n<br>\nCan you just try this (refreshing cache of course), and <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/repeat-tests.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">see if these work</a>.",
+   "id": 21813,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T17:37:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "droid, not the droid! The force was not with me",
+   "id": 21816,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T21:49:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "repeat loops all looking good. May be imagining it, but it seems to be faster too.",
+   "id": 21817,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T21:56:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hopefully it is. I haven't speed-tested or compared it though. I did a complete rewrite of the repeat loop section, got rid of a lot of debug, and I also keep regex matching to a minimum. A lot of this was about optimisation.",
+   "id": 21818,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-05T22:07:25+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10104\" rel=\"nofollow ugc noopener\">sampleText-13.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(33.18 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and speaking of speed tests...  now that repeat is working here is stack comparing 3 methods of removing duplicate lines from some text, with a comparison against the same benchmarks for OxT. The array methods for OxT are sooooo much faster whenever you have to integrate over lines of text (since finding return character is a linear search)<br>\n<br>\nOf course OxT is always great deal faster, but webtalk is snappy enough for small text, up to around 1000 lines after which it becomes treacle like, whereas OxT handles 50000 lines with ease (webtalk didn't completely choke however).<br>\n<br>\nThe three methods for list non-duplicates (keeping the order - there is an even faster OxT method if you don't care about the line order) are<br>\n1.  iterate through the lines, checking if each line is among the lines previous seen<br>\n2. iterate the lines, but using the line as the key for an array, relying on engine array methods to ensure keys are unique<br>\n3. split the text into lines by return, then get each line by index tText<em class=\"text-italics\">, thus avoiding another search for lines<br>\n<br>\nThere is extra overhead in 2 and 3, so you would expect the 1 to be faster for very short text. In fact for OxT for short text the overhead of displaying the output text far outweighs all the rest of the processing. But for long text...<br>\n<br>\nIn Oxt method 3 is 100 times faster than method 1 when you get to 50000 line so text!!<br>\nIn webtalk, 3 is faster than 2 which is faster than 1 , but only by a factor of 3 at 10000 lines; for shorter text the rest of the processing is the major factor not making the array methods particularly useful. Still 24 seconds compared with 7.5 seconds.<br>\n<br>\nAlong the way I observed some things...<br>\n<br>\n1.in the loop in method 1 <br>\nnot(tLine is among the lines of tOutText) <br>\ndid not work; whereas<br>\ntLine is not among the lines of tOutText<br>\ndid<br>\n[the comment in the stack has a typo. not(...not among...)]<br>\n<br>\n2 webtalk does not like<br>\nput empty into aa<br>\nif aa[\"key\"] <br>\n<br>\n3. number of lines are counted differently when text ends in return.<br>\nin OxT \"a,b,\" has 2 items [evidently comma eol is counts as comma; in webtalk there are 3 items. There was a discussion about trailing delimiters in the LC forum years ago as to why they decided on this (to avoid some nastiness somewhere else ... which I can't remember, though I think I reported the bug in the first place. Will dredge it up.] <br>\n<br>\n<br>\n4 undeclared variables in handlers being globals takes a lot of getting used to for OxT users ( they are even globals outside the scope of the object script - that is terribly dangerous - any handler anywhere, imported from abroad, 10 years later when you have forgotten all the rest ion the scripts, can be have weirdly because a variable is already in use. wt users will have to get into the habit of declaring EVERYTHING (I have to say it goes against the HyperTalk spirit f not having to declare anything)</em>",
+   "id": 21820,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T06:13:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "On top of all this, I've also found that something with my loop rewrite has done three things to your segmentedControl.<br>\n<br>\n1. It's gotten rid of that 8 or 10.4 second delay (great!)<br>\n2. It's broken your stack! (have I forgotten to implement a type of loop?) -- no errors thrown.<br>\n3. You also don't need that \"double redraw\" anymore on \"segmentedButtonController\"<br>\n(you can comment out or get rid of now!)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> redraw size\n   redraw segmentlabels\n   -- repeating no longer needed!!!\n   /*\n   redraw size\n   redraw segmentlabels\n   */</code></pre></div>\n\nThe field \"segmentlabel3\" will happily reset to where it needs to be, but for some reason \"segmentlabel1\" and \"segmentlabel2\" won't change their position automatically.<br>\n<br>\nIt's probably something I've done / not done to loops in arrays! (my absolute nemesis).<br>\n<br>\nThat'll keep me busy, no doubt  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\nand speaking of speed tests...  now that repeat is working here is stack comparing 3 methods of removing duplicate lines from some text, with a comparison against the same benchmarks for OxT. The array methods for OxT are sooooo much faster whenever you have to integrate over lines of text (since finding return character is a linear search)<br>\n<br>\nOf course OxT is always great deal faster, but webtalk is snappy enough for small text, up to around 1000 lines after which it becomes treacle like, whereas OxT handles 50000 lines with ease (webtalk didn't completely choke however).\n</div></blockquote>\nYes, Webtalk will also be faster at some things (commonly graphics operations, 3D etc) because it's fully multithreaded whereas the classic OXT/LCC engine runs on two parallel threads historically.<br>\n<br>\nWebtalk will be slower at others (large globs of text 1000+ lines long, rendering to fields etc)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\nThe three methods for list non-duplicates (keeping the order - there is an even faster OxT method if you don't care about the line order) are<br>\n1.  iterate through the lines, checking if each line is among the lines previous seen<br>\n2. iterate the lines, but using the line as the key for an array, relying on engine array methods to ensure keys are unique<br>\n3. split the text into lines by return, then get each line by index tText<em class=\"text-italics\">, thus avoiding another search for lines</em>\n</div></blockquote><em class=\"text-italics\"><br>\nYou also have a removeDuplicates function:</em>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"Cat,Snake,Dog,Chicken,Cat,Snake,Dog,Chicken,Elderly people\" into tlist\nreplace \",\" with return in tlist -- we now have a multi-line variable\nput removeDuplicates(tlist)</code></pre></div>\nOutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Cat\nSnake\nDog\nChicken\nElderly people</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\nAlong the way I observed some things...<br>\n<br>\n1.in the loop in method 1 <br>\nnot(tLine is among the lines of tOutText) <br>\ndid not work; whereas<br>\ntLine is not among the lines of tOutText<br>\ndid<br>\n[the comment in the stack has a typo. not(...not among...)]\n</div></blockquote>\nI think I spent more time looking at \"is not among\" rather than the \"not(conditional)\" -- they are handled in two separate code paths. I'll need to go back and check this, since both shouold really link into the same function.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\n2 webtalk does not like<br>\nput empty into aa<br>\nif aa[\"key\"] \n</div></blockquote>\nAh, the Array Nemesis! -- okay, that's another for the list. Thank you. Can you use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"\" into aa</code></pre></div>\nDoes that work?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\n3. number of lines are counted differently when text ends in return.<br>\nin OxT \"a,b,\" has 2 items [evidently comma eol is counts as comma; in webtalk there are 3 items. There was a discussion about trailing delimiters in the LC forum years ago as to why they decided on this (to avoid some nastiness somewhere else ... which I can't remember, though I think I reported the bug in the first place. Will dredge it up.] \n</div></blockquote>\nWhen text fields are being edited, trailing line returns show visibly with ¬ when editing fields. These are cleaned/resolved when the mouse exits them. I wanted to give a visual cleanup and show the user what happens (no smoke-and-mirrors), but I understand why logically the parser counts \"a,b,\" as 3 items -- technically correct because item 3 is empty/null.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21820#p21820\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 6:13 am</span></cite>\n4 undeclared variables in handlers being globals takes a lot of getting used to for OxT users ( they are even globals outside the scope of the object script - that is terribly dangerous - any handler anywhere, imported from abroad, 10 years later when you have forgotten all the rest ion the scripts, can be have weirdly because a variable is already in use. wt users will have to get into the habit of declaring EVERYTHING (I have to say it goes against the HyperTalk spirit f not having to declare anything)\n</div></blockquote>\nThat's the \"strict compilation mode\" in LCC/OXT (which I personally hate). I think that if you declare a variable in script, then it should be available. There are of course negatives and positives to this approach, however this is why I have local, global, and constants which can be defined by the user in script -- so that they can keep their variables local if they so wish and not exposed to the rest of the stack.<br>\nYou can also check/inspect what variables are set:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the globalVariables</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the localVariables</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the constantVariables</code></pre></div>\n\nor rather, from a scrolling list:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put the globalVariables into myList\n   put the number of lines in myList into myCount\n   answer list \"List of global variables: (\" &amp; myCount &amp; \")\" with myList\nend mousedown</code></pre></div>",
+   "id": 21821,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T06:33:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "On that test stack, changing your script and making use of the randomString function:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local tText\n   local tLine\n   put empty into tText\n   --put empty into tLine\n   put the milliseconds into T\n   put fld \"numLines\" into NN\n   repeat with i=1 to NN\n      put randomstring(6) into tLine\n      put toUpper(tLine) into tLine\n      put tLine &amp; return after tText\n   end repeat\n   delete char -1 of tText\n   put tText into fld \"sampleText\"\n   put the number of lines of tText into NN\n   put NN &amp;&amp; \"lines generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"sec\" &amp; return  after  fld \"log\"\nend mouseUp\n</code></pre></div>\n\nGives this output:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>10 lines generated in 0.015 sec\n100 lines generated in 0.056 sec\n1000 lines generated in 0.472 sec\n10000 lines generated in 4.702 sec</code></pre></div>\n\nGenerating 50,000 lines hits:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Infinite loop detected\nError in generate lines mouseUp handler: Infinite loop detected</code></pre></div>\n\nI initially set an iteration limit of 10000 (as I thought that seemed reasonable). I'll make it so you can vary this timeout to make huge operations like this carry on.",
+   "id": 21823,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T07:28:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've added the iterationTimeout:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   local tText\n   local tLine\n   put empty into tText\n   --put empty into tLine\n   put the milliseconds into T\n   put fld \"numLines\" into NN\n   set the iterationTimeout to NN\n   repeat with i=1 to NN\n      put randomstring(6) into tLine\n      put toUpper(tLine) into tLine\n      put tLine &amp; return after tText\n   end repeat\n   delete char -1 of tText\n   put tText into fld \"sampleText\"\n   put the number of lines of tText into NN\n   put NN &amp;&amp; \"lines generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"sec\" &amp; return  after  fld \"log\"\nend mouseUp\n</code></pre></div>\n\nAdded to the above script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the iterationTimeout to NN</code></pre></div>\n\nNow handles this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>12000 lines generated in 5.927 sec\n50000 lines generated in 24.277 sec</code></pre></div>\n\nSo, yes -- as a comparison:\n<blockquote class=\"uncited\"><div>10 lines generated in 0.019 sec (Webtalk)<br>\n10 lines generated in 0.061 sec (OXT)<br>\n100 lines generated in 0.062 sec (Webtalk)<br>\n100 lines generated in 0.025 sec (OXT)<br>\n1000 lines generated in 0.536 sec (Webtalk)<br>\n1000 lines generated in 0.035 sec (OXT)<br>\n10000 lines generated in 5.012 sec (Webtalk)<br>\n10000 lines generated in 0.175 sec (OXT)</div></blockquote>\n\nC++ is always going to be faster than Javascript, but that's the trade-off I suppose for also having an engine (browser).",
+   "id": 21824,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T08:23:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n1. It's gotten rid of that 8 or 10.4 second delay (great!)<br>\n2. It's broken your stack! (have I forgotten to implement a type of loop?) -- no errors thrown.<br>\n3. You also don't need that \"double redraw\" anymore on \"segmentedButtonController\"\n</div></blockquote>\n\nwonderful!!!<br>\n<br>\nI'll have a look at the changes, see what got broken<br>\n<br>\n(the redraw labels will be needed after redraw size, I deliberately left that as a separate operation, since a common operation would be to change a label or its textColor, but not change the size of the control)<br>\n<br>\non the benchmark stuff ...<br>\nput \"\" into aa<br>\ndidn't help, it needed something to tell it was an non-empty array I think<br>\nput \"\" into aa[0]<br>\n<br>\nThe benchmarking was more about the speed of array operations and whether they are much faster than ordinary text manipulation, rather than the speed of repeat loops, although that is interesting<br>\n<br>\nThe trailing delimiter difference between webtalk and OxT I will need to chase up.<br>\n<br>\nOn declaration of variables...<br>\n<br>\nI thought you had it backwards ...(???)<br>\nin OxT \"strict compilation mode\" is where you DO have to declare ALL variables as local or global.<br>\nIn standard Hypercard mode,  variables are by default local to their script, and initialised on entry to the handler; it's globals which must be declared before you use them in ordinary mode. So exactly the opposite of webtalk.",
+   "id": 21825,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T08:54:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21825#p21825\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 8:54 am</span></cite>\nI thought you had it backwards ...(???)<br>\nin OxT \"strict compilation mode\" is where you DO have to declare ALL variables as local or global.<br>\nIn standard Hypercard mode,  variables are by default local to their script, and initialised on entry to the handler; it's globals which must be declared before you use them in ordinary mode. So exactly the opposite of webtalk.\n</div></blockquote>\n\nKind of.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nI wanted variables to be global in Webtalk. I will explain:<br>\nOriginally (and has been trialled in a classroom setting), students always get into a muddle with local variables. Wondering why their variable isn't working. I had originally developed Webtalk with the idea that it was going to be used in an education setting (the web version runs happily in Chromebooks and Android tablets).<br>\n<br>\nNow, I'm not saying that the whole thing <em class=\"text-italics\">WAS</em> (at one point) going to be based on student use, but it was a consideration.<br>\nSo my decision to make variables global was/is based on ease of use primarily. The whole point of xTalk (in my opinion) is to make it an easy to follow, \"human-readable\" language. If people have to worry about declaring global variables and then wondering why another control can't \"see\" that variable, they might wonder why not. I mean \"it's in the same webpage so why can't it?\" -- and that was a comment from a computer-science teacher!!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> <br>\n<br>\nBut I digress, I do have it 'backward' but intentionally so. <br>\nYes, Strict Compilation Mode -- also where you have to instantiate the variable first, like:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local myVariable</code></pre></div>\nYou can't just launch straight in with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"biscuits\" into myTin\nend mousedown</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>error: compilation error at line 2 (Chunk: can't create a variable with that name (explicitVariables?)) near \"myTin\", char 19</code></pre></div>\n\nWhich is something else I hate.<br>\n<br>\nYou have to do this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   local myTin\n   put \"biscuits\" into myTin\n   put myTin\nend mousedown</code></pre></div>\n\nThe idea was to make it super-easy. People can still intentionally restrict their scripts to local variables, or specify globals intentionally (if I ever change it). I could essentially put toggle switches in such as \"variables are global by default\" and have this something that could be turned off or on, but that gets a lot tricker to do (see browserStorage) and I don't want to start storing stuff in cookies (since those are being phased out anyway long-term).<br>\n<br>\nSo in actual fact, when you say:<br>\n\"wt users will have to get into the habit of declaring EVERYTHING (have to say it goes against the HyperTalk spirit)\"<br>\nIt's kind of inverse to that: you don't have to specify \"local\" each time. Users simply write:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"RichTea\" into myTin</code></pre></div>\nNow myTin contains \"RichTea\" and it's accessible to every object in script. Simple. There's no security context to worry about, since variables are isolated in browser tabs by design -- so any data you put into variables, doesn't \"leak\" (can't leak) into another tab or window.<br>\n<br>\nPerhaps by dangerous, you mean that a variable name could potentially be used by another user working on the same stack (collaborative stack editing?) -- you kind of hope that people would look at existing scripts to see what variables are being used and pick a different unique name.<br>\nPerhaps that's another idea: I have a variables palette which lists all global, local, and constant variables that are in use within the stack? If anything, I think it makes it easier having all variables accessible from within any other object. It's certainly an easier concept if we are following the HyperTalk spirit: which was a \"software erector set\", taking the complexities of programming and making it easy and approachable for the non-technical.<br>\n<br>\nAs always though, I'm open to ideas and nothing is ever set in stone forever.",
+   "id": 21826,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T09:23:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just tried modifying that repeat loop further, to the bare minimum:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into tText\n   put the milliseconds into T\n   put fld \"numLines\" into NN\n   set the iterationTimeout to NN\n   repeat with i=1 to NN\n      put randomstring(6) into line i of tLine\n   end repeat\n   put toUpper(tLine) into tText\n   put tText into fld \"sampleText\"\n   put the number of lines of tText into NN\n   put NN &amp;&amp; \"lines generated in\" &amp;&amp; (the milliseconds - T)/1000 &amp;&amp; \"sec\" &amp; return  after  fld \"log\"\nend mouseUp\n</code></pre></div>\n\nI can then get this kind of response (probably the fastest I could make it):<br>\n\n<blockquote class=\"uncited\"><div>10 lines generated in 0.009 sec (Webtalk)<br>\n10 lines generated in 0.061 sec (OXT)<br>\n100 lines generated in 0.03 sec (Webtalk)<br>\n100 lines generated in 0.025 sec (OXT)<br>\n1000 lines generated in 0.234 sec (Webtalk)<br>\n1000 lines generated in 0.035 sec (OXT)<br>\n10000 lines generated in 4.574 sec (Webtalk)<br>\n10000 lines generated in 0.175 sec (OXT)</div></blockquote>\n\nSo that way, it only gets slower than OXT when we generate 1000 lines or more.<br>\nThere may be further speed gains I'll be able to make in repeat.js, since the initial 10 line loop is quicker than OXT. There must be a cumulative delay coming in somewhere, but this may be losses-over-scale when we are talking that many lines in javascript.<br>\n<br>\nI know you said this is mainly a test of array speed, but I think arrays might potentially end up being slower since it's also got to sort and position by an index, but then technically when you put \"x\" into line \"y\", you kind of do the same thing with a positional index in the variable... will have to compare and contrast.",
+   "id": 21827,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T11:19:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "currently I don't know how changing repeat would have either \"fixed the delay, and the need for double redraw\" OR broken the stack - it was a very simple repeat loop; and the labels 1 and 2  are definitely not now drawing in their correct position, but I don't see why. AND I keep getting the annoying<br>\n<br>\nDid you mean \"textsize\" instead of \"textSize\"? [in button \"segmentedButtonController\", redraw, line 274<br>\n<br>\nsorry it really is very annoying, and moreover wrong! all the textSize occurrences are camelCase textSize - but the inspector insists on textSize<br>\n... ?which could actually be causing the label problem if the code is bombing when trying not set the text size instead of textSize, before it repositions ... will try changing the order of the updates ...nope, that didn't help<br>\n<br>\nOh! Weird! it appears the loop in redraw segmentLabels<br>\nrepeat with i=1 to 3<br>\nis only doing case i=3 !!!<br>\n<br>\nSo yes something you did to repeat has changed everything, cos I didn't change muffin. Explains why only segmentlabel3 is being drawn correctly.<br>\nTried declaring the variable i (didn't help of course). Weird.",
+   "id": 21828,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T11:48:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It also just occurred to me that I wasn't doing a fair apples-to-apples comparison.<br>\nI didn't get the OXT speed results from this machine (I copied them from your stack where you mentioned the OXT speeds). A fairer comparison would be to run those tests in OXT Lite and compare them with Webtalk using the same machine, which is what I've just done:<br>\n<br>\n10 lines generated in 0.017 sec (Webtalk)<br>\n10 lines generated in 0.001 sec (OXT)<br>\n100 lines generated in 0.029 sec (Webtalk)<br>\n100 lines generated in 0.009 sec (OXT)<br>\n1000 lines generated in 0.222 sec (Webtalk)<br>\n1000 lines generated in 0.027 sec (OXT)<br>\n10000 lines generated in 4.542 sec (Webtalk)<br>\n10000 lines generated in 0.196 sec (OXT)",
+   "id": 21829,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T11:56:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21828#p21828\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 11:48 am</span></cite>\ncurrently I don't know how changing repeat would have either \"fixed the delay, and the need for double redraw\" OR broken the stack - it was a very simple repeat loop; and the labels 1 and 2  are definitely not now drawing in their correct position, but I don't see why. AND I keep getting the annoying<br>\n<br>\nDid you mean \"textsize\" instead of \"textSize\"? [in button \"segmentedButtonController\", redraw, line 274<br>\n<br>\nsorry it really is very annoying, and moreover wrong! all the textSize occurrences are camelCase textSize - but the inspector insists on textSize\n</div></blockquote>\n\nLeave that with me, I'll modify it.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21828#p21828\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 06, 2026 11:48 am</span></cite>\n... ?which could actually be causing the label problem if the code is bombing when trying not set the text size instead of textSize, before it repositions ... will try changing the order of the updates ...nope, that didn't help<br>\n<br>\nOh! Weird! it appears the loop in redraw segmentLabels<br>\nrepeat with i=1 to 3<br>\nis only doing case i=3 !!!<br>\n<br>\nSo yes something you did to repeat has changed everything, cos I didn't change muffin. Explains why only segmentlabel3 is being drawn correctly.<br>\nTried declaring the variable i (didn't help of course). Weird.\n</div></blockquote>\n\nAha! -- it seems to be something to do with being placed in a switch case statement. If I extract the relevant bits and put it into a new button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   local aa,aaa\n   put false into sIsProcessing\n   if pWhich is empty then\n      put \"size\" into pWhich\n   end if\n   put the propertyArray of btn \"segmentedButtonController\" into aa\n   put aa[\"segmentProperties\"] into aaa\n   \n   \n   repeat with i=1 to 3\n      put \"LABEL:\" &amp;&amp; i -- debug\n      put \"segmentlabel\" &amp; i into tName\n      put \"segment\" &amp; i into tSegmentName\n      set the text of fld tName to aaa[i][\"label\"]\n      set the textColor of fld tName to aaa[i][\"textColor\"]\n      if (aaa[i][\"textSize\"] is not empty)  then\n         --how to set empty for inherit and check valid??\n         set the textsize of fld tName to aaa[i][\"textSize\"]\n      end if\n      if (aaa[i][\"textFont\"] is not empty)  then\n         set the textFont of fld tName to aaa[i][\"textFont\"]\n      end if\n      if (aaa[i][\"textStyle\"] is not empty)  then\n         set the textStyle of fld tName to aaa[i][\"textStyle\"]\n      end if\n      set the textAlign of fld tName to aaa[i][\"textAlign\"]\n      -- icon needs thought\n      \n      set the width of fld tName to the width of grc tSegmentName\n      --set the height of fld tName to the height of grc tSegmentName\n      set the height of fld tName to min(18+the textsize of fld tName,the height of grc tSegmentName)\n      put the loc of grc tSegmentName into tLoc\n      put aaa[i][\"labelOffset\"] + item 2 of tLoc into y\n      put item 1 of tLoc into x\n      set the loc of fld tName to x,y\n   end repeat\nend mousedown</code></pre></div>\n\nThen it positions each field fine.<br>\n<br>\nSo there's another job -- finding what it doesn't like about switch case statements.<br>\nI'll produce a simple test using a switch case and repeat, just to verify I've made that error...<br>\n<br>\nedit: yup, this is my error when I rewrote it. Just made this simplified test:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   clear message box\n   redraw(\"segmentlabels\")\nend mouseUp\n\non redraw pWhich\n   switch pWhich\n      case \"segmentlabels\"\n      repeat with i=1 to 3 --fixed number for now\n         put \"LABEL:\" &amp;&amp; i\n      end repeat\n      break\n   end switch\nend redraw</code></pre></div>\n\nINCORRECTLY outputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>LABEL: 3\nLABEL: 3\nLABEL: 3</code></pre></div>\n\nSo that's fun. That'll be why then. As soon as I stick this in a button without the switch case:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   clear message box\n   repeat with i=1 to 3\n      put \"LABEL:\" &amp;&amp; i\n   end repeat\nend mouseUp\n</code></pre></div>\n\nOutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>LABEL: 1\nLABEL: 2\nLABEL: 3</code></pre></div>\n\nRighto... one step forward, two steps back...",
+   "id": 21830,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T12:18:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The repeat loop in the redraw hilite is also not working, only segment 3 changes its hiliteColor<br>\n<br>\nVery difficult to believe the problem is in your repeat code, since it is the very simplest example of a repeat loop. Seems to me a bit like something asynchronous might be going on. Did you make some other change that fixed the long delay, and the need for double redraw, that might explain this - although that seems just as unlikely. Nevertheless the repeat loop definitely reports it is only doing the case I=3. I have emptied caches numerous times BTW<br>\n<br>\nOnly one other thing I can see is different for these loops, they are inside switch statements.<br>\n     AHa Yes just saw your post. I think I mentioned previously I had a problem with a switch statement - you may see where I a have  number of consecutive if clauses where I removed a switch statement.<br>\n<br>\nbenchmarks?? I really wouldn't worry about the speed comparisons between Oxt and webtalk for generation of n random lines. Naturally OxT is a lot faster. webtalk is certainly fast enough for 1000 lines or even 10000.  I don't think anyone is seriously going to be using webtalk for really large text (100000 lines). Just as no-one is likely to be using OxT for a million of lines of text. The interest to me was just in the question as whether arrays really are fast in webtalk - and the answer is yes, fast enough, though not so blindingly fast (as in OxT) as to make use of them in text processing for bypassing such operations as multiple line searches a spectacular advantage.",
+   "id": 21831,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T12:29:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Going back to my older version (as I keep backups), I specifically handled case statement situations like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Check if we're collecting commands for a switch case block\n            // If so, capture repeat commands as raw text rather than processing them\n            if (this.inSwitch &amp;&amp; !this.switchExecutionMode &amp;&amp; this.inCaseBlock &amp;&amp; this.currentCase) {\n                // Check if this is a repeat-related line\n                if (this.repeatHandler.isRepeatStart(script) || script.trim().toLowerCase() === 'end repeat') {\n                    // Add raw command to case commands - loop will be processed when end switch executes\n                    this.caseCommands[this.currentCase].push(script);\n                    return '';\n                }\n            }</code></pre></div>\n\nSo I'll put that back in... and now works.<br>\nBUT: we are back to having to redraw the segmentedControl twice!!<br>\nHOWEVER: no huge delay.<br>\n<br>\nI'll get that change uploaded very shortly.<br>\nEdit: confirmed with \"repeat N\" button <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/repeat-tests.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">working in this test</a>.",
+   "id": 21832,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-06T13:03:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nThe stack is currently hanging when loaded in your site and a call to redraw is made. Presumably you are still doing some switch/repeat finagling?",
+   "id": 21837,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-07T00:10:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, I wasnt. Might be a bad upload. I'll check as soon as I'm able today.<br>\nEdit: <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../user-submissions/segmentedButton-13a.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I placed a copy online. Seems to be working fine</a>.",
+   "id": 21838,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-07T05:09:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "all good. I will compare the one you just uploaded, all now working very nicely except it occasionally needs an extra redraw for the segmentlabel, with my hanging version<br>\n<br>\nThanks!",
+   "id": 21842,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-07T08:12:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I will have to try in Safari. That's one browser I really don't make a habit of using much. (Just out of habit really). I don't tend to use system-supplied browsers (Safari on MacOS, Edge on Windows, and I guess... Seamonkey?) -- I stick to testing in Firefox or Chrome as default, but perhaps there are allowances I need to make for Safari?",
+   "id": 21872,
+   "notices": [],
+   "subject": "Re: after bug and other stuff",
+   "time": "2026-05-08T17:45:06+00:00"
   }
  ],
  "title": "after bug and other stuff"

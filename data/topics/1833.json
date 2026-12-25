@@ -201,6 +201,636 @@
    "notices": [],
    "subject": "Re: arrayToJSON",
    "time": "2026-02-09T23:33:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19769#p19769\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 09, 2026 8:49 pm</span></cite>\njsonToArray is not available in the LiveCode Community edition.<br>\nIt exists only in LiveCode Indy and Business editions.\n</div></blockquote>\n\nThis is incorrect.<br>\n<br>\nThe mergJSON external and the associated library with those two handlers (ArrayToJSON and JSONtoArray) were indeed part of the LC Community edition,  however Monte's source code for the external part was in a his own seperate repo (I have downloaded the source code for it),  but it was indeed graciously made open source and available to LC <em class=\"text-italics\">and</em> to the Community by him. You'll need Monte's External template files for XCode in order to compile it. <br>\n<br>\nIf either handler is not working in OXT for you and you're on AppleSilicon mac, then it's probably  because the mergJSON external is compiled for Intel X86/64 build, instead of compiled for native ARM64 or as a 'Universal2' binary (intel+ARM in a. single binary),  and because if that it will not work with ARM64 build of the IDE engine. A standard ABI compatibility issue, but it's a issue that will not rear its head until you go to try to use one of those those handlers.<br>\nTom please see my Direct Message about this <img alt=\"☝️\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/261d.svg\"><br>\n<br>\nThere's a few other, already existing xTalk libraries around for parsing/converting JSON, like PhotonJSON (off the top of my head). I think builder has it's own JSON support (you can use xBuilder for making JavaScript based libraries for use in a web context). What I'm getting at here is that we could probably just get rid of that external at this point and update any code that might have used it to use some other parse/converter as it's 'back-end', and if we kept to the same syntax then no scripts would even need updating.",
+   "id": 19776,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T03:29:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Paul<br>\n<br>\nYes indeed there is no problem with mergjson in OxT, it works fine - (tho' I don't know about Apple Silicon). If there has been any confusion about that in this thread it would have been my fault for originally suggesting otherwise (I did immediately retract <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\"> ).<br>\n<br>\nThe problem is with LiveCodeServer - the merg library seems to have never been added to the server version, even in pro releases let alone the Community Edition. And I would love to be corrected about that too but there has been discussion about the lack in LC Fora.",
+   "id": 19777,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T04:51:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "If I understand the setup correctly, this is for data moving between an LC server and an LC client, yes? <br>\n<br>\nIf so, why not use LSON (arrayEncode/arrayDecode)?",
+   "id": 19778,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T05:16:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>If I understand the setup correctly, this is for data moving between an LC server and an LC client, yes?\n</div></blockquote>\n\nNope<br>\n<br>\nBetween an LCServer and webtalk - which is if you like a html/javascript client (is that description OK Tom?)<br>\n<br>\nOne could (and indeed one can now) just use plain text and leave it up to each end to encode/decode. But one *ought* to be able to use JSON's (that's a moral and aesthetic use of the word \"ought\"). This all started because I decided it would make my life so much easier to be able to use JSON's as the exchange currency. Tom provided the webtalk array &lt;-&gt; JSON side; I want to provide the LC Server equivalents.",
+   "id": 19779,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T06:29:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19778#p19778\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 5:16 am</span></cite>\nIf I understand the setup correctly, this is for data moving between an LC server and an LC client, yes? \n</div></blockquote>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9250\" class=\"postimage\" alt=\"wt.png\"></dt>\n\t\t\t\t\t\t<dd>wt.png (4.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19779#p19779\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 6:29 am</span></cite>\n...Tom provided the webtalk array &lt;-&gt; JSON side; I want to provide the LC Server equivalents.\n</div></blockquote>\n\nI don't know if any of what I provided is useful, (not having the time to get Livecode server up and running), but I think it would probably be possible to achieve what we need with an intermediary server-side python, javascript or even php solution. I understand about keeping it 'in-house' (in the xtalk dialect of course), so I agree with your approach: it would be best to get this to work together in an xtalk-way. That's the name of the game  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> .",
+   "id": 19780,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T07:19:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19779#p19779\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 6:29 am</span></cite>\n<blockquote class=\"uncited\"><div>If I understand the setup correctly, this is for data moving between an LC server and an LC client, yes?\n</div></blockquote>\n\nNope<br>\n<br>\nBetween an LCServer and webtalk - which is if you like a html/javascript client\n</div></blockquote>\nIf webtalk doesn't support LC language features, what is it?",
+   "id": 19806,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T20:00:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19806#p19806\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 8:00 pm</span></cite>\nIf webtalk doesn't support LC language features, what is it?\n</div></blockquote>\n\nYou've misunderstood. The issue is that livecode server is lacking the necessary 'hooks', without adding in Monte's mergJSON, (or using some alternative javascript, php or python intermediary).<br>\n<br>\n<a href=\"https://www.webtalk.tsites.co.uk/#intro\" class=\"postlink\" rel=\"nofollow ugc noopener\">webtalk.tsites.co.uk/#intro</a><br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=129\" class=\"postlink\" rel=\"nofollow ugc noopener\">License stipulation</a>",
+   "id": 19807,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T20:40:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19807#p19807\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 8:40 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19806#p19806\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 8:00 pm</span></cite>\nIf webtalk doesn't support LC language features, what is it?\n</div></blockquote>\n\nYou've misunderstood. The issue is that livecode server is lacking the necessary 'hooks', without adding in Monte's mergJSON, (or using some alternative javascript, php or python intermediary).\n</div></blockquote>\nI understand that's the question if there's a need to transform the data from an LC-native format (LSON) to a JS-native format (JSON).<br>\n<br>\nBut if both the thing sending the data and the thing receiving it use LC, why not use the LC format?",
+   "id": 19808,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T20:47:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19777#p19777\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 4:51 am</span></cite>\nThe problem is with LiveCodeServer - the merg library seems to have never been added to the server version, even in pro releases let alone the Community Edition. And I would love to be corrected about that too but there has been discussion about the lack in LC Fora.\n</div></blockquote>\nAh, OK. I've never really used the server version for anything, and I sort of assumed it could still use non-GUI externals with that engine by dropping them into a specific folder. I guess that was a bad assumption.",
+   "id": 19812,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T22:46:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19808#p19808\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 8:47 pm</span></cite>\nI understand that's the question if there's a need to transform the data from an LC-native format (LSON) to a JS-native format (JSON).<br>\n<br>\nBut if both the thing sending the data and the thing receiving it use LC, why not use the LC format?\n</div></blockquote>\n\nLSON =  Liveode Server Object Notation? What is that? I do recall seeing LSON mentioned <em class=\"text-italics\">somewhere</em> before, but can't remember where.",
+   "id": 19813,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-10T22:49:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19813#p19813\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 10, 2026 10:49 pm</span></cite>\nLSON =  Liveode Server Object Notation? What is that? I do recall seeing LSON mentioned <em class=\"text-italics\">somewhere</em> before, but can't remember where.\n</div></blockquote>\nYes. I mentioned the handlers we use for serialization (arrayEncode) and deserialization (arrayDecode) a couple posts up.<br>\n<br>\nGiven the similarities with JavaScript's native serialization (JSON) and MongoDB's binary variant (BSON), a few of us on the LC list a while back started calling LC's native serialization format LSON.<br>\n<br>\nMaybe for OXT we should call it OXSON. <img alt=\"🐂\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f402.svg\">",
+   "id": 19815,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-11T01:11:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "I'm not sure if this is pertinent to the topic here, but there is an alternative to LC's native implementation produced by FerrusLogic<br>\n<br>\n<a href=\"https://github.com/DTByte-Ltd/PhotonJSON\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/DTByte-Ltd/PhotonJSON</a>",
+   "id": 19816,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-11T08:23:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If that FerrusLogic JSON plugin can be made to work with Livecode server, then it will be very relevant. Thanks for finding!",
+   "id": 19834,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-12T11:14:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19834#p19834\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 12, 2026 11:14 am</span></cite>\nIf that FerrusLogic JSON plugin can be made to work with Livecode server, then it will be very relevant. Thanks for finding!\n</div></blockquote>\nIt should be usable, PhotonJSON is a xTalk script library, not an external or a xBuilder-based extension (in case those don't work with server engine, which I thought those should work with server too).\n<blockquote class=\"uncited\"><div>script library for working with JSON, written in livecode-script and without the use of external</div></blockquote>",
+   "id": 19843,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-12T15:45:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "When a LiveCode array on one machine needs to be transferred to another machine, why not just transfer that? <br>\n<br>\nWhat is the benefit of first transforming the LiveCode array into a JavaScript object only to later turn it back into a LiveCode array?",
+   "id": 19845,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-12T16:07:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll leave this for Neville to pick up. (hope it's coming along)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 19849,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-12T17:24:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I have working arrayToJSON and JSONToArray scripts for LC Server working, just testing edge cases. When I think I have all the quirks sorted out I will post a .livecodescript library stack, together with a testing stack. And also an updated Copy Files utility stack, which people might find useful for other things, like extracting all the image files from nested folders and transferring them somewhere, as well as its original purpose of restoring cgi-bin files after a webtalk update - can't resist adding bells and whistles.<br>\n<br>\nRichard: webtalk is not runrev or livecode or even OxT. Maybe it's what LivecodeHTML was supposed to be - write code in (what looks like) runrev, but produce html \"stacks\" executed in a browser. Anyway Tom is writing it from the ground up, sort of javascript and html to the metal if that terminology can be stretched. I wanted a way to execute server-side scripts, eg python or livecodeserver from a webtalk \"stack\"; that's when I ran across this JSON  gap in LCServer. <br>\n<br>\nSo even if you were writing classic desktop stacks, you couldn't send a JSON to  LCServer, although as you say in that case if the objective is just to transfer an array you could use eg arrayEncode/Decode to transport it. A rather strange deficiency in my view; I guess LCServer has been pretty much ignored over there for some years.",
+   "id": 19858,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-12T23:24:58+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9288\" rel=\"nofollow ugc noopener\">JSON.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(30.8 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here are my promised JSON &lt;&gt; LC array handlers<br>\n<br>\nThey are in the stack script for then attached testing stack<br>\n<br>\nIn the script my arrayToJSON is actually called arrayToJSON_Manual because I want to call the mergjson version to compare the results. my JSONToArray has that name, overriding calls to the built-in Bergson handler of that name.<br>\n<br>\nThe functionality mirrors that of the mergjson ones. So the arrayToJSON is called with three parameters<br>\n   the array to be converted<br>\n   a boolean to force arrays indexed 1..N to be translated as JSON objects; the default is false so it becomes a JSON array (what I call an ordered list): [item1,item2,..itemN]<br>\n   a boolean to output in prettyPrint<br>\n<br>\nIn each case, if an error occurs the output is empty, with the result containing an error message<br>\nThere are differences from the mergjson versions<br>\n    booleans, nulls and unquoted integers are handled better/correctly (IMHO)<br>\n    text values and keys in the array should be utf-8 encoded (mergjson appears to expect native encoding)<br>\n?currently an empty array produces an empty JSON with no error, whereas mergjson produces the string \"\" - maybe both are wrong as these are not valid JSON's, it should be {} or [] or empty with an error result ?<br>\n<br>\nI have tested with basic to nested to some edge case input arrays and JSON's including a few ill-formed JSON's but if interested readers could do some testing it would be appreciated.<br>\n<br>\nIf they check out Ok I will next post a livecodeserver library stack to implement them.",
+   "id": 19873,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-13T10:18:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "aargh auto-correct. Bergson was supposed to be mergjson.",
+   "id": 19874,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-13T10:20:24+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9289\" rel=\"nofollow ugc noopener\">JSON.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(31.23 KiB) Downloaded 43 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19874#p19874\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 13, 2026 10:20 am</span></cite>\naargh auto-correct. Bergson was supposed to be mergjson.\n</div></blockquote>\n\nHaha, I did wonder where Bergson was coming from.<br>\nJust tested, working well. - no errors, and seems like it's logical. I get your point about an empty array. I wonder if it should produce the JSON result of \"empty\", or \"null\", or some other callback - just in case people want to test for an empty array. Not sure - I'll leave that for your judgement as you are way ahead of me on this.<br>\n<br>\nAll I did do is change your text fields to hardcoded dark text where you have picked light coloured backgrounds for the fields.<br>\n<br>\nBut great work! It seems this needed bridge was missed from livecodeserver - so this is excellent for anyone using livecode server with JSON arrays.",
+   "id": 19875,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-13T10:32:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19858#p19858\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Feb 12, 2026 11:24 pm</span></cite>\nRichard: webtalk is not runrev or livecode or even OxT. Maybe it's what LivecodeHTML was supposed to be - write code in (what looks like) runrev, but produce html \"stacks\" executed in a browser. Anyway Tom is writing it from the ground up, sort of javascript and html to the metal if that terminology can be stretched. I wanted a way to execute server-side scripts, eg python or livecodeserver from a webtalk \"stack\"; that's when I ran across this JSON  gap in LCServer.</div></blockquote>\nAh, I think I see. Thank you. So if I understand the setup, you're building on the experimental WebTalk, which would explain why oxTalk serialization functions aren't in place at the moment.<br>\n<br>\nWhile there are many benefits to using platform-native data structures (JSON and BSON and others are different for good reason), if the continued work with WebTalk is to migrate away from older xTalk conventions to adopt JavaScript-native ways, I can get behind that priority. It can serve a valuable role in helping xTalk folk move into native web tech in stages.",
+   "id": 19878,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-13T16:50:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The JSON functions had already been added to Webtalk. This was largely about getting livecodeserver to play ball.",
+   "id": 19880,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-13T17:10:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "For anyone planning on using my arrayToJSOn and JSONToArray handlers so far posted, please note that final versions are on hold for the moment:<br>\n1.  there is a bug in the handling of \\u&lt;4 hexdigits&gt; in a JSON value which needs to be fixed<br>\n2.  I want to think some more about a couple of Unicode issues. <br>\n<br>\nBack soon!",
+   "id": 19988,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-15T22:36:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Hey, I know this thread was about WebTalk until it drifted (like so many topics here  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), but as I was going through some of Mark Smith (RIP 2012 Mark Smith, because there's two Mark Smith that have been in the xTalk community), I realized he did a small JSON&lt;&gt;Array library in RunRev Transcript (aka LCS, aka xTscript) way back when. I have a GitHub repo with a bunch of his stacks, but I figure it might help to post his libJSON here: <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9416\" rel=\"nofollow ugc noopener\">libJson.rev</a></dt>\n\t\t\t\t\t\t<dd>(30.37 KiB) Downloaded 48 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nTested only briefly but it seems to work fine still. While he was still alive Mark generously released these stacks as MIT license, so we can do whatever we want with them! Thank you for all of your excellent work Mark!<br>\n<br>\nTurns out Monte used the same exact handler names (JSONtoArray and ArrayToJSON) as Mark did, so it's almost a replacement already. I wonder if that was intentional on Montes part? It would be Ironic if one replaced the other, and then the other replaced the first again. <br>\n<br>\nThe function parameters are a bit different. Monte's version uses a back-end compiled external (which needs an Apple Silicon build) for 'maximum speed' (should speed test both versions). Mark's is pure xTalk but does UTF-8 conversions which are probably are not needed now, because he wrote his library before ubiquitous/full Unicode support was added to the engine, so that could maybe yield speed gains. Mark's has a separate 'make pretty' JSON formatting handler, could combine handlers together to make functionally equivalent to Monte's version.",
+   "id": 20142,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T05:02:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks for that find Paul. Actually it appeared just as I was writing the following post, announcing my own versions!!<br>\nSo here are my final candidate versions of arrayToJSON_manual and JSONToArray_manual, as handlers in the script for the attached stack for testing. All bugs that I know of have been squashed, and I am satisfied with Unicode handling, unless I can be apprised otherwise.<br>\n<br>\nBefore I come to that however I have a few observations about some webtalk basics which came up while looking at edge cases:<br>\nIn OxT, the commands<br>\nput (1 = \"1\")<br>\nput (true = \"true\")<br>\nput (false = \"false\")<br>\nput (1.0 = \"1\")<br>\nput (1+2 = 3)<br>\nput (null =numToChar(0))<br>\nall produce the result true<br>\n<br>\nIn webtalk they are all either false or throw errors. <br>\nput (1 = \"1\") -&gt; Error evaluating arithmetic expression<br>\n while    <br>\nput 1 = \"1\" -&gt; true<br>\n   the difference being those enclosing parentheses<br>\nBut by contrast<br>\nput true = \"true\" -&gt; true <br>\nwhile<br>\nput (true = \"true\") -&gt; false <br>\n   with no error in this case<br>\n<br>\nThis would get us back to the discussion about what parenthetical expressions around tokens should mean - grouping an expression to be evaluated and/or parameter delimiter's to be passed - and I don't want to  go there again EXCEPT that,  whether you take Tom's line or mine (* see below) about command (...) syntax,  the above looks to me like inconsistent behaviour. Further, consider<br>\nput (null = numToChar(0)) -&gt; numToChar requires a number between 0 and 255 <br>\n     eh what? <br>\nI think this indicates an internal parsing problem, rather than a user syntax error. <br>\nUnder Tom's interpretation I would have expected both<br>\nput (1 = \"1\")<br>\nand<br>\nput (true = \"true\")<br>\nto produce an error, and the error to be \"Expected comma, got =\" or something similar  <br>\n<br>\nNext:<br>\nIt appears null is not a reserved word in webtalk<br>\nput null = numToChar(0) -&gt; false <br>\nput 17 into null does not produce an error<br>\nwhich is not a problem.  Perhaps however having null as a reserved word, with value numToChar(0), could have its uses?? But could it also open those nasty cans and barrels, and not be worth the biscuit, to throw in one more metaphor ??<br>\n<br>\nAnd lastly one small bug: in both webtalk and OxT<br>\nput \"1\" + 2 -&gt; 3<br>\nBut in webtalk<br>\nput \"1\"+\"2\" -&gt; 1\"+\"2<br>\nwhich is pretty clearly wrong.<br>\n<br>\nBack to JSONs:<br>\n<br>\nI had originally intended my arrayToJSON and JSONToArray handlers to be encoding agnostic, but more thought convinced me that, at least by default, they should follow the spec for JSON (encoding should be utf8) and follow the existing LC mergsjon handlers in that input should be native (by which I mean LC-native encoding which is not utf-anything, but an opaque platform-dependant encoding). But for convenience I add a couple of optional parameters to mergjson's:<br>\narrayToJSON (pArray,pForceObject,pPrettyPrinting,pInputNative,pOutputUTF8)<br>\n      the last two being true by default; but you might be given an array already with utf8 encoded text, for example from a database, or you might want to output JSON-like text in native encoding for editing in LCServer before transmitting.<br>\nJSONToArray (pJSON, pInputUTF8, pOutputNative)<br>\n     with similar uses for the optional encoding parameters, true by default<br>\nApart from these differences from the LC mergjson routines there are a couple of other minor differences concerning null and boolean literals, the handling of \\u0000 or null characters in array text (mergsjon throws a wobbly),  the output from empty input and the handling of invalid JSON input (continue the handler with an error in the result versus throw an exception). As this post is getting too long I point the interested reader to the comments in the stack script. <br>\n<br>\nThere will also be edge-case differences from Tom's webtalk arrayToJSON and JSONToArray, eg the output from  empty input, but the only one I'd like to raise with Tom is<br>\nput \"{1:null}\" into tJSON<br>\nput JSONTOArray(tJSON)<br>\nthinks tJSON is not a valid JSON. Well it certainly is allowed in the spec as a valid JSON. This may be a javascript bug/feature, although it does handle \\u0000 in a value string correctly so I am bit mystified where this came from.<br>\n<br>\n<br>\n<br>\n* Note for those coming in late or totally confused about the \"previous discussion\":<br>\nI would summarise my approach (and the one taken in OxT) to be<br>\n    the syntax for calling a command is different from that for a function<br>\n    a function call must be followed by a ( then a comma separated list of parameters then the closing ), <br>\n        and the return value must be used - that is a single line <br>\nfunctionName(pParam)<br>\n         will throw an error<br>\n    within the enclosing parentheses for a function call, parentheses indicate a grouping of tokens<br>\n    a command does not have parentheses enclosing its list of parameters<br>\n    so any parentheses indicate a grouping<br>\n    ie commandname (a,b),c passes two parameters, the first of which is the string a,b (since , is  a string constructor as well as an itemdelimiter)<br>\n    while commandName (a,b,c) passes just one parameter<br>\nTom's approach, the one taken in webtalk (if I may presume, and I may have this wrong, please correct me Tom)<br>\n   commands are the same as functions<br>\n   so the first ( if any in a call indicates an enclosing list of all its parameters<br>\n   so commandName (a,b,c) passes 3 parameters<br>\n   and commandname (a,b),c is a syntax error<br>\n      but (Tom?) one could write commandname ((a,b),c) to pass 2 parameters the first being a,b ? Will this parse?<br>\nEither approach is viable, as long we remember which is which. <br>\nThe fact that in OxT under the hood commands can return a value (in the result)  muddies the waters somewhat.",
+   "id": 20160,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T19:15:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Paul: actually this thread really is not so far OT - because I am not suggesting one replace the OxT built-in JSON converters with mine (or Mark's). They would in the first instance be intended to be distributed in the webtalk cgi-bin directory as a library to facilitate webtalk / LC Server interaction. Though I will certainly be adding them to my own server cgi-bin directory for LC client / LC Server interaction !",
+   "id": 20161,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T19:33:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "on mousedown<br>\n<em class=\"text-italics\">   -- OLD RESULTS<br>\n   /*<br>\n   put (1 = \"1\") --&gt; Error evaluating arithmetic expression<br>\n   put 1 = \"1\" --&gt; true<br>\n   put true = \"true\" --&gt; true<br>\n   put (true = \"true\") --&gt; false<br>\n   put (null = numToChar(0)) -- Error: numToChar requires a number between 0 and 255<br>\n   */</em><br>\n   <br>\n   put (1 = \"1\") -- now outputs \"true\"<br>\n   put 1 = \"1\" -- now outputs \"true\"<br>\n   put true = \"true\" -- now outputs \"true\"<br>\n   put (true = \"true\") -- now outputs \"true\"<br>\n   put (null = numToChar(0)) -- outputs \"false\"<br>\nend mousedown<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9422\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 20.05.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 20.05.27.png (45.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9423\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 20.18.27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 20.18.27.png (62.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20160#p20160\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 7:15 pm</span></cite>\nEither approach is viable, as long we remember which is which. \n</div></blockquote>\nWell, you really will confuse it with something like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9424\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 20.34.52.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 20.34.52.png (28.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20160#p20160\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 7:15 pm</span></cite>\nThe fact that in OxT under the hood commands can return a value (in the result)  muddies the waters somewhat.\n</div></blockquote>\n\nyes, and this has always been the case. Rightly or wrongly. .\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9425\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 20.42.36.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 20.42.36.png (37.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIn webtalk, I made it available for the simple reason that people might expect it to work in a similar way. Or at least have a similar equivalent. <br>\n<br>\nIt's only a function in webtalk which enforces you absolutely use a return statement.",
+   "id": 20162,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T19:49:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Having said that, I wonder if it's possible to get this:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=9424\" class=\"postimage\" alt=\"Image\"><br>\n... to NOT return an error (because it should be able to work out it's part of the same item, just because the quotes are missing)...",
+   "id": 20163,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T21:40:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes... 15 minutes work, but now it can also handle unquoted parameters.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9426\" class=\"postimage\" alt=\"Screenshot 2026-02-20 at 21.55.35.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-20 at 21.55.35.png (60.46 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou'll also notice, I fixed the parameter colouring on <strong class=\"text-strong\">var1</strong> and <strong class=\"text-strong\">var2</strong> (both params on the custom handler).",
+   "id": 20164,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T21:57:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20160#p20160\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 7:15 pm</span></cite>\nThere will also be edge-case differences from Tom's webtalk arrayToJSON and JSONToArray, eg the output from  empty input, but the only one I'd like to raise with Tom is<br>\nput \"{1:null}\" into tJSON<br>\nput JSONTOArray(tJSON)<br>\nthinks tJSON is not a valid JSON. Well it certainly is allowed in the spec as a valid JSON. This may be a javascript bug/feature, although it does handle \\u0000 in a value string correctly so I am bit mystified where this came from.\n</div></blockquote>\n\nHmm, {1:null} is valid JSON? I didn't think it was — JSON requires object keys to be quoted strings. {1:null} is not valid JSON per the spec; {\"1\":null} would be (as far as I understand it).<br>\n<br>\nI was going by the spec (<a href=\"https://www.rfc-editor.org/rfc/rfc8259#section-4\" class=\"postlink\" rel=\"nofollow ugc noopener\">RFC 8259</a>) which requires object keys to be quoted strings, so {\"1\":null} is the correct form in my opinion. JavaScript's \"JSON.parse\" will reject {1:null} with a syntax error, which is correct (in my opinion).<br>\n\n<blockquote class=\"uncited\"><div>An object is an unordered collection of zero or more name/value pairs, where a name is a string\" .</div></blockquote>\n...and Section 7 defines a string as beginning with a \" (double-quote)<br>\n<br>\nAlso, if it helps:<br>\nStack Overflow \"<a href=\"https://stackoverflow.com/questions/949449/do-the-json-keys-have-to-be-surrounded-by-quotes\" class=\"postlink\" rel=\"nofollow ugc noopener\">Do the JSON keys have to be surrounded by quotes?</a>\" - seems to clarify it quite well, quotes the spec, (and has upvotes)",
+   "id": 20167,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T22:22:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I was going on <br>\n<br>\n<a href=\"https://www.json.org/json-en.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.json.org/json-en.html</a><br>\n<br>\nwhich allows a value to be an an object, and array, a quoted string OR a literal number, boolean true, false, or null",
+   "id": 20168,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T22:51:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, yes - a value can be all of those things, but I gather a JSON key is a different matter.",
+   "id": 20169,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T22:54:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Oh sorry, you were saying the key has to be quoted. Yes I agree, my question should have been about<br>\n{\"1\":null}<br>\nand that is indeed accepted by webtalk. So twice sorry. mea culpa, mea secunda culpa.",
+   "id": 20170,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-20T23:10:50+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9430\" rel=\"nofollow ugc noopener\">JSON Library.livecodescript</a></dt>\n\t\t\t<dd><em>/Users/neville/Sites/webtalk/cgi-bin/arrayExchange.lc<br>/Users/neville/Sites/webtalk/cgi-bin/JSON Library.livecodescript<br>/Users/neville/Sites/webtalk/cgi-bin/loadExternals.lc</em></dd>\t\t\t<dd>(24.51 KiB) Downloaded 35 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So thanks Tom for the update on parenthetised parameters ...<br>\n<br>\nAs to my updates<br>\nI attach <br>\nJSON Library.livecodescript<br>\nThis install my handlers. It can be place *either* into the webtalk cgi-bin directory *or* in the main LC Server cgi-bin.<br>\n<br>\nAlso a script<br>\nloadExternals.lc<br>\nto be placed in the webtalk cgi-bin. This snippet will try to find external libraries such as the above (a database library to come soon) and then start using that stack. Any .lc script which needs the library handlers - such as your arrayExchange.lc - should place a line<br>\ninclude \"loadExternals.lc\"<br>\nanywhere in the script before calling a handler. The snippet can be customised by the user (I envisage library stacks might want to be organised into subfolders.<br>\n<br>\nWith these additions and modified arrayExchange.lc, your lc-jsontest.json stack now works (modulo in complete not found), at least for the simple array exchanged. With the small caveat that the output is<br>\n{\"age\":\"\\\"30\\\"\",\"name\":\"Alice\"}<br>\nwith extra escaped quotes. They must be coming from my end. My handler is suppose to output a number value unquoted. If the input at your end has unquoted 30 then I get<br>\n{\"age\":\"30\",\"name\":\"Alice\"}<br>\nMore testing with more complex arrays and JSONs to be undertaken, including unicode stressing.",
+   "id": 20171,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T00:01:33+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9431\" rel=\"nofollow ugc noopener\">zipped attachments.zip</a></dt>\n\t\t\t\t\t\t<dd>(9.16 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "don't know what happened with those attachments. Let me try again, doesn't seem to like .lc extensions anymore. I will package them",
+   "id": 20172,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T00:06:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The extra escaped quotes was a simple fix. But currently unicode text won't transfer using the arrayExchange code ---it looks like the text may be being text utf8 decoded twice or some such. But it clearly demonstrates the basics are in place. I will write something to do my own testing.",
+   "id": 20176,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T06:56:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20170#p20170\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Feb 20, 2026 11:10 pm</span></cite>\nOh sorry, you were saying the key has to be quoted. Yes I agree, my question should have been about<br>\n{\"1\":null}<br>\nand that is indeed accepted by webtalk. So twice sorry. mea culpa, mea secunda culpa.\n</div></blockquote>\n\nNo problem at all. Don't worry, I just thought I was going mad (although, won't have been for the first time).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"><br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20172#p20172\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 21, 2026 12:06 am</span></cite>\ndon't know what happened with those attachments. Let me try again, doesn't seem to like .lc extensions anymore. I will package them\n</div></blockquote>\n\nThanks for this. I've added those files to the cgi-bin folder, so at least it's current when I produce <a href=\"https://www.tsites.co.uk/sites/webtalk/#recentupdates\" class=\"postlink\" rel=\"nofollow ugc noopener\">my next version of WT</a>.<br>\n<br>\nNow, I'm going to ask a silly question. Because I want to shake the shackles of the name \"livecode\" as much as possible, is there any reason we can't use \"oxtscript\" instead of \"livecodescript\" in filenames?<br>\n<br>\nOXT Lite seems to load it happily:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9435\" class=\"postimage\" alt=\"Screenshot 2026-02-21 at 09.03.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-21 at 09.03.53.png (152.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20177,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T07:09:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>Now, I'm going to ask a silly question. Because I want to shake the shackles of the name \"livecode\" as much as possible, is there any reason we can't use \"oxtscript\" instead of \"livecodescript\" in filenames?\n</div></blockquote>\n\nshouldn't think so. It's possible the htacess file for the users server might need updating - certainly .lc extension has to be enabled similarly to .py, can't remember whether .livecodescript needs to be recognised. I shall look into into ...",
+   "id": 20183,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T09:41:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I can't see any reference to livecodescript in my https.config file, just .lc<br>\n<br>\nIf this group ever really got seriously interested in the server version of LCE, which I presume was gifted under the same provisions as the Community Edition, - and I would urge readers our do so because I think it is a great opportunity - then maybe we might some day have our own server edition OxTServer.cgi in which case the https config or htacess file would need an insertion. But as far as I can see library stacks can have any extension. I shall try it out in the next version of JSON Library.oxtscript",
+   "id": 20185,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T09:58:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "No luck, just changing the name to JSON Library.oxtscript doesn't work.  livecodeserver may not be recognising .oxtscript as a stack. If so one could need to recompile the server because I don't know that there are preferences one can set. But LC opens stacks don't have to have .rev or .livecode or .livecodescript for them to recognised as stacks ...<br>\n<br>\nMaybe there is something one can do... Paul, any suggestions?",
+   "id": 20186,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T10:14:29+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9437\" rel=\"nofollow ugc noopener\">JSON Library.oxtscript</a></dt>\n\t\t\t\t\t\t<dd>(24.45 KiB) Downloaded 31 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Belay that - I mis-typed the name of library file in loadExternals.lc<br>\n<br>\nYes it works fine, no problem. The stack is now officially<br>\nJSON Library.oxtscript",
+   "id": 20188,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T10:23:04+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9438\" rel=\"nofollow ugc noopener\">loadExternals.lc.zip</a></dt>\n\t\t\t\t\t\t<dd>(717 Bytes) Downloaded 27 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and of course you will need the updated<br>\nloadExternals.lc",
+   "id": 20189,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T10:26:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Looks like Unicode transfer is working - it seems the html header setting a charSet utf8 is doing a utf8-encode of the  json output before it sends it over the wire back to webtalk ... but of course it was already utf8 as a good json should be. How prescient of me to provide the optional encoding parameters!<br>\n<br>\nif I use <br>\narrayToJSON(pArray,true,true,true, false) <br>\nat the server end [the final false requesting output the JSON in native encoding not utf8], then what is received by webtalk is correct. Yay.",
+   "id": 20191,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T11:08:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20191#p20191\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Feb 21, 2026 11:08 am</span></cite>\nif I use <br>\narrayToJSON(pArray,true,true,true, false) <br>\nat the server end [the final false requesting output the JSON in native encoding not utf8], then what is received by webtalk is correct. Yay.\n</div></blockquote>\n\nExcellent news! Glad it's working, and great work <img src=\"https://www.tsites.co.uk/otherstuff/thumbsup-small.png\" class=\"postimage\" alt=\"Image\"><br>\nNow the next question would be of course, can we have some examples of this in action (never satisfied am I  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )",
+   "id": 20196,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T15:36:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "put \"ü<img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">\" into aa[\"name\"]<br>\nput arrayToJSON(aa) into tJSON<br>\nput runScript(testExchange.lc,tJSON)<br>\n--&gt;<br>\n{<br>\n  \"convertedArray\": {<br>\n    \"name\": \"ü<img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">\"<br>\n  },<br>\n  \"the result\": \"\",<br>\n  \"received\": \"{\\\"name\\\":\\\"ü<img alt=\"😀\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg\">\\\"}\"<br>\n}<br>\n<br>\nput empty into aa[\"1\"]<br>\nput arrayToJSON(aa) into tJSON<br>\nput runScript(testExchange.lc,tJSON)<br>\n--&gt;<br>\n{<br>\n  \"convertedArray\": {<br>\n    \"1\": \"\"<br>\n  },<br>\n  \"the result\": \"\",<br>\n  \"received\": \"[\\\"\\\"]\"<br>\n}<br>\n<br>\nput \"17\" into aa[a]<br>\nput \"23\" into aa<strong class=\"text-strong\"><br>\nput \"54\" into bb[c]<br>\nput aa into bb[d]<br>\nput arrayToJSON(bb) into tJSON<br>\nput runScript(testExchange.lc,tJSON)<br>\n--&gt;<br>\n{<br>\n  \"convertedArray\": {<br>\n    \"c\": 54,<br>\n    \"d\": {<br>\n      \"b\": 23,<br>\n      \"a\": 17,<br>\n      \"1\": \"\"<br>\n    }<br>\n  },<br>\n  \"the result\": \"\",<br>\n  \"received\": \"{\\\"c\\\":\\\"54\\\",\\\"d\\\":{\\\"1\\\":\\\"\\\",\\\"a\\\":\\\"17\\\",\\\"b\\\":\\\"23\\\"}}\"<br>\n}<br>\n     the extraneous key 1 is left over from the the previous input since I didn't clear aa?? , and the msgbox retains its context??  (tho \"name\" key wasn't retained, context must have changed between these uses), which is convenient --- and which is not convenient because:<br>\ndelete variable aa[1]<br>\n--&gt;<br>\nError: Unknown command: delete variable aa[1]<br>\n     there isn't any nice way to get rid of an array key if this command isn't available<br>\n<br>\nput empty into aa<br>\nput arrayToJSON(aa) into tJSON<br>\nput runScript(testExchange.lc,tJSON)<br>\n--&gt;<br>\nError: arrayToJson: \"aa\" is not an array<br>\n      that's fine. webtalk doesn't accept an empty array as valid which its correct; mergjson and mine do just as a convenience (with an error in the result)<br>\n<br>\nput arrayToJSON(empty) into tJSON<br>\n--&gt;<br>\nError: arrayToJson: variable \"empty\" not found<br>\n     definitely an error, but the error message is a bit off<br>\n<br>\nBUT<br>\nput arrayToJSON(\"hello\") into tJSON<br>\nput runScript(testExchange.lc,tJSON)<br>\n--&gt;<br>\n{<br>\n  \"convertedArray\": \"\",<br>\n  \"the result\": \"Error: not a JSON (character 1 illegal) arrayToJSON(\\\"hello\\\")\",<br>\n  \"received\": \"arrayToJSON(\\\"hello\\\")\"<br>\n}<br>\n<img alt=\"⚠️\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/26a0.svg\"> {<br>\n  \"convertedArray\": \"\",<br>\n  \"the result\": \"Error: not a JSON (character 1 illegal) arrayToJSON(\\\"hello\\\")\",<br>\n  \"received\": \"arrayToJSON(\\\"hello\\\")\"<br>\n}<br>\n    Why is webtalk accepting \"hello\" as an array, if \"\" is not an array. <br>\n    I am not sure where that warning icon is coming from ??<br>\n<br>\nThe script of testExchange.lc is</strong>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;?lc\n    set the errorMode to \"inline\"\n\tput header \"Content-Type: text/plain; charset=utf-8\"  \n    set the outputLineEndings to \"lf\"\n \t \n \t include \"loadExternals.lc\"\n \t \n \t put $_GET[\"string\"] into tutf8Data\n \t --convert to native\n \t put textDecode(tutf8Data,\"utf8\") into tnativeData\n \t \n \t -- convert to array using encoding defaults: in utf8 out native\n \t put JSONTOArray(tutf8Data,false) into aa[\"convertedArray\"]\n \t put the result into aa[\"the result\"]\n \t put tutf8Data into aa[\"received\"]\n \t \n \t --convert back to array using in native, out native (because html will convert to utf8)\n \t put arrayToJSON(aa,true,true,true,false) into tJSON\n\n     if the result is not empty then put return &amp; \"arrayToJSON error:\" &amp;&amp; the result after tJSON\n     \n \t put tJSON\n?&gt;\n\n</code></pre></div>",
+   "id": 20204,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T21:35:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "apologies for the screaming (where did the emboldened text come from?)",
+   "id": 20205,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-21T21:36:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Small correction to the testExchange.lc code. Functionally the same but I had the logic of the encoding back to front based on an incorrect assumption about the html transfer, it worked but it wasn't the logical way to do it<br>\n\n<blockquote class=\"uncited\"><div>\n&lt;?lc<br>\n    set the errorMode to \"inline\"<br>\n\tput header \"Content-Type: text/plain; charset=utf-8\"  <br>\n        set the outputLineEndings to \"lf\"<br>\n \t <br>\n \t include \"loadExternals.lc\"<br>\n \t <br>\n \t put $_GET[\"string\"] into tutf8Data<br>\n \t --convert to native<br>\n \t put textDecode(tutf8Data,\"utf8\") into tnativeData<br>\n \t <br>\n \t -- convert to array using encoding defaults: in utf8 out native<br>\n \t put JSONToArray(tutf8Data) into aa[\"convertedArray\"]<br>\n \t put the result into aa[\"the result\"]<br>\n \t put tnativeData into aa[\"received\"]<br>\n \t <br>\n \t --convert back to array using defaults in native, out utf8 <br>\n \t put arrayToJSON(aa,true,true) into tJSON<br>\n<br>\n     if the result is not empty then put return &amp; \"arrayToJSON error:\" &amp;&amp; the result after tJSON<br>\n     <br>\n \t put tJSON<br>\n?&gt;<br>\n\n</div></blockquote>",
+   "id": 20210,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-22T06:31:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So on to writing a Database Access Library.<br>\n<br>\nIn thinking about this I realise there are a very large number of functions required; one only has to look at the OxT dictionary for revDB and database handlers. We need open/connect and close database, login authorisation for protected databases, query and cursor handlers, metadata info about the tables etc.<br>\nOn could could write .lc and .py library scripts for the server end, and expect the user to do things like<br>\n   put runScript(dbAcess.lc,myJSON)<br>\nwhere myJSON has first been packaged to provide which the required action (open,query etc) and  all parameters; and then parse the returned output. But this is rather opaque and would take the fun out of writing db stuff.<br>\nCleaner would be to provide handlers<br>\n  dbOpen<br>\n  dbQuery<br>\n  etc, etc<br>\nwhich do the pre- and post- packaging<br>\nI am not about to ask Tom to make these built-in handlers! Or even just one dbAcess(inputArray) handler. webtalk is now mature enough that one should be able to write these in webtalk itself - but also to hide the gory details in a webtalk library on the webtalk/client side.<br>\nAnd of course this is not just an issue for database access to a remote server. We all have re-usable script routines that rarely need editing and don't belong in the main stack script, cluttering it up and making it unreadable, but use time and time again. Read Modular design. An easy approach in OxT is to write a library stack and call \"start using stack\". And for deeper integration using backscripts.<br>\n<br>\nThis raises two issues<br>\n 1.  start using stack is not implemented<br>\n          [If accessing a script within the.json is difficult,and we can't have multiple open stacks, then how about an invisible button, of a new type \"library\", which when initialised inserts its script into the message path]<br>\n      What about front scripts and back scripts to modify existing behaviour rather adding functionality?? I have only rarely used these in anger but they are powerful features in OxT<br>\n<br>\nand if 1 is solved<br>\n2. How to distribute library stacks/scripts (and more generally client-side javascript extensions? - but that may be an another story and a red herring here) so that they come with new versions. Here I suggest we need another directory<br>\n\"Libraries\" or \"Scripts\" or \"Extensions\" or \"Resources/something\" [BTW maybe fonts, images and sounds should be subdirectories of Resources?]<br>\n<br>\nTom may already have thought about this ... (?) (I believe I saw something about html-extensions in the javascript parser, I don't know if Tom had this issue in mind)",
+   "id": 20260,
+   "notices": [],
+   "subject": "Modularisation, Libraries, Extensions...",
+   "time": "2026-02-23T03:50:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20260#p20260\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 3:50 am</span></cite>\nTom may already have thought about this ... (?) (I believe I saw something about html-extensions in the javascript parser, I don't know if Tom had this issue in mind)\n</div></blockquote>\n\nThat sounds good. I'm all for a reusable library, rather than cluttering up the main interpreter.<br>\nYou are right, I did make inroads into this previously.<br>\n<br>\nI have a HyperTalk Extender module currently.<br>\nThis is in: hypertalk-extender.js<br>\n<br>\nAnyone opening that file in a browser, don't worry about the other javascript in there - the bit that looks familiar to xTalk scripting will be on line 28:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// myCommand sample script\nHyperTalkExtender.registerScript('myCommand', [\n    'get item 1 of the long date',\n    'put it into tResult'\n]);</code></pre></div>\n\nYou can see, this registers the command myCommand.<br>\nIt gets item 1 of the long date and returns that.<br>\n<br>\nThen we call that function using:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get hte_myCommand\nput it</code></pre></div>\n\nAs I say, I made inroads into it - it's limited to the get form only at the moment, but in theory we could place any command name in this file and have a reusable library.<br>\nThis predates before I'd set up proper handlers and functions, so it could do with me updating it now.<br>\nHowever, it proves how it's doable - a reusable library.<br>\n<br>\nThe prefix \"hte_\" goes before the command name we run (this is so the interpreter knows it's a \"<span>H</span>yper<span>T</span>alk<span>E</span>xtender\" function). That was my thinking at the time.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20260#p20260\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 3:50 am</span></cite>\nand if 1 is solved<br>\n2. How to distribute library stacks/scripts (and more generally client-side javascript extensions? - but that may be an another story and a red herring here) so that they come with new versions. Here I suggest we need another directory<br>\n\"Libraries\" or \"Scripts\" or \"Extensions\" or \"Resources/something\"\n</div></blockquote>\n\nI'm happy for you to attach those kind of things here, so I can look through them, and add them to webtalk as applicable.<br>\nAs you will see by the hte_ extender method, you can't just have a folder of \"plugins\" for example - and let the interpreter auto-discover them. That won't work because of restrictions. You need to directly specify their name in the javascript. That WILL work, because the browser considers this being written by the original javascript author, not loaded ad-hoc.<br>\nWhat I mean by that, is you can't just throw \"myFunctions.js\" into a plugins folder and expect it to be loaded.<br>\nHowever, you could write functions into hypertalk-extender.js, and these can be called from within WT - although, as mentioned above, I think I'll revisit and refine that quite a bit.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20260#p20260\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 3:50 am</span></cite>\n[BTW maybe fonts, images and sounds should be subdirectories of Resources?]\n</div></blockquote>\n\nI'm happy to keep subfolders like these at top-level, root of the webtalk directory. I think they are self-explanatory what they are at a glance that way. If I use a resources directory, I'd also have to change lots and lots of lines of code to do that. Plus it would also break many existing scripts/stacks (probably most/all of them in the 'live demos' section on the webtalk page), so a lot of pain for little gain (in my opinion).",
+   "id": 20261,
+   "notices": [],
+   "subject": "Re: Modularisation, Libraries, Extensions...",
+   "time": "2026-02-23T05:00:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Additional to that above though, I'm keen for Webtalk to not be some kind of database-obsessed mySQL tool.<br>\nYes, it would be a handy function to have - don't get me wrong (and I appreciate you developing that side of it, as it's not my forte), so that's why I'm also in favour of this being a modular addition - rather than something hardwired into the interpreter at every twist and turn.",
+   "id": 20263,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-23T06:22:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20260#p20260\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 3:50 am</span></cite>\n[a Database Access Library]<br>\nIn thinking about this I realise there are a very large number of functions required; one only has to look at the OxT dictionary for revDB and database handlers. We need [...]\n</div></blockquote>\n\nI spent the last decades writing &amp; maintaining various quite DB heavy business applications, and all I ever needed was:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>- revdb_connect / revOpenDatabase\n- revdb_connectionErr / revDatabaseConnectResult\n- revdb_disconnect / revCloseDatabase\n\n- revdb_queryList / revDataFromQuery\n- revdb_execute / revExecuteSQL</code></pre></div>\n\nWhat's offered else by the language are just shortcuts, and some of 'em are \"not so well done\". Above functions are well enough to do any heavy DB work, for me. <br>\n<br>\nGetting SSH tunnel connections to MariaDB/ PostgreSQL work fast &amp; reliable would be much more important, IMHO.<br>\n<br>\nJust my 2 coins.",
+   "id": 20271,
+   "notices": [],
+   "subject": "Re: Modularisation, Libraries, Extensions...",
+   "time": "2026-02-23T09:47:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>I'm keen for Webtalk to not be some kind of database-obsessed mySQL tool.</div></blockquote>\n\nBut of course <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\">. I'm obsessed with it at the moment, but just until I get it done. I'd like you not to have to think specifically about databases at all... <br>\n<br>\n...rather general strategies for a) modular code b) libraries of extensions and how to distribute them. I could envisage people might develop libraries for infinite precision number theory or image manipulation or animation or sockets or ai-chat access or farnarkling .... that would be of interest to other users: there should be a convenient way for such a code library  to installed without having to manually copy and paste the whole script into one's own stack script, and that goes also for one's one package of favourite routines --  hopefully just drop a file into a specific folder and start using it. And the most generally useful such libraries distributed with webtalk. <br>\n<br>\n[again noting that if that specific 'plugin' folder has to be within the webtalk directory due to browser sandboxing restrictions, then user's files will be overwritten by a version update which is a nuisance, but so be it. I'm not sure if your recent remark hints that could be relaxed somewhat, although it seems you were talking only about javascript extensions - I wasn't, just pure webtalk scripts. I presume handlers in those would be executed under the browser owner www permissions] <br>\n<br>\nAs for getting handlers into the message path, the hte_ command  extension is the mechanism I was looking for.  I'll try it out. <br>\nDo they override existing commands (ie does the parser search them first?) Which prompts the question, can commands be unregistered? <br>\n<br>\nRe my throw-away line about cleaning up the directory structure for webtalk, yes  if it is too late then it really matters not one whit.",
+   "id": 20274,
+   "notices": [],
+   "subject": "Re Modularisation, Libraries and extensions",
+   "time": "2026-02-23T09:55:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi axwald<br>\n\n<blockquote class=\"uncited\"><div>\nWhat's offered else by the language are just shortcuts, and some of 'em are \"not so well done\". Above functions are well enough to do any heavy DB work, for me.\n</div></blockquote>\n\nYep I'd pretty much agree with that. When setting up a db a couple of shortcuts like ColumnNames can be useful. I'd be thinking of putting those things into a portmanteau metadata  array function, as why not? It's still a slew of functions, even if my claim of a \"very large number\" was an exaggeration.<br>\n<br>\nSSH túnnel connections etc are beyond this bear of little brain - and I rather suspect may be beyond the reach of a browser context (would one not run into that pesky execution owner problem?) Perhaps you were talking of OxT rather than webtalk?<br>\n<br>\nBut I'll tell what we will need - a python version of the DatabaseAccess.lc library. Any takers?",
+   "id": 20275,
+   "notices": [],
+   "subject": "Re: Modularistaion, Libraries and extensions...",
+   "time": "2026-02-23T10:12:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There's quite a bit to unpick here, but here goes:<br>\n<br>\nThe <img alt=\"⚠️\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/26a0.svg\"> -- my fault, I left it in main.js<br>\nI think that's the only place I'd added it. I was experimenting with making errors more visible to the user, but I decided against it. For the reason that it causes errors (ironically!). I think that's why the \"hello\" might have been interpreted as an array incorrectly. (oops)<br>\n<br>\nI'm in the process of implementing a method of deleting an array key from a variable. (working on that now).<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put \"value1\" into aa[1]\n   put \"value2\" into aa[2]\n   -- test outputs\n   put aa[1]\n   put aa[2]\n   -- now we do the deletion of the array key\n   delete variable aa[1]\n   put aa[1] -- should be empty\n   put aa[2] -- should output \"value2\"\nend mousedown</code></pre></div>\n\nI've also modified the hte_ commands to take variables as inputs (the same way you'd pass things to functions), because they were blind to that previously.<br>\n<br>\nEdit, have added to the \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a>\"<br>\n<br>\nHere's a <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/delete-array-key.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo of deleting an array key</a>.<br>\nand, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/hte_tests.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">passing variables to the extender</a>.",
+   "id": 20278,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-23T13:32:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "axwald",
+   "author_id": 81,
+   "html": "Hi,\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20275#p20275\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 10:12 am</span></cite>\n[...] When setting up a db a couple of shortcuts like ColumnNames can be useful. [...]</div></blockquote>\nIt's nice to have, yep, but usually you'd just fire up your DB manager &amp; have it at your fingertips. Or, in MariaDB/ MySQL at least, you just query:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>SELECT `COLUMN_NAME` FROM `information_schema`.`COLUMNS` \nWHERE `TABLE_NAME` = 'myTableName' ORDER BY `ORDINAL_POSITION`;</code></pre></div>\n;-)<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20275#p20275\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 10:12 am</span></cite>\nSSH túnnel connections etc are beyond this bear of little brain - and I rather suspect may be beyond the reach of a browser context [...] Perhaps you were talking of OxT rather than webtalk?</div></blockquote>\nOMG, I didn't realize where we are - sry, will crawl back beneath my lurker stone.<br>\n<br>\nHave fun!",
+   "id": 20281,
+   "notices": [],
+   "subject": "Re: Modularistaion, Libraries and extensions...",
+   "time": "2026-02-23T17:44:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=81\" rel=\"nofollow ugc noopener\">axwald</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20281#p20281\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 5:44 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20275#p20275\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 10:12 am</span></cite>\nSSH túnnel connections etc are beyond this bear of little brain - and I rather suspect may be beyond the reach of a browser context [...] Perhaps you were talking of OxT rather than webtalk?</div></blockquote>\nOMG, I didn't realize where we are - sry, will crawl back beneath my lurker stone.\n</div></blockquote>\nHilarious! Seriously - don't go back under your rock - input to make things better is greatfully received.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=81\" rel=\"nofollow ugc noopener\">axwald</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20281#p20281\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 5:44 pm</span></cite>\nHave fun!\n</div></blockquote>\nThat's the thing - I am.<br>\nMore fun than with OXT, - (accomplishing more than I ever could with OXT Lite).<br>\nAnd that's what the xTalk language should be: fun.<br>\n<br>\nSeriously (2): if Webtalk really isn't your thing (did you have an aversion to things in a browser? - honest question, can't remember) - then some suggestions (or even some fixes) to OXT Lite are equally appreciated.<br>\n<br>\nSo please don't disappear back to lurker-land! Helpful participation benefits everyone.",
+   "id": 20282,
+   "notices": [],
+   "subject": "Re: Modularistaion, Libraries and extensions...",
+   "time": "2026-02-23T18:28:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20274#p20274\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 9:55 am</span></cite>\nBut of course <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":-)\" title=\"Smile\">. I'm obsessed with it at the moment, but just until I get it done. I'd like you not to have to think specifically about databases at all... \n</div></blockquote>\n\nI'd second that - I'd like to not to have to think about databases at all too!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 20283,
+   "notices": [],
+   "subject": "Re: Re Modularisation, Libraries and extensions",
+   "time": "2026-02-23T18:31:47+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9503\" rel=\"nofollow ugc noopener\">readFile.lc.zip</a></dt>\n\t\t\t\t\t\t<dd>(718 Bytes) Downloaded 25 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Indeed axwald we need your expertise.  We can talk about databases and Tom can just avert his eyes.<br>\n<br>\nIn my remark about sandboxing I think I yet again put my ignorance out there in front of God and everyone, to use that wonderful Southern phrase. A cgi such as python or livecodeserver can do things outside the box, as Tom as been trying to tell me in multiple posts. Deep down I knew this because my own script theFiles.lc can read filesystem data outside the webtalk directory. So best ignore me when I spout nonsense.<br>\n<br>\nWhich leads me to my idea.<br>\n<br>\nFirst off, the registration of command names through the hte mechanism can be useful for creating shortcuts, but as far as far as I can see the script for the shortcut has to be in the stack script.  Which is not the same as changing the message path.<br>\n<br>\nSuppose you have a package of handlers you want to use as a library<br>\nOne approach is to copy and paste the whole script into your stack script, every time you want to use it.<br>\nWorks fine, completely straightforward to use the library handlers, but a bit of a p.i.t.a, and makes your stack script hard to read and edit.<br>\n<br>\nIn Oxt, you drop the library as a stack into a standard folder, put a single line<br>\nstart using stack &lt;myLibraries&gt;/myLibrary<br>\nand you are done - your handlers are in the message path (after the current stack but before the system)<br>\nClean as a whistle<br>\n<br>\nWon't work in webtalk. We could have a script which registers each handler in the library as an hte, but we have to have some code, perhaps in the open stack handler, which reads the library as a text file and somehow sends it an initialisation command. And the code snippet which does this would need to be copied and pasted into any stack where you needed to use the library. Complicated and messy.<br>\n<br>\nA digression: where to put the text file and read it in, avoiding overwrites by new versions of webtalk. For that at least I have a solution.<br>\nput url \"file:&lt;path to the library file&gt;\" into myLibrary<br>\nwon't work because put url is not (yet, at least) implemented<br>\nBut you can <br>\nput runScript(readFile.lc,\"&lt;path to the library file&gt;\" into myLibrary<br>\nusing the snazzy new (attached) readFile.lc (if you are using LCS, or of course the python equivalent which someone will supply, it's so basic I could probably write it myself)<br>\nNoting that the file can be anywhere that is accessible to the cgi. For example I will be putting my library files into<br>\n\"../../webtalk/libraries/\" ie outside the webtalk directory itself (which would be \"..\" starting from the cgi-bin directory).<br>\nEnd digression<br>\n<br>\nHow about...<br>\nin the stack openStack script<br>\n   create an invisible button myLibrary<br>\n   set the script of button myLibrary to &lt;read external file as above&gt;<br>\n   set up an hte command <br>\n      dispatch myLibrary,myHandler, myParameters<br>\n   as a short cut to a function<br>\n      send myHandler,myParameters to button myLibary<br>\n      return the result<br>\nA bit of a pain to set up each time, but not too bad to call the actual library handlers, assuming this thought experiment works<br>\n<br>\nIs there a better way?",
+   "id": 20286,
+   "notices": [],
+   "subject": "Modularisation, Libraries and extensions...",
+   "time": "2026-02-23T22:21:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20286#p20286\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 10:21 pm</span></cite>\nIndeed axwald we need your expertise.  We can talk about databases and Tom can just avert his eyes.\n</div></blockquote>\nHaha  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20286#p20286\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 23, 2026 10:21 pm</span></cite>\nSuppose you have a package of handlers you want to use as a library<br>\nOne approach is to copy and paste the whole script into your stack script, every time you want to use it.<br>\nWorks fine, completely straightforward to use the library handlers, but a bit of a p.i.t.a, and makes your stack script hard to read and edit.<br>\n<br>\nIn Oxt, you drop the library as a stack into a standard folder, put a single line<br>\nstart using stack &lt;myLibraries&gt;/myLibrary<br>\nand you are done - your handlers are in the message path (after the current stack but before the system)<br>\nClean as a whistle<br>\n<br>\nWon't work in webtalk. We could have a script which registers each handler in the library as an hte, but we have to have some code, perhaps in the open stack handler, which reads the library as a text file and somehow sends it an initialisation command. And the code snippet which does this would need to be copied and pasted into any stack where you needed to use the library. Complicated and messy.\n</div></blockquote>\nUnfortunately that won't work either - would be blocked by CORS browser restrictions.<br>\nThis is because you are again dynamically loading the script through more script that is <span style=\"text-decoration:underline\">not</span> hardcoded in file from the point of initial javascript load (the hardcoded path would have to be set in the javascript from the outset). (When you load a stack, much like in OXT/LC, you load it into temporary volatile RAM). The browser sees this and knows it's not coming from a hardcoded file reference, so blocks it. This is the nature of CORS restrictions - so by design, would be blocked.<br>\n<br>\nThe only way to do this, and the reason using localhost cgi works, is because we are specifically telling the browser to ignore CORS and that we are happy to forego any of that. This is essentially like saying \"I don't care about the potential risks: open everything up\" - the equivalent of disabling gatekeeper (to give a MacOS analogy).<br>\n<br>\nAt which point, you are capable of loading any file using terminal commands anyway, be it a text file, a shell.sh file, a command.bat file... whatever you want, and running it directly -- so loading plugins and offloading plugins is a bit of a moot point (a duplication of the same thing, if you follow). <br>\n<br>\nThe hte_ loader is still useful, since as long as you had your code inside the javascript at interpreter load time, it would load the function - but the issue is still getting it in there in the first place.<br>\n<br>\nThe only way would be editing that file, and placing new functions between the commented // ------------- sections I've added in.<br>\n<br>\nYou'd have to either add the new functions to the file manually, or have a script which modifies these sections (which could be loaded on page refresh) -- but again, the catch-22 is any script that modifies this would itself have to be called via the localhost --cgi method.<br>\n<br>\nI hope I've explained myself well. Sorry if this doesn't make sense.<br>\n<br>\nThe short version, is that anything that loads dynamically is out. This includes if you reference ../myfile.txt in stack script and try to load it -- it'll echo that the file cannot be loaded and was blocked by CORS.<br>\nYou might think you could write the changes to the script file, but again, modifying the page source when running in CORS mode (which is default by design) is also blocked. This is the browser security model.<br>\nAgain, the only way to overcome that is via localhost cgi as mentioned, or via a wrapper method (either method runs outside the CORS security sandbox).<br>\n<br>\nAs mentioned - this is hugely reassuring for a lot of people, knowing that no malicious code can modify files on the filesystem with impunity. That's the idea of CORS, by it's very design. So you don't get the situation where a web page can start deleting files in your documents folder for example, or scraping your banking details (or any suchlike) the user might have saved in their home directory.<br>\n<br>\nHowever, running via:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cd /path-to/webtalk/\npython3 -m http.server --cgi 8000\n-- then in the browser, go to:\nhttp://localhost:8000/</code></pre></div>\n\nOnce running as localhost, you could in theory run a command such as:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sed -i '/^\\/\\/ ------------------- everything below here is interpreter specific ---------------$/a\\\n\\\nHyperTalkExtender.registerScript('\\''myNewScript'\\'', [\\\n    '\\''put \"Hello world\" into tResult'\\''\\\n]);\\\n' ./js/hypertalk-extender.js</code></pre></div>\n\nThis would insert the new function into the file hypertalk-extender.js after the line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/ ------------------- everything below here is interpreter specific ---------------</code></pre></div>\n\nNow that the changes are specifically written to the hypertalk-extender.js, they are hard-coded at this point.<br>\nTherefore subsequent loads of the interpreter (whether through the localhost cgi method OR NOT) -- these changes will persist. All it takes is a page refresh. (A bit like a conventional desktop program saying \"The plugin was installed, you need to restart this application to use the new plugin.\") That's a fancy way of saying that these things are only capable of being loaded at application init. The same is true in a CORS/NON-CORS browser instance. However, this now means your custom functions become part of the hypertalk-extender.js (and by extension - the entire interpreter) and registered from then on.<br>\n<br>\nI probably haven't explained myself well, but it's late here and been a long day!",
+   "id": 20287,
+   "notices": [],
+   "subject": "Re: Modularisation, Libraries and extensions...",
+   "time": "2026-02-23T23:31:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "when looking at writing a python script to read an external file I was reminded by the AI that there are security issues in exposing the contents of any file on a remote server to a client - not a problem for ones own personal use but care needed with the final production versions. Probably servers take suitable precautions ??",
+   "id": 20288,
+   "notices": [],
+   "subject": "Re: Modularistaion, Libraries and extensions...",
+   "time": "2026-02-24T01:04:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "not really<br>\nput runScript(readFile.lc,\"/etc/passwd\")<br>\nwas readable for example; so the script needs suitable restriction",
+   "id": 20289,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-24T01:22:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "ah but hang on, you are using livecodeserver scripts there (of course - told you I was tired  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> ) - which is essentially a binary running locally on the computer, so I suppose that completely negates all read/write access restrictions and does it's own thing? (Ignore all that explanation of my previous post in that case, as it probably doesn't apply)",
+   "id": 20292,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-24T06:42:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That hasn't stopped me wondering about how to implement custom script loading from file.<br>\nI'll start a new post about it and <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=20296#p20296\" class=\"postlink\" rel=\"nofollow ugc noopener\">link it back here</a>...",
+   "id": 20295,
+   "notices": [],
+   "subject": "Re: arrayToJSON",
+   "time": "2026-02-24T10:40:45+00:00"
   }
  ],
  "title": "arrayToJSON"

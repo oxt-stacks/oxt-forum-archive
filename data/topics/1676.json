@@ -201,6 +201,256 @@
    "notices": [],
    "subject": "Re: Hello",
    "time": "2025-12-09T18:58:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is: and both 113 and 114 mod 6 are playing silly buggers with that stack, but LC 963 is not, which seems very odd indeed.",
+   "id": 18078,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-09T18:59:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Being ahead of the curve I assume that 114 does not call itself LiveCode-Community when it crashes.",
+   "id": 18079,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-09T19:00:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No, or 113 that you mentioned a moment ago either.<br>\nThe reason is because the binary is hardcoded to be LiveCode Community on MacOS at the moment.<br>\nLook in [show package contents] <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8553\" class=\"postimage\" alt=\"Screenshot 2025-12-09 at 19.12.53.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-09 at 19.12.53.png (15.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nChanging this breaks the entire IDE.<br>\nChanging it at compile time breaks the compile.",
+   "id": 18080,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-09T19:13:31+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=8554\" rel=\"nofollow ugc noopener\">CrashReport.rtf</a></dt>\n\t\t\t\t\t\t<dd>(31.22 KiB) Downloaded 29 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Changing this breaks the entire IDE.<br>\nChanging it at compile time breaks the compile.</div></blockquote>\n\nOuch.<br>\n<br>\nSorry, I have drifted away badly from the OP's Topic.",
+   "id": 18081,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-09T19:14:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "According to that crash dump, the engine crashed with \"EXC_BAD_ACCESS (SIGSEGV)\" at address \"0xffffffffffff0002\"<br>\n<br>\nThe engine attempted to remove an object from RAM that was either already removed from RAM, or perhaps contained corrupt data - seems to me to point to something strange with an image that caused everything to crash. (doesn't give me many other clues without being able to run xCode debug tools on it).",
+   "id": 18091,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-09T20:19:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18080#p18080\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 09, 2025 7:13 pm</span></cite>\nThe reason is because the binary is hardcoded to be LiveCode Community on MacOS at the moment.\n</div></blockquote>\nI've been wondering about this. I've been renaming the binaries I've poached from OXT Lite to be named OpenXTalk-Community and it seems to work just fine in OXT DPE IDE.<br>\n<br>\nI'm not so sure that is hard coded. IIRC macOS gets the binary name to use from the info.plist in the .app bundle (which I've modified and it's been in the GitHub Repo for OXT DPE IDE ). I'll have to check again when it crashes to see what the macOS crash reporter thinks the app is named.  It could be getting it from 'main' method call or some other symbol from within the binary executable, but I'm not so sure that it is.<br>\n<br>\nI <em class=\"text-italics\">have</em> noticed that 'Livecode' creeping in on the Linux builds when using in conjunction with certain other software/window managers) that LC reference is probably coming from the symbol/method name of the routine that creates the stack windows on Linux.",
+   "id": 18224,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-11T23:08:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18080#p18080\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 09, 2025 7:13 pm</span></cite>\nNo, or 113 that you mentioned a moment ago either.<br>\nThe reason is because the binary is hardcoded to be LiveCode Community on MacOS at the moment.\n</div></blockquote>\n\nI took samples from Activity Monitor of both IDEs running on macOS Big Sur<br>\nHere is from OXT Lite process\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Sampling process 5261 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nAnalysis of sampling LiveCode-Community (pid 5261) every 1 millisecond\nProcess:         LiveCode-Community [5261]\nPath:            /Users/USER/Desktop/OpenXTalk-Lite.app/Contents/MacOS/LiveCode-Community\nLoad Address:    0x109a21000\nIdentifier:      com.runrev.livecode\nVersion:         9.7.1.25923 [OXT] (9.7.1.25923 [OXT])\nCode Type:       X86-64\nPlatform:        macOS\nParent Process:  ??? [1]\n\nDate/Time:       2025-12-12 00:34:28.221 -0500\nLaunch Time:     2025-12-12 00:28:24.039 -0500\nOS Version:      macOS 11.7.10 (20G1427)\nReport Version:  7\nAnalysis Tool:   /usr/bin/sample\n\nPhysical footprint:         86.3M\nPhysical footprint (peak):  106.1M\n----</code></pre></div>\n\nand here's OXT DPE process:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Sampling process 5253 for 3 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nAnalysis of sampling OpenXTalk-Community (pid 5253) every 1 millisecond\nProcess:         OpenXTalk-Community [5253]\nPath:            /Users/USER/Desktop/OpenXTalk 1.963.rc6.app/Contents/MacOS/OpenXTalk-Community\nLoad Address:    0x105126000\nIdentifier:      org.openxtalk\nVersion:         1.963.155431 (1.963.155431)\nCode Type:       X86-64\nPlatform:        macOS\nParent Process:  ??? [1]\n\nDate/Time:       2025-12-12 00:30:51.290 -0500\nLaunch Time:     2025-12-12 00:28:14.409 -0500\nOS Version:      macOS 11.7.10 (20G1427)\nReport Version:  7\nAnalysis Tool:   /usr/bin/sample\n\nPhysical footprint:         126.1M\nPhysical footprint (peak):  141.3M</code></pre></div>\n\nThe identifier and main binary name come from Info.plist keys<br>\nOXT Lites identifier is LC's: com.runrev.livecode<br>\nYou should edit OXT Lite's IDE's Info.plist<br>\nI used XCode's plist editor to change the values for various keys, and also added a few keys/value pairs to enable newer macOS features.<br>\nYou might want to look the prefered system apperance (dark mode) related key while you're in there.<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/d716688ce7ef519c417cdaf68c6f2c394bb1d0c7/IDE%20Bundle/Contents/Info.plist#L37C1-L38C23\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... 7C1-L38C23</a><br>\n<br>\nCFBundleExecutable is the info.plist key you should change, here it is in the DPE IDE repo:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Info.plist#L85\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... .plist#L85</a><br>\n<br>\nLooks like DPE is indeed the 'heavy' one on resource usage (this laptop has 32GB of memory though so its fine)",
+   "id": 18236,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-12T06:00:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Maybe it is nearly time for Lite and Heavy to climb into bed together and produce a 'baby' that has the strengths of both its parents but does not guzzle RAM like Gargantua.",
+   "id": 18240,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-12T08:03:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's not surprising that with extra libraries, stacks and internal function calls being added, that OXT 'heavy' is indeed....um.. heavier on resources.<br>\nThat's to be expected.<br>\n<br>\nI don't dare edit plists. Or touch any obfuscated 'Apple voodoo' here - perhaps I'll leave that up to \"Mac people\" since any little change I make here messing around with plists breaks things drastically. I'll defer that to people in the know. My experience is with Linux and Windows, less and less so MacOS because it's such a moving target and increasingly <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18148#p18148\" class=\"postlink\" rel=\"nofollow ugc noopener\">you can't do anything in the OS without Apple holding your hand</a>.<br>\n<br>\nAs far as merging things, see <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18237#p18237\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\nThe engine source is continuously being updated, so not a great time for anyone to attempt merging anything back into Github - although I've split this into individual stages (complete versioned history) and differentiated by platforms because too much can be broken by fixing one thing on one platform and expecting that to NOT have knock on effects for others.<br>\nThat 'unified build' approach is like plugging holes in a leaky dam. Change one thing and you'll spring a leak somewhere else. With my approach, although it takes up space, it's necessary to ensure things have a safety net currently.<br>\n<br>\nIf you'd like to 'merge' IDEs, that's fine - however I think I'd then leave it purely up to Paul and others to continue with that. I'd then focus my time on Webtalk - up to you all on that one.<br>\n<br>\nI'm still in the process of checking out what Seth has provided, but that's probably not going to be until at least the weekend as I just simply don't have time until then to sit down and get my head around it.<br>\n<br>\nI wish I didn't have to, but I'm still at a point in life where I have to work a day job. I could accomplish a lot more otherwise, but there we are.",
+   "id": 18242,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-12T08:26:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18242#p18242\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Dec 12, 2025 8:26 am</span></cite>\nIt's not surprising that with extra libraries, stacks and internal function calls being added, that OXT 'heavy' is indeed....um.. heavier on resources.<br>\nThat's to be expected.\n</div></blockquote>\nIt is and I'm OK with the IDE using 40mb more memory/space on my hardware, Idle CPU usage was about the same or actually lower than OXT Lite.<br>\n\n<blockquote class=\"uncited\"><div>\nI don't dare edit plists. Or touch any obfuscated 'Apple voodoo' here - perhaps I'll leave that up to \"Mac people\" since any little change I make here messing around with plists breaks things drastically. I'll defer that to people in the know. My experience is with Linux and Windows, less and less so MacOS because it's such a moving target and increasingly <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18148#p18148\" class=\"postlink\" rel=\"nofollow ugc noopener\">you can't do anything in the OS without Apple holding your hand</a>.\n</div></blockquote>\nSomeone needs to edit that file otherwise macOS will always think that OXT Lite is the same app as LiveCode and it will show in Crash Reports as Richmond pointed out. <br>\n<br>\nThere are for-sure a few moving target aspects to Apple/macOS, but the .app bundle folder-format and info.plist things date back to NeXT Step 35 years ago, macOS X+ for 25 years, and iOS for 15+ years. They're still important to the OS(es) (and GNU Step too). There's some super-important and interesting 'keys' for info.plist. For example you can make an app behave as a memory-resident background app that doesn't show up as  an icon in the Dock, just by using the appropriate key the info.plist",
+   "id": 18249,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-12T15:10:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Sheer Joy . . .</span></strong><br>\n<br>\nHere, right now, OXT Lite 114 on MacOS 12, stacks such as the scriptEditor and the Properties palette do NOT react to any mouse buttons . . .",
+   "id": 18257,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T10:26:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you test on any other mac - not that Mac that you've been having other issues with.<br>\nIt was fine on MacOS 12.7.4 for me when I tested your PISMO stack (and others) last week, so I wonder if you have further issues with your OS install on that computer. The fact you had to bin Brave might also point to other issues.",
+   "id": 18262,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T12:26:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Can you test on any other mac - not that Mac that you've been having other issues with.</div></blockquote>\n\nYes, but not until Monday as my MacOS 15 machine is in my classroom.<br>\n<br>\nI did NOT have that problem with 113 mod 2.",
+   "id": 18263,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T13:00:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18263#p18263\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 1:00 pm</span></cite>\nI did NOT have that problem with 113 mod 2.\n</div></blockquote>\n\nBut then 113 mod 2 was a while ago, and what else might have been changed on that mac between those releases.<br>\nA good way of finding out would be to try it in 113 mod 2. I can't test in MacOS 12 and v114 of OXT Lite until Monday either.",
+   "id": 18265,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T14:10:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>A good way of finding out would be to try it in 113 mod 2.</div></blockquote>\n\nI DID, with the same stack.",
+   "id": 18266,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T14:31:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I’ve experienced this with mod6 with newly created “standard” style buttons on macOS 11 too. The buttons may be working, but the textcolor/forecolor and background colors seem to be the same color by default and so unless you change foreground/ Textcolor to something else, there’s no visual difference between the highlighted state and the un highlighted states. Background colors seem can’t be set. Once I change it to roundRect button style then it behaves as expected.<br>\nTruly native controls on macOS from the OS/Cocoa APIs are subject to the whims of Steve Jobs ghost, so i kinda expect problems like these. Probably why LC team was reluctant to do it when they should’ve ((circa Sierra/Mohav). Personally I’m in favor of entirely emulating ‘native’ appearances using properties, but then any apps made like that (the non interface builder way) suspect might get rejected if you tried to submit it for the (cr)AppStore.",
+   "id": 18267,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T14:52:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for letting me know (always handy to know these things).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8597\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 15.34.44.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 15.34.44.png (86.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSo you can pretty much make any button look like you want. The issue is when you try to modify a \"standard\" button. (In other words, a button that's supposed to be drawn with the \"standard\" MacOS theme).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8598\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 15.39.34.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 15.39.34.png (81.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIf you set the backgroundColor of a \"standard\" button to anything, it remains \"standard\" but changes it's appearance to that of a rectangle button.<br>\n<br>\nEdit: just checked. This isn't a new thing. Does it in LCC 9.6.3 on MacOS 10.9<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8599\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 16.44.43.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 16.44.43.png (96.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you take a \"Standard\" button, give it a background fill, it remains a \"Standard\" button - even though it changes to a \"Rectangle button\" in appearance. Seems like that's been the case for a long while.",
+   "id": 18269,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T15:46:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18257#p18257\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Dec 13, 2025 10:26 am</span></cite>\nHere, right now, OXT Lite 114 on MacOS 12, stacks such as the scriptEditor and the Properties palette do NOT react to any mouse buttons . . .\n</div></blockquote>\n\nI don't know if your post has been mis-read. Do you mean that you can't edit the script of a button with the script Editor and the properties palette?<br>\n<br>\nDo you mean you can't enact a mouseup / mousedown message on the buttons?<br>\n<br>\nDo you mean you can't inspect the button with the properties palette?<br>\n<br>\nOr... do you mean when the script editor is open, you can't click around in it (the same on the inspector)?<br>\n<br>\nAnd what about if you write this in the message box:<br>\nAnswer \"this is a test\" with \"yes it is\" -- can you click that button? - None of that has been changed, so you may have other issues on your computer if they aren't working.",
+   "id": 18282,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T17:46:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I cannot enact a mouse click on the prop palette's components.",
+   "id": 18283,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T18:10:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, so not the button fill thing then... well, not really.<br>\nSo getting to this point (inspecting a button, clicking an option in the inspector), then choosing a colour is not possible I assume:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8603\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 18.12.08.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 18.12.08.png (97.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nDo you have any other MacOS machines there to test on which are on MacOS 11 or higher? - I know you said your MacOS 15 machine was at work, but just wondering if there's any other way to try it.<br>\n<br>\nWhat about if you make a new user account on that affected MacOS 12 machine, load OXT Lite in there and see if it works?<br>\nYou can always delete that account later of course.<br>\nJust a thought. However if it still doesn't work, then it could be a system issue - not a user permissions / prefs thing.<br>\n<br>\nAs you can see, that works for me on the same build (this is the intel version) on MacOS 14 though.",
+   "id": 18285,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T18:14:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Do you have any other MacOS machines there to test on which are on MacOS 11 or higher? - I know you said your MacOS 15 machine was at work, but just wondering if there's any other way to try it.</div></blockquote>\n\nI am not that \"well-endowed\": <br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8604\" class=\"postimage\" alt=\"DT.jpg\"></dt>\n\t\t\t\t\t\t<dd>DT.jpg (110.98 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nhere in my 'cave' at home I have an old cathode-ray tube iMac running MacOS 9.2.1, and a 32-bit polycarbonate iMac running MacOS 10.6, and this machine, a 2015 iMac running MacOS 12.7.<br>\n<br>\nAt school I have 2 polycarbonate iMacs (64-bit) running MacOS 10.7, and my 2018 Mac Mini running MacOS 15.",
+   "id": 18287,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T18:31:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Will try and test tomorrow, although the only other computer I have which hasn't encountered anything OXT-related is on MacOS Sequoia, so I don't know if that's of any use.<br>\n<br>\nThere was something else you wanted me to test too, but can't find it now. It's got lost in the noise.<br>\n<br>\nEdit: actually, no time like the present - I have 5 minutes so...<br>\n<br>\nWe first have to get around the Apple BS:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8607\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 7.42.31 pm.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 7.42.31 pm.png (221.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNext, opens without a hitch after that. <br>\nCreated a few buttons, inspected them, modified their size etc -- no issues that I can see:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8608\" class=\"postimage\" alt=\"Screenshot 2025-12-13 at 7.44.07 pm.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-13 at 7.44.07 pm.png (961.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18295,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T19:27:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Right, now that other thing... <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18113#p18113\" class=\"postlink\" rel=\"nofollow ugc noopener\">eventually found it</a>, took some digging as it'd got buried. (As all posts do here because they get covered up with other stuff). Not enough sections or too much noise going on. Let's see what we can see on Windows 11...<br>\n<br>\nEdit - results of that are <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18299#p18299\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, Richmond.",
+   "id": 18297,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-13T20:10:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Dark Mode, 114 mod 6, MacOS 12.7, Drop-down menu:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8636\" class=\"postimage\" alt=\"SS 2025-12-14 at 15.17.42.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-14 at 15.17.42.png (19.1 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nin 113 mod 2:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8637\" class=\"postimage\" alt=\"SS 2025-12-14 at 15.22.03.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-14 at 15.22.03.png (22.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nin LC 963:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8638\" class=\"postimage\" alt=\"SS 2025-12-14 at 15.24.06.png\"></dt>\n\t\t\t\t\t\t<dd>SS 2025-12-14 at 15.24.06.png (15.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18324,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-14T13:22:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "In dark mode, the control tries to let the background colour (dark it assumes) come through.<br>\nWhich makes sense, because in MacOS and dark mode - like in the preferences dialog and alerts, controls would have the default OS background of the MacOS dark grey.<br>\n<br>\nI suppose if anything is an aberration here, it's the fact we can colour our stack windows any colour - not something you see anywhere else in the OS.<br>\nI mean, this doesn't look right either:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8643\" class=\"postimage\" alt=\"Screenshot 2025-12-14 at 20.57.30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-14 at 20.57.30.png (2.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo that being said, I see you found a way around it:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=8641\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nThe popup decoration was added because of another complaint that it wasn't visible, so you'll have to make the control wider to accomodate it.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8644\" class=\"postimage\" alt=\"Screenshot 2025-12-14 at 21.00.39.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-14 at 21.00.39.png (11.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nWhen you use it on the OS's backgroundColour as intended, then of course it looks fine. (It is supposed to be a \"Standard\" MacOS control, so really only works with a \"Standard\" window I suppose).",
+   "id": 18343,
+   "notices": [],
+   "subject": "Re: OXT Lite v114 testing...",
+   "time": "2025-12-14T20:55:01+00:00"
   }
  ],
  "title": "Re: OXT Lite v114 testing..."

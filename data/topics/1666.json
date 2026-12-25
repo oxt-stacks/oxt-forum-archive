@@ -1,0 +1,87 @@
+{
+ "forum": 28,
+ "id": 1666,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nI continue my investigations on the text field:<br>\nI have a styled text with various styles and colors.<br>\nIn the case of this script, the styledtext of a fld is reset to none by the mousedown handler.\n<blockquote class=\"uncited\"><div>on mousewithin<br>\n   put word 2 of the mousechunk into startChunk<br>\n   put word 4 of the mousechunk into endChunk<br>\nend mousewithin<br>\non mousedown<br>\n   set the textcolor of char startchunk to endChunk of fld 1 to \"red\"<br>\nset the textstyle of char startchunk to endChunk of fld 1 to \"bold\"--only last instruction is okay<br>\nend mousedown</div></blockquote>\nThanks",
+   "id": 17733,
+   "notices": [],
+   "subject": "Reset styledtext?",
+   "time": "2025-12-04T07:15:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Try <strong class=\"text-strong\"><span>NOT</span></strong> to use<span style=\"color:#004000\"> <strong class=\"text-strong\"><span>mouseDown</span></strong> </span>handlers: opt for <span style=\"color:#004000\"><strong class=\"text-strong\"><span>mouseUp</span></strong> </span>handlers: this gives users the chance to change their minds.",
+   "id": 17734,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T08:10:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the textsize of field \"test\" to 24\n   set the textColor of field \"test\" to green\n   set the textColor of word 2 of field \"test\" to cyan\n   set the textSize of word 1 of fld \"test\" to 36\n   set the textColor of word 4 of field \"test\" to red\n   set the textStyle of word 5 of fld \"test\" to Bold\n   -- all works up to this point\n   -- but then!\n   set the textsize of char 1 of field \"test\" to 12 -- breaks it all\n   -- (using the 'char' keyword breaks other formatting)\nend mousedown</code></pre></div>\n\nleave it with me...<br>\nThis will be down to an error I've made, being tired no doubt.",
+   "id": 17735,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T08:24:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks Richmond and Tom.<br>\nTom, rest!!! a little... <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">",
+   "id": 17747,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T12:29:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "A number of years ago my wife threatened to walk out because I was committing 'adultery' with my computer(s).",
+   "id": 17749,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T12:37:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 17752,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T16:37:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Fixed I think, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/text-formatting-2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">please try this</a>. WIll be in v217 release.",
+   "id": 17759,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2025-12-04T20:56:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I should have followed this up (having a clean-up today and making sure I've addressed a few things).<br>\nI should mention there are a few ways of doing this, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/clear-text-formatting.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo here</a>.<br>\n<br>\nThe easiest method being:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>remove formatting of fld \"myField\"</code></pre></div>",
+   "id": 21101,
+   "notices": [],
+   "subject": "Re: Reset styledtext?",
+   "time": "2026-03-29T08:36:01+00:00"
+  }
+ ],
+ "title": "Reset styledtext?"
+}

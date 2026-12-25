@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 2100,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10802\" rel=\"nofollow ugc noopener\">sameTagBug.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.33 KiB) Downloaded 16 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "In the attached stack...<br>\n<br>\nI have two buttons, in different groups but having the same tag<br>\n<br>\nbtn \"groupA\" is in group \"groupA\", tag is \"sameTag\"<br>\nbtn \"groupB\" is in group \"groupB\", tag is \"sameTag\"<br>\n<br>\neach on mouseup reports its group<br>\n<br>\nHowever<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send mouseup to btn tag \"sameTag\" of group \"groupB\"\n</code></pre></div>\n--&gt;groupA<br>\n<br>\nso it is being sent to button \"groupA\"<br>\n<br>\nNot I believe specifically to send, the problem is with the resolution  <br>\nbtn tag \"sameTag\" of group \"groupB\"",
+   "id": 23432,
+   "notices": [],
+   "subject": "tag referencing bug",
+   "time": "2026-07-21T01:03:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "tags are supposed to be unique. I designed them to be unique in the first place, otherwise Webtalk will just find the first one it encounters.<br>\n<br>\nOtherwise, if you have identical tags, you are just moving the problem of identical control names down the line.<br>\nThis is also why I originally made them a read-only property.",
+   "id": 23434,
+   "notices": [],
+   "subject": "Re: tag referencing bug",
+   "time": "2026-07-21T07:15:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Oh dear.<br>\n<br>\nWell then: tags are useless for import/export groups.<br>\n<br>\nThe whole point of my asking for referencing by tags was that the tag of a control in the exported  grouped identified the control *within that instance of the group\"; the tag be set before the group was exported. Every instance of the imported group would use the *same* tags for its controls; but you could identify the particular control you wanted using the reference<br>\ncontrol tag &lt;myTag&gt; of group &lt;myGroup&gt;<br>\n<br>\nSo back to square one.<br>\n<br>\nI don't see that tags as they are currently have any use at all. The ID would serve as unique identifiers.<br>\n<br>\nIf you want to keep tags as currently implemented (why?) then could please we have *another\"* property, eg<br>\n<br>\noriginalName<br>\n<br>\nwhich is set on creation to be the name of the object when it was created. It must be settable by the user. It must be preserved on import; and there must be a reference style<br>\n<br>\ncontrol originalName &lt;myName&gt; [of group &lt;groupName&gt;|this group]<br>\n<br>\nOR alternatively: modify tags to work as I had originally suggested. If \"ctrl tag &lt;myTag&gt; of group &lt;myGroup&gt;\" ignores the group specification  what is the point of having a group specification??",
+   "id": 23435,
+   "notices": [],
+   "subject": "Re: tag referencing bug",
+   "time": "2026-07-21T11:42:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23435#p23435\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 21, 2026 11:42 am</span></cite>\nOh dear.\n</div></blockquote>\n'<em class=\"text-italics\">Oh dear</em>' indeed!\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23435#p23435\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jul 21, 2026 11:42 am</span></cite>\nmodify tags to work as I had originally suggested. If \"ctrl tag &lt;myTag&gt; of group &lt;myGroup&gt;\" ignores the group specification  what is the point of having a group specification??\n</div></blockquote>\n\nI just hadn't got around to adding [of group...]<br>\nI've now added this and hope this meets with your approval.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\"> \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10808\" class=\"postimage\" alt=\"groups-and-tags.png\"></dt>\n\t\t\t\t\t\t<dd>groups-and-tags.png (65.49 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/groups-and-tags.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Demo stack here</a> with duplicate tag names on purpose.<br>\n<br>\nI'm going to have a break from this forum for a while. Not sure how long. Hopefully you have everything you require for a while.",
+   "id": 23438,
+   "notices": [],
+   "subject": "Re: tag referencing bug",
+   "time": "2026-07-21T17:40:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom, tags now working as expected! From this point I should be able to complete the segmenteddButton import/export example. It has proven a good stress test! (no doubt stressed you as much as webtalk!)<br>\n<br>\nHave a good break.",
+   "id": 23444,
+   "notices": [],
+   "subject": "Re: tag referencing bug",
+   "time": "2026-07-22T01:56:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nHave a good break. You hate it!<br>\nPaolo",
+   "id": 23445,
+   "notices": [],
+   "subject": "Re: tag referencing bug",
+   "time": "2026-07-22T09:15:39+00:00"
+  }
+ ],
+ "title": "tag referencing bug"
+}

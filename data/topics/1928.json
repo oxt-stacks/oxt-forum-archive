@@ -1,0 +1,497 @@
+{
+ "forum": 28,
+ "id": 1928,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "If I try <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put \"foo\" into aa[1][2]\n   put the keys of aa\n</code></pre></div>\n\nthe result is <br>\n<br>\n1][2<br>\n<br>\nwhich means you would have to <br>\nput \"foo\" into bb[2]<br>\nput bb into aa[1]<br>\n<br>\nwhich is a bit of a pain if you need to construct a 4 dimensional array. But then we run into the following bug<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   put \"foo\" into bb[2]\n   put bb into aa[1]\n   put the keys of aa[1]\n</code></pre></div>\n\nError: Invalid expression: the keys of aa[1]<br>\n<br>\nso you would also have to unpack arrays layer by layer",
+   "id": 20955,
+   "notices": [],
+   "subject": "nested array bug",
+   "time": "2026-03-22T00:01:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I know this doesn't seem related to the array bug  - but both came up when I was trying to do something, of which more later ...<br>\n<br>\nI can <br>\n<br>\nset the script of btn \"foo\" to tBar<br>\n<br>\nand that works<br>\n<br>\nBut I don't seem to be able to set the script of either the stack or a card. The command<br>\n<br>\nset the script of this stack to tBar<br>\n<br>\ndoesn't report an error, but the script is not set<br>\n<br>\nIs this intentional, or an oversight? (I really hope the latter)",
+   "id": 20975,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T11:31:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "..and ... here is a weird bug<br>\n<br>\nrun the following code\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into bb\nput \"foo\" into bb[\"name\"]\nput \"hello\" &amp; return &amp; \"world\" into bb[\"Script\"]\nput \"bb[\"name\"] &amp; return &amp; bb[\"Script\"]\n</code></pre></div>\nthe output is empty !!<br>\n<br>\nBut with a small modification\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into bb\nput \"foo\" into bb[\"name\"]\nput \"hello\" &amp; return &amp; \"world\" into bb[\"Script\"]\nput \"*\" &amp; \"bb[\"name\"] &amp; return &amp; bb[\"Script\"]\n</code></pre></div>\nthe output is<br>\n<br>\n*foo<br>\nhello<br>\nworld<br>\n<br>\nwhich is correct. <br>\nActually looking a little closer the returns in this code are not the problem, the parser seems not to recognise<br>\n<br>\nbb[\"name\"] &amp;&amp; bb[\"Script\"]<br>\n<br>\nas a string until you concatenate it with a string",
+   "id": 20976,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T11:45:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If I run this in OXT:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"foo\" into aa[1][2]\n   put the keys of aa\nend mousedown</code></pre></div>\n\nYou get the output of:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>1</code></pre></div>",
+   "id": 20978,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T13:01:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20975#p20975\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 23, 2026 11:31 am</span></cite>\nI know this doesn't seem related to the array bug  - but both came up when I was trying to do something, of which more later ...<br>\nI can <br>\nset the script of btn \"foo\" to tBar<br>\nand that works<br>\nBut I don't seem to be able to set the script of either the stack or a card. The command<br>\nset the script of this stack to tBar<br>\ndoesn't report an error, but the script is not set<br>\nIs this intentional, or an oversight? (I really hope the latter)\n</div></blockquote>\n\nYes, it's an oversight on my part.<br>\nI'll look into that now.<br>\n<br>\nI've added a lot of examples to the \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing-page2.html</a>\" at the bottom of the page. Please let me know if I've missed anything.",
+   "id": 20979,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T13:27:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20976#p20976\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 23, 2026 11:45 am</span></cite>\n..and ... here is a weird bug<br>\n<br>\nrun the following code\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into bb\nput \"foo\" into bb[\"name\"]\nput \"hello\" &amp; return &amp; \"world\" into bb[\"Script\"]\nput \"bb[\"name\"] &amp; return &amp; bb[\"Script\"]\n</code></pre></div>\nthe output is empty !!<br>\n\n</div></blockquote>\nFixed<br>\n<br>\nI've also implemented the:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the script of this card to \"--something\"\nset the script of this stack to \"--something else\"</code></pre></div>",
+   "id": 20980,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T14:24:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "If I run this in OXT:<br>\nCODE: <br>\non mousedown<br>\n   put \"foo\" into aa[1][2]<br>\n   put the keys of aa<br>\nend mousedown<br>\nYou get the output of:<br>\nCODE: <br>\n1<br>\n<br>\nYes, that is correct<br>\n<br>\nIt is webtalk that is wrong; it thinks aa is a 1 dimensional array with key 1][2<br>\n<br>\nThx very much for fixing the set script for this stack<br>\n<br>\nWith this in place I think we can implement a clean solution to extensions. With that clue you can probably see where I am heading but I will put together a proof-of-concept stack in the next couple of days. Fixes to the multidimensional array parsing bug would help but it can be worked around.",
+   "id": 20989,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T23:06:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "except I can't because JSONToArray doesn't work<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local aa\nlocal bb\nlocal cc\nlocal dd\nput \"foo\" into bb[x]\nput bb into aa[\"ext\"]\nput arrayToJSON(aa) into tJSON\nput tJSON\nput JSONTOArray(tJSON) into cc\nput  cc[\"ext\"] into dd\nput dd\n</code></pre></div>\n--&gt;<br>\n{\"ext\":{\"x\":\"foo\"}}<br>\n[object Object]",
+   "id": 20990,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-23T23:59:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20990#p20990\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Mar 23, 2026 11:59 pm</span></cite>\nexcept I can't because JSONToArray doesn't work\n</div></blockquote>\n\nI think that's because we tried to do this via the cgi post-script method previously.<br>\nI've changed interpreter.js, so that it can handle ArrayToJSON and JSONToArray directly.<br>\n<br>\nThere are additional tests and examples at the bottom of <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing-page2.html</a> now.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9746\" class=\"postimage\" alt=\"Screenshot at 2026-03-24 07-46-14.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-03-24 07-46-14.png (71.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20993,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-24T07:49:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I hope I've got the gist of all these arrays right (it gives me a bit of a headache), but there might be more combinations of dealing with Arrays that I've not thought of. Please let me know if that's the case.",
+   "id": 20999,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-24T08:43:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I’ll do some testing over the next few days<br>\nThx",
+   "id": 21010,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-24T21:13:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "First thing...<br>\n<br>\nput \"foo\" into aa[1][2]<br>\n<br>\nstill produces the wrong thing ... aa is created as 1 dimensional array with single key 1][2<br>\n<br>\nwhereas it *should* be a nested array, that is,<br>\n<br>\naa has single key 1<br>\nthe value of aa[1] is itself an array, with key 2<br>\naa[1][2] has value \"foo\"<br>\n(unpacked: put aa[1] into bb; put bb[2] --&gt; foo)<br>\n<br>\nDoes the following explanation ease your headache? I'm sure you know all this but just to make sure...<br>\nIn terms of javascript: a js array is a slightly different thing ... it is the same as a JSON array jsArray= [val0,val1,...,valn] which I would call an ordered list (in mathematical terms a 1-dimensional vector); you can refer to its values by the same syntax as for xTalk : jsArray[0] noting that indexing starts from 0<br>\nJust as for xTalk arrays, values can themselves be arrays [[val00,val01,val02],[val10,val11,val12],valScalar]<br>\nCloser to an xTalk array is  a JS object which is a key-value pair \"array\" {key0:val0, key1:{key12:val12}} <br>\n<br>\nTo get to my point: I don't know whether javascript supports the short hand<br>\njsArray[0][[1] = val01 OR<br>\njSObject[key1][key12]<br>\n to simulate a 2-dimensional array. But xTalk does (and webtalk should)<br>\n<br>\nYour implementation of arrayToJSON does work for nested arrays (I believe); the convenience reference aa[1][2] not working may be at the heart of why your JSONTOArray doesn't work for nested array.",
+   "id": 21011,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-24T23:57:38+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9756\" rel=\"nofollow ugc noopener\">nestedArrayTest.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.71 KiB) Downloaded 57 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nI am running into some serious problems trying to write some tests for nested arrays<br>\n<br>\n1. functions do not seem to be able to return arrays<br>\n<br>\nif I have\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function mySimpleArray\n   local aa\n   put \"foo\" into aa[\"bar\"]\n   return aa\nend mySimpleArray\n</code></pre></div>\nthen try<br>\nput mySimpleArray() into aa<br>\nput arrayToJSON(aa)<br>\n--&gt; aa is not an array<br>\n<br>\n2. the command\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send myCommand to this stack\n</code></pre></div>\ngets the error message<br>\nError: Unknown command: send myCommand to this stack<br>\n<br>\n3. the message path to the stack seems to be broken (may be same error as #2)<br>\n        a call to a function in the stack script cannot be found when made from a button in the stack, or in the msgbox<br>\n... from the msgbox it says it cannot find the handler in the card ... but it should try the stack<br>\n... from a button it says it couldn't find the handler in the button (it may have tried the card)",
+   "id": 21013,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T03:42:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "However the good news is that JSONToArray does now work as expected<br>\n<br>\nI hard-coded the array constructor from the previous posting into a single button script which then outputs<br>\narrayToJSON(aa)<br>\nand then takes that JSON, converts it back into an array, and then once more back into a JSON so we can read it as text<br>\n<br>\nthe two results are<br>\n<br>\n[{\"fruit\":{\"a\":\"apple\",\"b\":\"banana\",\"c\":\"cherry\"},\"vegetables\":\"\"},\"animals\"]<br>\n[{\"fruit\":{\"a\":\"apple\",\"b\":\"banana\",\"c\":\"cherry\"},\"vegetables\":\"\"},\"animals\"]<br>\n<br>\nso it looks like that is now working.<br>\n<br>\n(for reference here <br>\naa is an array aa[1]=bb aa[2]=\"animals\"<br>\nwhere bb is an array bb[\"fruit\"]=cc, bb[\"vegetables\"]=\"\"<br>\nwhere cc is an array cc[\"a\"]=\"apple\" cc[\"b\"]=\"banana\" cc[\"c]=\"cherry\")<br>\n<br>\nI suppose should do some more testing with null and boolean values but I expect it will all work OK.<br>\n<br>\nBTW<br>\nI note that you have implemented combine and split as string utilities (as per js, and no doubt other languages). Which is good. However in classic xTalk these are array utilities [the string ones are actually there in OxT - which I hadn't known before - as splitString or some such]. The array ones in xTalk are useful, they can perform some magic like pruning duplicate lines from large text files which works blazingly fast, and eg selecting columns from tvs text. So I think I will implement them as .lc scripts - they won't be as fast of course because of the net transfers but could still be of use. Implementing them as .py scripts or in javascript I think might be challenging. <br>\n<br>\n[You see I have found some stuff to put off implementing the database library - the problem of authentication is really challenging my expertise]",
+   "id": 21014,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T04:43:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21011#p21011\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 24, 2026 11:57 pm</span></cite>\nFirst thing...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[1][2]</code></pre></div>\nstill produces the wrong thing ... aa is created as 1 dimensional array with single key 1][2<br>\nwhereas it *should* be a nested array, that is,<br>\n<br>\naa has single key 1<br>\nthe value of aa[1] is itself an array, with key 2<br>\naa[1][2] has value \"foo\"<br>\n(unpacked: put aa[1] into bb; put bb[2] --&gt; foo).\n</div></blockquote>\n\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try it now</a>.<br>\n(Look for the test \"put \"foo\" into aa[1][2]\")",
+   "id": 21020,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T17:12:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21013#p21013\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 25, 2026 3:42 am</span></cite>\nI am running into some serious problems trying to write some tests for nested arrays<br>\n1. functions do not seem to be able to return arrays<br>\nif I have\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function mySimpleArray\n   local aa\n   put \"foo\" into aa[\"bar\"]\n   return aa\nend mySimpleArray\n</code></pre></div>\nthen try<br>\nput mySimpleArray() into aa<br>\nput arrayToJSON(aa)<br>\n--&gt; aa is not an array\n</div></blockquote>\n\nOkay, next issue... let me look at that next.",
+   "id": 21021,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T17:13:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, think I've sorted the other two issues.",
+   "id": 21026,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T18:39:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "3rd/4th issue?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21014#p21014\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 25, 2026 4:43 am</span></cite>\nBTW<br>\nI note that you have implemented combine and split as string utilities (as per js, and no doubt other languages). Which is good. However in classic xTalk these are array utilities [the string ones are actually there in OxT - which I hadn't known before - as splitString or some such]. The array ones in xTalk are useful, they can perform some magic like pruning duplicate lines from large text files which works blazingly fast, and eg selecting columns from tvs text. So I think I will implement them as .lc scripts - they won't be as fast of course because of the net transfers but could still be of use. Implementing them as .py scripts or in javascript I think might be challenging. \n</div></blockquote>\n\nYes, I was asked to add combine and split for strings.<br>\nSo... are you potentially saying you'd like combining and splitting for arrays?<br>\nI've already implemented lots of merge arrays, union of arrays, differencing of arrays (left/right side), and division of arrays <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/segments-more-arrays.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">a while ago</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21014#p21014\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 25, 2026 4:43 am</span></cite>\n[You see I have found some stuff to put off implementing the database library - the problem of authentication is really challenging my expertise]\n</div></blockquote>\nI know exactly what you mean! If you've got anything else you'd like to visit (to put off databases indefinitely, I'm all ears).  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21027,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-25T18:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21013#p21013\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 25, 2026 3:42 am</span></cite>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send myCommand to this stack\n</code></pre></div>\ngets the error message<br>\nError: Unknown command: send myCommand to this stack<br>\n<br>\n3. the message path to the stack seems to be broken (may be same error as #2)\n</div></blockquote>\n\nFinally found the last part to this today.<br>\nI've fixed the message path error earlier, but I then noticed if I had a function such as:<br>\n<br>\n(This in stack/card script for example):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function myCommand\n  return 10 *2\nend myCommand</code></pre></div>\n\nand I ran this from a button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n  myCommand\n  put the result\nend mousedown</code></pre></div>\n\nThe result would be empty. At first I didn't think the myCommand was even running, but it was. (I slipped an answer dialog in to diagnose it). It's just that the result wasn't being returned properly.<br>\n<br>\nThat turned out to be as simple as this one liner:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>this.result = returnVal;</code></pre></div>",
+   "id": 21031,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-26T10:37:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "here's a couple more bugs that have been \"diverting\" me ( = sending me bonkers tracking down)<br>\n<br>\n1. put fld \"Fieldname\"<br>\nthe fieldname is case sensitive ie <br>\nput \"fieldname\" <br>\nwill produce an unknown object error<br>\n<br>\n2. on Mac with Safari as browser, I have a text field; I click in the text and hit return<br>\nan invisible unicode character 8203 (&amp;ZeroWidthSpace) is introduced into the text after the return character 10 <br>\n<br>\nI have actually come across this in some other text editing situation. It is possible this is purely a Safari thing or maybe it is a \"Wonderful Modern Browser Feature Designed to Make Your Life Great Again\". Do you do any raw key intervention which would make squashing this possible or do you just leave it up to the browser?<br>\n<br>\n3. This is my bug not yours - arrays in xTalk can have keys containing return characters; in consequence <br>\nput the keys of tArray<br>\nprovides misleading information! and introduces a bug in my arrayToJSON.lc handler (and a nasty gotcha to remember for general OxT coding). Still sorting this one out<br>\n<br>\nas for split/combine for arrays - I think this might be pretty complicated to do in javascript. So no, I am not asking you to do it. I am doing it as .lc scripts (to divert me from U-know-Wot); that's when I ran across 1 to 3 above",
+   "id": 21046,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T03:00:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21046#p21046\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 3:00 am</span></cite>\nhere's a couple more bugs that have been \"diverting\" me ( = sending me bonkers tracking down)<br>\n<br>\n1. put fld \"Fieldname\"<br>\nthe fieldname is case sensitive ie <br>\nput \"fieldname\" <br>\nwill produce an unknown object error\n</div></blockquote>\nYes, not just fields, but variables too - everything is case sensitive in Webtalk<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21046#p21046\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 3:00 am</span></cite>\n2. on Mac with Safari as browser, I have a text field; I click in the text and hit return<br>\nan invisible unicode character 8203 (&amp;ZeroWidthSpace) is introduced into the text after the return character 10 <br>\n<br>\nI have actually come across this in some other text editing situation. It is possible this is purely a Safari thing or maybe it is a \"Wonderful Modern Browser Feature Designed to Make Your Life Great Again\". Do you do any raw key intervention which would make squashing this possible or do you just leave it up to the browser?\n</div></blockquote>\n\"This isn't a bug, it's a feature\" -- where have I heard that before?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nSeriously though, I actually added this. It is to combat not being able to insert text in a logical manner in a field. It's because browsers will auto-cleanup text and prevent editing without these hidden whitespace characters. I can make scripts essentially ignore the fact they are there, but it's kind of a necessary evil at the moment. (or I make it conditional, so it only appears for Edge). It came about <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19114#p19114\" class=\"postlink\" rel=\"nofollow ugc noopener\">because of this</a> -- the tradeoff is I need this hidden whitespace character to make some browsers behave.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21046#p21046\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 3:00 am</span></cite>\n3. This is my bug not yours - arrays in xTalk can have keys containing return characters; in consequence <br>\nput the keys of tArray<br>\nprovides misleading information! and introduces a bug in my arrayToJSON.lc handler (and a nasty gotcha to remember for general OxT coding). Still sorting this one out\n</div></blockquote>\nOkay, I'm intrigued though: can you give some examples?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21046#p21046\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 3:00 am</span></cite>\nas for split/combine for arrays - I think this might be pretty complicated to do in javascript. So no, I am not asking you to do it. I am doing it as .lc scripts (to divert me from U-know-Wot); that's when I ran across 1 to 3 above\n</div></blockquote>\nYes, it would be pretty hard -- I think I'd have to have something that would make a note of how each array is structured (all possible cases), unpack each array, split it in the way the user wants (all possible methods), then recombine it based on how it was originally assembled (all possible cases) -- it would be quite complex.",
+   "id": 21047,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T06:08:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "trying to zap those gremlins I found another bug<br>\n<br>\nadd the following script to a field\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on returninfield\n   put me into fff\n   replace numToCodepoint(8203) with empty in fff\n   put fff into me\nend returninfield\n</code></pre></div>\nthe insert a cursor and hit return<br>\n--&gt; the contents of the field disappear, and the field wont accept the insertion cursor<br>\n<br>\nnothing to to with the 8203 gremlin, it's the put fff into me line<br>\nset the text of me to fff<br>\nworks",
+   "id": 21048,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T06:31:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nYes, not just fields, but variables too - everything is case sensitive in Webtalk\n</div></blockquote>\n\nOH! really! and I haven't noticed before!... in fact I  thought I saw lots of conversion to lower case in the interpreter.js which I suppose gave me the impression that webtalk was case-insensitive.<br>\nOK, I can live with that - though in principle I dislike case sensitive languages - and it will make swapping from OxT to webtalk  problematic (Apple had big problems trying to make their legacy case-insensitive file system compatible with the conversion to unix)<br>\n<br>\nRe array keys. I don't think many people would normally use a multiline key in an array. But when you split a multiline string <br>\na \\n b \\t c<br>\nby tab for example, the part before the tab becomes the key, thus having an included return. <br>\nFor this array if you try to use <br>\nput the keys of myArray<br>\nit will report<br>\na<br>\nb<br>\nwhich looks like 2 keys; looping over the lines of this output is a recipe for failure.<br>\nIn my arrayToJSON.lc script, I now have to escape the keys as well as the values when I construct the JSON for the array; I hadn't thought this was necessary, in fact I thought control characters were illegal in keys in the JSON spec. <br>\n<br>\nInserting an invisible gremlin into text. Hmmm. This will cause a nasty surprise to many people when they copy and paste text into somewhere else, or try to parse text as I did. I see why you might need it to get the html to behave, and I think I remember that was the justification when I had it seen it somewhere else. I also recall  a PayPal notification that I needed to parse for automating a process and they were inserting a high-value unicode character as a paragraph delimiter, and it took me days to find out why my algorithm was failing.]. OK, so now the invisible gremlin has been outed, I can remember to zap it before I use the text.",
+   "id": 21049,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T07:12:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21049#p21049\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 7:12 am</span></cite>\n<blockquote class=\"uncited\"><div>\nYes, not just fields, but variables too - everything is case sensitive in Webtalk\n</div></blockquote>\n\nOH! really! and I haven't noticed before!... in fact I  thought I saw lots of conversion to lower case in the interpreter.js which I suppose gave me the impression that webtalk was case-insensitive.<br>\nOK, I can live with that - though in principle I dislike case sensitive languages - and it will make swapping from OxT to webtalk  problematic (Apple had big problems trying to make their legacy case-insensitive file system compatible with the conversion to unix)\n</div></blockquote>\nI had toyed with the idea of making everything lowercase... or at least case insensitive. I don't know, perhaps I'll revisit that. It instantly broke over 60 functions and commands though, so I was a bit put off by the idea.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21049#p21049\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 7:12 am</span></cite>\nRe array keys. I don't think many people would normally use a multiline key in an array. But when you split a multiline string <br>\na \\n b \\t c<br>\nby tab for example, the part before the tab becomes the key, thus having an included return. <br>\nFor this array if you try to use <br>\nput the keys of myArray<br>\nit will report<br>\na<br>\nb<br>\nwhich looks like 2 keys; looping over the lines of this output is a recipe for failure.<br>\nIn my arrayToJSON.lc script, I now have to escape the keys as well as the values when I construct the JSON for the array; I hadn't thought this was necessary, in fact I thought control characters were illegal in keys in the JSON spec. \n</div></blockquote>\nOh, I see. That's a pain. It might be that I need to strip these control characters out if that's the case. That one passed me by, but I'm still learning as I go.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21049#p21049\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 7:12 am</span></cite>\nInserting an invisible gremlin into text. Hmmm. This will cause a nasty surprise to many people when they copy and paste text into somewhere else, or try to parse text as I did. I see why you might need it to get the html to behave, and I think I remember that was the justification when I had it seen it somewhere else. I also recall  a PayPal notification that I needed to parse for automating a process and they were inserting a high-value unicode character as a paragraph delimiter, and it took me days to find out why my algorithm was failing.]. OK, so now the invisible gremlin has been outed, I can remember to zap it before I use the text.\n</div></blockquote>\nPerhaps I should also have a check to strip out unicode invisible characters when you copy from a field? -- would that solve it -- I'm just trying to think of a way of keeping everyone happy, while trying to work around browser behaviour, and at least trying to make it behave the same across multiple browsers... an unattainable goal? perhaps...<br>\n<br>\nEssentially, I'm trying to make all browsers behave the same -- which they don't always necessarily want to do (across different platforms and different versions). I'd at least want a bit more conformity, so leave that with me.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>I managed to fix the issue with this script:\non returninfield\n   put me into fff\n   replace numToCodepoint(8203) with empty in fff\n   put fff into me\nend returninfield</code></pre></div>\n\nThis now works, but haven't uploaded it yet -- because I want to go and test it more with Edge and Windows, and Safari and MacOS, (and probably others). Fields can be a delicate animal and each browser has their own level of interference to some degree. (That's my problem to overcome, ultimately).",
+   "id": 21050,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T08:03:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "As a specific example I was perplexed why the following didn't work<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put fld \"myList: into fff\nrepeat for each line aLine in fff\n   switch aLine\n       case \"I see this is line 2 of the field\"\n           do something\n           break\n   end switch\nend repeat\n</code></pre></div>\nI was utterly convinced there was a bug in switch in webtalk, because the case statement was never executed. But of course line 2 of the field started with that 8203 gremlin so it never equalled the line that I could see in front of my eyes.<br>\n<br>\nI do indeed see why in html you might need something to start a line to get the insertion cursor to work. But parsing text is such a common procedure in xTalk that perhaps we need a built in zap8203 function?.<br>\n<br>\nBTW are there list fields in webtalk? that is, locked text, auto hiliteLine on mousedown?<br>\n<br>\nAnd one other enhancement request: buttons don't give visible feedback when pressed. Shouldn't there be an autolihite property, true by default?",
+   "id": 21051,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T08:47:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21051#p21051\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 8:47 am</span></cite>\nBTW are there list fields in webtalk? that is, locked text, auto hiliteLine on mousedown?\n</div></blockquote>\nThere isn't, but there should be really - you are right. (one for the list)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21051#p21051\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 27, 2026 8:47 am</span></cite>\nAnd one other enhancement request: buttons don't give visible feedback when pressed. Shouldn't there be an autolihite property, true by default?\n</div></blockquote>\nAh, funny you should mention this. (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/hiliteColor.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Sneak preview</a>). If you set the accentColor property of a button in the inspector. Something I've been working on for the next version.",
+   "id": 21052,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T08:52:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have been doing some tests, \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville-field-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">neville-field-test</a>\" and I have various ways of handling it.<br>\nNot that I'm really happy with any of them currently.<br>\n<br>\nhowever, the put \"text\" into me for fields should be resolved now. (that command doesn't make a field unusable now) -- that was my fault (partly). I switched to a new tokenizer,lexer, and parser (or rather, switched back to one I created back in version 132), but this stupidly tried to change the outer text portion of a field (which doesn't exist) -- like frame labels, whereas it should have done the innertext part. That was a fairly simple fix, but one that borked the entire field.<br>\n<br>\nI don't want people to have to edit the fields in html mode to get what they think they are getting, so will have a ponder on this over the next few days.<br>\n<br>\nI'm going to have at least one weekend where I don't touch the computer -- won't stop me thinking about the code in my head though.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 21056,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T11:18:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re array keys with returns (and other control characters..<br>\n\n<blockquote class=\"uncited\"><div>\nOh, I see. That's a pain. It might be that I need to strip these control characters out if that's the case. That one passed me by, but I'm still learning as I go.\n</div></blockquote>\n\nI not sure you should be stripping the control characters when listing \"the keys of &lt;array&gt;\" ... that could cause more problems. OxT etc all have this behaviour, and strictly speaking it is correct - the list does accurately report the key, it just means the list isn't always fit for purpose, since you can't distinguish the true \"items\"<br>\n<br>\nA better solution might be to report the keys as an array <br>\nput the keys of tArray into  tKeys<br>\nwith tKey[1] = first key etc. That actually would be more useful anyway than the return delimited list for looping through the keys. Although the other main use of \"the keys\" is to sort them since an array stores its keys in an opaque order, which can be a nuisance.<br>\n<br>\nThis would make webtalk syntax different from classic xtalk. Maybe even better ... add a new function<br>\nput the keysArray of tArray into tKeys<br>\nput keysArray(tArray) into tKeys<br>\n<br>\nWhich is essentially how I fixed my arrayToJSON \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>function keysArray pArray\n\tlocal aa,i\n\tput 1 into i\n\trepeat for each key tKey in pArray\n\t\tput tKey into aa[i]\n\t\tadd 1 to i\n\tend repeat\n\treturn aa\nend keysArray\n</code></pre></div>",
+   "id": 21076,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-27T22:10:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So there is an apparent fix\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[\"alpha\"][1]\nput the keys of aa\n</code></pre></div>\n--&gt; alpha<br>\n<br>\nBut unfortunately it doesn't really work -- aa[\"\"alpha\"] is not actually an array\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[\"alpha\"][1]\nput the keys of aa[\"alpha\"]\n</code></pre></div>\n--&gt; Error: Invalid expression: the keys of aa[\"alpha\"]<br>\n<br>\nin fact<br>\nput aa[\"alpha'}<br>\n--&gt; [object Object]<br>\n<br>\nI have a feeling arrayToJSON is still not working for nested arrays either ... more on that later, gotta go",
+   "id": 21079,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-28T00:31:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "arrayToJSON seems to be OK but either JSONTOArray is wonky <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local aa,bb\nlocal aa,bb,cc,dd\nput \"foo\" into bb[1]\nput bb into aa[\"alpha\"]\nput arrayToJSON(aa) into tJSON\nput JSONTOArray(tJSON) into cc\nput cc[\"alpha\"] into dd\nput dd\n</code></pre></div>\n--&gt;[object Object]<br>\nso dd is not an array - well not a webtalk array anyway it probably is a js object.<br>\n<br>\nwebtalk is certainly internally parsing nested JSON' s (webstacks!!) but conversion to an array is not right",
+   "id": 21080,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-28T07:02:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\ncheck to strip out unicode invisible characters when you copy from a field? -- would that solve it\n</div></blockquote>\n\nThat could be a good way to go - but only strip out those you add<br>\n<br>\nreplace return &amp; numtoCode(8203) with return in str<br>\n<br>\nThe returnInField would then be doubly futile, as the gremlin wouldn't be there after \"put me into fff\" and would be put back after \"put fff into me\"",
+   "id": 21082,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-28T11:04:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21082#p21082\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 28, 2026 11:04 am</span></cite>\nreplace return &amp; numtoCode(8203) with return in str\n</div></blockquote>\n\nI've actually thought of a better way potentially.<br>\nThat's to show invisible returns with ¬ when editing a field, then when the mouse exits the field, remove them.<br>\nThis makes it obvious to anyone editing text.<br>\n<br>\nI also had to be careful when using replace like this, so it doesn't break formatting, or even lose the selection when the user's mouse leaves the field -- otherwise it's impossible to use the formatting palette.<br>\n<br>\nI think <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville-text-editing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this is a good compromise that will go towards making it useable for everyone?</a> -- only in the online demo at the moment, haven't put this in the rolling-release yet.",
+   "id": 21110,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-29T09:45:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21080#p21080\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Mar 28, 2026 7:02 am</span></cite>\narrayToJSON seems to be OK but either JSONTOArray is wonky <br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local aa,bb\nlocal aa,bb,cc,dd\nput \"foo\" into bb[1]\nput bb into aa[\"alpha\"]\nput arrayToJSON(aa) into tJSON\nput JSONTOArray(tJSON) into cc\nput cc[\"alpha\"] into dd\nput dd\n</code></pre></div>\n--&gt;[object Object]<br>\nso dd is not an array - well not a webtalk array anyway it probably is a js object.<br>\n<br>\nwebtalk is certainly internally parsing nested JSON' s (webstacks!!) but conversion to an array is not right\n</div></blockquote>\n\nReturning to this... Arrays: my own personal nemesis!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nWhen I run that test script, it's now outputting:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>{\n  \"1\": \"foo\"\n}</code></pre></div>\n\n... which I believe to be correct. It's certainly better than:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>[object Object]</code></pre></div>\n\nI need to tidy up my code, because I've made it a bit messy trying to find where that bug was. I hope to release a working amended version later...",
+   "id": 21122,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-03-29T17:45:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "nearly there Tom ...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local aa\nput \"foo\" into aa[1][2]\nput arrayToJSON(aa) into tJSON\nput JSONToArray(tJSON) into bb\nput  bb[1]\n</code></pre></div>\n--&gt;<br>\n{<br>\n  \"2\": \"foo\"<br>\n}<br>\n<br>\nSo now instead of outputting [object Object] we are getting the JSON for the expected array<br>\n<br>\nSo still a problem with your recursion I'd say",
+   "id": 21182,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-02T01:30:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21182#p21182\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Apr 02, 2026 1:30 am</span></cite>\nnearly there Tom ...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local aa\nput \"foo\" into aa[1][2]\nput arrayToJSON(aa) into tJSON\nput JSONToArray(tJSON) into bb\nput  bb[1]\n</code></pre></div>\n--&gt;<br>\n{<br>\n  \"2\": \"foo\"<br>\n}<br>\n<br>\nSo now instead of outputting [object Object] we are getting the JSON for the expected array<br>\nSo still a problem with your recursion I'd say\n</div></blockquote>\n\n<br>\nSorry, I'm being thick here. What would you have expected the result to be?<br>\n(I would check in OXT Lite before asking that question normally, but OXT Lite returns nothing).",
+   "id": 21190,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-02T10:26:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes OxT is returning something (silently)<br>\n<br>\nThe answer is an array (whose string description is empty) (in OxT)<br>\n<br>\nput \"foo\" into bb[1] --&gt; bb is an array<br>\n<br>\nput bb --&gt; empty output in the msg box because an array does not have a string description <br>\n<br>\nhmm ... are you outputting the JSON description of bb in webtalk ... that would be interesting ... but wouldn't it lead to problems if you then<br>\n<br>\nput bb into cc --- what is cc? an array , or a JSON object (which is the same as a JSON array)?? <br>\n<br>\nOr indeed are the same thing in your implementation?? I thought they would be javascript arrays, JSON's would be very slow I would have thought whereas the major advantage of true arrays is their speed .. let me do some experiments ...",
+   "id": 21201,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T00:31:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah, OK. JSONToArray for nested arrays now seems to be working, many thanks. The internal implementation of arrays isn't particularly relevant for the case of passing objects to external scripts as they would normally be quite small.<br>\n<br>\nWith that and the stack in the message path working I can now propose what I think is a nice clean solution to the problem of extensions and re-usable code ... but not just now, I have to stop and do some boring domestic stuff ...",
+   "id": 21202,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T00:53:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nput bb into cc --- what is cc? an array , or a JSON object (which is the same as a JSON array)??\n</div></blockquote>\n\nwell that was garbled and must have been confusing<br>\n<br>\n(which is NOT the same as a JSON array)",
+   "id": 21203,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T00:55:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nOr indeed are the same thing in your implementation??\n</div></blockquote>\n\nGee, that must also have been confusing, given the previous statement.<br>\n<br>\nWhat I was trying to say ..<br>\n<br>\nin OxT, arrays are implemented as c-objects; which explains their blazing speed. They do not have a string description<br>\n<br>\nI had assumed arrays in webtalk were implemented as javascript arrays, which are not (AFAIK) the same as their JSON string descriptions.<br>\n<br>\n(Apart from speed for large arrays)  the internal implementation does not matter as long as they work!",
+   "id": 21204,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T01:09:46+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9835\" rel=\"nofollow ugc noopener\">loadExtension-2.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.25 KiB) Downloaded 43 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI can now propose what I think is a nice clean solution to the problem of extensions and re-usable code\n</div></blockquote>\nexcept ... it isn't quite working<br>\n<br>\nSo the idea is a simple modification of the idea of using button scripts - use the stack script instead<br>\n<br>\n1. The developer (running on localhost; this is not for end-users) has a previously saved JSON <br>\nwith key<br>\nextension<br>\nand value <br>\na library script containing the handlers they want to add to a stack under development<br>\n<br>\n[saved to anywhere webtalk can read a txt file; currently Downloads is the default - but useful libraries might be distributed with webtalk and placed in an Extensions folder - default could look there first]<br>\n[currently must have .txt file extension. Can this be relaxed?]<br>\n<br>\n2. They invoke a new command  added to webtalk<br>\nload extension<br>\n<br>\n[preferably with a prompt - I suggest load textile should have a prompt as well]<br>\nthis asks for the filename; it then reads the file, parses for the extension key and<br>\n** appends it to the end of the stack script *** <br>\n<br>\n3. The handlers in the library are now available for use anywhere in the stack<br>\n** using their original names ** <br>\nno need for  hte_ extensions, or ugly \"send myComand to ...\" workarounds<br>\n[modulo name conflicts of course, but that is the developer's problem]<br>\n<br>\n4. Saving the stack will make the scripts permanent for end-users.<br>\n<br>\n5. But wait, there's more. Because the extension file is a JSON, it could store custom buttons, fields,...(images? maybe even fonts?). There would be an extension library which would load such objects ie create them and populate their properties<br>\n[ load extension command should I think simply load a script. KISS. No need to add any other commands to the engine]<br>\n[except Q: Is there an \"archive object\" command in webtalk - you must have one internally but could it be exposed so that saving custom buttons etc to an \"extension library\" JSON would be easy?]<br>\n<br>\n[does this make any sense running webtalk as a file? or any of the other ways to run webtalk; I presume not]<br>\n<br>\nSounds good - but I have run into problems ...<br>\n<br>\nI attach a proof of concept stack<br>\n<br>\nSaveTxtScript button: Saves the example library script to eg myExtension.json.txt in the Downloads folder - Works<br>\n<br>\nAdd extension button: Reads the file and appends it to the stack script - works; changed to card script - Works<br>\n<br>\nTest button: Cannot find any library handlers in the stack script - never gets past the card in the message path<br>\n                    If I save the script to the card instead, it does find the *first* handler myCommand1, but not the second one myCommand2 (!!??)<br>\n<br>\nI believe I am using the latest rolling version.<br>\n<br>\nBTW a small bug: the msgbox Error messages quote and hilite the wrong line number in the script, presumably not accounting for comments.",
+   "id": 21207,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T04:51:29+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9837\" rel=\"nofollow ugc noopener\">loadExtension-3.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.86 KiB) Downloaded 38 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think I found the issue, or some of it, as to why the myCommand2 function won't run.<br>\n<br>\nI first thought it was a bug in Webtalk, but looking closer, seems to be with your script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- extension myExtension\non myCommand1\n     put \"hello from myCommand1\"\nend  myCommand1\n​\n​on myCommand2\n   put \"hello from myCommand2\"\nend  myCommand2\n\n</code></pre></div>\n\nNote: <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>end  myCommand1</code></pre></div> Double spacing on the \"end\" for each statement. That is confusing the interpreter, but there's something else... there's an invisible inside the myCommand2 block which is breaking everything...<br>\n<br>\nEdit: Ah, bbEdit shows that there's this character in your script:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9836\" class=\"postimage\" alt=\"Screenshot 2026-04-03 at 07.52.07.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-04-03 at 07.52.07.png (12.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is why myCommand2 isn't working.<br>\nIt's the zero-width space (unicode U+200B) again, but I thought I'd gotten rid of all them? (unless your script has those from an older version of webtalk).<br>\n<br>\nI also spotted:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Unknown command: clear msg</code></pre></div>\n\nI currently have \"clear message box\" instead of \"clear msg\" -- I suppose I could implement that as a synonym?<br>\n<br>\nI've tweaked your loadExtension stack slightly, and it now finds both handlers:",
+   "id": 21209,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T06:45:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Good stuff.<br>\n<br>\nThat damned elusive gremlin. It would have come from my copy-and-paste from a previous version, my stack has been awaiting the last couple of big fixes.<br>\n<br>\nI did notice double spacing, also arising from a copy-and-paste, but I presumed (there we go again) you would consider any white space between tokens as just a single delimiter. OxT is more forgiving.<br>\n<br>\nmsg for message box? Again it's me being used to OxT, in this case its synonyms. Though this one wasn't flagged as an error was it? I thought it actually worked!<br>\nIt did flag not recognising \"cd\" for \"card\" once, though at the time I wasn't sure that wasn't in fact caused by a different error. <br>\n<br>\nBit of a toss-up whether you need to go to the trouble of putting in *all* the classic synonyms - on one hand I (everyone) should recognise it's not the same language and get used to it's new rules and foibles  (for example case sensitivity) - on the other hand most users will be coming from an xTalk background so will be falling in to these traps. [We are getting to the stage when a proper webtalk dictionary would be valuable. I did ask an AI if it could extract a dictionary from the current documentation of version progress, but it wasn't up to the task. What's the point if they can't handle the boring stuff.]<br>\n<br>\nHow about using the stack script instead of the card script - will that now work? That would complete the intended design.<br>\n<br>\nAnd finally do you approve of the overall concept? <br>\nIt seems to me to address the issues :<br>\n    it works for a developer wanting to reuse their own code or someone else's library in the server-from-localhost case<br>\n        though perhaps not others - but are there other scenarios where extension capabilities would be useful?<br>\n    it's trivial for the developer to set up a library<br>\n    it's a one-liner + an ask dialog to install a library. <br>\n    it's completely transparent to call handlers<br>\n    it's just one command for you to implement in the engine*<br>\n    distribution of libraries is simple: they are just JSON text files<br>\n    as a major bonus it generalises to distribution of custom objects<br>\n    all those thousands of potential Webtalk developers out there can start contributing libraries immediately<br>\nWhat's not to like? - Are there any gotcha's I am missing?<br>\n<br>\n* the equivalent of the few lines of code in the Add extension button script; checking for handler name conflict before installing the library might be a nice addition. <br>\n   <br>\n<br>\n[Re my ramblings about your implementation of arrays, as js objects or as their JSON string descriptions... I'm sure you must implement as js objects of course. I realised the command<br>\nput myArray<br>\nis actually putting it into a field, not a variable, quite a different kettle. Since fields cannot hold arrays it's perfectly sensible to instead display its stringified description. In OxT\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"foo\" into aa[1]\nput aa into fld 1\nput fld 1\n</code></pre></div>\n--&gt; the empty string, not very helpful<br>\n<br>\nwhereas in webtalk it will output the JSON for aa .. err wait, actually, no it doesn't!!! it puts the dreaded <br>\n[object Object]<br>\ninto the field. So putting into message box is not in fact the same as putting it into a field!]",
+   "id": 21213,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T12:04:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "yep, appending to stack script works fine, once the gremlins zapped and my other faux pas corrected.",
+   "id": 21214,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T12:22:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\nwhereas in webtalk it will output the JSON for aa .. err wait, actually, no it doesn't!!! it puts the dreaded <br>\n[object Object]<br>\ninto the field. So putting into message box is not in fact the same as putting it into a field!]\n</div></blockquote>\n\nAh, thanks for spotting. Corrected that (stupid stringify error!) Please test <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/output-array.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 21215,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T15:08:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\nBit of a toss-up whether you need to go to the trouble of putting in *all* the classic synonyms - on one hand I (everyone) should recognise it's not the same language and get used to it's new rules and foibles  (for example case sensitivity) - on the other hand most users will be coming from an xTalk background so will be falling in to these traps.\n</div></blockquote>\nI do want to try and support most synonyms, and it's not too much bother to add them, so makes sense.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\nHow about using the stack script instead of the card script - will that now work? That would complete the intended design.\n</div></blockquote>\nYes, and as you found -- does -- it was just a script error stopping it.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\nAnd finally do you approve of the overall concept? <br>\nIt seems to me to address the issues :<br>\n    it works for a developer wanting to reuse their own code or someone else's library in the server-from-localhost case<br>\n        though perhaps not others - but are there other scenarios where extension capabilities would be useful?<br>\n    it's trivial for the developer to set up a library<br>\n    it's a one-liner + an ask dialog to install a library. <br>\n    it's completely transparent to call handlers<br>\n    it's just one command for you to implement in the engine*<br>\n    distribution of libraries is simple: they are just JSON text files<br>\n    as a major bonus it generalises to distribution of custom objects<br>\n    all those thousands of potential Webtalk developers out there can start contributing libraries immediately<br>\nWhat's not to like? - Are there any gotcha's I am missing?\n</div></blockquote>\nI like it, it does what it should do.<br>\nThe only thing I would question is this part:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> -- for testing: clear the card and stack scripts so we don't get confused\n   set the script of this card to empty\n   set the script of this stack to empty</code></pre></div>\n\nOnly because if a user already has card or stack scripts, they probably wouldn't be chuffed to have those replaced.<br>\nI think we should have a prompt warning the user that their card/stack script would be replaced.<br>\n<br>\nOr perhaps we simply create an invisible button with a name we decide upon, and use that to store the scripts?<br>\n<br>\nFor example, putting those functions into a new hidden button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- extension myExtension\non myCommand1\n   put \"hello from myCommand1\"\nend myCommand1\n\non myCommand2\n   put \"hello from myCommand2\"\nend myCommand2\n</code></pre></div>\n\nthen running this from another button works fine:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   myCommand1\n   myCommand2</code></pre></div>\n\n<span style=\"color:#ff0000\"><em class=\"text-italics\">** I still have work to do there with the message box, as it's not finding everything in the message path route for some reason...</em></span><br>\nEdit: just fixed that. I'd left myself a comment to do this at a later stage in the code (when I'd gotten around to adding multiple cards and the message path) -- I'd mistakenly left the message box searching on card 1 only, and never updated it. So I just changed the live version and the rolling-release version.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\n* the equivalent of the few lines of code in the Add extension button script; checking for handler name conflict before installing the library might be a nice addition. \n</div></blockquote>\nYes, I agree because at the moment there's no safety net at all.",
+   "id": 21216,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T15:16:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21213#p21213\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Apr 03, 2026 12:04 pm</span></cite>\n* the equivalent of the few lines of code in the Add extension button script; checking for handler name conflict before installing the library might be a nice addition. \n</div></blockquote>\n\nI had an idea about this.<br>\nBack in version 225, I implemented:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the handlers of button \"fix to repeats in handlers\" into myList</code></pre></div>\n\nThis returns a list of handlers in the button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>mousedown 1,5\ncheckdiag315 7,18</code></pre></div>\n\n(the 1,5 and the 7,18 being the lines that the handlers are sat on -- since I thought that might be helpful).<br>\n<br>\nNow, expandng upon this -- and something that <strong class=\"text-strong\"><em class=\"text-italics\">might</em></strong> help with adding handlers to stacks, I've modified the command:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the handlers(all)</code></pre></div>\n\nIf you use the \"all\" form, you'd get a list of ALL the handlers. (might be overkill.... might not!)<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>card 1, button \"set\":\nmousedown 1,6\ncard 1, button \"My Big Button\":\nmousedown 1,8\ncard 1, button \"New button 3\":\nmousedown 1,4\ncard 1, button \"New button 4\":\nmousedown 1,4\ncard 1, button \"New button 5\":\nmousedown 1,4\ncard 1, button \"New button 6\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"New button 7\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"New button 8\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"New button 9\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"New button 10\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"New button 11\":\nmouseenter 1,4\nmouseleave 6,9\nanimmybtn 11,28\ncard 1, button \"styledBtn\":\nmouseenter 1,4\nmouseleave 6,9\ncard 1, button \"globalVariables\":\nmousedown 1,5\ncard 1, button \"localVariables\":\nmousedown 1,5\ncard 1, button \"constants\":\nmousedown 1,5\ncard 1, button \"New button 16\":\nmousedown 1,4\ncard 1, button \"get selection\":\nmousedown 1,4\ncard 1, field \"listField\":\nmouseup 1,5\ncard 1, button \"New button 18\":\nmousedown 1,3</code></pre></div>\n\nMy thinking being that it's at least then possible to see if a handler already exists in the stack (across all cards), before you go potentially adding a duplicate.<br>\nI'll put that in the next version I think (v240).",
+   "id": 21217,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T17:07:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nThe only thing I would question is this part: (empty the scripts)\n</div></blockquote>\n\nOh definitely that was only while I was testing - you will notice further down I *append\" the script to the existing script, which would be the production version. While testing if I did that twice, the latest version would be appended after the previous ones, and the new handlers would never be found.",
+   "id": 21231,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-03T23:07:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nOr perhaps we simply create an invisible button with a name we decide upon, and use that to store the scripts?\n</div></blockquote>\n\nPreferably not. The beauty of adding the library to the stack script is that handler calling becomes transparent. Simply<br>\nmyCommand(p1,p2..)<br>\n If they reside in a button you would have to call via an ugly dispatch method<br>\nsend \"myCommand\" &amp;&amp; param1 ... to button \"thatMysteriousButtonNameThatICanNeverRemember\"<br>\n<br>\nwell, that is, for the message path if it works as in OxT, where it goes from object [to groups] to card [to substack] to stack [to backscripts] -[] indicating not relevant to webtalk (currently) and again ignoring front scripts, behaviours and stacksInUse, not relevant . <br>\n<br>\nThe message path does not search *all* objects for the handler, which from your example I suspect you might be contemplating; a script in one button should *not* be able to find a handler in another button. That would be a bad idea a) because it could get treacle slow to search all objects, and most importantly b) because you expect and rely on handler names to be reused in different objects. It would cause all sorts of errors if the interpreter just used the first handler it could find in some random object - the programmer needs to know the precise path.<br>\n<br>\nYou *could* I suppose make the button script in effect a back-script, by modifying the message path to place the button after the stack script. Yes, that would work and maybe that's what you were thinking. It could even be called \"backscripts\" Advantage: adding an extension doesn't mess with the user's stack script. Disadvantage: it makes the scripts harder to find and edit, in fact finding an invisible button is always a pain; so perhaps it could be added as an item in the \"Edit card script/ edit stack script\" popup menu [the user need never know back scripts were implemented as a button, just like menus in OxT]. Another disadvantage would be that handlers in the back script could not directly call handlers in the card or stack; but the name back-scripts should alert the user to that. Another advantage: the developer/user could use \"back scripts\" directly if they wanted. I begin to like this idea! You are brilliant, you have just had the great idea of implementing back scripts; OR this wasn't what you were contemplating and I am brilliant. <br>\n<br>\nIn any event  for our purposes one would need a function which returns the handler names in the message path from the current object to the  stack [and then to backcript], not All. Not to deny that All could be useful info in other circumstances.",
+   "id": 21233,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-04T00:16:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've added backscripts, so you can do:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>edit the script of the backscript</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the script of the backscript to \"[something]\"</code></pre></div>\n\nHandlers seem to work as they should -- and if you remove / modify a handler, it throws an error as it should.<br>\n<br>\nBackscripts save and load properly in the JSON too.<br>\n<br>\nYou can also do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the handlers of the backscripts -- to get a list of the handlers in the backscript</code></pre></div>\n\nWill try and get this all uploaded by the end of the week -- I'm still working on the 3DRotation stuff (as well as having DIY jobs to do on the house), but as I mentioned to TerryL <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21244#p21244\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, your continued help is appreciated as it's making WT better.",
+   "id": 21245,
+   "notices": [],
+   "subject": "Re: nested array bug",
+   "time": "2026-04-06T19:48:18+00:00"
+  }
+ ],
+ "title": "nested array bug"
+}

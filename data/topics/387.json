@@ -1,0 +1,47 @@
+{
+ "forum": 14,
+ "id": 387,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Anniversary of the end of LC CE is in two days (started working on OXT about two weeks after <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> ).<br>\nStill trying to work on putting out this release milestone... <br>\nVery busy so I haven't been on here much lately as a result.<br>\n<br>\nOne thing I've been looking at along the way is trying to figure out how they've implemented autocomplete 'over there', specifically the user customizable \"snippets\". In my opinion those are things every IDE in 2022 should have as a baseline features. At a minimum some sort of 'scripters scrapbook' (yes, I'm aware of stacks of the past going by that name), where stack authors could store short or one-liner sort of scripts that could be inserted into the script editor by some means, would be nice.<br>\n<br>\nBut a quick retrospective look into the evolution of the script editor produced a very surprising result! It turns out that the <strong class=\"text-strong\">autoComplete functions were actually in the LiveCode Community Edition in version 8! </strong>. See it for yourself at around line 3468 of \"revSEEditorBehavior.livecodescript\" in LCC v8.1.10! Diff-checking shows those handlers were later removed from LCC ver 9 and then became a commercial-only feature moving forward (with the exceptions of basic brackets and quotes completion). How much forward did they move it? I don't know, but we can certainly work with the LC CE 8 versions since it's GPLv3. SO... I think the release following the one I'm currently working on, we need to get autoCompletes re-integrated into the FOSS version! <br>\n<br>\nI have a few ideas on how I would do it differently. For one I really don't like the fact that their snippets editor's \"snippets\" are stored in the revPreferences stack, which I've had to reset many times in the past and doing so means you've lost all of your custom snippets., and you can't really edit them in a text / code editor since revPreferences is in stack file format. I would add a way to save the scriptEditor selections to \"snippet\" <em class=\"text-italics\">files</em> (json text) in the IDE user customization directory, and add a way to insert snippets with or without the autocomplete handling (I'm thinking adding access from the editors contextual menu). I could probably even do it in a way that maintains some compatibility with LC Ltd. products (LC's autoComplete \"snippets\" are just arrays with a few keys). I also think the way their autoComplete popup list works is (as the kids say) 'janky', so if we could get it to work/feel like the Atom editor's autocomplete that would be great!<br>\n<br>\nAnyway I thought finding that Open-Source version autoComplete was an exciting discovery so I took some time to share.<br>\n... back to work ...",
+   "id": 2246,
+   "notices": [],
+   "subject": "I'm tryin' over here... Aug 30 -- autoComplete",
+   "time": "2022-08-30T15:55:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Frankly, autocomplete does LESS than NOTHING for me as:<br>\n<br>\n1. I can think for myself.<br>\n<br>\n2. NEVER has autocomplete offered what I want.<br>\n<br>\nOR, put more directly:<br>\n<br>\nI think autocomplete is a crock of brown stuff.",
+   "id": 2247,
+   "notices": [],
+   "subject": "Re: I'm tryin' over here... Aug 30 -- autoComplete",
+   "time": "2022-08-30T22:55:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "You're tryin' . . . I think we know that, and part of the problem in my case at least, is that you are wildly eccentric and creative in a different way to the way I am wildly eccentric and creative.<br>\n<br>\nAND if you dare to use the 'N' word [=normal] that will be the end of everything.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nLove, [that's \"LOVE\"] Richmond.",
+   "id": 2248,
+   "notices": [],
+   "subject": "Re: I'm tryin' over here... Aug 30 -- autoComplete",
+   "time": "2022-08-30T23:01:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Well it seems my find was overblown as well, they moved those handlers to a different script file in 9.x but they are still in there. Anyway they're the hooks for autocomplete in there. I think libHunspell builder lib could be used as syntax sugestion provider (I made an xTalk dictionary for it) in addition to introspection and snippets.<br>\n<br>\nAutoComplete can be extremely useful if you use aLotOfReallyLongVariableNames and the autocomplete pulls matches mostly from introspection and/or a syntax list... all that other stuff like as-you-type-completion of control structures seems neat an all, but a bit of a waste of effort to me. <br>\nBut Most code editors I've used in the last 10 years have had some sort of autocomplete features.<br>\n<br>\nI would probably find it even more useful to be able to quickly add script selections to a database of script clippings that I later insert from a context menu into any script that I'm working on. Utility handlers such as a 'function getThisStacksFolderPath tFile ...etc.' would be just a right-click away. <br>\n<br>\nAnyway, I'm much less excited about that now that it's late in the day.",
+   "id": 2249,
+   "notices": [],
+   "subject": "Re: I'm tryin' over here... Aug 30 -- autoComplete",
+   "time": "2022-08-31T01:15:37+00:00"
+  }
+ ],
+ "title": "I'm tryin' over here... Aug 30 -- autoComplete"
+}

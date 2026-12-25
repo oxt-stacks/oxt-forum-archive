@@ -163,7 +163,7 @@
    "time": "2024-03-18T09:31:54+00:00"
   },
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2998\" rel=\"nofollow ugc noopener\">Untitled 1.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.72 KiB) Downloaded 124 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2997\" rel=\"nofollow ugc noopener\">community.openxtalk.plugin.oxtlite 2.7z</a></dt>\n\t\t\t\t\t\t<dd>(1.55 KiB) Downloaded 139 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2998\" rel=\"nofollow ugc noopener\">Untitled 1.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.72 KiB) Downloaded 124 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=2997\" rel=\"nofollow ugc noopener\">community.openxtalk.plugin.oxtlite 2.7z</a></dt>\n\t\t\t\t\t\t<dd>(1.55 KiB) Downloaded 140 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "tperry2x",
    "author_id": 1657,
    "html": "I've hit the same problem, but in reverse, in my engine.<br>\nOpening Livecode stacks that might use something that I've not added to my engine, previously just caused a spontaneous quit.<br>\n<br>\nAt least I've now put in an error catcher, so it dumps the error to \"errors.log\" now.<br>\nSo, that should also mean if I open a stack that requires the animation Engine, (and obviously my build doesn't have it)....<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>[malloc addr._parser.cpp:242:20: parse error: 'tIDE/engine-main.hpp' file not found. Operand: \"animationEngine\"]</code></pre></div>\n\n(Still a bit cryptic, so I could make this a lot more 'human readable'). Still, it shows what happens if I currently open a stack that relies on the Animation Engine.<br>\n<br>\n(So I've already got the situation where I'm having to build support back in for the livecode stack format). - As rightly said, it's not really documented anywhere - so I'll try and piece some of that together into a readable version as it's all internal to the engine currently).<br>\n<br>\nWorth clarifying: I wasn't building new commands into my version of the engine, directly hard-coded into the C++ source, just to be clear. I'm keen to externalise everything, so anyone will be able to get to it and modify things without having to fire up a compiler.<br>\nI'm adding any new commands as extensions.<br>\n<br>\n(I'm testing these out in OXT Lite at the moment, just because my engine currently doesn't understand extensions - yet another thing I need to recreate and ensure are compatible)... <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\"><br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=2999\" class=\"postimage\" alt=\"Screenshot_2024-03-13_19-43-50.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_2024-03-13_19-43-50.png (217.41 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo, yes - this is just me testing a revised SystemVersion command. You can see I call it OSVersion in the screenshot above.<br>\nI checked with Paul the other day, just in case I was missing something obvious, but it seems I have to run it as a bit of an ugly function?<br>\nI can't just use \"get the OSVersion\" as those neatly formatted commands are internal commands, and it seems only possible to keep them nice and succinct like that if they are part of the engine (hopefully someone will correct me on that). I'd be happy if that's not the case.<br>\n<br>\nYou'll also notice my copyright text in there - which I can add as it's all my own work and does not rely on the LCC source, and will be developed in my own engine (so they have no ownership of my code) - it'll just 'coincidentally' happen to work with OXT/OXT Lite too  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> <br>\n/*<br>\n* This code is intended to provide extra functions to OpenXTalk / OpenXTalk Lite.<br>\n* This should be considered free to use by anyone, however there is one stipulation / condition:<br>\n* This code should in no part be used in any LiveCode product, or fork bearing the LiveCode product name. This stipulation cannot be modified or altered, and this notice MUST go with this plugin unaltered.<br>\n*/<br>\n<br>\nWhy? Well, you'd be amazed (or maybe not) about the amount of work required to re-create everything we take for granted in the LCC engine at present. Even basic things like adding text formatting and colours into my engine took me a while to figure out, and ensure that it was compatible - I'm striving for maximum compatibility where possible of course between LCC stacks, so there's a lot of 'cruft' if you like that it has to support. I'll ultimately add this as a 'legacy-support' extension.<br>\n<br>\nThe benefit of that being of course, if someone wants to 'slim-down' a copy of my engine at any point (when it's ready in say, 2030!) they don't have to go through source code and strip out the legacy functions. They just remove the 'legacy-support' extension from a folder. <br>\n<br>\nOkay, not 'cruft' - that's a bit of a bad description, as this is the xTalk language that we know (and ultimately what I'm trying to preserve I guess)... however, just how far do I go with that? Do I try and support things like revCopyFile (things beginning with rev), because this is frankly really old syntax and harks back to the days of Runtime Revolution.<br>\nI'm thinking I just set up an alias function, so when you call revCopyfile() it just passes to xTCopyfile() or something simple like that.<br>\n<br>\nSo, with all this work in mind (which in my opinion needs to be done if we are to ever break the shackles of LC), I'm not keen on them having any claim to any part of this as their own. Yes, I'm [slowly] reinventing the wheel - but the wheel needs it in my opinion.<br>\n<br>\nIn the following 7z file, you'll also find an \"api.lcdoc\" which is currently blank. I know this where my blurb goes for the syntax of any new commands, so that they get added to the dictionary I guess. But, again - I can't see this documented anywhere - so I hope someone can tell me what format this takes? Perhaps someone in the know can write a sample \"api.lcdoc\" file that describes my simplistic OSVersion command above?",
@@ -201,6 +201,106 @@
    "notices": [],
    "subject": "Re: xTalk Style Stack",
    "time": "2024-03-18T12:27:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Think I found a way to counteract that though, or at least negate the risk a lot.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3011\" class=\"postimage\" alt=\"on-disk.png\"></dt>\n\t\t\t\t\t\t<dd>on-disk.png (15.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhile building my alternative inspector, it's fairly easy to check if the thing being clicked on exists on disk or not, or in RAM. Here's also where I can put in a command to do autosaves too, which is something I'd like to implement for OXT lite.<br>\n<br>\nEdit: Sorry, I'll stop hijacking this post and continue documenting the stack format. I'll post that here when I've got something that I think is correct.",
+   "id": 7456,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T08:45:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Hoary Chestnut time.<br>\n<br>\nRound about the time the dinosaurs were wiped out I was discovering<strong class=\"text-strong\"> HYPERCARD</strong> in Illinois (1993), and fell distinctly foul of the fact that,<br>\nunlike every other program on my Macintosh L475, it did NOT have a 'Save' thing in the menus, but autosaved every thing one did.<br>\n<br>\nSo: having gone down a distinctly primrose path and working out that I had got almost everything wrong, I could NOT revert to an earlier version, and had to spend about 3 hours unpicking what I had done in the previous 15 minutes.<br>\n<br>\nNOW, that Mac L475 had a hard drive of 40 MB, so not much space.<br>\n<br>\nToday, my iMac has about half a terabyte: of which about 20% is used. <br>\n<br>\nSo, while autosave may be a good thing, it needs to be more than 'just' autosave: it needs to autosave at intervals (and now I'm pausing for a nasty little tangential thought):<br>\n-------<br>\nMost autosaves save at time intervals: this makes little or no sense to me.<br>\n<br>\nMight an autosave not autosave after a set number of keydowns instead? After all, I don't really need 25 autosaves that are identical just because I popped round the corner to the toilet.<br>\n-------<br>\nI believe that a series of autosaves (possibly with a timestamp appended to the file name) that would be listed in a dropdown menu (so you could revert to which ever one you wanted when you worked out you had gone 'off') would be fantastic.",
+   "id": 7457,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T09:31:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is a good point. A bit like \"changes history\" / \"document history\" in Google Docs or Microsoft365, where you can revert to previous autosaved versions (or even the history states palette in Photoshop), - and agreed, no point in saving 30 versions just because you left the stack open on your screen with no changes for the last half an hour. It probably needs to look at what is different between the saved version on disk, and what is stored in ram (temporary memory), and do a comparison to decide if an autosave is necessary or not.",
+   "id": 7458,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T09:50:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> It probably needs to look at what is different between the saved version on disk, and what is stored in ram (temporary memory), and do a comparison to decide if an autosave is necessary or not.</div></blockquote>\n\nI think you are over complicating things.<br>\n<br>\nNo need to get into \"diffs\", just how many times Chummy 'whopped' a key on their keyboard.<br>\n<br>\nThis way 'pee breaks' and so on won't cause problems (after all, it is NOT computers that cause problems, NOR, for that matter, is it humans that cause problems (with computers, at least): it is the human-computer interface where everything goes totally screwy).<br>\n<br>\nSomehow (?) the IDE has to count keydowns without that screwing up whatever is going on in the end-user's stack, and at an interval, say, every 25/50 keydowns do a SAVE . . . AS with a time stamp appended.",
+   "id": 7459,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T10:09:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7459#p7459\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Mar 19, 2024 10:09 am</span></cite>\nNo need to get into \"diffs\", just how many times Chummy 'whopped' a key on their keyboard.\n</div></blockquote>\n\nAuto-Save is <em class=\"text-italics\">timed </em>because a programmer and/or designer might need to read reference material, and in the 3 minutes between accessing perhaps several other windows in several other applications they may forget to save and/or maybe introduce an infinite loop that locks up the whole IDE and have to force quit and/or find a bug like I have and crash the whole app 20 times a day.<br>\n<br>\nIf anything auto-save should activate every single time you hit apply in a script.<br>\nEspecially these days when \"<em class=\"text-italics\">Help me AI, you're my only hope\"</em> leads to \"<em class=\"text-italics\">Well, that broke everything!\"</em><br>\n<br>\nSSD hard drives have reached 30 Terabyte capacity, worrying about having twenty or two thousand 500k stack files piled up in a temp folder is no worry at all. Just another cache to clear at the end of the day.",
+   "id": 7463,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T13:43:30+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3016\" rel=\"nofollow ugc noopener\">Key Grab.livecode.zip</a></dt>\n\t\t\t<dd><em>Gives you KEY and RAWKEY values.</em></dd>\t\t\t<dd>(933 Bytes) Downloaded 145 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>If anything auto-save should activate every single time you hit apply in a script.</div></blockquote>\n\nI NEVER hit APPLY: I always go directly to SAVE.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nCome to think of things . . . why not bung a SAVE line in the APPLY button of the scriptEditor?<br>\n-<br>\nBecause Apple want to 'Make things different' I have changed round the CTRL and COMMAND keys on ALL my Macs so that my muscle memory does go all funny when I work on LInux or (very occasionally) Windows.<br>\n<br>\nSo, when editing scripts in RR/LC/OXT my left hand is poised over the 'S' key AND, on this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3014\" class=\"postimage\" alt=\"pad.png\"></dt>\n\t\t\t\t\t\t<dd>pad.png (376.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOn a side note, it is odd that the Genesis Thor 100 RGB side buttons yield this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3015\" class=\"postimage\" alt=\"Screenshot 2024-03-19 at 16.04.09.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-03-19 at 16.04.09.png (52.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-",
+   "id": 7464,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T13:48:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Saving an old version every save isn't a bad idea.<br>\nI save many copies of my projects, when I'm not being lazy.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>APP_01_18_2024.stack\nAPP_01_19_2024_CrazyFlights.stack\nAPP_01_19_2024_ListSelect.stack\nAPP_01_19_2024_ListSelectb.stack\nAPP_01_20_2024_WorkinOnit.stack\nAPP_01_21_2024_WorkinOnitSomeMore.stack\nAPP_01_22_2024_GENERIC_IZINGATTEMPT.stack\nAPP_01_22_2024_GENERIC_ScriptBlocks.stack\nAPP_01_22_2024_GENERIC_ScriptBlocksCompile.stack\nAPP_01_23_2024_GENERIC_ScriptBlocksCompile.stack\nAPP_01_23_2024_GENERIC_SetGameObjectScript.stack\nAPP_01_24_2024_GENERIC_FIXING_b_0_maybe.stack\nAPP_01_24_2024_GENERIC_FIXING_b_0_StillTrouble.stack\nAPP_01_24_2024_GENERIC_MUCH_SCRIPT_REWORK.stack\nAPP_01_25_2024_GENERIC_FIXING_b_0_StillTrouble.stack\nAPP_01_25_2024_MESS_BUT_SELECTION_IS_BACKs.stack\nAPP_01_25_2024_MESS_BUT_SELECTION_IS_BACKsb.stack\nAPP_01_25_2024_NEWGETANDSETGLOBALLY.stack\nAPP_01_25_2024_PM_NewScriptBlocksCollect.stack\nAPP_01_25_2024_PM_NewScriptBlocksCollect_betterheader.stack\nAPP_01_25_2024_PM_NewScriptBlocksCollect_CleanERMEANER.stack\nAPP_01_25_2024_PM_OLDSCRIPTBLOCKS_01_27_2024.stack\nAPP_01_25_2024_PM_WorkingOnScriptCompare.stack\nAPP_01_25_2024_ReplaceBasePropertiesWithgetGameObjectProperties.stack\nAPP_01_25_2024_SELECTIONWORKSAGAIN_NEWGLOBALSSTUFF.stack\nAPP_01_25_2024_WHEREWEAT.stack\nAPP_01_27_2024_DIRTY_DOT_METHOD_BREAKSIT.stack\nAPP_01_27_2024_DIRTY_DOT_METHOD_TOFIX.stack\nAPP_01_28_2024AM_BASE_Bubbletouch,.stack\nAPP_01_28_2024AM_BASE_BubbletouchTWO.stack\nAPP_01_28_2024AM_BASE_SELECTION_WORKS.stack\nAPP_01_28_2024AM_BASE_SELECTION_WORKSb.stack\nAPP_01_28_2024AM_BASE_SelectionCircleWorks.stack\nAPP_01_28_2024AM_DIRTY_DOT_METHOD_TOFIX - Copy.stack\nAPP_01_28_2024AM_DIRTY_DOT_WORKINGFIELDUPDATEDATASETTINGy.stack\nAPP_01_28_2024AM_DIRTY_DOT_WORKINGONIT.stack\nAPP_01_28_2024AM_TRUE_CLICK_AND_ZOOMy.stack\nAPP_01_28_2024AM_TRUE_CLICK_AND_ZOOMy_B.stack\nAPP_01_29_2024AM_TRUE_CLICK_AND_ZOOMy_Ab.stack\nAPP_01_29_2024PM_TRUE_CLICK_AND_ZOOMy_Abc - Copy.stack\nAPP_01_29_2024PM_TRUE_CLICK_AND_ZOOMy_Abc.stack\nAPP_01_29_2024PM_TRUE_CLICK_AND_ZOOMy_AbcD.stack\nAPP_01_30_2024PM_playplanetinitworksA.stack\nAPP_01_30_2024PM_TURNFINISHWORK..stack\nAPP_01_30_2024PM_TURNFINISHWORKMore.stack\nAPP_01_31_2024PM_WorkOnSendToPath.stack\nAPP_02_01_2024AM_SendToWorks_MobileProgress.stack\nAPP_02_01_2024AM_SendToWorks_MobileProgressB.stack\nAPP_02_02_2024AM_SendToWorks_MobileProgressC.stack\nAPP_02_02_2024PM_NOW_WITH_ERRORCODES_A.stack\nAPP_02_03_2024PM_NOW_WITH_ERRORCODES_C.stack\nAPP_02_06_2024PM_PickingUpAgain.stack\nAPP_02_06_2024PM_PickingUpAgain_FixedDuplicatesOfFunctions.stack\nAPP_02_08_2024_PM.stack\nAPP_02_08_2024AM.stack\nAPP_02_08_2024AM_FixedLeakInBaseData.stack\nAPP_02_09_2024_AM_MobileDataSetLeakFIXEDb - Copy.stack\nAPP_02_10_2024_AM_PATHS - SendToPathMobileRelativeFixed.stack\nAPP_02_10_2024_AM_PATHS - SendToPathMobileRelativeFixedb.stack\nAPP_02_11_2024_AM_PATHS - FIRSTFLEETNESS_ - B.stack\nAPP_02_11_2024_AM_PATHS - FIRSTFLEETNESS_.stack\nAPP_GENERIC_SHELL_001.stack\nAPP_RELATIVE_LERPS - wk.stack\nAPP_RELATIVE_LERPS.stack\nAPP_Relativity_works_mostly.stack\nAPP_Relativity_works_mostly_zoombroke.stack\nAPP_Relativity_works_mostly_zoomFixed.stack\nAPP_SendTo_Zoom_Works.stack\nAPP_SendTo_Zoom_Worksy - Copy.stack\nInPractice_APP_LessFields.stack\nInPractice_APP_WorkingExample_0001.stack\nInPractice_GameLike - Refactor.stack\nInPractice_REDEUX_MORE_SPECIFIC_SETS.stack\nInpracticeAPP_SendTo_And_Zoom.stack\ninpracticeGamescript</code></pre></div>",
+   "id": 7465,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T15:08:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It is interesting that you bung your date stamps on the front rather than on the back.",
+   "id": 7472,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T15:43:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "xAction",
+   "author_id": 75,
+   "html": "Sort by name will get incorrect sorting with<br>\nApp_ABC_123<br>\nbut be correct with <br>\nApp_123_ABC<br>\n<br>\nEspecially if your file names are something like<br>\nAPP_ThisVersion_123<br>\nAPP_Anotherversion_123<br>\nAPP_WhatwasIDoingTodayIForgot_123<br>\n<br>\nMaybe not like that on the mac, I remember always being able to know exactly where things were on the mac and the \"Sherlock\" finding the things that I know exist, unlike windows that will screw up the search order, randomly choose a file view type, and tell me it can't find something I'm looking directly at.<br>\n<br>\nOh you sorted by date?<br>\nI assume you mean you wanted to look at the 400 folders you made months ago, <em class=\"text-italics\">before </em>looking at that file you just downloded 3 seconds ago!",
+   "id": 7482,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T16:19:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No, not really as, when I am working on some long-term stuff (e.g. my Devawriter: 14 years and counting), I put each day's saves into  folder that is date stamped.<br>\n<br>\nSo, using my Devawriter stack as an example, I have a folder called 'DWP_9_2_24' (i.e. 9 February 2024) and about 5 stacks in there; one of which is called 'DWP_14.05.livecode').<br>\n<br>\nIn the last 14 years (transitioning through 9 computers) I have only lost a saved version once: which doesn't seem that bad.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 7483,
+   "notices": [],
+   "subject": "Re: xTalk Style Stack",
+   "time": "2024-03-19T16:25:25+00:00"
   }
  ],
  "title": "xTalk Style Stack"

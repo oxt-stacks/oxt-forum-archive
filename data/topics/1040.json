@@ -1,0 +1,37 @@
+{
+ "forum": 25,
+ "id": 1040,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3459\" rel=\"nofollow ugc noopener\">SVG from Text.livecode.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.56 KiB) Downloaded 162 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "With the fantastic help of Bernd, \"over there\", I have a stack that can produce SVG images from text.<br>\n<br>\n<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=39087\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.php?f=7&amp;t=39087</a><br>\n<br>\nFor some odd reason the LiveCode IDE cannot import the resultant SVG images in any meaningful way (and I would suppose the OXT IDE would do no better).",
+   "id": 8457,
+   "notices": [],
+   "subject": "Exporting Text to SVG",
+   "time": "2024-05-04T09:41:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Doing the cross-site-posting thing again...<br>\n\n<blockquote class=\"uncited\"><div>richmond62 wrote: ↑Sat May 04, 2024 1:58 pm<br>\nHowever, I have no wish to display SVG images in a browser, I might want to import SVGs as vector objects to use as, say, scaleable icons/buttons.</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;svg width=\"800\" height=\"800\" xmlns=\"http://www.w3.org/2000/svg\"&gt;\n&lt;text x=\"50\" y=\"50\" font-family=\"Arial\" font-size=\"16\"&gt;\n&lt;tspan x=\"50\" dy=\"1.2em\"&gt;विद्यार्थी&lt;/tspan&gt;\n&lt;/text&gt;\n&lt;/svg&gt;</code></pre></div>\nThat svgTestExport.svg file doesn't contain any 'image', I think you're slightly off in your wording.<br>\nWhat that is, is a string of unicode text styled/wrapped in XML tags to be in 'SVG format'.<br>\n'Image' to me means pixel bitmap, which CAN be embedded into an SVG, but such embedded bitmap data is no more resolution independent than any PNG file would be.<br>\n<br>\nWhat you seem to want is the vector path outlines of glyphs in a font, so that the original font is no longer needed at all (which could potentially have licensing implications).<br>\n<br>\nSo what you really want to do is either embed your special font into your SVG. OR...<br>\nConvert/extract the desired glyphs from that font and convert them into path drawing strings (those magical numbers, which are actually strings of drawing commands) and possibly paint properties, which would then get embedded into your SVG XML. About 6 years ago Hermann Hoch (R.I.P.) made a widget called 'SVG Text' that used 'single-line fonts' (which are the sort of fonts seen in CAD, made of stroke only, no filled shapes), that is a nice proof of this concept.<br>\n<br>\nI don't know how to extract a glyphs path data from glyphs in an OpenType.OTF or TrueType.TTF programmatically, but alternatively there are SVG 'webfonts' available on the net which have the character's SVG Path data in SVG XML tags which can fairly easily be extracted via script (guess who has already done this <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> ). You can export an OpenType.OTF or TrueType.TTF to such an SVG 'webfont' using the open-source FontForge (which probably uses some other libraries to do this trick).<br>\n<br>\nAs you mentioned using the IDE's Drawing Library's SVG compile' to put SVG data into an 'Image' control (personally I think they should've repurposed the ancient MetaCard equivalent to 'SVG', the 'EPS' control type, instead of making 'image' a sort of dual purpose control ... does not support all SVG features such as Text in SVG files (unless LC has added support for that sometime since Sept. 2021). Of course the browser widget should display them the way a web browser would, but even that method would need the font to be loaded if you want to ensure identical appearance of the text/font.",
+   "id": 8505,
+   "notices": [],
+   "subject": "Re: Exporting Text to SVG",
+   "time": "2024-05-07T00:50:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's the sort of thing I meant by 'single-line' fonts, used for things like engraving:<br>\n<a href=\"https://singlelinefonts.com\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://singlelinefonts.com</a><br>\n<br>\nHere's some tool (written in C++) that converts TrueType to SVG Paths but it seems to do that via tracing:<br>\n<a href=\"https://github.com/donbright/font_to_svg?tab=readme-ov-file\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/donbright/font_to_sv ... me-ov-file</a><br>\n<br>\nHere's a web page (Javascript app) that can create no-font-SVG 'text' (paths) from Google Fonts, but with Google's Fonts you could probably also get the original files that made the font from its GitHub repo.<br>\n<a href=\"https://danmarshall.github.io/google-font-to-svg-path/#google_vignette\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://danmarshall.github.io/google-fo ... e_vignette</a><br>\nThe output from that, the SVG has no fonts (or plain text) in it at all:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3508\" rel=\"nofollow ugc noopener\">Hello Richmond.svg.zip</a></dt>\n\t\t\t\t\t\t<dd>(12.92 KiB) Downloaded 125 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nHere's a tool that embeds SVG Fonts into SVG Files, when font is included inside the SVG file so it should look the same on all platforms.<br>\n<a href=\"https://github.com/BTBurke/svg-embed-font\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/BTBurke/svg-embed-font</a>",
+   "id": 8506,
+   "notices": [],
+   "subject": "Re: Exporting Text to SVG",
+   "time": "2024-05-07T01:02:56+00:00"
+  }
+ ],
+ "title": "Exporting Text to SVG"
+}

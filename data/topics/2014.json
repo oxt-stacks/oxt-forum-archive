@@ -1,0 +1,97 @@
+{
+ "forum": 28,
+ "id": 2014,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10203\" rel=\"nofollow ugc noopener\">referencing lacunae.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.2 KiB) Downloaded 21 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "A few omissions which you will no doubt find an annoying distraction, but they should be cleaned up.<br>\n<br>\nIn my Extensions Manager project, it happens to be convenient to reference objects by \"control &lt;name&gt;\" so that all the objects in custom extension can be processed in a repeat loop without having to get their type, which is how I encountered these bugs; I can work around them but it is a bit of a nuisnace. I rarely reference objects by their ID or index, but I threw in tests for them too.",
+   "id": 22145,
+   "notices": [],
+   "subject": "referencing lacunae",
+   "time": "2026-05-25T14:19:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just a few fixes needed to tokenizer.js for this.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville-ids.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try this test</a>.",
+   "id": 22146,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-25T15:31:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thx, all good",
+   "id": 22147,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-25T23:38:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Sigh<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"extensionManager\" into tControl[1]\nput the propertyArray of control tControl[1]\n</code></pre></div>\n--&gt;Error: Cannot get propertyArray of control \"tControl[1]\": the control with name \"tControl[1]\" does not exist.<br>\n<br>\nwhereas\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"extensionManager\" into tControl\nput the propertyArray of control tControl\n</code></pre></div>\nworks fine<br>\n<br>\nActually even the simpler\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"extensionManager\" into tControl[1]\nput the rect of button tControl[1]\n</code></pre></div>\ndoesn't work<br>\n<br>\nIt is evidently not resolving the array value before resolving the object reference",
+   "id": 22148,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-26T00:04:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22148#p22148\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 26, 2026 12:04 am</span></cite>\nSigh<br>\n...<br>\nActually even the simpler\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"extensionManager\" into tControl[1]\nput the rect of button tControl[1]\n</code></pre></div>\ndoesn't work<br>\n<br>\nIt is evidently not resolving the array value before resolving the object reference\n</div></blockquote>\n\nNo, it's not resolving the array value. Again, something I'd not thought of doing. So while it might cause a few \"sighs\", if I've not been asked, then I've not implemented it.<br>\n(usually, it means I have to be specifically asked to do something with as little-to-no ambiguation as possible): I'm a very literal person, but without getting into more about my character traits and flaws, it's 'how I'm wired'  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> .<br>\n<br>\nWe'd changed the property command to understand objects referenced by the \"control\" keyword, but not the propertyArray command.<br>\nI'll look into this now...",
+   "id": 22243,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-30T22:12:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "understood. The syntax diagram for determining the order of parsing and then execution must be very complex. I'm guessing <br>\n parentheses first, then globals &amp; locals &amp; arrays &amp; functions &amp; ... Quite a juggling act.",
+   "id": 22244,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-30T22:47:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, that was a 15 line edit, but should now work.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/custom-properties-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I added it to this stack</a> to test using an array as a reference.<br>\n<br>\nCaches as normal (yeah, sorry -- I know I keep going on about them!)",
+   "id": 22245,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-30T23:07:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Just for interest I just asked chatGPT to produce a syntax diagram for runrev. It thought for 20 minutes and then produced a very skimpy ...<br>\n<br>\n1. The Handler Block Diagram: All executable LiveCode scripts are organized into handlers.┌─────────┐   ┌───────────────┐   ┌─────────────┐   ┌────────────┐   ┌───────────┐<br>\n│ [on/to] │ ─▶│ Handler_Name  │ ─▶│ (Arguments) │ ─▶│ Statements │ ─▶│ end [Name]│<br>\n└─────────┘   └───────────────┘   └─────────────┘   └────────────┘   └───────────┘<br>\nExamples: on mouseUp ... end mouseUp, command myCustomCommand pParam1<br>\n<br>\n2. Basic Statement Diagram: A single line usually evaluates to one discrete statement. LiveCode relies on English syntax (e.g., source \\(\\rightarrow \\) target).┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌───────────┐   ┌─────────────────┐<br>\n│   [Verb]    │ ─▶│ Expression  │ ─▶│ Preposition │ ─▶│ Target    │ ─▶│ [Container/Obj] │<br>\n└─────────────┘   └─────────────┘   └─────────────┘   └───────────┘   └─────────────────┘<br>\n<br>\n... (diagram for switch and if-then-else) and then essentially bailed out. Maybe Claude would have done better.",
+   "id": 22248,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-31T00:14:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Tom, that's fixed.",
+   "id": 22249,
+   "notices": [],
+   "subject": "Re: referencing lacunae",
+   "time": "2026-05-31T00:24:31+00:00"
+  }
+ ],
+ "title": "referencing lacunae"
+}

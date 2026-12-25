@@ -1,0 +1,37 @@
+{
+ "forum": 28,
+ "id": 1826,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi maestro<br>\nI don't know why the following code doesn't completely work:<br>\nSuppose two fields (dontwrap active) with any text\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put fld \"one\" into tText1\nput fld \"two\" into tText2\nput line n of tText1 &amp; \",\" &amp; line n of tText2-- only displays line n of tText1</code></pre></div>\nEven without using variables<br>\nMany thanks",
+   "id": 19589,
+   "notices": [],
+   "subject": "Displaying lines of a textfield",
+   "time": "2026-02-03T08:40:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19589#p19589\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 03, 2026 8:40 am</span></cite>\nHi maestro\n</div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19589#p19589\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Feb 03, 2026 8:40 am</span></cite>\nput line n of tText1 &amp; \",\" &amp; line n of tText2-- only displays line n of tText1\n</div></blockquote>\n\nThanks for spotting!<br>\nThis is a side-effect of me adding in the AST parser.<br>\n(you know, so people can type things like: put the first word of line one of field \"one\")<br>\n<br>\nIt needs to 'fall-through' that AST parser to the expressionParser:<br>\n<br>\nSo I added this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Expressions with &amp; concatenation should be handled by evaluateExpression, not here\n    if (expr.includes('&amp;')) {\n        return false;\n}</code></pre></div>\n\nHave just updated the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> (and the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/\" class=\"postlink\" rel=\"nofollow ugc noopener\">live online version</a>).<br>\nPlease <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/ast-logic.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">test with this stack</a>.",
+   "id": 19591,
+   "notices": [],
+   "subject": "Re: Displaying lines of a textfield",
+   "time": "2026-02-03T09:28:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nThank you for your quick response. That works.<br>\nPaolo",
+   "id": 19606,
+   "notices": [],
+   "subject": "Re: Displaying lines of a textfield",
+   "time": "2026-02-03T12:23:22+00:00"
+  }
+ ],
+ "title": "Displaying lines of a textfield"
+}

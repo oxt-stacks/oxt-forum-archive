@@ -1,0 +1,357 @@
+{
+ "forum": 28,
+ "id": 2032,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10288\" rel=\"nofollow ugc noopener\">difference.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.24 KiB) Downloaded 14 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Here is what I think is a bug with delimiters (although it may be another if then repeat bug, because I have something like that happening - again - in my extensionManager stack which I cannot isolate - but this one is a bit simpler to explain)<br>\n<br>\nSo the card script in the attached stack implements a difference function for lists and arrays. Union, intersection and join are built in for string lists but not difference (Tom: you may want to add at some point). The function takes two parameters p1 and p2 which are lists (separated by an arbitrary itemDelimiter, or are return delimited**), or they may be arrays. It returns p1 with the common items (or lines or keys) of p2 removed. It also takes an optional 3rd parameter pDelim; if not supplied ***, the itemDelimiter defaults to comma; if it is \"lines\" then lines are used; otherwise if it is a string it uses that string as the itemDelimiter - except this otherwise case isn't working and I don't see why<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a,b,c\" into x\nput \"c,d,a\" into y\nput difference(x,y)\n</code></pre></div>\n--&gt;<br>\nb<br>\n<br>\nCorrect.<br>\n<br>\nAnd\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a,b,c\" into x\nput \"c,d,a\" into y\nput difference(x,y,comma)\n</code></pre></div>\n--&gt;<br>\nb<br>\n<br>\nAlso correct. Also works correctly for pDelim=lines and for arrays.<br>\n<br>\nBut \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a;b;c\" into x\nput \"c;d;a\" into y\nput difference(x,y,\";\")\n</code></pre></div>\n--&gt;<br>\n&lt;some debugging messages to indicate it is using ; as the itemDelimiter&gt;<br>\nempty list (the empty string followed by a return, not a null, so it does execute the output code line)<br>\n<br>\n\"is among the items of\" correctly uses the current itemDelimiter when used in the message box. And even if that was the problem, and it was reverting to the default comma, the code still should have output a list a;b;c. Possibly it is using the empty itemDelimiter? This would return an empty value (if it has any meaning at all).<br>\n<br>\n<br>\n**BTW it does not appear to be possible to set the itemDelimiter to return (so lines have to be treated separately from other lists). Not sure if this counts as a bug, a feature request, or just is as it should be.<br>\n<br>\n*** the comment in the code raises an issue with optional function parameters. In OxT one could test if pDelim is empty to see if it was supplied (or of course actually empty). But that doesn't work in wt, if not supplied it is unset but displays as pDelim, it tests as not empty - but it is not equal to the string \"pDelim\" so a bit of a problem to test for. I think what works is:<br>\n  if pDelim is not supplied char 1 of pDelim IS empty even though pDelim is NOT empty<br>\n<br>\n[Is it in fact a de facto NULL ?- which Hypercard doesn't have but whose lack  causes some anomalies: for example<br>\nin Oxt the empty string has 0 items (because the empty string doubles for NULL), whereas in webtalk you can never have 0 items: the  empty string has 1 item which is the empty string. In Oxt \"a,\" has 1 item; in webtalk it has 2 items.  Here webtalk seems to be more natural. However in webtalk if you remove all the items in a string you are left with 1 item ; not so in OxT. In OxT if you add an item to a string the number of items always increases; not so in webtalk. Both choices have their own logic.]",
+   "id": 22370,
+   "notices": [],
+   "subject": "delimiter bug",
+   "time": "2026-06-07T05:12:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I already had a difference handler, but I modified this to also take an itemdelimiter as a third parameter.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/difference-string-lists-delimiter.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">See example stack</a>. Is this what you need?",
+   "id": 22371,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T05:49:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22370#p22370\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 5:12 am</span></cite>\n**BTW it does not appear to be possible to set the itemDelimiter to return (so lines have to be treated separately from other lists). Not sure if this counts as a bug, a feature request, or just is as it should be.\n</div></blockquote>\n\nIt should do, I just tested it with this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the itemDelimiter to return\n   put \"this\" &amp; return &amp; \"is\" &amp; return &amp; \"a\" &amp; return &amp; \"test\" into myString\n   put item 3 of myString\nend mousedown</code></pre></div>\n\nOutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>a</code></pre></div>",
+   "id": 22372,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T05:58:12+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10289\" rel=\"nofollow ugc noopener\">difference-4.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.28 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "More info isolates the bug...<br>\n<br>\nwith a couple of debugging lines we see the problem appears to be with the delete item command, is is not using the correct delimiter<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a;b;c\" into x\nput \"c;d;a\" into y\nput difference(x,y,\";\")\n</code></pre></div>\n--&gt;\n<blockquote class=\"uncited\"><div>\ngot here with pDelim ;<br>\ndelim ;<br>\ndeleting item 3 c from a;b;c    [first iteration i=3: remove common item c from x]<br>\nleaving a;b;c                           [gets the wrong result!, item 3 was not deleted]<br>\ndeleting item 1 a from a;b;c   [iteration i=2: b is not common; iteration i=1 a is common]<br>\nleaving                                    [gets the wrong result; everything deleted!!!]\n</div></blockquote>",
+   "id": 22373,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T05:59:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22370#p22370\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 5:12 am</span></cite>\n*** the comment in the code raises an issue with optional function parameters. In OxT one could test if pDelim is empty to see if it was supplied (or of course actually empty). But that doesn't work in wt...\n</div></blockquote>\n\nJust doing an example:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   set the itemDelimiter to \",\"\n   put \"this,is,a,test\" into myString\n   put item 3 of myString\n   --\n   repeat 3\n      delete item 1 of myString\n   end repeat\n   put \"deleted item 1 three times. myString now has\" &amp;&amp; the number of items of myString\n   --\n   delete item 1 of myString\n   put \"deleted item 1 four times. myString now has\" &amp;&amp; the number of items of myString\n   put QUOTE &amp; myString &amp; QUOTE\n   put the number of items in myString\nend mousedown</code></pre></div>\n\nOutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>a\ndeleted item 1 three times. myString now has 1\ndeleted item 1 four times. myString now has 1\n\"\"\n1</code></pre></div>\n\nAs you say, run that in OXT and you'd get:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>a\ndeleted item 1 three times. myString now has 1\ndeleted item 1 four times. myString now has 0\n\"\"\n0</code></pre></div>\n\nI think I might need to correct this.",
+   "id": 22374,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T06:09:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Re return as itemDelimiter<br>\n<br>\nOK, must have been something wrong I did, or maybe a caching issue (which I am really really hating, particularly with Chrome, Safari is less obtrusive about deleting caches. And so far no perceived advantages about using Chrome)<br>\n<br>\nRe the difference stack : I was putting it together as an extension script (so eg you wouldn't need to add it as builtin) <br>\n<br>\nI was think of adding a timestamp utility: return yyyy.mm.dd.hh.MM.ss which I find useful to timestamp things like code changes. And maybe others...<br>\n...like caseControl(pControlName) returning the internal case-sensitive version of a control pControlName if the user inputs a different case spelling or empty if no such control, or optionally throw an error (because I hate case-sensitive programming even more than I hate DM, and a user can't be expected to  know or care what case settings the programmer when a dialog asks for the names of some controls to process)<br>\n<br>\n.. all fiddling really while I try to figure out why my extensionManager, which was working fine, suddenly stops even attempting to  perform a repeat loop when the only change I made was to introduce another if-then clause.",
+   "id": 22375,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T06:19:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, I know why now.<br>\n<br>\nWhen a string such as \"\" (is empty) and the delimiter is \",\" the underlying JavaScript evaluates:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>\"\".split(/,/)</code></pre></div>\nThat returns:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>[\"\"] — which it counts as containing one empty string.</code></pre></div>\n\nSo getNumberOfItems(\"\") returns [\"\"].length (equates to 1 by that logic).<br>\n<br>\nIn HyperCard and in LiveCode, an empty container has 0 items, but JavaScript's String.prototype.split always returns at least one element.<br>\n<br>\nI already have a guard in for this in the \"number of lines\" -- as I seem to recall that was a counting bug of the same nature:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>getLineCount(text) {\n    if (!text) return 0;  // &lt;-- This fixes it\n    return this.splitIntoChunks(text, 'line').length;\n}</code></pre></div>\n\nI would then just modify:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>getWordCount(text) {\n        if (!text) return 0; // this would prevent it for word counts\n        return text.trim().split(/\\s+/).length;\n    }</code></pre></div>\n\nAnd...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>getItemsFromString(str) {\n        if (!str) return []; // this new addition would also prevent it for item counts\n        // Split string by current itemDelimiter, but handle escaped delimiters\n        const delimiter = this.itemDelimiter.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&amp;'); // Escape regex special chars\n        return str.split(new RegExp(delimiter));\n    }</code></pre></div>",
+   "id": 22376,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T06:35:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nI already had a difference handler, but I modified this to also take an itemdelimiter as a third parameter.\n</div></blockquote>\n\nHa! Not listed in the dictionary, nor could I find any reference in the documentation. <br>\n<br>\nAnd the builtin  does return delimited lists, and arrays, I presume, so I have completely wasted my time...<br>\n<br>\nNot really since I seem to have found a bug (?)",
+   "id": 22378,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T06:43:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "RE number of items in the empty string...<br>\n<br>\nSo are you going to change it to match Hypercard's <br>\n<br>\n  \"\"  has 0 items<br>\n  \",\" and \"a\" and \"a,\" all have 1 item<br>\n<br>\n????<br>\n<br>\n[currently the empty string has 1 item, 1 word and 0 lines in wt]<br>\n<br>\nThere was a **long** discussion about this some years ago in the LC Forum, with a number of users strongly objecting to the HyperCard convention. As Mark Waddingham pointed out, there are pluses and minuses to both approaches. Making the count work for repeat loops (eg testing for the end of a loop when the number of items reaches 0) he cited as a strong reason for the HyperCard choice, with a minor one being you don't have to remove trailing commas or returns when constructing lists. But conversely having to test for empty items in some situations is a strong reason for the opposite approach (and adding a comma at the end of a list always adds an item, whereas sometimes it does, sometimes it doesn't in OxT).",
+   "id": 22379,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T06:59:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22379#p22379\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 6:59 am</span></cite>\nThere was a **long** discussion about this some years ago in the LC Forum, with a number of users strongly objecting to the HyperCard convention. As Mark Waddingham pointed out, there are pluses and minuses to both approaches. Making the count work for repeat loops (eg testing for the end of a loop when the number of items reaches 0) he cited as a strong reason for the HyperCard choice, with a minor one being you don't have to remove trailing commas or returns when constructing lists. But conversely having to test for empty items in some situations is a strong reason for the opposite approach (and adding a comma at the end of a list always adds an item, whereas sometimes it does, sometimes it doesn't in OxT).\n</div></blockquote>\n\nExactly, it's one of those \"matter of opinion\" pieces again  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  -- something that crops up all too often when discussing an interpreter.<br>\n<br>\nYes, I've changed it so it mirrors HyperCard/OXT at the moment: (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/delete-items-test.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo</a>)<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>a\ndeleted item 1 three times. myString now has 1\ndeleted item 1 four times. myString now has 0\n\"\"\n0</code></pre></div>",
+   "id": 22382,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T07:55:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "In England they first raised the idea of decimal currency in about 1840, but, because of 'traditionalists' they did not introduce decimal currency until 1970.<br>\n<br>\nSo, for 130 years because of some goofy types in their parliament the English (and people in their colonies: Scotland, Ireland, and Wales) had to go on doing things in a needlessly clunky way.<br>\n<br>\nThere may be all sorts of 'shillings', 'farthings', 'tanners', 'half-crowns', and 'sixpenny bits' in HyperTalk: if they prove clunky and would be better replaced with some sort of 'decimal currency', then I, for one wouldn't hesitate.<br>\n<br>\nOver here in Bulgaria, there was mass hysteria about replacing the Bulgarian LEV with the EURO: but 5 months into the Euro all those 'pimple brains' have mysteriously shut up.<br>\n<br>\nProbably the best thing to do (if it were possible) would be to introduce 'decimal coinage' into OXT, while retaining the ability to continue shopping with 10 bob notes: so, that unlike with Python, no one was jerked too violently out of their comfort zone.",
+   "id": 22383,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T08:13:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So now\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"\" into x\nput the number of items of x\n</code></pre></div>\n--&gt;0<br>\n<br>\nbut unfortunately\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \",\" into x\nput the number of items of x\n</code></pre></div>\n--&gt;2<br>\n<br>\nIf you adopt the HyperCard approach you have to adopt it whole-sale<br>\nso<br>\nboth \"a\" and \"a,\" must have 1 item, for all values of a not containing comma (ie empty or not)<br>\n<br>\nand same for words.<br>\n<br>\nand for lines: \"a\" and \"a\"&amp;return both should now have just 1 line if a is not empty in the first case, all a in the second, if a does not contain return.",
+   "id": 22384,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T09:22:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "phooey got one of those wrong ...<br>\n\n<blockquote class=\"uncited\"><div>\n\"a,\" must have 1 item, for all values of a not containing comma (ie empty or not)\n</div></blockquote>\nis correct...<br>\n<br>\nbut not \"a\"  (0 items if a is empty, 1 item if a is not empty and does not contain a comma)<br>\n<br>\nEasy to get confused",
+   "id": 22385,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T09:26:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Sorry, being dense here. Can you phrase that a little clearer for the ambiguously challenged (me)<br>\n(this is more a reflection on me, rather than your post above) -- I just don't quite understand what you require.",
+   "id": 22386,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T09:52:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why do I have a feeling that, with the arrival of Unicode \",\" is, at least, a 2 byte thing, and therefore returns '2'.<br>\n<br>\nRobot says I am wrong for numbers.<br>\n<br>\nAnd for punctuation marks.",
+   "id": 22395,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T12:58:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "This is about item lists, not characters, so unicode is irrelevant.<br>\n<br>\nAn item list can have some empty items.<br>\n<br>\n\"alpha,bravo,charlie\" contains 3 items.<br>\n<br>\nSo does \",bravo,charlie\" because though the first item is empty, it is still in the item count.<br>\n<br>\nWhereas when the last item is empty, ie \"alpha,bravo,\" the convention has been for this to result in a count of two items, ignoring the trailing empty. So \",\" reporting two items does not meet convention.<br>\n<br>\nSimilarly for lines and other delimited lists.<br>\n<br>\nThat's the matter under discussion here.",
+   "id": 22411,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T17:41:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2214\" rel=\"nofollow ugc noopener\">SparkOut</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22411#p22411\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 5:41 pm</span></cite>\nThis is about item lists, not characters, so unicode is irrelevant.<br>\nAn item list can have some empty items.<br>\n\"alpha,bravo,charlie\" contains 3 items.<br>\nSo does \",bravo,charlie\" because though the first item is empty, it is still in the item count.<br>\nWhereas when the last item is empty, ie \"alpha,bravo,\" the convention has been for this to result in a count of two items, ignoring the trailing empty. So \",\" reporting two items does not meet convention.<br>\nSimilarly for lines and other delimited lists.<br>\nThat's the matter under discussion here.\n</div></blockquote>\n\nAha! Got you, so \",\" should be 0 items?<br>\n<br>\nIf I run this in OXT:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \",\" into myString\n   put the number of items in myString\nend mousedown</code></pre></div>\n\nThis returns 1, because it sees null &gt; comma &gt; null (empty comma empty is counted as 1)",
+   "id": 22413,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T17:53:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22413#p22413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 5:53 pm</span></cite>\nAha! Got you, so \",\" should be 0 items?</div></blockquote>No, it \"should\" be one item (item 1 is empty but it is counted, as there are other items after it). But the trailing empty item is discounted at the end.<br>\n<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22413#p22413\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 5:53 pm</span></cite>\nIf I run this in OXT:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \",\" into myString\n   put the number of items in myString\nend mousedown</code></pre></div>\n\nThis returns 1, because it sees null &gt; comma &gt; null (empty comma empty is counted as 1)\n</div></blockquote>Then this appears correct. Although different to Neville's report.<br>\n<br>\n<br>\n[Edit]Unless, looking closely at Neville's post again... it might be that the string being tested is \" , \" - that is \"space&gt;comma&gt;space\" in which case neither of those items is empty. Hence a result of 2. Possibly???[/Edit]",
+   "id": 22415,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T18:19:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Although different to Neville's report.</div></blockquote>\n\nProbably because he is running his code in WebTalk, not OXT.",
+   "id": 22418,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T18:33:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22418#p22418\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 6:33 pm</span></cite>\n<blockquote class=\"uncited\"><div>Although different to Neville's report.</div></blockquote>\nProbably because he is running his code in WebTalk, not OXT.\n</div></blockquote>\nIndeed. Just trying to come to a consensus.<br>\nI'll use OXT to inform my decision for the meantime. We can always change it again as needed. More to follow when I've done some pondering...",
+   "id": 22421,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T19:09:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a consensus</div></blockquote>\n\nPossibly expecting a bit much round these parts.",
+   "id": 22427,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T19:18:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22427#p22427\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jun 07, 2026 7:18 pm</span></cite>\n<blockquote class=\"uncited\"><div>a consensus</div></blockquote>\nPossibly expecting a bit much round these parts.\n</div></blockquote>\n\nYes, this is why a committee and a \"community\" (which I feel is a dirty word), never actually gets anything done. Although I did ask for people testing things. It's rare people can come to an agreement though, so I'll do what OXT does.",
+   "id": 22428,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T19:20:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10317\" rel=\"nofollow ugc noopener\">item tests.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.74 KiB) Downloaded 20 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10316\" rel=\"nofollow ugc noopener\">item-tests.7z</a></dt>\n\t\t\t\t\t\t<dd>(1.04 KiB) Downloaded 20 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "For the most part, Webtalk does what LCC/OXT does:<br>\n<br>\nLCC/OXT:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10313\" class=\"postimage\" alt=\"tests-in-oxt.png\"></dt>\n\t\t\t\t\t\t<dd>tests-in-oxt.png (175.97 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWebtalk:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10314\" class=\"postimage\" alt=\"tests-in-wt.png\"></dt>\n\t\t\t\t\t\t<dd>tests-in-wt.png (125.91 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've just got to tweak the item count. Have I missed anything?",
+   "id": 22431,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T19:40:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Done:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10315\" class=\"postimage\" alt=\"Screenshot 2026-06-07 at 20.46.07.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-07 at 20.46.07.png (8.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFor anyone following along in my \"Adventures in JavaScript\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  :<br>\n<br>\nIn function getItemsFromString():<br>\n<br>\nChanged:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>return str.split(new RegExp(delimiter));</code></pre></div>\n\nTo:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const items = str.split(new RegExp(delimiter));\n// Drop a single trailing empty item to match LiveCode behaviour\nif (items.length &gt; 0 &amp;&amp; items[items.length - 1] === '') {\n    items.pop();\n}\nreturn items;</code></pre></div>",
+   "id": 22434,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-07T19:48:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "In a bit of a rush here, and have been a bit off colour today so without reading all the posts preceding this back to Tom's request for clarification:<br>\n<br>\nIn the *previous* webtalk approach<br>\n1. the empty string \"\" has 1 item, that item being the empty string<br>\n2. the string \",\" consisting of just a comma, has 2 items, being 2 empty strings<br>\n3. there is no string which has 0 items. Note that removing the last items from the empty string does not change the number of items, it remains at 1. So removing an item from a string MAY NOT change the number of items.<br>\n4. the string \"1,\" has 2 items: the number 1 and the empty string<br>\n5. adding a comma at the end of a string ALWAYS increases the number of items (it always add an empty item at the end)<br>\n<br>\nIn HyperCard (and OxT)<br>\n1. the empty string \"\" has 0 items, that item being the empty string<br>\n2. the string \",\" consisting of just a comma, has 1 item, that item being the empty string<br>\n3. The reasoning is that the empty string plays the role of a NULL object; and for repeat loops it is good to have an initial 0-item object; and removing an item ALWAYS reduces the number of items in a string<br>\n4. To make this work, \"a\" and \"a,\" both have just 1 item, EXCEPT when a is empty.<br>\n5. Adding a comma at the end of string MAY NOT change the number of items (it will if the last character was a comma, not otherwise!)<br>\n<br>\nSo Tom wants to change webtalk from the webtalk approach to the Hypercard approach. So far<br>\n1. has been changed<br>\n<br>\nBUT 2 has NOT been changed - at least when I tested it, it still returned 2 items for \",\"  <br>\n<br>\nAnd the business about adding  itemDelimiters at the end of a string needs to be checked that it works the HyperCard way. <br>\nThe \"last item\" operator would need to be checked too I guess.<br>\n<br>\nAnd this has to work for lines as well. <br>\n<br>\nNot Words (the empty string has 0 words). Or paragraphs (the empty string is not a paragraph - actually what is a paragraph?? I've never used them in xTalk.).",
+   "id": 22440,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T07:50:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This must be a cache thing at your end (I'm assuming), as this script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   \n   -- the empty string \"\" has 0 items, that item being the empty string\n   put \"\" into myString\n   put the number of items in myString -- returns 0 (correct).\n   \n   -- the string \",\" consisting of just a comma, has 1 item, that item being the empty string\n   put \",\" into myString\n   put the number of items in myString -- returns 1 (correct).\n   \n   -- To make this work, \"a\" and \"a,\" both have just 1 item, EXCEPT when a is empty.\n   put \"a\" into myString\n   put the number of items in myString -- returns 1 (correct).\n   put \"a,\" into myString\n   put the number of items in myString -- returns 1 (correct).\n      \nend mousedown</code></pre></div>\n\nReturns:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>0\n1\n1\n1</code></pre></div>\n\nWhich is following your exact methods, and as validated by OXT/Hypercard.<br>\nSo, I'm hoping I've got it all right. Of course, if I haven't then nothing is set in stone and I can tweak as we see fit.",
+   "id": 22443,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T08:42:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I got 2 for the number of items for \",\" before all the recent posts. All seems correct now.",
+   "id": 22449,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T12:46:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "spoke too soon...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n0<br>\ngood<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n2<br>\nbad",
+   "id": 22450,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T12:56:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22450#p22450\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jun 08, 2026 12:56 pm</span></cite>\nspoke too soon...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n0<br>\ngood<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n2<br>\nbad\n</div></blockquote>\n\n<br>\nUm, they are the same in your above example.<br>\n<br>\nTest stack: <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10324\" rel=\"nofollow ugc noopener\">item tests.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.86 KiB) Downloaded 26 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div> for use with OXT.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/item-tests.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Test stack here</a> for use with Webtalk<br>\n<br>\nSeems to check out:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10325\" class=\"postimage\" alt=\"Screenshot 2026-06-08 at 16.58.25.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-08 at 16.58.25.png (172.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10326\" class=\"postimage\" alt=\"Screenshot 2026-06-08 at 16.59.30.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-06-08 at 16.59.30.png (145.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 22452,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T15:48:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Sorry spoke far too soon<br>\n<br>\nexample 1 should have been\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n0<br>\ngood\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n--&gt;\n2\n</code></pre></div>\nBAD - this should be 1<br>\n<br>\nand while I am here 2 more bugs<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a;c;b\" into x\nset the itemdelimiter to \";\"\nsort items of x\nput x\n</code></pre></div>\n--&gt;<br>\na;c;b <br>\nWRONG, should be a;b;c\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a;c;b\" into x\nset the itemdelimiter to \";\"\ndelete item 2 of x\nput x\n</code></pre></div>\n--&gt;<br>\na;c;b <br>\nWRONG, should be a;b",
+   "id": 22466,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-08T21:53:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There was a small bug in the chunk-parser, which I got my regex confused on. So, thanks for spotting that one. It was a 2 line fix.<br>\n<br>\nI'll upload this test stack shortly, but now gives:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10328\" class=\"postimage\" alt=\"Screenshot at 2026-06-09 08-23-22.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-06-09 08-23-22.png (50.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAbove, you mention:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22466#p22466\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jun 08, 2026 9:53 pm</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put return into x\nput the number of lines of x\n</code></pre></div>\n--&gt;<br>\n2<br>\n<br>\nBAD - this should be 1\n</div></blockquote>\n\nI've always got 1 with this, never got 2. As you can see in my screenshot above on line 7. (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=22452#p22452\" class=\"postlink\" rel=\"nofollow ugc noopener\">and as above</a> on an earlier test, could never replicate the incorrect response of '2' that you are getting.)<br>\nI'm assuming you are using Safari? (not that it should matter), but I don't have a machine which can run Safari to hand at the moment to test. I'll try later today.<br>\n<br>\nTest stack, as always, is <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/item-tests.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nJust updating the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> file now with this.",
+   "id": 22472,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-09T07:26:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes everything is working here now, in both Chrome and Safari. Well done.<br>\n<br>\nSo now back to the major bug which has been bedevilling me for days, in extensionManager - it's looking to me like a time out problem in an async thread. I think at last I can more or less pin it down for you, but will continue the conversation in the extensionManager forum thread ...",
+   "id": 22481,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-09T10:59:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "But - there is always a but -<br>\n<br>\nI  happened to run \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the itemdelimiter to \";\"\n</code></pre></div>\nin the message box (testing your fixes)<br>\n<br>\nAnd then I then tried to run a handler in my stack, and it failed - because the itemDelimiter *within the handler* was still ;<br>\n<br>\nNow I thought the itemdelimiter was reset to comma within the scope of a handler. Maybe setting it in the message box sets a global version and that is what is used whenever a handler execution environment is set up? Maybe this is a bug? Maybe this is a feature?",
+   "id": 22483,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-09T11:25:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22483#p22483\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 09, 2026 11:25 am</span></cite>\nBut - there is always a but -<br>\n<br>\nI  happened to run \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the itemdelimiter to \";\"\n</code></pre></div>\nin the message box (testing your fixes)<br>\n<br>\nAnd then I then tried to run a handler in my stack, and it failed - because the itemDelimiter *within the handler* was still ;<br>\n<br>\nNow I thought the itemdelimiter was reset to comma within the scope of a handler. Maybe setting it in the message box sets a global version and that is what is used whenever a handler execution environment is set up? Maybe this is a bug? Maybe this is a feature?\n</div></blockquote>\n\nI just tried this script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"itemdelimiter was:\" &amp;&amp; the itemdelimiter\n   set the itemdelimiter to \";\"\n   put \"itemdelimiter set to:\" &amp;&amp; the itemdelimiter\nend mousedown</code></pre></div>\n\noutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>itemdelimiter was: ,\nitemdelimiter set to: ;</code></pre></div>\n\nAs I'd expect, so then tried running this in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the itemdelimiter to \"|\"</code></pre></div>\n\nThen click the same button again:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>itemdelimiter was: |\nitemdelimiter set to: ;</code></pre></div>\n\nThank you for finding that, the message box doesn't reset the delimiter.<br>\nBut there was a good reason for that. The reset only triggers at the end of a script. There's no \"end of script\" at a message box -- you can keep adding to it (no end [handler] name) so that's why it's being treated differently.<br>\n<br>\nPersonally, if I had a script that relies on the itemDelimiter being something specific, I'd set it as I intend at the start of the script -- so I know it's set correctly, but I get what you are saying.<br>\n<br>\nIt's a simple fix, I just need to reset it in main.js:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// (Message box commands should reset to comma)\nif (this.interpreter) {\n    this.interpreter.itemDelimiter = ',';\n}</code></pre></div>\n\nJust tested this in the message box to ensure it still works:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the itemdelimiter to \"|\"\nput \"a|b|c\" into myString\nput item 2 of myString</code></pre></div>\n\noutputs: b<br>\n<br>\nThis resetting of the itemDelimiter was requested and added on for scripts. I just forgot to do the same with the message box (it handles things differently in some cases because it's not governed by the existence of an [on/end] handler and others.",
+   "id": 22485,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-09T11:39:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nPersonally, if I had a script that relies on the itemDelimiter being something specific, I'd set it as I intend at the start of the script -- so I know it's set correctly, but I get what you are saying.\n</div></blockquote>\n\nI get what you are saying! Definitely good practice. But it is a Hypercard thing.<br>\n<br>\nOn the other hand I thought for moment that you might have introduced a feature, to be able to set the default itemdelimiter. But I couldn't think of a good reason to have such a feature.<br>\n<br>\nAnd then I re-read what you wrote about when the itemDelimiter is reset. Oh Oh, let's check...<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> (calling \non mouseUp\n   put \"on entry to mouseUp, delim is \" &amp;&amp; the itemdelimiter\n   put \"item delim will be set to hello\"\n   set the itemdelimiter to \"hello\"\n   put \"will call set2\"\n   set2\n   put \"on return, delim is\" &amp;&amp; the itemdelimiter\nend mouseUp\non set2\n   put \"on entry to set2 delim is\" &amp;&amp; the itemdelimiter\nend set2\n</code></pre></div>\n--&gt;<br>\non entry to mouseUp delim is  ,<br>\nitem delim will be set to hello<br>\nwill call set2<br>\non entry to set2 delim is hello<br>\non return, delim is hello<br>\n<br>\nI'm afraid that is not a Hypercard thing. Within set2, the itemDelimiter should be comma.<br>\n<br>\nThat is, if you are going to use the Hypercard convention, which you don't have to of course. Though it is very useful.<br>\n1. It means you don't have to reset defaults for standard things itemDelimiter, lineDelimiter, true matches for find + how many other things that I have forgotten?? that you just use unconsciously. That some handler that you haven't yet written might change and then call your handler.<br>\n2. Particularly useful when you are in a handler, you need the itemdelimiter to be tab for most of the code, but then in the middle you need to deal wirh a comma delimited list, so you can just call out to a subroutine.",
+   "id": 22503,
+   "notices": [],
+   "subject": "Re: delimiter bug",
+   "time": "2026-06-09T23:19:48+00:00"
+  }
+ ],
+ "title": "delimiter bug"
+}

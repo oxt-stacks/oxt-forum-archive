@@ -1,0 +1,159 @@
+{
+ "forum": 28,
+ "id": 1865,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "This code should clear consecutive lines from the treeview starting with “…” but it clears all other lines also starting with “…”. It does not stop the loop with exit repeat. Note: the same code works perfectly with OXT lite but not with WT.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n   put fld \"tree\" into tText\n   put the number of lines of fld \"tree\" into Nlines\n   repeat with L = tLine+1 to Nlines -- tLine is the clickline \n      if char 1 of line L of tText is \"…\" then\n         put \"\" into line L of tText\n      else\n         exit repeat--here is the problem: the loop continues\n      end if\n   end repeat\n   filter tText without empty\n   put tText into fld \"tree\"\nend mouseup</code></pre></div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9450\" class=\"postimage\" alt=\"example.png\"></dt>\n\t\t\t\t\t\t<dd>example.png (146 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMANY THAAAAANKS",
+   "id": 20212,
+   "notices": [],
+   "subject": "exit repeat question",
+   "time": "2026-02-22T06:44:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, a couple of problems here.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2166\" rel=\"nofollow ugc noopener\">PaoloM</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20212#p20212\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Feb 22, 2026 6:44 am</span></cite>\nsame code works perfectly with OXT lite but not with WT.\n</div></blockquote>\nI'm sure you are absolutely correct. In some ways, I'm still playing catchup to Hypercard with WT (in some ways I'm not) - because WT is not based on any pre-existing code (I'm not borrowing from previous projects), and instead implementing things afresh, it's probably not possible to assume that just because something might work in LCC/OXT - it won't necessarily work in WT (usually there's a good chance it won't).<br>\n<br>\nBut that's where user testing comes in, and so as always, I thank you for finding these things.<br>\n<br>\nThe issue is specifically with this bit:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>repeat with L = tLine+1 to Nlines\n</code></pre></div>\n\nThe repeat didn't know how to handle this previously.<br>\nHowever, I've just made some changes to the live demo, the rolling-release and the latest download: repeat with L = tLine+1 to Nlines -- this is now valid. <br>\nI changed the repeat parser to use evaluateArithmeticExpression first, so tLine+1 (where tLine = \"1\") correctly evaluates rather than throwing an error, or more specifically - it used to get to the end of the repeat statement and just give-up when complex repeat arguments were used.<br>\n<br>\nIt should now handle this.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/repeat-filter.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">I've also produced a test</a>. I think I have it right now.<br>\n<br>\nYou will have to reload to make sure any cache is cleared, otherwise you'll likely still see the same error.<br>\nPlease let me know how you get on.",
+   "id": 20213,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T07:26:57+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9452\" class=\"postimage\" alt=\"Exit not.png\"></dt>\n\t\t\t\t\t\t<dd>Exit not.png (126.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Sorry Tom, I may have explained myself poorly. <br>\nSee the image here. <br>\nThe loop continues deleting lines below and I would like it to stop (exit repeat) when the character is not \"…\" but the loop continues erasing all lines starting with \"…\"<br>\nThank you for your patience (again)<br>\nNote: cache cleared<br>\nMaybe I'm wrong somewhere",
+   "id": 20215,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T10:15:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you attach your stack as it currently is - I'll have a look. Many thanks.",
+   "id": 20216,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T10:20:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "It's me who thanks you Tom.<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9453\" rel=\"nofollow ugc noopener\">MYBADTREEVIEW.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.45 KiB) Downloaded 57 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 20217,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T10:33:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "To compare with:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9454\" rel=\"nofollow ugc noopener\">MyTreeView.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.79 KiB) Downloaded 57 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 20219,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T10:42:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Sorry, I may have totally missed your point. I'm not sure I understand what you mean.<br>\nI'm not sure I follow your script: when I click on line \"Les oiseaux\", I can see the case statement is passing mouseup to the \"effacer\" button, but this results in line 2 no longer being clickable after that.<br>\n<br>\nI've added a few \"trim\" button options, on the right-hand side.<br>\nHopefully one of those will do what you want?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9458\" rel=\"nofollow ugc noopener\">tree.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.71 KiB) Downloaded 69 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 20227,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T14:21:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I will try and come back with more later... just real life stuff happening today  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\">",
+   "id": 20229,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T15:25:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, so have been testing the repeat and exit repeat.<br>\nI think <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/tree2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this is essentially what you are after</a>. (Please tell me if I'm wrong).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9459\" class=\"postimage\" alt=\"Screenshot 2026-02-22 at 16.16.22.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-22 at 16.16.22.png (50.77 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe field on the left of the picture is when the stack first starts up.<br>\nWhen you use the filter buttons, the \".DS_Store\" is removed, until it gets down to the \"Saved Games\" folder, upon we hit the \"exit repeat\" so the loop exits immediately.<br>\n<br>\nJ'espère que c'est le type de stack que vous vouliez.",
+   "id": 20230,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T16:20:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I am happy to learn other French words for 'weasel' and 'deer'.<br>\n<br>\nJe sais les mot la 'belette', et le 'cerf'.<br>\n<br>\nPossiblement vos mots ces sont dialectiques?",
+   "id": 20232,
+   "notices": [
+    "Last edited by richmond62 on Mon Feb 23, 2026 10:58 am, edited 1 time in total."
+   ],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T16:27:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "No, Richmond, these are school vocabulary words! <br>\nGlad to help you make progress in French. <br>\nKind regards <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 20240,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T17:41:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thank you very much Tom. I will modify the code of the fld \"tree\"<br>\nTo contract a line in a tree I must delete the lines starting with ... until the loop encounter a line that starts with something else. I will adapt your code.<br>\nWhen I'm finished I'll show you this.<br>\nThanks",
+   "id": 20243,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-22T18:00:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom<br>\nI adapted your code to my needs.<br>\nYou will notice that on line 13 of the \"effacer\" button script the \"delete\" command does not work; <br>\nI replaced it with \"put empty into\". <br>\nIt seems to me that it works now. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> Thanks<br>\n<br>\nNote: I like the possibility of placing characters/icons in the text\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=9502\" rel=\"nofollow ugc noopener\">MyTreeViewOK.wts.zip</a></dt>\n\t\t\t\t\t\t<dd>(4.02 KiB) Downloaded 57 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 20276,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-23T10:12:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So I seem to be able to delete the clickline fine, using this script in the effacer button:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9529\" class=\"postimage\" alt=\"Screenshot at 2026-02-27 08-22-38.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-27 08-22-38.png (68.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you 'hinge-down' the triangle, and clicked an item:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9530\" class=\"postimage\" alt=\"Screenshot at 2026-02-27 08-27-05.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-27 08-27-05.png (6.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI click on:<br>\n\"——•Le lycopode\"<br>\n<br>\nI can see my clicked line is recorded in the \"etiquette\" field:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9531\" class=\"postimage\" alt=\"Screenshot at 2026-02-27 08-28-27.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-27 08-28-27.png (2.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen I click the \"effacer\" button, and the line is deleted:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9532\" class=\"postimage\" alt=\"Screenshot at 2026-02-27 08-31-18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2026-02-27 08-31-18.png (6.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSeems to be working.",
+   "id": 20337,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-27T08:31:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Really thank you Tom.",
+   "id": 20338,
+   "notices": [],
+   "subject": "Re: exit repeat question",
+   "time": "2026-02-27T08:56:18+00:00"
+  }
+ ],
+ "title": "exit repeat question"
+}

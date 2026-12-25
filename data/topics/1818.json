@@ -1,0 +1,517 @@
+{
+ "forum": 28,
+ "id": 1818,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "...But a quick question you can answer: if I call runScript from a button the interpreter can find the callback handler; but if I instead put the callback handler into the card script it cannot find it. So the search does not follow the message path? In fact ... it seems there is no message path ??? That *would* be a barrel of worms AND a can of monkeys to implement!",
+   "id": 19454,
+   "notices": [],
+   "subject": "The message path",
+   "time": "2026-01-29T04:31:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You are correct: I hadn't currently implemented a true message path.<br>\nNot in the way Hypercard works.<br>\n<br>\nFor example, as you know already - (and more for the benefit of anyone reading this who doesn't):<br>\n<br>\nIf I take the mousedown message, as an example - when you click on a button. In Hypercard, it is sent first to the button, then if no handler for the \"on mousedown\" is found in that script - it gets sent on to the card, then to the background, then to the stack, and ultimately to the Home stack.<br>\n<br>\nIf none of those contain the \"mousedown\" handler as per our example, it would fail with an error (unknown handler).<br>\n<br>\nWebtalk doesn't (or DIDN'T) have a message path: not until about 5 minutes ago when I started implementing it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nSo thank you, (can't believe I missed it). - It's actually quite simple to implement (well, relatively so). Because all objects, cards, and the stack itself is already all loaded into the DOM, we can just walk the DOM tree in this order:<br>\n<br>\nobject on the card [btn,fld,grc,img etc] &gt;  Card Script &gt; Stack Script<br>\n(yes, I've also implemented adding/editing/saving/loading stack scripts - as it was really just cards previously).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9110\" class=\"postimage\" alt=\"stacks-too.png\"></dt>\n\t\t\t\t\t\t<dd>stacks-too.png (14.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis gives us a message path to walk in that order, checking for handlers.<br>\n<br>\nI say 'simple', but I've re-written it twice already - as I wasn't happy with the speed of it the first time around. I found a better method, and refined the message path down from my first attempt - but this will be properly implemented for the next release.<br>\n<br>\nSo, thank you for that suggestion.",
+   "id": 19462,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T09:53:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>not until about 5 minutes ago when I started implementing it</div></blockquote>\n\nAND if you think you're the only person who didn't notice the nose on someone's face you should be rapidly disabused.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nOh, and while I'm 'here': what is a 'callback'?<br>\n<br>\nNo: that is not a joke: I really don't know.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 19464,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T10:06:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Callbacks in Livecode aren't like you'd find in Javascript and other languages.<br>\n<br>\nSomething like this in a button script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"Starting…\"\n   doSomething \"processFinished\"\n   put the result\nend mousedown</code></pre></div>\n\nThen we could have this, maybe in the card script, or even in the same button:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>command doSomething pCallback\n   -- simulate some command which takes a while\n   wait 2 seconds\n   -- send the callback message (as close as we can get)\n   put \"I'm now done with your task\" into pCallback\n   return pCallback\nend doSomething</code></pre></div>\n\nSo our callback is the message which is passed back to us when we run a handler. (The returned variable) in this example.",
+   "id": 19469,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T10:35:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>The returned variable</div></blockquote>\n\nThank you: I did not know the fancy term.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 19471,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T10:40:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You know the funniest thing with this though: logically, we should see the result of the first put command in the OXT message box:<br>\nStarting…<br>\n<br>\nBut I don't see that. I just get \"I'm now done with your task\"<br>\n<br>\nTested in Webtalk - works there.<br>\n<br>\nThe point of using callbacks is so you can ascertain if something failed or not. (like with this script and the output of the success message):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9111\" class=\"postimage\" alt=\"callback-msg.png\"></dt>\n\t\t\t\t\t\t<dd>callback-msg.png (58.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19472,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T10:48:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>You know the funniest thing with this though: logically, we should see the result of the first put command in the OXT message box:\n</div></blockquote>\nbut the OxT msg box doesn't work like the webtalk one ... each put command overwrites the previous one<br>\n<br>\nBut you knew that <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nOn my callback problem. I am getting the same \"invalid expression\" error in the callback handler when I use theFiles.py <br>\n. I do have theFiles.py working for the direct case of putting the runScript data into a variable, it outputs correctly with one file on each line, but the callback option won't work - as mentioned same error as for theFiles.lc. Does it work for you??<br>\n<br>\nAnd BTW, when I compare the displayed console.log outputs from theFiles.lc and theFiles.py ...<br>\nthe first has each filename separated by \\r<br>\nthe second has each file name separated by a return arrow, which I presume is the graphic for a newline character<br>\nSo that should hint what is wrong with the header in the LiveCodeServer version [maybe LCS is sending a CR a la Mac and python is sending LF a la unix ??? - how to fix that??]<br>\n<br>\nwell I just found out: include the line <br>\nset the outputLineEndings to \"crlf\"<br>\nin the theFiles.lc code  --- and YAY, it works just like the python version<br>\n<br>\nso my end fixed. But I think the callback problem must be at your end.<br>\n<br>\nAnd the message path !!! Good stuff",
+   "id": 19475,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T11:10:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>And the message path !!! Good stuff</div></blockquote>\n\ndare I mention the word ... behaviours ...???",
+   "id": 19476,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T11:16:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Cool. I'll add in the:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the outputLineEndings to \"crlf\"</code></pre></div>\nJust for completeness, in the myFiles.lc script.<br>\n<br>\nI can replicate errors, for example - if I just opened index.html in the browser (not doing anything special setup-wise first), and running:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put runScript(\"theFiles.py\", \"/home/user\")</code></pre></div>\n\nI get the expected error:\n<blockquote class=\"uncited\"><div>runScript: NetworkError when attempting to fetch resource.</div></blockquote>\n\nIf I set up localhost (note: without the --cgi switch), I'd then of course get a file dump of the py script in my message box (because it doesn't know how to interpret it).<br>\n<br>\nSo, then I used the --cgi switch with:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>python3 -m http.server --cgi 8080</code></pre></div>\n\nI actually changed the port from 8000 to 8080 as I noticed the browser would hang on to a pre-cached (non CGI version otherwise)... perhaps it's that?<br>\n<br>\nI can then run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put runScript(\"theFiles.py\", \"/home/user\")</code></pre></div>\n\nI get the listing of the files in my home directory as expected:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9112\" class=\"postimage\" alt=\"files.png\"></dt>\n\t\t\t\t\t\t<dd>files.png (16.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo that's odd if you don't get that.",
+   "id": 19477,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T11:23:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "On this though:<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19475#p19475\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 29, 2026 11:10 am</span></cite>\n<blockquote class=\"uncited\"><div>You know the funniest thing with this though: logically, we should see the result of the first put command in the OXT message box:\n</div></blockquote>\nbut the OxT msg box doesn't work like the webtalk one ... each put command overwrites the previous one<br>\n<br>\nBut you knew that <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">\n</div></blockquote>\n\nWell, yes - you are right - logically, subsequent put commands overwrite the message box.<br>\nThat's fine and expected.<br>\n<br>\nBut this script in OXT:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9113\" class=\"postimage\" alt=\"thescript.png\"></dt>\n\t\t\t\t\t\t<dd>thescript.png (31.86 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhat we are effectively doing is:<br>\n<br>\nPut \"Starting...\"<br>\n<br>\n(waiting 2 seconds) .. we are still waiting..<br>\nstill waiting....<br>\nmeanwhile.... no put commands happening yet.... <br>\nso where's our output from the first put command?? -- it never appears<br>\n<br>\nput \"I'm now done with your task\" -- now we see this in the message box.<br>\n<br>\nBut what happened to the first put command?<br>\n<br>\nI would have expected:<br>\nStarting... (output in message box instantly)<br>\ndelay of 2 seconds -- logical. While we wait though, we should be able to see the \"Starting...\" in line 1 of the message box still, as we've not replaced it yet.<br>\nI'm now done with your task (now overwrites content in message box)",
+   "id": 19478,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T11:31:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Simplfying the LCC/OXT test even further:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9114\" class=\"postimage\" alt=\"simplfied-test.png\"></dt>\n\t\t\t\t\t\t<dd>simplfied-test.png (16.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nWe don't see each line in the message box after a 5 second day.<br>\nInstead, there's a 10 second wait, then all 3 lines get stuffed into the message box - and if you are quick, you can see one replacing the other. Which is not logically what should be happening.<br>\n<br>\nedit: some time later<br>\nTested on Hypercard to check I wasn't going [more] mad. Behaves as I'd expect, and as Webtalk also does:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9115\" class=\"postimage\" alt=\"hypercard-test.gif\"></dt>\n\t\t\t\t\t\t<dd>hypercard-test.gif (36.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAnyway, I'm off topic - just thought it was bizarre.",
+   "id": 19480,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T11:55:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19476#p19476\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 29, 2026 11:16 am</span></cite>\ndare I mention the word ... behaviours ...???\n</div></blockquote>\n\n<img src=\"https://2.bp.blogspot.com/-9dFILOPf_Zg/Wi38-Q66j4I/AAAAAAAAD7Y/K0frtv53N28qlgLvWw9tFnBdg9AugPLwwCLcBGAs/s1600/let-us-never-speak-of-this-again.jpg\" class=\"postimage\" alt=\"Image\">",
+   "id": 19485,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T18:48:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "Classing is very powerful, but I was never a fan of using such a generic word to describe the specific mechanism.<br>\n<br>\nThe original spec at MetaCard referred to them as parentScripts, intentionally favoring descriptive clarity over \"English-like\" (which is arguably not a great design priority for a language designed to communicate with a machine).",
+   "id": 19486,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T19:55:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "various things ...<br>\n<br>\n1.  On your msg box anomaly:  replace<br>\nwait 2 seconds<br>\nwith<br>\nwait 2 seconds with messages<br>\n<br>\nThe first form block IO until the handler finishes I believe<br>\n<br>\n2. On the b... word: I suspected that would be your reaction. Like probably the vast majority of HyperTalk users, I never had any need for the unmentionables, so I have no doubt webtalk can thrive without them. But judging from the forums (fora) lots of people did. And it turns out in my last project \"Your Rules Solitaire\" unmentionables was certainly the natural way, and possibly the only really practical way, of getting my objects to have the right unmentionable.<br>\n<br>\n3. On theFiles.lc. For completeness one really one ought to deal with non-ascii characters in the files output. So probably the Content-Type header ought to have a charset of utf-8. And instead of returning files(tFolder) one should do<br>\n<br>\nset the default folder to tFolder<br>\nput urldecode(the detailed-utf8 files)<br>\n<br>\nwhich may or not cause a Unicode encoding problem at the client end?? I note that none of the encode/decode commands like urldecode, textencode, base64encode are (currently) implemented in webtalk - which I understand. The last could be useful for dealing with binary data, even if you want to avoid unicode entanglements<br>\n<br>\n4. The important one. I think you misunderstood the error I am seeing with runScript. <br>\n<br>\nI do not have a problem with <br>\nput runScript(theFiles.py,myFolder) [into myVariable]<br>\nThat works correctly with both the python and LCS versions<br>\n<br>\nThe error comes from the following<br>\nI have a button with script\n<blockquote class=\"uncited\"><div>\non mouseUp<br>\n   put runScript(theFiles.py,\"/\",mycallback) -- into tWhatever<br>\nend mouseUp<br>\n<br>\non mycallback pData<br>\n  put \"gotcha\"<br>\nend mycallback\n</div></blockquote>\n\nthe runscsript fetches the data, and the interpreter finds the callback handler, but then when it tries to send the data, I think in line 5281<br>\nawait this.executeObjectFunctionWithParams(savedContext, callbackHandler, '\"' + escapedData + '\"');<br>\nit bombs out with an Invalid expression error. I get this with both the python and LCS versions<br>\nSo my question was is the callback version of runScript working for you?",
+   "id": 19487,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T21:48:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and one more thing<br>\n<br>\n5.  I suspect the runScript form <br>\nput runScript(script name,parameter,callbackHandler) [into myVar]<br>\n<br>\nis blocking, awaiting the data to put into myVar or the msgbox, even when callHandler is non-empty and the intention is for the call to be truly asynchronous. Which could be a pain if the remote script takes a long time. Not sure of this because this form is not working for me yet - but I think the direct form should be checking if callBackHandler is non-empty.",
+   "id": 19488,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T22:09:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, to address everything (as there's a lot here all jumbled in together).<br>\n<br>\n1. With the message box, why would I have to use wait with messages?<br>\nThe wait command <em class=\"text-italics\">is</em> blocking, but that's fine for this, so if line 1 to 3 is:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"something\"\nwait 3 seconds -- blocking, so waits\nput \"something else\" -- same as line 1.</code></pre></div>\n\nWe aren't queuing messages here in the pendingmessages, we aren't in a repeat statement or anything like that either. This is the LC engine or it's communication with the message box not responding in time. As you can see in Hypercard above, it works in a logical way. (here's how it also works in other xTalk IDEs for comparison, with no wait with messages required)...<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9116\" class=\"postimage\" alt=\"runrev.gif\"></dt>\n\t\t\t\t\t\t<dd>runrev.gif (62.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9117\" class=\"postimage\" alt=\"supercard.gif\"></dt>\n\t\t\t\t\t\t<dd>supercard.gif (35.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n2. On the behaviors/behaviours: I really don't want to implement that.<br>\nIf the issue was dynamically setting scripts on objects, why could that not be done with \"set the script of [object] to ...?\"<br>\nAdding behaviours/behaviors just adds extra complexity and foot ammunition: an opportunity to shoot yourself in the foot, and make the kind of inter-connected mess we would want to avoid presently in the legacy IDE.<br>\n<br>\n3. If lc server works a similar way as standard livecode scripts, then I suppose setting the defaultfolder makes logical sense - however, we are passing the full path to the handler anyway, so not sure how that helps? -- sorry if that's a silly question, I don't really know much about lc server, as mentioned.<br>\n<br>\nIncidentally, base64Encode and base64Decode is already implemented. See the testing page 1<br>\n<br>\n4. Looking at your script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put runScript(theFiles.py,\"/\",mycallback) -- into tWhatever\nend mouseUp\non mycallback pData\n   put \"gotcha\"\nend mycallback </code></pre></div>\n\nSurely the \"mycallback\" should be implemented in theFiles.py or theFiles.lc (as applicable)?<br>\nI don't see how having a handler \"mycallback\" in this button script (which isn't in the same file being run), would return a meaningful value. To get the variable to be persistent across handlers, you'd need the returned variable to be global in that case? I may have missed your point here - so I apologise if I have.<br>\n<br>\nI didn't try anything more advanced with the callback than passing back the actual list of files returned as the callback message.<br>\nSurely you'd need the equivalent of \"return result\" or \"return theVariable\" then pick that up in the original calling handler with \"put the result\"?<br>\n<br>\n5. the runScript handler is blocking, since we are waiting on the execution of an external file. If the script is huge and slow, then It has to be blocking to give the target script time to run, otherwise the result would always be undefined or empty.<br>\n<br>\nIt is was non-blocking, then it wouldn't wait for the result of the command to process.<br>\nEssentially the same as if you ran:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get shell(\"ping -c 5 -t 4 192.168.1.0\")</code></pre></div>\nThis ping command will take a while to execute, and it's the reason the shell command by default is blocking. (We don't know how long it could take)<br>\n<br>\nIf it wasn't blocking, then it would not wait for the command to complete, so would never return the expected data anyway? Again, not sure how this works (or is supposed to work in lc server), perhaps it's completely different to what I'm expecting or what seems logical?",
+   "id": 19489,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-29T23:32:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "1. well, the wait with messages does work as you wanted - you get the \"started\" message\" in the msg box, a 2 second wait, and then the Done message. Works as I would expect. <br>\n (I said wait 2 seconds blocks until the end of the handler, that was not correct, it blocks messages - and IO until the end of the wait period. So the first message was doing printing the Started message *after* the 2 seconds, then immediately ovewriting with Done message. You can sometime see the flash) <br>\n<br>\n2. Not fussed about the unmentionables, I know it would be a real pain to implement. All I can say is I did find a use case, and other swear by it.<br>\n<br>\n3. the default folder bit in the that code snippet was just another way of getting at the files for the input folder, it was not the essential point, which was that the detailed-utf8 files (or \"long files\") is the recommended way to access a file system using unicode characters. Again a minor point. And thanks about base64encode being already implemented, I thought I got a syntax error when I tried it but that must have been my error.<br>\n<br>\n4. I think I must be not explaining very well, my apologies.  I had thought the way things would work was<br>\n   a. runScript would use fetch to execute a script scriptName on the server, sending it an input parameter.<br>\n   b. this execution might be fast, so the webtalk interpreter could wait for the data, then put it into a variable or into the message box, even tho fetch really is asynchronous. The rest of the handler could then process the data.<br>\n   c. but it could take a long time, so rather than blocking webtalk execution, the user could provide a callbackhandler option in runScript (one probably ought also to provide a timeout but lets not confuse things); the callbackHandler will process the data when it is ready. In this case the runScript command should immediately return empty (or \"pending\" for example), and when fetch completes it -that is, response.then -  sends the  data to a webtalk callbackHandler in the script of the calling object.  (The analogous callback option in fetch() of course looks for a javascript handler, but we want a webtalk handler.) I wouldn't have thought you would want to have the callback handler called from the remote script scriptName - it doesn't know what callback handler is, it only gets the parameter as input; and it shouldn't be concerned with what the user does with the data it returns. <br>\n<br>\nAnd maybe I misread your code but I thought that was what it was actually doing... on fetch() completion it does indeed look for the callbackHandler, and it does indeed find it, and it does appear to send it the data as a parameter. However it gets an error when trying to interpret the callbackHandler with the returned data.<br>\n <br>\nSo somehow we are on different pages?",
+   "id": 19494,
+   "notices": [],
+   "subject": "Re: various things",
+   "time": "2026-01-30T05:01:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "one last word on the unmentionables, item 2. Setting the unmentionable of &lt;object&gt; to &lt;another object&gt; is NOT the same as \"set the script of &lt;object&gt;\" to the script of the &lt;other object&gt;\" so that is not a workaround. Much more subtle.",
+   "id": 19495,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T06:59:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, okay - that makes sense I think. We were probably on different pages (you were a couple of pages ahead of me!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> )<br>\nOr I was holding the book the wrong way up.<br>\n<br>\nI'll have a further look at this today.<br>\n<br>\nOn the unmentionables, what also throws people is that in LC (3.5 I think it was - one of the earliest releases when it was switched from \"revolution\"), you could have <em class=\"text-italics\">multiple</em> unmentionables attached to a stack, which really confused things further for people.<br>\nYou are right: It would be a total pain to implement. Some people may swear by the use of unmentionables. Other people may swear <em class=\"text-italics\">about</em> them. I'd be the latter.",
+   "id": 19496,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T08:14:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Funnily enough I never worked out what a behavior was: I am quite capable:<br>\n<br>\n1. of 'behaving' (mainly badly) by myself.<br>\n<br>\n2. of achieving ALL I require with xTalk without . . .<br>\n<br>\n3. looking at the behavio(u)r of some people 'over there' . . .",
+   "id": 19497,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T08:19:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, after about an hour of tinkering, think I've got it.<br>\n<br>\nAs you said, if the data being returned contains things like newlines, special characters, etc - that might break the parameter parsing. As rightly, one option is making this UTF-8 - but what if the user actually expects symbols (for different languages etc) to be returned? I'll try passing the data directly as a parameter, instead of a string, and see if I can get around it that way.<br>\n<br>\nBecause the callback is using executeObjectFunctionWithParams, which will then try to parse the data as a parameter string - this could cause a problem when the data contains special characters. <br>\n<br>\n But I might be trying to run before I can walk here. I'm going to try changing:<br>\n<br>\n-- find this line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (objScript &amp;&amp; this.checkFunctionExistsInScript(objScript, callbackHandler)) {</code></pre></div>\n\nI'm going to change this block:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>console.log('runScript: found handler in object script, calling with data');\n// Use executeObjectScript which properly handles parameters\nawait this.executeObjectScript(savedContext, callbackHandler, [data]);</code></pre></div>\n\n(Browser console logs are there as it might help diagnose what is/isn't working).<br>\n<br>\nI've then created a testping-stack, which you can load and test -- this is using a placeholder ping example, only because I know that actual ping command is bound to give us a delay and an output, so is ideal for what I want to test against. At the moment though, I just simulated the delay that this might take (don't want to add a further margin-for-error into the mix while we are testing things).<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9118\" class=\"postimage\" alt=\"callbacks.gif\"></dt>\n\t\t\t\t\t\t<dd>callbacks.gif (48.2 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nAs before, please grab the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> version and test things out. You'll also find that test stack in the cgi-bin folder, but it could live anywhere as it's only for loading my test cases in.",
+   "id": 19499,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T09:23:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Aha!<br>\n<br>\n*your* code works exactly as *I\" expect using a callbackhandler *if* the data returned is a single line. So the bug is likely escaping multiline data.<br>\n<br>\nAnd Aha aha I just saw your latest post which appeared while I was writing this, and which looks like it addresses the problem<br>\n<br>\nSomething I uncovered in the process: to test the above I modified theFiles to just return the milliseconds. I have a button (btn 1) \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put runScript(theFiles.lc,\"/Users/neville/\",mycallback)\nend mouseUp\n\non mycallback pData\n   put pData into fld 1\nend mycallback</code></pre></div>\n\nBut it seems to think Fld 1 was the clicktext field of the button - it changed the displayed name of the button to the returned milliseconds rather than putting it into the field. Changing the script to<br>\nput pData into Fld 2<br>\ndid set the field text correctly<br>\n<br>\nBut there is no Fld 2, as confirmed by<br>\nput the name of Fld 2 of this cd<br>\nThe ID of the field actually is 2. So it looks like the interpreter may be confusing <br>\nfield 2 <br>\nwith field ID 2<br>\nunder some circumstances<br>\n<br>\nThat explanation is probably all a bit confusing. The following test may expose the bug:<br>\n1. Create a new stack with a button and a field.<br>\n2. Delete both of them (!!! this is to make sure the ID's of the next created objects are &gt;1)<br>\n3. Create a button and field<br>\n4. Run the following in the msgbox with n running successively from n=1 to 4<br>\nput \"hello\" into fld n<br>\n--- I get nothing for the n=1 or 2, then the name of the button appears to change to \"hello\" when n=3, and finally the field text becomes \"hello\" when n=4<br>\n(the name and label of the button are not actually changed, but the clickText does - I didn't even know a button had a clickText property, I guess that is just called the text of the button in classic OxT and used for menu buttons)<br>\n<br>\n---- next<br>\n<br>\nthe .py and .lc scripts really should be being run from the web server root / cgi-bin directory, rather than webtalkl/cgi-bin. otherwise they will be overwritten on each new release of webtalk. Which is Ok for running from an ad-hoc python server I suppose but not from a dedicated apache server. I think just changing the line<br>\nlet scriptURL = 'cgi-bin/' + scriptName;<br>\nto<br>\nlet scriptURL = '/cgi-bin/' + scriptName;<br>\nwill do the trick? And it should still run from the webtalk/cgi-bin directory in the python server case , yes??<br>\n<br>\n---- and a (final?) tweak<br>\nwould it be a good idea to include an optional fourth parameter in runScript, a timeout value with which the user could override the default browser timeout (which I believe is 5 minutes at least for some browsers)",
+   "id": 19514,
+   "notices": [],
+   "subject": "runScript and the callback bug",
+   "time": "2026-01-30T21:54:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>As before, please grab the rolling-release version and test things out. You'll also find that test stack in the cgi-bin folder, but it could live anywhere as it's only for loading my test cases in.</div></blockquote>\n\nmay be a couple of days before I can experiment with this test stack, I have other things on ... but definitely looks to be identified the problem.<br>\n<br>\nI will also experiment with utf8 filename and charset in theFiles.lc when I get back to to my desk",
+   "id": 19515,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T23:14:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "while I'm up ...<br>\n<br>\njust tried a modified theFiles.lc<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;?lc\n    put header \"Content-Type: text/plain; charset=utf-8\"  \n    set the errorMode to \"inline\"\n    set the outputLineEndings to \"crlf\"\n    put $_GET[\"string\"] into tFolder\n        --put URLDecode(files(tFolder,\"detailed-utf8\"))  &amp; return &amp;  URLDecode(folders(tFolder,\"detailed-utf8\"))\n    put \"åç∂´ƒ\"\n?&gt;\n</code></pre></div>\n\nwith <br>\nput runScript(theFiles.lc,\"/\",mycallback)<br>\n<br>\nit correctly put the five non-ascii characters åç∂´ƒ into the field, so the final version should be OK with a utf-8 file system.",
+   "id": 19516,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-01-30T23:50:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19514#p19514\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:54 pm</span></cite>\nThat explanation is probably all a bit confusing. The following test may expose the bug:<br>\n1. Create a new stack with a button and a field.<br>\n2. Delete both of them (!!! this is to make sure the ID's of the next created objects are &gt;1)<br>\n3. Create a button and field<br>\n4. Run the following in the msgbox with n running successively from n=1 to 4<br>\nput \"hello\" into fld n<br>\n--- I get nothing for the n=1 or 2, then the name of the button appears to change to \"hello\" when n=3, and finally the field text becomes \"hello\" when n=4\n</div></blockquote>\nAh, well spotted. That is a bug (and a bad one) - I'll <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19524#p19524\" class=\"postlink\" rel=\"nofollow ugc noopener\">split this into a new topic</a>.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19514#p19514\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:54 pm</span></cite>\n(the name and label of the button are not actually changed, but the clickText does - I didn't even know a button had a clickText property, I guess that is just called the text of the button in classic OxT and used for menu buttons)\n</div></blockquote>\n\nIf you look at <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=112\" class=\"postlink\" rel=\"nofollow ugc noopener\">the documentation, page 112</a> (back in version 219):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\nput the clicktext\n-- outputs the word the user clicked on\nend mousedown</code></pre></div>\n\n<blockquote class=\"uncited\"><div>I've actually been a bit more accomodating with Webtalk here - you could place that script in a button and<br>\ndepending on what part of the button's name you clicked on, it would output the clicktext of the button too.</div></blockquote>\n\nTraditionally, that was only for fields - but what if the user wanted different things to happen depending on what words were clicked on in a button? (yes, a bit niche possibly... but I thought why not?)<br>\n<br>\nAnyway, I'll <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=19524#p19524\" class=\"postlink\" rel=\"nofollow ugc noopener\">now look into this bug...</a>.",
+   "id": 19523,
+   "notices": [],
+   "subject": "Re: runScript and the callback bug",
+   "time": "2026-01-31T13:51:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19514#p19514\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 9:54 pm</span></cite>\nwould it be a good idea to include an optional fourth parameter in runScript, a timeout value with which the user could override the default browser timeout (which I believe is 5 minutes at least for some browsers)\n</div></blockquote>\n\nProbably not a bad idea. We have things like idleRate where we can modify durations of events: We could either incorporate that as a property you can set (so it applies as a timeout for all runScript operations), or we can have it as an optional 4th parameter.<br>\n<br>\n5 minutes seems a huge timeout, so if that's the case, it definitely needs modifying to something more sensible.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19515#p19515\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jan 30, 2026 11:14 pm</span></cite>\nmay be a couple of days before I can experiment with this test stack, I have other things on ... but definitely looks to be identified the problem.<br>\n<br>\nI will also experiment with utf8 filename and charset in theFiles.lc when I get back to to my desk\n</div></blockquote>\n\nNo rush. Seems like the work now is going to be in the \"theFiles.lc\", \"theFiles.py\" or anything else we could/should add.<br>\nIf nothing else, this gives people a way to run their python scripts and integrate it, so that's always handy.",
+   "id": 19532,
+   "notices": [],
+   "subject": "Re: runScript and the callback bug",
+   "time": "2026-01-31T17:17:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Callback is now working, miele grazie!<br>\n<br>\nForget the request about changing the location of the scripts to /cgi-bin/. It won't work, the fetch sandboxing is too strict (evidently allowing origin only rather than host). Which means the cgi-bin scripts will be overwritten each time a new version of webtalk is released. A nuisance, but it is what it is.<br>\n<br>\nIn which case if you are going to distribute .lc scripts with new versions here is my latest version of theFiles.lc, which  displays non-asciii characters from the utf8 files system correctly, and also sorts the output alphabetically instead of the default by date. It doesn't however return a file access permission error (as does theFiles.py) which it should [eg in the Apple nanny world the user Documents folder would normally be inaccessible from webtalk]; not sure why the 500 error is not being shown, that's what the inline errormode statement is supposed to ensure.<br>\n\n<blockquote class=\"uncited\"><div>\n&lt;?lc<br>\n    set the errorMode to \"inline\"<br>\n\tput header \"Content-Type: text/plain; charset=utf-8\"  <br>\n        set the outputLineEndings to \"crlf\"<br>\n \t put $_GET[\"string\"] into tInputFolder<br>\n \t put URLDecode(files(tInputFolder,\"detailed-utf8\")) into tFiles<br>\n \t sort tFiles<br>\n \t put URLDecode(folders(tInputFolder,\"detailed-utf8\")) into tFolders<br>\n \t sort tFolders<br>\n    put tFiles  &amp; return &amp;  tFolders<br>\n?&gt;\n</div></blockquote>\n\n Also a do.lc script, which is a general script to execute a script supplied as parameter, as in<br>\nput runScript(do.lc,\"put the milliseconds\")<br>\nor an actually useful one to get all the server globals<br>\nput runScript(do.lc,'put $_SERVER into aa; combine aa with return and \": \"; put aa')<br>\n\n<blockquote class=\"uncited\"><div>\n&lt;?lc<br>\n    set the errorMode to \"inline\"<br>\n\tput header \"Content-Type: text/plain; charset=utf-8\"  <br>\n        set the outputLineEndings to \"crlf\"<br>\n\tput  $_GET[\"string\"] into tInString<br>\n\tdo tInString<br>\n\tput the result<br>\n?&gt;\n</div></blockquote>",
+   "id": 19546,
+   "notices": [],
+   "subject": "Re: runScript and callback",
+   "time": "2026-01-31T22:32:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nI've downloaded what I believe is the latest rolling release (4) - my do.lc is included so it must be I guess. The field by number bug looks to be fixed. But the message path from button to card (to stack! yay!) isn't working again, evidently a regression?<br>\n<br>\nOn the timeout for runscript: I think best would be a global to apply to all subsequent calls rather than a 4th parameter to a specific call. It seems more consistent with both classic Oxt libraries for remote access, and javascript (fetch is itself not having a timeout option, instead using the browser global setting which I believe is overridden by something called AbortControl)",
+   "id": 19578,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-02T10:27:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19578#p19578\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 02, 2026 10:27 am</span></cite>\n... the message path from button to card (to stack! yay!) isn't working again, evidently a regression?\n</div></blockquote>\n\nHa, not that I know of.<br>\n<br>\nIf you put this in a button script:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9166\" class=\"postimage\" alt=\"Screenshot 2026-02-02 at 13.05.49.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-02 at 13.05.49.png (15.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThen this in a stack script:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9167\" class=\"postimage\" alt=\"Screenshot 2026-02-02 at 13.06.10.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-02 at 13.06.10.png (13.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'm assuming you don't get this?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9168\" class=\"postimage\" alt=\"Screenshot 2026-02-02 at 13.08.23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-02 at 13.08.23.png (7.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI also tried by removing the handler from the stack script, and putting this version in the card script (making it obvious for debugging where the message path had found it:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9169\" class=\"postimage\" alt=\"Screenshot 2026-02-02 at 13.10.11.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-02 at 13.10.11.png (16.23 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAgain, seems to work fine:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9170\" class=\"postimage\" alt=\"Screenshot 2026-02-02 at 13.10.19.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-02 at 13.10.19.png (9.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nDoes <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/229-handler-messagepath.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">this handler using the message path</a> work for you?",
+   "id": 19579,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-02T13:08:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Yes that works  .. BUT<br>\n<br>\nit doesn't work from a runscript callback - that is to say, the callbackHandler for a runScript is only found in the calling object, not further up the objects message path. [I'm thinking the callback is not being \"sent\" to the object, but is being immediately executed in the object's context if that makes sense.  Perhaps this is the behaviour you intended, which is entirely OK; just that it could be a convenience if different objects could share the same callback - and maybe the msgbox would be able to invoke a calbackhandler located in the card or stack script??.]",
+   "id": 19580,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-02T21:07:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>and maybe the msgbox would be able to invoke a calbackhandler located in the card or stack script</div></blockquote>\n\nSeems the msgbox doesn't have a message path (up to the current card and stack). I think the classic msgbox did - at least you could execute a command which it would find in the current card. I realise of course this is not meant to be a port of OxT and I am not expecting everything to work the same way. That is however a nice feature of the classic msgbox, enabling you test a handler or for example run \"open stack\" to reinitialise globals (though errors work differently, since there wasn't a line number to report you just get an uninformative \"An error has occurred\" message.]",
+   "id": 19581,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-02T21:21:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19580#p19580\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 02, 2026 9:07 pm</span></cite>\nit doesn't work from a runscript callback...\n</div></blockquote>\n\nYou are right, I've updated interpreter.js so that it also uses sendMessage for the callback handler.<br>\n<br>\nThis also now properly follows the message path:<br>\nobjects on card (button/field etc) &gt; Card script &gt; Stack script<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19581#p19581\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Feb 02, 2026 9:21 pm</span></cite>\nSeems the msgbox doesn't have a message path (up to the current card and stack). I think the classic msgbox did - at least you could execute a command which it would find in the current card...\n</div></blockquote>\n\nSeems to be working here. I'll test again a bit later as time allows...<br>\nedit: yes, seems to be working as it should when run from message box:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9171\" class=\"postimage\" alt=\"from-message-box.png\"></dt>\n\t\t\t\t\t\t<dd>from-message-box.png (35.47 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'll update the rolling-release link now.",
+   "id": 19584,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T06:36:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hmm that's odd. msgbox message path didn't work for me in rolling version 4. I get error<br>\n<br>\nHandler 'myhandler' not found in object 'card-1'<br>\n<br>\nI'll test again in the next version<br>\n<br>\nOh, and your call <br>\n<br>\nmyfunc(\"yes I did\") <br>\n<br>\nlooked odd to me, because myfunc was not actually a function, but a command (on myfunc ...) so I would have expected<br>\n<br>\nmyfunc \"yes I did\"<br>\n<br>\nand the call myfunc(\"yes I did\") would throw an error in OxT, it would expect<br>\nput myfunc(\"yes I did\") --into tSomething<br>\n<br>\nSo Is the syntax different from classic Oxt ? <br>\n<br>\nWait ... if I put <br>\n<br>\nmy handler()<br>\n<br>\ninto the msgbox, it *does* find myHandler in the stack script. <br>\n<br>\nI have a premonition you are going to tell me to read the documentation (!), and that all handlers are now functions (they always were but the syntax for calling them was different - no parentheses around parameters for commands, use the result if you want a return value) So in webtalk function = on = command ??? I know, read the documentation",
+   "id": 19592,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T10:25:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> I'm not going to say it! (it's up to anyone if they read the documentation, I'll just point it out like the annoying person I am!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> )<br>\n<br>\nOver in OXT, I've not done anything drastically different - as far as I know.<br>\nWebtalk follows this kind of logic at the moment:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9172\" class=\"postimage\" alt=\"over-in-oxt.png\"></dt>\n\t\t\t\t\t\t<dd>over-in-oxt.png (99.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nBUT, perhaps there's an additional method I should be implementing?",
+   "id": 19593,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T10:40:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "OK forget my ramblings about the function syntax in classic OxT, which was as usual inaccurate. I hope the following is clearer and true<br>\n<br>\nIf I use  a card script in LC<br>\n\n<blockquote class=\"uncited\"><div>\non doSomething pData<br>\n   put \"got\" &amp;&amp; pData<br>\nend doSomething\n</div></blockquote>\n\nand in the messagebox execute *either*<br>\ndoSomething \"hello\"<br>\nOR<br>\ndoSomething(\"hello\")<br>\n<br>\nthe output is <br>\ngot hello<br>\n<br>\nThere is, in spite of what I wrote, nothing wrong with the second way of calling doSomething even if it appeared odd to me. The first is AFAIK the usual way of calling a command (rather than a function which must be called with parentheses) but the second is accepted because you are merely grouping the parameter I suppose, even though I have never done it that way.<br>\n<br>\nHowever in webtalk it appears only the *second* form is accepted, the first without the parentheses doesn't work! It produces<br>\nError: Unknown command: doSomething \"hello\"<br>\n<br>\nNo problems if this form is the proper and only syntax in webtalk because webtalk is not OxT - it just is different that's all. <em class=\"text-italics\"></em>",
+   "id": 19604,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T11:55:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "No problem. It doesn't work in webtalk because I didn't know you could do it without parenthesis.  I'd always just used them (I suppose just because I looked at the way it'd been scripted in the IDE).<br>\n<br>\nThat's why it doesn't work in webtalk: because it didn't work that way in my head  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI'd always used parenthesis, just because if I had multiple things to pass to a function, it keeps it kind of tidier:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9189\" class=\"postimage\" alt=\"another-question.png\"></dt>\n\t\t\t\t\t\t<dd>another-question.png (88.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI just assumed this was the way it was always done.",
+   "id": 19605,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T12:05:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here's another rhetorical question.<br>\n(Not strictly related to this - or perhaps it is, related to the way webtalk works and the way the classic engine... doesn't).<br>\n<br>\nWhat would anyone expect this to output in the alert dialog:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>answer myString &amp; return &amp; anotherString &amp; return &amp; tColour</code></pre></div>\n\nIf those variables are unset, then logically:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9190\" class=\"postimage\" alt=\"logical.png\"></dt>\n\t\t\t\t\t\t<dd>logical.png (7.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSame in webtalk:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9191\" class=\"postimage\" alt=\"same.png\"></dt>\n\t\t\t\t\t\t<dd>same.png (4.9 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nGreat, all good (so far). <br>\n<br>\nSo why does LCC/OXT seem unable to process \"return\" characters in this situation:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=9189\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nObviously, this is not being 'handled'... in a handler  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9192\" class=\"postimage\" alt=\"nope.png\"></dt>\n\t\t\t\t\t\t<dd>nope.png (38.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI would have expected this, a-la-webtalk:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9194\" class=\"postimage\" alt=\"expected.png\"></dt>\n\t\t\t\t\t\t<dd>expected.png (41.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAm I wrong?<br>\n<br>\nThis is also not an issue with the answer dialog - the issue runs deeper, because it's not handled correctly by the put command either in LCC/OXT:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9195\" class=\"postimage\" alt=\"hmmm.png\"></dt>\n\t\t\t\t\t\t<dd>hmmm.png (26.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19607,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T12:39:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>No problem. It doesn't work in webtalk because I didn't know you could do it without parenthesis. I'd always just used them (I suppose just because I looked at the way it'd been scripted in the IDE).<br>\n<br>\nThat's why it doesn't work in webtalk: because it didn't work that way in my head  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI'd always used parenthesis, just because if I had multiple things to pass to a function, it keeps it kind of tidier:</div></blockquote>\n\nFair enough. I always used the \"other\" way, no parentheses around parameters for a command, because <br>\nmyHandler(a,b,c) <br>\nlooks to me like a function call - and a reminder that something needs to be done with the return value.",
+   "id": 19623,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T21:10:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah now then ... you have proved I believe that my interpretation is the correct way of looking at things<br>\n<br>\nWhen you call<br>\n<br>\nmyHandler 1,2,3<br>\n<br>\nyou are sending 3 separate parameters. OxT correctly produces a dialog with three lines<br>\n1<br>\n2<br>\n3<br>\n<br>\nBut when you call<br>\n<br>\nmyHandler(1,2,3)<br>\n<br>\nyou are sending just ONE string \"1,2,3\", because of the grouping parameters.<br>\nOxT correctly gives an answer dialog with THREE lines, with 1,2,3 on the first line and then two blank lines.<br>\n1,2,3<br>\n&lt;return&gt;<br>\n&lt;return&gt;<br>\n<br>\nThe confusion comes because OxT rather laxly accepts commas separating items as forming a string (I think basically so it can accept coordinates and colour designations without having to use quotes.",
+   "id": 19624,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T21:46:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "grouping parentheses not grouping parameters. stooopid auto-correct.",
+   "id": 19625,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T21:47:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "But the very fact I'm typing: <br>\nPut X &amp; return &amp; Y &amp; return &amp; Z<br>\n<br>\nShould be straightforward enough, no matter if it's in a custom handler or not. <br>\nI mean, take it out of that handler and put it in a mouseup script and it's fine. It should logically behave the same since the string has not changed, but the failure for the LCC/OXT emgine to process it within a handler has.",
+   "id": 19630,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-03T23:39:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "no sorry, I think LC/OxT is correct in this case. Parenthesis around parameters are different for commands and functions. For a function, the parentheses are required to enclose the parameters, they are part of the function syntax; so are stripped when parsing for the parameters. For a command they are not required and are not part of the syntax. So if they are there they must mean something different and should not be stripped before parsing for the parameters. <br>\n<br>\nThe subtleties of passing string parameters which contain commas to a handler which is expecting parameters to be separated by commas, together with (prob going back to Hypercard) allowing things like <br>\n<br>\nset the rect of anObject to w,x,y,z <br>\n<br>\n      as a shorthand for w &amp; comma &amp; x &amp; comma &amp; y &amp; comma &amp; z<br>\n<br>\nI think is the origin of  the exhibited behaviour.<br>\n<br>\nSo<br>\n<br>\nput myFunctiionHandler(str1,str2,str3) into x       is used for a function call expecting 3 parameters<br>\n<br>\nmyCommand str1,str2,str3  is a call to a command (not a function) which is expecting 3 or more parameters<br>\n<br>\nmyCommand (str1,str2,str3) therefore sends mycommand a single parameter which is a string with 3 items; the remaining parameters are by default empty<br>\n<br>\nmyCommand (str1,str2),str3 would send it 2 parameters.<br>\n<br>\nYour example demonstrates this to be the way Oxt works (and as mentioned I am pretty sure this behaviour goes all the way back to the original Hypercard!)<br>\n<br>\nSimilarly myFunctionHandler((str1,str2),str3) would send a function 2 parameters - in fact what else could it mean?",
+   "id": 19638,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T09:53:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm following the examples <a href=\"https://livecode.byu.edu/functions/functions.php\" class=\"postlink\" rel=\"nofollow ugc noopener\">here at https://livecode.byu.edu</a> and <a href=\"https://livecode.byu.edu/articles/g_canyon_functions.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nThey seem to align with my own understanding but also yours, that custom handlers could be:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseup\n    setRelativeLoc(the long id of button \"source\"),(the long id of button \"target\"),20,30,10\nend mouseup</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on setRelativeLoc pObjSource,pObjTarget,xOffset,yOffset,pRoundValue\n  put the location of pObjSource into tLoc\n  add xOffset to item 1 of tLoc\n  add yOffset to item 2 of tLoc\n  if pRoundValue is not empty then\n    put pRoundValue * (item 1 of tLoc div pRoundValue) into item 1 of tLoc\n    put pRoundValue * (item 2 of tLoc div pRoundValue) into item 2 of tLoc\n  end if\n  set the location of pObjTarget to tLoc\nend setRelativeLoc</code></pre></div>\n\nAnd that custom functions (<strong class=\"text-strong\">which I've just implemented</strong>) could be:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   mpg(fld \"miles\", fld \"gallons\")\n   put the result into fld \"report\" -- returns the result of the function and does something with it\nend mouseUp</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- probably in card or stack script\nfunction mpg pTotalMiles, pGallonsFuel\n   put pTotalMiles / pGallonsFuel into tMPG\n   return tMPG -- must always have a return statement\nend mpg</code></pre></div>\n\nBut I agree with you, that Webtalk needs to accept the non-parenthesised form for handlers.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/handlers-and-functions.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">As per this</a> (now supports without parentheses)<br>\n<br>\nI also chucked this toward claude for verification, to see what it thought:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9202\" class=\"postimage\" alt=\"claude.png\"></dt>\n\t\t\t\t\t\t<dd>claude.png (49.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19639,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T10:20:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "that's good news. As to how the parameters are pulled out of a command handler when parentheses are present ...<br>\n<br>\nadmittedly, <br>\n<br>\nthe second comma inside<br>\n<br>\nmyHandler (1,2),3<br>\n<br>\nseems different from the first one.  In (1,2) it is a double-meaning string constructor/item delimiter; the second comma is a double meaning parameter delimiter/ item delimiter.<br>\n<br>\nso that the parsed first parameter is the string 1,2, and the second is 3. It is a matter of precedence.. the parameter (1,2) is obtained *before* it is itself resolved to the string 1,2<br>\n<br>\nTook me a few minutes to figure out why <br>\n<br>\nput item 1 of (1,2),3<br>\n<br>\ngives<br>\n<br>\n1,3<br>\n<br>\nand <br>\n<br>\nput item 1 of ((1,2),3)<br>\n<br>\ngives<br>\n<br>\n1<br>\n<br>\n[NOT 1,2 ]<br>\n<br>\nAgain it is precedence of resolving input. And webtalk gives a different answer to Hypercard:<br>\nIn webtalk <br>\nput item 1 of (1,2),3<br>\n<br>\nreturns output<br>\n<br>\n(1<br>\n ....which I would maintain is wrong<br>\nThis is the correct output from<br>\nput item 1 of \"(1,2),3\"",
+   "id": 19661,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T20:50:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you give me an example of your full script, and the handler you use - just so I can debug further.<br>\nThe reason Webtalk doesn't support nested parentheses: I hadn't implemented it. (I'm surprised it doesn't error out on you straight away).<br>\n<br>\nDon't worry, I get what you mean.<br>\nIf I run\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of ((1,2),3)</code></pre></div>\nI actually get:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>((1</code></pre></div>\nThis makes sense (even if it's wrong as far as following Hypercard goes). The itemdelimiter is currently a comma. So item 1 is everything before that comma, which is \"((1\" - logically (<strong class=\"text-strong\"><em class=\"text-italics\">IF</em></strong> we aren't honoring the parentheses).<br>\n<br>\nIf we do honor the parentheses, - with the example of using nested parentheses in a handler... haha, I mean - yes I suppose I can implement that. But surely that's just bad practice?",
+   "id": 19662,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T21:03:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That last example I realise puts the matter most succinctly<br>\n<br>\nput item 1 of (1,2),3<br>\n<br>\nreturning<br>\n<br>\n(1<br>\n<br>\ncannot be right: you cannot construct a string using a naked (  - you must use quote&amp; or \"(\"&amp; <br>\nSo however you resolve the input to that put command  it shouldn't have any parentheses in the resulting string. So the output must either be<br>\n1,3<br>\nin which the parameters are determined first and then resolved<br>\n--- that is to say parameter 1 is: item 1 of (1,2) which resolves to 1<br>\n                         parameter 2 is: 3<br>\n     output is 1,3 [since the put command can take multiple parameters which it outputs separated by commas]<br>\nOR<br>\n1<br>\nin which the input is first resolved to <br>\n   item 1 of 1,2,3<br>\n   which itself resolves to 1 as the single parameter to the put command<br>\n    output is 1<br>\n<br>\nThe first choice is the one Hypercard made, and the one that is most useful in actual use when trying to pass parameters which contain commas.",
+   "id": 19664,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T21:27:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19664#p19664\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 9:27 pm</span></cite>\nThe first choice is the one Hypercard made, and the one that is most useful in actual use when trying to pass parameters which contain commas.\n</div></blockquote>\n\nJust checked. Hypercard does not do things that way either.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9213\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (14.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9214\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (14.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEssentially it's just bad practice to try and put a comma into something you want to be interpreted as the first item. Especially if the itemdelimiter is currently ALSO a comma (which as default, it is).<br>\n<br>\nSimilarly:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the itemdelimiter to \"-\" -- anything other than \",\"\nput item 1 of (1,2),3 -- you'll get \"(1,2),3\" which is logical.</code></pre></div>\n\nBut if your itemdelimiter is \",\" (default) and you tell it to put item 1 of (1,2),3, then it's going to be \"(1\".<br>\nThe alternative is erroring out like Hypercard, which as you can see, does not handle it.<br>\n<br>\n(Hypercard 2.4.1, MacOS 9.2.1)<br>\n<br>\nIn fact, the only other way this makes sense to Hypercard is by putting it in quotes. It then follows the expected behaviour I mentioned:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9215\" class=\"postimage\" alt=\"c.png\"></dt>\n\t\t\t\t\t\t<dd>c.png (16.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIt's just that webtalk is interpreting (1,2),3 as a string \"(1,2),3\" with quotes, but you can see that (1,2) does <strong class=\"text-strong\"><em class=\"text-italics\">not</em></strong> resolve to 1 in hypercard at all. (how could it?)<br>\n<br>\nHowever, that said: if you were really determined to use a comma inside parameter 1, and still treat this as a single parameter - you could trick webtalk into it I suppose:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"1,2\" into myParamA\n   myNestedHandler(myParamA,3)\nend mousedown</code></pre></div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on myNestedHandler myVarA myVarB\n   put \"parameter 1:\" &amp;&amp; myVarA &amp; return &amp; \"parameter 2:\" &amp;&amp; myVarB\nend myNestedHandler</code></pre></div>\n\nOutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>parameter 1: 1,2\nparameter 2: 3</code></pre></div>\n\nNow, do you agree that the above is logical?<br>\nIf so, then you open another can of worms: Why does Livecode then think this is correct?<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9216\" class=\"postimage\" alt=\"Screenshot 2026-02-04 at 22.11.56.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-04 at 22.11.56.png (57.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 19665,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T21:38:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>Just checked. Hypercard does not do things that way either.</div></blockquote>\n\nInteresting. My error then, it doesn't go back to Hypercard (I no longer have Hypercard <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\">)<br>\n<br>\nSo it was introduced later. It is difficult for me to give you convincing answers why this was adopted; I know I have come across cases where it was very awkward to send parameters to a handler when the parameters themselves contained commas other than using parentheses like this; it is particularly awkward when you are trying to construct a send command and you have to use quotes around the whole thing  anyway - you can<br>\n<br>\nsend myCommand to myObject<br>\n<br>\nbut not <br>\n<br>\nsend myCommand myParameter1,myParameter2 to myObject<br>\n<br>\n[BTW the \"dispatch\" syntax is a lot better IMO <br>\n<br>\ndispatch [function] myCommand to myObject with myParameter1,myParameter2 <br>\n<br>\nbut it doesn't have the send in time option]. <br>\n<br>\nSo let's see. We have a command which accepts 3 parameters, say\n<blockquote class=\"uncited\"><div>\non myCommand p1,p2,p3<br>\n  put p1 &amp; return &amp; p2 &amp; return &amp; p3\n</div></blockquote>\n\nYou want to send to send it a string composed of subitems so it contains commas<br>\nput \"1,2,3\" into myStr<br>\n<br>\nHow should<br>\nmyCommand myStr <br>\nbe interpreted:<br>\n<br>\nas <br>\nmyCommand 1,2,3<br>\n<br>\nor<br>\n(as intended)<br>\nmyCommand \"1,2,3\",empty, empty<br>\n<br>\nSurely the former.<br>\n<br>\nBut isn't this the same as<br>\n<br>\nmyCommand (1,2,3),,<br>\n<br>\nor and isn't that the same as <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\n<br>\nmyCommand (1,2,3)<br>\n<br>\n??<br>\n<br>\nThe fact that the syntax looks odd (and that we are having this discussion) is undeniable. And true there is another of way of achieving this - there usually is in OxT - but it is convenient and has its own logic. In this case for literals another way of doing it is<br>\nmyCommand \"1,2,3\"<br>\n<br>\nbut <br>\nmyCommand \"myStr\"<br>\nwon't work<br>\n<br>\nQ: how will you be resolving<br>\n<br>\nput item 1 of (1,2),3",
+   "id": 19666,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-04T23:19:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\n...you can<br>\n<br>\nsend myCommand to myObject<br>\n<br>\nbut not <br>\n<br>\nsend myCommand myParameter1,myParameter2 to myObject\n</div></blockquote>\n\nPerhaps you can't in Livecode, but you can in Webtalk. In fact, you can also do this with durations. (I added that in fairly early).<br>\nSee the \"<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/handlers-and-functions.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">handlers and functions</a>\" demo again where I've added two buttons:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9217\" class=\"postimage\" alt=\"Screenshot 2026-02-05 at 05.51.20.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-02-05 at 05.51.20.png (12.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\n[BTW the \"dispatch\" syntax is a lot better IMO <br>\ndispatch [function] myCommand to myObject with myParameter1,myParameter2 <br>\nbut it doesn't have the send in time option]. \n</div></blockquote>\n\nNo it doesn't have that option (in Livecode). I'd agree. It's also a bit of a needless duplication.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\nSo let's see. We have a command which accepts 3 parameters, say\n<blockquote class=\"uncited\"><div>\non myCommand p1,p2,p3<br>\n  put p1 &amp; return &amp; p2 &amp; return &amp; p3\n</div></blockquote>\nYou want to send to send it a string composed of subitems so it contains commas<br>\nput \"1,2,3\" into myStr<br>\nHow should<br>\nmyCommand myStr <br>\nbe interpreted:<br>\nas <br>\nmyCommand 1,2,3<br>\nor<br>\n(as intended)<br>\nmyCommand \"1,2,3\",empty, empty<br>\nSurely the former.\n</div></blockquote>\n\nYes, the former.<br>\nAnd using my example stack above - in the message box:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"a,b,c\" into mySecondParam\nsend hiddenHandler(\"syrup\", mySecondParam) to button \"hiddenBtn\"</code></pre></div>\nResults in:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>The message 'syrup' was sent from control 'a,b,c' to control 'hiddenBtn'.</code></pre></div>\nEven though this function takes 2 params, if we HAVE to send a comma-delimited item as a parameter (again, bad practice) we can do it as a variable.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\nBut isn't this the same as<br>\nmyCommand (1,2,3),,\n</div></blockquote>\nNo, because - as proven by Hypercard screenshots above: that's just badly worded syntax.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\nor and isn't that the same as <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"><br>\nmyCommand (1,2,3)\n</div></blockquote>\nNo, because you have a space after myCommand and the beginning of \"(\"<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\n...another way of doing it is<br>\nmyCommand \"1,2,3\"\n</div></blockquote>\nYes, but you are again only passing one variable that way if you want to have commas inside your passed parameter?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=19666#p19666\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Feb 04, 2026 11:19 pm</span></cite>\nQ: how will you be resolving\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put item 1 of (1,2),3</code></pre></div>\n</div></blockquote>\nI probably won't. The same as Hypercard. As mentioned, I think it's a really bad way of writing that. Better to give an error (like Hypercard) or at least a result of \"(1\" - so perhaps people think \"<em class=\"text-italics\">Why am I trying to write it that way?</em>\", than try to build in a failsafe for bad syntax.",
+   "id": 19669,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-05T06:02:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Then indeed you should return an error,  not <br>\n(1<br>\nwhich is definitely wrong under anyone's interpretation.<br>\n<br>\nI think that implies you should not now accept any naked parenthesis character following a non-function command call<br>\neg<br>\nmyCommandHandler(myParameter)<br>\nshould give an \"unexpected character (\" or \"myCommand is not a function\" syntax error.<br>\n<br>\nAnyway, enough of this. In summary, we have resolved why OxT works the way it does with parenthesised parameters, and decided you are not going to touch it with a barge pole in webtalk. Done. And along the way you implemented function handlers (and maybe nested parentheses?), so the discussion did have its uses.<br>\n<br>\nBack to timeouts for runScript??<br>\n<br>\nAnd I am going to turn my thoughts to how an sqlite library could be implemented in webtalk.",
+   "id": 19674,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-05T12:24:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, it was a handy discussion - since implementing functions was on my to-do-list, but this just made me move it towards the top of the pile.<br>\n<br>\nI'll have my work tied up with trying to fix the GTK2/GTK3 linux build of the 'legacy' engine on Kubuntu, so I'll be busy with that for most of friday and no doubt into next week.",
+   "id": 19675,
+   "notices": [],
+   "subject": "Re: The message path",
+   "time": "2026-02-05T12:44:02+00:00"
+  }
+ ],
+ "title": "The message path"
+}

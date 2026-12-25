@@ -201,6 +201,196 @@
    "notices": [],
    "subject": "Re: Cross-platform speech synthesis",
    "time": "2025-06-17T00:06:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I was able to get the first command working, but I'll need some assistance with the voices list and specifying a voice.<br>\nStill, how will this fix the existing revSpeech.dll which works fine except revSpeechVoices() returning only 2 of 3 installed voices? WebTalk returns all three voices with ms edge browser.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --vbscript replacement for revSpeak\n   local tTextToSpeak\n   do \"CreateObject(\"&amp;quote&amp;\"SAPI.SpVoice\"&amp;quote&amp;\").Speak\"&amp;quote&amp; \"Hello World\" &amp;quote as \"vbscript\"  --works\n   --\n   ask \"Please enter text to speak using vbScript.\" with \"Hi there.\" titled \"Windows vbScript\"\n   if it = empty then exit to top\n   put it into tTextToSpeak\n   do \"CreateObject(\"&amp;quote&amp;\"SAPI.SpVoice\"&amp;quote&amp;\").Speak\"&amp;quote&amp; tTextToSpeak &amp;quote as \"vbscript\"  --works\n   --\n   do \"CreateObject(\"&amp;quote&amp;\"SAPI.SpVoice\"&amp;quote&amp;\")\"&amp;quote&amp; \"for each strVoice in voiceObj.GetVoices\" &amp;quote as \"vbscript\"  --not work\n   --do \"CreateObject(\"&amp;quote&amp;\"SAPI.SpVoice\"&amp;quote&amp;\")\"&amp;quote&amp; \"Wscript.Echo strVoice.GetDescription\" &amp;quote as \"vbscript\"  --not work\n   --do \"Wscript.Echo strVoice.GetDescription\" as \"vbscript\"  --not work\n   put the result\nend mouseUp\n</code></pre></div>",
+   "id": 15246,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-18T17:26:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15246#p15246\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 18, 2025 5:26 pm</span></cite>\nI was able to get the first command working, but I'll need some assistance with the voices list and specifying a voice.<br>\nStill, how will this fix the existing revSpeech.dll which works fine except revSpeechVoices() returning only 2 of 3 installed voices? WebTalk returns all three voices with ms edge browser.\n</div></blockquote>\nIt won't fix revSpeech.dll, you would have to recompile that External from its C++ source. I'm not set up to do any compiling on Windows 11., maybe someone else can take a look at that. <br>\nBut this could work around the problem by using its own method (via VBScript) to retrieve a voice list that's hopefully accurate. I don't know a lot about how Windows Text to Speech works, I think they have an old API and a newer one for that (much like Apple as both NSSpeech and AVSpeechSynthesizer).<br>\n<br>\n In a browser it's pretty easy to get the list from the Browser Engine via JavaScript.<br>\n<br>\nI'd like to have a unified speech library that supports TTS on Web, Linux, iOS, Android, etc.",
+   "id": 15258,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-20T03:03:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I need assistance with the do \"xxx\" as \"vbScript\" code for extracting a voices list and specifying a voice to speak with. I know nothing of visual basic and not able to figure out your previous instructions. Please write it out and I'll run it.",
+   "id": 15264,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-20T20:41:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15264#p15264\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 20, 2025 8:41 pm</span></cite>\nI need assistance with the do \"xxx\" as \"vbScript\" code for extracting a voices list and specifying a voice to speak with. I know nothing of visual basic and not able to figure out your previous instructions. Please write it out and I'll run it.\n</div></blockquote>\n\nOK, that code was cobbled together from various sources, but I think I understand the code/objects (and really I think VBScript is more xTalk like than JavaScript is), I'll test it out on a Windows box as soon as I get a chance.",
+   "id": 15279,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-23T22:20:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks Paul. I think I found the revSpeech.dll source on github, and I think the area within dealing with voices list. Of course it's in C++.",
+   "id": 15283,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-24T17:18:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14860#p14860\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri May 02, 2025 8:32 pm</span></cite>\nI also noticed revSpeechVoices() is only returning two of four voices in win11. Would that be in the source code and can't be fixed?\n</div></blockquote>\n\nYeah the code for most of the externals that came with the Community IDE are in the Engine Github repo, the exceptions are those from Monte Goulding, which I found seperately in Monte's personal GitLab (or was it BitBucket?) and GitHub repos.<br>\n<br>\nI'd like to get rid of \"Externals\" all together, including revSpeech on Mac and Windows, and replace them with Extensions, that way I don't need MS Visual Studio or any other external IDE to make changes to the code that interacts with the API.<br>\n<br>\nFor speech I still want to do a 'unified' speech library (like LC did (post FOSS separation), which would work on more platforms than revSpeech and could use what's available, including newer speech APIs if available. There just doesn't seem to be enough time in a day for every I'd like to have in an xTalk syntax accessible form.",
+   "id": 15289,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-06-26T02:35:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK I just tried this on Windows 10 and it did indeed retrieve the voice names from windows SAPI:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n    put SAPIvoices()\nend mouseUp\n\nfunction SAPIvoices\n   put \"Dim sapi, voices, voiceList, i\" &amp; cr into theVBscript\n   put \"Set sapi = CreateObject(\"&amp;quote&amp;\"SAPI.SpVoice\"&amp;quote&amp;\")\" &amp; cr after theVBscript\n   put \"Set voices = sapi.GetVoices\" &amp; cr after theVBscript\n   put \"voiceList = \"&amp;quote&amp;quote &amp; cr after theVBscript\n   put \"For i = 0 To voices.Count - 1\" &amp; cr after theVBscript\n   put \"voiceList = voiceList &amp; voices.Item(i).GetDescription &amp; vbCrLf\" &amp; cr after theVBscript\n   put \"Next\" &amp; cr after theVBscript\n   put  \"result = voiceList\" &amp; cr after theVBscript -- the trick is putting return data into a variable named 'result' \n   -- put theVBscript -- for debug checking\n   do theVBscript as \"vbscript\"\n   return the result\nend SAPIvoices\n</code></pre></div>\nHowever, the result I get on a barely used, clean(ish) install of Windows 10 is :<br>\nMicrosoft David Desktop - English (United States)<br>\nMicrosoft Zira Desktop - English (United States)<br>\nBut you're saying there should be more voices installed than that?",
+   "id": 15434,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T14:06:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Maybe I need to install the additional voices available from MS? Here:<br>\n<a href=\"https://www.microsoft.com/en-us/download/details.aspx?id=27224\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.microsoft.com/en-us/downloa ... x?id=27224</a>",
+   "id": 15435,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T14:09:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I can see a problem (which is similar to my problem attempting to install OXT Lite 1.12 on my pupils' laptops with Windows 10 &amp; 11): I believe that any form of programming environment should be tailored to work with a minimum it is reasonable to expect on an end-user's machine.<br>\n<br>\nThis goes back to Runtime Revolution's dependence on Quicktime for sound and video delivery, which one could not automatically assume end-users had installed on their systems.<br>\n<br>\nA Mac system (well, at least up to MacOS 15) has a minimum set of voices installed by default, but if I want 'Fiona' (Scottish female), I have to make the effort to install it myself, and cannot assume an end-user of any xTalk software I have made has it installed.<br>\n<br>\nThis also explains my 'obsession' about trying to do everything I want to do inwith xTalk itself, rather than rely on the presence of other tools I could leverage on other people's computers.",
+   "id": 15436,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T14:37:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15436#p15436\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 03, 2025 2:37 pm</span></cite>\nThis also explains my 'obsession' about trying to do everything I want to do inwith xTalk itself, rather than rely on the presence of other tools I could leverage on other people's computers.\n</div></blockquote>\n\nI'm pretty sure that all xTalks have always been able to do things outside of their built-in tool set (which was both fairly limited and actually relying on parts of macintosh toolbox, resources on the mac ROM chip, and QuickTime once that came out). In fact, Atkinson's HyperCard invented the extensible application (aka plug-ins, addons, extensions, etc.) with XCMDs/XFCNs and embedding additional media resources (resource fork), and once AppleScript was added in System 7, HyperTalk could communicate with that via 'do [script] as AppleScript' (historical note:  there was a 'secret' infrastructure for adding others in HyperCard). LC used AppleScript and VisualBasic script to implement 'revCopy' and related on macOS and Windows respectively. I've done this sort of wrapping of 'alternateLanguage' scripts since the early 1990s (and it helped immensely with my work in graphic arts). It seems like extensibility is a fundamental thing in xTalk to me, and I don't know that I would've become so obsessed with xTalk(s) if it wasn't.",
+   "id": 15437,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T15:10:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So, our viewpoints are/were almost diametrically opposed: but, at the risk of swelling your head you may gave 'got' me as a reluctant convert.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 15440,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T18:19:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Back on topic...<br>\nAfter doing some more research it seems at least a few people have had issues with listing installed Microsoft Speech Platform voices, and third party voices from AT&amp;T, Cepstral HQ Voices etc.<br>\nMost comments I've read fall into two categories:<br>\n1) mostly old (10-15 years ago now) comments about 32bit Voices installed not being listed from within a 64bit app, for us that means results may be affected by which Windows version of the community engine are you running, 32bit or 64bit. 32bit code does not (normally) mix with 64bit code, that's a standard ABI (Application Binary Interface) problem on most platforms.<br>\n2) There's some kind of registry modifications that can be applied to 'unlock' additional voices, and/or enable 32bit voices somehow.<br>\n<br>\n<a href=\"https://groups.google.com/g/voiceattack/c/5QN1nMAX24c\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://groups.google.com/g/voiceattack/c/5QN1nMAX24c</a><br>\n<br>\n<a href=\"https://github.com/jonelo/unlock-win-tts-voices\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/jonelo/unlock-win-tts-voices</a><br>\n<br>\n<a href=\"https://stackoverflow.com/questions/25558139/visual-basic-script-sapi-accessing-att-natural-voices\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://stackoverflow.com/questions/255 ... ral-voices</a>",
+   "id": 15441,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-03T23:14:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, okay - they use a powershell script I see. I kind of remember this was possible with a .reg file (regedit.exe) referenced through a bat file. I'll have a hunt because I'm sure I tackled this issue at work once.",
+   "id": 15474,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-04T20:17:05+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7314\" rel=\"nofollow ugc noopener\">TTSVoiceUnlocker.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.89 KiB) Downloaded 130 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<span style=\"color:#ff0000\"><strong class=\"text-strong\"><span style=\"text-decoration:underline\">Now this bit is important. PLEASE DO NOT BLAME ME IF YOU WRECK WINDOWS DOING THIS.<br>\n(Possibly test in a VM first).<br>\nThat's my disclaimer over. You have been warned.</span></strong></span><br>\n<br>\nType cmd.exe into the start menu, but right-click and choose \"<strong class=\"text-strong\">open as administrator</strong>\" &lt;&lt;-- important. You need to be admin to do this, otherwise it will fail.<br>\n<br>\nFirst chdir to the path of the unzipped \"TTSVoiceUnlocker\" folder.<br>\n(so your cmd prompt looks like \"C:\\Users\\username\\Downloads\\TTSVoiceUnlocker\\\" for example)<br>\n<br>\nNext, back up your registry with this cmd.exe one-liner:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>reg export HKEY_LOCAL_MACHINE\\SYSTEM system-backup.reg</code></pre></div>\n\nNow run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>run_unlocker.bat</code></pre></div>\nIt'll invoke the powershell ps1 file, and in turn, run the reg edit - adding the correct keys to your system.<br>\n<br>\nThis should unlock:<br>\n<strong class=\"text-strong\">Microsoft David Desktop - American English<br>\nMicrosoft Zira Desktop - American English<br>\nMicrosoft Hazel Desktop - English</strong><br>\n<br>\nYou may have to log out and log back in for the registry to reload, although it's normally instant. I would certainly relaunch apps, but depending on what system services are running, you may need a full reboot.<br>\n<br>\nI may have just let myself in for \"a world of hurt\" by mentioning this. Please don't blame me if it all goes Pete Tong.<br>\n<br>\nedit: small footnote. <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=15397#p15397\" class=\"postlink\" rel=\"nofollow ugc noopener\">how to do this in webtalk on Linux</a> (along the lines of this topic's original subject).",
+   "id": 15475,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-04T20:32:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Paul, I tried your VBS code in Win11 and it also returned only the top two names David &amp; Zira, not the third name US English Mark.<br>\nSee this post. <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14923#p14923\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.p ... 923#p14923</a>",
+   "id": 15535,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-07T21:15:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=15535#p15535\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jul 07, 2025 9:15 pm</span></cite>\nPaul, I tried your VBS code in Win11 and it also returned only the top two names David &amp; Zira, not the third name US English Mark.<br>\nSee this post. <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14923#p14923\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.p ... 923#p14923</a>\n</div></blockquote>\n\nIt seems like this is a Windows/Microsloth/SAPI issue, not specifically a OXT or revSpeech issue, since the VisualBasic Script returns the same list.<br>\n<br>\nTom posted the hack to enable the locked-out voices.",
+   "id": 15637,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-16T00:20:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Paul, I tried Tom's WebTalk Online speechVoices function (javascript) and it correctly returned all three installed voices as well as a slew of other online foreign language voices on Win11. Go figure. Maybe there's a javascript solution?",
+   "id": 15645,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-16T17:23:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, my Javascript speechVoices implementation uses a more up-to-date API than what LCC used (updated for use with windows 10 and 11). The regedit hack allows the query of 32-bit voices to succeed, whereas the newer API identifies them all.<br>\n<br>\nI can separate out the javascript if you like, just to query the speechvoices.<br>\nPlease give this a go.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7415\" rel=\"nofollow ugc noopener\">speech_voices_viewer.html.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.13 KiB) Downloaded 157 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 15646,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-16T17:56:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Thanks, Tom. Yes, tested and all three installed voices appear in the list and speak when selected on my Win11 machine. Javascript may be the solution.",
+   "id": 15648,
+   "notices": [],
+   "subject": "Re: Cross-platform speech synthesis",
+   "time": "2025-07-16T18:16:17+00:00"
   }
  ],
  "title": "Cross-platform speech synthesis"

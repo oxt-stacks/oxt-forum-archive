@@ -1,0 +1,37 @@
+{
+ "forum": 28,
+ "id": 2112,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23522#p23522\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 01, 2026 3:01 pm</span></cite>\n3. There is a bug in the switch command - the break in a case statement is not being honoured, at least when one uses conditional case statements - it should break out of the switch, not test other cases. I will post a bug report later.\n</div></blockquote>\n\nFrom <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23522#p23522\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 23549,
+   "notices": [],
+   "subject": "bug in the switch command",
+   "time": "2026-08-03T17:06:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I created a test script for this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n  put 15 into tNum\n  put \"\" into tResult\n  switch tNum\n  case (tNum &gt; 1)\n    put \"Case 1 fired (tNum &gt; 1)\" &amp; return after tResult\n    break\n  case (tNum &gt; 10)\n    put \"Case 2 fired (tNum &gt; 10)\" &amp; return after tResult\n    break\n  case (tNum &gt; 100)\n    put \"Case 3 fired (tNum &gt; 100)\" &amp; return after tResult\n    break\n  end switch\n  answer tResult\nend mouseUp</code></pre></div>\n\nI can verify the bug:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Case 1 fired (tNum &gt; 1)\nCase 2 fired (tNum &gt; 10)</code></pre></div>",
+   "id": 23551,
+   "notices": [],
+   "subject": "Re: bug in the switch command",
+   "time": "2026-08-03T17:07:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Fixed. I just needed the javascript equivalent of exit, but then a stop command, so it doesn't try and process other cases.<br>\nDone. My test script now returns:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Case 1 fired (tNum &gt; 1)</code></pre></div>\n\nI'll add these to the next release, as I'm half-way through adding extra features for this friday's / next tuesday's release now. (that's my current vague estimate)",
+   "id": 23552,
+   "notices": [],
+   "subject": "Re: bug in the switch command",
+   "time": "2026-08-03T17:38:17+00:00"
+  }
+ ],
+ "title": "bug in the switch command"
+}

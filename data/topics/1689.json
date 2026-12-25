@@ -201,6 +201,106 @@
    "notices": [],
    "subject": "Re: About mouseword function",
    "time": "2025-12-10T20:58:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Haha, yes - that really will confuse it currently.<br>\n<br>\nAs you say, the best bet is to reset the text formatting, then run the formatting again without the bits you don't want.<br>\nThe best way to reset a field's styling is to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the htmltext of field \"thefield\" to false</code></pre></div>",
+   "id": 18160,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-10T21:44:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Good morning!!!<br>\nHi<br>\nI thought that to group words into a single segment in a text, we can insert between the words the unicode character 65530 or 65531. So the mouseword detects a single word for the group and we can apply a style referring to the group of words. What do you think about this?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown -- on fld \"test\"\n   put \"This\" &amp;&amp; \"is\" &amp;&amp; \"a\" &amp;&amp; \"simple\" &amp; numtocodepoint(65530) &amp; \"example\" into tText\n   put tText into fld \"test\"\n   set the textstyle of word 4 of fld \"test\" to underline\n   set the textcolor of word 4 of fld \"test\" to 0,0,255\nend mousedown</code></pre></div>\nYou need to know if the character 65530 or 65531 is seen everywhere as a space??? Normally yes...<br>\nHave a good day",
+   "id": 18170,
+   "notices": [],
+   "subject": "About segments function",
+   "time": "2025-12-11T08:17:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I don't want to rely on unicode anything if I can help it. Experiments across multi-platforms have repeatedly shown that unicode is anything but. It's broken for quite a few platforms, so in that respect it's not universal. I'd certainly not want to code any functions with it in javascript, as that would yield unpredictable results.<br>\n<br>\nEqually, I'm trying to steer clear of parenthesised expressions where I can help it: otherwise it may as well be javascript or python.<br>\nI'm trying to keep this as xtalk-ish in nature as I can.<br>\n<br>\nSo instead of:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"This\" &amp;&amp; \"is\" &amp;&amp; \"a\" &amp;&amp; \"simple\" &amp; numtocodepoint(65530) &amp; \"example\" into tText\n   put segment 2 of tText -- currently fails, returns \"is\"\nend mousedown</code></pre></div>\n\nIt should work with:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put QUOTE &amp; \"This \" &amp; \"is \" &amp; \"a \" &amp; \"simple\" &amp; QUOTE &amp; \"example\" into tText\n   put segment 2 of tText -- works, returns \"example\", and is simpler\nend mousedown</code></pre></div>",
+   "id": 18173,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T09:19:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Unicode or Not: surely any old character that is NOT used in regular texts should work as an itemDelimiter.",
+   "id": 18175,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T09:44:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "itemdelimiters are different to how segment chunks work. There's no segmentDelimiter (<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=18188#p18188\" class=\"postlink\" rel=\"nofollow ugc noopener\">perhaps there should be</a>)",
+   "id": 18176,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T09:48:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wait a moment:<br>\n<br>\n<strong class=\"text-strong\"><span>I like blue cheese % I like green cheese.</span></strong><br>\n<br>\nIf we designate '%' as an itemDelimiter we can treat item 1 and item 2 there as 2 distinct 'segments'.",
+   "id": 18177,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T09:57:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "\"Segments\" don't use itemDelimiters -- that doesn't come into play with segments.<br>\nHere's an example:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put \"This is a string of % multiple words\" into myString\n   set the itemdelimiter to \"%\"\n   put item 1 of myString -- this works for item 1\n   put item 2 of myString -- this works for item 2 (both respect itemdelimiter)\n   --\n   -- however that won't work for segment chunks\n   put segment 1 of myString -- incorrectly returns \"this\"\n   put segment 2 of myString -- incorrectly returns \"is\"\n   -- to do that, you'd need to surround segment chunks with quotes:\n   put QUOTE &amp; \"This is a string of\" &amp; QUOTE &amp;&amp; QUOTE &amp; \"multiple words\" &amp; QUOTE into myString\n   put segment 1 of myString -- correctly returns \"This is a string of\"\n   put segment 2 of myString -- correctly returns \"multiple words\"\nend mousedown</code></pre></div>",
+   "id": 18178,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T10:03:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "To my mind at least, that makes <strong class=\"text-strong\"><span>itemDelimiter</span></strong> look superior to <strong class=\"text-strong\"><span>segment</span></strong>.",
+   "id": 18179,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T11:23:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "I will see that. Thank you Richmond.",
+   "id": 18181,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T11:39:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "AND THANKS TOM of course",
+   "id": 18182,
+   "notices": [],
+   "subject": "Re: About mouseword function",
+   "time": "2025-12-11T11:41:10+00:00"
   }
  ],
  "title": "About mouseword function"

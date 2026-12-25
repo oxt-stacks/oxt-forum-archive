@@ -6,7 +6,7 @@
    "attachments": "",
    "author": "tperry2x",
    "author_id": 1657,
-   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14062#p14062\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 12, 2025 1:52 am</span></cite>\nHave you seen the \"Winkler test\", the HyperTalk compatibility test included with OpenXION? It's kind of crazy. HyperTalk was extremely forgiving and/or much more flexible than OXT engine interpreter.\n</div></blockquote>\n\nYou mean the one mentioned <a href=\"https://forums.livecode.com/viewtopic.php?f=5&amp;t=29314\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into a\nput \"a b c\" into item\nput 1 into char\nput 2 into word\nif true then repeat with word char of item = char char to word of word char of char to word char to char of char char of word\n        put a&amp;&amp;\"HyperTalk is a bitch to parse\nend repeat else beep\n</code></pre></div>\n\nAs noted on that forum, if an interpreter actually parsed that - then I think I'd throw the interpreter in the bin and start afresh. The script is so inaccurate and just plain wrong (using reserved words etc).<br>\nEven LCC/OXT won't parse it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6555\" class=\"postimage\" alt=\"winkler.png\"></dt>\n\t\t\t\t\t\t<dd>winkler.png (65.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(and rightly so, in my opinion).<br>\n<br>\nWhat does stand half-a-chance of working is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"\" into a\nput a &amp; \" b c\" into titem\nput 0 into tCount\nput the number of words of titem into tRpt\nrepeat tRpt\n   add 1 to tCount\n   put tCount &amp; \" HyperTalk is a bitch to parse, but it helps when the script is half-right!\"\nend repeat</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6556\" rel=\"nofollow ugc noopener\">winkler-test logical.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.37 KiB) Downloaded 310 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6557\" class=\"postimage\" alt=\"parsed-correct.png\"></dt>\n\t\t\t\t\t\t<dd>parsed-correct.png (43.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow, you could say I'm missing the point here: the script is supposed to be full of inaccuracies (as a way of kind of stress-testing an interpreter), but then it makes no sense to type incorrect script. With the live error checking that the LCC script editor introduced, there's a clearly defined order in which the interpreter works through things - (I can't make sense of the original \"Winkler test\" script as it doesn't read correctly to me: it breaks the interpreter in my head too!)<br>\n<br>\nAnyway, on with testing.<br>\nWorking fine in Edge on Windows 11 too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6558\" class=\"postimage\" alt=\"win11-edge-test.png\"></dt>\n\t\t\t\t\t\t<dd>win11-edge-test.png (95.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere we are in Chrome (MacOS), doing string combination and answer dialogs. All seems to be working.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6559\" class=\"postimage\" alt=\"Chrome-MacOS-Answer-and-strings.png\"></dt>\n\t\t\t\t\t\t<dd>Chrome-MacOS-Answer-and-strings.png (225.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14062#p14062\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 12, 2025 1:52 am</span></cite>\nHave you seen the \"Winkler test\", the HyperTalk compatibility test included with OpenXION? It's kind of crazy. HyperTalk was extremely forgiving and/or much more flexible than OXT engine interpreter.\n</div></blockquote>\n\nYou mean the one mentioned <a href=\"https://forums.livecode.com/viewtopic.php?f=5&amp;t=29314\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into a\nput \"a b c\" into item\nput 1 into char\nput 2 into word\nif true then repeat with word char of item = char char to word of word char of char to word char to char of char char of word\n        put a&amp;&amp;\"HyperTalk is a bitch to parse\nend repeat else beep\n</code></pre></div>\n\nAs noted on that forum, if an interpreter actually parsed that - then I think I'd throw the interpreter in the bin and start afresh. The script is so inaccurate and just plain wrong (using reserved words etc).<br>\nEven LCC/OXT won't parse it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6555\" class=\"postimage\" alt=\"winkler.png\"></dt>\n\t\t\t\t\t\t<dd>winkler.png (65.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n(and rightly so, in my opinion).<br>\n<br>\nWhat does stand half-a-chance of working is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"\" into a\nput a &amp; \" b c\" into titem\nput 0 into tCount\nput the number of words of titem into tRpt\nrepeat tRpt\n   add 1 to tCount\n   put tCount &amp; \" HyperTalk is a bitch to parse, but it helps when the script is half-right!\"\nend repeat</code></pre></div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6556\" rel=\"nofollow ugc noopener\">winkler-test logical.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.37 KiB) Downloaded 316 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6557\" class=\"postimage\" alt=\"parsed-correct.png\"></dt>\n\t\t\t\t\t\t<dd>parsed-correct.png (43.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNow, you could say I'm missing the point here: the script is supposed to be full of inaccuracies (as a way of kind of stress-testing an interpreter), but then it makes no sense to type incorrect script. With the live error checking that the LCC script editor introduced, there's a clearly defined order in which the interpreter works through things - (I can't make sense of the original \"Winkler test\" script as it doesn't read correctly to me: it breaks the interpreter in my head too!)<br>\n<br>\nAnyway, on with testing.<br>\nWorking fine in Edge on Windows 11 too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6558\" class=\"postimage\" alt=\"win11-edge-test.png\"></dt>\n\t\t\t\t\t\t<dd>win11-edge-test.png (95.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere we are in Chrome (MacOS), doing string combination and answer dialogs. All seems to be working.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6559\" class=\"postimage\" alt=\"Chrome-MacOS-Answer-and-strings.png\"></dt>\n\t\t\t\t\t\t<dd>Chrome-MacOS-Answer-and-strings.png (225.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
    "id": 14065,
    "notices": [],
    "subject": "Re: The basis for an xtalk engine we control",
@@ -56,7 +56,7 @@
    "attachments": "",
    "author": "tperry2x",
    "author_id": 1657,
-   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14187#p14187\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 19, 2025 3:13 pm</span></cite>\n...I do not feel beholden, and nor should thee.\n</div></blockquote>\nhaha, you read that post then.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI was on a bit of a rant, and it wasn't directed at you. At multiple companies really, we all know of companies that have behaved that way.<br>\n<br>\nThis pdf tracks my current thinking and progress with it. Things may change, usually on my own whims, but I'm not closed off to ideas of course. It's just that it's easy to look down a to-do list and get a bit despondent.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6628\" rel=\"nofollow ugc noopener\">documentation-113.pdf</a></dt>\n\t\t\t\t\t\t<dd>(166.19 KiB) Downloaded 295 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14187#p14187\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 19, 2025 3:13 pm</span></cite>\n...I do not feel beholden, and nor should thee.\n</div></blockquote>\nhaha, you read that post then.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nI was on a bit of a rant, and it wasn't directed at you. At multiple companies really, we all know of companies that have behaved that way.<br>\n<br>\nThis pdf tracks my current thinking and progress with it. Things may change, usually on my own whims, but I'm not closed off to ideas of course. It's just that it's easy to look down a to-do list and get a bit despondent.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6628\" rel=\"nofollow ugc noopener\">documentation-113.pdf</a></dt>\n\t\t\t\t\t\t<dd>(166.19 KiB) Downloaded 299 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
    "id": 14188,
    "notices": [],
    "subject": "Re: The basis for an xtalk engine we control",
@@ -201,6 +201,230 @@
    "notices": [],
    "subject": "Re: The basis for an xtalk engine [I/we] control",
    "time": "2025-03-25T15:48:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "At one time someone did release an LC stack to do Bezier curves: but I am not sure in what way it was licensed.<br>\n<br>\nBut curves for shapes in LCC 'pure' is not possible beyond distorting the Oval graphic.<br>\n<br>\nThis was discussed over the road late last year.",
+   "id": 14362,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T10:22:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14362#p14362\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 10:22 am</span></cite>\nAt one time someone did release an LC stack to do Bezier curves: but I am not sure in what way it was licensed.\n</div></blockquote>\nI have two on my drive, one from Mark Waddingham and another from Jim Hurley.<br>\n<br>\nBoth use polygons, acceptable on screen but not on any hi-res printer.<br>\n<br>\nAnd neither has any licensing info at all, so they're unusable in any distributed work unless one reaches out to the author to obtain compatible licence.",
+   "id": 14364,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T11:01:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14364#p14364\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 11:01 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14362#p14362\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 10:22 am</span></cite>\nAt one time someone did release an LC stack to do Bezier curves: but I am not sure in what way it was licensed.\n</div></blockquote>\nI have two on my drive, one from Mark Waddingham and another from Jim Hurley.<br>\n<br>\nBoth use polygons, acceptable on screen but not on any hi-res printer.<br>\n<br>\nAnd neither has any licensing info at all, so they're unusable in any distributed work unless one reaches out to the author to obtain compatible licence.\n</div></blockquote>\n\nIANAL, but I think that is not exactly true, my understanding is that if the code was released open source (unprotected stack) for use with the FOSS community engine then it falls under the GPLv3 license of LC Community Edition (and OXT community engines inherited) license.<br>\n<br>\nBut yeah, until Extension Builder Canvas and SVG support, there was no built-in way to arbitrary create true multi-points curved lines drawing with the engine, you can only make graphic objects that are ovals or arcs segments.<br>\nYou <em class=\"text-italics\">could</em> group a bunch of those together to create more complex arc. There's even a stack around that can convert fairly complex EPS files (Encapsulated Postscript) into groups of hundreds of Graphics shapes using that method. I have different few examples of creating brazier handles for editing curved path from various people, including Hermann Hoch (that means it was MIT licensed).<br>\nif you get 'the effective points of an oval or an arch you get a points list that draws an approximation of the curve using a bunch of straight lines rather than a smooth curve. And if you rasterize them to a pixel image they get the 'jaggies' or pixelated 'stair stepping'.",
+   "id": 14367,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T12:57:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14367#p14367\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 12:57 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14364#p14364\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 11:01 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14362#p14362\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 10:22 am</span></cite>\nAt one time someone did release an LC stack to do Bezier curves: but I am not sure in what way it was licensed.\n</div></blockquote>\nI have two on my drive, one from Mark Waddingham and another from Jim Hurley.<br>\n<br>\nBoth use polygons, acceptable on screen but not on any hi-res printer.<br>\n<br>\nAnd neither has any licensing info at all, so they're unusable in any distributed work unless one reaches out to the author to obtain compatible licence.\n</div></blockquote>\n\nIANAL, but I think that is not exactly true, my understanding is that <strong class=\"text-strong\">if the code was released open source (unprotected stack) for use with the FOSS community engine</strong> then it falls under the GPLv3 license of LC Community Edition (and OXT community engines inherited) license.\n</div></blockquote>\nNo such usage limitations were included.<br>\n<br>\nUnexpressed intentions are ambiguous.<br>\n<br>\nClarity is provided when licensing is provided.",
+   "id": 14369,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T16:37:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14369#p14369\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 4:37 pm</span></cite>\n<blockquote class=\"uncited\"><div>\nIANAL, but I think that is not exactly true, my understanding is that <strong class=\"text-strong\">if the code was released open source (unprotected stack) for use with the FOSS community engine</strong> then it falls under the GPLv3 license of LC Community Edition (and OXT community engines inherited) license.\n</div></blockquote>\nNo such usage limitations were included.<br>\n<br>\nUnexpressed intentions are ambiguous.<br>\n<br>\nClarity is provided when licensing is provided.\n</div></blockquote>\n\nIt seems like you're saying that any sample code 'out in the wild' anywhere is not legally safe to use unless you know the license terms. That would basically render tons of code on the internet on sites and like Stack-Overflow virtually useless.  LiveCode share site would've been entirely pointless and I would like any of my sample stacks removed from there if that's the case.<br>\n<br>\nThe LC Community license, according to LC Mark, follows the WordPress take on licensing, which is that if the code relies on the LC engine to be functional, then it's a derivative work subject to the same GPLv3 license. Having had that dual-licensing scheme really muddies the water though.",
+   "id": 14370,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:00:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>which is that if the code relies on the LC engine to be functional, then it's a derivative work subject to the same GPLv3 license.</div></blockquote>\n\nErr: and isn't GPLv3 pretty well 'grab it and run'?<br>\n<br>\nAre ALL versions of the LC engine up to 9.6.3 GPLv3?<br>\n<br>\nIf that is the case I wonder what bits of the commercial LC distributions were NOT GPLv3.<br>\n<br>\nFourthWorld (in his usual, charming fashion) suggested we should egt in touch with the authors of these stacks (just to cover our backs, even if nothing else).<br>\n<br>\nI always understood (right from stacks I released back in 2002 with RunRev 1.0) that ANYTHING released vai the LC Use-List or the LC Forums was 'up for grabs'.<br>\n<br>\nI'll leave the nit-picking about licences re stacks posted on public forums (for nit-picking is what it is) to FourthWorld and his team of experts.<br>\n<br>\nMany, many years ago (erm 1983) I found a book in a junk shop in Crewkerne, in Somerset, that had been published in 1624 (that's a while ago), and bought it, and still have it, here in Bulgaria on one of my bookshelves. Now I subsequently published a section of it (about 20 pages) in an edition of 50 copies while I was at my first university (Durham) and sold it to my friends, lecturers, and several unsuspecting types who had a free pound. Later, I discovered that some wag had another copy of that book and had attempted to copyright it (whether they succeeded or not, I don't know) who sent me, via a lawyer (how the fudge they had got their sweaty paws on my edition escapes me), a \"snotty\" letter. I didn't bother to reply . . . <br>\n<br>\nI don't know or care is that was a legal wrong on my part, but morally it was alright.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 14371,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:06:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://revonline2.runrev.com/stack/693/Bezier-Line\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://revonline2.runrev.com/stack/693/Bezier-Line</a><br>\n<br>\n<a href=\"https://livecodeshare.runrev.com/stack/278/Bezier-curves\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecodeshare.runrev.com/stack/ ... ier-curves</a><br>\n<br>\n<a href=\"https://livecodeshare.runrev.com/stack/694/KaleidoscopeBezier\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecodeshare.runrev.com/stack/ ... copeBezier</a><br>\n<br>\nOne of the oddest features about <strong class=\"text-strong\"><span>livecodeshare</span></strong> is that there are NO licensing details.",
+   "id": 14372,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:35:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Using the thing that is coyly called '<strong class=\"text-strong\"><em class=\"text-italics\">Curve Graphic</em></strong>' results in nothing of the sort:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6704\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.39.50.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.39.50.png (115.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6705\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.40.50.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.40.50.png (225.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nas while apparently providing a curved graphic actually provides a graphic object composed of points . . .",
+   "id": 14374,
+   "notices": [
+    "Last edited by richmond62 on Wed Mar 26, 2025 6:30 pm, edited 1 time in total."
+   ],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:44:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "This:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6706\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.47.26.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.47.26.png (191.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nis in actual fact some sort of a group.<br>\n<br>\nHere it is ungrouped:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6707\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.49.16.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.49.16.png (198.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd we can see that each component is, again, a graphic with points:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6708\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.50.26.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.50.26.png (248.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhich is still NBG as it will produce jaggy \"doo-dahs\".<br>\n<br>\nSo: if you want REAL Bezier curves, don't worry about any licensing as it isn't worth having.",
+   "id": 14376,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:48:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "As even my 63 year old eyes can see the jaggies with this one I'll not waste my time deconstructing it:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6709\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 19.53.54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 19.53.54.png (224.99 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14377,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T17:55:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Of course those 2 stacks were popped out in 2013.<br>\n<br>\nSo: time for Richmond to try some \"silly buggers\".<br>\n<br>\nI downloaded this: <a href=\"https://www.svgrepo.com/svg/482800/caduceus-staff-icon\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.svgrepo.com/svg/482800/caduceus-staff-icon</a><br>\n<br>\nImported it into a stack:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6710\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 20.03.02.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 20.03.02.png (308.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThen I thought about <span>effective points</span> . . .<br>\n<br>\nYup: a load of cobblers:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6711\" class=\"postimage\" alt=\"Screenshot 2025-03-26 at 20.07.22.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-03-26 at 20.07.22.png (306.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14378,
+   "notices": [
+    "Last edited by richmond62 on Wed Mar 26, 2025 6:08 pm, edited 2 times in total."
+   ],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T18:02:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14371#p14371\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 5:06 pm</span></cite>\n<blockquote class=\"uncited\"><div>which is that if the code relies on the LC engine to be functional, then it's a derivative work subject to the same GPLv3 license.</div></blockquote>\n\nErr: and isn't GPLv3 pretty well 'grab it and run'?</div></blockquote>\nReading the text of that license would answer that question.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>If that is the case I wonder what bits of the commercial LC distributions were NOT GPLv3.</div></blockquote>\nThe license accompanying a distributed work governs its use.  With dual-licensed products like MySQL, LC, and others, different licenses may apply to different distributions. With any software, FOSS or proprietary, the license accompanying the work will determine how it can be used.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>FourthWorld (in his usual, charming fashion) suggested we should egt in touch with the authors of these stacks (just to cover our backs, even if nothing else).</div></blockquote>\nI do have a personal preference to live in a world where consent matters, and try to exemplify that.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>I always understood (right from stacks I released back in 2002 with RunRev 1.0) that ANYTHING released vai the LC Use-List or the LC Forums was 'up for grabs'.<br>\n<br>\nI'll leave the nit-picking about licences re stacks posted on public forums (for nit-picking is what it is) to FourthWorld and his team of experts.</div></blockquote>\nI employ no \"team of experts\", just make a reasonable good-faith effort to comply with established practice among FOSS professionals.<br>\n<br>\nFor example, GitHub is one of the most popular repositories of FOSS works; their guidance may be useful:<br>\n<a href=\"https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.github.com/en/repositories ... repository</a>",
+   "id": 14379,
+   "notices": [],
+   "subject": "Re: The basis for an xtalk engine [I/we] control",
+   "time": "2025-03-26T18:05:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Creating this to put various gathered posts in, which are about our LCC-based IDE, rather than them being in topics <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=14382#p14382\" class=\"postlink\" rel=\"nofollow ugc noopener\">about browser-based ones</a>. (having a sort-out).",
+   "id": 14380,
+   "notices": [],
+   "subject": "Gathered OXT IDE posts",
+   "time": "2025-03-26T18:13:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>(having a sort-out)</div></blockquote>\n\nSensible.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 14381,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-26T18:31:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://revonline2.runrev.com/stack/112/SVGL\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://revonline2.runrev.com/stack/112/SVGL</a><br>\n\n<blockquote class=\"uncited\"><div>If your Bezier data is uncompressed, then it´s relatively<br>\nstraightforward to import them into LiveCode.</div></blockquote>\n\nOf course the imported result will NOT be a bezier curve; presumably, again, a jaggy compromise.",
+   "id": 14383,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-26T18:40:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Righto. You've reeled me in and I've took the bait.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6715\" class=\"postimage\" alt=\"2025-03-26-19-00-35.png\"></dt>\n\t\t\t\t\t\t<dd>2025-03-26-19-00-35.png (489.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nLooking at it, yes - very impressive and very clever - but the issue is the limitation of the engine.<br>\nThe engine is not set to understand curves. As Paul has said, not without using LCB syntax. The standard engine just does not know how to display it.<br>\n<br>\nIf you increase the scale factor of that stack:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6716\" class=\"postimage\" alt=\"2025-03-26-19-01-16.png\"></dt>\n\t\t\t\t\t\t<dd>2025-03-26-19-01-16.png (174.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIt doesn't pixellate because each tiny part of it is made into a separate vector graphic. So although you don't get the 'jaggies' on a straight line, all the things that might look like ovals or circles are actually made out of a series of angular points. (because there's no true arc or curve support). This very clever script is working out what angular points it needs to plot to give the illusion of that.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6717\" class=\"postimage\" alt=\"2025-03-26-19-03-42.png\"></dt>\n\t\t\t\t\t\t<dd>2025-03-26-19-03-42.png (207.64 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 14384,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-26T19:09:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here you can see all the graphics it generates:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6718\" class=\"postimage\" alt=\"2025-03-26-19-05-01.png\"></dt>\n\t\t\t\t\t\t<dd>2025-03-26-19-05-01.png (382.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nReally clever, don't get me wrong - but it's a case of 'fake it until you can make it'. Having stared at the engine source code A LOT (when I was pulling my hair out with a mac compile), I can confirm there's no support in the standard engine for curves (bezier, quadratic, arc or otherwise).",
+   "id": 14385,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-26T19:11:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Yeah very clever work in those stacks like the SVGL importer, but as Richmond said, it's not worth even worrying about complying to any license for those stacks because they're actually working around shortcomings of that engine (created prior to LCB Canvas &amp; SVG support in image controls).<br>\n<br>\nUsing a modern standard browser as the runtime engine we can instead wrap something like bezierCurveTo in xTalk-like syntax and have first class Bezier curves and we have plenty of code examples that are MIT or similarly liberal licensed.<br>\n<br>\nLike this bezier editor: <a href=\"https://github.com/SuperDelphi/bezier-demo?tab=readme-ov-file\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SuperDelphi/bezier-d ... me-ov-file</a><br>\nLive demo here:<br>\n<a href=\"https://frenchforge.fr/bezier/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://frenchforge.fr/bezier/</a><br>\n<br>\nBézier curves are included in HTML5 Canvas API<br>\n<a href=\"https://www.w3schools.com/jsref/canvas_beziercurveto.asp\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.w3schools.com/jsref/canvas_ ... urveto.asp</a><br>\n<a href=\"https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/bezierCurveTo\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.mozilla.org/en-US/doc ... ierCurveTo</a> <br>\n<br>\nHere's a MIT licensed JS library for more drawing curves in a useful manner<br>\n<a href=\"https://pomax.github.io/bezierjs/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://pomax.github.io/bezierjs/</a><br>\n<a href=\"https://github.com/Pomax/bezierjs\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/Pomax/bezierjs</a><br>\n<br>\nBSD licensed<br>\n<a href=\"https://richardfuhr.neocities.org/BusyBCurves\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://richardfuhr.neocities.org/BusyBCurves</a><br>\n<br>\nMore liberal licensed graphics visual stuff:<br>\n<a href=\"https://github.com/epistemex/cardinal-spline-js\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/epistemex/cardinal-spline-js</a><br>\n<a href=\"https://mbostock.github.io/protovis/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mbostock.github.io/protovis/</a><br>\n<a href=\"https://threejs.org/examples/#webgl_geometry_spline_editor\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://threejs.org/examples/#webgl_geo ... ine_editor</a><br>\n<a href=\"https://jsfiddle.net/cordesmj/4e2am/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://jsfiddle.net/cordesmj/4e2am/</a>",
+   "id": 14387,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-26T21:20:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14387#p14387\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 26, 2025 9:20 pm</span></cite>\nYeah very clever work in those stacks like the SVGL importer, but as Richmond said, it's not worth even worrying about complying to any license for those stacks because they're actually working around shortcomings of that engine (created prior to LCB Canvas &amp; SVG support in image controls).</div></blockquote>\nWise.<br>\n\n<blockquote class=\"uncited\"><div>Using a modern standard browser as the runtime engine we can instead wrap something like bezierCurveTo in xTalk-like syntax and have first class Bezier curves and we have plenty of code examples that are MIT or similarly liberal licensed.</div></blockquote>\nThe browser-native SVG syntax is pretty good, reasonably concise:<br>\n<a href=\"https://www.w3schools.com/graphics/svg_path.asp\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.w3schools.com/graphics/svg_path.asp</a><br>\n<br>\nManual editing is where libraries are helpful. I feel we're just one good \"pointer tool\" library away from a great many very useful solutions.",
+   "id": 14390,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-27T00:27:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14390#p14390\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Mar 27, 2025 12:27 am</span></cite>\nManual editing is where libraries are helpful.\n</div></blockquote>\n\nPoint taken, there is a lot to HTML5 APIs and many I haven't really looked very deeply at yet, I'm basically learning modern JS as we go, hopefully enough so that when it's ready I never have to look at JS again  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"><br>\n<br>\nI think we want to make sure that we're only using parts of these HTML5 APIs that have already been widely adopted, which not every attribute or method has been by all browser engines. But in my mind that's not different than supporting multiple versions of macOS APIs (for example).<br>\n<br>\nI agree, once there is some IDE infrastructure (eg 'Tools' pallete) in there it will be much more useful, but I think we need the syntax and 'controls' ('parts' / objects) to be more complete before worrying about IDE UI. <br>\nUsing a browser as the runtime certainly opens up a lot more possibilities for extended the syntax beyond what came before, for a basic yet powerful example allowing proportional heights and widths parameters instead of only allowing dimensions based on pixels. Certainly the ecosystem for JS libraries is vast, and this route gives us access to all of that.",
+   "id": 14391,
+   "notices": [],
+   "subject": "Re: Gathered OXT IDE posts",
+   "time": "2025-03-27T02:26:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Ultimately this comes down to OXT's ancestry: or at least the ancestry of the current desktop verion of OXT Lite . . .<br>\n<br>\nAfter all, OXT Lite is based on LCC 963, which in turn is based on MetaCard (to the extent that there are files lurking inside the thing with an MC suffix), which being effectively a UNIX clone of HyperCard is based way back in bitmap land.<br>\n<br>\nOf course native bezier curves are not the B-all and End-all (Nowadays we can import SVG graphics): however the NEW \"do-it-in-a-web-browser\" initiative might be the chance, as xTalk is 'created' rather than 'evolves', to introduce that sort of thing.<br>\n<br>\nAs I see what 2 clever people are doing with the NEW \"do-it-in-a-web-browser\" initiative I realise how much LCB is a fudge: a sort of daft attempt to graft a third, cybernetic arm onto something else: just as grafting a cybernetic arm onto a human is daft: better just design a robot that is 100% cybernetic.",
+   "id": 14395,
+   "notices": [],
+   "subject": "Beziers, Splines, and Automobiles.",
+   "time": "2025-03-27T10:27:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=14395#p14395\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Mar 27, 2025 10:27 am</span></cite>\nOf course native bezier curves are not the B-all and End-all (Nowadays we can import SVG graphics): however the NEW \"do-it-in-a-web-browser\" initiative might be the chance, as xTalk is 'created' rather than 'evolves', to introduce that sort of thing.<br>\n<br>\nAs I see what 2 clever people are doing with the NEW \"do-it-in-a-web-browser\" initiative I realise how much LCB is a fudge: a sort of daft attempt to graft a third, cybernetic arm onto something else: just as grafting a cybernetic arm onto a human is daft: better just design a robot that is 100% cybernetic.\n</div></blockquote>\n\nI do not agree with your assessment of LCB at all. My assessment is that it was a genuine attempt to make engine-level extensibility more accessible to xTak scripters in a way that the External Development Kit never could. I think its 'Foreign Function Interface\" (FFI) features are very much analogous to CompileIt! for HyperCard Xtnernals. The LCB FFI does allow for accessing System APIs in a relatively (compared to writing in C++, ObjC, Pascal) 'xTalk'-ish way in much the same way Heizer Software's CompileIt! did for HyperTalk and the classic-macOS Toolbox ROM. And they included some pre-wrapped libraries, for things like using for much of LibSkia's canvas drawing features so that it can be used from xTalk-ish scripts, so one doesn't need to know C++ to add a new UI control to the engine as a first class object (rather than a grouping of objects) that can be edited from property inspector just like classic controls.<br>\n<br>\nMoving away from the old stuff into a world of xTalk wrapped JavaScript, we do not give up on an xTalk that's extensible, quite the opposite really. We still get access to Canvas drawing from standard HTML5 APIs, and probably whole helluva lot of MIT licensed pre-made UI 'controls'. Running on browser tech in a desktop app wrapper (Electron,ReactNative, etc.) we'd still have Shell() access and we can get access to all of Node.js ecosystem, which has it's own FFI and plenty of 'Native' things already packaged as javascript libraries. We just have to do the fun part of trying to make those usable from a DSL subset of English.<br>\nIf I recall I took a some flack from a few people for suggesting doing more work on the web related things, like working with Emscripten engine, but I'm glad we're getting there now with an xTalk wrapper around HTML5 &amp; JS. I definitely see this as an opportunity to go beyond the xTalks that came before and a move to be more aligned with modern 'HyperMedia' standards.",
+   "id": 14397,
+   "notices": [],
+   "subject": "Re: Beziers, Splines, and Automobiles.",
+   "time": "2025-03-27T12:37:55+00:00"
   }
  ],
  "title": "Gathered OXT IDE posts"

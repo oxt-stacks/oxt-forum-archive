@@ -203,6 +203,86 @@
    "notices": [],
    "subject": "Re: Hosing the IDE with a 2 line delete",
    "time": "2023-10-31T18:31:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>so you'll always end up with these files needing to exist even if you were to override it later in the home stack</div></blockquote>\n\nThat shouldn't matter, but having overrides in Home stacks would solve the problem of 2 slightly different IDEs on one machine [say, 1. with widgets available, and 2. with widgets 'buried'] interfering with each others' preferences,",
+   "id": 4309,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-10-31T18:38:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm not sure I follow. By widgets interfering, do you mean if you had duplicate widgets installed in the same folder as the program and also the same widget installed in the user's home folder?<br>\n<br>\nHaving had a quick poke around the code in github (I ended up getting the whole thing and poking around offline), it seems that it takes what's in the user's home \"My Livecode\" as precedent, - so it doesn't seem to load the same thing twice.<br>\n<br>\nPaul knows this far better than I though, so I'm sure he can correct me if I'm wrong (and please feel free if I am indeed wrong).",
+   "id": 4313,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-10-31T18:54:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "My point with the stuff that gets loaded before the home stack was, if \"~/.runrev/licenses/livecode-firstrun.lcf\" isn't available, then the registration dialog is called.<br>\nThis is the same dialog that prevents you loading older versions of Livecode (PPC ones) as you can't register anymore.<br>\nThey just got rid of the registration requirement with a skip button. They didn't delete the dialog altogether though. That seems to be engine-specific.<br>\n<br>\nSo even if you were to edit the home stack, because the existance of \"livecode-firstrun.lcf\" is checked well before that, users will always get the registration dialog no matter what you do to the home stack.<br>\nThis is why using \"touch ~/.runrev/licenses/livecode-firstrun.lcf\" creates a blank file and LC/OXT is happy and carries on loading, onto the home stack and everything else regardless, as it thinks you've already done the registration step.<br>\n<br>\nThis is why Paul also created the \"Run this first.app\" in the RC mac builds, which was an Applescript that made this file.<br>\n<br>\nThe same as the engine always looks for the file \"~/.runrev/preferences/livecode7.rev\" because that is hard-coded in the engine way before anything else is even loaded. So you can't later specify to use \"~/.runrev/preferences/openxtalk.oxtstack\" because as far as the engine is concerned, it's \"livecode7.rev\" or nothing.",
+   "id": 4314,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-10-31T19:01:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4298#p4298\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 31, 2023 5:32 pm</span></cite>\nI am now poking around inside the 'Home' stack to see if there is any code that tells it to look for the 'livecode7.rev' file in the User's folders, and whether or not we can squash that and replace it with something called, say 'OXTsettings.rev' that is app-specific rather than a general prefs file for all installations of OXT and LC.\n</div></blockquote>\n\nThere is, OXT DPE does make its own OpenXtalk folder and its own openxtalk.rev prefs file, which it will generate from livecodes pref .rev file if it finds one on first run (could be easily changed to not do that)<br>\n<br>\nI'll have to see if I can find exactly where I had to change it...",
+   "id": 4367,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-11-03T00:01:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4307#p4307\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Oct 31, 2023 6:31 pm</span></cite>\nTrue, although it's down to the order things load. <br>\nBecause as far as I can tell, the engine deals with these things before it even starts reading stacks, so it always looks for these things before the home stack loads - so you'll always end up with these files needing to exist even if you were to override it later in the home stack. <br>\n<br>\nThis needs changing at compiler level in the engine to truly change it.\n</div></blockquote>\n\nAs far as I can tell, the only file that the IDE engine actually looks itself, before the IDE startup handler starts, is that damned license file, which if you can use another method to create a dummy license file first (AppleScript, VBScript. shell script, etc.) then that takes care of that check (and you never see that embedded registration stack pop up). Everything else seems to be handled in that startup handler or in the chain of stacks that it loads up (the IDE libraries), including searching-for/creating /naming the prefs file (in \"~/Library/Application Support/OpenXTalk/\" on macOS) and the \"My OpenXTalk\" folder in the user's documents folder.<br>\n<br>\nFor that license file... I wonder if that may be attached to some IDE global, or to an environmental variable, because you can pre-set those via a key in the apps info.plist file on macOS and similarly do that via a launching shell script on Linux and Win. I also wonder if some kind phantom stranger couldn't swoop in and employ the same sort of memory debugging hackery to edit the binaries in order to skip that license file check entirely. <br>\n<br>\nAlso...have to remember to contact Mark W. about his Linux binaries building progress. I think it's time to really start looking more seriously at building these binaries ourselves.",
+   "id": 4368,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-11-03T00:34:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=4367#p4367\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 03, 2023 12:01 am</span></cite>\nThere is, OXT DPE does make its own OpenXtalk folder and its own openxtalk.rev prefs file, which it will generate from livecodes pref .rev file if it finds one on first run (could be easily changed to not do that)<br>\n<br>\nI'll have to see if I can find exactly where I had to change it...\n</div></blockquote>\n\nLine 419 and surrounding scripts in OXT DPE home stack:<br>\n<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/e8d1cbcbc0930d5a0088fa8e12b4ac2dd24bd978/IDE%20Bundle/Contents/Tools/Toolset/home.livecodescript#L419\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... cript#L419</a><br>\n<br>\nAround Line 506, you can see where I changed it to use OXT's own prefs folder/file:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/e8d1cbcbc0930d5a0088fa8e12b4ac2dd24bd978/IDE%20Bundle/Contents/Tools/Toolset/home.livecodescript#L506\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... cript#L506</a>",
+   "id": 4369,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-11-03T00:38:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I did not know you could use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>specialFolderPath(\"cusr\")</code></pre></div>\nThanks for the tip Paul, I'll look into using this for the OXT Lite builds.",
+   "id": 4377,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-11-03T09:01:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, have had a look at this.<br>\nCan I please propose a change to your github code:<br>\nI'd like to specify a variable tForkName, so rather than having to change the path multiple times, you can just change it here for whatever your fork is called:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"xtalk\" into tForkName</code></pre></div>\n\nComplete changed section of code, commented (based on your bit and mark's bit put together):\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1511\" class=\"postimage\" alt=\"code-change.png\"></dt>\n\t\t\t\t\t\t<dd>code-change.png (236.26 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI'll also attach this in plain text form:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=1512\" rel=\"nofollow ugc noopener\">changes in home stack.txt.zip</a></dt>\n\t\t\t\t\t\t<dd>(993 Bytes) Downloaded 285 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nHave confirmed this works in testing, like so:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=1513\" class=\"postimage\" alt=\"path-changes.png\"></dt>\n\t\t\t\t\t\t<dd>path-changes.png (49.65 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nMy changes on my site are updated with this modification:<br>\n<img src=\"https://tsites.co.uk/sites/openxtalk/images/7z.png\" class=\"postimage\" alt=\"Image\"><a href=\"https://www.tsites.co.uk/sites/openxtalk/oxt-changes.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/sites/openxtalk/oxt-changes.7z</a><br>\n<img src=\"https://tsites.co.uk/sites/openxtalk/images/livecode.png\" class=\"postimage\" alt=\"Image\"><a href=\"https://www.tsites.co.uk/sites/openxtalk/changes/Changes.livecode\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.tsites.co.uk/sites/openxtal ... s.livecode</a>",
+   "id": 4386,
+   "notices": [],
+   "subject": "Re: Hosing the IDE with a 2 line delete",
+   "time": "2023-11-03T11:26:16+00:00"
   }
  ],
  "title": "Hosing the IDE with a 2 line delete"

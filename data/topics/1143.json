@@ -1,0 +1,537 @@
+{
+ "forum": 25,
+ "id": 1143,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4301\" rel=\"nofollow ugc noopener\">fontMenu.oxtstack</a></dt>\n\t\t\t<dd><em>fontMenu Example Stack</em></dd>\t\t\t<dd>(30.23 KiB) Downloaded 264 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10175#p10175\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 06, 2024 8:41 pm</span></cite>\n1) Handler with a script that returns a fonts lists formatted for a menu/menu-button text where the fonts of the same family (like \"Helvetica\" for example) are grouped together in a sub-menu of the menu text list it returns. So the resulting menu text would have a sub-menu named \"Helvetica\" that has menu items \"Helvetica Regular\", \"Helvetica Bold\", \"Helvetica Light\", etc.\n</div></blockquote>\n\nHow about this?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Returns a sorted list of fonts and supported styles in submenus\n--\n-- Usage: fontMenu()\n--        fontMenu(true)\n--\nfunction fontMenu pExcludeFontName\n   local tFonts, tStyles, tResult\n   \n   put fontNames() into tFonts\n   sort tFonts\n   \n   repeat for each line tFontName in tFonts\n      -- Modify Fonts with parentheses so they're not disabled\n      replace \"(\" with \"((\" in tFontName\n      \n      -- Add the Font to the List\n      put tFontName &amp;cr after tResult\n      \n      -- Add any Styles as submenus\n      put fontStyles(tFontName, 0) into tStyles\n      if tStyles is not empty then\n         \n         -- Add the submenu\n         if pExcludeFontName is true then\n            \n            -- Without the Font's name preceeding each style\n            replace cr with (cr &amp; tab) in tStyles\n            put tab &amp; tStyles &amp;cr after tResult\n         else\n            \n            -- Font name preceeds each style\n            replace cr with (cr &amp; tab &amp; tFontName &amp; \" \") in tStyles\n            put tab &amp; tFontName &amp;&amp; tStyles &amp;cr after tResult\n         end if\n      end if\n   end repeat\n   \n   return tResult\nend fontMenu\n\n</code></pre></div>",
+   "id": 10183,
+   "notices": [],
+   "subject": "fontMenu function with submenus",
+   "time": "2024-08-07T02:31:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1719\" rel=\"nofollow ugc noopener\">foxtrot47</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10183#p10183\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 07, 2024 2:31 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10175#p10175\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 06, 2024 8:41 pm</span></cite>\n1) Handler with a script that returns a fonts lists formatted for a menu/menu-button text where the fonts of the same family (like \"Helvetica\" for example) are grouped together in a sub-menu of the menu text list it returns. So the resulting menu text would have a sub-menu named \"Helvetica\" that has menu items \"Helvetica Regular\", \"Helvetica Bold\", \"Helvetica Light\", etc.\n</div></blockquote>\n\nHow about this?<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Returns a sorted list of fonts and supported styles in submenus\n--\n-- Usage: fontMenu()\n--        fontMenu(true)\n--\nfunction fontMenu pExcludeFontName\n   local tFonts, tStyles, tResult\n   \n   put fontNames() into tFonts\n   sort tFonts\n   \n   repeat for each line tFontName in tFonts\n      -- Modify Fonts with parentheses so they're not disabled\n      replace \"(\" with \"((\" in tFontName\n      \n      -- Add the Font to the List\n      put tFontName &amp;cr after tResult\n      \n      -- Add any Styles as submenus\n      put fontStyles(tFontName, 0) into tStyles\n      if tStyles is not empty then\n         \n         -- Add the submenu\n         if pExcludeFontName is true then\n            \n            -- Without the Font's name preceeding each style\n            replace cr with (cr &amp; tab) in tStyles\n            put tab &amp; tStyles &amp;cr after tResult\n         else\n            \n            -- Font name preceeds each style\n            replace cr with (cr &amp; tab &amp; tFontName &amp; \" \") in tStyles\n            put tab &amp; tFontName &amp;&amp; tStyles &amp;cr after tResult\n         end if\n      end if\n   end repeat\n   \n   return tResult\nend fontMenu\n\n</code></pre></div>\n</div></blockquote>\nGreat Thanks! Nice to have the option parameter to include or not the full font name. I'll try it out later.<br>\nThere's a parameter option for fontNames(\"printer\") that \"printer\" should list font's internal printer font names, that may help with missing font styles problem on Windows. Will have to do some testing on WIn10 later.",
+   "id": 10185,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T03:03:42+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4302\" rel=\"nofollow ugc noopener\">fontMenu.oxtstack</a></dt>\n\t\t\t<dd><em>Example Stack with updated support for printer fonts and limiting by language</em></dd>\t\t\t<dd>(68.6 KiB) Downloaded 260 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10185#p10185\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 07, 2024 3:03 am</span></cite>\nGreat Thanks! Nice to have the option parameter to include or not the full font name. I'll try it out later.<br>\nThere's a parameter option for fontNames(\"printer\") that \"printer\" should list font's internal printer font names, that may help with missing font styles problem on Windows. Will have to do some testing on WIn10 later.\n</div></blockquote>\n\nAdded support for the \"printer\" boolean, as well as a filter for the Language. However, I get the same number of fonts with \"ansi\" and the printer boolean set to true, so those still need to be tested.<br>\n<br>\nPlease try this updated version instead:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Returns a sorted list of fonts and supported styles in submenus\n--\n-- Example: fontMenu()\n--          fontMenu(true)\n--          fontMenu(false, true)\n--          fontMenu(false, false, \"ansi\")\n--\n-- Parameters: pExcludeFontName (boolean, default: false)\n--             Style submenus will not include the parent font's name.\n--             \n--             pPrinterOnly (boolean, default: false)\n--             Limits output to fonts only available on the currently selected printer.\n--\n--             pTargetLanguage (string, default: empty)\n--             Limits output to a specific language. Reference: fontLanguage()\n--             \nfunction fontMenu pExcludeFontName, pPrinterOnly, pTargetLanguage\n   local tFonts, tLanguage, tStyles, tResult\n   \n   -- Choose between Printer or System Fonts (defaults to system)\n   if pPrinterOnly is true then\n      put fontNames(\"printer\") into tFonts\n   else\n      put fontNames() into tFonts\n   end if\n   \n   -- Sort alphabetically\n   sort tFonts\n   \n   repeat for each line tFontName in tFonts\n      -- Check if results should be limitied to a specific language\n      if pTargetLanguage is not empty then\n         put fontLanguage(tFontName) into tLanguage\n         if toLower(tLanguage) is not toLower(pTargetLanguage) then next repeat\n      end if\n      \n      -- Modify Fonts with parentheses so they're not disabled\n      replace \"(\" with \"((\" in tFontName\n      \n      -- Add the Font to the List\n      put tFontName &amp;cr after tResult\n      \n      -- Add any Styles as submenus\n      put fontStyles(tFontName, 0) into tStyles\n      if tStyles is not empty then\n         \n         -- Add the submenu\n         if pExcludeFontName is true then\n            \n            -- Without the Font's name preceeding each style\n            replace cr with (cr &amp; tab) in tStyles\n            put tab &amp; tStyles &amp;cr after tResult\n         else\n            \n            -- Font name preceeds each style\n            replace cr with (cr &amp; tab &amp; tFontName &amp; \" \") in tStyles\n            put tab &amp; tFontName &amp;&amp; tStyles &amp;cr after tResult\n         end if\n      end if\n   end repeat\n   \n   return tResult\nend fontMenu</code></pre></div>",
+   "id": 10187,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T03:43:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK, that's not quite what I had in mind. I want to group the family together based on their internal font name. Otherwise it looks like this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4303\" class=\"postimage\" alt=\"Screen Shot 2024-08-07 at 2.40.09 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-07 at 2.40.09 AM.png (227.53 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThis is because, I believe the list of values that fontStyles returns only ever consist of fake-'bold', fake-'Italic', and combinations, which the engine's font render (pretty sure that's libPango) can generate styles for certain fonts (this seems to be mostly older TrueType format fonts). The font support in the engine seems to be somewhat dated and neglected (as is the case with other media, sound and graphics things in the engine).<br>\n<br>\nThis sort of 'fake font' generating mechanism was common in page layout programs such as Quark XPress back in the 1990s. Resulting font style mismatching problems could get extremely annoying, I know (I've worked in commercial printing for decades)!<br>\n<br>\nThe point is fontStyles (and I'd guess fontSizes too) are no longer representative of the actual fonts that may be installed and which may be contained in separate font files on disk even though they're part of the same fontFamily.<br>\n<br>\nSo what I was thinking was to create the groupings into fontFamilies based on matching words of the fontNames(printer), a Font family's base font-name is usually one or two words.<br>\nThen perhaps followed by one to four style words, so maybe also a check for keywords such as:  Plain, Regular, Book, Bold, Heavy, Black, Light, Medium, Ultra-Light, Semimold, Condensed, Thin, etc. (That's a bunch of the commonly used 'styles', but there's quite a few more possibilities)<br>\n<br>\nIn the end I'd like all of those 'Avinir Next' fonts in my screen shot to be in a single sub-menu.<br>\nSome people have a TON of fonts <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nIt is a more complicated task than one might imagine, and that's probably why some operating systems (like macOS) include a pre-made font picker API system-wide.",
+   "id": 10188,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T07:24:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "On my Macintosh computers and my Linux boxes I tend to put fonts I generally use in a folder that is called something like this:<br>\n<br>\n/user/home/library/fonts<br>\n<br>\nit would be extremely useful if one could list ONLY the fonts in the user's font folder so users do not have to scroll through the '50 million' font their operating system plonks in the system/library/fonts folder.",
+   "id": 10190,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T08:54:17+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4304\" rel=\"nofollow ugc noopener\">fontMenu.oxtstack</a></dt>\n\t\t\t<dd><em>Updated demo with grouping</em></dd>\t\t\t<dd>(82.77 KiB) Downloaded 228 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "foxtrot47",
+   "author_id": 1719,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10188#p10188\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 07, 2024 7:24 am</span></cite>\nIn the end I'd like all of those 'Avinir Next' fonts in my screen shot to be in a single sub-menu.<br>\nSome people have a TON of fonts <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nIt is a more complicated task than one might imagine, and that's probably why some operating systems (like macOS) include a pre-made font picker API system-wide.\n</div></blockquote>\n\nI see what you're saying, thank you. I agree that the task is complicated and might require updates within the engine itself, especially when handling styles and such.<br>\n<br>\nRegarding font grouping, I believe the simplest method is to assume the first word is the family name and group based on that. This would group \"Avinir\" and \"Avinir Next\" into the same family, which should be helpful for people with many fonts.<br>\n<br>\nWhile it's possible to read each font's metadata to determine the family name, I've noticed that some font families don't identify themselves consistently. For example, the Liberation font on Linux Mint 21.2 has four variants, each with metadata showing they are individual fonts and not part of the same family. Using the directory structure to infer family names isn't reliable either, as font packs in the same directory might be incorrectly grouped together.<br>\n<br>\nHere's an updated script with a new parameter that groups by the assumed family name (first word):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>-- Returns a sorted list of fonts and supported styles in submenus\n--\n-- Example: fontMenu()\n--          fontMenu(true)\n--          fontMenu(false, true)\n--          fontMenu(false, false, \"ansi\")\n--          fontMenu(true, false, , true)\n--\n-- Parameters: pExcludeFontName (boolean, default: false)\n--             Style submenus will not include the parent font's name.\n--             \n--             pPrinterOnly (boolean, default: false)\n--             Limits output to fonts only available on the currently selected printer.\n--\n--             pTargetLanguage (string, default: empty)\n--             Limits output to a specific language. Reference: fontLanguage()\n--\n--             pGroupByName (boolean, default: false)\n--             Group first word of each font name as a \"Family\".\n--             \nfunction fontMenu pExcludeFontName, pPrinterOnly, pTargetLanguage, pGroupByName\n   local tFonts, tLanguage, tStyles, tResult, tFontFamilies, tFamilyName, tFontSubMenu\n   local tSubFamilyName, tFullSubFamilyName, tSortedFamilies, tSortedSubFamilies\n   local tIgnore\n   \n   -- Define the \"special-purpose\" font names to ignore\n   put \"(Default)\" &amp; cr &amp; \\\n         \"(Menu)\" &amp; cr &amp; \\\n         \"(Message)\" &amp; cr &amp; \\\n         \"(Styled Text)\" &amp; cr &amp; \\\n         \"(System)\" &amp; cr &amp; \\\n         \"(Text)\" &amp; cr &amp; \\\n         \"(Tooltip)\" into tIgnore\n   \n   -- Choose between Printer or System Fonts (defaults to system)\n   if pPrinterOnly is true then\n      put fontNames(\"printer\") into tFonts\n   else\n      put fontNames() into tFonts\n   end if\n   \n   if pGroupByName is true then\n      \n      -- Group fonts by family names\n      repeat for each line tFontName in tFonts\n         \n         -- Skip special-purpose fonts\n         if tFontName is among the lines of tIgnore then next repeat\n         \n         -- Check if results should be limited to a specific language\n         if pTargetLanguage is not empty then\n            put fontLanguage(tFontName) into tLanguage\n            if toLower(tLanguage) is not toLower(pTargetLanguage) then next repeat\n         end if\n         \n         -- Identify the font family name\n         put word 1 of tFontName into tFamilyName\n         if tFamilyName is among the keys of tFontFamilies then\n            put tFontName &amp; cr after tFontFamilies[tFamilyName]\n         else\n            put tFontName &amp; cr into tFontFamilies[tFamilyName]\n         end if\n      end repeat\n      \n      -- Get sorted list of family names\n      put the keys of tFontFamilies into tSortedFamilies\n      sort lines of tSortedFamilies\n      \n      -- Create the result list with grouped fonts\n      repeat for each line tFamilyName in tSortedFamilies\n         put tFontFamilies[tFamilyName] into tFontSubMenu\n         put tFontSubMenu into tSortedSubFamilies\n         sort lines of tSortedSubFamilies\n         \n         if the number of lines in tSortedSubFamilies &gt; 1 then\n            put tFamilyName &amp; cr after tResult\n            \n            repeat for each line tFontName in tSortedSubFamilies\n               -- Identify the sub-family name\n               put word -1 of tFontName into tSubFamilyName\n               put tFamilyName &amp;&amp; tSubFamilyName into tFullSubFamilyName\n               \n               -- Add the sub-family to the list\n               put tab &amp; tFullSubFamilyName &amp; cr after tResult\n               \n               -- Add any styles as sub-submenus\n               put fontStyles(tFontName, 0) into tStyles\n               if tStyles is not empty then\n                  if pExcludeFontName is true then\n                     replace cr with (cr &amp; tab &amp; tab) in tStyles\n                     put tab &amp; tab &amp; tStyles &amp; cr after tResult\n                  else\n                     replace cr with (cr &amp; tab &amp; tab &amp; tFullSubFamilyName &amp; \" \") in tStyles\n                     put tab &amp; tab &amp; tFullSubFamilyName &amp;&amp; tStyles &amp; cr after tResult\n                  end if\n               else\n                  put tab &amp; tab &amp; tFullSubFamilyName &amp; cr after tResult\n               end if\n            end repeat\n         else\n            put tFamilyName &amp; cr after tResult\n            repeat for each line tFontName in tSortedSubFamilies\n               put fontStyles(tFontName, 0) into tStyles\n               if tStyles is not empty then\n                  if pExcludeFontName is true then\n                     replace cr with (cr &amp; tab) in tStyles\n                     put tab &amp; tStyles &amp; cr after tResult\n                  else\n                     replace cr with (cr &amp; tab &amp; tFontName &amp; \" \") in tStyles\n                     put tab &amp; tFontName &amp;&amp; tStyles &amp; cr after tResult\n                  end if\n               end if\n            end repeat\n         end if\n      end repeat\n   else\n      \n      -- Don't group, but do sort alphabetically\n      sort tFonts\n      \n      -- No grouping by family names\n      repeat for each line tFontName in tFonts\n         \n         -- Skip special-purpose fonts\n         if tFontName is among the lines of tIgnore then next repeat\n         \n         -- Check if results should be limited to a specific language\n         if pTargetLanguage is not empty then\n            put fontLanguage(tFontName) into tLanguage\n            if toLower(tLanguage) is not toLower(pTargetLanguage) then next repeat\n         end if\n         \n         -- Get the font styles before we fix its name for display\n         put fontStyles(tFontName, 0) into tStyles\n         \n         -- Modify Fonts with parentheses so they're not disabled\n         replace \"(\" with \"((\" in tFontName\n         \n         -- Add the font to the list\n         put tFontName &amp; cr after tResult\n         \n         -- Add any styles as submenus\n         if tStyles is not empty then\n            if pExcludeFontName is true then\n               replace cr with (cr &amp; tab) in tStyles\n               put tab &amp; tStyles &amp; cr after tResult\n            else\n               replace cr with (cr &amp; tab &amp; tFontName &amp; \" \") in tStyles\n               put tab &amp; tFontName &amp;&amp; tStyles &amp; cr after tResult\n            end if\n         end if\n      end repeat\n   end if\n   \n   -- Add the special-purpose fonts to the end of the list\n   put tIgnore into it\n   replace \"(\" with \"((\" in it\n   put it after tResult\n   \n   return tResult\nend fontMenu</code></pre></div>",
+   "id": 10191,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T14:53:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks, Version F is a lot closer! <br>\nHowever the idea is to have pWhich of the menuPick be usable to set the textFont props.<br>\nSo i added this line to 'F' as a check:<br>\nset the textFont of me to pWhich<br>\nbut with \"Brush\" font the resulting textFont was \"Brush|plain\" which is not a valid Fontname.<br>\n<br>\nPersonally I think every developer should've just stopped using that sort of fake-FontStyles that the engine can generate, like back in the 1990s or sooner. It is what it is, but I would not bother using the fontStyles syntax at all because more often then not you'll wind up with an invalid fontName. Even without the pipe | character, \"Brush Plain\" is also not the fontName, which is actually \"Brush Script MT Italic\", which breaks that 'first word is font family name' idea as the familyName should be \"Brush Script MT\"<br>\n<br>\nI like having 50 million fonts, I would just like to make selecting them easier in the IDE.<br>\nWe also need to account for fonts loaded into the engine using start using font syntax.<br>\n<br>\nFor a list of only the fonts in a particular directory, you could probably write a script that uses command line tools or something to get those fontNames / metadata, but our fontNames syntax doesn't return any file path information. 'The fontFilesInUse' does but only for fonts loaded by 'start using ...' here's some of the output show only IDE loaded fonts:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/Users/paul/Desktop/OpenXTalk 1.963.1rc5.app/Contents/Tools/Toolset/resources/supporting_files/fonts/fontawesome.ttf\n/Users/paul/Desktop/OpenXTalk 1.963.1rc5.app/Contents/Tools/Toolset/resources/supporting_files/fonts/SourceCodePro-Light.ttf\n/Users/paul/Desktop/OpenXTalk 1.963.1rc5.app/Contents/Tools/Toolset/resources/supporting_files/fonts/lcideicons.ttf\n/Users/paul/Desktop/OpenXTalk 1.963.1rc5.app/Contents/Tools/Toolset/resources/supporting_files/fonts/SourceCodePro-SemiboldIt.ttf\n/Users/paul/Desktop/OpenXTalk 1.963.1rc5.app/Contents/Tools/Toolset/resources/supporting_files/fonts/SourceCodePro-Medium.ttf\n</code></pre></div>\n\nI did look into TTF and OTF file format with the idea of parsing some relevant info directly from the font files on disk, but .OTF format looked quite a bit gnarly, and recent project to (partially) parse GIF format was enough to make me think twice about taking on that task, I just don't have time for that sort of thing right now. <br>\n<br>\nAn another alternative could be to use eXtension Builder FFI to select fonts with the OS's FontPicker API if there is one, but that's a bit tricky on Linux where different distros use different UI toolkits. I think it's probably best to have our own cross-platform xTalk based solutions for this sort of thing.",
+   "id": 10193,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T17:47:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like this a lot.<br>\nIt's certainly an improvement on scrolling (almost endlessly) to get to a font that I want.<br>\nThere are a couple of things though. The first is probably easier to fix than the second.<br>\n<br>\nThe first thing is that both method A and method F can return a different font name.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4305\" class=\"postimage\" alt=\"font-menu.png\"></dt>\n\t\t\t\t\t\t<dd>font-menu.png (21.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe correct name of the font in my example would be \"Commodore 64 Regular\"\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4306\" class=\"postimage\" alt=\"samples.png\"></dt>\n\t\t\t\t\t\t<dd>samples.png (13.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSo what I'm wondering is, can method F return the font name as shown in method A, but work like method F?<br>\n(if that makes sense)<br>\n<br>\nThe second thing is going to be harder to implement I expect.<br>\nHow hard would it be to possibly show a preview of the font when hovered over?:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4307\" class=\"postimage\" alt=\"menus-with-sample.png\"></dt>\n\t\t\t\t\t\t<dd>menus-with-sample.png (50.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI'm guessing quite hard, due to menus (popups) not offering feedback in realtime while the user is scrolling through them.<br>\n<br>\nI was working on <a href=\"https://mega.nz/folder/AW01EZbK#15pzHIGpfWBdTR1ShBJNPw\" class=\"postlink\" rel=\"nofollow ugc noopener\">alternative menu-generating script</a>, and wondered if some of that (or any part of that) is helpful? (very much in it's infancy - that is a beta version of the stack if you like).",
+   "id": 10194,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T17:54:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I fed the idea to my ChatGPT xTalk topic and got some array based script back, haven't had time to look at it but it might be speedy to use associative array for doing the grouping, and then generate the menu text list from the resulting array the after. In general I would delimit family from style names by checking words 2 through 3 or 4 against a list of commonly used style keywords, only have one submenu per family [fontFamily also being root element of the array].",
+   "id": 10195,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T18:16:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'd like to add a this font family grouping to revMenubar but I also want this to add to the quarkXpress-measurments-like palette idea:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4308\" rel=\"nofollow ugc noopener\">TextPal copy 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(125.57 KiB) Downloaded 254 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div> <br>\nas well as adding font preview text (in the drop down section)<br>\nAnd maybe buttons for getting a rasterized pixel version of selection.",
+   "id": 10196,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T18:38:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like that - reminds me of my Quark and InDesign days  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">  but in a good way.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4309\" class=\"postimage\" alt=\"textpal-strangeness.png\"></dt>\n\t\t\t\t\t\t<dd>textpal-strangeness.png (83.36 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSome weirdness happening with fonts. The fonts chosen from the menu aren't what are being set in the field, so that's a bit strange - I like the palette idea though.<br>\n<br>\nI was trying to help and trying to find out why it might be doing this. I can set the font with the normal inspector, and the textpal stack picks up on my font size and alignment, just not any font names.<br>\n<br>\nedit:<br>\nI added the two lines in the script, so it populates the font menu (but I know we are changing that). I can set the text to \"Roboto\" now, but it always shows 'mixed' in the popup btn's label.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4310\" class=\"postimage\" alt=\"hmm.png\"></dt>\n\t\t\t\t\t\t<dd>hmm.png (131.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n@Paul - ah,<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10158#p10158\" class=\"postlink\" rel=\"nofollow ugc noopener\"> just seen your font-related post here</a>. More reading...  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 10197,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T18:53:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10197#p10197\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 07, 2024 6:53 pm</span></cite>\nI like that - reminds me of my Quark and InDesign days  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\">  but in a good way.<br>\ntextpal-strangeness.png<br>\nSome weirdness happening with fonts. The fonts chosen from the menu aren't what are being set in the field, so that's a bit strange - I like the palette idea though.\n</div></blockquote>\n\nTry selecting some text chunks in a field, then check what that menu says and then try changing to different Fonts for individual words/chars, the text needs to be still selected within the field on menuPick, it should also display the correct font name (or may be \"mixed\") depending on if the field or other parent object itself has it's own font assigned, or not (default empty), and if there is selection with several font styles used the selectedText styled text within the field it should show as \"Mixed\". But even if the styled text within the field may have a different fonts assigned already when you select the Field object itself, without any text chunk selected, the thing should show the font that's assigned to the field itself and which any newly adde text typed into the text field should automatically be assigned. At least that's how I think it should work. It checks the '<strong class=\"text-strong\">effective</strong> textFont' in the scripts IIRC.<br>\n<br>\nAlso keep in mind that this palette is still very much a work in progress, just one that I've sort of got away from working on for a while. I'm not sure if I have it updating its displayed info at all of the appropriate times.<br>\n<br>\nImportantly the stack may behave differently when it's in Palette Mode versus behaving like topStack when you're editing the stack in edit mode.",
+   "id": 10201,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-07T20:58:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "OK I spent some time tonight examine how other apps group fonts into font families.<br>\n<br>\nMost apps are probably either extracting the metadata from the font files or useing existing OS APIs to do that,<br>\nbut once there is a  font data list they need to be put into a menu/font picker so people can select them.<br>\nThis would be much easier if we could access the fonts metadata tables with xTalk syntax and get the font family names, but we don't have that capability presently.<br>\n<br>\nWe could just group our fonts based on the individual name, but then we still need some way of knowing which words are part of the font family name and which words are style names, in order to guess the family name. We can't just assume the font's family name is the first word of a font, because some font families have 2, 3, even 4 words to their name. The solution to this problem as I see it is to iterate backwards through the words of the font name, comparing each to a list of words that are known to be used as font style-names, then eliminating them from the name until we are left with what must be the family name. With that in mind I've gone through a bunch of fonts from various foundries and prepared a list of all of the words used as font style-name 'keywords' that I could find.<br>\n<br>\nThis first list is the most commonly used style names:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Condensed\nCond\nCompressed\nCompact\nExtended\nExtra\nExtraCondensed\nExtrabold\nExtralight\nExtrabold\nPlain\nRegular\nNormal\nBook\nItalic\nOblique\nMed\nMedium\nDemi\nDemibold\nSemi\nSemibold\nSemiCondensed\nSemiExtended\nBold\nHeavy\nBlack\nLight\nUltra\nWide\nUtlra\nUltraLight\nUltrawide\nExpanded\nSuperLight\nThin\nNarrow\n</code></pre></div>\n\nThis next list can be considered a secondary set of less commonly used style names.<br>\nI wouldn't <em class=\"text-italics\">strictly</em> assume these are <em class=\"text-italics\">NOT</em> part of the font's family's name,<br>\nbut I have seen all of these used as Font style variations on a root font family.<br>\nSome of these are font weights like the numbers for variable width fonts, others are more like characteristics of the font's graphical quality or use case (such as Dingbats, Symbols, Smallcaps etc.)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Serif\nSans\nSan Serif\nSanserif\nStandard\nStd\nRoman\nSolid\nScript\nCursive\nMono\nMonospace\nFantasy\nDisplay\nTitle\nCaps\nCapitals\nSmall Caps\nSmallcaps\nInitials\nGothic\nText\nSlanted\nNackslanted\nGrotesk\nOutline\nLine\nKeyline\nInline\nHairline\nShadow\nEngraved\nWhite\nRound\nRounded\nInitials\nOrnaments\nOrnamentals\nSymbols\nDingbats\nDecorations\nFlourishes\nMassive\nGrand\nPro\nOldStyle\nAlt\nOne\nTwo\nThree\nNext\nA\nB\nC\nL\nXL\nXXL\n100 through 900 stepping 100 (Variable Width Fonts)\n</code></pre></div>\n\nEven if we had syntax to get the metadata/ names tables from the fonts the way some apps obviously do, that does NOT guarantee a font family will be perfectly grouped into a family sub-menu.<br>\n<br>\nConsider this screenshot from Adobe Illustrator's Font Picker Drop down menu, notice that the OTF version of the selected Helvetica variation is NOT grouped with the rest of the font, which are from an older .TTF formated version of Helvetica.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4311\" class=\"postimage\" alt=\"Screenshot 2024-08-07 at 10.26.54 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-08-07 at 10.26.54 PM.png (100.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI suppose if you wanted to, you could group Helvetica Neue together with plain old Helvetica (but I've never seen an app do that).<br>\n<br>\nMy point is that sorting huge lists of fonts is hard.",
+   "id": 10203,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-08T02:57:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think it's important we are able to directly read the style name somehow.<br>\nIt's not just limited to the styles you mentioned above, and a program like Fontographer allowed you to actually type <em class=\"text-italics\">anything</em> into the style field as a style property.<br>\n<br>\nMeaning you could have \"OpenXTalk 'Wacky' Regular\" or \"OXT scriptfont\" (scriptfont being the style name).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4312\" class=\"postimage\" alt=\"style-names.png\"></dt>\n\t\t\t\t\t\t<dd>style-names.png (818.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit:<br>\nIf I recall, FontLab under MacOS X also allowed you to type anything in the style name.<br>\nAlso, so does FontForge under Linux too.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4315\" class=\"postimage\" alt=\"fforge-3819329985.png\"></dt>\n\t\t\t\t\t\t<dd>fforge-3819329985.png (55.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4316\" class=\"postimage\" alt=\"fontinfo-3025408117.png\"></dt>\n\t\t\t\t\t\t<dd>fontinfo-3025408117.png (47.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust to add to this, are \"PS names\" different potentially than \"TTF names\", or can more things be found under \"Styleset names\"... yeah, not easy at all.",
+   "id": 10204,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-08T07:53:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have access to Fontlab 7 and 8, and they both let me pump out the 'Richmond totally bonkers' font.",
+   "id": 10207,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-08T09:35:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4313\" class=\"postimage\" alt=\"fontNonsense1.png\"></dt>\n\t\t\t\t\t\t<dd>fontNonsense1.png (13.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWell this is, frankly, silly as, surely, the word that matters in these font names is not 'Noto', or 'Sans' (and that in itself is utter rubbish as you cannot have sans serif Nabatean), but 'Nabatean', or 'Sundanese'.<br>\n<br>\nLet us suppose I have 2 Nabatean fonts on my system, one called 'Noto Sans Nabatean' and the other one (OK, this is made up by me) 'Nabatean normal'. How the TFF (no, those fonts are 'TTF' fonts, 'TFF' means something else) am I going to bung these 2 fonts into a submenu called 'Nabatean' without having to have a look-up table of unimaginable length of potential font names?<br>\n<br>\nIn the middle of last night I woke up with 'itemDelimiter' on my lips, thinking that were the itemDelimiter set to SPACE one could filter fonts such as<br>\n<br>\nRichmond normal<br>\nRichmond bonkers<br>\nFred Flintstone<br>\nRichmond crazy<br>\nFred Hanover<br>\n<br>\ninto 2 groups: The 'Richmond' group, and the 'Fred' group: but, of course with those Noto fonts that is not really helpful at all.",
+   "id": 10210,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-08T10:37:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4314\" class=\"postimage\" alt=\"fontNonsense2.png\"></dt>\n\t\t\t\t\t\t<dd>fontNonsense2.png (109.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nSo, if you will focus on the right-hand field:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"NOTO\"\n   put 1 into PHONTS\n   put 1 into NOTOO\n   repeat until line PHONTS of fld \"FONTZ\" is empty\n      if item 1 of line PHONTS of fld \"FONTZ\" contains \"Noto\" then\n         put line PHONTS of fld \"FONTZ\" into line NOTOO of fld \"NOTO\"\n         add 1 to NOTOO\n      end if\n      add 1 to PHONTS\n   end repeat\nend mouseUp\n</code></pre></div>\n\nThis sort of filtering is NOT really very helpful at all.",
+   "id": 10211,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-08T11:02:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm aware that you <em class=\"text-italics\">can</em> use font editing tools to insert any style, weights, PS printer names, etc. into a generated font, even 'Bonkers' if you like. Just because you <em class=\"text-italics\">can</em> does not mean that you <em class=\"text-italics\">should</em>.<br>\n<br>\nSo (very late) last night I worked on an algorithm using mostly that first list I posted, and it did very nicely with my massive mix of commercial, fossil-freeware and FOSS fonts. I had it grouping them together quite nicely, with one exception.<br>\nI needed to add 'plain'/no-style for fonts with multiple styles, which I screwed up this after noon (I'll work on that some more later). The right-to-left removal of known styles that Im using is pretty good at getting to an accurate family grouping from fontNames() output.<br>\n<br>\nFor cases where you or someone else did use 'bonkers' as a style name, it would still list the full font name in the output list, but those odd-ball names wind up just not being grouped into a family, same as the screenshot from Adobe software that I posted. I don't see that as being anywhere near as important as it is to reduce the vertical length of font menus that make it take a full minute or more to find the font I'm looking for.<br>\n<br>\nThat's not to say that I'm not interested in alternative solutions for working with Fonts with xTalk, of course I am, It's just that I would prefer some minimum solution for making font menu more manageable and that doesn't rely on any external/extension or uses shell &amp; command-line tools like 'FontConfig'.<br>\n<br>\nI'm also taking out the Special Fonts like (Default), (Menu), etc. from the return list, I don't think anybody use those for anything?",
+   "id": 10215,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T00:01:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10211#p10211\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 08, 2024 11:02 am</span></cite>\nfontNonsense2.png<br>\n-<br>\nSo, if you will focus on the right-hand field:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put empty into fld \"NOTO\"\n   put 1 into PHONTS\n   put 1 into NOTOO\n   repeat until line PHONTS of fld \"FONTZ\" is empty\n      if item 1 of line PHONTS of fld \"FONTZ\" contains \"Noto\" then\n         put line PHONTS of fld \"FONTZ\" into line NOTOO of fld \"NOTO\"\n         add 1 to NOTOO\n      end if\n      add 1 to PHONTS\n   end repeat\nend mouseUp\n</code></pre></div>\n\nThis sort of filtering is NOT really very helpful at all.\n</div></blockquote>\n\nI see your point about Noto for variations for languages, but there could be an argument that those really are different base fonts anyway. They have different character mappings for different languages. There will always be some edge cases of fonts created in unusual or non-standard ways, you can't account for every possibility.<br>\n<br>\nAnother option could be to add some special checking for specific known fonts, groupings such as 'CSS Web Safe Font Set', and perhaps allowing user created grouping into custom font sets. <br>\n<br>\nAgain my goal is to produce a Font-picker menu that reduces the vertical length of the Font menu, because currently it's ridiculous, to the point of practically being unusable if you have a lot of fonts installed.",
+   "id": 10216,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T00:15:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I just looked again at the raw ascii text contents of several (Microsoft distributed) MonoType Arial .ttf font files with a text editor, and the only reference to actual Arial font family name it found from search for 'Arial' were in the copyright notices. So I don't think that extracting a font family name directly from the font files would be very easy. OTF format is basically an extended version of TTF so that's not going to be any easier to parse data from. <br>\nIt may involve much more parsing of the file format than simply finding some 'magic number' offsets like in some RIFF based file formats. But I could be wrong about that:<br>\n<a href=\"https://learn.microsoft.com/en-us/typography/opentype/spec/recom#name-strings\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://learn.microsoft.com/en-us/typog ... me-strings</a><br>\nSearching for 'name' marker in Arial Rounded Bold does get a result, but what follows it is not plain ascii text:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>LX nameC%@o–Ÿpost,√A∆ç¥)prep∏Å›ƒuÇèXL_&lt;ı¨&gt;ãÌ¡ÈôÍ˛ú˛P\t{í\tí˛P\t™˛ú˛ú\t{ÛÛr\\Ïuﬁêö3Åö3øfMONO@ ”˛Rí∞ (Ê++@++</code></pre></div>\n\n<br>\nAs I've mentioned the engine already uses hooks into libFreeType so I think that could be useful if I can bind to it with the XB FFI.  <a href=\"http://freetype.org/freetype2/docs/index.html#what-is-freetype\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://freetype.org/freetype2/docs/inde ... s-freetype</a>",
+   "id": 10219,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T02:35:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a version that uses the list of common known font style names to do the grouping. It seems to work well enough in reduce the length of the main Font menu. It could be better, I can see a few (see 'Optima ExtraBlack' in the screenshot) that should be added to the common style names list used for filtering.<br>\nObviously this isn't going to get edge cases right, I don't see how it could without some way to extracts the actual family name from the font file.<br>\n<br>\nI'm using an array because I couldn't get the list sorted in a way that a 'no-style' font name came first and was winding up with multiple sub-menus for the same Font Family Name. Using an Array made it much easier to do the grouping and inserting a non-styled (Plain) choice into the sub-menu if there isn't one already.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4321\" rel=\"nofollow ugc noopener\">fontMenu-UsingArray.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(16.13 KiB) Downloaded 316 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4322\" class=\"postimage\" alt=\"Screen Shot 2024-08-09 at 11.47.52 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-09 at 11.47.52 AM.png (248.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseDown pButtonNumber\n   put fontMenu() into me   \nend mouseDown\n\non menuPick pWhich\n   replace \"|\" with \" \" in pWhich\n   if the last word of pWhich = \"(Plain)\" then delete the last word of pWhich\n   set the label of me to  pWhich\n   set the textFont of me to pWhich\n   set the textFont of fld 1 to pWhich\nend menuPick\n\nfunction fontMenu\n   lock screen\n   -- Define the \"special-purpose\" font names to ignore\n   put \"(Default)\" &amp; cr &amp; \"(Menu)\" &amp; cr &amp; \"(Message)\" &amp; cr &amp; \"(Styled Text)\" &amp; cr &amp; \"(System)\" &amp; cr &amp; \"(Text)\" &amp; cr &amp; \"(Tooltip)\" into tXTalkPsuedoFonts\n   --- get / sort the fonts listing\n   put fontNames(\"printer\") into tFonts\n   -- put fontNames() into tFonts\n   -- sort lines of tFonts --  by word 1 to 2 of each -- ascending --  international -- by word 1 of each\n   sort tFonts ascending international -- by word 1 of each\n   -- init variables\n   put empty into tFontsArray[\"fontFamilies\"]\n   put \"\" into tPreviousFontFamName\n   put \"\" into tFontStylesList\n   put \"\" into tFontNameStyleReferences\n   --- iterate through lines in the Fonts listing\n   repeat for each line tCurrentFont in tFonts\n      --- skip useless special IDE fonts\n      if tCurrentFont is among the lines of tXTalkPsuedoFonts then next repeat\n      \n      -- iterate through words in current Font name, from right to left\n      Repeat with x = the number of words in tCurrentFont to 1 step -1\n         --- check for known style keywords, remove from current Font name if found while adding to style string\n         if word x of tCurrentFont is among the items of \"Plain,Regular,Normal,Condensed,Cond,Compressed,Extended,Extra,ExtraCondensed,Extrabold,Extralight,ExtraLight\"&amp;\\\n               \"Extrabold,Book,Italic,Oblique,Med,Medium,Demi,Demibold,Semi,Semibold,SemiBold\"&amp;\\\n               \"SemiCondensed,SemiExtended,Bold,Heavy,Black,Light,Ultra,Wide,Utlra,UltraLight,UltraBold,Ultrawide\"&amp;\\\n               \"Expanded,Super,SuperLight,Thin,Narrow\" then\n            -- if word x of tCurrentFont = \"Plain\" then next repeat\n            put word x of tCurrentFont &amp; \" \" before tFontNameStyleReferences\n            delete word x of tCurrentFont\n            next repeat\n            \n            --- if no more known style keywords are found assume the crrent fontname is widdled down to a valid Font family name\n         else\n            -- if tFontStylesList is empty then put \"Plain\" into tFontStylesList\n            \n            -- remove trailing space from Style References   \n            if the last char of tFontNameStyleReferences = \" \" then delete the last char of tFontNameStyleReferences    \n            \n            -- add any collected FontNameStyleReferences to the family font styles list\n            if tFontNameStyleReferences &lt;&gt; empty then\n               put tab &amp; tFontNameStyleReferences &amp;cr after tFontStylesList\n               put \"\" into tFontNameStyleReferences\n            end if\n            \n            if tCurrentFont &lt;&gt; tPreviousFontFamName then\n               if tCurrentFont is not among the lines of tFontsArray[\"fontFamilies\"] then \n                  if tFontsArray[\"fontFamilies\"] is empty then\n                     put tCurrentFont after tFontsArray[\"fontFamilies\"]\n                  else\n                     put cr &amp; tCurrentFont after tFontsArray[\"fontFamilies\"]\n                  end if\n               end if\n               put tCurrentFont into tPreviousFontFamName\n               put \"\" into tFontNameStyleReferences\n               put  empty into tFontStylesList\n            end if \n         end if\n      end Repeat\n      filter lines of tFontStylesList without empty\n      sort lines of tFontStylesList\n      \n      if tCurrentFont = tPreviousFontFamName and tFontStylesList &lt;&gt; empty then\n         if tFontsArray[tCurrentFont] is empty then\n            put tFontStylesList after tFontsArray[tCurrentFont]\n         else\n            put cr &amp; tFontStylesList after tFontsArray[tCurrentFont]\n         end if\n         put \"\" into tFontStylesList\n         put tCurrentFont into tPreviousFontFamName\n         next repeat\n      else if tCurrentFont &lt;&gt; tPreviousFontFamName and tFontStylesList = empty then\n         if tCurrentFont is not among the lines of tFontsArray[\"fontFamilies\"] then put cr &amp; tCurrentFont after tFontsArray[\"fontFamilies\"]\n         put tCurrentFont into tPreviousFontFamName\n      else\n         put tCurrentFont into tPreviousFontFamName\n      end if\n   end repeat\n   \n   --- generate Fontlist from tFontsArray\n   repeat for each line tFontFam in tFontsArray[\"fontFamilies\"]\n      -- Add font Family Name to list\n      put cr &amp; tFontFam &amp; cr after tFontsList\n      -- if there are any fontStyles then add the fontStyles sub-menu \n      if tFontsArray[tFontFam] is not empty then\n         --- if there isn't onee we need to add a way to select the no-style version of the font to the fontStyles sub-menu\n         if \"Plain\" is in tFontsArray[tFontFam] or  \"Regular\" is in tFontsArray[tFontFam] then\n            put cr &amp; tFontsArray[tFontFam] after tFontsList\n         else\n            put cr &amp; tab &amp; \"\\(Plain\\)\" &amp; cr &amp; tFontsArray[tFontFam] after tFontsList\n         end if\n      end if\n   end repeat\n   filter lines of tFontsList without empty\n   return tFontsList \nend fontMenu\n\n</code></pre></div>",
+   "id": 10226,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T15:50:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Slightly more interesting Demo Stack with Button creates a snapshot to PNG imageText from the 'Test Text' feild<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4324\" rel=\"nofollow ugc noopener\">fontMenu-PM.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(28.6 KiB) Downloaded 292 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4323\" class=\"postimage\" alt=\"Screen Shot 2024-08-09 at 1.55.53 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-09 at 1.55.53 PM.png (140.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nFont was probably used by the late 80s metal band 'TESTament', sorry <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 10228,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T17:59:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This looks like it might be easy to wrap with XB FFI for using the System's fontPicker on macOS:<br>\n<a href=\"https://developer.apple.com/documentation/appkit/nsfontpanel/1527046-sharedfontpanel?language=objc\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentati ... guage=objc</a><br>\n<br>\nI've already wrapped some NSFont stuff before:<br>\n<a href=\"https://github.com/PaulMcClernan/OpenXTalk-Mac-Font-Tools\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/PaulMcClernan/OpenXT ... Font-Tools</a><br>\n<br>\nThat returns a URI list with Postscript Printer FontNames attached and including all Fonts within a font collection file (.TTC file format), and also includes special (normally hidden) Apple System font files like so:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>file:///System/Library/Fonts/Keyboard.ttf#postscript-name=.Keyboard\nfile:///System/Library/Fonts/Kohinoor.ttc#postscript-name=KohinoorDevanagari-Bold\nfile:///System/Library/Fonts/Kohinoor.ttc#postscript-name=KohinoorDevanagari-Light\nfile:///System/Library/Fonts/Kohinoor.ttc#postscript-name=KohinoorDevanagari-Medium\nfile:///System/Library/Fonts/Kohinoor.ttc#postscript-name=KohinoorDevanagari-Regular\nfile:///System/Library/Fonts/Kohinoor.ttc#postscript-name=KohinoorDevanagari-Semibold\n</code></pre></div>",
+   "id": 10229,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T18:21:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Of course I could get some AI assist on wrapping NSFontPanel<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>------- eXtension Builder bindings strings for Apple's NSFontPanel----------\n-- To create LiveCode Builder (LCB) binding strings for Apple's NSFontPanel, you would need to bind to the Objective-C methods provided by NSFontPanel.  Below are some examples of how you might define foreign handler bindings for various NSFontPanel methods.\n\n-- Allocating and Initializing NSFontPanel:\nprivate foreign handler ObjC_NSFontPanelAlloc() returns ObjcId binds to \"objc:NSFontPanel.alloc\"\nprivate foreign handler ObjC_NSFontPanelInit(in pFontPanel as ObjcId) returns ObjcId binds to \"objc:NSFontPanel.-init\"\n\n-- Getting the Shared NSFontPanel Instance:\nprivate foreign handler ObjC_NSFontPanelSharedFontPanel() returns ObjcId binds to \"objc:NSFontPanel.+sharedFontPanel\"\n\n-- Making the NSFontPanel Visible:\nprivate foreign handler ObjC_NSFontPanelOrderFront(in pFontPanel as ObjcId) binds to \"objc:NSFontPanel.-orderFront:\"\n\n-- Setting the Font Panel Delegate:\nprivate foreign handler ObjC_NSFontPanelSetDelegate(in pFontPanel as ObjcId, in pDelegate as ObjcId) binds to \"objc:NSFontPanel.-setDelegate:\"\n\n-- Running the Font Panel Modal Loop:\nprivate foreign handler ObjC_NSFontPanelRunModal(in pFontPanel as ObjcId) returns Int binds to \"objc:NSFontPanel.-runModal\"\n\n-- Getting the Selected Font:\nprivate foreign handler ObjC_NSFontPanelSelectedFont(in pFontPanel as ObjcId) returns ObjcId binds to \"objc:NSFontPanel.-panelConvertFont:\"\n\nSetting the Selected Font:\nprivate foreign handler ObjC_NSFontPanelSetPanelFont(in pFontPanel as ObjcId, in pFont as ObjcId, in pIsMultiple as Bool) binds to \"objc:NSFontPanel.-setPanelFont:isMultiple:\"\n\n-- Here is an example of how you might use these bindings to create and display an NSFontPanel in a LiveCode Builder script:\n\n\npublic handler ShowFontPanel()\n   variable tFontPanel as ObjcId\n   variable tSelectedFont as ObjcId\n\n   -- Get the shared NSFontPanel instance\n   put ObjC_NSFontPanelSharedFontPanel() into tFontPanel\n\n   -- Order the font panel to the front (make it visible)\n   ObjC_NSFontPanelOrderFront(tFontPanel)\n\n   -- Get the currently selected font\n   put ObjC_NSFontPanelSelectedFont(tFontPanel) into tSelectedFont\n\n   -- Do something with the selected font, e.g. return font name as a text string\nend handler\n\n-- Important Notes: The NSFontPanel is a part of the macOS AppKit framework, and thus these bindings will only be applicable on macOS.\n-- NSFontPanel interacts closely with the macOS UI and requires proper setup for delegates, window management, and event handling.\n-- It’s crucial to test these bindings in your specific use case to ensure they behave as expected.\n</code></pre></div>\nThat looks like a pretty good start, it even names ObjC_ binding handler names the way I normally do (probably because it's already consumed my GitHub repos <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> )",
+   "id": 10230,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T19:10:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Of course the NSFont stuff could only be used on Apple platforms (might also work also on Linux &amp; Windows if using the GNUStep libraries, which I suppose could be wrapped with XB FFI as well).<br>\n<br>\nSo I'm also currently looking at FontConfig (FFI + shared library, or cli) and libFreeType (which is already an Engine dependency), which are both available for all three Desktop platforms (and more), (macOS build formula at HomeBrew: <a href=\"https://formulae.brew.sh/formula/fontconfig\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://formulae.brew.sh/formula/fontconfig</a>)<br>\n<br>\nThe two libraries have different problems they're trying to solve. <br>\n<br>\n– FreeType can load / unload fonts into memory, and extract a lot of finer bits information from a font, get lists of used unicode ranges in a font, extract individual characters glyphs, etc.<br>\n<a href=\"http://freetype.org/freetype2/docs/reference/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">http://freetype.org/freetype2/docs/reference/index.html</a><br>\n<br>\n- FontConfig is like a unified library for cataloging and listing font resources available on the system, and allows for grouping fonts into font sets, which I was thinking it would be great if we could have that for OXT font menus too. Imagine having a font menu submenu that's 'CSS WebSafe Fonts' or 'My Big Client's Custom Fonts' (I know for a fact that some big companies like 'Oppenheimer Funds' and AT&amp;T use their own custom made fonts). FontConfig is ubiquitous on GUI Linux distros I believe.<br>\n<a href=\"https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-user.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://fontconfig.pages.freedesktop.or ... -user.html</a>",
+   "id": 10231,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-09T21:08:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10230#p10230\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Aug 09, 2024 7:10 pm</span></cite>\nOf course I could get some AI assist on wrapping NSFontPanel\n</div></blockquote>\n<blockquote class=\"uncited\"><div>\nThat looks like a pretty good start, it even names ObjC_ binding handler names the way I normally do (probably because it's already consumed my GitHub repos <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> )\n</div></blockquote>\n\nNow that I'm able to test that ChatGPT code I take that back, not really a good start because it neglected the NSFontManager object that you need to retrieve in order to pass it to NSFontPanel, once I noticed that mistake it was just a matter of adding another binding and a variable to store the additional object reference, and bingo I get Apple's Font Panel to open, along with all the other stuff like character viewer panel that comes with it!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4325\" class=\"postimage\" alt=\"Screen Shot 2024-08-10 at 1.53.11 AM.jpg\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-08-10 at 1.53.11 AM.jpg (195.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNotice how I was able to use character viewer panel to click-to-insert emoji unicode-chars into the message box behind it. Because the Engine has full Unicode support you can actually insert emojis directly into your scripts without using numToCodepoint(num) or any syntax like that. I know Richmond likes those emojis <img alt=\"😎\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60e.svg\"><br>\n<br>\nHere's the corrected code:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>------- eXtension Builder bindings strings for Apple's NSFontPanel----------\n-- To create LiveCode Builder (LCB) binding strings for Apple's NSFontPanel, you would need to bind to the Objective-C methods provided by NSFontPanel.  Below are some examples of how you might define foreign handler bindings for various NSFontPanel methods.\n\n-- Getting the Shared NSFontPanel Instance:\nprivate foreign handler ObjC_NSFontPanelSharedFontPanel() returns ObjcId binds to \"objc:NSFontPanel.+sharedFontPanel\"\n-- Get the Shared NSFontManager Instance:\nprivate foreign handler ObjC_NSFontManagerSharedFontManager() returns ObjcId binds to \"objc:NSFontManager.+sharedFontManager\"\n-- Making the NSFontPanel Visible:\nprivate foreign handler ObjC_NSFontPanelOrderFront(in pFontPanel as ObjcId, in pSender as optional ObjcId) returns nothing binds to \"objc:NSFontManager.-orderFrontFontPanel:\"\n\n-- Setting the Font Panel Delegate:\nprivate foreign handler ObjC_NSFontPanelSetDelegate(in pFontPanel as ObjcId, in pDelegate as ObjcId) returns nothing binds to \"objc:NSFontPanel.-setDelegate:\"\n\n-- Running the Font Panel Modal Loop:\nprivate foreign handler ObjC_NSFontPanelRunModal(in pFontPanel as ObjcId) returns CUInt binds to \"objc:NSFontPanel.-runModal\"\n\n-- Getting the Selected Font:\nprivate foreign handler ObjC_NSFontPanelSelectedFont(in pFontPanel as ObjcId) returns ObjcId binds to \"objc:NSFontPanel.-panelConvertFont:\"\n\n-- Setting the Selected Font:\nprivate foreign handler ObjC_NSFontPanelSetPanelFont(in pFontPanel as ObjcId, in pFont as ObjcId, in pIsMultiple as Bool) returns nothing binds to \"objc:NSFontPanel.-setPanelFont:isMultiple:\"\n\n-- Here is an example of how you might use these bindings to create and display an NSFontPanel in a LiveCode Builder script:\nvariable mFontPanel as ObjcId\nvariable mFontManager as ObjcId\n\npublic handler ShowFontPanel() returns nothing\n  -- variable mFontPanel as ObjcId\n  variable tSelectedFont as ObjcId\n  unsafe\n     put ObjC_NSFontManagerSharedFontManager() into mFontManager\n    --  LogNSObjectClassName(mFontManager)\n     -- Get the shared NSFontPanel instance\n     put ObjC_NSFontPanelSharedFontPanel() into mFontPanel\n    --  LogNSObjectClassName(mFontPanel)\n     -- Order the font panel to the front (make it visible)\n     ObjC_NSFontPanelOrderFront( mFontManager, mFontPanel )\n\n     -- Get the currently selected font\n     -- put ObjC_NSFontPanelSelectedFont(mFontPanel) into tSelectedFont\n     -- Do something with the selected font, e.g. return font name as a text string\n   end unsafe\nend handler\n</code></pre></div>\n\nIt looks like more than it is because I left in the descriptions / comments from ChatGPT and extra binding strings that I didn't actually use (yet).<br>\n<br>\nNote that the FontPanel may look quite different depending on the macOS version you're running. NSFontPanel dates back to NextStep/OpenStep. NSFontPanel therefore is also included in the GNUStep libraries, which has me thinking again that maybe we should just wrap all of GNUStep libraries and include them as part of the IDE. They are FOSS, it's a complete App/UI toolkit, are still getting updates (release in June) and they work on Linux/Windows providing a bunch of Cocoa compatible APIs.<br>\n<a href=\"https://www.slideshare.net/slideshow/cross-platform-objective-c-development-using-gn-ustep/3431997#6\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.slideshare.net/slideshow/cr ... /3431997#6</a>",
+   "id": 10238,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-10T06:12:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I'm late to the discussion but I wrote a short routine that puts the ten most frequently chosen fonts at the top of the fonts menu. Choosing from the frequent list repositions it on top. It seems to work OK in Win10. It might be a nice addition to a revamped fonts submenu.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on menuPick pPick  --test frequent fonts list in pulldown menu button \"Fonts\"\n   local tFreqFonts, tLines\n   put the cFrequentFonts of me into tFreqFonts  --custom prop, initiate in msg box: set the cFrequentFonts of btn \"Fonts\" to empty\n   put number(lines in tFreqFonts) into tLines\n   replace \"|\" with space in pPick  --reconstruct font full name if submenu\n   repeat with i = 1 to tLines\n      if pPick = line i of tFreqFonts then  --already in list\n         delete line i of tFreqFonts\n         put pPick &amp;cr before tFreqFonts  --reposition pPick to top of list\n         exit repeat\n      else if i = tLines then put pPick &amp;cr before tFreqFonts  --add pPick to top of list, no sort\n   end repeat\n   if number(lines in tFreqFonts) &gt; \"10\" then put line 1 to 10 of tFreqFonts into tFreqFonts  --max 10 fonts, discard last oldest font\n   set the cFrequentFonts of me to tFreqFonts\n   set the text of me to tFreqFonts &amp;cr&amp; \"-\" &amp;cr&amp; fontNames()  --reload menu\n   \n   put pPick &amp;cr&amp; number(lines in tFreqFonts)  --display in msg box\nend menuPick\n</code></pre></div>",
+   "id": 10438,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-17T16:19:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "I improved my previous code using a trick with lineOffset() to replace a repeat loop, increasing speed. Initialize cFrequentFonts with a universal font to prevent a stray blank line on the first selection.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on menuPick pPick  --test frequent fonts list in pulldown menu button \"Fonts\"\n   local tFreqFonts\n   put the cFrequentFonts of me into tFreqFonts  --custom prop, initiate in msg box: set the cFrequentFonts of btn \"Fonts\" to \"Arial\"  --universal font\n   replace \"|\" with space in pPick  --reconstruct font full name if submenu\n   get lineOffset(cr&amp; pPick &amp;cr, cr&amp; tFreqFonts &amp;cr)  --line # where string = line\n   if it &lt;&gt; \"0\" then delete line it of tFreqFonts  --already in list\n   put pPick &amp;cr before tFreqFonts  --add pPick to top of list, no sort\n   if number(lines in tFreqFonts) &gt; \"10\" then put line 1 to 10 of tFreqFonts into tFreqFonts  --max 10 fonts, discard last oldest font\n   set the cFrequentFonts of me to tFreqFonts  --update list\n   set the text of me to tFreqFonts &amp;cr&amp; \"-\" &amp;cr&amp; fontNames()  --reload menu\n   \n   put pPick &amp;cr&amp; number(lines in tFreqFonts)  --display in msg box\nend menuPick\n</code></pre></div>",
+   "id": 10482,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-20T17:18:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10482#p10482\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 5:18 pm</span></cite>\nI improved my previous code using a trick with lineOffset() to replace a repeat loop, increasing speed. Initialize cFrequentFonts with a universal font to prevent a stray blank line on the first selection.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on menuPick pPick  --test frequent fonts list in pulldown menu button \"Fonts\"\n   local tFreqFonts\n   put the cFrequentFonts of me into tFreqFonts  --custom prop, initiate in msg box: set the cFrequentFonts of btn \"Fonts\" to \"Arial\"  --universal font\n   replace \"|\" with space in pPick  --reconstruct font full name if submenu\n   get lineOffset(cr&amp; pPick &amp;cr, cr&amp; tFreqFonts &amp;cr)  --line # where string = line\n   if it &lt;&gt; \"0\" then delete line it of tFreqFonts  --already in list\n   put pPick &amp;cr before tFreqFonts  --add pPick to top of list, no sort\n   if number(lines in tFreqFonts) &gt; \"10\" then put line 1 to 10 of tFreqFonts into tFreqFonts  --max 10 fonts, discard last oldest font\n   set the cFrequentFonts of me to tFreqFonts  --update list\n   set the text of me to tFreqFonts &amp;cr&amp; \"-\" &amp;cr&amp; fontNames()  --reload menu\n   \n   put pPick &amp;cr&amp; number(lines in tFreqFonts)  --display in msg box\nend menuPick\n</code></pre></div>\n</div></blockquote>\n\nVery cool, I think that's a great idea to have a 'Recent Fonts' sub menu!<br>\n<br>\nAs I mentioned I'd like to allow for presets like 'Web Safe Fonts' and for user-made Font sets. I don't have any system for that worked out, just some ideas that came to mind while creating the script.",
+   "id": 10486,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-20T21:00:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10482#p10482\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 5:18 pm</span></cite>\nInitialize cFrequentFonts with a universal font to prevent a stray blank line on the first selection.\n</div></blockquote>\n\nThe IDE already comes with the open source font family 'Source Code' as well as a font called 'ide', and the font 'Font Awesome' (an outdated version it) so you could use one of those ( I'm just not sure if those were taken out from OXT Lite so check that first). <br>\n<br>\nPerhaps we could include 'FreeSans' font with the IDE as a default font, then we have font guaranteed to be available on any platform and have  consistency in appearance.",
+   "id": 10487,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-20T21:06:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10487#p10487\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 9:06 pm</span></cite>\nPerhaps we could include 'FreeSans' font with the IDE as a default font, then we have font guaranteed to be available on any platform and have  consistency in appearance.\n</div></blockquote>\nThose who need consistency within their app across platforms more than consistency with the other apps across the platform the user is running probably have more specific typographic needs than a single font can satisfy. <br>\n<br>\nThere, just saved you some work. <img alt=\"🙂\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f642.svg\">",
+   "id": 10489,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-20T21:52:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=51\" rel=\"nofollow ugc noopener\">FourthWorld</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10489#p10489\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 9:52 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10487#p10487\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 9:06 pm</span></cite>\nPerhaps we could include 'FreeSans' font with the IDE as a default font, then we have font guaranteed to be available on any platform and have  consistency in appearance.\n</div></blockquote>\nThose who need consistency within their app across platforms more than consistency with the other apps across the platform the user is running probably have more specific typographic needs than a single font can satisfy. <br>\n<br>\nThere, just saved you some work. <img alt=\"🙂\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f642.svg\">\n</div></blockquote>\n\nThat may be true. <br>\nBut to be clear I meant the entire FreeSans, FreeSerif, FreeMono Family of Fonts,  and I was thinking about it because using it would ensure that text labels in the IDE are WYSIWYG are in exact same positions. <br>\n<br>\nAnd it's would be useful in checking if there is any difference in rendering of the same exact font on different platforms. (of course \"Source Code\" font family that was already included in the IDE could be used for that).<br>\n<br>\nI don't know, I usually try to make sure there's some extra room in a text box so that there's no unexpected soft line breaks text wrapping due to font metrics. I've never been that critical about Fonts in my stacks, but it sure seems like some people care about their text baselines being in very exact positions. It could also possibly be beneficial in making printed reports be consistent, no matter what platform/device that is sending the pages to the printer. I'm guessing FreeSans doesn't have any sort of Printing restrictions on it (which fonts can have, and it can be a real pain for prepress).",
+   "id": 10491,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-21T01:25:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10487#p10487\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 20, 2024 9:06 pm</span></cite>\nPerhaps we could include 'FreeSans' font with the IDE as a default font, then we have font guaranteed to be available on any platform and have  consistency in appearance.\n</div></blockquote>\n\nYes, I think this would be a better bet than Arial in the stack I'm about to post, as I don't even have Arial on this system (apparently). Even something like \"Open Sans\" which is what this forum is rendering in.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4503\" class=\"postimage\" alt=\"perhaps.png\"></dt>\n\t\t\t\t\t\t<dd>perhaps.png (43.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10611#p10611\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 27, 2024 5:23 pm</span></cite>\n...back on topic,<br>\n@ tperry. What do you think of applying the Frequent Fonts idea to OXT Lite, even without font submenus?<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=10482#p10482\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?p=10482#p10482</a>\n</div></blockquote>\n\nI like those examples a lot, however - hope you don't mind - I've modified it slightly so that it won't re-add it's frequent font at the top of the menu if one of the first 10 frequent fonts are re-chosen by the user. It also updates on each click. I suggest we replace Arial with something else, as this is a minimal distro I'm typing this on, and I don't even have Arial, so I like Paul's idea of adding a \"Fully Open Source\" font to the IDE. I'd also like a fixed width one which would be a good choice for the script editor to look the same between all platforms too.<br>\n<br>\n(as an option, of course)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4499\" class=\"postimage\" alt=\"another-method-perhaps.png\"></dt>\n\t\t\t\t\t\t<dd>another-method-perhaps.png (11.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=4500\" rel=\"nofollow ugc noopener\">font menus.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(10.15 KiB) Downloaded 286 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nEdit: Testing on a different computer (one with Arial added)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4510\" class=\"postimage\" alt=\"different-computer.png\"></dt>\n\t\t\t\t\t\t<dd>different-computer.png (59.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe only thing this doesn't do is clear up the most recent 10 fonts from the top of that menu if one isn't available anymore, so I'll add that in at some point too.",
+   "id": 10617,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T21:16:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote class=\"uncited\"><div>I'd also like a fixed width one which would be a good choice for the script editor to look the same between all platforms too.</div></blockquote>\nIt already comes with Source Code Pro doesn't it? Or did I add that? <br>\nI know LC Community came with the normal Font version of 'Font Awesome' and another custom font called 'lcide.ttf', neither of which are actually used anywhere in the IDE as far as I can tell.",
+   "id": 10622,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:02:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh yeah, you are right. There's a whole load of them:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4504\" class=\"postimage\" alt=\"oh-yeah.png\"></dt>\n\t\t\t\t\t\t<dd>oh-yeah.png (46.39 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThat's cool then. I'll edit my stack linked above to use that font instead of Arial.",
+   "id": 10623,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:05:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10623#p10623\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 27, 2024 10:05 pm</span></cite>\nThat's cool then. I'll edit my stack linked above to use that font instead of Arial.\n</div></blockquote>\n\nYou beat me to it:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/tree/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Tools/Toolset/resources/supporting_files/fonts\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... iles/fonts</a><br>\nBeing able to point to parts of the IDE, or lines of code in one of it's libraries via URL is another nice thing about using GitHub (but no you can't download a sub-directory so that's a mark against).<br>\n<br>\nI'm not sure if that font includes a 'monospace' font version, which would be strange for a font with that name.",
+   "id": 10624,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:12:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Seems like none of those actually get loaded by the IDE though. Perhaps the fontAwesome does as it's used in the tool header icons? - but can't find any mention of it anywhere else, like you say. That's a bit weird.",
+   "id": 10625,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:14:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10624#p10624\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 27, 2024 10:12 pm</span></cite>\nBeing able to point to parts of the IDE, or lines of code in one of it's libraries via URL is another nice thing about using GitHub (but no you can't download a sub-directory so that's a mark against).\n</div></blockquote>\n\nI almost don't want to mention it ever again, but there's also that file size limitation through a browser (25MB), which I'd hit if I were to try uploading the allguides stack. That's another deal breaker, and I'm not about to pay for it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">",
+   "id": 10626,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:16:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "As I mentioned briefly, I'd point any new users to OXT towards your build Paul, rather than Lite. Particularly if they expect to use Github.",
+   "id": 10627,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:17:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's interesting. The IDE is obviously looking for that, as soon as I activated it and set a field to it, the script editor and message box start using it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4505\" class=\"postimage\" alt=\"missing.png\"></dt>\n\t\t\t\t\t\t<dd>missing.png (35.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10628,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T22:24:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10628#p10628\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Aug 27, 2024 10:24 pm</span></cite>\nThat's interesting. The IDE is obviously looking for that, as soon as I activated it and set a field to it, the script editor and message box start using it:<br>\nmissing.png\n</div></blockquote>\n\nHmm, maybe that 'start using font' doesn't actually load the font resource into memory until it's actually needed to be used? I think I have my script editor using these fonts by default already (can't check right now).<br>\n<br>\nOf course SourceCode Pro family is entirely monospaced!\n<blockquote class=\"uncited\"><div>Source Code Pro is a monospaced sans serif typeface created by Paul D. Hunt for Adobe Systems. It is the second open-source font family from Adobe, distributed under the SIL Open Font License. Wikipedia</div></blockquote>\n\nThe idividual file size limit for a file in a GitHub repo, I thought, was 100MBs (I think only that OpenGL file of Chromium CEF are that big, I have them zipped in the IDE repo), unless they've changed it. Maybe the 25MBs is the limit is only for the web interface? I'm using GitDesktop (the official UI app) to sync my repos (which I don't do often enough).<br>\n<br>\nI don't know, for 'Guides' <em class=\"text-italics\">without using the Browser Widget</em>, I think a simple stack interface that pulls content from a folder full of text (or .md) files with any images included, that gets placed on the card on the fly, or maybe generate a nice PDF manual from it, either may be a better way to go with the Guides than everything stuff into a large stack file like that. For static content PDF has the advantage that they can often be nicely compress with LZW/JPG.<br>\n<br>\nAs you know I'm biased about 'Guides' because I want Extension modules to continue to be able to add to the 'Guides' when they're installed, the package format supports this when you include an Docs folder, with a some readme.md text and some images in it, it gets packaged into the '.lce' file (the zip compressed package format). <br>\n<br>\nBut I have grown to like the simple .md text/page formatting as well. The markdown is in a format that displays very well on gitHub btw, it's actually the default format for making GitHub Pages (project web sites). The simplistic tagging makes it easy enough to write script to translate it into other styled text formats for placing into a field or into a web page or whatever.<br>\n<br>\nBTW, I just installed XUbuntu 22.x on my sons <em class=\"text-italics\">really-old</em> ASUS chrome-book style netbook thing, and had it running the RC3 .appImage downloaded from the GitHub Repo, the Browser Dictionary seems like it's <em class=\"text-italics\">OK</em> on that (its a bit sluggish but it's an old underpowered Celeron-sort-of CPU so everything lags a bit).",
+   "id": 10629,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-08-27T23:54:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "RE Frequent Fonts List<br>\nMy thought was choosing a font from either main or recent lists places it at the top of recent list for consistency, and often used fonts would stay near the top and lesser used would sink to the bottom and eventually off, the key feature.",
+   "id": 10819,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-09-12T16:30:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=10819#p10819\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Sep 12, 2024 4:30 pm</span></cite>\nRE Frequent Fonts List<br>\nMy thought was choosing a font from either main or recent lists places it at the top of recent list for consistency, and often used fonts would stay near the top and lesser used would sink to the bottom and eventually off, the key feature.\n</div></blockquote>\n\nYes, that's what my last version does - with the addition that if you choose the recent font above the divider line it doesn't try and put it back into the top part of that menu (because it's already there).<br>\nmy last version does retain the last 10 fonts above the divider line too. The only thing it doesn't do (which I will probably add) is detect if each font in the recent font lists actually still exists - there should also be a check for that too in my opinion.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=4591\" class=\"postimage\" alt=\"Screenshot at 2024-09-12 20-00-54.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2024-09-12 20-00-54.png (79.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 10821,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-09-12T19:04:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "What about using a new preferences button to either clear or remove only missing fonts from the frequent fonts list?\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --preferences btn \"Reset Frequent Fonts\", open source fonts: source sans pro, source serif pro, source code pro.\n   local tFreqFonts, tFonts, tNewList\n   answer \"Clear the frequent fonts list or Remove Missing fonts from the list?\" with \"Cancel\" or \"Remove Missing\" or \"Clear\" titled \"Reset Frequent Fonts\"\n   if it = \"Cancel\" then exit to top\n   else if it = \"Clear\" then    --clear list, add one open source font\n      set the cFrequentFonts of btn \"Fonts\" to \"Source Sans Pro\"\n      answer \"The frequent fonts list has been cleared to default.\" with \"OK\" titled \"Reset Frequent Fonts\"\n   else if it = \"Remove Missing\" then    --remove missing fonts from list\n      put the cFrequentFonts of btn \"Fonts\" into tFreqFonts\n      put fontNames() into tFonts\n      repeat for each line i in tFreqFonts\n         if i is among the lines of tFonts then put i &amp;cr after tNewList\n      end repeat\n      delete char -1 of tNewList  --last cr\n      set the cFrequentFonts of btn \"Fonts\" to tNewList  --new frequent fonts list\n      answer \"Missing fonts have been removed from the frequent fonts list.\" with \"OK\" titled \"Reset Frequent Fonts\"\n   end if\nend mouseUp\n</code></pre></div>",
+   "id": 11520,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-10-31T20:34:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Can you produce a stack-demo version of this, as we can then tweak as needed.<br>\nI was thinking of also having the top 10 most recent fonts, sorted or unsorted. As a preferences, we could have:<br>\n<br>\nSort most recently used fonts: Alphabetically / No sorting.<br>\nRemember how many recently used fonts?: 10 (numeric input field or slider).",
+   "id": 11524,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-01T19:09:06+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5138\" rel=\"nofollow ugc noopener\">Freq Fonts Demo.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.37 KiB) Downloaded 991 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "As requested, a stack demo of my suggestions for a frequent fonts list. Terry",
+   "id": 11545,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-03T17:36:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks Terry - Downloaded and will look this over when I get a chance. Many thanks.",
+   "id": 11550,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-03T19:59:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Terry.<br>\nDo you mean something like this?<br>\nI've yet to add in the 'clear recent fonts' as an option within that menu.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5140\" class=\"postimage\" alt=\"font-menu-in-ide.png\"></dt>\n\t\t\t\t\t\t<dd>font-menu-in-ide.png (391.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11563,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-04T21:16:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Exactly. Looks good. The btn \"Clear Recent Fonts\" was intended for preferences, not in the menu...but that's a good idea too. Whatever you think is better. No one has done more to advance oxt lite than you. Well done.",
+   "id": 11570,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-04T22:24:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you Terry.<br>\nI've added this and working well. Just want to test it on MacOS and Windows to be 100% sure I'm happy with it.<br>\n<br>\nI've also snuck in a little addition - you can now refresh that font menu, instead of having to restart the entire IDE to see changes to the list of installed fonts. That might be further complicated by engine limitations, but I've to do some more testing on that...<br>\n<br>\nI decided to put the recently added fonts at the very top of the menu (for quick access more than anything), then the options to refresh and clear them, then the entire fonts list underneath.<br>\n<br>\nThese recently used fonts also save to the preferences, and restore in the menu at IDE launch.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5163\" class=\"postimage\" alt=\"recent-fonts.png\"></dt>\n\t\t\t\t\t\t<dd>recent-fonts.png (88.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nEdit: tested some more (MacOS 12)...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5166\" class=\"postimage\" alt=\"tested-more.png\"></dt>\n\t\t\t\t\t\t<dd>tested-more.png (262.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n...and also tested on Windows 10. I'm happy that this is working as it should.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5213\" class=\"postimage\" alt=\"Screenshot (52).png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot (52).png (56.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 11605,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-07T14:51:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "That's really impressive . . . 1.09 or an update to 1.08?",
+   "id": 11606,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-07T15:04:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Edit: Just tried installing a font while the IDE was open. Refreshed the menu, and the font appears in Linux - without restarting the IDE, so that's nice.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=11606#p11606\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 07, 2024 3:04 pm</span></cite>\nThat's really impressive . . . 1.09 or an update to 1.08?\n</div></blockquote>\n\nUp to you.<br>\nI do have the updated engine to include for Windows, so I'm thinking of releasing this as a full 1.09 download.<br>\nAs I say, just want to test on a few platforms first.<br>\n<br>\nI wonder if there's anything else to add before I do though? Anyone have any extra ideas for handy features they'd like to see in v1.09? If so, please place those comments <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11621#p11621\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.",
+   "id": 11607,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-07T15:14:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've done this as an update, so people can try out the recent items in the fontmenu before v1.09 of OXT Lite.<br>\nI've tested this on MacOS 12, MacOS 10.9, Linux, and Windows 10 so far.",
+   "id": 11707,
+   "notices": [],
+   "subject": "Re: fontMenu function with submenus",
+   "time": "2024-11-11T18:02:31+00:00"
+  }
+ ],
+ "title": "fontMenu function with submenus"
+}

@@ -1,0 +1,491 @@
+{
+ "forum": 3,
+ "id": 1082,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "I'm starting this specifically for my PowerTools plugin, but this may also be a good place for discussion about the tools plugin in general and also for other revTools replacements.",
+   "id": 9071,
+   "notices": [],
+   "subject": "Tools palette options",
+   "time": "2024-06-17T18:58:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Paul- I downloaded your darkmode/lightmode version and the screenshots look nice but it misbehaves here in several ways. I can't tell what changes you've made so it's a bit hard to debug. I can definitely say that the preopenstack handler is not fully completing its functionality, but haven't dug in any deeper yet.",
+   "id": 9072,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-17T19:00:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "@OpenXTalkPaul-<br>\n<br>\nHere's my proposed patch to fix the darkmode/lightmode thing with revTools:<br>\n<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/pull/26\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... on/pull/26</a>",
+   "id": 9079,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-18T00:24:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9072#p9072\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Jun 17, 2024 7:00 pm</span></cite>\nPaul- I downloaded your darkmode/lightmode version and the screenshots look nice but it misbehaves here in several ways. I can't tell what changes you've made so it's a bit hard to debug. I can definitely say that the preopenstack handler is not fully completing its functionality, but haven't dug in any deeper yet.\n</div></blockquote>\n\nI'm pretty sure I only commented out a single line from PowerTools script that set a backgroundColor fill, the rest of it was manually inspecting objects and removing back/foreColor fills so that the stack will then inherit those colors from macOS.",
+   "id": 9087,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-18T12:47:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9079#p9079\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jun 18, 2024 12:24 am</span></cite>\n@OpenXTalkPaul-<br>\n<br>\nHere's my proposed patch to fix the darkmode/lightmode thing with revTools:<br>\n<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/pull/26\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... on/pull/26</a>\n</div></blockquote>\nThanks Mark!<br>\n<br>\nMy response on Github:\n<blockquote class=\"uncited\"><div>\nThe thing is the Tools stack I had always intended to swap out with something (hopefully) much better (see 'Tools redo' thread on the forums for example). I'd rather not put handlers for dealing with dark mode into IDE stacks, rather I think it should be handled in a separate library, one that we can then adjust for peculiarities in certain Linux themes or that can use a JS handler when run in a web browser environment to figure out if the user is in a dark theme / has light foreColor/dark backColor. We want a cross-platform 'darkMode'. Since this may involve evaluation of RGB triplets (because maybe the user is in a 'orange text on blue backColor' mode?), I think this should be put into an 'OXT color' library that covers the functionality of Quatram Color Library, tinyColor library, along with some handlers that I've created to RGB stuff and Read GIMP Color palettes.</div></blockquote>\nThe 'tinyColor' library I mentioned contains scripts for figuring out if the system is in a 'darkmode' theme on Windows and Linux. Additionally I have a handler that does that with JS when running inside a web environment.<br>\n<br>\nThe 'Tools Redo stack' thread is here:<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?p=9016#p9016\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?p=9016#p9016</a><br>\n<br>\nKeeping appearance and color related handlers in a library would make it so that the functionality can be easily included within a standalone. I believe that currently the engine delivers a 'sytemAppearance pMode' message only on macOS, but a check for it on 'on resumeStack' could be added to such a library to make that happen on all platforms.<br>\n<br>\nSo...<br>\nThis hypothetical 'OpenXTalk Color library' I was thinking could maybe also have some handlers that could do things to target object(s) like reverse-recursively strip all color setting from the object(s) (or text chunk(s)) passed to it, so that foreColor / textColor becomes 'empty', which is the bulk of the chore of making a stack that's been manually stylized in a way that looks bad when toggling light/dark to inherit it's colors from the revMenuBar, or Home stack, or engine, or macOS (in that inheritance order). <br>\n<br>\nThe other thing that I was thinking about a color/appearance library was this... when I was learning how the IDE gathers its default properties and things from mostly tab-delimited files, I inserted a new stack property 'darkMode', on other OXT or LC IDE this would just appear in the 'custom properties' in property inspector, but on my build it appears as a checkBox in the 'basic' tab of the property stack (because I altered my stack properties tsv file). So I was thinking that property would be used to indicate that any open stack with that property set to true would receive an a 'systemAppearanceDidChange' message, or maybe the library would 'auto switch' the stack's foreGround/backGround colors. I don't know.",
+   "id": 9088,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-18T13:27:38+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3830\" rel=\"nofollow ugc noopener\">PowerTools.rev</a></dt>\n\t\t\t\t\t\t<dd>(1.45 MiB) Downloaded 312 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "There are two things at play here:<br>\n<br>\n1. Switching dark/light mode<br>\n2. The code that does the appearance switching<br>\n...and possibly 1a. recognizing when the mode is being switched<br>\n<br>\nI'm attaching my latest build of PowerTools which implements item 2. All the code is at the bottom of the main stack script in the darkMode handler.<br>\n<br>\nThis allows for decoupling the stacks. From the home stack or the messagebox\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dispatch \"darkMode\" to stack \"revTools\" with true|false</code></pre></div>\nwill set the appropriate appearance.<br>\nThe problem with instead putting the code into a colorization library is that the library is then tightly coupled with the stack(s). That's the problem I have with your home stack handlers that expect certain groups etc to be in the tools palette. Issuing just a dispatch lets the target stack handle its own colorization without the need for the sending stack to know intimate details about te targets.<br>\n<br>\nI'll have a look at the tinyColor stack to see about win and linux mode switch captures (1a).<br>\n<br>\nThe code encapsulated in my tools palette:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on darkMode pIsDark? pForeColor, pBackColor\n   local tCardColor\n   \n   lock screen\n   if pBackColor is empty then\n      put \"Black\" into tCardColor\n   else\n      put pBackColor into tCardColor\n   end if\n   if pIsDark? then\n      if pForeColor is empty then\n         put \"White\" into pForeColor\n      end if\n      set the foregroundColor of group \"background\" to pForeColor\n      set the backgroundColor of group \"background\" to pBackColor\n      set the foregroundColor of group \"Tools\" to pForeColor\n      set the foregroundColor of group \"Graphics and paint\" to pForeColor\n   else\n      if pForeColor is empty then\n         put \"Black\" into pForeColor\n      end if\n      if pBackColor is empty then\n         put \"#E8E8E8\" into pBackColor\n      end if\n      set the foregroundColor of group \"background\" to pForeColor #171717\n      set the backgroundColor of group \"background\" to pBackColor #E8E8E8 \n      set the foregroundColor of group \"Tools\" to pForeColor\n      set the foregroundColor of group \"Graphics and paint\" to pForeColor\n   end if\n   set the backgroundColor of card \"main\" to tCardColor\n   set the opaque of group \"Tools\" to pIsDark?\n   set the opaque of group \"Graphics and paint\" to pIsDark?\n   set the opaque of group \"gpWidgets\" to pIsDark?\n   unlock screen\nend darkMode\n</code></pre></div>",
+   "id": 9096,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-19T00:48:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9096#p9096\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Jun 19, 2024 12:48 am</span></cite>\nThe problem with instead putting the code into a colorization library is that the library is then tightly coupled with the stack(s). That's the problem I have with your home stack handlers that expect certain groups etc to be in the tools palette. Issuing just a dispatch lets the target stack handle its own colorization without the need for the sending stack to know intimate details about te targets.\n</div></blockquote>\n\nSorry if you already understand this but just to reiterate some finer points of supporting 'darkMode'...<br>\n<br>\nThe <em class=\"text-italics\">ENGINE</em> already supports darkMode partially, it implements a message 'systemAppearanceChanged pMode' (pMode will be either dark or light) for macOS, iOS (and maybe Android?) engines, and there's also an engine level property 'systemAppearance' which will contain either 'light' or 'dark' but it is not accurate on all platforms, for example this <em class=\"text-italics\">always</em> returns 'light' on Emscripten engine.<br>\n<br>\nSo I was thinking this would be an Extension library (and NOT the 'start using' old-style library) the kind that gets initialized on startup (the same way revIDELibrary and other IDE libs get inited). The library would have an 'on resume' handler so that when the Engine resumes, it checks if running on Linux or Windows and checks the theme, then dispatches 'systemAppearanceChanged dark' message to 'Home' stack of IDE or to 'the mainStack' (same message the Engine sends on macOS), if not it just passes the 'resume' message. The reason systemAppearanceChanged is in the home stack is because that's where the message already gets sent by the engine when running the IDE, but the message is actually sent to your project's mainStack in a standalone.<br>\n<br>\nDE-coupling is actually what I had in mind, these handlers would be applied to arbitrary lists of stacks, object and/or chunk list. So for example there could be a handler 'stripStackTextColors pObjCnkList', you would then pass this handler the long ID of any stack (or a list of stacks) and it would go through all the controls in the stack making all text field textColors be empty ('use owner's color') and from then on the operating system's theme sets those colors automatically (at least that's the way it works on macOS).<br>\n<br>\nHowever, ideally all of the 'IDE stacks' will be ALREADY be styled in such a way that they inherit fore/textColor and backGround fills from the OS (compatible with macOS darkMode), so NO messages at all will need to be sent to those stacks. At that point this library's sole purpose would be in making life easier for stack authors who want to support dark/light theme switching (plus a bunch of other color related handlers). Make sense? <br>\n<br>\nI was already looking to consolidate various color related handlers into a single cohesive library anyway, so this idea fits.<br>\n\n<blockquote class=\"uncited\"><div>\nI'll have a look at the tinyColor stack to see about win and linux mode switch captures (1a).\n</div></blockquote>\n\nYes do look at that.<br>\n<br>\nAlso if you can take look at my 'Tools redo' stack on macOS 10.14 or better while toggling the dark/light appearance in the macOS System Settings, you'll see that the SVG Path Widget based icons I used automatically change from black to white. based on the OS theme, this is because in the Extension Builder code for that widget it's set to use 'my foreground paint', in other words 'inherit this color from the engine'.",
+   "id": 9097,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-19T02:24:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Paul-<br>\n<br>\nOK - I do see where you're going with this. A few comments though...<br>\n<br>\nI looked at tinyColor and the only insight I gained was the Windows registry location for darkmode. There is no equivalent as far as I know for linux since it would be dependent on a myriad of desktop managers, KDE vs Gnome vs xfce vs whatever. Also the tinyColor stack just looks at the current setting and doesn't respond to changes in mode. On osx the systemAppearanceChanged message is issued when the mode changes - I don't know of a similar mechanism for Windows or for linux.<br>\n<br>\nI normally run dark mode on osx and a dark theme on linux and have never found the PowerTools colorization a problem. Inheriting the system colors/mode does work in your test stack, and I see what you did there, but while the main stack is mostly readable (and with a few tweaks could be even more so) the other panels (Graphics, Widgets) are much less so. The Widgets datagrid is all but unusable with the dark background.<br>\n<br>\nIn the IDE the systemAppearanceChanged message is received by the home stack, and other IDE stacks may inherit their colorization from it. Since the tools palette is only usable in the IDE I think it's a separate issue from your discussion of the lcb widgets that would change their colorization in standalone apps. I would prioritize usability over theme matching. Possibly a blend of inheriting the colorization theme and overriding it locally (for instance the text on the OK and Cancel button objects needs to be black to be visible).",
+   "id": 9130,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-20T00:07:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9130#p9130\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 12:07 am</span></cite>\nPaul-<br>\n<br>\nOK - I do see where you're going with this. A few comments though...<br>\n<br>\nI looked at tinyColor and the only insight I gained was the Windows registry location for darkmode. There is no equivalent as far as I know for linux since it would be dependent on a myriad of desktop managers, KDE vs Gnome vs xfce vs whatever. Also the tinyColor stack just looks at the current setting and doesn't respond to changes in mode.\n</div></blockquote>\nHmm, I thought there was a routine in tinyColor that looked at a \"free desktop\" file text color to determine dark/light, I would think any good Linux theming software would try to support FreeDesktop.org standards? Anyway, I believe we can make an invisible temp graphic and then check its effective color props see what fore/back colors the Graphic control inherited.\n<blockquote class=\"uncited\"><div>\nOn osx the systemAppearanceChanged message is issued when the mode changes - I don't know of a similar mechanism for Windows or for linux.\n</div></blockquote>\nRight, that's one reason why I think it needs to be in a library extension, that could check for it on resume / resumeStack and then respond or generate the same/similar message on platforms without any theme switch notification from the OS.<br>\n\n<blockquote class=\"uncited\"><div>I normally run dark mode on osx and a dark theme on linux and have never found the PowerTools colorization a problem. Inheriting the system colors/mode does work in your test stack, and I see what you did there.\n</div></blockquote>\nOn macOS 10.14+ (Mohave+) if your OXT or LiveCode window frames are not in darkMode then the NSApp or NSWindow is NOT in macOS 'darkMode'. In OXT there is a XBuilder library I wrote called 'OpenXTalk.org macOS Native Tools\" this has handlers that can toggle dark/light either on the entire App (NSApplication obj) or on a single NSwindow when passed the window ID of the stack window. Without that mechanism there's no functional support for darkMode. So my question is was your IDE <em class=\"text-italics\">REALLY</em> darkMode when you looked at it?<br>\n\n<blockquote class=\"uncited\"><div>\nbut while the main stack is mostly readable (and with a few tweaks could be even more so) the other panels (Graphics, Widgets) are much less so. The Widgets datagrid is all but unusable with the dark background.\n</div></blockquote>\nYeah I meant to get to that, the snapshot icons that are generated to represent Widgets, that's clever but I would only use that as a (second to) last-resort for getting a Widget icon. One reason I say that is because some Widgets may not render anything at all until they're placed on a card or until they're viewed in run/browsemode which is the case with some 'Native Layer' widgets ( if you look at 'macOS Native button' widget in PowerTools it's completely blank. Other's may render but not render recognizably until they're placed onto a card (like the IDE's Palette Actions widget). Most Extensions should have either an SVGIcon path-string embedded into them and they can also include a .png icon and a .hidpi.png icon (for Retina / 4K + displays), so I would look for any of those before generating one from a snapshot of a place widget. For now what I have in my 'Tools redo' stack is SVG-only, if that's missing it uses a default SVG-path string (my vector version of ResEd Jack-in-the-box), but I will eventually add the png based icon support and maybe add your method as a fallback.<br>\n\n<blockquote class=\"uncited\"><div>\nIn the IDE the systemAppearanceChanged message is received by the home stack, and other IDE stacks may inherit their colorization from it.\n</div></blockquote>\nTwo clarifications:<br>\n1) On macOS in the IDE the systemAppearanceChanged is sent to homeStack, HOWEVER in a standalone .app it's sent to the mainStack.<br>\n2) While it is true that other stacks <em class=\"text-italics\">would</em> inherit fore/back colors from Home Stack, the Home Stack doesn't have either property set, and wouldn't unless a script specifically sets them. The Home stack is a 'script-only' stack in OXT, so it has no built-in UI properties and I haven't added any script that sets them.<br>\n\n<blockquote class=\"uncited\"><div>\nSince the tools palette is only usable in the IDE I think it's a separate issue from your discussion of the lcb widgets that would change their colorization in standalone apps.\n</div></blockquote>\nI don't see what is to discussion about that. It's how it works, XBuilder extensions can inherit colors, and the SVG Icon widget does that, the same way graphic controls inherit their fore/textColor and backColor.<br>\n\n<blockquote class=\"uncited\"><div>I would prioritize usability over theme matching. Possibly a blend of inheriting the colorization theme and overriding it locally (for instance the text on the OK and Cancel button objects needs to be black to be visible).</div></blockquote>\n\nI do prioritize usability, and yes certain 'classic controls' don't look correct with the macOS system dark theme, that's because they are not real<em class=\"text-italics\">native</em> UI widgets (not an NSButton, NSMenu, etc. objects), I believe this can only be fixed properly in the Engine source. My stop-gap fix for now was to alter the default properties of certain classic-controls, like the plain button style which I now have with black as its default foreColor, I also added a 'new-classic' control 'Filled Button' that is a white-text on gray backColor button to make life easier in a dark world. Also, I just about have an entire alternative set of UI widgets that can serve as replacements for all of the classic controls and I think something like a universal-native-button could be made as well.<br>\n<br>\nLastly, who ever said you can only have a 'Tools' palette on desktop platforms? <br>\nI've already test MetaCard's Tool palette on Emscripten Engine in a browser and it works, I want my 'Tools redo' to do the same.<br>\nHere's some screen shots showing the difference in PowerTools depending on macOS dark/light mode. Notice how some of the text becomes unreadable from one to the other.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3864\" class=\"postimage\" alt=\"Screen Shot 2024-06-20 at 12.43.15 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-06-20 at 12.43.15 PM.png (160.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3863\" class=\"postimage\" alt=\"Screen Shot 2024-06-20 at 12.43.28 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-06-20 at 12.43.28 PM.png (161.72 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3862\" class=\"postimage\" alt=\"Screen Shot 2024-06-20 at 12.44.17 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-06-20 at 12.44.17 PM.png (110.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3861\" class=\"postimage\" alt=\"Screen Shot 2024-06-20 at 12.44.26 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-06-20 at 12.44.26 PM.png (112.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9145,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-20T16:47:28+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3867\" rel=\"nofollow ugc noopener\">PowerTools.rev</a></dt>\n\t\t\t\t\t\t<dd>(1.46 MiB) Downloaded 293 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "<blockquote class=\"uncited\"><div>Right, that's one reason why I think it needs to be in a library extension, that could check for it on resume / resumeStack and then respond or generate the same/similar message on platforms without any theme switch notification from the OS.\n</div></blockquote>\n\nNice. I like that idea. I put the following code into the home stack and it seems to be working out so far for PowerTools and could easily be extended to a more general approach.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>local sCurrentDarkMode\non resumeStack\n   if the systemAppearance is not sCurrentDarkMode then\n      put the systemAppearance into sCurrentDarkMode\n      dispatch \"darkMode\" to stack \"revTools\" with sCurrentDarkMode is \"dark\"\n   end if\nend resumeStack</code></pre></div>\n\n<blockquote class=\"uncited\"><div>So my question is was your IDE REALLY darkMode when you looked at it?</div></blockquote> No, it certainly wasn't. I was referring to the Mac option of dark mode itself, not the IDE.<br>\n\n<blockquote class=\"uncited\"><div>Most Extensions should have either an SVGIcon path-string embedded into them and they can also include a .png icon and a .hidpi.png icon (for Retina / 4K + displays), so I would look for any of those before generating one from a snapshot of a place widget.</div></blockquote>\n\nWell, I went the other way. I want users to see what they're about to drag onto a stack, so I create the controls and widgets on the native platform and show a thumbnail image where I can. The monochrome svg images don't give the same feedback.<br>\n<br>\nNote that your screen shots are from an older build of PowerTools, not what I've updated for this purpose. Here's the latest build (v2.3.8)<br>\n\n<blockquote class=\"uncited\"><div>Lastly, who ever said you can only have a 'Tools' palette on desktop platforms?</div></blockquote>\nNot me. I said only in the IDE. Admittedly I haven't tried it on the web, but I don't have a lot of interest in a web-based IDE.",
+   "id": 9151,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-20T20:19:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "I want to push back on the idea of having the IDE change properties of stacks, at least stacks outside the IDE itself.<br>\nUsing the latest build of OXTLite *every* thirdparty stack in my plugins folder that has a visible component ends up on the other side of functional when their foreground and background colors are changed or set to empty.<br>\n<br>\nThis places an onus on thirdparty developers to design their stacks in a way that is usable in both light and dark modes. In addition it degrades the compatibility with LiveCode. Stacks designed using OXT will probably work with LC, stacks designed in LC have a lower probability of working without changes in OXT.<br>\n<br>\nWhat I'd rather see, and what I've done now with the latest PowerTools and a small tweak to OXTLite, is place the visible mode changes in the stack itself, and then dispatch a message from the IDE to the stack to make the changes. That serves the purpose of decoupling the visible changes from the change message, leaves it up to the stack designer to support or not support mode changes, and if so what the changes should look like. As I've seen so far there doesn't seem to be a one-size-fits-all approach to mode changing unless you're working with a strictly monochrome world.",
+   "id": 9161,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-20T22:53:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9161#p9161\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 10:53 pm</span></cite>\nThis places an onus on thirdparty developers to design their stacks in a way that is usable in both light and dark modes. In addition it degrades the compatibility with LiveCode. Stacks designed using OXT will probably work with LC, stacks designed in LC have a lower probability of working without changes in OXT.\n</div></blockquote>\n\nI can only speak for OXT DPE ('aka 'Heavy'), but the 'darkMode' property I've added to stack properties doesn't effect file-format compatibility at all, 'darkMode' just shows up as a custom property when such a stack is opened in LC CE or OXT Lite. Also I haven't actually implemented anything that does anything with the property. It was more of an experiment in adding properties via those tab-seperated-values props files. I'm still very much open to ideas about best way to implement supporting for auto-mode switching darkMode.<br>\n<br>\nI'm all about supporting darkMode because I use it 24/7/365 now. I think in 2024 it would be a mistake for stack authors to not take that into serious consideration if they plan on sharing their work with others. <br>\nI don't know why you would think that OXT darkmode support would break compatibility in either direction? if LC were to really, <em class=\"text-italics\">fully</em> implemented native macOS 'darkMode' support (have they in v10?), then I imagine their users will face the exact same same issues with preexisting stacks. Preexisting stacks looking bad in macOS' darkMode isn't OXT's doing, it's the combination of factors: the way that macOS implemented darkMode(s), the way 'classic controls' were implemented in the engine, and the way people have long designed their stacks assuming that the foreColor/textColor would always default to black. <br>\n<br>\nAnyway I can't worry too much about what LC is doing, although I don't think they would break backward compatibility with v9 engine for no good reason. OpenXTalk here is a separate xTalk project now so I'm not going to worry too much if something I do breaks compatibility with LC, although I do want to avoid that if possible.<br>\n<br>\nIf a stack author doesn't want to support mode switching they don't have to. The simplest way to ensure WYSIWYG colors in either mode is probably just to explicitly set fore and backColor, on the stack level and then everything else in the stack inherits from that. Your PowerTools for example, most of it looked fine in Mac darkMode, everything except for the textColor looked the same in either light or dark modes because most of it had color properties explicitly set, there was only one line of script that set any color prop.<br>\n<br>\nSooooo... What about doing something like the IDE library messages (perhaps 'systemAppearance<strong class=\"text-strong\">Did</strong>Change') so that stacks can subscribe to the library in order to receive the message if they choose to?<br>\nI will say that my feeling about IDE messages is that there are already too many being sent too often.",
+   "id": 9164,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T02:23:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9151#p9151\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 8:19 pm</span></cite>\n...admittedly I haven't tried it on the web, but I don't have a lot of interest in a web-based IDE.\n</div></blockquote>\n\nI find I keep pivoting between thinking that the Idea of a web implementation (if even only local to the machine, not requiring internet access - for use cases Richmond has pointed out where internet may be an issue) is a good one.<br>\nBut then I encounter stuff like this, which reminds me how often web standard change, and are things outside our control - meaning that the entire IDE if housed in a browser could be dead with a browser update.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3870\" class=\"postimage\" alt=\"mega-compat.png\"></dt>\n\t\t\t\t\t\t<dd>mega-compat.png (95.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo for this reason, I'm a bit undecided if a web-app is the way to go or not.<br>\n<br>\nOn the topic of Dark mode et al...\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9161#p9161\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jun 20, 2024 10:53 pm</span></cite>\n...it degrades the compatibility with LiveCode. Stacks designed using OXT will probably work with LC, stacks designed in LC have a lower probability of working without changes in OXT.\n</div></blockquote>\n\nAs Paul mentions above, I don't think we honestly have to care at all about LC compatibility. Especially if they are dropping the stack term. How long before the compatibility is broken. As mentioned, it may already be that way to a degree anyway. We needn't worry about developing stuff for their format, just as they don't need to worry about supporting OXT formats in any way.<br>\n<br>\nFrom our point of view, a new user to this could pick up OXT and start using it - saving as an oxtstack, and be none the wiser about using .livecode formats. We really only care about them using OXT right? We are doing our own thing here after all.<br>\n<br>\nOn the topic of Arm processors, which I'll go and find the thread on now... (I did mention I'd say no more about it), but <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=5790#p5790\" class=\"postlink\" rel=\"nofollow ugc noopener\">this was the last post regarding that </a>(at the time of writing this post)",
+   "id": 9166,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T08:01:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I feel that compatibility with LiveCode should right at the bottom of any OXT list of priorities. LiveCode has already drawn away from 963 (note that I do not want to say 'drawn ahead') in several ways, and has declared its intention to do that extensively sooner or later.<br>\n<br>\nThis might be seen as a demonstration of how it wants to dissociate itself from its open source period completely.<br>\n<br>\nAnyone who has shelled out the largeish sum of money for a LiveCode licence is unlikely to want to 'port' their work to OXT: and the likelihood of anyone going the other way would seem increasingly unlikely.",
+   "id": 9168,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T08:30:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Not that that should preclude us doing the odd spot of reading from time to time:<br>\n<br>\n<a href=\"https://livecode.com/release-9-6-12-stable/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/release-9-6-12-stable/</a>",
+   "id": 9181,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:14:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "1. OK: let's be 'racist' and discuss a browser-based version of OXT and less-privileged types in places where internet is either 'NOT\" or crap.<br>\n<br>\n2. AND, the ever-changing nature of web-browsers.<br>\n<br>\nLogically enough, I'll address #2 first.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nOn my Polycarbonate iMac running MacOS 10.7.4 I use 2 browsers called <em class=\"text-italics\"><strong class=\"text-strong\">SeaLion</strong></em> and <strong class=\"text-strong\"><em class=\"text-italics\">InterWeb</em></strong> with which I can access about 98% of websites.<br>\n<br>\nSo, I would suggest that any browser-based version of OXT target those browsers as anything more 'modern' will cope with anything they can cope with.<br>\n<br>\nAs  <em class=\"text-italics\"><strong class=\"text-strong\">SeaLion</strong></em> and <strong class=\"text-strong\"><em class=\"text-italics\">InterWeb</em></strong>  are both Open Source it might not be a bad thing to package any browser-based version of OXT with one of those web-browsers.<br>\n<br>\n<a href=\"https://github.com/wicknix/SeaLion\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/wicknix/SeaLion</a><br>\n<br>\n<a href=\"https://github.com/wicknix/InterWebSnow/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/wicknix/InterWebSnow/</a><br>\n<br>\nOK: back to point #1.<br>\n<br>\nBy bundling a browser that 'will' with a browser-based version of OXT, would-be progrmmers with 'intermittent' internet should have no problem running the thing.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3882\" class=\"postimage\" alt=\"Ngorongoro.jpg\"></dt>\n\t\t\t\t\t\t<dd>Ngorongoro.jpg (18.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9183,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:25:15+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3884\" rel=\"nofollow ugc noopener\">ScrollbarCrash.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(1.05 KiB) Downloaded 252 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9181#p9181\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 10:14 am</span></cite>\nNot that that should preclude us doing the odd spot of reading from time to time:<br>\n<a href=\"https://livecode.com/release-9-6-12-stable/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.com/release-9-6-12-stable/</a>\n</div></blockquote>\n\n<blockquote class=\"uncited\"><div>The browser widget on Windows and Linux will no longer become unstable when used extensively </div></blockquote>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  Good one.<br>\n\n<blockquote class=\"uncited\"><div>The scrollbar will no longer cause a crash when the pageIncrement or lineIncrement property is set to a negative value</div></blockquote>\n\nDoes it? Not here. Or is that a MacOS / Windows thing?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3883\" class=\"postimage\" alt=\"does it.png\"></dt>\n\t\t\t\t\t\t<dd>does it.png (22.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9184,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:30:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9183#p9183\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 10:25 am</span></cite>\nOn my Polycarbonate iMac running MacOS 10.7.4 I use 2 browsers called <em class=\"text-italics\"><strong class=\"text-strong\">SeaLion</strong></em> and <strong class=\"text-strong\"><em class=\"text-italics\">InterWeb</em></strong> with which I can access about 98% of websites.\n</div></blockquote>\n\nTry going to mega.nz or github on either of those browsers",
+   "id": 9185,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:33:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Try going to mega.nz or github on either of those browsers</div></blockquote>\n\nWhat has that got to do with delivering a browser-based version of OXT?<br>\n<br>\nNothing.<br>\n<br>\nI am just suggesting a bottom line for any browser-based version of OXT development.",
+   "id": 9187,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:37:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9187#p9187\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 10:37 am</span></cite>\nWhat has that got to do with delivering a browser-based version of OXT?<br>\nNothing.<br>\nI am just suggesting a bottom line for any browser-based version of OXT development.\n</div></blockquote>\n\nUmm... did I miss something?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9183#p9183\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 10:25 am</span></cite>\nAs  <em class=\"text-italics\"><strong class=\"text-strong\">SeaLion</strong></em> and <strong class=\"text-strong\"><em class=\"text-italics\">InterWeb</em></strong>  are both Open Source it might not be a bad thing to package any browser-based version of OXT with one of those web-browsers\n</div></blockquote>\n\nFrom the <a href=\"https://github.com/wicknix/SeaLion\" class=\"postlink\" rel=\"nofollow ugc noopener\">SeaLion github page</a>:\n<blockquote class=\"uncited\"><div>What is not included<br>\nDigital Rights Management (DRM) such as Encrypted Media Extensions (EME)<br>\nWebRTC<br>\nWebExtensions<br>\nDeveloper tools (some functionality can be added back via an extension)<br>\nLanguage Packs (English only)<br>\nMS Windows support</div></blockquote>\n\nThe glaringly obvious stuff is the DRM media, if we are going to play back various media formats.<br>\nWebRTC - How do we add video, voice and binary data write to a web app without it?<br>\nMS Windows support - Not cross-platform in any case, which is supposed to be the whole idea of a web implementation<br>\n<br>\nI'm saying, as you mention above about including these browsers, that for those reasons - it may not be possible (or at least not something you'd want to do)<br>\n<br>\nWhy include a browser with a web implementation, as you may as well have a desktop app at that point?<br>\nPlus, why advocate either of them when they aren't as standards compliant as Edge, Chrome, Firefox or (recent) versions of Safari?",
+   "id": 9188,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:38:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div> Umm... did I miss something? </div></blockquote>\n\nYes, you did: the 'packaging' bit was for what the late lamented Dame Edna Everage termed 'the tinted races'.<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3886\" class=\"postimage\" alt=\"DEE.jpg\"></dt>\n\t\t\t\t\t\t<dd>DEE.jpg (29.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAnd I understand to mean would-be OXT programmers of any colour, gender, sexual preference, and all the rest of the politically correct bumf, who do not have access to the internet most of the time: so they are guaranteed a web-browser that can sit on their 'box' and work with their browser-based version of OXT.<br>\n<br>\nFor the sake of argument, I can see myself in 7-8 years time sitting in Port Logan (my fantasy retirement location) with a totally crap (come on, BT . . . I mean, and the much vaunted 'Broad Band' that is about 10% of the speed of the cheapest internet I have in Bulgaria) internet \"service\" wobbling away with a browser-based version of OXT . . .<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Port_Logan\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Port_Logan</a>",
+   "id": 9189,
+   "notices": [
+    "Last edited by richmond62 on Fri Jun 21, 2024 10:57 am, edited 1 time in total."
+   ],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:41:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Back to our reading:   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n\n<blockquote class=\"uncited\"><div>Using the show cards command to show less than one card will no longer cause a crash </div></blockquote>\n\nErm: how can 'show cards' show LESS than one card?",
+   "id": 9190,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:50:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9190#p9190\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 10:50 am</span></cite>\nErm: how can 'show cards' show LESS than one card?\n</div></blockquote>\nCan't say I've ever tried it.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3887\" class=\"postimage\" alt=\"crash.png\"></dt>\n\t\t\t\t\t\t<dd>crash.png (23.15 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nHowever, I'll give them that one: it does indeed crash immediately.",
+   "id": 9191,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T10:58:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So, we can learn from across the river.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9192,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T11:09:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9192#p9192\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 11:09 am</span></cite>\nSo, we can learn from across the river.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nAll that's really relevant in that release note blurb is, dont attempt to show a card by referencing it with a negative number. The rest seems a bit... meh. It's largely irrelevant because we don't know what they did to fix it, and they aren't going to tell us. So I don't see what we can learn.<br>\n<br>\nWhich, is exactly the situation we are in with the menus and MacOS Sonoma +",
+   "id": 9193,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T11:21:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>It's largely irrelevant because we don't know what they did to fix it, and they aren't going to tell us.</div></blockquote>\n\nWell, I would assume that IFF they can 'fix' (as in 'sort out') it, so can someone else.<br>\n<br>\nAND, I would not doubt that were one to download 9.6.12 one could poke around inside and learn one or two things, which one, of course, would not copy, but could effect in a slightly different way . . .",
+   "id": 9194,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T11:45:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9194#p9194\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 11:45 am</span></cite>\nI would not doubt that were one to download 9.6.12 one could poke around inside and learn one or two things...\n</div></blockquote>\n\nUnless of course they fixed that in the engine, because that is effectively closed-source now. Which, again - is exactly where we are with the MacOS menu issue.<br>\nOh, and also the systemversion as far as MacOS is concerned too.<br>\n<br>\nAs myself and Paul have mentioned many times, this is why we are in favour of externalising everything - moving everything out of the engine as much as possible. So if you need to change something, you don't need the recompile.<br>\nYes, I know you can use my tsystemversion\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put tsystemversion</code></pre></div>\nBut, not everyone may know that.",
+   "id": 9195,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T11:50:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well, unless you look you won't know.<br>\n<br>\nPersonally I use a disposable email each time to have a peep at each commercial release.",
+   "id": 9196,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T12:11:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Dunno what this is meant to do:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3888\" class=\"postimage\" alt=\"SShot 2024-06-21 at 15.15.11.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-06-21 at 15.15.11.png (150.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nThis does nothing:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3889\" class=\"postimage\" alt=\"SShot 2024-06-21 at 15.16.57.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-06-21 at 15.16.57.png (141.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3890\" class=\"postimage\" alt=\"SShot 2024-06-21 at 15.18.41.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-06-21 at 15.18.41.png (142.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhy was I born so beautiful?<br>\n<br>\nDictionary; \"Use the show cards command to do \"flipbook\"-style animation or to display a number of cards quickly to the user.\"<br>\n<br>\nWell, I got a wee, almost undetectable 'flash' from card 2 (a 2 card stack with the second card coloured red).<br>\n<br>\nObviously a load of Bollo at the best of times.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\n<br>\nOr, put another way: let's list 'improvements' that have little or no significance so things look impressive.<br>\n<br>\nI tweaked a hair out of my left ear this morning.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 9197,
+   "notices": [
+    "Last edited by richmond62 on Fri Jun 21, 2024 12:42 pm, edited 3 times in total."
+   ],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T12:15:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "The dictionary would suggest:\n<blockquote class=\"uncited\"><div>Use the show cards command to do \"flipbook\"-style animation or to display a number of cards quickly to the user.</div></blockquote>\nProbably why I never used it.<br>\n<br>\nHaha, ditto.<br>\nCertainly not worth the hassle of trying to pull any part of 9.6.12 apart as far as I'm concerned.",
+   "id": 9198,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T12:25:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9197#p9197\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 12:15 pm</span></cite>\nDictionary; \"Use the show cards command to do \"flipbook\"-style animation or to display a number of cards quickly to the user.\"<br>\n...<br>\nOr, put another way: let's list 'improvements' that have little or no significance so things look impressive.\n</div></blockquote>\nWhat you have is a question: \"Why was the 'show cards' command included?\"<br>\n<br>\nThat command was introduced in very early versions of HyperCard, possibly as early as v1. <br>\n<br>\nIt was seldom used even there. I think it may have been used in \"Inigo Goes Out\", and I've seen it in at least one other stack, but not many.<br>\n<br>\nLater xTalks included it for the sake of completeness, to maximize compatibility with the Mother Tongue.<br>\n<br>\nSuperCard may have included it, and IIRC OMO did.<br>\n<br>\nAnd so did MetaCard when it came along years later in 1992.<br>\n<br>\nIn 2003 MetaCard was acquired and renamed Revolution, since renamed by the same company to become LiveCode. <br>\n<br>\nThe culprit here, if there needs to be one, would be Apple. <br>\n<br>\nImplementation in any later xTalk isn't an \"improvement\" at all, just a good faith effort to reduce pain points when importing stacks from the first xTalk.",
+   "id": 9206,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T15:45:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Looking at my ancient copy of the HC documentation the \"show cards\" command was indeed in v1. I don't remember ever coming across it before and can't conceive of a use for it with or without a number specified.",
+   "id": 9207,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T15:58:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "[/attachment]<blockquote class=\"uncited\"><div>Anyway I can't worry too much about what LC is doing, although I don't think they would break backward compatibility with v9 engine for no good reason. OpenXTalk here is a separate xTalk project now so I'm not going to worry too much if something I do breaks compatibility with LC, although I do want to avoid that if possible.</div></blockquote>\n\nTo get things back on track...<br>\n<br>\nI'm not concerned with LC compatibility for its own sake. What concerns me is the community that's built up over the last 20 years and what might interest someone who's invested time/money/resources/etc in stack development to possibly look at OXT. If the first impression is that things are breaking right from first launch then there are maybe a half dozen of us here who are even going to take a second look.<br>\n<br>\nGiven OXTLite's experiment of stripping the foreground and background colors from all stacks and thus inheriting the colorization from the IDE, here's what 4wdevolution looks like and what it *should* look like<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3896\" class=\"postimage\" alt=\"4wOXTLite.png\"></dt>\n\t\t\t\t\t\t<dd>4wOXTLite.png (16.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div><div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3897\" class=\"postimage\" alt=\"4wNormal.png\"></dt>\n\t\t\t\t\t\t<dd>4wNormal.png (16.84 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhen LC gives up the ghost I'd like to see OXT being the carrier of the flame. (sheesh... any more metaphors I can mix into that?) And to do that I think we need to make as seamless a transition as possible. Yes, there are a lot of system messages being passed around but I don't really see much of a way around that.<br>\n<br>\nSo while I see supporting dark mode as a worthwhile goal I think we should provide the mechanism for it (i.e., Paul's idea of catching the resumeStack message) and then leave it to stack designers whether to support it or not.",
+   "id": 9210,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T16:20:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Um, I don't know if this has been overlooked - but on OXT Lite - have you tried setting appearance themes from either the Preferences &gt; Extras, or via the View menu &gt; Appearance?<br>\nThat way you aren't stripping the foreground and background colors from all stacks and thus inheriting the colorization from the IDE.<br>\n<br>\nOh, and as Linux inherits colours from the underlying OS, that's why the options in Linux are disabled on purpose. (Handled by the system appearance).",
+   "id": 9212,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T16:40:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Ah. You mean this one?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3898\" class=\"postimage\" alt=\"defaultonly.png\"></dt>\n\t\t\t\t\t\t<dd>defaultonly.png (8.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 9214,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T17:00:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, exactly. If you run OXT Lite in MacOS or Windows, you'll be able to choose the light or dark options.<br>\n<br>\nFYI, the IDE will likely spontaneously quit if you switch themes in Linux with it open.",
+   "id": 9215,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T17:01:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "<blockquote class=\"uncited\"><div>FYI, the IDE will likely spontaneously quit if you switch themes in Linux with it open.</div></blockquote>\n\nNote to self...",
+   "id": 9216,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T17:05:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'd probably go the other way and suggest that all stacks should match whatever the rest of the IDE is doing. <br>\nWhatever colour is chosen, which is what happens in OXT Lite. <br>\n<br>\nHowever, what I might think would be worthwhile is having an override. <br>\n<br>\nI could have a custom property set on the stack called \"dontTheme\". If it's set to true, then oxt lite skips it. <br>\n<br>\nThere's lots of custom properties set already as default on new stack creation. Loads involving revGeometry - something I noticed when building my new properties inspector which the standard inspector tries to hide from view. <br>\nHaving a custom property set does not slow it down and won't incur any extra messages being sent.<br>\n<br>\nHowever it would allow you to completely skip theming for any given stack really easily without needing to tweak the ide code. <br>\n<br>\nJust a suggestion.",
+   "id": 9219,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T18:09:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Why I'd go the other way:<br>\n<br>\nI'd want to bring in my set of plugins (I use somewhere around two dozen) from other developers without making them change their stacks to add a custom property. I'd instead want a property that said \"use the IDE theme\". That way we could add it to all the OXT stacks and they'd all follow the theme change, and thirdparty developers would have the option.<br>\n<br>\nBut yes to having a stack custom property.",
+   "id": 9221,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T19:00:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, will definitely implement the custom property thing. <br>\n<br>\nHere's my logic on it. <br>\nIf you were in any other IDE, you'd expect your interface to follow what the rest of the system was doing. You'd expect it to match. (xCode for example) - Apple have been going to great lengths to stamp out custom theming as much as they can for example, as they wanted the programs to match the system.<br>\n<br>\nYou'd only specifically opt-out of following the rest of the system and the matching IDE if you wanted to implement a custom theme. <br>\n<br>\nFor example, like various music synth programs that have a completely custom interface - they've opted out of following the system scheme and purposefully programmed their own interface. These are the exception though, and not the norm.<br>\n<br>\nThis was my logic with the theming. The IDE should match the OS where at all possible (and should at least have an option where the user can choose to match the system theme as closely as possible) - which it does - hence my options of appearance mode choices. You can match the OS (manually), or you can at least test what your stack would look like in light / dark mode. <br>\n<br>\nIf developers want to opt out of that, as a special use case for example like the synth programs I mention above - or even toast / nero, games, anything really... Richmond's Devawriter stack for example... then perhaps I'll simply add an option to that appearance menu the user can choose called \"ignore chosen IDE theme in this stack\". That way you could apply it to <em class=\"text-italics\">your special use case</em> - your tools, where you perhaps always want it in dark mode, as you are [potentially] overriding what the rest of the system and IDE is doing if the user has the rest of the system &amp; the IDE in light mode.<br>\n<br>\nIn the same way that you set an itemdelimiter - you don't automatically assume that its set to , or / instead you intentionally specify it so you know it's set correctly. Same logic with designing an interface? If you want a custom appearance, you'd either set these colours with the inspector or in script, and choose \"ignore chosen IDE theme in this stack\".<br>\n<br>\nIf your stack absolutely had to look the same across all platforms, surely you'd specifically set it that way, rather than gamble that the IDE would set it identically for each platform (because it won't) - consider all the possible themes a linux user might have installed for example.<br>\n<br>\nThat was my reasoning - there was logic to it, I promise  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 9225,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T20:25:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "<blockquote class=\"uncited\"><div>If developers want to opt out of that, as a special use case for example like the synth programs I mention above - or even toast / nero, games, anything really... Richmond's Devawriter stack for example... then perhaps I'll simply add an option to that appearance menu the user can choose called \"ignore default IDE theme in this stack\". That way you could apply it to your special use case - your tools, where you perhaps always want it in dark mode, as you are overriding what the rest of the system and IDE is doing.</div></blockquote>\n\nThat's what I did in my experimental patch to you OXTLite home stack. Set a custom property (uDontSwitchDarkMode but that isn't supposed to be a definitive property name) which if true will ignore the setting. I'd still rather do things the other way around (if the uAllowThemeSwitching or whatever is true then...) because it makes it easier to bring things over from the LC ecosystem, especially stacks I didn't create myself.<br>\n<br>\nBut either way, dispatching a message to whatever stack asking it to switch themes is the way to go. If the stack supports switching then it will, otherwise the message just gets ignored. So it goes.",
+   "id": 9229,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T20:57:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9229#p9229\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 8:57 pm</span></cite>\nI'd still rather do things the other way around (if the uAllowThemeSwitching or whatever is true then...) because it makes it easier to bring things over from the LC ecosystem, especially stacks I didn't create myself.\n</div></blockquote>\n\nWith that situation, here's some more random logic of mine - please don't take offence, this isn't meant to come across as abrupt, ascerbic or terse:<br>\n<br>\nHow many other stacks do you think users will potentially bring over from Livecode? - (A genuine question) especially with it already being potentially incompatible in lots of ways. (They will likely have to make changes to their stacks anyway) - especially as the gap between LC and OXT widens.<br>\n<br>\nWithin that number of stacks being brought over, how many of those that rely on being in dark mode do not have these set in script or via the inspector? Additionally, how many stacks with a custom theme are just relying on it looking that way by a happy accident? - probably none I'd guess as they would have been designed to look a certain way.<br>\n<br>\nIt wouldn't seem unreasonable for a user to have to choose to opt-out of the defaults, rather than opt-in to the defaults. To me, opting out of the defaults (the system theme and the rest of the IDE) makes more sense. No different than when you choose to override the default stack colour, at that point the user has consciously made a decision to go for a non-standard interface.<br>\n<br>\nEdit: Perhaps you can give it a go and see what you think.<br>\n(I'm hoping at the very least, it gives you a way to feel reassured that your stack will look how you set the colours in future).<br>\nAs I'd particularly like to incorporate your work on the script editor, and probably other things in future.<br>\n<br>\nIf you run the updates, it'll take you to build 202406212252 of OXT Lite 1.05 (please quit and relaunch if it doesn't do this for you - <a href=\"https://www.tsites.co.uk/otherstuff/linux-updates.mp4\" class=\"postlink\" rel=\"nofollow ugc noopener\">but it should</a>).<br>\nAfterwards you'll have this new option:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3899\" class=\"postimage\" alt=\"a.png\"></dt>\n\t\t\t\t\t\t<dd>a.png (49.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you have the stack open that you have set specific colours on, then choose this option - you'll get:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3900\" class=\"postimage\" alt=\"b.png\"></dt>\n\t\t\t\t\t\t<dd>b.png (18.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf you say \"Proceed\", then the custom property is set on that stack:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3901\" class=\"postimage\" alt=\"c.png\"></dt>\n\t\t\t\t\t\t<dd>c.png (14.38 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nYou can then add custom colours to your stack - designing your own interface, without OXT Lite attempting to match the IDE / or system theme for it in future.<br>\n<br>\nEdit: just spotted I've mixed my American and UK English spellings of colours in the alert. I wish OXT was localised. I'll go set them both to 'colors' in those dialogs now.",
+   "id": 9230,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T21:08:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "<blockquote class=\"uncited\"><div>Edit: just spotted I've mixed my American and UK English spellings of colours in the alert. I wish OXT was localised. I'll go set them both to 'colors' in those dialogs now.</div></blockquote>  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> <br>\n<br>\nAre you still planning on following the path of setting all the object color properties to empty on compliant stacks? That's the behavior I'd like to quash. I think the actual changing of visible coloration etc should be up to the stack itself, and the only task for the IDE is just to dispatch the message to tell the stack to change. Don't even need a custom property for that.<br>\n<br>\nJust dispatch a \"themeChange\" message to all stacks with true|false or with a theme name and you're done.",
+   "id": 9233,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T22:28:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "To be clear, it only removes custom colours of stacks (the nullify message) if you have it set to default, or if you are on Linux where the system colour theme is adhered to and followed throughout the entire IDE as it's default behaviour. That's not something I added. That's what the engine on Linux does (like any other program), and I wish MacOS and Windows versions of the engine did the same.<br>\n<br>\nI'm just trying to think how I can phrase this in a better way. I'm interested with the various parts of the IDE looking like they belong together. Not one stack that's part of the IDE hardcoded to be white, when the user has chosen dark mode (or even vice-versa).<br>\nLet's say a Mac user has their machine in standard light mode. They open OXT Lite for the first time. The initial impression should be one of consistency. Not \"why are some bits in light mode and some bits in dark mode?\" All various parts of the IDE should at least match.<br>\n<br>\nIf the user is designing a stack with custom colours in mind (I'll use Richmond's devawriter stack as a good example again) where he might have a custom stack colour - because he wanted it set that way, and designed it that way on purpose - then he made a deliberate decision to set the backgroundColor of his stack to something <em class=\"text-italics\">other</em> than the default. This is all well and good. I've got a few stacks / projects where I've purposefully done the same thing. But, I made that conscious decision when I was designing it to go with a non-standard theme. This was an exception, not the norm. The norm would be to inherit the system theme (matching the colours of the system - the same way other programs do).<br>\n<br>\nWith this override option, If you set the override (once) on your stack if you are using a custom interface, then you are good to go. I honestly don't see the issue with that. OXT Lite won't tinker with your colours after that, no matter if you are in default, light or dark mode - because you told it not to with the override...<br>\n<br>\nWhy go through all the stacks in the IDE, specifying them to 'Allow' a change when that's already the default behaviour? The abberation is the niche cases where you'd want something different to the norm, in which case you use the override.<br>\n<br>\nBut it's quarter to midnight here, so probably best I pick this up another time if need be.",
+   "id": 9234,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T22:33:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "Well, there's clear and there's clear.\n<blockquote class=\"uncited\"><div>That's not something I added. That's what the engine on Linux does</div></blockquote>\n\nWhat the linux engine does *not* do is change the properties of applications. Simple inheritance does the trick.<br>\nWhat you're explicitly doing, and what I'm pushing back against, is going through every object of every stack and setting the color properties to empty. If they're already empty in the stacks then theme changing will happen as expected. If not then the stack designer no doubt intended a different visual aspect.<br>\n<br>\nThat's all for now. Get some rest.",
+   "id": 9235,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T23:03:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9235#p9235\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 11:03 pm</span></cite>\n...If not then the stack designer no doubt intended a different visual aspect.\n</div></blockquote>\n\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\">  Yes, that's where they'd set their own visual theme.<br>\nWhere they'd use the override once.<br>\n<br>\nIrrespective, when designing a stack - should it not be able to change it's colours on-the-fly anyway to match what the rest of the system is? For example - the Inspector I'm making, it changes the buttons to light or dark depending on what the background colour which it inherits from the rest of the IDE is. Inheritance only works after all if the object does not have it's own custom colour property, which would override any inheritance.<br>\n<br>\nOr just set everything to a neutral grey of 127,127,127 and be done with it  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 9236,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-06-21T23:08:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1734\" rel=\"nofollow ugc noopener\">mwieder</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=9221#p9221\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Jun 21, 2024 7:00 pm</span></cite>\nBut yes to having a stack custom property.\n</div></blockquote>\n\nSo if it's going to be a stack property but different from 'darkMode' as boolean, I'll remove that. Nothing was ever implemented that actually used it anyway, adding the 'darkMode' property was more or less a proof-of-concept / placeholder for the idea.<br>\n<br>\nA theming or color-oriented library could check for theme changes from the OS level on resume, then if need be it would check all open stacks for this property and send them 'whatever' (systemThemeChanged ? ) message depending on that properties (boolean) value. That was kind of the way I thought it might work. Alternatively it could use a publish/subscribe pattern?",
+   "id": 9438,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-07-02T01:15:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "mwieder",
+   "author_id": 1734,
+   "html": "While I like the publish/subscribe option, I'm in favor of the approach that has the least impact on existing stacks.<br>\nPubsub would require each stack that gets the mode switch message to explicitly subscribe to it.<br>\n<br>\nAnd that's ok if our approach is to send the darkmode switch *only* to stacks that requested it.<br>\n<br>\nI'm fine with\"darkMode\" as the boolean, but I don't really care what we end up calling it.<br>\nThe way I implemented darkMode in PowerTools is just<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on darkMode\n# code goes here\nend darkMode</code></pre></div>\n\nso on resume the home stack could\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dispatch \"darkMode\" to stack &lt;stacknamehere&gt;</code></pre></div>\nwith no boolean needed. Dispatch is nice that way.<br>\nAnd note that parameters could be added to set the foreground/background colors to something else as well.",
+   "id": 9440,
+   "notices": [],
+   "subject": "Re: Tools palette options",
+   "time": "2024-07-02T02:44:22+00:00"
+  }
+ ],
+ "title": "Tools palette options"
+}

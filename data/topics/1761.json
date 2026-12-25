@@ -1,0 +1,117 @@
+{
+ "forum": 28,
+ "id": 1761,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The command\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (true) then \n   put 3 \nelse \n   put 0\nend if\n</code></pre></div>\nin the command execution panel outputs<br>\n3<br>\n0<br>\n<br>\nwhile\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (false) then \n   put 3 \nelse \n   put 0\nend if\n</code></pre></div>\ngives empty output.<br>\n<br>\nAs a mouseUp handler in a button the two scripts give the correct outputs, namely <br>\n3<br>\nin the true case, and<br>\n0 <br>\nin the false case.<br>\n<br>\n[Tom: where would you like bug reports to go?]",
+   "id": 18768,
+   "notices": [],
+   "subject": "if then anomaly",
+   "time": "2026-01-08T12:38:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Here is fine. Let me try a few tests...",
+   "id": 18771,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T12:43:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So I gave it a condition to test against, something like this in a new button:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   if (the name of me contains \"dog\") then\n      put 3\n   else\n      put 0\n   end if\nend mousedown</code></pre></div>\n\nAs expected, it returns 0 until I name the button \"dog\"",
+   "id": 18772,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T12:45:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I then tried a false condition for it to evaluate:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   if (the foregroundColor of me is not \"255,0,0\") then\n      put \"false\"\n   else\n      put \"true\"\n   end if\nend mousedown</code></pre></div>\n\nreturns \"false\" as I'd expect.<br>\n<br>\nCan you provide an example of what condition inside the brackets you are testing for?",
+   "id": 18773,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T12:47:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "If you are running full if, else statements in the message box, the message box is designed to process each line of script at a time, not with follow-on if/else statements.<br>\n<br>\nSo while you can do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the time into myVar\nput char 1 to 2 of myVar</code></pre></div>\n(because each one of these lines are parseable)<br>\n<br>\nHowever, what the message box is seeing is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (the name of this card contains \"card\") then</code></pre></div>\n\nthat makes no sense as a single-line command, so it would fail. Then the next line in the message box is parsed as:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"name of this card contains 'card' phrase.\"</code></pre></div>\nThat would make sense, but you'd end up with end if and else lines on their own, which again makes no sense to the message box.<br>\n<br>\nYou can test for conditional commands in the message box by making them single line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (the name of this card contains \"card\") then put \"name of this card contains 'card' in it's name.\"</code></pre></div>\nThat would work too, since this is valid syntax.<br>\n<br>\nThis is why it works in a button (or any other object), because it's within a handler.<br>\nThe handler is executed in the <strong class=\"text-strong\">on</strong> and <strong class=\"text-strong\">end</strong> statement as a block, so it knows that commands may follow on from line to line. There's no handler <strong class=\"text-strong\">on</strong> and <strong class=\"text-strong\">end</strong> in the message box, so it doesn't know to treat it as an entire continuous command block.",
+   "id": 18776,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T12:54:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18768#p18768\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jan 08, 2026 12:38 pm</span></cite>\nThe command\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (true) then \n   put 3 \nelse \n   put 0\nend if\n</code></pre></div>\nin the command execution panel outputs<br>\n3<br>\n0<br>\n<br>\nwhile\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (false) then \n   put 3 \nelse \n   put 0\nend if\n</code></pre></div>\ngives empty output.<br>\n<br>\nAs a mouseUp handler in a button the two scripts give the correct outputs, namely <br>\n3<br>\nin the true case, and<br>\n0 <br>\nin the false case.<br>\n<br>\n[Tom: where would you like bug reports to go?]\n</div></blockquote>\nHow are you invoking \"the command\"? In a mousedown handler in a button, it makes sense, and works correctly, right?<br>\nWhat's the code around \"the command\" (which doesn't have a handler definition we can see) look like?",
+   "id": 18777,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T12:57:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "You could do it in a very convoluted way if you really wanted to via the message box, via the do command (so that it's processed as a single block by the condition evaluator):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"if (item 1 of the mouseloc &lt; 400) then\" &amp; return &amp; \"put 'mouse less than 400 pixels from edge'\" &amp; return &amp; \"else\" &amp; return &amp; \"put 'mouse more than 400 pixels from edge'\" &amp; return &amp; \"end if\" into myscript\nreplace \"'\" with QUOTE in myscript\ndo myscript</code></pre></div>\n\n(This kind of thing shows you that It's actually parsing and interpreting things as proper xtalk with precedence)<br>\n<br>\nBut quite frankly, easier to put it all in a button script?",
+   "id": 18778,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T13:03:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks for the explanation. I assumed multiline commands all worked (as per your example). But the single line form of an if-then statement\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if (true) then put 1 else put 2</code></pre></div>\nisn't acceptable syntax in webtalk. Similarly a switch statement (tho repeat statements work)<br>\nWhich rather  detracts from the usefulness of the execution pane (IMHO) eg for running a quick test on the status of objects.<br>\n<br>\n Not a big deal since as you say you can make a button as a workaround tho I might ungenerously call it a hack (since you then have to remember to remove the button). Actually a way of implementing the execution pane would have been to put the text into a script and then use doScript, as per your \"convoluted\" form, would it not? I guess that is what I expected, since that's what I do in my \"log\" substack which I always include in my apps for debugging.",
+   "id": 18799,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-08T21:06:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, essentially the message box in webtalk is very similar to the \"single line message box\" in OXT Lite.<br>\nWhat you are really after is a \"multi line message box\", like what we have in the legacy IDE (second tab on message box):<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8781\" class=\"postimage\" alt=\"multi-line.png\"></dt>\n\t\t\t\t\t\t<dd>multi-line.png (16.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've only implemented the \"single message box\" so far in webtalk, but could look at doing a multi-line one, given time.",
+   "id": 18806,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-09T08:28:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Seemed to me there is not much point in having single line execution (which confusingly accepts multiple single lines) if a multiline interpreter could be available. So I  just had a look at the implementation of the Run button. I suppose I was naively expecting that you could use webtalk scripting such as \"doscript\" within the code for the IDE itself so it would be easy to just call doscript on the msg box text. But I see that it uses js to split the message box into lines and then parse each line (BTW with a hardcoded list of recognised commands !?!? Is that a good idea?), then send to a command interpreter. hmm. so wouldn't it be possible ... Well, it's not important, I don't want to distract you from more immediate tasks.<br>\n<br>\nQuestion: I presume the ultimate aim is for webtalk to be able to create a \"standalone\" from a .wts stack, ie a web site with an index.html  which displays the stack together with supporting css, js, fonts etc files, so a user can run the stack without the IDE ?",
+   "id": 18859,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-01-10T22:49:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=18859#p18859\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 10, 2026 10:49 pm</span></cite>\nQuestion: I presume the ultimate aim is for webtalk to be able to create a \"standalone\" from a .wts stack, ie a web site with an index.html  which displays the stack together with supporting css, js, fonts etc files, so a user can run the stack without the IDE ?\n</div></blockquote>\n\nAnother thing I should have replied to:<br>\nYou can use\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>saveasstandalone</code></pre></div>\nin the message box, and that will generate you a standalone html file. It really only works when you are running via the \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>cd path-to-webtalk &amp;&amp; python3 -m http.server --cgi 8000</code></pre></div>\nmethod.",
+   "id": 21102,
+   "notices": [],
+   "subject": "Re: if then anomaly",
+   "time": "2026-03-29T08:42:20+00:00"
+  }
+ ],
+ "title": "if then anomaly"
+}

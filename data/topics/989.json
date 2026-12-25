@@ -203,6 +203,138 @@
    "notices": [],
    "subject": "Re: keyDown, keyUp, headBang",
    "time": "2024-03-20T15:21:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7511#p7511\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 20, 2024 3:13 pm</span></cite>\nI think the duplicate has gone, not sure what that was all about. <br>\n<br>\nAll I was getting at, is it's going to be additional work to support various other controllers, not just a plug-n-play situation.\n</div></blockquote>\nOK, no worries.<br>\nAnd yeah... No we can't support <em class=\"text-italics\">ANY</em> device that's connected <em class=\"text-italics\">automatically</em>, I don't know of anything that can do that. The point I want to get across here is that <em class=\"text-italics\">WE CAN</em> build a database of commonly available devices (like popular game console controllers) and have it auto-load mappings for those that it does recognize, and if any one wants to contribute a mapping for their obscure controller or generic adapter so that we can add it to such a database, that would be great too. And we can have a few generic mappings too, like 'Three Button Mouse' or \"Dual Analog Stick Game Controller\" acting as templates, which can then be copied and tweaked into a new, more device specific mapping, and save it or added to our controller database.",
+   "id": 7515,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T15:37:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Also  'Plug-and-Play' really just means that it's a class compliant device, doesn't it? Such as device can be used with generic class driver built into the OS. Many Game Controllers, adapters and a lot of MIDI to USB adapter/cables are like that as well.",
+   "id": 7517,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T15:46:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I think I'm going to test it out on Linux (since I only extensively tested on Mac &amp; Windows) and add it to OXT DPE. It's a small library and I think it could be a feature that appeals to other tinkerers.",
+   "id": 7519,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T15:51:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Let me try to explain EXACTLY what my 'problem' is (no, not that problem, nor that problem, nor that one either  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  ), with regard to peripheral devices.<br>\n<br>\nI shall use as an example my Genesis Thor 100 rgb (which is, as someone remarked, a bit outdated: so, hell, am I, and I picked it up very cheaply indeed because I did NOT want the latest 'thang' to play games with, but a 'thing on the left' to stop wrist cramp) as it is the peripheral that happens to be connected to the computer I am sitting in front of at the moment.<br>\n<br>\nSo:<br>\n<br>\n1. If I hit the 'Q' button on the gamepad I get a 'q' sent to my OXT stack.<br>\n<br>\n2. If I hit the 'Q' button on my keyboard I get a 'q' sent to my OXT stack.<br>\n<br>\nNo prizes for that one!<br>\n<br>\nHOWEVER, what I wonder about is whether there could be a way inwith the OXT IDE to work out whether that 'q' signal was originating in the gamepad  or the keyboard.<br>\n<br>\nIF there were a way to detect where the 'q' originated one could set up a series of \"macro\" commands/functions in a stack so that Chummy playing the game one has authored in one's stack could, for the sake of argument, control the movement of the \"zombies\" with the gamepad, while using the matching keys on the keyboard for something quite different.<br>\n<br>\nMany gamepads come with software to set up macros (my Belkin Nostromo n30 and n50 cam with this software for Macintosh 32-bit), but they tend to be confined to one or two operating systems (my Genesis Thor 100 has a set up thing for Windows 8 only): and an end-user will not necessarily set their device's macros up the way the programmer of the OXT game wants.",
+   "id": 7520,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T16:02:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7520#p7520\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 20, 2024 4:02 pm</span></cite>\nHOWEVER, what I wonder about is whether there could be a way inwith the OXT IDE to work out whether that 'q' signal was originating in the gamepad  or the keyboard.\n</div></blockquote>\n\nIF that Genesis Thor 100 thing is an HID class device, then it should show up in the Demo stack when it gets the HID device list, you then use the device ID/name of device from that list to poll the desired device, and then you should be able to use the library to isolate it's signals and to be able to respond to its signals (to trigger macros or send MIDI data or whatever you want) separately from your main keyboard's signals.<br>\nOther than that I don't think there's another way to do it for non-class compliant devices, and you'll need the driver for that device (that could be why it was so cheap <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";-)\" title=\"Wink\"> ) There could be some other method that I don't know about, like polling some IO pipes or Mach Port with the operating system.<br>\n<br>\nI had to give up an excellent M-Audio sound / MIDI card for the same lack of continued support reason, I should have kept that for my classic rig. I did find an Free OpenSource replacement driver for my 20+ year old 2x2 MIDI to USB adapter though!",
+   "id": 7524,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T16:17:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "The Thor thing was so cheap because here in Bulgaria the type of people who play computer games are desperate to be the leaders of fashion: and I found the Thor thing \"somewhere smelly round the back\" of the store (i.e. on a shelf labelled 'old stock').<br>\n<br>\n<a href=\"https://youtu.be/nxTnJPIl20U\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/nxTnJPIl20U</a><br>\n<br>\nWhoops:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3035\" class=\"postimage\" alt=\"Screenshot 2024-03-20 at 18.31.42.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-03-20 at 18.31.42.png (25.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 7527,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T16:30:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7527#p7527\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Mar 20, 2024 4:30 pm</span></cite>\nThe Thor thing was so cheap because here in Bulgaria the type of people who play computer games are desperate to be the leaders of fashion: and I found the Thor thing \"somewhere smelly round the back\" of the store (i.e. on a shelf labelled 'old stock').<br>\n<br>\n<a href=\"https://youtu.be/nxTnJPIl20U\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://youtu.be/nxTnJPIl20U</a><br>\n<br>\nWhoops:<br>\n-<br>\nScreenshot 2024-03-20 at 18.31.42.png\n</div></blockquote>\n\nWell yeah, the Extension module needs to be installed or dynamically loaded before its functions can be called. If the library is installed and/or loaded you still have to call a function that initializes it and scan for available HID devices. Even if this was integrate into the IDE, I probably wouldn't want it to actually load and initialize the library unless it was actually being called by a script.<br>\n<br>\nI should also point out that some devices may show up more than once but with different HID profiles. For example a Game Controller with dual analog sticks might have a 'mode' button in the middle, that changes the profile and the analog sticks send a diifferent signal than if that mode button is off. With something like your Genesis Thor 100 device (assuming it is an HID Device) the lettered keys might show up as a keyboard device while the thumb trackball shows up as a mouse or pointing device.",
+   "id": 7534,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T19:16:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I don't think there's anything wrong with using old or cheap generic devices if they do what you need them to do.<br>\nI have a few old/ odd devices I've picked up over the years, wireless keyboard+trackpads in particular, like these cheap wireless mini handheld keyboard/trackpad controllers, I've used them for keyboard input for Android/Smart TVs and with my Arcade cabinet (for when it drops down into an OS/file browser or opens a web Browser window)<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3036\" class=\"postimage\" alt=\"HandheldMicroKeyboard.jpg\"></dt>\n\t\t\t\t\t\t<dd>HandheldMicroKeyboard.jpg (181.56 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI also have two larger keyboard+trackpad devices from Logitech.",
+   "id": 7536,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-20T19:27:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "No; of course there is nothing wrong with that: I am now at work with a Belkin Nostromo n52 connected to my 2018 Mac Min running MacOS Sonoma, and I am typing this on one of about 8 Mac Pro Keyboards from 2002 that I own, and, to my mind, are the best Apple keyboards after the end of ADB connexions.<br>\n<br>\nI used to have 2, but my younger son \"stole\" one to use as a controller on his DJ rig at a series of concerts in a WWII bunker on Cramond Isle in Scotland.<br>\n<br>\nAs there is no driver for the Belkin n52 for any 64-bit-only MacOS, the keyDowns are this:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3037\" class=\"postimage\" alt=\"SShot 2024-03-21 at 12.16.19.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-03-21 at 12.16.19.png (53.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhich is effectively useless, as those keys are \"right there\" on my keyboard.<br>\n<br>\nFrankly the ONLY reason I have the n52 connected at the moment is far \"farting around\" to see what I can do with OXT.<br>\n<br>\nI really have a quite violent urge to find the person(s) who thought up the idea of<strong class=\"text-strong\"> planned obsolescence</strong> and do something really horrible to them.<br>\n<br>\nOf course: IFF one can differentiate keyDowns from the n52 and the keyboard a lot of \"fun\" can follow.<br>\n<br>\nThis thing, at least, yields the arrow keys:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3038\" class=\"postimage\" alt=\"wobbler.png\"></dt>\n\t\t\t\t\t\t<dd>wobbler.png (30.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nAlthough, as I have amply demonstrated here and 'over there' many times: xTalk and arrowKeys are not always the best combination in games.<br>\n<br>\nThe orange button is the equivalent of CTRL on MAc.",
+   "id": 7546,
+   "notices": [
+    "Last edited by richmond62 on Thu Mar 21, 2024 10:42 am, edited 1 time in total."
+   ],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-21T10:00:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Looking at the n52 manual (only any good for a driver that worked for 32-bit Macs) I am green with envy:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3039\" class=\"postimage\" alt=\"SShot 2024-03-21 at 12.38.07.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-03-21 at 12.38.07.png (304.13 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nIf one could set things up something like that, so whenever Chummy connected their \"whatever\" gamepad to their computer it could be used to send a different set of signals to an OXT standalone from the signals sent by the keyboard . . .<br>\n<br>\n<a href=\"https://archive.org/details/manualzilla-id-7381877\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://archive.org/details/manualzilla-id-7381877</a><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3040\" class=\"postimage\" alt=\"SShot 2024-03-21 at 12.48.09.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-03-21 at 12.48.09.png (56.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 7547,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-03-21T10:41:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=7547#p7547\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Mar 21, 2024 10:41 am</span></cite>\nLooking at the n52 manual (only any good for a driver that worked for 32-bit Macs) I am green with envy:<br>\n-<br>\nSShot 2024-03-21 at 12.38.07.png<br>\n-<br>\nIf one could set things up something like that, so whenever Chummy connected their \"whatever\" gamepad to their computer it could be used to send a different set of signals to an OXT standalone from the signals sent by the keyboard . . .<br>\n<br>\n<a href=\"https://archive.org/details/manualzilla-id-7381877\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://archive.org/details/manualzilla-id-7381877</a><br>\n-<br>\nSShot 2024-03-21 at 12.48.09.png\n</div></blockquote>\n\nApparently, based on the manual link you posted, on this page: <a href=\"https://archive.org/details/manualzilla-id-7381877/page/n9/mode/2up\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://archive.org/details/manualzilla ... 9/mode/2up</a> ... this Belkin thing <em class=\"text-italics\">IS</em> an HID device, so you could totally use the HIDAPI extension to map it's signals in OXT to input alternate characters, trigger scripts, whatever.<br>\n<br>\nHowever, I can NOT make the mappings for you because I don't own that device (and I can't even find a used one for sale).",
+   "id": 8502,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-05-06T22:21:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Lots of Belkin Nostromo n52s here:<br>\n<br>\n<a href=\"https://www.ebay.com/sch/i.html?_from=R40&amp;_trksid=m570.l1313&amp;_nkw=Belkin+Nostromo+n52&amp;_sacat=0\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.ebay.com/sch/i.html?_from=R ... 2&amp;_sacat=0</a><br>\n<br>\nWow: 8 bucks.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 10814,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-09-10T16:50:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Again... this cross-platform Extension I wrote wraps HIDAPI, it supports<strong class=\"text-strong\"> ALL HID devices., including ALL HID gamepads</strong>.<br>\nIt's also the <strong class=\"text-strong\">ONLY</strong> way that I know of to differentiate between signals from multiple alpha-numeric keyboards (or similar) in OXT (or LiveCode).<br>\n<a href=\"https://www.youtube.com/watch?v=UElNxSq7r9k\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.youtube.com/watch?v=UElNxSq7r9k</a><br>\n<br>\nApparently it needs an update for macOS Sonoma, since the underlying HIAPI library was compiled long ago (on Mohave).",
+   "id": 10817,
+   "notices": [],
+   "subject": "Re: keyDown, keyUp, headBang",
+   "time": "2024-09-12T03:04:01+00:00"
   }
  ],
  "title": "keyDown, keyUp, headBang"

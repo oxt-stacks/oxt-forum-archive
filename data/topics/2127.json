@@ -1,0 +1,119 @@
+{
+ "forum": 28,
+ "id": 2127,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have found issues when if, else and nested combinations of these are scripted:<br>\n<br>\nYou can try it yourself <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/testing-repeats-and-such.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10949\" class=\"postimage\" alt=\"Screenshot 2026-08-10 at 21.15.59.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-10 at 21.15.59.png (283.76 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI predict that tests 3, 4, 5, 6, 7, 10, 13 and 15 will fail.<br>\nI'm working on this now. These are designed to trip Webtalk up with an aim to making it better.",
+   "id": 23696,
+   "notices": [],
+   "subject": "issues with complex nesting...",
+   "time": "2026-08-10T20:17:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "All fixed.<br>\nAll fixed by bug fixing approx 40 lines in the interpreter.js (Webtalk \"engine\" -- although the actual \"engine\" is the browser to be more exact). This will be in v260 when released.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10950\" class=\"postimage\" alt=\"06.56.gif\"></dt>\n\t\t\t\t\t\t<dd>06.56.gif (150.89 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23699,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-11T07:04:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "not sure you might have broken something ... I had code that was working, now doesn't, giving a nonsense error<br>\n<br>\nYou won't be able to run the following code, which is a snippet, so don't try to understand what it is doing, just look at the syntax of nested if, repeat, switch, if , else\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>      if (tRank&lt;&gt;13) then\n         put tRank-1 &amp; comma &amp; tRank+1 into tRanks\n         repeat for each item aRank in tRanks\n            put (item aRank of kPips) &amp; tSuit into tTarget\n            put tTargets[tTarget][tCard] is empty into tNotPrevDone\n            if tNotPrevDone then       -[color=#FF0000]--&gt; parser complains about this[/color]\n               put \"tCard\" &amp;&amp; tCard &amp;&amp; tTarget -- debug\n               put the site of control tTarget into tTargetSite\n               put topCard(tTargetSite)=tTarget into tFound\n               if tFound then\n                  put the uTag of control tTarget into t2\n                  add 1 to tNumFound\n                  put tCard &amp; comma &amp; tTarget into tTargets[tNumFound]\n                  put char 1 of tTargetSite into tTargetType\n                  put \"tTargetType\" &amp;&amp; tTargetType\n                  switch tTargetType\n                     case \"T\"\n                        put t1 &amp;&amp; \"⬄\" &amp;&amp; t2 into tText\n                     case \"A\"\n                        put \"case A\"\n                        put (aRank=tRank+1) into B\n                        put \"B\" &amp;&amp; B\n                        if B then\n                           put t2 &amp;&amp; \"⇩\" &amp;&amp; t1 into tText\n                        else\n                           put t1 &amp;&amp; \"⇳\" &amp;&amp; t2 into tText\n                        end if\n                        put \"done\"\n                        break\n                     case \"K\"\n                        put (aRank=tRank-1) into B\n                        if B then\n                           put t2 &amp;&amp; \"⇩\" &amp;&amp; t1 into tText\n                        else\n                           put t1 &amp;&amp; \"⇳\" &amp;&amp; t2 into tText\n                        end if\n                        break\n                  end switch\n                  put tText into tTargets[tCard][tTarget]\n               end if\n            end if\n            \n            \n         end repeat\n      end if\n</code></pre></div>\n the formatter thinks it is OK - if, else, switch and case statements all indent correctly<br>\nsyntax and logic look OK to me<br>\nI have gone out of my way to replace all \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>if &lt;complicated boolean expresson&gt; then\n</code></pre></div>\nwith\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put &lt;complicated boollean expresson&gt; into tBoolean\nif tBoolean then\n</code></pre></div>\n\nThe error reported is\n<blockquote class=\"uncited\"><div>\nError executing line 17: end if Malformed if statement: then command contains \"else\". Use a block if statement instead: if tNotPrevDone then<br>\n  ...<br>\nelse<br>\n  ...<br>\nend if<br>\nError in Find move refreshFindMoves handler: Malformed if statement: then command contains \"else\". Use a block if statement instead: if tNotPrevDone then<br>\n  ...<br>\nelse<br>\n  ...<br>\nend if<br>\nError executing line 10: end if Malformed if statement: then command contains \"else\". Use a block if statement instead: if tNotPrevDone then<br>\n  ...<br>\nelse<br>\n  ...<br>\nend if<br>\nError in Find move mouseUp handler: Malformed if statement: then command contains \"else\". Use a block if statement instead: if tNotPrevDone then<br>\n  ...<br>\nelse<br>\n  ...<br>\nend if\n</div></blockquote>\nwhich just seems to be nonsense - there is no else for that particular if. Unless it is looking at the wrong \"else\". BTW the switch stuff is in there because I was trying to avoid nested if then else statements which had previous been causing crashes!",
+   "id": 23824,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T01:21:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "addendum: if I remove the \"else\" lines in side the switch statement it works (not doing what I want, but not giving an error)<br>\nSo the parser must be thinking that else inside the if inside the switch belongs to the outermost if statement.",
+   "id": 23826,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T03:12:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have never seen a SWITCH case like that in xTalk.<br>\n<br>\nswitch XYZ<br>\n   case 123<br>\n      do whatever<br>\n   break<br>\n   case 456<br>\n      do something else<br>\n   break<br>\n   default<br>\n     do something different to the cases above<br>\nend switch<br>\n<br>\nNo need to use 'else' at all.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 23827,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T04:00:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just looking at your script now, the first thing that stands out at me is the second - missing from what looks like a comment:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11000\" class=\"postimage\" alt=\"Screenshot 2026-08-16 at 07.50.26.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-16 at 07.50.26.png (92.22 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust pasting this into OXT Lite to check to see what your expected result is...<br>\n<br>\nThe next error is I assume because tRank doesn't have a number in this script.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11001\" class=\"postimage\" alt=\"Screenshot 2026-08-16 at 07.53.01.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-16 at 07.53.01.png (18.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIf I put a number into tRank first, then no error.",
+   "id": 23828,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T06:51:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just to confirm, as this looks like it's to do with your playing card pack sorting script, you have this line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the site of control tTarget into tTargetSite</code></pre></div>\nIs \"site\" supposed to be \"suite\"?<br>\nNot that it matters, it's just that I'm trying to recreate the bare minimum to test out your script.",
+   "id": 23829,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T07:14:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think I understand your script correctly, and have put the minimum controls on the card to get it to function.<br>\nI've made a test stack <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville-nested-if-collection.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nOutput is:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tCard JH AH\ntTargetType A\ncase A\nB false\ndone\ntCard JH 3H</code></pre></div>\n\nI hope <strong class=\"text-strong\"><em class=\"text-italics\">I'm</em></strong> interpreting your script correctly, never mind the <em class=\"text-italics\">interpreter</em> interpreting your script correctly!<br>\nI might have the entire wrong end of the stick.<br>\n<br>\nThe red herring you were seeing with the interpreter shouting about \"must be in a block\" statement:<br>\n<br>\nThe --... is stripped as a comment before the if-handler ever spotted it, and if tNotPrevDone then it correctly parses as a <em class=\"text-italics\">block if</em> statement. The actual failure (sorry to use the word 'actual' there Richmond) is the else of the inner \"if B then ... else ... end if\". This error is flagged when the \"outer if\" is executed. (It's complex)<br>\n<br>\nThe reported \"line 45: end if\" is just where executeIf happens to be called for the outer if. (so it was flagged incorrectly).<br>\n<br>\nThe bug in my interpreter here is a 4 line fix:<br>\nThe interpreter covers single-level if...else inside repeat, but I had not factored in what happens if a user does a nested if-with-else inside repeat (which is exactly the bug pattern). This is now hopefully live in the online version and the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling release</a>.",
+   "id": 23832,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T07:37:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nNo need to use 'else' at all\n</div></blockquote>\n\nEh?? the condition for the if statement within that case statement had nothing to do with the  switch parameter. <br>\n<br>\nI suppose I \"could\" rewrite it by some contortion of the switch parameter... but that is not point of the bug anyway.<br>\n<br>\nThe comment missing the second dash - I added that after I pasted it into the  forum post, it was not in the original code.<br>\n<br>\nNo not suite or suit but site --- as I said, no point in trying to understand what the code is trying to do, it is just a snippet using a lot of stuff from outside. That does of course make it difficult for you to isolate the error - but definitely the problem was the parser seeing the else from a nested if statement, and thinking it was a misplaced else from the outside if.",
+   "id": 23835,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T09:41:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I often make models of embedded IF statements on the table with LEGO rods: it is then relatively easy to see which ELSE belongs where, and, if necessary shuffle things around.<br>\n<br>\nI honestly don't know why you have to apologise for using 'actual'.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 23836,
+   "notices": [
+    "Last edited by richmond62 on Sun Aug 16, 2026 12:19 pm, edited 1 time in total."
+   ],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T09:47:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "All fixed. Thanks (and congrats on winnowing the chaff to get to the crux of the problem)",
+   "id": 23837,
+   "notices": [],
+   "subject": "Re: issues with complex nesting...",
+   "time": "2026-08-16T10:47:46+00:00"
+  }
+ ],
+ "title": "issues with complex nesting..."
+}

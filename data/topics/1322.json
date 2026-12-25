@@ -203,6 +203,276 @@
    "notices": [],
    "subject": "Re: A safety net",
    "time": "2025-01-18T17:32:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13289#p13289\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 5:32 pm</span></cite>\nNot entirely convinced.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">\n</div></blockquote>\n\nPlease go back and re-read <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=13282#p13282\" class=\"postlink\" rel=\"nofollow ugc noopener\">this previous post</a>.<br>\nTry opening <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=13260#p13260\" class=\"postlink\" rel=\"nofollow ugc noopener\">the stack in this post</a>, turning ON \"Suppress messages\", so messages are supposedly \"Suppressed\", then open the stack \"script run tests.oxtstack\"\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6093\" class=\"postimage\" alt=\"2025-01-18-17-48-04.png\"></dt>\n\t\t\t\t\t\t<dd>2025-01-18-17-48-04.png (21.11 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBesides which, you'll find IDE scripts don't get run properly with suppress messages turned on either.<br>\n<br>\nOr even better, turn on \"Suppress messages\" and open this stack. (I promise it does nothing nasty <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> )\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=6098\" rel=\"nofollow ugc noopener\">suppress-test.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(783 Bytes) Downloaded 397 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nBut that's the point, you <strong class=\"text-strong\"><em class=\"text-italics\">shouldn't have to trust</em></strong> (or take the gamble) that there's nothing nasty in stacks.<br>\n<br>\nIf you want to see how it works, hold shift key while you open the stack. This will prevent the quit message from triggering, and then look at the script of group 1 on the first card.<br>\nPerhaps LC just forgot about the preOpenControl and OpenControl handlers??  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_confused.gif\" width=\"15\" height=\"17\" alt=\":?\" title=\"Confused\"> - But this remains a way to run script with the \"Suppress messages\" turned on, as you can see.",
+   "id": 13290,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T17:40:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<a href=\"https://forums.livecode.com/viewtopic.php?f=7&amp;t=39557&amp;p=233059#p233059\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://forums.livecode.com/viewtopic.p ... 59#p233059</a><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>...\nlock messages\ngo stack \"path/to/stack.livecode\"\n...</code></pre></div>",
+   "id": 13294,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T20:02:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Nice try, and thanks for your input Klaus, but...<br>\nlots of messages are also fired when closing the stack. It does not suppress these after being opened, so again - these are all areas where malicious scripts could be run from:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6101\" class=\"postimage\" alt=\"close-but-not.png\"></dt>\n\t\t\t\t\t\t<dd>close-but-not.png (221.83 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 13295,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T20:21:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "However, perhaps a combination of both techniques.<br>\nLock the messages before opening the stack, open the stack, then immediately set the suppress messages to true... that might be worth a go...<br>\n<br>\nYes, that combination of both techniques works. I adapted (made a copy &amp; modified) the \"Suppress Messages\" function a bit to suit my needs. (It will display a confirmation window and explanation of what it's done and why it's done it).<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=6102\" class=\"postimage\" alt=\"works.png\"></dt>\n\t\t\t\t\t\t<dd>works.png (45.28 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe snag with that though, is that it leaves the IDE in a bit of a precarious / disabled state with the messages suppressed. It clears the frontscripts, the backscripts and the pendingmessages - and this also means that lots of things start to just not function across the IDE until messages are resumed (Unsuppressed) - better than needing a restart of the IDE, as this can all be resumed by:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revIDEToggle \"Suppress Messages\" -- run it again to turn everything back on</code></pre></div>\n\nwhich does:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revInternal__UnloadLibrary \"revNoMessagesLibrary\"\nput false into gREVSuppressMessages</code></pre></div>\n(then restores the frontscripts and backscripts as to how they were when the IDE loaded).",
+   "id": 13296,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T20:26:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So the short version is:<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Approach A:</span></strong><br>\nBuild in numerous mechanisms to lock the messages, load the stack, toggle the suppress messages to ON, display a dialog explaining how these changes stop parts of the IDE working, explain that some features may not be available (even middle-clicking to change the cursor is disabled because the frontscripts are unloaded), the message box stops working fully, most of the menuitems stop working, the preferences window doesn't save changes, the tools palette breaks when it's sections are adjusted, the message watcher is borked (obviously - no messages), the lessons stack won't load, the About stack won't load, neither will the updater, internal messages stop getting sent and received by the revIDELibrary, and the dictionary won't load.... there's probably more.<br>\n<br>\nSo, not being funny, but nope!<br>\n<br>\n<strong class=\"text-strong\"><span style=\"text-decoration:underline\">Approach B:</span></strong><br>\nRead the binary data of the stack without opening it, and show a window with the entire script in.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> <br>\n<br>\nApproach B has my vote. <br>\n<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\">",
+   "id": 13297,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-18T20:54:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "One thing that is worth reflecting on, is that if xTalk stacks are potentially so dangerous, why:<br>\n<br>\n1. Does it not seem to have been spotted (&amp; acted on) in the last 20 years?<br>\n<br>\n2. Have people 'over there' been merrily opening everyone's stacks for years without \"a condom\"?",
+   "id": 13298,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T08:58:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Haha, probably a bit of both.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13298#p13298\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 8:58 am</span></cite>\n1. Does it not seem to have been spotted (&amp; acted on) in the last 20 years?\n</div></blockquote>\n\nThe engine is a product of it's time. For example, any modern IDE which is capable of making changes to files on disk (outside the project files you are directly editing), will always prompt you with an \"Are you sure you want to allow this\" type warning.<br>\n<br>\nThe LCC / OXT IDE is different from most as it can be modified inside of itself to do/be whatever you want. In that respect it's a bit unique. Although this is brilliant for us, and gives us the flexibility to tweak it how we want - it does that regardless of what change you want to make. (malicious changes included).<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13298#p13298\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 8:58 am</span></cite>\n2. Have people 'over there' been merrily opening everyone's stacks for years without \"a condom\"?\n</div></blockquote>\nYes, although Klaus does elude to it here that he takes some precautions, they are not nearly enough to stop any malicious script getting through alone. He mentions he's been using that method for 20+ years - I think the \"security through obscurity\" comes to mind. The fact that it's all so niche, isn't seen as a target for something that can be readily exploited easily - that's probably the reason it's not been done.<br>\n<br>\nDoesn't mean we should stick our heads in the sand and ignore it. In fact, quite the opposite.<br>\n<br>\nNow, you are going to think I'm on my mac-bashing trip again here - but hear me out.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\nOn Windows and Linux, if you want to make a change to the files in the IDE, you have to edit things with elevated permissions. This puts up the box asking for permissions (UAC prompt on Windows, Authentication on Linux).<br>\nOn MacOS though, because you can install (drag) the application to any folder (one that might be writable, like your desktop or home folder), you have permissions to edit these \".livecodescript\" files easily. (it inherits the permissions from the parent folder, meaning they are writable).<br>\nGiven then that ANY program can edit the .livecodescript file (such as \"home.livecodescript\") as they are just text files, ANYTHING could be tacked onto that file and saved on MacOS without the user's knowledge. (I've just done this with an innocuous looking applescript on MacOS 14 as a proof of concept). I can add whatever destructive shell command or IDE function (recursively destroying stacks in the IDE if I want) without so much as a popup appearing.<br>\n<br>\nSo, I think it's better that the IDE on MacOS be placed in /Applications (Sorry: /System/Applications - as mentioned with Apple's hidden directory mask changes) - but having these directories 'world-writable' which are executable by the IDE is just asking for problems in the modern age of people looking to exploit things.<br>\n<br>\nPerhaps I'm worrying, but if the OXT IDE ever gains wider use, it can easily become a vehicle for malware delivery really simply. What's the old saying.. \"it takes 10 years to get a good reputation, 10 minutes to get a bad one\". Once it gets thought of as a PUP (Potentially unwanted program), then that's the end of the engine and IDE as we know it.<br>\n<br>\nAs I say, preventing these files being user writable without explicitly asking for permissions would be a step towards that on MacOS, as they are in Linux and Windows - if you don't install to a location that is writable by any process of course.",
+   "id": 13299,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T09:25:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "OK: Loud and clear.<br>\n<br>\nBUT: how are you going to<br>\n<br>\n1. enforce Mac users to bung OXT in /system/applications?<br>\n<br>\n2. get an app that is NOT made by Tim Cook and his merry men to be allowed in that folder?",
+   "id": 13300,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T09:37:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13300#p13300\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 9:37 am</span></cite>\n1. enforce Mac users to bung OXT in /system/applications?\n</div></blockquote>\nThat's relatively easy, by writing an Applescript which prompts the user to install it in /Applications and asks for user permission to do so. <br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13300#p13300\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 9:37 am</span></cite>\n2. get an app that is NOT made by Tim Cook and his merry men to be allowed in that folder?\n</div></blockquote>\n\nBeing an Applescript, conversely - it's automatically on the 'trusted' list by Apple, no matter what the code inside actually does. (I know, crazy)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">",
+   "id": 13301,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T09:42:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "FourthWorld",
+   "author_id": 51,
+   "html": "This is a deep topic. Even if you don't use the securityPermissions, reviewing the options reminds us of the scope of defensive design. <br>\n<br>\nFor example, we might not consider the implications of something like taking screen shots, but if you think about it...",
+   "id": 13302,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T09:47:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "There's also something else to bear in mind.<br>\nWindows defender uses reputation based detection, - and this is built into windows 10 and 11.<br>\nAs soon as LCC or OXT gets flagged as being a malicious program with Microsoft, any users on Windows where the automatic smartscreen updates (\"Security Intelligence updates\" as they call them) - have taken hold, will find that they will be unable to open the IDE / the engine. Also of note, because this uses the app signature to determine if standalones have also been created with LCC/OXT - there's potential for these to be blocked too. Meaning that you won't be able to launch your standalones and LCC/OXT IDE. - until Microsoft are notified and remove it from the \"security intelligence update\" list of known suspect programs. They did this with AnyDesk and then eventually allowed it after a lot of protest from many companies and individuals.<br>\n<br>\nSame is true for MacOS with Apple adding certain application names to the sandbox protection service (sorry, daemon on MacOS - equivalent to a \"Service\") - they did this with \"Clean My Mac\" and \"MacKeeper\" (before it supposedly changed hands) - they remotely blocked these apps from running for a while (think it was back around 10.9 or 10.10 if memory served). Any mac that tried to run them, which had an internet connection - was prevented from running them. This wasn't done via codesigning - just to be clear, this was reputation based app protection using Apple CDHashes. (Through XProtect. It looks up a set of known malware in what it calls \"Yara rules\") - No, I'm not making this up - even though it sounds like it.",
+   "id": 13303,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T10:05:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>no matter what the code inside actually does</div></blockquote>\n\nWell, if that is the case I'll use AppleScript for my 'next' thing to hose someone's computer instead of OXT.<br>\n<br>\nConsidering how much Apple rants on and on anent security, signing, stamping, tattooing, registering, and so on, I find that very hard to believe indeed.<br>\n<br>\nUnless, of course, Apple's rant about security is nothing of the sort, just an attempt to squeeze out developers of software who are not prepared to pony up loads of moolah to Apple for the ever so slightly dubious privilege of running their stuff on Mac.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 13304,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T10:07:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's perfectly possible. You can try it and give it a go easily enough.<br>\nCreate an applescript on your mac - save as an applescript application.<br>\nInside that applescript, create something potentially nasty. I don't know, the world is your oyster - you can have it delete all the files in ~/Documents if you like.<br>\nSave the script and copy it to another mac. It'll run unchallenged because it's a signed application.<br>\nThe same is true for any program that creates other programs that can enact shell scripts (or any file modifying behaviour) - such as Platypus on the Mac for example. The difference here though is that newer versions of MacOS will block the app's ability to make changes as it'll prompt the user. Not so for Applescript.<br>\n<br>\n(speaking of which, in the documentation of Platypus, <a href=\"https://sveinbjorn.org/files/manpages/PlatypusDocumentation.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">they mention</a> the difficulty of getting Apps to open other apps automatically and how this is now blocked by security APIs on newer macOS):\n<blockquote class=\"uncited\"><div>stderr output cannot be captured due to limitations in the Security APIs. This can be circumvented by using a shell script to execute another script while piping stderr into stdout (e.g. python script.py 2&gt;&amp;1).</div></blockquote>\nI mention this, as it's the method I'm effectively using on MacOS to achieve the respring after an update, but this circumvention only works up to a point.<br>\n<br>\nAnyway, yes - Apple's insistence on ensuring only things that come from the app store could be rightly seen as a money spinner for them (<a href=\"https://developer.apple.com/help/app-store-connect/distributing-apps-in-the-european-union/commissions-fees-and-taxes\" class=\"postlink\" rel=\"nofollow ugc noopener\">27% of the cost of your app, or 12% respectively</a> for apps distrubuted through the app store). This is why you can find some apps are free when going direct to the developer's homepage, yet charge a fee when the same app is distributed through the app store.<br>\n<br>\nThere's lots of <a href=\"https://bombich.com/en/kb/ccc/5/why-isnt-ccc-on-mac-app-store\" class=\"postlink\" rel=\"nofollow ugc noopener\">app developers who initially didn't want to use the Mac App store</a>, but those developers have either gone now or been forced into using it by the OS. (or just continue to provide links on their sites, until Apple won't allow these apps to be run one day, <a href=\"https://bombich.com/blog/2024/12/19/bootable-backups-have-been-deprecated-for-several-years\" class=\"postlink\" rel=\"nofollow ugc noopener\">or limit what they can do</a>).<br>\n<br>\nBut I'm getting off topic.<br>\nI'm merely pointing out just a few of the ways that this can all be messed with, if you had a mindset to do so.<br>\nHowever, the misuse of either LCC/OXT and/or standalones created with it (because they all share the same underlying code base) can have knock-on effects for everyone once they get listed as being 'malicious'. - They'll all be tarred with the same brush.",
+   "id": 13306,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T10:28:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Inside that applescript, create something potentially nasty.</div></blockquote>\n\nSorry: not even tempted.<br>\n<br>\nAt the moment I'd rather get on with some Anglo-Saxon.   <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"><br>\n<br>\n<a href=\"https://openxtalk.org/forum/viewtopic.php?t=1328\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk.org/forum/viewtopic.php?t=1328</a>",
+   "id": 13308,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-19T12:25:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13279#p13279\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Jan 18, 2025 7:25 am</span></cite>\nYou wouldn't need to have root permissions on linux, and at least MacOS - as this is only deleting each file recursively from your home directory - where you already have user permissions for those files, as you are the owner of the files in your home directory (broadly speaking).<br>\n<br>\nIt's running as a loop, so anything that it encounters that it can't delete - it moves onto the next one it can. It's very destructive, and I certainly wouldn't want to run that - but I can run this destructively on a sacrificial user account on Linux - and Also on MacOS 14 at least - where it actually freaks out and prevents that user account from being logged into anymore(!)\n</div></blockquote>\n\nAh, I must have missed the tilde there!<br>\n<br>\nNormally when you run an app on newer macOS it needs the appropriate keys set, and approval to allow that sort of filesystem access, but a stack is not an app and my version of the IDE's info.plist has keys to request all sorts of access to hardware (Filesyste, Camera, Microphone). Once approved by the user for the IDE Engine then <em class=\"text-italics\">any</em> stack file would be pre-approved to use it as well. That definitely amounts to potential for malicious scripts. That's another nice thing about script-only stacks, you can read them with any text editor before opening them with the IDE.",
+   "id": 13331,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T03:54:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Can extract the scripts of every object in a stack without normal opening of a binary stack? That way the scripts could be reviewed before loading the stack normally?",
+   "id": 13332,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T03:59:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13301#p13301\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 9:42 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13300#p13300\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 9:37 am</span></cite>\n1. enforce Mac users to bung OXT in /system/applications?\n</div></blockquote>\nThat's relatively easy, by writing an Applescript which prompts the user to install it in /Applications and asks for user permission to do so. \n</div></blockquote>\n\n/system/applications/ is not the same as /applications/<br>\nYou can't (normally) write to /system/applications/ only Apple can, right? I'm not 100% since this is fairly recent change in macOS.",
+   "id": 13333,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T04:03:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13306#p13306\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 10:28 am</span></cite>\nSave the script and copy it to another mac. It'll run unchallenged because it's a signed application.<br>\nThe same is true for any program that creates other programs that can enact shell scripts (or any file modifying behaviour) - such as Platypus on the Mac for example. The difference here though is that newer versions of MacOS will block the app's ability to make changes as it'll prompt the user. Not so for Applescript.\n</div></blockquote>\nAre you sure? I mean I thought AppleScript applets were ad-hoc signed for the user that saved it as an app, so it shouldn't work if you move it to another mac unless you signed it using a certificate that is also installed on the other mac's keychain. If not i would think that would trigger 'Gatekeeper' or it would at least ask the user permission to run. I could be wrong though.<br>\n\n<blockquote class=\"uncited\"><div>\nI mention this, as it's the method I'm effectively using on MacOS to achieve the respring after an update, but this circumvention only works up to a point.\n</div></blockquote>\n\nHave you looked into Sparkle?<br>\n<a href=\"https://sparkle-project.org/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://sparkle-project.org/</a><br>\nThere was also a WinSparkle. Trevor DeVore packaged them into a xBuilder wrapper for using with his Levure frakework. The source is on his github: <br>\n<a href=\"https://github.com/trevordevore/lc-sparkle\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/trevordevore/lc-sparkle</a><br>\n<a href=\"https://github.com/trevordevore/lc-winsparkle\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/trevordevore/lc-winsparkle</a><br>\nI would've thought that Sparkle would hit up against the same sort of problems with newer security measures, but I don't know. It looks like the Sparkle project is still actively being developed. Although it looks like Trevor hasn't updated his Sparkle wrappers in about 7 years, it might not need any updating since it's a wrapper around the library binaries.<br>\n<br>\nThe mac engine previously (v6/7) used an Applescript (it's still in the repo). The AppleScript being inside the IDE app's bundle was probably enough for it to run with the security as it was back then (&gt;10 years ago). I know with POSIX compliant systems a process launched by another process should inherit the parent processes permissions,",
+   "id": 13334,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T05:21:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13303#p13303\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 10:05 am</span></cite>\nWindows defender uses reputation based detection, - and this is built into windows 10 and 11.<br>\nAs soon as LCC or OXT gets flagged as being a malicious program with Microsoft\n</div></blockquote>\nMy OXT for win binary might not be seen as the same binary as LC Community because it's been modified with a Resource Editor (embedded icon an other metadata was changed).<br>\n<br>\nWith any development tool, you could create and run malicious code. Which is allegedly the reason Apple wants people to use XCode (and not VSCode or similar), plus code-signing with dev's certificate, submited for review, notarized, stapled (not kidding), and in triplicate  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 13335,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T05:34:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13331#p13331\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 3:54 am</span></cite>\n...That definitely amounts to potential for malicious scripts. That's another nice thing about script-only stacks, you can read them with any text editor before opening them with the IDE.\n</div></blockquote>\n\nHowever, with script-only stacks, ANY text editor can also write to them . And insert what someone wants, to later be run with OXT/LCC without the user necessarily being aware.",
+   "id": 13340,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T08:30:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13332#p13332\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 3:59 am</span></cite>\nCan extract the scripts of every object in a stack without normal opening of a binary stack? That way the scripts could be reviewed before loading the stack normally?\n</div></blockquote>\n\nI'm currently doing this by reading the stack as a binary file, but this gives garbled output when you encounter an object. It's easy enough to see the gist of the script, but not ideal.<br>\n<br>\nThe main subroutine for actually reading the stack format and interpreting it, is buried deep in the engine somewhere. I'm yet to find that.",
+   "id": 13341,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T08:32:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13333#p13333\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 4:03 am</span></cite>\n/system/applications/ is not the same as /applications/<br>\nYou can't (normally) write to /system/applications/ only Apple can, right? I'm not 100% since this is fairly recent change in macOS.\n</div></blockquote>\nI was wearing my anti-mac hat a bit there, and you are right - they aren't the same. Even if to the user they appear to be the same place now. (without revealing their actual location via the terminal).<br>\n<br>\nIt would be enough to be able to run something from /Applications, enough to gain a substantial foothold in the system though. Even running something nasty from ~/Applications is bad enough.",
+   "id": 13343,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T08:37:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13334#p13334\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 5:21 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13306#p13306\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Jan 19, 2025 10:28 am</span></cite>\nSave the script and copy it to another mac. It'll run unchallenged because it's a signed application...\n</div></blockquote>\nAre you sure? I mean I thought AppleScript applets were ad-hoc signed for the user that saved it as an app, so it shouldn't work if you move it to another mac unless you signed it using a certificate that is also installed on the other mac's keychain. If not i would think that would trigger 'Gatekeeper' or it would at least ask the user permission to run. I could be wrong though.\n</div></blockquote>\nOnly as far as I can test here. I have about 6 macs - all on either MacOS 11 and MacOS 14.<br>\n4 of those are in a fairly 'vanilla' state - no gatekeeper mods and such, and as long as I don't transfer the script via the web (avoiding 'mark of the web' being set) - then it runs unchallenged on them.<br>\nPerhaps Applescript apps are automatically 'signed' with an ad-hoc cert or an apple dev cert???<br>\nNot sure what MacOS 15 does, but I don't have the motivation to try it quite frankly.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13335#p13335\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 5:34 am</span></cite>\nWith any development tool, you could create and run malicious code. Which is allegedly the reason Apple wants people to use XCode (and not VSCode or similar), plus <em class=\"text-italics\"><strong class=\"text-strong\">code-signing with dev's certificate, submited for review, notarized, stapled (not kidding), and in triplicate</strong></em>\n</div></blockquote>\n\nAll that (emphasis mine to show the 'that') - it's a real shame to see the hole that Apple have currently dug themselves into. (...and are still trying to dig themselves out of...)<br>\n<br>\nDespite all these steps Apple have embedded into the OS, the tools already exist within it to attack it from within. With system integrity protection, that does harden the underlying core of the OS, but does absolutely nothing to stop anything in a user's ~/ home folder (and anything running with inherited permissions within that context) to also do anything inside of ~/ too. Yes, you might not be able to take down the entire system, but you can lose all the data from that account, and even render the account incapable of being logged into. Kind of makes a mockery of all their security measures - you will never save users from themselves.<br>\n<br>\nI can quite easily write a malicious C application from xCode, sign it for development, and the rest is just persuading the user to run it. Surely that's a huge issue?<br>\n<br>\nSo although Apple are doing their best to batten down the hatches, what they are doing in the process is gradually making their OS unusable. It will be so tightly sandboxed that is may as well be iOS, where nothing can be sideloaded. That's the only way you'd stop these kind of things running. At which point, development of anything that's not going via the Mac App Store won't be possible.",
+   "id": 13344,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T08:42:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>you will never save users from themselves</div></blockquote>\n\nShort of living in some sort of totalitarian police state you can't.<br>\n<br>\nBut I don't want to live in some sort of totalitarian police state: and even the over-regulated \"United\" Kingdom makes me pause for thought about where to retire to.<br>\n<br>\nPeople should take their own chances, and be prepared to accept responsibility for those actions: and the fact that<br>\nApple, Microsoft, ar anyone else can not protect themselves from their own stupidity is just the way the world is.<br>\n<br>\nAnd Apple should be well aware that if they batten down the hatches to the extent that everything but everything has to go through their thought-police they will be shafting themselves.",
+   "id": 13345,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T10:00:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13345#p13345\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 10:00 am</span></cite>\n...even the over-regulated \"United\" Kingdom makes me pause for thought about where to retire to.\n</div></blockquote>\nI don't think we've <em class=\"text-italics\"><strong class=\"text-strong\">ever</strong></em> been a united kingdom.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13345#p13345\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 10:00 am</span></cite>\nPeople should take their own chances...\n</div></blockquote>\nTrue, but if I can at least provide an option where they can do a cursory check, it's better than nothing.",
+   "id": 13346,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T10:24:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>a cursory check, it's better than nothing</div></blockquote>\n\nIndeed: all for that: although the buck still stops with the end-user.<br>\n<br>\nPersonally both words in 'United Kingdom' worry me, and I could give you a long,fairly tedious lecture on what they are: but as the sun is shining outside and the birds are singing, a half-an-hour stroll seems a far better idea.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 13347,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T11:13:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=13346#p13346\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Jan 21, 2025 10:24 am</span></cite>\nI can at least provide an option where they can do a cursory check, it's better than nothing.\n</div></blockquote>\n\nYes, that would be good. Perhaps a mechanism that can be enabled that scans the scripts of a stack for relevant things like file system access, screen capturing, internet downloading, etc and then leaves it up to the user if they want to open the stack anyway.<br>\n\n<blockquote class=\"uncited\"><div>\njust persuading the user to run it. Surely that's a huge issue?</div></blockquote>\nThat's maybe 90% of malicious attacks right there, 'social engineering\" attacks, which is convincing some secretary that you're someone important that needs some account info in a hurry, and AI is helping to enable those sorts of attacks even more.<br>\n<br>\nIt is a real shame that Apple has effectively become what they claimed to be different from in that Ridley Scott produced 1984 mac commercial. Despite all of their sand boxing hackers will still find security flaws to exploit. Some of those will be unpatchable hardware flaws (see 'CoreTrust' exploit). They've given their users a sense of security that IMO is unwarranted, while also chasing away long-time indy mac developers (I've seen notes about quitting Apple in a lot of GitHub repos).",
+   "id": 13350,
+   "notices": [],
+   "subject": "Re: A safety net",
+   "time": "2025-01-21T14:03:46+00:00"
   }
  ],
  "title": "A safety net"

@@ -1,0 +1,117 @@
+{
+ "forum": 28,
+ "id": 2109,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1 into a\nput 2 into b\nput a-b=-1\nput abs(a-b)\nput (abs(a-b)=1)\n</code></pre></div>\n--&gt;<br>\ntrue          &lt;--- correct<br>\n1               &lt;--- correct<br>\nabs(a-b)=1 &lt;--- !!!!! wrong<br>\n<br>\nI thought that used to work before.<br>\n<br>\nin fact I am getting \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   if myFunction(a,b) then \n      doSomeStuff\n   end if\n</code></pre></div>\n\ndoing some stuff without even calling the function myFunction(a,b)",
+   "id": 23531,
+   "notices": [],
+   "subject": "logic bug",
+   "time": "2026-08-03T10:35:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23531#p23531\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 03, 2026 10:35 am</span></cite>\nabs(a-b)=1 &lt;--- !!!!! wrong<br>\nI thought that used to work before.\n</div></blockquote>\n\nNo, the abs function has never worked that way.<br>\nDoesn't work in LCC either:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10864\" class=\"postimage\" alt=\"nope.png\"></dt>\n\t\t\t\t\t\t<dd>nope.png (10.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWebtalk doesn't understand it, so falls through and eventually outputs \"put [whatever]\" because that ends up being the tokenizer's best interpretation.",
+   "id": 23534,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T12:30:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23531#p23531\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 03, 2026 10:35 am</span></cite>\nin fact I am getting \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   if myFunction(a,b) then \n      doSomeStuff\n   end if\n</code></pre></div>\n\ndoing some stuff without even calling the function myFunction(a,b)\n</div></blockquote>\n\n<br>\nTrying to piece this together somewhat, I've made this script:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   if myFunction(a,b) then\n      doSomeStuff\n   end if\nend mousedown\n\nfunction myFunction var1 var2\n   put \"calling myFunction\"\n   return null\nend myFunction\n\non doSomeStuff\n   put \"did some stuff\"\nend doSomeStuff</code></pre></div>\n\ndoSomeStuff is never called. \"calling myFunction\" is. The same as in Livecode.",
+   "id": 23535,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T12:32:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Having said that, I corrected the multiple variable passing for message handlers (last week), but I think I may have found a different bug specifically for function handlers as a result. I think I know what I did straight away to cause it as well...<br>\n<br>\nEdit: yes, I made something synchronous when it should have been asynchronously called  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\">",
+   "id": 23537,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T13:01:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nDoesn't work in LCC either:\n</div></blockquote>\n\nare we using a different version of LCC??<br>\n<br>\nIn OxT\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put abs(1-2)=1\n</code></pre></div>\n--&gt;<br>\ntrue<br>\n<br>\nor using variables<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10865\" class=\"postimage\" alt=\"Screenshot 2026-08-03 at 11.25.42 pm.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-03 at 11.25.42 pm.png (35.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23540,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T13:27:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23540#p23540\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon Aug 03, 2026 1:27 pm</span></cite>\nare we using a different version of LCC??\n</div></blockquote>\n\nNo, LCC 9.6.3 / OXT 115:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10867\" class=\"postimage\" alt=\"2026-08-03-14-32-50.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-03-14-32-50.png (13.43 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10868\" class=\"postimage\" alt=\"2026-08-03-14-33-15.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-03-14-33-15.png (15.73 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMakes sense as it loses the variables a and b straight away, so when you run it again, it will error. Whereas if you actually use 1 and 2 which the variables were, then it works:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10869\" class=\"postimage\" alt=\"2026-08-03-14-43-20.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-03-14-43-20.png (8.81 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nBut I never added this type of parse logic to webtalk.",
+   "id": 23541,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T13:35:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "So??? in the second a and b are not defined so of course you get an error. In my scripts they were defined (weren't they?!)<br>\n<br>\nWhatever it is a fact that in webtalk<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put abs(1-2)=1\n</code></pre></div>\n--&gt;<br>\nabs(1-2)=1<br>\n<br>\nwhich is just plain wrong.",
+   "id": 23543,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T13:48:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's a simple addition if you want me to add it:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> if (/\\s|[\\)\\]\\w]/.test(before)) {\n-- ...rest of existing parse statement\n</code></pre></div>\n\nI've just added that 1 line, and now it returns true.<br>\nYou are welcome.",
+   "id": 23544,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-03T13:52:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Not sure if your fix has been added yet ...\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put abs(1-2)=1\n</code></pre></div>\nstill produces<br>\nabs(1-2)=1<br>\n<br>\nso evidently not. Just to make sure we are on the same page here:<br>\n<br>\nThe returned value is wrong  for two reasons<br>\n<br>\n1. The parser should first evaluate the function abs(1-2), getting the value 1, <br>\nand then the boolean 1=1, to return the answer true<br>\nIndeed\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 1=1\n</code></pre></div>\nDOES produce the correct result<br>\ntrue<br>\nso the parser is getting it right for the simple case<br>\n<br>\n2. Even if the parser was confused, the string <br>\nabs(1-2)=1<br>\ncontains parentheses and =, so cannot possibly be a valid string literal, so the parser should have thought there was a syntax error, rather than returning a string value.",
+   "id": 23564,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-04T07:19:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I haven't uploaded any changes yet. Either friday or tuesday.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10879\" class=\"postimage\" alt=\"2026-08-04-08-32-42.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-04-08-32-42.png (7.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23565,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-04T07:32:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That's fine.",
+   "id": 23571,
+   "notices": [],
+   "subject": "Re: logic bug",
+   "time": "2026-08-05T00:01:59+00:00"
+  }
+ ],
+ "title": "logic bug"
+}

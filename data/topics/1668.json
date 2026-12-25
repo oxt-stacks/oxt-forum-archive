@@ -1,0 +1,77 @@
+{
+ "forum": 28,
+ "id": 1668,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Hi Tom tell me if I'm wrong:<br>\n--1<br>\n--Text field \"champ\" is formatted<br>\nput the arraydata(\"formattingCommands\") of fld \"champ\" into tVar<br>\ndo tVar -- don't work<br>\n<br>\n--2<br>\n--Text field \"champ\" is formatted<br>\nput the arraydata(\"formattingCommands\") of fld \"champ\" into tVar<br>\nset the htmltext of fld \"champ\" to false<br>\nset the arraydata(\"formattingCommands\") of fld \"champ\" to tVar-- don't work<br>\n<br>\n--3<br>\n--Text field \"champ\" is formatted<br>\nput the arraydata(\"formattingCommands\") of fld \"champ\" into tVar<br>\nset the htmltext of fld \"champ\" to false<br>\ndo tVar--don't work<br>\n<br>\n--4<br>\ndo line 1 of tVar --works<br>\n<br>\n--5<br>\ndo line 1 of tVar <br>\ndo line 2 of tVar --2 lines script: works<br>\n<br>\n--6<br>\ndo line 1 to 8 of tVar-- don't work=ERROR<br>\n<br>\nThanks for your patience",
+   "id": 17754,
+   "notices": [],
+   "subject": "FormattingCommands arraydata",
+   "time": "2025-12-04T18:45:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Paolo,<br>\nYes - this won't work.<br>\nHere's why.<br>\n<br>\nThe first part will:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8426\" class=\"postimage\" alt=\"Screenshot 2025-12-04 at 19.03.17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2025-12-04 at 19.03.17.png (112.61 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the arraydata(\"formattingCommands\") of fld \"text\" into tVar\nput tVar</code></pre></div>\n\nI added this \"put tVar\" so we can see what tVar variable contains at this point:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textcolor of word 1 of field \"text\" to Red\nset the textcolour of word 2 of field \"text\" to yellow\nset the textcolor of word 3 of field \"text\" to green\nset the textcolour of word 4 of field \"text\" to 0,0,255\nset the textcolour of word 5 of field \"text\" to 0,120,120\nset the textcolour of word 6 of field \"text\" to #ff8200\nset the textStyle of word 2 of field \"text\" to bold\n</code></pre></div>\n\nNone of the \"do tVar\" commands on their own will work.<br>\nThis is because it's trying to process all the lines at once.<br>\n<br>\nIt really needs to process each line of the tVar variable as a command, but it's not.<br>\nThis is why \"do line [X] of tVar\" works. Because it is seeing that as a command that can be run.<br>\n<br>\nEssentially, the do command needs to be made aware of multiple line variables to handle what you want to do here.",
+   "id": 17756,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-04T19:07:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Ahaa well understood. THANKS.",
+   "id": 17758,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-04T19:49:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/text-formatting-2.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Fixed</a>, and I also added \"mouseword\" while I was there (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/mousetext.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">revised mousetext demo</a>)",
+   "id": 17762,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-04T21:53:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Okay Thanks Tom<br>\nI also imagined this 2-button method to recover the formatting. <br>\nQuestion: Can we store a variable somewhere in the file for the next time?<br>\n<br>\nMy example:<br>\n--to store arraydata into tVar (button 1)<br>\non mousedown<br>\n   put the arraydata(\"formattingCommands\") of fld \"champ\" into tVar<br>\n   put the number of lines  of tVar into nVar<br>\n   repeat with N = 1 to nVar<br>\n      put line N of tVar into gVar[N]<br>\n   end repeat<br>\nend mousedown<br>\n<br>\n-- if the htmltext of fld is turned to false =&gt;<br>\n --to recover formatting (button 2) <span style=\"text-decoration:underline\">if tVar is stored</span><br>\n<br>\non mousedown<br>\n   repeat with N = 1 to nVar<br>\n      do gVar[N]<br>\n   end repeat<br>\nend mousedown",
+   "id": 17776,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-05T07:00:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, absolutely - you can.<br>\nYou could save it to a field, but that requires you to save the stack (and end up with multiple copies of it, due to browser restrictions).<br>\nA better way is to use browserStorage for things like this (<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/browserStorage.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">demo</a>).<br>\n<br>\nHowever, the formattingCommands property is wired up so that if you set that and save a stack, it will reapply those formattingCommands when the stack loads automatically. In fact, the way I'd got it set was for the following scenario.<br>\n<br>\nLet's say a user has a field \"test\"<br>\nThey put text into the field, but then decide that line 1 of the field should be bold.<br>\n<br>\nPerhaps they do this in the message box with:<br>\nset the textStyle of line 1 of field \"test\" to bold<br>\n<br>\nThey work on the stack for a while, then save it.<br>\nWhen they load the stack back in, they'd expect that line 1 of their text is still bold. The formattingCommands will make sure that this is reapplied.<br>\n<br>\nSo the short version is you shouldn't have to worry about storing and loading those variables, as the formattingCommands are done for you.<br>\n<br>\nFor everything else, I'd recommend browserStorage for persistent data between saves, even computer restarts (long-term data).",
+   "id": 17778,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-05T08:55:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Excellent thing. Thanks!!!",
+   "id": 17784,
+   "notices": [],
+   "subject": "Re: FormattingCommands arraydata",
+   "time": "2025-12-05T10:17:35+00:00"
+  }
+ ],
+ "title": "FormattingCommands arraydata"
+}

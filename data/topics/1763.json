@@ -1,0 +1,157 @@
+{
+ "forum": 28,
+ "id": 1763,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "If the textstyle of a chunk of a text field is \"underline\", the textstyle \"underline\" can't be cleared. Others styles or colors yes.<br>\nSetting the textstyle to 'plain' of a selection of text, clear correctly color, bold etc... but underlined remains.<br>\nThe option \"normal\" <br>\nOtherwise, we must clear the styledtext of the entire field.",
+   "id": 18789,
+   "notices": [],
+   "subject": "Clear style of a chunk of text",
+   "time": "2026-01-08T15:10:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Ah, without looking I can visualise the line.<br>\nIt's part of a <strong class=\"text-strong\">propertiesToClear</strong> array.<br>\nI'll have a look at that tonight, powercuts / broadband outages not withstanding.",
+   "id": 18791,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T15:21:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Thanks Tom.",
+   "id": 18792,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T15:55:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just had a chance to have a look. Didn't have to make any changes, seems to be working as intended:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8779\" class=\"postimage\" alt=\"style-plain.gif\"></dt>\n\t\t\t\t\t\t<dd>style-plain.gif (9.33 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAh, I see what might be causing it.<br>\nAs mentioned, I forgot to include the underline reset when you specify by number of chars.<br>\nI assume you are doing something like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textstyle of char 15 to 18 of field \"text\" to plain</code></pre></div>",
+   "id": 18793,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T18:19:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Yes exactly.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textstyle of char x to y of fld \"txt\" to plain\nset the textcolor of char x to y of fld \"txt\" to 0,0,0\nset the textsize of char x to y of fld \"txt\" to 14</code></pre></div>",
+   "id": 18794,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T18:29:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Think I've got it. That was me forgetting to add \"underline\" to the list of styles to reset.<br>\n<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/formatting4.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please try the live demo here</a>.<br>\nShould be updated on the online testing pages, and via the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/rolling-release.7z\" class=\"postlink\" rel=\"nofollow ugc noopener\">rolling-release</a> link.<br>\n<br>\nWhen you have applied the formatting, you should be able to remove the underline now by either:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textstyle of word 3 of field \"text\" to plain</code></pre></div>\nor\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textstyle of char 15 to 18 of field \"text\" to plain</code></pre></div>",
+   "id": 18795,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T18:48:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Maybe an idea to add some kind of floating formatting palette under a selected text, so that you can edit inline styles (without having to type formattingCommands in the message box).<br>\n<br>\nScreenshot faked using gimp as 'inspiration'  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"> \n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8780\" class=\"postimage\" alt=\"Screenshot 2026-01-08 at 18.53.23.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-08 at 18.53.23.png (20.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 18796,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T18:52:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "!!!!Big progress in text editing therefore.<br>\nI'm waiting patiently before trying this.",
+   "id": 18797,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T20:15:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'll work on that now in that case.<br>\nMay take a few days, as there's a lot to work out. The good thing is that we have all the commands in place we need to implement this. It's just wiring it all up into a \"text-palette.js\" file.",
+   "id": 18798,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T20:34:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Good luck for the rest of the work. Best regards Tom.",
+   "id": 18800,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-08T21:10:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, it's coming along slowly, but getting there:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=8784\" class=\"postimage\" alt=\"Screenshot 2026-01-09 at 19.55.13.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-01-09 at 19.55.13.png (50.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI've just got to work a few text-highlighting bugs out.<br>\nBecause Webtalk unavoidably uses a single monolithic window (being in-browser), the issue is if you have a text selection: as soon as you click a button like \"bold\", it would lose the selection (and fail silently). My workaround is to <strong class=\"text-strong\">store</strong> the text selection (which I can do thanks to the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/selectedText.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">selectedChunk command</a> we set up previously). Then do the formatting, using the range we obtained in a variable from the selectedChunk, then restore the selection (all in a blink of an eye) - you don't even see a flicker it's that fast.<br>\n<br>\nI've also used the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/fonts.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">fontList command</a> that I added to populate the font list, so if you load in custom fonts, they get populated in this list too. For the text colour formatting, that's relatively easy as we can just hook into the <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/answer-colour.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">answer colour / answer color</a> command I also added previously. Like I say, everything pretty much exists already for this - it's just wiring it all together.<br>\n<br>\nJust want to do some further testing - that may / may not happen over the weekend. Might be Monday (although if possible, want to get something uploaded Sunday evening).",
+   "id": 18812,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-09T21:03:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Beautiful. You work hard to get these results so quickly. Congratulations. It's a real text editor.\n<blockquote class=\"uncited\"><div>(all in a blink of an eye) </div></blockquote>\nI also observed that the scripts run instantly which is very nice, but creations with a lot of cards and images sometimes freeze the browser. So I have to save very often my work.",
+   "id": 18813,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-09T21:21:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That might be a resolution thing: you may want to ensure your images aren't too large, as browsers consume vast amounts of memory dealing with 300dpi images.<br>\nIf you make sure they are 96dpi (if they are for screen display only), and pre-sized in an image editor, that will help. It'll also hugely reduce the size of your stacks.",
+   "id": 18814,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-09T21:24:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "PaoloM",
+   "author_id": 2166,
+   "html": "Yes, I've been doing this since playing it with version 1 of Revolution!<br>\nBut it must be said that repeated script errors sometimes don't help things!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"> <br>\nAnyway, I'm almost done with WebTalk a sort of duplicate of a stack made with Livecode then OXT in 2024 and I'm quite satisfied. It works well with 2 browsers still on MacOS. I'm going to try it on Windows.<br>\nI'm convinced that your work is going right.",
+   "id": 18817,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-10T05:24:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's a bit of a long slog, a long journey to get to where I want it to be.<br>\nI knew it wouldn't be a quick job - I originally put about a 5 year timescale on it. On January the 24th, Webtalk will be exactly 1 year old. If you can imagine it at least 4 times better than it currently is, that's what I'm aiming for in 4 years time. Whether I will have missed the boat, and everyone is 'vibe coding' by that stage, or doing something else altogether - I don't really mind.<br>\nThis is really only a personal project to see what kind of remake I can put together.<br>\n<br>\nPerhaps by that time, it'll have all gone full-circle. Perhaps the AI bubble will have burst, and people will have finally got their head around the fact that to create a UI and code it, tweak it incrementally, keep going back adding to it manually, and make improvements where needed - is a bit of a creative exercise in itself.",
+   "id": 18852,
+   "notices": [],
+   "subject": "Re: Clear style of a chunk of text",
+   "time": "2026-01-10T19:57:06+00:00"
+  }
+ ],
+ "title": "Clear style of a chunk of text"
+}

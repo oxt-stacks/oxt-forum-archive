@@ -203,6 +203,218 @@
    "notices": [],
    "subject": "Re: Xtalk in a browser, again... thoughts and issues",
    "time": "2024-11-20T23:00:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12038#p12038\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 11:00 pm</span></cite>\nThe biggest problem with I/O is using that to import <em class=\"text-italics\">export</em> a stack. It can create and edit stacks in its virtual filesystem (in the browser's cache) but I haven't figured out a way to get at the raw-binary data of those newly created stack files in memory so that I can export it as a stack file via web APIs. Unless it's a script-only stack in which case it's just a regular text file (the OXT playground already has a demo of export/saving a text file).\n</div></blockquote>\nThat's good. Kind of what I was thinking is having the electron-wrapper-IDE ready to save a script-only stack. Your electron-based IDE would show a blank new stack window - like a normal project. You drag a button in, and let's say you position it at the loc of 200,100 manually (for argument's sake).<br>\n<br>\nBehind the scenes, the electron-wrapper-IDE is writing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on startup\n   create button \"Button\"\n   set the loc of button \"Button\" to 200,100\nend startup</code></pre></div>\n\nSo you save your script-only stack as 'test.oxtscript' - however, each time you open the stack - you'd see the button in card 1 of the stack because it's assembled the stack for you in realtime (like what the revTools stack does).<br>\n<br>\nIn this way, you build your stack normally with GUI tools and palettes - the same way you do, it's just 'reassembled' from the script-only-stack each time it's opened, if that makes sense?<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12038#p12038\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 11:00 pm</span></cite>\nModern Web Engines come with a lot of built-in APIs already, from which we can pull in information about the environment it's running on, such as things like  checking the platform, architecture, darkmode, etc. are easy to get from these web engines which would mean less need to use the shell() anyway. Support for multi-media playing, text-to-speech, gamepad input, WebAudio, WebMIDI, SVG animations, and much more already come included with most web frameworks.\n</div></blockquote>\n\nThat's cool - it gives a solid foundation for getting a lot of information (should the user need to run shell commands).<br>\n<br>\nJust been trying iOS builds - as I was curious as to how iOS would render 'classic controls' - pretty much the same as Android as it turns out - so these would need rethinking to look nice. Plus you need to pay for a provisioning profile from Apple to do it properly, but that's an alternate way of developing an arm engine I thought - because once the iOS app exists, you can actually run this as an arm app on your MacOS desktop.<br>\n<br>\nJust playing with ideas at the moment.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5381\" class=\"postimage\" alt=\"ios-dev.jpg\"></dt>\n\t\t\t\t\t\t<dd>ios-dev.jpg (261.98 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12040,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T00:47:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "The problem with Emscripten engine and saving a stack created within it, seems to be that it does not seem to <em class=\"text-italics\">truly</em> write a stack file to it's virtual filesystem, where it could then be read back into variable as binary data, which is what I need to be in order to pass to the web file API so that it can be saved by the user to their downloads / local storage.<br>\n<br>\nThat is <em class=\"text-italics\">one</em> of the reasons I was so keen on the idea of using or creating some generic 'stack' file format, from almost the very beginning of OXT: <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=152&amp;hilit=Stack+Interchange+Format\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=152&amp;hilit=Stack+Interchange+Format</a>  <br>\nJust like the interchange format proposed in the early days of HyperCard clones: <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=299&amp;hilit=Interchange\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=299&amp;hilit=Interchange</a><br>\n<br>\nBut more recently I was thinking as a base format I would just go with what Dan Gelder came up with as far as \"stack\" format, which is that it's basically a HyperCard 2 format but translated to a web page with custom tag elements (which might not have built in support 10+ year older browsers), &lt;stack-part&gt;,&lt;button-part&gt;,&lt;card-part&gt;,&lt;background-part&gt;, etc. Which could be expanded further, for example there's no &lt;group-part&gt; (but &lt;backgound-part&gt; is basically the same thing), there's no &lt;slider-part&gt; (HC 2.4 did'n't have a built-in slider control, if you wanted one you had to roll your own or use an Xternal).<br>\nI have a proof-of concept stack that can re-create OXT controls as these HTML 'parts' (not perfectly accurately of course but close enough) from OXT IDE as opposed to using HyperCard Simulator. If I had the time to I wanted (still want to) write some OXT scripts that can read these stack.hlml files and then recreated them in the IDE, as well as export to .html (and while exporting also embedd the JS X-talk interpreter / engine).",
+   "id": 12042,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T01:11:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12040#p12040\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 12:47 am</span></cite>\nThat's good. Kind of what I was thinking is having the electron-wrapper-IDE ready to save a script-only stack. Your electron-based IDE would show a blank new stack window - like a normal project. You drag a button in, and let's say you position it at the loc of 200,100 manually (for argument's sake).<br>\n<br>\nBehind the scenes, the electron-wrapper-IDE is writing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on startup\n   create button \"Button\"\n   set the loc of button \"Button\" to 200,100\nend startup</code></pre></div>\n\nSo you save your script-only stack as 'test.oxtscript' - however, each time you open the stack - you'd see the button in card 1 of the stack because it's assembled the stack for you in realtime (like what the revTools stack does).<br>\n<br>\nn this way, you build your stack normally with GUI tools and palettes - the same way you do, it's just 'reassembled' from the script-only-stack each time it's opened, if that makes sense?\n</div></blockquote>\n\nYes that makes sense.<br>\nThere is a script stack in one of the IDE repos that's called Scriptifier, that takes a GUI binary stack and creates script-only behavior scripts extracted from the original stack. More recently I found a script (in Monte's repos IIRC) that I think was meant to be the GUI compliment to that, creating a script only stack that recreates its UI on-the-fly on startup. That is basically the same idea you're talking about, same as the script-only versions of the 'Tools' palette. So might want to look at that before starting anything from scratch.<br>\n<br>\nThe stack file sandbox problem with Emscripten <em class=\"text-italics\">running in the browser</em> might NOT even be a problem for the Emscripten engine when it's running <em class=\"text-italics\">inside an Electron Wrapper</em>, because Electron has it's own seperate File IO APIs that can directly access the filesystem (permissions permitting), no more sandboxed than any other desktop app.<br>\n\n<blockquote class=\"uncited\"><div>\n<br>\nThat's cool - it gives a solid foundation for getting a lot of information (should the user need to run shell commands).\n</div></blockquote>\nExactly, having a nice foundation makes things easier, and the huge-mega-corp companies like Apple, Google, MS get to maintain it. There's a lot of 'plus-side' to piggy-backing an xTalk interpreter on top of a Web Engine.<br>\n<br>\n\n<blockquote class=\"uncited\"><div>Just been trying iOS builds - as I was curious as to how iOS would render 'classic controls' - pretty much the same as Android as it turns out - so these would need rethinking to look nice. Plus you need to pay for a provisioning profile from Apple to do it properly, but that's an alternate way of developing an arm engine I thought - because once the iOS app exists, you can actually run this as an arm app on your MacOS desktop.</div></blockquote>\n\nYes, and the Emscripten engine is a <em class=\"text-italics\">LOT</em> like the mobile engines, defaults to MOTIF (on OXT Playground I changed it to use macOS Classic lookAndFeel), as well as being similarly sandboxed. That's another reason why I wanted to make widget versions of the set of 'classic controls' and also there's no Window Manager added Window Frames and so I wanted to make a window-frame-Widget that would come pre-scripted and ready to adhere to a stack as a stand-in for the missing stack window frames.<br>\n<br>\nAs an experiment months back, I did add a menu and bits of the OpenSource MetaCard IDE to the OXT Playground webstack: <a href=\"https://openxtalk-org.github.io/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://openxtalk-org.github.io/OpenXTalk-Playground/</a>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5382\" class=\"postimage\" alt=\"Screenshot 2024-11-20 at 8.44.12 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-11-20 at 8.44.12 PM.png (404.67 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSome other those things aren't (yet) functional but some of it is.",
+   "id": 12044,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T01:50:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12044#p12044\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 1:50 am</span></cite>\n...there's no Window Manager added Window Frames and so I wanted to make a window-frame-Widget that would come pre-scripted and ready to adhere to a stack as a stand-in for the missing stack window frames.\n</div></blockquote>\nWhen you consider the current variations in Linux window managers and how they deal (or not) with window focus, and been finding various versions of MacOS treat window focus differently too, not having window frames as such seems like a <em class=\"text-italics\">good</em> thing <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> \n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12044#p12044\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 1:50 am</span></cite>\nSome other those things aren't (yet) functional but some of it is.\n</div></blockquote>\nIt's coming along well, just wish I knew how to help with it.",
+   "id": 12046,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T06:49:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Straight outta Compton:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5383\" class=\"postimage\" alt=\"SShot 2024-11-21 at 9.57.50.png\"></dt>\n\t\t\t\t\t\t<dd>SShot 2024-11-21 at 9.57.50.png (15.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nWhoops: MetaCard.<br>\n<br>\nThis 'recycling' seems a very good idea:<br>\n<br>\n1. Saves you time.<br>\n<br>\n2. Makes people like me get 'warm fuzzies' and feel more positive towards what you are doing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 12047,
+   "notices": [
+    "Last edited by richmond62 on Thu Nov 21, 2024 4:58 pm, edited 1 time in total."
+   ],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T07:59:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I like this, and it's indeed something I can add to OXT Lite in a very similar fashion.<br>\n<br>\nSilly question time:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5385\" class=\"postimage\" alt=\"nav.png\"></dt>\n\t\t\t\t\t\t<dd>nav.png (17.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI'm assuming the area I've circled in red is the recent navigation?<br>\nNot sure which button here does what.",
+   "id": 12053,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T14:47:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hi Paul.<br>\nRather than risk messing up any of the great work you'd done on the <a href=\"https://openxtalk-org.github.io/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">openxtalk-playground</a>, I've put this demo together of saving json content of a file.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5388\" class=\"postimage\" alt=\"test.png\"></dt>\n\t\t\t\t\t\t<dd>test.png (4.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOn my test, if you draw a rectangle on the screen with what I'm generously calling my <em class=\"text-italics\"><strong class=\"text-strong\">button</strong></em> tool, then click on it, you can type some text into my makeshift <em class=\"text-italics\"><strong class=\"text-strong\">script editor</strong></em>. You can then use the save and load buttons on what would be a stack. (You'll have to use your imagination somewhat  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )<br>\n<br>\nDoes that help at all?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5386\" rel=\"nofollow ugc noopener\">web-test.7z</a></dt>\n\t\t\t\t\t\t<dd>(2 KiB) Downloaded 353 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nAnd here's a sample JSON file (which could be your 'stack' file) I created with it:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=5387\" rel=\"nofollow ugc noopener\">saved-stack.json.7z</a></dt>\n\t\t\t\t\t\t<dd>(292 Bytes) Downloaded 341 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nFor anyone trying this out, you don't need web access at all. Just a browser not even connected to the internet.<br>\nKeep everything in the same folder, just open the index.html<br>\n<br>\nit uses Javascript and CSS. Nothing much more fancy than that.",
+   "id": 12054,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T14:54:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12054#p12054\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 2:54 pm</span></cite>\nFor anyone trying this out, you don't need web access at all. Just a browser not even connected to the internet.<br>\nKeep everything in the same folder, just open the index.html<br>\n<br>\nit uses Javascript and CSS. Nothing much more fancy than that.\n</div></blockquote>\nFiguring out the stack import/export in web sandbox problem was a big stumbling block for me, but getting the other bits of MetaCard or similar IDE parts work correctly on the web would be helpful too. <br>\nAdditionally if there's some syntax that doesn't work correctly, or returns bad values (exp. 'systemAppearance' always returns 'light' in Emscripten engine) and you can find some JavaScript examples that do the same thing, that would be great.<br>\n<br>\nAny help is appreciated, thanks. <br>\nThe stack file that the OXT Web Playground was built from in its repo if you want to play around with it. I don't know what you mean by that? if you break your copy of the stack it doesn't affect any other copies of it (which I'm sure you know), so have at it!<br>\n<br>\nUsing a JSON format may be another option. HyperCard simulator I think uses ULI's stack-import format (outputs JSON) as an intermediate step between HC stack and the HTML format.<br>\n<br>\nYou can open <em class=\"text-italics\">some</em> web pages off-line, but if the page uses external resources like .js / .css rather than embedding them into the html file, you might have loading problems. However, most browsers have a developer menu where you can turn 'local file restrictions' and then it should work, just make sure to disable it again when your done for security reasons. <br>\nAlso, you could always run a webserver locally (even without internet) and then access it through 127.0.0.1:80, that's how those webapp wrappers work, and I think the IDE does that to when you use the 'test' run button for the Enscripten 'standalone'.<br>\n<br>\nBy the way, you should replace the template files for Emscripten in the 'runtime' folder with my versions, because OXT still has an LC branded web-page when you build an Emscipten standalone.",
+   "id": 12057,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T21:09:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Another plus to using Emscripten I think is the fact that each 'stack' gets run in its own thread, so instant multi-threaded, like they're running separate instances of the same app, but Electron app wrapper comes with a JS API that allows the webpage windows to send/receive messages to each other,<br>\n<br>\nAlso, I'll have to upload the experiments I did with HCSim, because I already wrote some scripts that convert <em class=\"text-italics\">some</em> OXT controls into Dan's html format. Also my modified t 'simscript'  of the HC sim JS, already has some syntax additions beyond HC 2.4 (such as 'the systemAppearance ') to that 'Engine'. The 'Engine for that' is really a BNF grammar to xTalk translator with implimentation 'back end' duty in JavaScript. It's pretty easy to map some javascript function to use from xTalk syntax.",
+   "id": 12058,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T21:27:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12057#p12057\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:09 pm</span></cite>\nAny help is appreciated, thanks. <br>\nThe stack file that the OXT Web Playground was built from in its repo if you want to play around with it. I don't know what you mean by that? if you break your copy of the stack it doesn't affect any other copies of it (which I'm sure you know), so have at it!\n</div></blockquote>\nWell, without meaning to go back over old ground and bore everyone, I really have this mental block when it comes to github. I have tried again, <em class=\"text-italics\">and again, and again, and again</em> (honest!) but I really just don't understand it. You could tell me until you are blue in the face, but it's just going to be my insurmountable hurdle - something I just can't get over.<br>\nI have no idea if what I'm editing would affect your code, or how to save my changes &amp; prevent them being lost. Or how to delete something that I might have typed and submitted in error. Meh - I actually feel slightly sick going back over all this again, and I'll typically do all I can to stay <em class=\"text-italics\">out</em> of github. <br>\nI've already wasted too much of my life trying to make sense of it. That's no reflection on you, or anyone who's tried to show me. That's purely on me and my inability to grasp how it works. I've watched Lynda.com videos on it (before it became linkedinlearning) and I've even got a whole set of tutorial demo videos on it. None of it makes sense (I actually fell asleep at the computer watching it - sitting bolt upright in the chair). That'll give you an idea of how I regard it. That's not an exaggeration, it very much happened to my Mrs' ammusement.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12057#p12057\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:09 pm</span></cite>You can open <em class=\"text-italics\">some</em> web pages off-line, but if the page uses external resources like .js / .css rather than embedding them into the html file, you might have loading problems.\n</div></blockquote>\nI get where you are coming from with that, as I know browsers are getting tighter at loading things locally, but I'd not done anything special settings-wise. I've tried that simple json-saving stack of mine above in Firefox, Safari and Edge - and they seem to have no issues running the javascript from a locally hosted instance, rather than online. I was purely trying to utilise the benefits of using the browser as the 'engine' if you like, but having the files I'm editing as locally stored (rather than remotely stored) at the same time. Yes, I know - I'm set in my ways.\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12057#p12057\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:09 pm</span></cite>\nAlso, you could always run a webserver locally (even without internet) and then access it through 127.0.0.1:80, that's how those webapp wrappers work, and I think the IDE does that to when you use the 'test' run button for the Enscripten 'standalone'.</div></blockquote>\nI've never got the enscripten engine to show... well, anything except this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5393\" class=\"postimage\" alt=\"Screenshot at 2024-11-21 21-56-17.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot at 2024-11-21 21-56-17.png (7.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI just assumed that's as far as it ever got?",
+   "id": 12059,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T21:57:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12058#p12058\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:27 pm</span></cite>\nAnother plus to using Emscripten I think is the fact that each 'stack' gets run in its own thread, so instant multi-threaded, like they're running separate instances of the same app, but Electron app wrapper comes with a JS API that allows the webpage windows to send/receive messages to each other,\n</div></blockquote>\nI like the sound of that, as it seems like that would be beneficial for preventing loops which might seemingly make the IDE seem unresponsive or slow. I take it you'd not have to do \"send in [x] [time]\" anymore if you were running a loop - and while a loop is running in a button, you could click another button to start something running there simultaneously as well?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12058#p12058\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:27 pm</span></cite>\nAlso, I'll have to upload the experiments I did with HCSim, because I already wrote some scripts that convert <em class=\"text-italics\">some</em> OXT controls into Dan's html format. Also my modified t 'simscript'  of the HC sim JS, already has some syntax additions beyond HC 2.4 (such as 'the systemAppearance ') to that 'Engine'. The 'Engine for that' is really a BNF grammar to xTalk translator with implimentation 'back end' duty in JavaScript. It's pretty easy to map some javascript function to use from xTalk syntax.\n</div></blockquote>\nI think it would probably be best if I come up with 'snippets' of code. Or, just pootle around with my own experiments. I'll continue to comment my code throughout, and if there was something useful that works for you - you are of course welcome to take any part of it. I'll probably create a privately shared folder for this, because while the OXT engine has the GPL3 underpinnings of LC, my versions are not based on any of their code - and I don't give LC permission to use any of that (because ultimately it's my time and effort I'm putting in) and that's not to benefit a closed source project.",
+   "id": 12061,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T22:07:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12059#p12059\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 9:57 pm</span></cite>\nI've never got the enscripten engine to show... well, anything except this:<br>\nScreenshot at 2024-11-21 21-56-17.png<br>\nI just assumed that's as far as it ever got?\n</div></blockquote>\n\nCopy my whole folder from the IDE /Runtime/Emscripten/  <br>\nBecause I 'unbranded' both the html loader page template (replaced spinning LC SVG Logo with an SVG of generic stack icon) and may have adjusted somethings inside the Engine standalone .JS file too. I changed Standalone files names in the process, and I think I may have had to modify the Emscritpen Standlone Builder stack too for it to look for the new generic names. That renaming is probably why your version of the Standalone Builder stack can't find the files.<br>\n<br>\nDon't worry about GitHub. <br>\nI don't use Git from the command line at all (the way it's really meant to be used), I mostly use GitDesktop to sync a local copy to GitHub's servers (which give each set of push changes a unique identifier automatically). And I've never done a 'regression' the way it's supposed to be done (at least not without someone helping me do it from the command line), instead I'll use GUI in GitDesktop or the web UI to go back to the previous 'push' and then redownload the old version of a file that I've since messed up and overwrote. There's a way to do that in a single Git command-line but I can't be bothered with that (I guess I would be forced to learn it if I was actually a professional developer). Best to not push a messed up version to begin with, but of course that happens. If you make your own 'clone' of a repo, you can push all the bad files to it you want and I can choose to not to emerge your changes into my original copy of the repo, that way you have your own experimental development version of the rep, no harm to the originals unless I pull in changes from your fork of the repo, if that makes sense. Additionally, I tend to make a local copies of a file that I'm about to work on, that way I can always revert to it (without GitHub being involved).<br>\nMaybe I should do my own video training series on: 'how to be too lazy to actually learn Git command lines, yet still use GitHub\".",
+   "id": 12062,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T22:32:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh and all you really need to download is the stack file that made the playground standlone:<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/raw/refs/heads/main/OpenXTalkWebPlayground.oxtstack\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... d.oxtstack</a><br>\n<br>\nEDIT: That's not quite true, I've added some JavaScript to the container page for demo purposes (to support realtime MIDI music performing with the Piano widget), so you need the index.html in there ( <a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/blob/main/docs/index.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... index.html</a>) and if you want to create music you'd need the webaudio-tinysynth.js file ( <a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/blob/main/docs/webaudio-tinysynth.js\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... nysynth.js</a> ) and the boing.wav file (<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/raw/refs/heads/main/docs/Boing.wav\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... /Boing.wav</a>) used by the sound play demo buttons.",
+   "id": 12064,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-21T22:40:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12042#p12042\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Nov 21, 2024 1:11 am</span></cite>\nJust like the interchange format proposed in the early days of HyperCard clones: <br>\n\n</div></blockquote>\nAdding a link to that previous comment:<br>\n<a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=299&amp;hilit=Interchange\" class=\"postlink\" rel=\"nofollow ugc noopener\">viewtopic.php?t=299&amp;hilit=Interchange</a>",
+   "id": 12065,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-22T00:34:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Some more thoughts on this.<br>\nA combination of HyperSim or similar xTalk&lt;-&gt;JS 'engine' along with HTMX + _HyperScript ( <a href=\"https://github.com/bigskysoftware/_hyperscript\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/bigskysoftware/_hyperscript</a> ) could be all that we would need to go far in this direction. <br>\nThose three JS libraries combined would be less than a single megabyte of downloading, 1/28th the size of the Emscripten engine. Could do a lot of eye-candy FX with _HyperScript (plus that's still an xTalk).",
+   "id": 12068,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-22T00:50:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have tried this morning.<br>\nThe only way I could download that folder from github was <a href=\"https://sauravhathi.github.io/github-repository-downloader?ref=producthunt\" class=\"postlink\" rel=\"nofollow ugc noopener\">going to here</a> (a completely third-party site offering a way to download a folder).<br>\n<br>\nThen pasting in the URL:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/tree/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Tools/Runtime/Emscripten/js</code></pre></div>\n\nThat begins downloading all the files which come through as a 60MB ~(ish) zip file.<br>\nI uncompressed these into the runtime folder at:<br>\n[location of installed IDE]/Runtime/Emscripten/js/<br>\n<br>\nBut unfortunately I still get the same error:<br>\n<img src=\"https://www.openxtalk.org/forum/download/file.php?id=5393\" class=\"postimage\" alt=\"Image\"><br>\n<br>\nI may just wait to try it in your OXT RCx 'heavy' version, so not to worry.",
+   "id": 12071,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-22T06:17:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thanks for that <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12068#p12068\" class=\"postlink\" rel=\"nofollow ugc noopener\">link to bigskysoftware's hyperscript</a> Paul.<br>\nGood find. I'm downloading it, having found something I can download, <a href=\"https://github.com/bigskysoftware/_hyperscript/archive/refs/tags/0.9.13.zip\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\nComes in at 34MB, but will have a play.",
+   "id": 12073,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-22T09:28:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have had a play, and couldn't really get anything running. I did look at their source, and the way they approach their interpreter does give me a few different <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12080#p12080\" class=\"postlink\" rel=\"nofollow ugc noopener\">ways I could achieve something similar though</a>. Again, whether it'll ever be at a useful stage is another matter altogether.",
+   "id": 12084,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-11-22T18:57:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12071#p12071\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Nov 22, 2024 6:17 am</span></cite>\nHave tried this morning.<br>\nThe only way I could download that folder from github was <a href=\"https://sauravhathi.github.io/github-repository-downloader?ref=producthunt\" class=\"postlink\" rel=\"nofollow ugc noopener\">going to here</a> (a completely third-party site offering a way to download a folder).<br>\n<br>\nThen pasting in the URL:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/tree/OpenXTalk-develop-1.963.1/IDE%20Bundle/Contents/Tools/Runtime/Emscripten/js</code></pre></div>\n</div></blockquote>\n\n<br>\nThat's it, that's the JS file of the Emscripten Engine (with 'de-branded modifications) you could also get that and a host HTML page by downloading the 'Playground' Repo, which also contains the stack version that the playground 'standalone' was built from.<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXTalk-Playground/</a>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5657\" class=\"postimage\" alt=\"Screenshot 2024-12-16 at 4.47.48 PM.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2024-12-16 at 4.47.48 PM.png (623.07 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe only additional modification I made was to the host page (compared to the version in my 'runtime/emscripten/\" folder was to import the JS library TinySynth to enable MIDI music note play.<br>\n<br>\nThe Emscripten Engine standalones deploy as a set of three files:<br>\nindex.html -- the loader webpage<br>\nstandalone-community-9.6.3.js -- the Emscripten (asm.js based) Engine javascript file.<br>\nstandalone-community-9.6.3.html.mem -- THIS is a virtual file system for the web sandboxed. It's like a 'memory overlay' that contains your stack files(s), extensions, fonts, and anything else that may have been included when the standalone was built.<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXTalk-Playground/</a><br>\n<br>\n<br>\nThe only additional modification I made was to the host page (compared to the version in my 'runtime/emscripten/\" folder was to import the JS library TinySynth to enable MIDI music note play.<br>\n<br>\nThe Emscripten Engine standalones deploy as a set of three files:<br>\nindex.html -- the loader webpage<br>\nstandalone-community-9.6.3.js -- the Emscripten (asm.js based) Engine javascript file.<br>\nstandalone-community-9.6.3.html.mem -- THIS is a virtual file system for the web sandboxed. It's like a 'memory overlay' that contains your stack files(s), extensions, fonts, and anything else that may have been included when the standalone was built.<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXTalk-Playground/tree/main/docs\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXT ... /main/docs</a>",
+   "id": 12619,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-12-16T22:11:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12025#p12025\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 8:06 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12023#p12023\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Nov 20, 2024 7:55 pm</span></cite>\nThe main snag I can see about those profiles being there is that 'naughty' types like myself can pump out standalones pretending to be a member of the LiveCode team: so they definitely have to be removed.\n</div></blockquote>\n\nThat would be a pity wouldn't it.<br>\nWhy am I doing LC's bug-fixing for them?\n</div></blockquote>\n\nI do't think you could 'pump out standalones pretending to be a member of the LiveCode team', for that you would need to codesign with their developer account certificate (depending on platform), this just appears to be saved Standalone build settings (?).",
+   "id": 12620,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-12-16T22:17:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This is interesting project, it could perhaps compile our Emscripten engine into web assembly, potentially making that smaller and/or faster:<br>\n<a href=\"https://github.com/bytecodealliance/javy\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/bytecodealliance/javy</a>",
+   "id": 12633,
+   "notices": [],
+   "subject": "Re: Xtalk in a browser, again... thoughts and issues",
+   "time": "2024-12-18T01:00:41+00:00"
   }
  ],
  "title": "Xtalk in a browser, again... thoughts and issues"

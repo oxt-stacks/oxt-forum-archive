@@ -203,6 +203,296 @@
    "notices": [],
    "subject": "Re: OpenXTalk Linux Tools Library proposal",
    "time": "2024-11-26T06:35:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12141#p12141\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 26, 2024 6:35 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12139#p12139\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Nov 26, 2024 5:11 am</span></cite>\nThis stack is helping and I'm adding to it a little.<br>\nI've added handler to get the current default File Manager's name, (returns Nautilus,Dolphin,Caja,etc.)\n</div></blockquote>\n\nWindow manager:<br>\n\"Name: Metacity (Marco)\"<br>\nSeems to play nicely.\n</div></blockquote>\nMaybe I should take back what I've said in previous post.<br>\nAfter I posted that, I also played with GNOME classic which says GNOME-shell is the Window Manager.<br>\nI also opened up the other two browser instances I've used within and as part of the IDE, OXT Web Playground and OXT Repo (Extension 'store') in the Extension Manager tabs, and they actually work fine after a slight delay to download the content from GitHub, while the revDictionary stack pulling it's page from local files does not. <br>\n<br>\nIt seems that the Browser Widget isn't actually the whole of the problem, it seems to be window mode conflict (just like the window focus problems).<br>\nI've tried modeless and other window modes on that stack, it must be something else that's causing a conflict?<br>\nOh you know what I just realized that my .desktop icons on my desktop no longer point to valid URLs even though I know those directories still exist, so it seems like jumping from one desktop environment to another can screw things up system wide. Maybe the same problem is causing Browser Widget to not find its cache of pages?",
+   "id": 12154,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-26T13:23:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Having another go at video playing in OXT, just because the amount of dependencies is a bit much to have to install.<br>\nI mean, it works, but I can't help feeling there's a better way for linux.<br>\nSo I've been playing - <a href=\"https://mega.nz/folder/Bfs2DI6Q#hJtbvz23aQO7jyIWj-cVFg\" class=\"postlink\" rel=\"nofollow ugc noopener\">this is version 4 of a linux video player</a>. (offering a few options now)<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5451\" class=\"postimage\" alt=\"screenshot.png\"></dt>\n\t\t\t\t\t\t<dd>screenshot.png (30.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIt's still not bound to a stack window, but it's an alternative method and only needs mplayer to work (or vlc if you choose that option) - but mplayer is behaving better with this test stack.<br>\n<br>\nWondering if we can include some of this in your Linux assorted goodies library Paul?",
+   "id": 12178,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-26T22:36:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I'm definitely interested in having working full range of multimedia capabilities on Linux,<br>\nbut for this library what I had in mind was more like the Linux equivalent to macOS Native Tools, and by that I mean limited to handlers related to making our non-'Native' engine and standalone apps look and behave like the rest of the apps on the system (of course that's not so easy with Linuxes) or that facilitate interacting with common system components like its Window Manager, File Manager, Desktop Envirnmoent ( Workspaces, Docks/Panels,), etc. I think something like \"Video Tools Library\" or \"Multimedia Tools\" would be a better location for employing various Video tools or APIs, because many of those tools are cross-platform, not limited to Linux. MPlayer, FFMPEG. VLC, etc. all work essentially the same way on macOS and Windows as well.<br>\n<br>\nAfter some more testing, I'm going to say that IceWM with DE is out of the running, the Browser Widget works somewhat, but there's all sorts of other graphical layering glitching.  In this screen I'm not in mid-drag-drop, that Bowser Widget instance got \"placed\" into thin air, outside of any window surface and remained floating there even after exiting the IDE!\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5462\" class=\"postimage\" alt=\"quickshot_241127_091555.png\"></dt>\n\t\t\t\t\t\t<dd>quickshot_241127_091555.png (621.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSome window managers show the window object class name rather than the Windows Title, exposing some Engine internal 'branding'.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5460\" class=\"postimage\" alt=\"Screenshot from 2024-11-27 09-31-40.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot from 2024-11-27 09-31-40.png (34.7 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nIn some window managers, like I've said, you get a dual window result from 'native layer' Widgets (and Player control). If you don't know what I'm talking about here's a screen to illustrate:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5461\" class=\"postimage\" alt=\"Snapshot_2024-11-25_12-18-44.png\"></dt>\n\t\t\t\t\t\t<dd>Snapshot_2024-11-25_12-18-44.png (327.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSee the blacked out window behind the Dictionary stack is where the Chromium Embedded Browser is actually doing it's thing and <em class=\"text-italics\">THEN</em> it passes its rendering to our engine / stack window. Notice the name of that extra window in the wmctr - l list field  is named 'N/A\".",
+   "id": 12205,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-27T15:48:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So far for me the Window Managers for XFCE (xfwm) and KDE Plasma (KWin) have been the most compatible/stable when trying to use browser widget or externally rendered 'Native Layer' widgets on Linuxes.",
+   "id": 12213,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-11-28T00:11:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've been looking into the Browser Widget problem on Linux again lately. With a compatible Window Manager the Browser Widget does 'work' but the problem then is a keyboard-focus issue,  Keyboard input 'works' on page load, but as soon as you click on something else within the page, outside of the focused text input, the keyboard input focus is lost, and the only way to get it back is to reload the page (not a real solution). Which is why I've been experimenting using window manager to try to refocus the window, which now I've realized is NOT the problem. <br>\n<br>\nOne thing I learned for sure is that our thing here is not the only thing that has had this problem with keyboard focus with the embedded browser view. Here's a small list of <em class=\"text-italics\">some</em> of very similar problems developers reported on the CEF forums: <br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=13037\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=13037</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?t=15423\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?t=15423</a><br>\n<a href=\"https://www.magpcss.org/ceforum/viewtopic.php?f=6&amp;t=10900\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.magpcss.org/ceforum/viewtop ... =6&amp;t=10900</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=17&amp;t=17305\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=17&amp;t=17305</a><br>\n<a href=\"https://bitbucket.org/chromiumembedded/cef/pull-requests/202\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://bitbucket.org/chromiumembedded/ ... quests/202</a><br>\n<a href=\"https://www.magpcss.org/ceforum/viewtopic.php?f=6&amp;t=16763\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.magpcss.org/ceforum/viewtop ... =6&amp;t=16763</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=19388\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=19388</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=18797\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=18797</a><br>\n<a href=\"https://www.magpcss.org/ceforum/viewtopic.php?f=6&amp;t=20023\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.magpcss.org/ceforum/viewtop ... =6&amp;t=20023</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=14568\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=14568</a><br>\n<a href=\"https://www.magpcss.org/ceforum/viewtopic.php?f=6&amp;t=13813\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.magpcss.org/ceforum/viewtop ... =6&amp;t=13813</a><br>\n<a href=\"https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=13891\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://magpcss.org/ceforum/viewtopic.php?f=6&amp;t=13891</a><br>\n<a href=\"https://www.magpcss.org/ceforum/viewtopic.php?f=6&amp;t=16458\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://www.magpcss.org/ceforum/viewtop ... =6&amp;t=16458</a><br>\n<br>\nI've looked at the LCB source for Browser Widget. That is not very helpful because that is basically a very thin wrapper around the engine's 'Browser Factory' routines. <em class=\"text-italics\">MAYBE</em> if I can find out what in the Browser Factory part of the engine makes keyboard focus work correctly on the initial page load then <em class=\"text-italics\">MAYBE</em>  we can call that routine directly via FFI bindings in Extension Builder without reloading the web page, which we do not want to have to do.<br>\n<br>\nFor awhile I was thinking it could be solved by using some JavaScript executed from within the context of inside the Browser's page, which could focus on the inputs DOM object properly but didn't re-enable text input to that input object after keyboard input focus had been lost.<br>\n<br>\nIt could very well be that this problem can not be solved without at least making some modifications to the 'Browser Factory' in the Engine source. At which point it might be better to try to translate the code for macOS Browser Widget that uses Apple version Webkit view to code that can do the same with a WebKitGTK view on Linux and while we're at it do WebView2 w/ MS Edge webkit engine for Windows), which is what LC once said they were going to do (but it seems that is now vaporware).<br>\n<br>\nI tried to test the older External version of using the Browser Factory (called revBrowser or revBrowserCEF, prior to that called xBrowser ) but that doesn't seem to work at all, gives me a script error like that external is not loaded). Maybe we could test out some older versions of LC Community like v7 (pre-widgets). I mean it must have worked correctly on Linux at some point, right?<br>\n<br>\nFor Linux at least think I'm going to change to open Dictionary by default in the system default external browser (where focus works fine, so it's not the webpage code at fault), and perhaps also add stack-based Dictionary viewer (but to me, that <em class=\"text-italics\">must</em> support dynamic loading new entries).",
+   "id": 12335,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T12:16:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12335#p12335\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 03, 2024 12:16 pm</span></cite>\n...and perhaps also add stack-based Dictionary viewer (but to me, that <em class=\"text-italics\">must</em> support dynamic loading new entries).\n</div></blockquote>\nJust as it can easily get missed on these forums, I have mentioned (somewhere, if I can find it), that the text-based version of the dictionary does support dynamic loading of new entries.<br>\nJust that they are text files, not SQL databases. My intention would be when something is installed that needs custom dictionary entries, the text files get copied to: <br>\n[path to dictionary stack]/exports/xtalk/plugins/<br>\n<br>\nThey'll then be available as custom dictionary entries in the text dictionary.",
+   "id": 12342,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T13:48:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12342#p12342\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 03, 2024 1:48 pm</span></cite>\nJust as it can easily get missed on these forums, I have mentioned (somewhere, if I can find it), that the text-based version of the dictionary does support dynamic loading of new entries.<br>\nJust that they are text files, not SQL databases. My intention would be when something is installed that needs custom dictionary entries, the text files get copied to: <br>\n[path to dictionary stack]/exports/xtalk/plugins/<br>\n<br>\nThey'll then be available as custom dictionary entries in the text dictionary.\n</div></blockquote>\nI do recall you mentioning that, I just think that would be better it it could simply look into  each extension directory (there's two Extension directories, IDE Included Extensions and User Installed Extensions), pulling in the text from an extensions already existing text file: API.lcdoc only stripping of the 'lcdoc' markdown formatting when displaying the contents if need be, I suppose I could work on making it do that. I do like the concept of mainly using plain old text files over SQL or JS/JSON (used in the Web Browser version), keeps things nice and simple, I just don't want extension loading to get broken. Modifying the Extension Manager library is also an option, we could have that output the plain text file when an extension is loaded.",
+   "id": 12343,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T14:17:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "For Embedded Browser, I kind of feel like if you need a lot of interaction with HTML DOM objects, JS routines and Web APIs, at some point you might as well just run the thing inside of a web browser, perhaps including an xTalk&lt;&gt;JS intepreter of some kind, either using the Emscripten port of the engine, or something like HyperCard Simulator's 'engine' (which is a much much smaller download than the Emscripten engine), and then run that in Electron or similar if you need it to run as an offline 'Desktop App'.",
+   "id": 12344,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T14:32:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>the text-based version of the dictionary does support dynamic loading of new entries</div></blockquote>\n\nYou bet:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5537\" class=\"postimage\" alt=\"richmond.jpg\"></dt>\n\t\t\t\t\t\t<dd>richmond.jpg (183.62 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nOh, Blast! I forgot to add that bit about his incredible modesty.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 12346,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T17:22:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Haha, I like it. <br>\nJoking aside though, this illustrates what I'm going on about; where the text version of the dictionary really opens it up to editing, for everyone.<br>\n<br>\nWith the Attributions idea (hang on, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12348#p12348\" class=\"postlink\" rel=\"nofollow ugc noopener\">let me reference it in the right topic</a>...)",
+   "id": 12347,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-03T19:42:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12335#p12335\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 03, 2024 12:16 pm</span></cite>\nMaybe we could test out some older versions of LC Community like v7 (pre-widgets). I mean it must have worked correctly on Linux at some point, right?\n</div></blockquote>\n\nThere's no browser option in LCC v7 at all. Was that something they added in 8?",
+   "id": 12382,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T00:35:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12382#p12382\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 12:35 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12335#p12335\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 03, 2024 12:16 pm</span></cite>\nMaybe we could test out some older versions of LC Community like v7 (pre-widgets). I mean it must have worked correctly on Linux at some point, right?\n</div></blockquote>\n\nThere's no browser option in LCC v7 at all. Was that something they added in 8?\n</div></blockquote>\n\nThere was/is an (<strong class=\"text-strong\">not-a widget</strong>) <strong class=\"text-strong\">external</strong> called revBrowser for Mac and Windows at least, I thought it was available on Linux as well (I could be wrong?).<br>\nApparently it was an external called xBrowser prior to that.<br>\n<a href=\"https://livecode.fandom.com/wiki/RevBrowserOpen\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/RevBrowserOpen</a><br>\n<br>\nThis is the source code from 2011 that shows a file with Lnx (linux) in there:<br>\n<a href=\"https://github.com/livecode/livecode/tree/develop/revbrowser\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/livecode/livecode/tr ... revbrowser</a><br>\nAgain, that's an external and it was indeed a part of v7, not <em class=\"text-italics\">exactly</em> the same thing as the Browser Widget, although it has <em class=\"text-italics\">mostly</em> the same functionality as the Browser Widget version, they both use the Engine 'Browser Factory\" under the hood.<br>\n<br>\nHere's one option the Browser Widget version doesn't have:<br>\n<a href=\"https://livecode.fandom.com/wiki/RevBrowserMakeTextBigger\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://livecode.fandom.com/wiki/RevBro ... TextBigger</a><br>\n<br>\nOddly enough the Mac version of v7 used Chromium Embedded (compiled for 32bit only) as its web engine instead of WebKit (Safari engine) but they switched it on Mac to use WebKit when v8 came out (64 &amp; 32bit Engine build).",
+   "id": 12383,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T03:54:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12383#p12383\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 3:54 am</span></cite>\nThere was/is an (<strong class=\"text-strong\">not-a widget</strong>) <strong class=\"text-strong\">external</strong> called revBrowser for Mac and Windows at least, I thought it was available on Linux as well (I could be wrong?).\n</div></blockquote>\n\nAh, found it. That produces a script error when the stack is opened (standard, unmodified LCC 7.0)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=5545\" class=\"postimage\" alt=\"2024-12-05-06-15-55.png\"></dt>\n\t\t\t\t\t\t<dd>2024-12-05-06-15-55.png (253.52 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 12384,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T06:18:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12384#p12384\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 6:18 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12383#p12383\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 3:54 am</span></cite>\nThere was/is an (<strong class=\"text-strong\">not-a widget</strong>) <strong class=\"text-strong\">external</strong> called revBrowser for Mac and Windows at least, I thought it was available on Linux as well (I could be wrong?).\n</div></blockquote>\n\nAh, found it. That produces a script error when the stack is opened (standard, unmodified LCC 7.0)<br>\n2024-12-05-06-15-55.png\n</div></blockquote>\nYeah same here, It's probably compiled for 32bit (?), so it's not going to be ABI compatible with 64bit engine (POSIX sub-process must be compiled for same architecture as the binary that launched it). I'm pretty sure it worked for me back when (8 years ago or so), and I'm pretty sure the arm6 32bit build worked on RPi 2B+ Raspbian (when I had one).",
+   "id": 12385,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T07:51:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12385#p12385\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 7:51 am</span></cite>\n...I'm pretty sure it worked for me back when (8 years ago or so), and I'm pretty sure the arm6 32bit build worked on RPi 2B+ Raspbian (when I had one).\n</div></blockquote>\nProbably the case, <a href=\"https://www.openxtalk.org/forum/viewforum.php?f=6\" class=\"postlink\" rel=\"nofollow ugc noopener\">the same with pretty much everything engine-related here</a>.<br>\nIt was great at the time, and worked well back then - as it was designed to run on those systems. However it's not been maintained or updated to keep pace with modern systems and newer hardware.<br>\n<br>\n<span style=\"text-decoration:underline\">So all these engines:</span><br>\n<strong class=\"text-strong\">Stacksmith</strong> =objective-c only, won't compile on any modern MacOS (and is MacOS only)<br>\n<strong class=\"text-strong\">Metacard</strong> =no intel OSX version (&amp; linux version missing unresolvable dependencies), works fine via wine though.<br>\n<strong class=\"text-strong\">OpenXion</strong> =Java, but no GUI, so limited use compared to anything with a GUI. (OS X 10.9 didn't come with Java, because Apple had a fall out with Oracle at the time).<br>\n<br>\nThe only viable one at the moment, with a GUI, that compiles (*almost on MacOS) is the LCC engine, which for all it's many faults, is sadly the best we have at the moment.<br>\n<br>\n*I'm making in-roads into compiling for MacOS, but it's slow going. It'll help when a newer mac arrives - which is in the pipeline.<br>\n<br>\nYes, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=11523#p11523\" class=\"postlink\" rel=\"nofollow ugc noopener\">I was contemplating making my own rewrite in C++ from the ground up</a>, but I'd be 70+ by the time I got near to Metacard capability. A complete rewrite of the engine is just too big a task I'm afraid. That's even if I had the skills to do it. I'm still learning C++ and would class myself as a newbie there.<br>\n<br>\nI would love for someone to come along out of the blue, and drop a fully open-source engine into our laps, which supports everything you'd care to create in LCC 9.7.0-dp-1 (with fixes).... but what are the chances?<br>\nI'd also love a set of winning lottery numbers, which is equally as unlikely.<br>\n<br>\n[<a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=12396#p12396\" class=\"postlink\" rel=\"nofollow ugc noopener\">continued engine rantings here</a>]",
+   "id": 12391,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T09:46:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12391#p12391\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 9:46 am</span></cite>\n<strong class=\"text-strong\">Stacksmith</strong> =objective-c only, won't compile on any modern MacOS (and is MacOS only)<br>\n<br>\nThe only viable one at the moment, with a GUI, that compiles (*almost on MacOS) is the LCC engine, which for all it's many faults, is sadly the best we have at the moment.\n</div></blockquote>\n\nThat's not true, I compiled StackSmith from Source into a working app (on macOS 11 iirc), and it was super fast and easy, no errors at all in XCode. (sure the thing is a little buggy, it could use some work, but it did compile and run quite easily)<br>\n<br>\nAlso StackSmith is written in C++, but <em class=\"text-italics\">you HAVE TO use Objective C</em> (or on newer macOS you can use Swift) in order to use most Apple's API objects like NSButton, NSMenu, etc. (some APIs like Core Audio are written in C). LC uses some Objective C in the mac engine too (see the Sonoma Menu Bug).<br>\n<br>\nTheoretically Objective C is cross-platform if you use GNU Step frameworks which are partially compatible with Apple's Cocoa frameworks that they've been modeled on (originally it was the reverse when Apple first bought NeXT).<br>\n<br>\nStackSmith's Hammer interpreter is not platform specific..<br>\nThe only thing is the licensing is unknown.<br>\n<br>\nI just found OpenXION v1.1 was MPL 1.1 license, which free software foundation discourages using because it was likely not GPL compatible MPL 2.0 is however, I'm not sure if she ever updated the license.",
+   "id": 12403,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T21:03:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I'm probably being stopped because I'm using an older MacOS. Hopefully that will change soon though. <br>\nSo how would you go about getting this to build on windows or Linux? That's not a flippant or loaded question. As far as I'm aware, that would need a lot of changes?",
+   "id": 12404,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-05T21:18:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=12404#p12404\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Dec 05, 2024 9:18 pm</span></cite>\nI'm probably being stopped because I'm using an older MacOS. Hopefully that will change soon though. <br>\nSo how would you go about getting this to build on windows or Linux? That's not a flippant or loaded question. As far as I'm aware, that would need a lot of changes?\n</div></blockquote>\n\nAh yes now I recall the minimum OS versiion for StackSmith I think is 10.13 (or  maybe it was 10.14), that might be because he's using the newer multimedia APIs (<a href=\"https://developer.apple.com/documentation/avfoundation\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://developer.apple.com/documentation/avfoundation</a>).<br>\n<br>\nI would imagine it would be a <em class=\"text-italics\">lot</em> of work to get <em class=\"text-italics\">any</em> alternative up to a comparable level to OXT ( if that is the goal ), but it could be worth the effort, it could be a big help if we can find a good base to work from that is FOSS and has liberal license.It could be fairly easy to substitute GTK controls for the Objc C ones, i don't know.<br>\nProbably go in a thread about StackSmith",
+   "id": 12410,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-06T01:13:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Well, what is apparent is that I'm not up to the task of writing (re-writing) an entire engine.<br>\nIt's just too much of a complex task, and my C++ skills aren't up to much. (Objective-C even less so).<br>\nI'll leave that to the professionals.<br>\n<br>\nHaving said that, I've not given up on getting the mac version to compile. That's my own personal headache though it seems  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nIn the meantime, I'll just focus on tweaks to the IDE in our legacy LCC engine, with the hope that whatever engine we jump to in the future - that this work will be largely transferrable. (I know, that's a stretch right?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )",
+   "id": 12413,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2024-12-06T08:54:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've updated the 'Linux Tools' stack, this will be more of a cross-platform library (probably should rename to something like 'Desktop Environment Tools'). Probably all of these handlers could easily be ported to any xTalk that has shell() (or similar 'do pScript as bash') capabilities.",
+   "id": 15957,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-09-10T02:47:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Will post revised script library soon, I've just been spending time wrapping Zenity (GTK+ 'native' dialogs via shell), and I might also wrap KDialog (KDE UI tool that's much like Zenity). Also should refactor to use minimal xTalk (HyperTalk 2.x) syntax, that way it can be used with other xTalks (perfect for giving OpenXION GUI on Unix/Linuxes). What I mean by that is things like using 'return' instead of 'cr'.",
+   "id": 15964,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-09-11T20:17:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a stack that's basically a demo of wrapping a bunch of common command lines, the commands/functions are in the stack script (will be a library extension soon) except for the GUI demos. Not sure on the name 'Nix Environment Tools'? The thinking is that xTalk, being semi-standardized (at least as far as HyperTalk 2.x support, loosely), such a library could be cross-xTalk-interpreter, and cross platform. You can for example run OpenXION on JavaVM on a 'Nix BSD, including  Zentity GTK and KDE KDialog examples in this stack.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7597\" rel=\"nofollow ugc noopener\">GeneralLinuxTools.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(44.63 KiB) Downloaded 35 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nThe Kdialog get file is slow to open on my laptop, I've read kdialog has had problems with that in the past, related to network shares or something. The zenity (GTK) version doesn't have any delay opening..",
+   "id": 16008,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-09-16T17:37:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "As a proof of concept of doing  this 'cross-dialect-xTalk style scripting, I made an only slightly changed version of that zenity-wrapper 'answerQuestion mapped to answer \"your text here\"' command in a .xn scriptf for OpenXION an it works much the same:<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=7619\" class=\"postimage\" alt=\"Screenshot_20250919_091712.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot_20250919_091712.png (399.63 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI noticed OpenXION uses in-string non-printable character escapes like \"\\n\" instead of 'return' or cr for carriage return<br>\nbut you can make it more compatible with other xTalk's dialect by defining a global 'cr' and then put \"\\n\" into cr<br>\n<br>\nOpenXION still fascinates me, it was/is a pretty bold attempt to define a xTalk with modern features (arrays, objects, etc.) thats runs in a VM while not being tied to any GUI Toolkit.<br>\nYou could theoretically use the Object type defining capabilities to create an xCard-like environment.<br>\nHere's an example of defining a 'soundBank' object type in xion:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>object type soundBank\n\tto get default\n\t\treturn \"FluidR3.sf2\"\n\tend get\n\tto get contents\n        \treturn \"none\"\n\tend get\nend soundBank\n</code></pre></div>\n\nThen you can do:<br>\ncreate soundBank \"Test\"<br>\nput the name of soundBank 1<br>\n= \"Test\"<br>\nput the default of soundBank \"Test\"<br>\n= \"FluidR3.sf2\"<br>\nput the contents of soundBank 1<br>\n= \"none\"<br>\nyou can see how object property getter/setters basically work.<br>\nI think it's pretty nice example of handling object-orrientation in an xTalk<br>\nYou can also do things like sub-commands, like commands within commands and functions within functions, which I guess is needed for doing object 'methods'.",
+   "id": 16066,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-09-19T15:41:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Part of what allows OpenXION to be more malleable then MC/RR/LCS/OXT is that it follows HyperTalk more closely in two important ways:<br>\n1) Similar to the SmallTalk language, there aren't many reserved language keywords, you can easily override commands like 'play' by writing and loading your own 'on play ...' command.<br>\n2) Comma is not required in between parameters for calling a command, only a. space is needed separate parameters when calling a handler. Why does that matter? Because you can write your own mini-parser in a handler, then you can,  for example, have command calls that look like this:<br>\nPlay Piano tempo 100 c4q Ee f -- with no commas and no quotation marks. This also allows your handler to consider or ignore tokens such as 'the', because every token is received by the handler as a parameter. They're variadic, that is, a handler is capable of accepting a variable number of arguments, so you could for example then create a play command that allows for a 'soundBank' object parameter to use for playback, that's in addition to the sound-patch name at the start.<br>\nYour play command could look something like:<br>\nPlay Piano tempo 100 c4V64q eV127e.. fV90. using soundBank \"FluidR3GS.sf2\"<br>\nYour handler is responsible for parsing each of those parameters, which this use case are a bunch of tokens including the word 'using', which our handler will use to determine that the next tokens should evaluate as a 'soundBank' type object (see object type I defined in the previous post).",
+   "id": 16070,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-09-19T22:03:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I feel like I'm finally really getting into Linux(es) now, and I'm reading a lot about the mechanisms, APIs from XFreeDesktop and GNOME, etc, that make Graphic Desktops on Linux possible. And building stacks (llike .dekstop file editor), along the way,<br>\n<br>\nBut I'm also finding the lack of certain things that I'm used to being buiilt-in to the System OS / Kernel,<br>\nFor instance, single Instance Apps on Linux, there's no standard, readily available method for that I'm aware of. That is something macOS makes very easy.  <br>\n<br>\nOn Linux you basically have to roll-your-own into your app or write a shell script that does a check for a lock file containing a process ID, then check if there's a process with that ID running, then ensure that process is indeed an instance of your app, and then if all is in order your launching process sends message/signal to that already running instance and exits itself, the already running instance receives the message and brings itself to the foreground and processes and data received. That data is probably going to be a file list, or it could just be a signal, and the data could be passed from an environmental variable. $0<br>\n<br>\nI don't think the Linux version OXT Community Engine  works with 'on relaunch' the way that works on Windows.<br>\nI don't think the Linux Engine receives any messages at all from like D-Bus or whatever once it's running. Am I wrong? I see there is a handler for Android that gets fired when that system (which was born from Linux kernel) sends a signal/notification to your app / engine. Drag and Drop a from file manager / desktop into stack windows works on Linux, so the engine is aware of those signals.<br>\n<br>\nSo I assume to make such single-instance launcher thing work with OXT engine, you would need to have a script that occasionally checks for messages somehow, stdin? sockets? Is there a Linux equivalent to AppleEvents?<br>\nNot sure what the best method for most Linuxes would be? <br>\n I know that I don't want a new instance of the Engine to launch every time I double click a stack file. <br>\nThat's getting real old, real fast.",
+   "id": 16220,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-10-02T04:35:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "One thing I noticed when running the Linux IDE Engine from a terminal is several warning message.<br>\n\"Failed to load module appmenu-gtk-module\"<br>\nThe solution here:<br>\n<a href=\"https://askubuntu.com/questions/1074926/failed-to-load-module-appmenu-gtk-module-canberra-gtk-module\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://askubuntu.com/questions/1074926 ... gtk-module</a><br>\n<br>\nInstall the GTK2 and GTK3 modules:<br>\nsudo apt-get install appmenu-gtk2-module appmenu-gtk3-module",
+   "id": 16221,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-10-02T05:16:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=16220#p16220\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Oct 02, 2025 4:35 am</span></cite>\nto make such single-instance launcher thing work with OXT engine, you would need to have a script that occasionally checks for messages somehow, stdin? sockets? Is there a Linux equivalent to AppleEvents?\n</div></blockquote>\nI found one thing that works on Linux <em class=\"text-italics\">without</em> having to create a loop that periodically checks a named pipe file or whatever, that s the Engine message to handle POSIX signals (as sent by the 'kill' command):<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on signal pSigNum\n     Answer \"A different app sent message:\" &amp; cr &amp; pSigNum\nend signal</code></pre></div>\n\nPut that in a card script or stack script, then you can test it by sending a SIG from System Monitor (Activity Viewer or whatever it may be named on your OS of choice).<br>\n<br>\nThen you could have your 'on signal' handler check an environmental variable or contents of a file to pass data (like a file list) to the engine.<br>\n<br>\nAccording to the dictionary only SIGUSR1 and SIGUSR2 trigger this engine message, seems accurate after further testing, that's a shame to limit it to just those two,, a SIGNUM  could be arbitrary integer allowing 'on signal pSigNum' handler to map various numbers to different actions, but maybe that could be modified in the engine at some point.\n<blockquote class=\"uncited\"><div>\nOnly signal 1 (SIGUSR1) and signal 2 (SIGUSR2) are supported. Other signals sent to the application do not cause the signal message to be sent.</div></blockquote>",
+   "id": 16233,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-10-03T14:34:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I've expanded on the functions that get 'dark mode' of OS themes, theme name, and now getting it to read named colors definitions from the active theme's CSS/.color files. That is the GNOME/GTK Themes <em class=\"text-italics\">and</em> KDE Plasma Colors if present.<br>\n<br>\nI'm not used to having to go through this many steps to get this sort info from the OS, I guess I was getting spoiled by Cocoa / Objective C, hah!<br>\n<br>\nThe great thing about Linux is how open it is, but that's also why there's multiple components available that fill the same roles. Like for Audio there's OSS, ALSA, Pulse, Jack, PipeWire... and theming is a similar thing where you have to support multiple possible APIs if you want to have some level of compatibility with most distributions or Linux setups.<br>\n<br>\nFor theming there's two main things commonly found that need separate themes which are stored in different locations. That is the GNOME/GTK theme files, and/or KDE Plasma theme color sets (Plasma KDE Apps use Qt). I'm mainly interested in the button/widget background and foreground colors, and selection/highlight colors of the themes, but there's quite a few more named-colors in either that can be specified for various states a control/widget/button might be in. An app should try to adhere to these named-colors if they want their stack/app to blend with the rest of the the OS. <br>\n<br>\nThere's also the Icon Sets and Cursors sets and window decorations that are separate but part of overall theme...<br>\n<br>\nSo what colors are actually important to look at, as far as possible use in making our IDE and standalones be compatible with Linux appearance themes?<br>\n<br>\nAI says:\n<blockquote class=\"uncited\"><div>\nImportant theme colors css names?<br>\n<br>\nIn Linux, important CSS color names are not globally standardized. Instead, they depend on the specific desktop environment and its theme, most commonly either GTK for GNOME and Cinnamon or Qt for KDE. The most important color names are defined as CSS variables within the core themes, such as Adwaita for GTK and Breeze for KDE. <br>\nGTK themes (GNOME, Cinnamon, MATE)<br>\n<br>\nGNOME's default Adwaita theme, which is built on the libadwaita library, is the standard for most GTK-based applications. The core CSS variables are defined to support both light and dark modes. <br>\n<br>\nAccent colors:<br>\n@accent_color: A base accent color used for important, active, or interactive elements, like buttons and sliders.<br>\n@accent_bg_color: The background color for accented elements, such as the fill for a focused button.<br>\n@accent_fg_color: The foreground or text color for accented elements, typically white for readability. <br>\n<br>\nDestructive action colors:<br>\n@destructive_color: The color for dangerous or destructive actions, typically red, used on buttons with the .destructive-action class.<br>\n@destructive_bg_color: The background color for destructive elements.<br>\n@destructive_fg_color: The foreground or text color for destructive elements.<br>\n<br>\nPalette and general colors:<br>\n@blue_1 through @blue_5, @green_1 through @green_5, etc.: A spectrum of colors is defined for use by applications that need them, not just for the standard accent.<br>\n@background_color: The primary background of a window or view.<br>\n@window_bg_color: Similar to @background_color, used for the main application window's background.<br>\n@headerbar_bg_color: The background color for the header bar at the top of a window.<br>\n@text_color: The general color for text and labels.<br>\n@link_color: The color used for hyperlinks. <br>\n<br>\nKDE Plasma (Qt themes)<br>\nThe Breeze theme, KDE's default, uses a color scheme file format (often .colors) in addition to CSS for styling. The core color definitions are found within the global settings and referenced by the theming engine.<br>\n<br>\nWindow colors:<br>\nBackgroundNormal: The standard background color for views and widgets.<br>\nBackgroundAlternate: The alternating background color used for list views and tables.<br>\nForegroundNormal: The standard foreground color for text.<br>\nDecorationFocus: The color of the window decoration (e.g., title bar) for the active/focused window.<br>\nDecorationHover: The highlight color for decorations when a mouse hovers over them. <br>\n<br>\nText and links:<br>\nForegroundActive: A color for active text or elements, often a blue.<br>\nForegroundInactive: The color for text in an inactive window.<br>\nForegroundLink: The color used for hyperlinks. <br>\n<br>\nStandard CSS color names:<br>\nMany Linux UI themes support the standard, named CSS colors defined by web standards. While not specific to Linux, they can be used in theme development. Examples include: <br>\nblack<br>\nwhite<br>\nred<br>\ngreen<br>\nblue<br>\nyellow<br>\ngray<br>\n<br>\nAI responses may include mistakes.\n</div></blockquote>",
+   "id": 16325,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-10-08T23:33:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a newer version of this demo stack with some additions,<br>\n<br>\nAmong other things added this lets you browse images of the current GTK theme on a Linux System for the FreeDesktop.org standard theme image names, if there is an svg version of the named icon available that is imported/displayed in an SVG Icon widget (they're usually simple 'symbolic' icons). If the selected theme doesn't include the requested icon, it can fallback to check default themes for an icon with the name requested. All the search paths and such are being based on long-time norms and/or current FreeDesktop.org specifications (or proposed specifications that are already in use).\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=7971\" rel=\"nofollow ugc noopener\">Nix  Environment Tools.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(90.76 KiB) Downloaded 37 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nDidn't have a chance to add OXT XCursor import script to this yet, meant to do that. Been spending my time futzing with the Dictionary again.",
+   "id": 16937,
+   "notices": [],
+   "subject": "Re: OpenXTalk Linux Tools Library proposal",
+   "time": "2025-11-05T20:46:18+00:00"
   }
  ],
  "title": "OpenXTalk Linux Tools Library proposal"

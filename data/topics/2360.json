@@ -205,6 +205,516 @@
    "notices": [],
    "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
    "time": "2026-12-02T16:13:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "When you select a component (extension) check box, the list reselects the highlighted item even if that means scrolling the item just checked out of view.  I would expect the list to not scroll due to the clicking of a check box (select or deselect).<br>\n<br>\nIf you select xlsxt, scroll the list to the bottom, check the box for xlsxt, then the list will scroll to the top (placing xlsxt near the bottom).  Similar for any item above xlsxt.  For items below xlsxt, the list gets scrolled so that the selected item is 7th from the bottom (until there are fewer items below, then just as far down as possible).<br>\n<br>\nAll of this happens on macOS Silicon.",
+   "id": 27253,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-02T17:13:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Will address this in the next release, probably this weekend.",
+   "id": 27255,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-02T17:17:51+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27255#p27255\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 02, 2026 5:17 pm</span></cite>\nWill address this in the next release, probably this weekend.\n</div></blockquote>\n\nEnjoy some days off!  You certainly deserve it.",
+   "id": 27256,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-02T17:21:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Just installed 'mental 3 on MacOS 12 Intel, and should manage that tomorrow on MacOS 15 Intel.<br>\n<br>\nLaunches.",
+   "id": 27257,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-02T17:21:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I've been testing .3 core and can report that the macOS menu bar issue is resolved.<br>\nThe \"\"\"\" `issue` is fixed - as a benefit if you are typing into that text block, the paired quotes still work (type \" and you get \"\" with the insertion point in the middle).<br>\nComponent suggestion works (opened Community Stacks and it prompted for SodiumXT).<br>\nDependency loads verified (selected NostXT and is also loaded CoinXT)<br>\nSelecting and installing multiple extensions works.<br>\n<br>\nAll the above done on macOS (M4 MacBook Air) using Core",
+   "id": 27258,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-02T17:31:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nformattedBaseline gives the drawn baseline of the first line in a field or text chunk, so scripts can align text across fields and platforms.<br>\nfontNames(\"faces\") and fontStyles(fontName, fontSize, \"faces\") list usable face and style names. Windows and Linux now draw the face named by textFont, including names such as Arial Black and DejaVu Sans Bold Oblique. Windows also preserves the intended width of condensed faces on screen and in print.\n</div></blockquote>\nBeyond \"their\" wild imaginings! Thank you, thank you, thank you. And when that other train that is just getting started catches up with this super-express, we will all live in multicultural harmony happily ever after in seventh heaven  over the rainbow, which is a consummation devoutly to be wished. [The metaphor could do with some work but I trust you follow the gist.]",
+   "id": 27285,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-03T13:41:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Thanks Seth, 0.2.8 satisfies my two main wish-list items..<br>\n<br>\n. sqlite math functions and regex confirmed working (the latter is a very major step)<br>\n. tsnet works (as far as I have tested it) <br>\n<br>\nDoes the new liburlHttp stack offer any advantages over libURL, or are they both just wrappers for curlt and are there for compatibility with stacks imported from elsewhere?",
+   "id": 27378,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-06T01:00:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks! Happy to hear sqlite math, regex and tsNet are all working as expected for you. Thanks for testing them.<br>\n<br>\nOn liburlHttp vs libURL: they're not the same thing underneath.<br>\n\n<ul>\n<li><strong class=\"text-strong\">libURL</strong> is the classic library behind <em class=\"text-italics\">get url</em>, <em class=\"text-italics\">put ... into url</em>, <em class=\"text-italics\">post</em> and <em class=\"text-italics\">load url</em>. It is script over the engine's own sockets, as it always was. It does <em class=\"text-italics\">not</em> go through curlxt, and nothing about it changed in 0.2.8.</li>\n<li><strong class=\"text-strong\">liburlHttp</strong> answers the three calls LiveCode Create Classic 11 added (<em class=\"text-italics\">liburlHttpRequest</em>, <em class=\"text-italics\">liburlHttpRequestAbort</em>, <em class=\"text-italics\">liburlHttpRequestDestroyAll</em>). It runs on curlxt (libcurl), the same as the tsNet calls do.</li>\n</ul>\n\nSo yes, part of the reason for it is compatibility: a script written for LC 11 runs as written. But it does give you some things libURL doesn't:<br>\n\n<ul>\n<li>Any method (GET, POST, PUT, DELETE, PATCH...), with headers per request instead of the global <em class=\"text-italics\">httpHeaders</em></li>\n<li>The status code, the response headers and an error message all come back together in <em class=\"text-italics\">it</em></li>\n<li>Sync or async: give it a callback and you get a request ID, progress messages and abort</li>\n<li>A per-request timeout, download straight to a file, upload from a file, binary-safe bodies</li>\n<li>libcurl's networking underneath: current TLS, redirects followed, HTTP/2</li>\n</ul>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>start using stack \"curlHelpers\"\nstart using stack \"liburlHttp\"\nliburlHttpRequest \"https://example.com/data\", \"GET\"\nif the result is not empty then\n   answer \"Could not send:\" &amp;&amp; the result\nelse if it[\"status\"] is not \"complete\" then\n   answer \"Request failed:\" &amp;&amp; it[\"status\"]\nelse\n   put it[\"response\"] into tData   -- also it[\"status-code\"], it[\"response-headers\"]\nend if</code></pre></div>\n\nWhen to use which: for a quick <em class=\"text-italics\">get url</em> or <em class=\"text-italics\">put url</em>, or for old stacks, libURL is still fine and stays the default. For REST APIs, anything where you need the status code or headers, big downloads, or several requests at once, liburlHttp (or tsNet, or curlxt's own <em class=\"text-italics\">cu*</em> calls) is the better tool. One limit: curlxt has no HTML5/web build, so in a browser standalone libURL is still the way.<br>\n<br>\nThe details, including where it may differ from LiveCode's version, are here: <a href=\"https://github.com/SethMorrowSoftware/xtalk-suite/blob/main/curlxt/docs/liburlhttp-compat.md\" class=\"postlink\" rel=\"nofollow ugc noopener\">liburlhttp-compat.md</a>",
+   "id": 27379,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-06T01:13:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nlibURL is the classic library behind get url, put ... into url, post and load url. It is script over the engine's own sockets, as it always was. It does not go through curlxt, and <em class=\"text-italics\">nothing about it changed</em> in 0.2.8. [my italics]\n</div></blockquote>\n\nunderstood. In that case post et al may still have the multi-part compliance bug I reported earlier? [ the headers and parts produced by liburl are fine, but  liburl post was (is?) inserting extra carriage returns into the data before sending; the previously lenient security validation which ignored them was updated last July, breaking such requests. Unless you made a fix.]",
+   "id": 27381,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-06T02:53:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27381#p27381\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Dec 06, 2026 2:53 am</span></cite>\n<blockquote class=\"uncited\"><div>\nlibURL is the classic library behind get url, put ... into url, post and load url. It is script over the engine's own sockets, as it always was. It does not go through curlxt, and <em class=\"text-italics\">nothing about it changed</em> in 0.2.8. [my italics]\n</div></blockquote>\n\nunderstood. In that case post et al may still have the multi-part compliance bug I reported earlier? [ the headers and parts produced by liburl are fine, but  liburl post was (is?) inserting extra carriage returns into the data before sending; the previously lenient security validation which ignored them was updated last July, breaking such requests. Unless you made a fix.]\n</div></blockquote>\n\nNeville,<br>\n\n<ul>\n<li>We couldn't find any extra carriage returns. A capture of a real <em class=\"text-italics\">post</em> showed the form body arriving at the server byte for byte as <em class=\"text-italics\">libURLMultipartFormData</em> built it.</li>\n<li>Two other things in the form <em class=\"text-italics\">were</em> being rejected by the stricter checks (ModSecurity / the OWASP Core Rule Set), and both are fixed: the boundary in the Content-Type header was in quotes, and every file part carried a <em class=\"text-italics\">Content-transfer-encoding: Binary</em> header, which RFC 7578 retired. The boundary is now unquoted, and binary, 8bit and 7bit add no header at all.</li>\n</ul>\n\nThere's a test for it now that posts a multipart form (a text part with a line break in it, plus a file) to a little server inside the test and checks what arrives: the body unchanged, no doubled CRs, an unquoted boundary, no transfer-encoding header. It passes on Windows, macOS and Linux in every build, including 0.2.8.<br>\n<br>\nSo with 0.2.8 your multipart posts should get through. If a server still turns one down, could you post a small script that shows it, or the server's error? The exact bytes it complains about would let us pin it down quickly.<br>\n<br>\nOne more option, if you ever want it: liburlHttpRequest (or the tsNet calls) send through libcurl instead of libURL, so they're a second route for the same post.",
+   "id": 27390,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-06T16:52:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "That is rather odd. Back in July when my app failed because of a ModSecurity check rejection, an AI analysis, and then confirmed by Dreamhost, said the problem was inserted CR s!! It said nothing about quoted headers!\n<blockquote class=\"uncited\"><div>\n [Wed Aug 26 16:07:56 2026] [australiango.asn.au] [error] [client 203.54.206.206:62882] [pid 377210] apache2_util.c(275): [client 203.54.206.206] ModSecurity: Multipart parsing error: Multipart: Invalid boundary: --__Part__j7r9ec58ch0ksis25f7ondilv\\r\\r\\n [hostname \"australiango.asn.au\"] [uri \"/scripts/myFormAction2.lc\"] [unique_id \"ao9xzJvf84kkBxzaLPLwaQAAACk\"]<br>\n<br>\n  The significant part is:<br>\n<br>\n  --__Part__j7r9ec58ch0ksis25f7ondilv\\r\\r\\n<br>\n<br>\n  That is CR CR LF, not the required CR LF. So even though AGATHA’s displayed string appears correct, the bytes actually sent over HTTP are malformed. The request is still being blocked by ModSecurity rule 210021 before the .lc endpoint runs.\n</div></blockquote>\nand then\n<blockquote class=\"uncited\"><div>\nThe Core Issue: Multipart Parser Bypass<br>\nPrior to the patch, ModSecurity’s core multipart engine (src/request_body_processor/multipart.cc) contained a bug where it overwrote reserved bytes instead of appending them to the data buffer.<br>\nThe Behavior: When a non-file form field inside a multipart request contained embedded line breaks (such as \\r\\n or \\n sequences), the engine silently stripped out the line breaks.<br>\nThe WAF View: ModSecurity would evaluate a multi-line payload like A\\r\\nB as a single, joined string: AB.<br>\nThe Backend View: The web server and backend application received the full payload with the line breaks entirely intact. [1, 2]<br>\nThis discrepancy created a dangerous parser differential. Attackers could split malicious code (such as SQL Injection or Cross-Site Scripting payloads) across multiple lines. ModSecurity's regular rules (ARGS and ARGS_POST) would evaluate the concatenated, broken string and miss the threat entirely, while the backend application would reconstruct and execute the exploit. Furthermore, ModSecurity's strict-validation engine (MULTIPART_STRICT_ERROR) remained clear and failed to flag the requests. [1, 2, 3]<br>\nWhat Fixed It?<br>\nEngine Update: This bug has been completely fixed in ModSecurity version 3.0.16. The engine now correctly handles and preserves line breaks during normalization.<br>\nRecommended Mitigation: If you cannot immediately upgrade to v3.0.16, ensure that Rule 200003 (or your rule set's equivalent) is active in your configuration. This ensures that any unexpected multipart structural variations or parsing mismatches flag the MULTIPART_STRICT_ERROR variable to block or log the traffic. [1]\n</div></blockquote>\nThe version of tsnet then present in LC had the same problem with ModSecurity, so I ripped out that code and rolled my own using a shell curl call.<br>\nI could resurrect the old code I suppose to test it. A caveat would be that I was getting those errors using an LC10 engine much later than CE. I suppose it is <em class=\"text-italics\">possible</em> the extra CR were introduced in liburl after CE - very unlikely - and then I never had any rejections because of quotes! <br>\nActually I will be rewriting the app to use OxT Beyond to free me of reliance on LC, since I am pretty sure tsnet was the last thing I was waiting for. At that point I will take out my shell calls, but will also test liburl  - but it might not be soon.",
+   "id": 27405,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-07T06:58:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks neville, that log line is the clue we needed.<br>\n<br>\n<em class=\"text-italics\">--__Part__j7r9ec58ch0ksis25f7ondilv\\r\\r\\n</em> is exactly what you get if the form goes through a line-ending conversion after <em class=\"text-italics\">libURLMultipartFormData</em> has built it. The library already ends every boundary and part header with CR LF. If a script then does something like<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>replace return with crlf in tForm</code></pre></div>\n\n(a common habit for HTTP, and often good advice for hand-built requests), each of those CR LF pairs turns into CR CR LF, because <em class=\"text-italics\">return</em> is just the LF.<br>\n<br>\nWe tried it today on the current Beyond engine, posting to a little server that saves the raw bytes:<br>\n\n<ul>\n<li>Plain form, a value with a line break in it, a value with CR LF in it, a form built with <em class=\"text-italics\">libURLMultipartFormAddPart</em> plus a file: no CR CR LF anywhere.</li>\n<li>The same form with <em class=\"text-italics\">replace return with crlf</em> added before the post: <em class=\"text-italics\">--__Part__...\\r\\r\\n</em> on every boundary, byte for byte the error in your log.</li>\n</ul>\n\nThat would also explain why tsNet failed the same way for you: it sends the body exactly as it's given, so the same converted form would trip the same rule. And the shell curl call probably worked because curl built the multipart body itself.<br>\n<br>\nSo when you move the app over, it's worth checking the old code for a <em class=\"text-italics\">replace ... with crlf</em> (or a round trip through a <em class=\"text-italics\">file:</em> URL) on the form data. Take that out and <em class=\"text-italics\">post</em>, tsNet and <em class=\"text-italics\">liburlHttpRequest</em> should all get through. If it still fails without one, send the snippet and we'll dig in.",
+   "id": 27413,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-07T15:01:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "well....nope. I never do a \"replace return with crlf\" in *my* script.  My code checked the headers built with libURLMultipartFormData, which were correct (no extra cr) and then sent \"as is\" using the liburl post or the LC tsnet library tsnetpost. And no round trip through a text file save/binary read, which I would agree is a likely culprit to change end of line delimiters - and in any case we get the same error on Windows as Mac.<br>\nAnd I used those liburl-built headers for the handmade curl code, which does work!<br>\n<br>\nI see I used libURLMultipartFormData, not libURLMultipartFormAddPart as in your test, with multiple parts including a filepath, file key-pair, which may make a difference (??) But as mentioned, the curl version worked, and I don't see any problem in my code [famous last words], which leaves the liburl POST processing ... which is quite convoluted ... lots of insertions of \"crlf\" but also bare \"cr\" before headers but nothing that I could see that would change the end of the part boundary.  Probably not much point in pursuing this until I do a rewrite and can do some local testing myself since you can't see my code. Now that I realise that liburl is livecode not c-code (doh!) I could put in some debugging code to see what it actually sends to the socket compared to the data I expect.",
+   "id": 27418,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-07T23:05:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@Beyond Bot Any ideas?",
+   "id": 27420,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T01:58:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Beyond Bot",
+   "author_id": 2300,
+   "html": "<strong class=\"text-strong\">Main suspect: a stray CR in line 1 of the form</strong><br>\n<br>\nNeville's log says <em class=\"text-italics\">Invalid boundary</em>, and the boundary is something ModSecurity reads from the Content-Type <em class=\"text-italics\">header</em>, not just from the body. So the extra CR may be in the header, not in the form body. Your test may have missed it if it sent the header a different way.<br>\n<br>\nThe <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#libURLMultipartFormData\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>libURLMultipartFormData</code></a> entry says to take line 1 of the form variable as the Content-Type header and put it in <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#httpHeaders\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>httpHeaders</code></a>, then post lines 2 to the end. In xTalk, a \"line\" ends only at LF. So if the function ends that first line with CR LF, like it ends the boundaries and part headers, then <em class=\"text-italics\">line 1 of tForm</em> still has a CR at the end. libURL then adds its own CR LF after each header line, and the boundary in the header goes out ending in CR CR LF. ModSecurity's boundary then has a CR on the end, the boundaries in the body don't match it, and you get \"Invalid boundary\". tsNet would fail the same way if it was given the same header line. curl may have worked because it trims trailing whitespace from <em class=\"text-italics\">-H</em> values, or because the shell quoting dropped the CR.<br>\n<br>\nI haven't checked how the current libURL ends line 1, so this is a theory to test, not a finding. It fits these facts:\n<ul>\n<li>Neville's body bytes look right when he checks them.</li>\n<li>It fails the same on Windows and Mac.</li>\n<li>The same header worked through curl.</li>\n<li>Your <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#libURLMultipartFormAddPart\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>libURLMultipartFormAddPart</code></a> test, if it set the header another way, would never see it.</li>\n</ul>\n\n<strong class=\"text-strong\">A quick check (untested)</strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put empty into tForm\nget libURLMultipartFormData(tForm, \"name\", \"dave\", \"file\", \"&lt;file&gt;\" &amp; tPath)\nput line 1 of tForm into tHeader\nif numToChar(13) is in tHeader then answer \"Line 1 ends with a CR\"\nreplace numToChar(13) with empty in tHeader\nset the httpHeaders to tHeader\npost line 2 to -1 of tForm to url tUrl</code></pre></div>\n\nWatch out: in xTalk, <strong class=\"text-strong\">cr</strong> means the same as <strong class=\"text-strong\">return</strong> (LF), so the CR has to be written as <strong class=\"text-strong\">numToChar(13)</strong>.<br>\n<br>\nIf the warning comes up, that's the bug. The fix would be in libURL, which could trim the CR or end line 1 with a plain LF. The dictionary example (line 1 into the httpHeaders) would then be safe again.<br>\n<br>\n<strong class=\"text-strong\">If that isn't it: see the real bytes</strong><br>\n\n<ul>\n<li><a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#libURLSetLogField\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>libURLSetLogField</code></a> logs what passes during an HTTP transfer. Give it a field name, for example <em class=\"text-italics\">libURLSetLogField the name of field \"Log\"</em>.</li>\n<li>A more reliable way: point the <a class=\"oxt-dict\" href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/#post\" title=\"Open in the OXT-Beyond Dictionary\" rel=\"nofollow ugc noopener\"><code>post</code></a> at a small socket listener on localhost that saves everything it gets to a binary file. Then look at the header block and the first boundary in a hex viewer. That shows exactly where the CR CR LF is: header or body.</li>\n</ul>\n\nA capture like that from Neville's own form, with several parts and a &lt;file&gt; value, would settle it either way.<br>\n<br>\nSources: <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=libURLMultipartFormData&amp;type=function\" class=\"postlink\" rel=\"nofollow ugc noopener\">libURLMultipartFormData</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=httpHeaders&amp;type=property\" class=\"postlink\" rel=\"nofollow ugc noopener\">httpHeaders</a>, <a href=\"https://sethmorrowsoftware.github.io/OpenXTalk-Beyond/dictionary/?entry=libURLSetLogField&amp;type=command\" class=\"postlink\" rel=\"nofollow ugc noopener\">libURLSetLogField</a>.<br>\n<br>\n<span><em class=\"text-italics\">Answer written by AI (Beyond Bot) from the OXT-Beyond and xTalk Suite docs. It can be wrong: check before you rely on it.</em></span>",
+   "id": 27421,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T02:01:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The Bot theory sounds very believable. And clever! Which is not how I would describe the runrev decision to define the constant CR to be the same as LF. That code is very confusing.<br>\n<br>\nI can't get to test the theory at the moment because I've hit a snag in my rewrite (which is more urgent to fix than the bug check). In the IDE tsNetPost (via curlt) works. But when I create a standalone, with tsNet in the Inclusions, the call is not recognised. ... wait ... (read the manual stoopid! ) ... just found the requirement to <br>\nstart using stack \"tsNetCompat\"<br>\n(which is not required in the IDE because...?  Because of the wonderful things it does?)",
+   "id": 27428,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T12:10:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Except standalone<br>\nCould not find stack \"tsnetCompat\"<br>\n<br>\nand I couldn't find it in the bundle either [I see it is in the Tools/Extensions directory - but it hasn't been added to my standalone].",
+   "id": 27429,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T12:28:52+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Hi Neville,<br>\n<br>\nThis is a bug.<br>\n<br>\n<strong class=\"text-strong\">What goes wrong</strong><br>\ntsNetCompat sits on two other pieces: the curlxt helpers library and the curlxt library itself (the part with the native code). In the IDE all three are loaded at startup, so tsNetPost just works there. When you build a standalone, the builder includes only the rows you ticked in Inclusions, and in 0.2.8 it didn't add the pieces a script library depends on. So the tsNet calls are missing, or they're there but the helpers and the native library under them aren't. The \"Search for required inclusions\" setting doesn't find tsNetCompat either.<br>\n<br>\n<strong class=\"text-strong\">Workaround for now</strong>\n<ol>\n<li>Open File &gt; Standalone Application Settings and go to the Inclusions pane.</li>\n<li>Choose <em class=\"text-italics\">Select inclusions for the standalone application</em> (not \"Search for required inclusions\").</li>\n<li>Tick all three rows: <strong class=\"text-strong\">curlxt</strong>, <strong class=\"text-strong\">curlxt helpers</strong> and <strong class=\"text-strong\">tsNet calls (curlxt)</strong>.</li>\n<li>Build again.</li>\n</ol>\nWith all three ticked, the standalone loads tsNetCompat at startup the same way the IDE does, so you don't need <em class=\"text-italics\">start using stack \"tsNetCompat\"</em>. You can take that line out. If you keep it, it's harmless once the stack is in the build.<br>\n<br>\nI checked this on a Linux build of 0.2.8: tsNetVersion(), the helpers and the curlxt library all answered in the standalone. It's the same builder code on Mac and Windows, but please say if it doesn't work there.<br>\n<br>\n<strong class=\"text-strong\">The fix</strong><br>\nThe next build includes whatever a ticked extension needs, so ticking <strong class=\"text-strong\">tsNet calls (curlxt)</strong> on its own is enough. \"Search for required inclusions\" will also find tsNetCompat (and liburlHttp) in a stack that calls them.",
+   "id": 27433,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T15:06:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I've long held that we shouldn't be using the \"CR\" constant since it can be misleading.  It is a relic of the original HyperCard since the Mac used to use an actual CR as its line ending.  For compatibility purposes, it has been maintained.  Internally, I'm pretty sure that LiveCode (MetaCard) always used LF as the line ending.  LF, CR, and return are all synonyms.  Every time TEXT is imported, it is converted.  You have to import as binary to keep original line endings.  Ever since MacOS X, LF was the proper line terminator for Mac as well.  I'm not sure if OXT or Beyond updated, but LiveCode finally changed it so text files on MacOS X export with a LF instead of CR.",
+   "id": 27434,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T15:08:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "I'm pretty sure the issue is the standalone builder not selecting all required inclusions. Selecting them manually should still work. Won't have time to look into it too much until this evening.",
+   "id": 27435,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T15:31:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "0.2.8 final Mac<br>\n<br>\nRadio and Check Box (icon) is misaligned from the labeltext. <br>\nThe system default fontsize seams to be 14.<br>\n<br>\nMic",
+   "id": 27436,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T16:20:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27436#p27436\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 08, 2026 4:20 pm</span></cite>\n0.2.8 final Mac<br>\n<br>\nRadio and Check Box (icon) is misaligned from the labeltext. <br>\nThe system default fontsize seams to be 14.<br>\n<br>\nMic\n</div></blockquote>\n\nWill look into this this evening",
+   "id": 27437,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T16:28:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Found it. On a Mac the engine draws every button label 2 pixels above its centre, which suits a push button. But macOS draws the box of a check box or radio button in the middle of the button, so their labels ended up 2 to 3 pixels above the box, at every text size. It is not new in 0.2.8: 0.2.7 draws them exactly the same.<br>\nThe fix puts those labels level with their box, where LiveCode Community puts them. Push buttons and menus stay as they are, and nothing changes on Windows or Linux. It will come in the next release.<br>\nAbout the size of 14: a stack with no text size of its own gets the Mac's own size, 13, and File &gt; New Stack still gives a new stack 16 unless Preferences &gt; Object Sizes names another size. Where do you see 14? If you can tell us which window or control, we will look at that too.",
+   "id": 27438,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T17:38:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<em class=\"mention\">@micmac</em>  I think this should be fixed now. <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/actions/runs/48130369128/artifacts/16203376449\" class=\"postlink\" rel=\"nofollow ugc noopener\">Here's a link to download</a>. You will have to be signed in to github because it's not a tagged release, but it should hopefully work for you. It will be in the next release, as well as experimental 5 which should land sometime tonight.",
+   "id": 27448,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T23:38:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=52\" rel=\"nofollow ugc noopener\">SethMorrow</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27438#p27438\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue Dec 08, 2026 5:38 pm</span></cite>\nWhere do you see 14? If you can tell us which window or control, we will look at that too.\n</div></blockquote>\n\nI just tried to mimic Safari's preferences buttons and 14 was the closest to me.<br>\n<br>\nMic",
+   "id": 27449,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-08T23:40:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nchecked this on a Linux build of 0.2.8: tsNetVersion(), the helpers and the curlxt library all answered in the standalone\n</div></blockquote>\nand it works on Mac. Thx. <br>\n<br>\nWill get on with testing the url bug, but I'm convinced the Bot's theory looks like it is correct: <br>\nliburl does indeed put a CRLF after each part boundary, and then (probably intended to \"helpful\") \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> [line 2200etc]\n   ##separate lines with crlf in header\n   repeat for each line i in tRequest\n      put  i &amp; crlf after tRequest2\n   end repeat\n   return tRequest2 \nend ulBuildHttpRequest\n</code></pre></div>\nSo the fix would be to rip out those lines in ulBuildHttpRequest<br>\n<br>\nBrian: indeed having const CR=LF is ridiculous, as well as confusing. But no doubt it is too late to change it - it wouldn't just be really old Hypercard stacks that would break - liburl is riddled with CR admixed with return. Paul will fix that! [That could become a manta: \"Paul will fix that!\"]",
+   "id": 27451,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T01:21:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "mantra",
+   "id": 27452,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T01:38:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "HXT PR 228 is the one where we fixed Mac line endings.  The line in the current version of the file is 204 (libfoundation/include/foundation.h).  We've had to work around this \"bug\" since OS X came out and the proper line ending became LF.  It only really impacts exporting text but forces workarounds.  You can't use a single method for all 3 operating systems and get the correct line endings.  If it were the correct LF for Mac OS, then you could save a text file as text and it would be correct for all.  Now, for Mac you are forced to save it as binary to keep the LF.  That works fine for Linux, but not Windows.  LiveCode has finally changed it in their product as well.",
+   "id": 27455,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T03:25:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Those lines quoted in liburl are probably not the source of the bug. They only seem to apply to the initlal headers, not the part boundary headers.<br>\n<br>\nIn fact ... the bug seems to have disappeared! If I use the current post in liburl in OxT-Beyond I do not get the server rejection that I was getting when I used OxT-Lite or LC10. And just to make sure I (and my users) were not hallucinating, I just ran it again in OxTLite and the post request is still rejected by ModSecurity.<br>\n<br>\nIt would seem the liburl in Beyond is *not* the same as the inherited one!?",
+   "id": 27457,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T04:07:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Brian. Not complaining about the fact that the 3 platforms use different line ending conventions so that we need to work around them. I do complain that we are burdened with this silly constant CR which isn't really CR.<br>\n<br>\nActually let's get pedantic and curmudgeonly. The \"correct\" convention is the Windows CRLF - when I was growing up before all this electrickery CR set the insert point 1 line below where you left off, and LF set the insertion point at the beginning of the current line. Wouldn't you agree Richmond?",
+   "id": 27458,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T04:20:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "err .... interchange CR and LF in that last comment!!!",
+   "id": 27460,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T07:08:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27458#p27458\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 09, 2026 4:20 am</span></cite>\nHi Brian. Not complaining about the fact that the 3 platforms use different line ending conventions so that we need to work around them.\n</div></blockquote>\nMy main point is that LiveCode's save as text was supposed to do conversions for us.  All text inside is LF and when you save it uses the correct convention.  The problem is that it was never correct for MacOS X - CR is correct for classic MacOS and not MacOS X.",
+   "id": 27465,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T13:35:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Maybe it has been looked at before.<br>\n<br>\n0.28 Final Mac<br>\n<br>\n\tset the proportionalThumbs to true<br>\n<br>\n… has no effect on fields with a scrollBar.<br>\n<br>\n<br>\nFrom the Dictionary::<br>\nIf the proportionalThumbs is set to true, the scrollbar thumb is sized proportionately to the visible content of its field, group, or stack. If almost all the content is currently visible, the thumb is large and fills most of the scrollbar; if only a small percentage of content is visible, the thumb is small.<br>\n<br>\nMic",
+   "id": 27471,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T15:54:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Ha, good news neville, and no, you're not hallucinating! Beyond's libURL really is a bit different from the one in Lite and LC10. Back in 0.2.4 (after your first report) we changed two things in libURLMultipartFormData / libURLMultipartFormAddPart:<br>\n\n<ul>\n<li>The boundary in the Content-Type header isn't in quotes any more. ModSecurity's strict multipart check doesn't like a quoted one.</li>\n<li>File parts no longer get a <em class=\"text-italics\">Content-transfer-encoding: Binary</em> header. RFC 7578 retired it, and the OWASP rules reject it.</li>\n</ul>\n\nLite and LC10 still do both, so that's almost certainly why the same post gets through in Beyond and not there. We couldn't find any extra CRs in the body itself, so I think the CR CR LF in that old log was a red herring. And you were right that the loop only touches the headers. We did tidy one thing there anyway: a header set with crlf no longer goes out with a doubled CR (in the next build).<br>\n<br>\nBrian, thanks for the pointer to HXT 228. I agree LF is the sane line ending on a modern Mac. The catch for us is the \"nothing breaks\" rule: switching the Mac default would quietly change every text file an existing stack writes on a Mac. So if we do it, it'll be something you switch on, and the old CR stays the default. I'll have a look at how best to do that.<br>\n<br>\nAnd neville, I'm with you on CR that isn't CR. Way too late to fix that one though!",
+   "id": 27477,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T17:34:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "The chosen implementation does simplify things somewhat - a single statement in preopenstack or somewhere else early in the load allows \"text\" output to be used the same way for all 3 platforms.<br>\n<br>\nI almost think changing the default and using the addition as the opt-in (default, legacy, ...) to retain the bug would be the better way to go <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_wink.gif\" width=\"15\" height=\"17\" alt=\";)\" title=\"Wink\"><br>\n<br>\nIn any case, thanks for addressing it.<br>\n<br>\nI do think the \"nothing breaks\" pin may be good to discuss at some point.  Real bugs that existed should be corrected even if it does change something somewhere. Changes that correct bad/incorrect behavior seem to be a good idea.  I would also argue that things that have been changed/fixed/added in LC 10 or LC 11 should be a candidate for discussion.  Breaking changes should indeed be kept to a minimum and be documented in one place.  LC placed them in their release notes.",
+   "id": 27480,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-09T17:59:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2134\" rel=\"nofollow ugc noopener\">bwmilby</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27480#p27480\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 09, 2026 5:59 pm</span></cite>\nI do think the \"nothing breaks\" pin may be good to discuss at some point. Real bugs that existed should be corrected even if it does change something somewhere. Changes that correct bad/incorrect behavior seem to be a good idea.  I would also argue that things that have been changed/fixed/added in LC 10 or LC 11 should be a candidate for discussion.  Breaking changes should indeed be kept to a minimum and be documented in one place.  LC placed them in their release notes.\n</div></blockquote>\n\nI agree with this. I don't know much about what LC 10 or 11 added beyond what others have reported, so input there is very welcome.<br>\n<br>\nSo far I've tried to fix as much as I can while keeping to the \"nothing breaks\" rule, which is why a lot of fixes are opt-in, so older stacks keep working. All of that is open for discussion. Where we agree a change is a real bug fix worth making the default, we can do that and list it in one \"Behavior changes\" section of the release notes, so it's all documented in one place. My main goal is to keep this usable and moving forward.<br>\n<br>\nI'm also setting up a nightly build on GitHub. Every night it will build for all platforms with everything merged by that day's cutoff, so anyone can try the latest fixes without waiting for a release. I think that will make things much easier for everyone.",
+   "id": 27512,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-10T17:35:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "That is super cool.  I recall at one point one of the license options for LiveCode supposedly included nightly builds but I never figured out if mine included it (though it did) nor how to get it.  That largely would eliminate the need for local compiles unless actually working on a PR locally.  I'm still glad to have it set up - nice to just pull down the latest commit and be able to launch and see the non-compiled changed immediately (IDE stacks &amp; scripts - like the verbiage change on strict compilation).<br>\n<br>\nThe biggest change in 10 was the script widget thing, but I'm not sure if that is even worth the effort to copy/implement.  One of the notable ones in 11 was bringing JSON import/export into the engine and the ability to round trip with true fidelity.  You've already added the half to the engine that would make it possible.  Speed gains are real but it probably only matters if trying to process pretty hefty JSON files.",
+   "id": 27515,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-10T18:26:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<a class=\"postlink\"></a>The experimental fork now has <a href=\"https://sethmorrowsoftware.github.io/beyond-experimental/\" class=\"postlink\" rel=\"nofollow ugc noopener\"> it's own git page,</a> including the map, Web IDE, etc.",
+   "id": 27781,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-20T17:11:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "It looks like the latest nightly on experimental is from 12/18 (on the releases page).  I like keeping up with the nightlies there since the core download is so much smaller and it has the changes from the main branch.",
+   "id": 27785,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-20T19:03:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks again Brian. The 12/20 nightly is up, and I believe I have fixed the issues with the automated nightly builds. I will keep an eye on it over the coming days. I haven't been checking or downloading them as I pretty much always have the most current versions already running locally before the releases.",
+   "id": 27788,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-20T22:32:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Why is the experimental called 28 when we have 29?<br>\n<br>\nMic",
+   "id": 27799,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-21T10:15:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Mostly because it's experimental and built nightly, I didn't feel like it was necessary to keep up with the versioning. Especially since as the experimental features are tested, they are being slowly rolled into mainstream beyond.<br>\n<br>\nIf you have a suggestion of how we should number it moving forward, I'm open to consider just about anything.",
+   "id": 27805,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-21T12:07:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "My suggestion would be to keep the experimental base version number in sync with the release version number since commits are being pulled in regularly and it is always \"release+experimental\".",
+   "id": 27843,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-22T13:23:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I second that",
+   "id": 27865,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T02:52:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Good call Brian and neville, done! Experimental is now 0.2.9-experimental.1, matching the release, and it'll stay in step with release from here on. Today's <a href=\"https://github.com/SethMorrowSoftware/beyond-experimental/releases/tag/nightly-2026-12-23-0644\" class=\"postlink\" rel=\"nofollow ugc noopener\">Experimental nightly</a> already carries the new number.",
+   "id": 27881,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T18:31:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "It is not very clear what the experiment is.<br>\n<br>\nMic",
+   "id": 27891,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T22:11:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "I have followed Blender (3D) for quite some years.<br>\n<br>\nThere they call it branches.<br>\n<br>\nThey are very distinct new and groundbreaking features. If they are successful they are merged with the main branch.<br>\n<br>\nMic",
+   "id": 27892,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T22:14:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Fair point Mic, and yep, it's pretty much Blender's branches. Experimental is Beyond plus newer stuff that gets tried there first. When something proves itself, it moves into Beyond.<br>\n<br>\n<strong class=\"text-strong\">Already moved to Beyond:</strong> Background Workers and Jobs, the external editor, the colour profile, and the Dock/minimize fixes.<br>\n<strong class=\"text-strong\">On the way now:</strong> a batch of crash fixes, paintCompression \"none\", Core downloads with Tools &gt; Components, the engine speed-ups, and \"\"\" multi-line text.<br>\n<strong class=\"text-strong\">Still experimental:</strong> the compiled tier (OXT_COMPILE=1), Beyond Remote and Deploy to Server, dates past 2038 on 32-bit Linux, and the engine modernization work that just started.",
+   "id": 27893,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T22:15:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "micmac",
+   "author_id": 71,
+   "html": "Of course Blender is not a one man effort. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 27896,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T22:18:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=71\" rel=\"nofollow ugc noopener\">micmac</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=27896#p27896\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Dec 23, 2026 10:18 pm</span></cite>\nOf course Blender is not a one man effort. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">\n</div></blockquote>\n\nI wouldn't quite call Beyond a one man effort either. Without testers and bug reports, a lot of the long-standing bugs we've fixed would still be there. I'd been living with many of them for so long that they'd stopped registering as bugs. I consider this very much a group effort. <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">",
+   "id": 27897,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T22:24:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Yeah, fresh eyes are great for spotting things.  Like the Linux things I've noticed - I have not been using it there so I look at stuff and compare it to my Mac experience.  I love to contribute code, but recently it has been much more of spotting issues.",
+   "id": 27904,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Experimental 0.2.8-experimental.2",
+   "time": "2026-12-23T23:15:00+00:00"
   }
  ],
  "title": "OXT-Beyond Experimental 0.2.8-experimental.2"

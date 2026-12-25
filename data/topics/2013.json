@@ -1,0 +1,97 @@
+{
+ "forum": 28,
+ "id": 2013,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10197\" rel=\"nofollow ugc noopener\">replaceRegexTest.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(1.45 KiB) Downloaded 24 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\nSome issues with the replaceRegex function<br>\n<br>\nFirst: (stack attached)<br>\nI create a field \"test\" with the text\n<blockquote class=\"uncited\"><div>\nctrl ID 1234<br>\nput button     myName into tFoobar\n</div></blockquote>\n\nand a button which converts<br>\n    button ID 12324 OR btn ID 1234 OR  control ID 1234 OR ctrl ID 1234 TO ctrl myName<br>\nand also converts<br>\n   button myName OR ... ctrl myName TO button yourname, and allows for whitespace before the myName<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put fld \"test\" into tText\n   put \"[button|btn|control|ctrl] ID 1234\" into tRegex\n   put \"ctrl myName\" into tReplaceStr\n   put replaceRegex(tRegex,tReplaceStr,tText) into tText\n   \n   put \"[button|btn|control|ctrl]( )+myName\" into tRegex\n   put \"button yourname\" into tReplaceStr\n   put replaceRegex(tRegex,tReplaceStr,tText)\nend mouseUp\n</code></pre></div>\n--&gt;<br>\nctrctrbutton yourname<br>\nput buttobutton yourname into tFoobar<br>\n<br>\nIt should be<br>\nbutton yourname<br>\nput button yourname into tFoobar<br>\n<br>\nThe string replacement value is correct but it is replacing the wrong characters (no doubt because length of replacing string &lt;&gt; length of original)<br>\n<br>\nSecond (very minor, just an oddity): the ( )+ in the regex expression results in tRegex being coloured red in the Formatter! Might be thinking the brackets are a capturing group. Anyway doesn't cause any problem.<br>\nUsing \\s+ (whitespace+) also works, and tRegex is not reddened <br>\n<br>\nThird (real nuisance): replaceRegex doesn't like (?i) to make the regex case-insensitive (eg would be nice to recognise id as well as ID). The error string looks like a javascript error rather than something you created, it says the regex is too complex, so this may be a javascript limitation?",
+   "id": 22127,
+   "notices": [],
+   "subject": "replaceRegex issues",
+   "time": "2026-05-24T04:03:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22127#p22127\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 4:03 am</span></cite>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n   put fld \"test\" into tText\n   put \"[button|btn|control|ctrl] ID 1234\" into tRegex\n   put \"ctrl myName\" into tReplaceStr\n   put replaceRegex(tRegex,tReplaceStr,tText) into tText\n   \n   put \"[button|btn|control|ctrl]( )+myName\" into tRegex\n   put \"button yourname\" into tReplaceStr\n   put replaceRegex(tRegex,tReplaceStr,tText)\nend mouseUp\n</code></pre></div>\n--&gt;<br>\nctrctrbutton yourname<br>\nput buttobutton yourname into tFoobar<br>\n<br>\nIt should be<br>\nbutton yourname<br>\nput button yourname into tFoobar\n</div></blockquote>\n\nThe issue is with your line:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"[button|btn|control|ctrl] ID 1234\" into tRegex</code></pre></div>\nPlease do not use square brackets \"[\", use \"(\" instead:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"(button|btn|control|ctrl) ID 1234\" into tRegex</code></pre></div>\n\nWhich produces:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ctrl myName\nput button myName into tFoobar</code></pre></div>",
+   "id": 22128,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T05:43:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22127#p22127\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 4:03 am</span></cite>\nSecond (very minor, just an oddity): the ( )+ in the regex expression results in tRegex being coloured red in the Formatter! Might be thinking the brackets are a capturing group. Anyway doesn't cause any problem.<br>\nUsing \\s+ (whitespace+) also works, and tRegex is not reddened\n</div></blockquote>\n\nThe red highlighted text is the script error not understanding the syntax.<br>\nI'd change the regex to use:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"(button|btn|control|ctrl)\\\\s+myName\" into tRegex</code></pre></div>\n\nThis should give the correct output and would match ctrl <em class=\"text-italics\">myName</em> or button <em class=\"text-italics\">myName</em> across any whitespace.<br>\nThis also doesn't flag in the script editor as malformed regex.",
+   "id": 22129,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T05:53:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22127#p22127\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 4:03 am</span></cite>\nThird (real nuisance): replaceRegex doesn't like (?i) to make the regex case-insensitive (eg would be nice to recognise id as well as ID). The error string looks like a javascript error rather than something you created, it says the regex is too complex, so this may be a javascript limitation?\n</div></blockquote>\n\nYes, the \"(?i)\" is a PCRE/Perl feature. JavaScript regular expressions do not support inline mode modifiers like (?i). That's why it throws an error -- the Javascript regular expression constructor rejects it straight away.<br>\n<br>\nHowever, I did already implement a fourth parameter to specifcally ignore case:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"(button|btn|control|ctrl)\\\\s+myName\" into tRegex\nput \"button yourname\" into tReplaceStr\nput replaceRegex(tRegex,tReplaceStr,tText, \"i\")</code></pre></div>\n\nThat \"i\" on parameter 4 is an \"ignore case\" option, and should do what you need.<br>\n<br>\n(Javascript is throwing a generic suggestion about using square brackets, which is why it might recommend [ and ] for email validation strings. I've modified this suggestion to be consistent). It didn't actually want people to use \"[\" or \"]\", it was just shorthand for a pattern example match.",
+   "id": 22130,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T05:58:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Ah thanks. Yes, stupid mistake on my part about the square brackets. So it was matching just one character from the list - duh.<br>\n<br>\nBut anyway I (and the world) found out about the fourth parameter for case insensitive search (which I believe is not in the dictionary description or documentation, so I will add a comment to the next edition of wtGlossary). So I'm glad I asked even if it did expose me to ridicule.<br>\n<br>\nNot that I need it just now, but can you also capture substrings in the regexpattern and use them in the replacement string? And if so the substrings are referenced how - $n  or \\n etc.",
+   "id": 22132,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T13:41:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I hope that WebTalk does NOT end up as an xTalk/JavaScript hybrid.",
+   "id": 22134,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T14:17:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22134#p22134\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 2:17 pm</span></cite>\nI hope that WebTalk does NOT end up as an xTalk/JavaScript hybrid.\n</div></blockquote>\n\nNo, despite all these arrays and regex (which look distinctly non-xtalk-like initially), the focus is still on making an xTalk interpreter. We are dealing with Javascript under the surface, just like we are dealing with C++ under the surface of the classic engine. You shouldn't have to be exposed to either of them to use xTalk.",
+   "id": 22135,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T18:04:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22132#p22132\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 1:41 pm</span></cite>\nBut anyway I (and the world) found out about the fourth parameter for case insensitive search (which I believe is not in the dictionary description or documentation, so I will add a comment to the next edition of wtGlossary)....\n</div></blockquote>\nI thought I'd mentioned it, sorry.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=22132#p22132\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 24, 2026 1:41 pm</span></cite>\nSo I'm glad I asked even if it did expose me to ridicule.\n</div></blockquote>\n\nHaha, just spotted this. Wasn't meant to ridicule you at all. Sometimes we can be too close to a problem to see it. (That someone is usually me though  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> )",
+   "id": 22137,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-24T21:25:05+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "The case insensitive search was just what I needed<br>\n<br>\nAnd experimenting, I find that $n works for capturing substrings in the regex pattern and using in the replacement string, which is great, a tremendously powerful tool. I will add that to the wtGlossary comment as well (how many other Easter eggs have you hidden I wonder?)<br>\n<br>\nHi Richmond: it's all part of the  evolution of xTalk - the original Hypercard modernised with successive extensions : true objects, cross-platform development, arrays, databases, unicode, regex, better image and sound handling, svg, ... while keeping as close a possible to the original concept of \"the programming language for the rest of us\". Admittedly regex syntax is probably the most complex of them (svg maybe?). I've certainly forgotten all I knew, with no regrets, about c++ and Swift and Objective C and Pascal (well, I do regret Pascal), and good grief Fortran and ALGOL and Basic, and Perl, and am trying to avoid Python and javascript as much as I can except when I try to understand what magic Tom is weaving behind that curtain - but that's the point, it is behind the curtain, and may it remain so. If someone suggests we should be able to include javascript code I'd be the first ...<br>\n   ... actually Tom...<br>\n   .. no don't go there.",
+   "id": 22138,
+   "notices": [],
+   "subject": "Re: replaceRegex issues",
+   "time": "2026-05-25T04:55:09+00:00"
+  }
+ ],
+ "title": "replaceRegex issues"
+}

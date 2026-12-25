@@ -1,0 +1,47 @@
+{
+ "forum": 28,
+ "id": 2023,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the screenRect into tRect\nput item 3 of tRect into tRight\nput item 1 of tRect into tLeft\nput tRight-tLeft\nput (item 3 of tRect) - (item 1 of tRect)\n</code></pre></div>\n--&gt;<br>\n1440<br>\nError: Invalid expression: tRect) - (item 1 of tRect<br>\n<br>\nThe parentheses are irrelevant by the way, deleting them also gives an error",
+   "id": 22314,
+   "notices": [],
+   "subject": "item parsing bug",
+   "time": "2026-06-04T08:13:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Thank you once again Neville, that is indeed a bug.<br>\nThis works, but it's hacky:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   clear message box\n   put the screenRect into tRect\n   put tRect\n   put item 3 of tRect into tRight\n   put item 1 of tRect into tLeft\n   put tRight-tLeft\n   -- hacky way, needs fixing\n   put item 3 of tRect into myVarA\n   put item 1 of tRect into myVarB\n   --\n   put myVarA - myVarB\nend mousedown</code></pre></div>\n\nCurrently, the interpreter has no code path that correctly parses item 3 of tRect - item 1 of tRect as (chunk1) - (chunk2). The generalChunkMatch grabs the second chunk and operator as part of the original command, but then completely and utterly fails to process it.<br>\n<br>\nLeave it with me, and thanks for finding that. I'll hold my hands up, this is a complete human error of my own making.",
+   "id": 22316,
+   "notices": [],
+   "subject": "Re: item parsing bug",
+   "time": "2026-06-04T09:36:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Stupid, stupid, stupid of me.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"> <br>\nShould now be sorted.",
+   "id": 22318,
+   "notices": [],
+   "subject": "Re: item parsing bug",
+   "time": "2026-06-04T10:34:00+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Not a problem. You don't have exclusive rights to the \"stupid\" franchise<br>\n<br>\nI was a little surprised putting in the parentheses didn't help the parser evaluate the items before doing the subtraction.<br>\n<br>\n Terry's entry for () says\n<blockquote class=\"uncited\"><div>\nOverrides math operation priority, or <em class=\"text-italics\">forces early evaluation of complex expressions</em>. (my italics)\n</div></blockquote>\nbut I'm not sure that's exactly how your partner/interpreter works (we have had a discussion about () before in relation to something else, but I'm not going to go there ...)",
+   "id": 22331,
+   "notices": [],
+   "subject": "Re: item parsing bug",
+   "time": "2026-06-05T04:16:24+00:00"
+  }
+ ],
+ "title": "item parsing bug"
+}

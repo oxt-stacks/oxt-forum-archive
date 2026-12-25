@@ -203,6 +203,286 @@
    "notices": [],
    "subject": "Re: How to get the properties defined in a Widget Extension",
    "time": "2024-05-14T20:27:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8670#p8670\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 4:40 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8669#p8669\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 4:38 pm</span></cite>\nMost of the time it would be some sort of string...\n</div></blockquote>\nMost of the time... and what about when it's not a string?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_neutral.gif\" width=\"15\" height=\"17\" alt=\":|\" title=\"Neutral\"><br>\nIt seems like this stuff is getting further and further away from the \"programming for the rest of us\". I'd defer to your knowledge on xTalk, however (don't get big headed  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> ) but <strong class=\"text-strong\">even you</strong> aren't 100% sure how this all works, so what chance do us mere mortals (or anyone else for that matter) have?\n</div></blockquote>\nAs I said you can find out what sort of value you're receiving by checking with script if a variable \"is an Array\".<br>\n<br>\nI'm not 100% certain how the IDE currently does this because I haven't tried building a new Property Inspector so I haven't really looked yet (and I spent all of this morning typing in this thread about it instead), but I do know exactly where that data originates from (metadata tags in the extension source file or from the manifest.xml that gets generated from the source), so I could write a handler that parses that info directly if I needed to, but I know that the IDE already builds this cache for installed Widgets so why reinvent the wheel.<br>\n<br>\nAgain, if any \"Standard properties\" (the ones that ALL controls have, like \"disabled\", or \"visible\") are implemented by a Widget those do not need to have a bunch of extra meta data declarations because those would use the same exact editor that a \"classic control\" such as a button would use for those properties.",
+   "id": 8680,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T20:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8678#p8678\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 8:27 pm</span></cite>\nThing is, I could have used: <br>\ntraversal.png<br>\nI can just run that in the messageBox to get (and set) the current value. How did I know that \"traversalON\" actually means \"Focus with Keyboard\"? Because on the inspector I can hover over it and the tooltip gives the name of the property. (As does my replacement property inspector). Without that, I would likely have been stuck.\n</div></blockquote>\nI don't understand this, because you could've done the same thing with a widget too, you can even do that with props that are user_visible=false. Also widget properties can have a label metadata that shows as a tooltip for the property instead of its property name too.<br>\n<br>\nFor my Piano Widget I used the fact that you can have 'non-visible' properties to included several 'synonym' properties, which use the same handlers for their 'back-end' and set that and retrieve the same property only using a different name, allowing end-user to use whichever name for that property sits better in their minds (this was because I'm not an expert in music theory).<br>\n<br>\nWith the tree-view widget did you try putting its foldOver (or Whatever it was) property in the message box? I would think it would have put \"true\" or \"false\". The only widget that I know of that has any \"WRITE-only\" properties is my own Piano Widget.",
+   "id": 8681,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T21:16:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8681#p8681\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 9:16 pm</span></cite>\nI don't understand this, because you could've done the same thing with a widget too\n</div></blockquote>\nI don't think I'm making myself clear, but that's my fault. Not yours.<br>\nAt the moment, I have a inspector that can list these properties for me. Great, except it's the old inspector with all it's other problems.<br>\nSo, I want to replace that. Now that's fine, but there's the problem. With not being able to read these properties in the 'new inspector', how will I know what properties and values to set?<br>\n<br>\nWhy not just get them off the old inspector? - That doesn't solve the problem. That way I'm only guessing at what values these keys could support. But this time, that won't work, because they could be anything.<br>\nThat's why I can inspect a widget at the moment with the old inspector, but - won't be able to do that in the new inspector without knowing the mechanism of how. Then if I download a new widget, I won't know how to read the supported properties of each new key. Does that make sense?\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8681#p8681\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 9:16 pm</span></cite>\nWith the tree-view widget did you try putting its foldOver (or Whatever it was) property from the message box? I would think it would have returned \"true\" or \"false\". The only widget I know of that has any \"WRITE-only\" properties is my own Piano Widget.\n</div></blockquote>\nFoldstate returns nothing. No error, nothing on the message box. So, I assume this is a no-no, but HOW do I know in advance?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3606\" class=\"postimage\" alt=\"foldstate.png\"></dt>\n\t\t\t\t\t\t<dd>foldstate.png (6.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nChatGPT 4 says:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp\n    -- Assuming the widget's name is \"YourWidgetName\"\n    put the properties of widget \"YourWidgetName\" into tProperties\n    put tProperties into field \"PropertiesField\" -- Assuming the field's name is \"PropertiesField\"\nend mouseUp</code></pre></div>\nBut this doesn't work as I changed \"YourWidgetName\" to the short form of the widget (error, not found), and the same result using the entire reverse identifier.<br>\n<br>\nI then asked ChatGPT 4 how I'd find out the supported values for each each key of a widget. It came back with:\n<ul><li>Refer to the widget documentation from the widget author.</li></ul>\n<ul><li>Experiment by setting different values through the LiveCode IDE or script and observing the results.</li></ul>\n\nNeither of which are workable, and is not what the current inspector is doing.",
+   "id": 8682,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T21:24:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8670#p8670\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 4:40 pm</span></cite>\nExample:<br>\nclock.png<br>\nHere's a clock widget dragged in from the tools palette. What does \"timezone\" do? nothing... or is that broken?<br>\nWhat about if I want it to display an hour in advance, or 10 minutes in advance? Where are the settings for it? Yes, I can change colours but I can't do much else.<br>\n<br>\nYet, I could absolutely do all that with a group of classic controls and have pre-populated scripts when they were dragged off the tools palette to allow full user control. None of that would be a mystery. All someone has to do to 'get at' the code is edit the group.\n</div></blockquote>\nSure, you could re-build that as a group of classic controls and then create a loop script that updates it every one-second, and hopefully stays accurate while your scripts try to do other things without blocking it's updating.<br>\nBut for one thing this clock example widget is already built, you can drag drop it and inspect its properties immediately. This IIRC was originally built as a simple demo. I'm guessing timezone property supposed to be set to something that comes from the seperate time-zone library that has long been included in the IDE along with this widget. As a user, I would read its guide (if it has one included) or look it up it's properties in the dictionary to find out for sure, but we can't do that<em class=\"text-italics\"> as IDE developers</em>, we must figure out which property editor the property should use. <br>\n<br>\nIf you want to add some properties to the clock widget I could help you do that, depending on the property you might just need to add some meta-data tags to the .lcb file and recompile.<br>\n\n<blockquote class=\"uncited\"><div>\nEssentially I see widgets a bit like the problem of the engine. It's all wrapped up in its own obfusicated way. Talking about externalising things, we would be better off having widgets made up of classic controls in my opinion - thereby externalising the widgets.\n</div></blockquote>\n\nIMO, the task here should include un-obfusicated all of it, and <em class=\"text-italics\">THEN</em> rebuild parts of it as needed.<br>\n<br>\nExtensions are already external modules of compiled byte code (that's what those .lcm files are), that's way more externalized then classic controls that are created by the engine and emulate (fake) an operating system's appearance with non-native, custom drawn controls that are 'set in stone' (they are in the engines C++ source, and then are customized somewhat by the IDE based on those tab-sep values lists, like in \"properties.txt\").<br>\n<br>\nI can't find the video I did online at the moment, but I'll show you later a widget (experiment) that distorts image data and can be scripted to do realtime animations with it. I had planned to use it to do some card-flip or \"cover-flow\" style animations with it. I don't think the classic image control could do that, at least not quite as fast, and if you could do it with an image control it would require a LOT of scripting, whereas a Widget/XB-lang you can simply use the fast libSkia image transformations functions that already come with the Extension Builder language.",
+   "id": 8683,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T21:50:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8683#p8683\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 14, 2024 9:50 pm</span></cite>\n...as IDE developers, we must figure out which property editor the property should use.\n</div></blockquote>\nYes, this. Exactly this. The question is how.",
+   "id": 8684,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T22:11:55+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I take everything from ChatGPT with a grain of salt because it makes stuff up out of thin air.<br>\nAs I said 'the properties\" doesn't really work for Widgets.<br>\n<br>\nIf putting the property yeilded 'empty' then that is also a valid value for that property, just like with a lot of classic control's properties. Empty typically means 'use default' or 'inherit value from parent'. <br>\n<br>\nTry getting the 'classic control' property like 'textFont' that hasn't had the property set to anything, it'll probably return empty, so you have to account for that.<br>\nWhat I did with my text palette thing for property that may be non-existent was to wrap the handler in 'try/end try'. <br>\n<br>\nI'll try to take a closer look at the way the rev Inspector does this stuff later tonight if I have time.<br>\n<br>\nMy guess is it's a combination of 'automatic' for any required or 'standard properties', and for widget defined properties uses  some handlers that parse the info from the extension package, like that revWidgets() handler's array includes.<br>\nIt would be nice if the IDE had already included some simple syntax for this (like 'put the widgetProperties of widget \"whatever\") but as far as I know it doesn't (but then before this thread I didn't know that Widgets could include a custom property inspector editor either).",
+   "id": 8685,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-14T22:26:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "It seems most of the IDE's handlers relevant specifically to Widget properties are located in this library (revideextensionlibrary.livecodescript):<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/6b7fbaf001412a91ea0ce78fd903adbcdda78bfd/IDE%20Bundle/Contents/Tools/Toolset/libraries/revideextensionlibrary.livecodescript#L217\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... cript#L217</a><br>\n<br>\nMoreover there's handlers there to do other things that could be useful (like hide a widget from the widgets section of the Tools palette for example.).",
+   "id": 8686,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T02:26:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "put revIDEExtensionProperties(the kind of widget \"MyWidge\") into tArray<br>\nThat's the handler/array data that you're after for Inspector display (includes editor to use, user visible, section, etc.)",
+   "id": 8687,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T04:03:05+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3608\" rel=\"nofollow ugc noopener\">widgetDataTests-v2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(16.79 KiB) Downloaded 5443 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8687#p8687\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 4:03 am</span></cite>\nput revIDEExtensionProperties(the kind of widget \"MyWidge\") into tArray<br>\nThat's the handler/array data that you're after for Inspector display (includes editor to use, user visible, section, etc.)\n</div></blockquote>\nExcellent!<br>\nIndeed that is exactly what I need, so I've built a stack to show each value of each key (attached).<br>\nThis will help me build the inspector, especially for dynamic properties like widgets. Thank you.<br>\n<br>\nYou can see in the screenshot, it returns the values of the switch widget &gt; key: \"theme\" &gt; value: native, iOS, Android<br>\n<br>\nSo this is exactly what I need as my inspector will know for example, to make a popup menu called \"theme\" and populate the dropdown with \"native, iOS, Android\" submenus.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3607\" class=\"postimage\" alt=\"widget-data-test-2.png\"></dt>\n\t\t\t\t\t\t<dd>widget-data-test-2.png (194.44 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nIndeed, not as easy as one would hope - and now a bit of a headache to script the automatic 'classic control' groups, buttons, and fields that tie in to this - but certainly doable. I think we are there now, so once again - thank you for finding that and digging through the interwoven bits to locate it.",
+   "id": 8688,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T08:50:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8686#p8686\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 2:26 am</span></cite>\n[Toolset/libraries/revideextensionlibrary.livecodescript]<br>\n...here's handlers there to do other things that could be useful (like hide a widget from the widgets section of the Tools palette for example.).\n</div></blockquote>\n\nAlso, you may already be aware. I discovered the \"revTools.livecodescript\" script only stack also contains handlers such as:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>isolateTool [tool] -- for disabling all tools except the one specified.\nenableTools, disableTools\ngroupDisable [widget/classic/graphic/graphictools/paint], [true/false]\ntoolEnable [button/widget]\ntoolDisable [button/widget]</code></pre></div>",
+   "id": 8689,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T10:09:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8689#p8689\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 10:09 am</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8686#p8686\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 2:26 am</span></cite>\n[Toolset/libraries/revideextensionlibrary.livecodescript]<br>\n...here's handlers there to do other things that could be useful (like hide a widget from the widgets section of the Tools palette for example.).\n</div></blockquote>\n\nAlso, you may already be aware. I discovered the \"revTools.livecodescript\" script only stack also contains handlers such as:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>isolateTool [tool] -- for disabling all tools except the one specified.\nenableTools, disableTools\ngroupDisable [widget/classic/graphic/graphictools/paint], [true/false]\ntoolEnable [button/widget]\ntoolDisable [button/widget]</code></pre></div>\n</div></blockquote>\n\nGlad to help! Looking forward to trying out your new inspector!<br>\n<br>\nI learned a few things too, the undocumented fact Widgets can include their own custom property editors too (I don't know that any of them do, but I know I'm going to experiment with it).<br>\n<br>\nThis thread has me thinking a lot about the Extension packaging format in general. I'm becoming convinced we could modify the same system to implement stack/script 'widgets' in some way. Some way that would have to be fleshed-out of course. I know LC has done something similar, but I have no knowledge of what their system does now days, and I'm not too worried about staying compatible going forward. I don't think there's any reason a stack's script or behavior couldn't have the same sort of metadata, the system already allows for widgets to include a '_defaultsScript\" that serves the same purpose as the 'classic controls' equivalent (in IDE /Tools/Toolset/resources/supporting_files/default_scripts), the system has a folder defined for demo stacks, plus package manifest (.xml), and API.lcdoc for adding docs to the dictionary. <br>\n<br>\nI've been thinking any of those could individually be delivered via the .lce package (again its just a zip file) system sans any Xtension Builder module. So maybe the .lce only contains a 'samples' folder that could contain a whole collection of Demo stacks and any peripheral media that might go along with them in a 'Resource' folder, along with a description, or docs/guide/ serving as a brief \"read-me\". These 'virtual-Extensions' packages could populate the 'Sample Stacks' browser, which is something I want to detach from relying on outside sources. <br>\n<br>\nI've probably looked at the tools pal scripts more than hundred times by now, I guess my news tools palette should support those handlers, I'm not sure where in the IDE they're actually used if at all, I think you'd only want to isolate / disable controls on the tools palette in edge-cases like with the Tutorial system maybe (to highlight a particular control).<br>\n<br>\nAt one point early on I started trying to collect a list of 'public' IDE related functions available in the IDE that could be useful. That's when I noticed that some of them had the same sort of in-line documentation that's used with Extension Builder, and then used 'Extension Builder' stack to parse those out.<br>\n<br>\nHere's a few from Home stack that could be useful:<br>\nput revEnvironmentExtensionsPath() -- IDE Extensions<br>\nput revEnvironmentExtPath() -- IDE Externals<br>\nput revEnvironmentToolsetPath()<br>\n<br>\nI'm going to try to add the in-line docs for Extensions Properties stuff from this thread, then add it to Dictionary for us to use (or anybody else who may interested in working on IDE things).",
+   "id": 8690,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T13:01:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "To go along with the idea of script 'widget' extensions, and specifically widgets as you can already make script-based library extensions, the IDE library revIDEDeveloperExtensionLibrary contains handlers like:<br>\nrevIDEDeveloperExtensionEditScript pFolder<br>\nWhich looks to edit either an .lcb which launches external editor, <em class=\"text-italics\">OR</em> a stack file within the given folder. If it's a stack file, it then does 'edit the script of stack...'. So there's already existing infrastructure that could be used.<br>\n<br>\nFinding lots of interesting things in these libraries.<br>\nJust found another undocumented Extensions feature, there's a 'revIDEDeveloperExtensionNew' handler that can take an array and merges it with a template file, which can be located in the IDE at:<br>\n/Toolset/widget_template.txt<br>\n/Toolset/library_template.txt",
+   "id": 8691,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T14:06:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This code snippet will retrieve a list of the 'kinds' of installed extension widgets (they could be uninstalled, or could error while loading), but only includes the ones that are set to be user visible:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code> \n -- revIDEExtensions (pTypeKind, pInstalledStatus, pExcludeUserInvisibles)\n put the keys of revIDEExtensions (\"widget\",\"installed\", true) into tLoadedUserVisibleWidgetModules\n   sort tLoadedUserVisibleWidgetModules\n   put tLoadedUserVisibleWidgetModules\n</code></pre></div>\n\nput the keys of revIDEExtensions (\"library\",\"installed\", false) <br>\nwill get you a list of all installed extension libraries with uservisible = false library's showing.<br>\nThat shows additional object archiver library, which I hadn' realized was set to be user-hidden. I'm not 100% sure what that library is for, but I think its for serializing an 'object' for storage/recall. But it is interesting that library's can be hidden as well.",
+   "id": 8692,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T15:03:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "This snippet will list the public handlers from a library extension given it's 'kind' (identifier)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put revIDEExtensionLibraryHandlers(\"com.livecode.library.timezone\")</code></pre></div>\n<blockquote class=\"uncited\"><div>ToUniversalTime<br>\nFromUniversalTime<br>\nTimeZones</div></blockquote>\nSo I'm guessing the clock widget or any other script that deals in timezones can use:<br>\nput TimeZones() ... yup, it yields a long list of timezones",
+   "id": 8695,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T16:13:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So I started adding docs for some of these handlers for IDE use, eventually I'll run the file through revDocsParser via Extension Builder stack and get a API.lcdoc markdown file which can be added to the Dictionary building files.<br>\n<br>\nIf anyone wants to help document any of the IDE's handlers here's an example multi-line comment that is in revDocsParser's in-line docs format, use it as a template.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>/**\nGet a list of Extension Library's Handlers\n\nSyntax: revIDEExtensionLibraryHandlers( pModuleID )\n\nParameters:\npModuleID (string): A string that is an IDE Extension Module identifier.\n\nReturn (string list): A line delimited list of handlers available from the module.\n\nExample: \nput revIDEExtensionLibraryHandlers(\"org.openxtalk.library.macnative\")\n\nput revIDEExtensionLibraryHandlers(\"com.livecode.library.timezone\")\n\nDescription:\nGiven a library extension module kind itentifierthis will return a line-delimited\nlist of names of the public handlers made available by the module.\n\nReferences: revIDEExtensions (function), revIDEExtensionProperties (function)\n**/\nfunction revIDEExtensionLibraryHandlers ...\n...\n</code></pre></div>\nThe **/ (must have two asterix) should end it right before the handler that it documents<br>\n<br>\nThere are additional 'keys' (:) that can be used with this docs formatting.<br>\nKeys such as 'OS:'<br>\nos: Mac, iOS, Linux, etc. <br>\nBut those keys don't really apply to the IDE's functions.<br>\n<br>\nThat's another thing, terrible lack of documentation, there should be a complete list of these inline-docs 'keys' somewhere, but currently I have to trudge through the IDE libraries to make my own list. More often I'll just copy/paste from some existing docs comment and use that as a template.<br>\n<br>\nMost 'keys' such as 'References:' are optional, but we would want to least have Description: for the handler and info for 'Parameters:' and 'Return:' value type if any.",
+   "id": 8697,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T16:58:01+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8690#p8690\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 1:01 pm</span></cite>\nI guess my news tools palette should support those handlers, I'm not sure where in the IDE they're actually used if at all, I think you'd only want to isolate / disable controls on the tools palette in edge-cases like with the Tutorial system maybe (to highlight a particular control).\n</div></blockquote>\n\nWhen I saw those handlers, I thought they might be handy to Richmond: if he wanted to disable bits of the tools, simplify it down etc for teaching purposes?",
+   "id": 8700,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T17:58:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8700#p8700\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 5:58 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8690#p8690\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 1:01 pm</span></cite>\nI guess my news tools palette should support those handlers, I'm not sure where in the IDE they're actually used if at all, I think you'd only want to isolate / disable controls on the tools palette in edge-cases like with the Tutorial system maybe (to highlight a particular control).\n</div></blockquote>\n\nWhen I saw those handlers, I thought they might be handy to Richmond: if he wanted to disable bits of the tools, simplify it down etc for teaching purposes?\n</div></blockquote>\n\nOr he could mark any extensions to hide/or not load at startup, via the Extension Manager (or via some of the IDE libraries handlers), I think you might even be able to hide 'classic controls' via those properties files, they're a lot like the property metadata keys used with Extension Widgets. <br>\n<br>\nI was thinking more about that 'isolateTool' one, I'm pretty sure that's used by that Guided Tutorial system.<br>\n<br>\nI see your stack demo v2 parses the manifest directly. That info should be already parsed and cached, just need the right IDE handler to get it. I'm intend to stick with using existing IDE handlers at least for Extensions stuff because of all of the intertwined-ness of it with the Extension Building and Module Loading/Unloading, and Documentation Libraries.",
+   "id": 8702,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T18:15:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8702#p8702\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 6:15 pm</span></cite>\nI see your stack demo v2 parses the manifest directly. That info should be already parsed and cached, just need the right IDE handler to get it. I'm intend to stick with using existing IDE handlers at least for Extensions stuff because of all of the intertwined-ness of it with the Extension Building and Module Loading/Unloading, and Documentation Libraries.\n</div></blockquote>\n\nYes, I debated whether to use the cached version or load it directly. In the end, I decided to load it directly as I'm only inspecting one widget at a time. I also worried that working from a cached copy could in theory lead to changes not being shown, as you are working on a copy of object data that could in theory be out of date. (Although I don't know that for sure, I was trying to eliminate that as a possibility). I thought it probably wouldn't make much difference to speed (cached copies would be faster I'm sure when you are talking about loading in multiple widgets at the same time), but as it's only an individual one showing in the inspector - I think reading it directly <em class=\"text-italics\">might</em> be more reliable (for my purposes at least).",
+   "id": 8704,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T18:57:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8704#p8704\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 6:57 pm</span></cite>\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=50\" rel=\"nofollow ugc noopener\">OpenXTalkPaul</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8702#p8702\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed May 15, 2024 6:15 pm</span></cite>\nI see your stack demo v2 parses the manifest directly. That info should be already parsed and cached, just need the right IDE handler to get it.\n</div></blockquote>\n\nYes, I debated whether to use the cached version or load it directly. In the end, I decided to load it directly as I'm only inspecting one widget at a time. I also worried that working from a cached copy could in theory lead to changes not being shown, as you are working on a copy of object data that could in theory be out of date. (Although I don't know that for sure, I was trying to eliminate that as a possibility). I thought it probably wouldn't make much difference to speed (cached copies would be faster I'm sure when you are talking about loading in multiple widgets at the same time), but as it's only an individual one showing in the inspector - I think reading it directly <em class=\"text-italics\">might</em> be more reliable (for my purposes at least).\n</div></blockquote>\n\nIt could be out of date if you DON'T use the cached (array) because in theory (probably would be very rare) an Extension could get loaded or unloaded by the user while your script is trying to read it? Somehow? On the other hand it's not like we really have to worry about  'locking' (parallel processing, 'thread-safe locked' variables), either way is probably safe enough for the few hundred milliseconds it takes to read/display. <br>\n<br>\nThe only thing I'd point out is that way is reading a file from disk, so that could be a slow drive if it's sitting on old HDD vs SSD, where as reading an Array that's already in memory should be the fastest method.<br>\n<br>\nAlso that cached array should already be a combined list of both IDE-included extensions <em class=\"text-italics\">and</em> any user installed extensions that may be in the user's 'My OpenXTalk' folder, <em class=\"text-italics\">OR</em> in some other folder (like a dev beta versions that's module has been temporarily loaded to memory), so that's one less consideration to deal with in script.",
+   "id": 8705,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T19:47:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh I found one of my lists of notes on the some IDE librarie(s)/handlers:<br>\n<br>\n<a href=\"https://github.com/OpenXTalk-org/OpenXtalk-IDE-DontPanicEdition/blob/6b7fbaf001412a91ea0ce78fd903adbcdda78bfd/IDE%20Notes/rev%20IDE%20interesting%20handlers%20and%20things.txt\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/OpenXTalk-org/OpenXt ... things.txt</a>",
+   "id": 8706,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-15T19:53:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "HEY! Just had a play with this one, this is probably the best IDE handler to use to build an Widget Inspector from:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put true into tOrganize\nput revIDEExtensionPropertiesInfo( \"com.livecode.widget.treeview\", tOrganize) into tArray\n</code></pre></div>\nGiven an extension 'kind' ID revIDEExtensionPropertiesInfo returns and array of ALL of the properties for that kind, and includes the elements with the details about each property such as the editor to use, value range, etc.<br>\n<br>\nif that 'tOrganize' parameter is true, then it makes the top level of the returned array be the inspector section (basic, color, text, etc.),if any, that the property should be displayed in, with the 2nd level of array being a single element [\"grouplist\"] which is an array/list of the properties that should go in that section.<br>\n<br>\nThe Tree View Widget is sooooo incredibly useful for looking at array structure, I don't why it took me so long to start using it! I'm using it constantly now. Most of the IDE uses arrays to store its infos. <br>\nTry setting its arrayData to the revPrefs props:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the arrayData of widget \"Tree View\" to the customProperties of stack \"revPreferences\"</code></pre></div>",
+   "id": 8713,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-16T11:59:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So foldState is a property that's used in a few of the LC provided Widgets included in the IDE.<br>\nAnd... I was wrong! It is NOT a boolean it's an Array.<br>\n<br>\nI found that out because to tie this all together in the way you wanted, I rebuilt the widget parsing stack you posted with scripts that use the existing IDE Extensions functions:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3613\" rel=\"nofollow ugc noopener\">widgetDataTests-v3-Paul.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(15.29 KiB) Downloaded 576 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nClick an item listed in each list field to drill down to more info about each property's properties.",
+   "id": 8714,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-16T17:55:44+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3614\" rel=\"nofollow ugc noopener\">widgetDataTests-v3.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(18.13 KiB) Downloaded 592 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hahaha, I find this hilarious. We were both working on the exact same thing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3615\" class=\"postimage\" alt=\"widgetDataTests-v3.png\"></dt>\n\t\t\t\t\t\t<dd>widgetDataTests-v3.png (108.14 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8715,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-16T18:14:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I think I prefer your one because It's a little cleaner, and I probably don't need that Manifest info (?)<br>\n<br>\nBoth your stack and mine suffer from the same problem with the treeview widget though. You can see I've hilited the switchbutton widget &gt; theme &gt; options - but in the treeview widget, it shows \"native...\" on both of our stacks.<br>\n<br>\nIs there a way to see the entire options here as either multiple lines or as a comma separated single line?\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3616\" class=\"postimage\" alt=\"widgetDataTests-v3-Paul.png\"></dt>\n\t\t\t\t\t\t<dd>widgetDataTests-v3-Paul.png (64.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 8716,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-16T18:20:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=1657\" rel=\"nofollow ugc noopener\">tperry2x</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=8715#p8715\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu May 16, 2024 6:14 pm</span></cite>\nHahaha, I find this hilarious. We were both working on the exact same thing.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nwidgetDataTests-v3.png\n</div></blockquote>\n\n<img alt=\"👍\" class=\"emoji smilies\" src=\"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg\"> Yes it's unusual, but I think we're overdue for this sort of collaboration.<br>\nWhile It's still true that I have less time to actually write/test code for the IDE, I do have <em class=\"text-italics\">some</em> time that I can spend on researching these things because I can do that from virtually anywhere really, so this is sort of a way that I can still work on OXT IDE without actually working on OXT...<br>\n<br>\nThat Tree Widget isn't really relevant or used by my scripts. I just put the widgets() that there so that I could view the full Widgets() array, so that I could see the structure while writing the scripts. <br>\n<br>\nI've only recently started using the 'Tree View' widget a lot more, and I've mostly used it as a quick way to inspect structure of Arrays, however, a quick look at it's docs and lcb source shows:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>get the hilitedElement of widget \"Array Viewer\"-- it =  a comma delimited list of array keys ''path' such as \"key1,subkey2,subsubkey5\"</code></pre></div>\nWhich you could then use to get the actual value of the highlighted element of the array and then display it in some way.<br>\nI can't see any direct method to get the selected element's value in a more direct way as there <em class=\"text-italics\">could</em> be (but adding one is another sub-project I suppose).<br>\n<br>\nThe Tree View widget generates a few messages your scripts can respond to, probably you want to use hiliteChanged:\n<blockquote class=\"uncited\"><div>The &lt;hiliteChanged&gt; message is sent to the widget's script object when a row of the <br>\nwidget's display is clicked on, causing that row to be highlighted. Use the &lt;hilitedElement&gt;<br>\nproperty to fetch the row's associated array keys.</div></blockquote>\nOr maybe actionInspect message, sent when the 'inspect' icon is clicked when in read only mode.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on actionInspect pElementPath\n  put pElementPath -- should put something like \"theme,options\"\n  put the arrayData of me into tArray\n  put tArray[item 1 of pElementPath][item 2 of pElementPath] -- would get the value for tArray[\"theme\"][\"options\"] \nend actionInspect\n</code></pre></div>\nA bit convoluted but that should work to get those values<br>\n<br>\nIt seems the display is calculated to some degree based on width available to draw the text into, not sure why those values are truncated even when there's lots of space available (again, fixing that would be another sub-project).<br>\nThere is a few properties such as 'readOnly' and 'arrayStyle' that effect the way the arrayData is displayed.<br>\nI do see there's a property (charsToTrimFromKey) to remove <em class=\"text-italics\">leading</em> characters from the display of the element key name, but not to <em class=\"text-italics\">remove</em> trailing characters, nor is there a property to set a minimal amount of characters to display.<br>\n<br>\n\"Tree View\" is the same widget that's used as an editor for arrays in rev Props Inspector.",
+   "id": 8717,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-16T20:44:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "I may have mentioned this one before, but while adding in-line docs fro IDE libraries I came across this again...<br>\nThere's a whole palette that's included in the IDE that is not being used anywhere in the IDE as far I can tell,<br>\na Snippet Viewer, and there's a handler to invoke it that takes a path to a text (utf8) file to display in the palette.<br>\nLike so:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>revIDEExtensionShowSnippet \"/Users/Paul/Text.txt\"</code></pre></div>\n\nIt sort-of works I guess, but the palette is like not even beta quality, its like unfinished quality.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3617\" class=\"postimage\" alt=\"Screen Shot 2024-05-17 at 1.30.28 AM.png\"></dt>\n\t\t\t\t\t\t<dd>Screen Shot 2024-05-17 at 1.30.28 AM.png (38.79 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI think the idea behind this was some sort of scripter's scrapbook kind of thing, but the palette's contents can't be edited or saved, the text can be copied to an open script editor window with the button on the right, the button on the left to copy to clipboard seems to be broken.",
+   "id": 8720,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-17T05:29:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "So I searched the IDE files (the text script-only files at least) and this palette is in fact referenced by the 'Extension Manager' stack, in its list/row behavior, but I have no idea how it was intended to be used with extensions. There's no examples of any extensions that use this.<br>\nAnyway, Its kind of nice in that when it displays the text file it applies the  script colorization. With a bit more work I think it could be useful as a scripting scrap book. I did already fix its broken 'copy to clipboard' button.",
+   "id": 8732,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-17T12:31:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Here's a slightly better version of that Snippet Viewer that allows for drag &amp; drop of text (including styled text) to set the contents of the field, and it's a 'float above everything' system window so it will stay visible when the ScriptEditor is open so you can drag drop selections of your scripts.<br>\nPlan to add a saving/loading of snippets, and add a button to get HTML text from the field (for putting code snippets  into web pages).<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=3631\" rel=\"nofollow ugc noopener\">snippet_viewer.zip</a></dt>\n\t\t\t\t\t\t<dd>(3.81 KiB) Downloaded 586 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 8742,
+   "notices": [],
+   "subject": "Re: How to get the properties defined in a Widget Extension",
+   "time": "2024-05-17T18:16:02+00:00"
   }
  ],
  "title": "How to get the properties defined in a Widget Extension"

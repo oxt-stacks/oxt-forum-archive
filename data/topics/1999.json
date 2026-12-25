@@ -1,0 +1,67 @@
+{
+ "forum": 28,
+ "id": 1999,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Apologies Tom I have been spraying bug reports all over the forum. Just remembered this section<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput (tAlign is among the items of \"left,right,center,full,justify\") is true\n</code></pre></div>\n--&gt; true<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput (tAlign is among the items of \"left,right,center,full,justify\") is true\n</code></pre></div>\n--&gt;false",
+   "id": 21889,
+   "notices": [],
+   "subject": "expression in parentheses",
+   "time": "2026-05-09T13:14:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Oh foo I keep going off half cocked - hitting Submit before really reading what I have written (time for bed)<br>\nAny way here is what I meant to write<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput tAlign is among the items of \"left,right,center,full,justify\" is true\n</code></pre></div>\n--&gt; true<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput (tAlign is among the items of \"left,right,center,full,justify\") is true\n</code></pre></div>\n--&gt;false",
+   "id": 21890,
+   "notices": [],
+   "subject": "Re: expression in parentheses",
+   "time": "2026-05-09T13:18:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I wonder if \"(tAlign\" is being read as the name of the variable instead of \"tAlign\"?",
+   "id": 21891,
+   "notices": [],
+   "subject": "Re: expression in parentheses",
+   "time": "2026-05-09T14:35:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SparkOut",
+   "author_id": 2214,
+   "html": "I wonder what the outcome would be from <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput ((tAlign) is among the items of \"left,right,center,full,justify\") is true\n</code></pre></div>which might help confirm or deny Richmond's hypothesis.",
+   "id": 21915,
+   "notices": [],
+   "subject": "Re: expression in parentheses",
+   "time": "2026-05-09T20:05:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "This was a parser issue.<br>\nI added this (this can get a bit hairy)...:<br>\n(javascript)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>// Handle parenthesized expressions early\n        if (typeof expr === 'string') {\n            const trimmed = expr.trim();\n            if (trimmed.startsWith('(') &amp;&amp; trimmed.endsWith(')')) {\n                const inner = trimmed.substring(1, trimmed.length - 1);\n                return this.evaluateExpression(inner);\n            }\n            // Resolve a leading parenthesized sub-expression within a larger expression\n            // e.g., \"(tAlign is among the items of \"list\") is true\"\n            if (trimmed.startsWith('(') &amp;&amp; !trimmed.endsWith(')')) {\n                let depth = 0;\n                let inQuote = false;\n                let qChar = null;\n                let closeIndex = -1;\n                for (let i = 0; i &lt; trimmed.length; i++) {\n                    const ch = trimmed[i];\n                    if ((ch === '\"' || ch === \"'\") &amp;&amp; (i === 0 || trimmed[i - 1] !== '\\\\')) {\n                        if (!inQuote) { inQuote = true; qChar = ch; }\n                        else if (ch === qChar) { inQuote = false; qChar = null; }\n                    }\n                    if (!inQuote) {\n                        if (ch === '(') depth++;\n                        if (ch === ')') { depth--; if (depth === 0) { closeIndex = i; break; } }\n                    }\n                }\n                if (closeIndex &gt; 0 &amp;&amp; closeIndex &lt; trimmed.length - 1) {\n                    const innerExpr = trimmed.substring(1, closeIndex);\n                    const innerResult = this.evaluateExpression(innerExpr);\n                    const rest = trimmed.substring(closeIndex + 1).trim();\n                    return this.evaluateExpression(String(innerResult) + ' ' + rest);\n                }\n            }\n        }</code></pre></div>\n\nSo now this works:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   put \"left\" into tAlign\n   put (tAlign is among the items of \"left,right,center,full,justify\") is true\n   -- incorrectly used to output \"false\", fixed.\n   \n   -- this also works (but I know that's not what you asked!)\n   if tAlign is among the items of \"left,right,center,full,justify\" then put \"true\"\nend mousedown</code></pre></div>\n\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2214\" rel=\"nofollow ugc noopener\">SparkOut</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21915#p21915\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat May 09, 2026 8:05 pm</span></cite>\nI wonder what the outcome would be from <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"left\" into tAlign\nput ((tAlign) is among the items of \"left,right,center,full,justify\") is true\n</code></pre></div>which might help confirm or deny Richmond's hypothesis.\n</div></blockquote>\n\nNow outputs \"true\"<br>\n<br>\nWill post updates soon...",
+   "id": 21928,
+   "notices": [],
+   "subject": "Re: expression in parentheses",
+   "time": "2026-05-10T10:22:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "thx<br>\n<br>\nAlthough it it wasn't necessary in the example, I tend to put the condition for an if clause in parentheses because you can get into problems with compound conditions<br>\n<br>\nif x = y OR z<br>\n<br>\nmight be read as <br>\n<br>\nif x = (y OR z)",
+   "id": 21943,
+   "notices": [],
+   "subject": "Re: expression in parentheses",
+   "time": "2026-05-10T12:32:14+00:00"
+  }
+ ],
+ "title": "expression in parentheses"
+}

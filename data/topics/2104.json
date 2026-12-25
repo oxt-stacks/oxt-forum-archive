@@ -1,0 +1,117 @@
+{
+ "forum": 28,
+ "id": 2104,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10843\" rel=\"nofollow ugc noopener\">four bugs.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(2.51 KiB) Downloaded 13 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Hi Tom<br>\n<br>\nFour bugs related to me, the target and script locals....see the attached stack<br>\n<br>\n1. me can be empty during execution of a send message<br>\n<br>\n2. the target sometimes reports as just the name, not with the control type, during execution of the *identical* send message but after some other unrelated code(!)<br>\n<br>\n3. and 4. script locals with the same name but in different scripts being confused (reported as two bugs but probably symptoms of the same bug)",
+   "id": 23489,
+   "notices": [],
+   "subject": "4 bugs",
+   "time": "2026-07-29T01:53:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just had a chance to look at this, between other jobs:<br>\n\n<blockquote class=\"uncited\"><div>   -- cannot set the name of a btn it its own n ame, causes *fatal* error - which is not good</div></blockquote>\nNot sure what this means.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mousedown\n   set the name of me to \"something else\" -- works fine\nend mousedown</code></pre></div>\n\nBug 1: you are doing:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on report\n   put \"the target:\" &amp;&amp; the target\n   put \"me:\" &amp;&amp; me\n   put \"sLocal:\" &amp;&amp; sLocal\nend report</code></pre></div>\n\nThis doesn't work in LiveCode either.<br>\nInstead, try:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on report\n   put \"the target:\" &amp;&amp; the target\n   put \"me:\" &amp;&amp; the name of me\n   put \"sLocal:\" &amp;&amp; sLocal\nend report</code></pre></div>\n\nI'll move onto \"Bug 2\" a bit later, that's just what jumped out at me so far.",
+   "id": 23490,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-07-29T07:17:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, so bug 2 (and probably 3 and 4):<br>\n<br>\nLet's simplify it, please see attached stack.<br>\n<br>\nI would have expected the first click of \"New button 1\" to produce:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>me: New button 1\nsLocal: \n\"New button 2\" 1</code></pre></div>\n\nThis is correct initially.<br>\nSubsequent clicks should produce:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>me: button \"New button 1\"\nsLocal: \n\"button \"New button 2\"\" 2</code></pre></div>\n\n(and so on), so with repeated clicking we'd get:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>me: button \"New button 1\"\nsLocal: \n\"button \"New button 2\"\" 37</code></pre></div>\n\nDo you agree? -- that's if each button's sLocal was truly local to that button.<br>\n<br>\nThe problem in Webtalk is that the sLocal is finding it's way to the other buttons. (Javascript variable isolation bug), so the sLocal variable is coming back over to \"New button 1\", from \"New button 2\".<br>\n<br>\nEach button should be keeping their sLocal variable specific and independent to that control since it's defined as \"local\".<br>\n<br>\nSo I agree, I need to fix that. I didn't expect anyone to use identical variable names across different controls, so you helped find a bug.<br>\n<br>\nEdit: done 5 line code change. This will be in the next version, which I'm planning to release either Friday or at the weekend.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=10844\" rel=\"nofollow ugc noopener\">sharing-local-vars.json.zip</a></dt>\n\t\t\t\t\t\t<dd>(941 Bytes) Downloaded 11 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\n\nI'd better get back to painting and laying carpet down now.",
+   "id": 23491,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-07-29T07:51:31+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\n cannot set the name of a btn it its own n ame, causes *fatal* error - which is not good\n</div></blockquote>\nshould have been<br>\ncannot set the name of a btn TO its own name, causes *fatal* error - which is not good<br>\n<br>\nI suppose this is a consequence of the unique control names, the engine doesn't want to spend the time checking if the proposed name is unique EXCEPT for the button's OWN name - which means the user has to do that check before trying to set the name! Which is a pain. But I suppose not the worst pain ever experienced.<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"me:\" &amp;&amp; me\n</code></pre></div>\nWell of course me isn't a string, it's an object reference, so I would be putting the (text) contents of the object me. My bug, I knew that!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">  I just forgot because the target IS a string, and so you can't write\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put \"the target:\" &amp;&amp; the name of the target\n</code></pre></div>\nRight? Certainly not in webtalk. Except you CAN in Hypercard/OxT (in OxT, the target is evaluated to a string, and the \"of\" makes it an object reference, hence you can get its properties, but evidently that is not the way the webtalk parser works).<br>\n<br>\nSo forget Bug 1, which was an aside I didn't examine closely enough. The remaining bugs are the important ones (You will be gratified to know I have a couple lined up to replace it, to do with cloning objects, my current bugbear.)<br>\n<br>\nThe misreporting of the target is particularly weird.<br>\n<br>\nAnd yes you have it right, script locals for different scripts must be able to have the same name, but different scopes.",
+   "id": 23493,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-07-30T02:54:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23493#p23493\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Jul 30, 2026 2:54 am</span></cite>\nThe misreporting of the target is particularly weird.\n</div></blockquote>\n\nNot really: I've only coded it so far to return an object reference, not look up properties of that object.<br>\nSo while:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the target</code></pre></div>\nmight return:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>button \"New button 1\"</code></pre></div>\n\nYou can't currently do:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the width of the target</code></pre></div>\n\nI'll work on that for my planned release tomorrow / the weekend at some point. I'm busy sanding a staircase at the moment, so will give it some thought while I'm doing that.",
+   "id": 23500,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-07-30T10:36:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "sorry, the misreporting of the target was the one where it just gave the name, not the control type (Bug 2 in the stack) Quite weird.<br>\n<br>\nI see you have been doing some work on the script editor.. you have probably posted this elsewhere but I need to get this written here (not laying carpets but domestic duties)...<br>\n<br>\n1. the check box for turning off code-colouring does indeed restore the responsiveness of the editor in Safari, which is great. Thanks a lot for that one. The colour of the text left when the colour are turned off however is rather too grey against the black background, it needs to be just off-white. (that's in dark mode)<br>\n<br>\n2. The Cancel button has become a Close [tab] button, but since the Apply button is not giving feedback when clicked (bad!), and it does not close the editor (very good!), it not is clear if you just click the Close button whether changes have been saved or cancelled. Could I suggest the Apply button should be disabled (greyed) if there are no changes, enabled if a change is made, disabled when the script is saved. This would mirror the OxT script editor behavior.<br>\n<br>\n3. And you have implemented tabs (editing multiple scripts) Wonderful!!!!!<br>\n<br>\n4.  Indenting when starting a repeat loop work. You have been busy! All this between sanding the steps!<br>\n<br>\n[Safari just decided to go back to auto-downloading to the Downloads folder, and refusing to allow the preference to be changed. After much searching the fix is<br>\nquit Safari<br>\nin the terminal execute<br>\n   defaults write com.apple.Safari.SandboxBroker AlwaysPromptForDownloadFolder -bool true<br>\nrestart Safari]<br>\n<br>\n5. I'm not sure if this was a change you just made, because it just suddenly started happening in a new stack, but not in an existing stack without reloading the browser...<br>\nif you have a handler (Not a function) with two parameters\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on myHandler pParam1,pParam2\n</code></pre></div>\nthen using the send command syntax  as current(previous?)\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send myHandler(t1,t2) to control whatever \n</code></pre></div>\nbecause of the parentheses only one parameter is sent<br>\npParam1=t1 &amp; comma &amp; t2<br>\npParam2= empty<br>\nThis is actually correct (with the recent fix to parentheses)! <br>\nBut it breaks the earlier syntax. There is still a need for a send command which sends multiple parameters<br>\nThe OxT syntax for sending to a command would be \n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>send \"myHandler\" &amp; t1 &amp; comma &amp; t2 to control whatever \n</code></pre></div>\nwhich is horrible, but necessary<br>\nWhat would be the webtalk solution?",
+   "id": 23519,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-01T10:00:07+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "hmm, forget comment 5 about the syntax for the send command, for now. It mostly seems to work as before (that is, items inside the parentheses are treated as separate parameters). I will try to isolate the situation where it didn't work.",
+   "id": 23520,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-01T11:56:04+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Also, I begin to understand your script editor interface a bit better - I see the \"not saved\" indicator at top left for an unsaved script. Very nice. The Apply button should however at least give an indication of being clicked even if you don't want to disable/enable it (the not saved flag is very small, I completely missed it earlier). Apart from that niggle, I really like the interface",
+   "id": 23521,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-01T13:57:09+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, I did tweak the param sending because you identified this as an issue where only the first param was being sent previously. I removed a comma in the param send function! -- it's an embarrassing late-night/early-morning edit by myself, so fixed that and it should be sending multiple params again.<br>\n<br>\nPoint taken about the button colours on the script editor. Glad you like the rest of it.<br>\nI've also made a few extra optimisations for the benefit of Safari, since. Hopefully this will mean it can cope with colours  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_rolleyes.gif\" width=\"15\" height=\"17\" alt=\":roll:\" title=\"Rolling Eyes\"> <br>\nI'll test that early next week.<br>\n<br>\nI have also modified the button colours, as that's nothing more than a quick and simple css styling tweak.<br>\nI mention my concept with the tab colours <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/documentation.pdf#page=178\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. I got the idea of the \"dot\" on the tab from Macromedia Flash -- my head tells me that's where I first saw it used, back in the day.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10858\" class=\"postimage\" alt=\"script-editor-nochanges.png\"></dt>\n\t\t\t\t\t\t<dd>script-editor-nochanges.png (51.93 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10859\" class=\"postimage\" alt=\"script-editor-withchanges.png\"></dt>\n\t\t\t\t\t\t<dd>script-editor-withchanges.png (52.02 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI do want to make some more little tweaks. I've found some extra bits that I forgot about.<br>\nFor example, if you have a scrollbar with it's showValue set to true, then you move it in edit mode, the text label stayed where it was (until you either toggle showValue again, or reopen the stack). I've fixed that.<br>\n<br>\nSee, thing is, I'll add features and think: \"it would be cool if it did this\", but then I forget that \"if you do x it'll also have knock-on effects for Y and Z too.\" Sometimes that kind of thing is a bit hard to spot though, so that's why little things like this creep in.<br>\n<br>\nPerhaps if I was some kind of professional coder, instead of a hobbyist, I'd have some kind of intricate flowchart on a huge wall in a dedicated building somewhere, showing how each function might relate and have knock-on effects to something else. That would change though quite a lot, so I would be continuously amending that.",
+   "id": 23523,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-01T15:18:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Oh, I forgot to mention: hold ctrl and that \"Apply\" button will change to \"Apply and close\"",
+   "id": 23524,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-01T18:01:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23519#p23519\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 01, 2026 10:00 am</span></cite>\n1. the check box for turning off code-colouring does indeed restore the responsiveness of the editor in Safari, which is great. Thanks a lot for that one. The colour of the text left when the colour are turned off however is rather too grey against the black background, it needs to be just off-white. (that's in dark mode)\n</div></blockquote>\n\nI've just been working on these options, which should improve usability:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10885\" class=\"postimage\" alt=\"Screenshot 2026-08-04 at 19.23.51.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-04 at 19.23.51.png (65.85 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23570,
+   "notices": [],
+   "subject": "Re: 4 bugs",
+   "time": "2026-08-04T18:26:16+00:00"
+  }
+ ],
+ "title": "4 bugs"
+}

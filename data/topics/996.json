@@ -201,6 +201,26 @@
    "notices": [],
    "subject": "Re: Can has Answer/Ask -like progress bar?",
    "time": "2024-03-29T13:30:24+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Anyway, getting back to the original point of this topic...<br>\nLink: <a href=\"https://mega.nz/folder/tXEi1JzK#YIdb511w5yuinee6KPULUw\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://mega.nz/folder/tXEi1JzK#YIdb511w5yuinee6KPULUw</a>\n <div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3126\" class=\"postimage\" alt=\"standard.png\"></dt>\n\t\t\t\t\t\t<dd>standard.png (12.03 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThis is a stack you could choose to include as a substack in any project.<br>\n<br>\nIf you drag out the corners of the window, you can see what it uses to create the bars, and there's a few test buttons and suchlike...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3127\" class=\"postimage\" alt=\"expanded.png\"></dt>\n\t\t\t\t\t\t<dd>expanded.png (18.75 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHowever, you can also invoke the progress bar setup as a function:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=3128\" class=\"postimage\" alt=\"as-function.png\"></dt>\n\t\t\t\t\t\t<dd>as-function.png (28.18 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nTry running this in a message box, with the stack open:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>dispatch progbar(128974848,51914182,\"A long wait...\") to this stack</code></pre></div>\n\nThe first number is the total (any large number). The second number is the progress so far (a smaller number than the first). The string \"A long wait...\" is the message you want to be displayed.<br>\n<br>\nOf course, this is non-blocking (unless you go and embed it in a cpu-hungry loop), so you can simply:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>close stack \"progressbars\" </code></pre></div>\nto hide the dialog (if you'd made it modal or something).<br>\n<br>\nI should also mention, the colours aren't hard-coded or anything. So you can change the colours of the bars as you see fit, with the inspector. This way, it can fit into whatever project / implementation / os scheme  you have in mind.<br>\n(Or you could colour them via script to match the platform the script is being run on).",
+   "id": 7730,
+   "notices": [],
+   "subject": "Re: Can has Answer/Ask -like progress bar?",
+   "time": "2024-03-30T06:58:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Thanks for working on this, I did a version I'll have to post eventually.<br>\nSo like Ask/Answer has options such as 'Answer Warning ...'  my thinking was that 'Notify' stack would have options like 'Notify progressBar, ...'  and 'Notify Spinner, ...' where param1 of 'the params' would indicate what type of activity indicator to use, so far the options are 'complete' to finish/close the window, 'progress' with a percentage param for horizontal progressbar, or 'busy' for the ambiguous spinner animation, and then you can mix/match them like so:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>Notify busy,\"About to do the thing!\"\nrepeat with x = 1 to 100\n   Notify progress,\"Doing the thing:\" &amp; x &amp; \"%\",x\nend repeat\nNotify busy,\"Almost done...\"\n--- do some cleanup stuff ---\nNotify complete, \"All Done!\"</code></pre></div>",
+   "id": 8005,
+   "notices": [],
+   "subject": "Re: Can has Answer/Ask -like progress bar?",
+   "time": "2024-04-12T22:01:04+00:00"
   }
  ],
  "title": "Can has Answer/Ask -like progress bar?"

@@ -1,0 +1,177 @@
+{
+ "forum": 28,
+ "id": 2003,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the JSONRegister of this cd\n</code></pre></div>\n--&gt; Error: Invalid expression: the JSONRegister of this cd<br>\n<br>\nevidently the abbreviation cd is not recognised here<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the JSONRegister of this card\n</code></pre></div>\n--&gt; error: property JSONRegister is unset<br>\n<br>\nthis is not necessarily a bug but is problematic - on the one hand it's useful information that the property has not yet been set - on the other hand for programming it is far more common you would want this to return empty, rather than having to check for an error value; <br>\n<br>\nor worse, needing to wrap the call in a try statement, because it most certainly must not throw an error, that would be a bug (it  isn't clear to me if the text shown in the msgbox is what is returned by the call or is thrown)<br>\n<br>\n-just as for an array, aa[JSONRegister] should return empty if JSONRegister is not a key of aa, but you can check if the key exists if you need to<br>\n<br>\nexists(property JSONRegister of this card) ???<br>\n<br>\n\"JSONRegister\" is among the keys of the propertiesArray of this card --- should already work!!???",
+   "id": 21920,
+   "notices": [],
+   "subject": "property of this cd",
+   "time": "2026-05-10T04:24:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "and while we are in this general area, I can't set a custom property of a stack.<br>\n<br>\nThe previously mentioned property really needs to be a stack property, because extensions need to be available for all cards, not just the current card.",
+   "id": 21921,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T07:49:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "When is a stack a stack, or just a shorthand way of saying a bounding rectangle inside a browser?",
+   "id": 21922,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T08:29:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21922#p21922\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 8:29 am</span></cite>\nWhen is a stack a stack, or just a shorthand way of saying a bounding rectangle inside a browser?\n</div></blockquote>\n\nPretty much this. There's only one \"stack\" in webtalk at a time. (You'd confuse the JSON, parsers, and the DOM too much I think). I'd implemented the \"script of the stack\", but not any properties for the stack at the moment. It's not really manifest.",
+   "id": 21925,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T09:39:34+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>There's only one \"stack\" in webtalk at a time.</div></blockquote>\n\nSo, am I to understand this sort of thing would not be possible:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10138\" class=\"postimage\" alt=\"SS 2026-05-10 at 13.19.37.jpg\"></dt>\n\t\t\t\t\t\t<dd>SS 2026-05-10 at 13.19.37.jpg (368.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nMain stack with a palettised substack.<br>\n\n<blockquote class=\"uncited\"><div>It's not really manifest.</div></blockquote>\n\nIs that a funny way of saying something isn't possible?",
+   "id": 21927,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T10:22:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21927#p21927\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 10:22 am</span></cite>\n<blockquote class=\"uncited\"><div>There's only one \"stack\" in webtalk at a time.</div></blockquote>\n\nSo, am I to understand this sort of thing would not be possible: Main stack with a palettised substack.\n</div></blockquote>\n\nYes, and no. (You love those kind of answers, I can tell).<br>\nWebtalk uses a monolithic single window. (And I'm sorry, that's the way I want to keep it).... but, I believe in not stifling your creative freedoms  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> . So, you could potentially do a \"new stack/new window\" by answering a group, <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/answer-group-draggable.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">like this.</a><br>\n<br>\nThere are reasons: I'm not just being difficult. Browsers prevent content from escaping tabs and other windows. This is part of the security sandbox. It's a good thing, honest. So this is my workaround. Visually, a user would think it's just another window in a browser. You just create your group and answer the group.<br>\n\n<blockquote class=\"uncited\"><div>It's not really manifest.</div></blockquote>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21927#p21927\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 10:22 am</span></cite>\nIs that a funny way of saying something isn't possible?\n</div></blockquote>\n\nNo, it would be possible, and you could then set or retrieve properties on a stack (or card). At the moment this will fail:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the meh of this card to \"sand\"\nput the meh of this card</code></pre></div>\noutputs:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>error: property meh is unset</code></pre></div>",
+   "id": 21930,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T10:31:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "aargh<br>\n<br>\nYou mean I can't set a custom property of a card either? Foo<br>\n<br>\nI thought the situation was <br>\nthere is (currently) only one stack <br>\nit contains at least one, potentially a number if cards<br>\n<br>\nyes?",
+   "id": 21934,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T11:17:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I know, you should be able to. I've forgotten to add this to the list of permissable objects. Bear with me.<br>\nIt's a one-liner change, from this\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const cardName = card.id === 'card' ? 'card 1' : `card ${card.id.replace('card-', '')}`;</code></pre></div>\nTo this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>const cardName = card.dataset.name || (card.id === 'card' ? 'card 1' : `card ${card.id.replace('card-', '')}`);</code></pre></div>\n\nUploading now...",
+   "id": 21935,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T11:25:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Good stuff<br>\n<br>\nYou can have more than one card, yes? <br>\n<br>\nIf no then there is not much point in having a stack object <br>\n<br>\nBut if you can, or this is planned as future feature, then the stack must also have custom properties.",
+   "id": 21942,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T12:26:08+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Why 'must'?<br>\n<br>\nI can think of a stack that cannot have custom properties consisting of several cards that can with no great stretch of mind.",
+   "id": 21944,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T12:42:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21942#p21942\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 12:26 pm</span></cite>\nYou can have more than one card, yes? \n</div></blockquote>\nYes, you can.\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>create card \"test\"</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>go card \"test\"</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>show cardnav</code></pre></div>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>delete card \"test\"</code></pre></div>\n... and so on...<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21942#p21942\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 12:26 pm</span></cite>\nIf no then there is not much point in having a stack object\n</div></blockquote>\nIt's like a container for cards, there's not really a 'stack object' currently (only for scripts as a container). There can be, but not sure what you'd realistically set on it (except for custom properties).\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21942#p21942\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun May 10, 2026 12:26 pm</span></cite>\nBut if you can, or this is planned as future feature, then the stack must also have custom properties.\n</div></blockquote>\nYes, just like I've implemented today for cards.",
+   "id": 21946,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-10T13:07:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "properties for cards...<br>\nGreat, muchas gracias (saving Richmond's presence)<br>\n<br>\nand for stacks...",
+   "id": 21975,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-11T11:37:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21975#p21975\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Mon May 11, 2026 11:37 am</span></cite>\nproperties for cards...<br>\nGreat, muchas gracias (saving Richmond's presence)<br>\n<br>\nand for stacks...\n</div></blockquote>\n\nSilly question time: If you could inspect a stack, what would you put in the inspector (apart from custom properties)?<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10154\" class=\"postimage\" alt=\"silly-question.png\"></dt>\n\t\t\t\t\t\t<dd>silly-question.png (74.8 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21979,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-11T14:28:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "stack properties..<br>\n<br>\nif nothing else, certainly custom properties!<br>\n<br>\nname - would be nice if this could be made the browser title, it is so confusing to have every instance of webtalk that I am running appear with the same title. But this is presumably set in the html header when the page loads, it may not be possible to change in javascript??<br>\n<br>\ntext properties which are the defaults for cards",
+   "id": 21995,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-12T11:55:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Emily",
+   "author_id": 2215,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21995#p21995\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 12, 2026 11:55 am</span></cite>\nname - would be nice if this could be made the browser title, it is so confusing to have every instance of webtalk that I am running appear with the same title. But this is presumably set in the html header when the page loads, it may not be possible to change in javascript??\n</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>document.title = \"new title\";</code></pre></div>",
+   "id": 21996,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-12T11:59:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21995#p21995\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 12, 2026 11:55 am</span></cite>\nstack properties..<br>\n<br>\nif nothing else, certainly custom properties!<br>\n<br>\nname - would be nice if this could be made the browser title, it is so confusing to have every instance of webtalk that I am running appear with the same title. But this is presumably set in the html header when the page loads, it may not be possible to change in javascript??\n</div></blockquote>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the title to \"my new, amazing stack\"</code></pre></div>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2136\" rel=\"nofollow ugc noopener\">neville</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=21995#p21995\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Tue May 12, 2026 11:55 am</span></cite>\ntext properties which are the defaults for cards\n</div></blockquote>\n\nShould that not be on the card inspector then?",
+   "id": 21998,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-12T12:39:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "<blockquote class=\"uncited\"><div>\nset the title to \"my new, amazing stack\"<br>\n<br>\nyay! I'm guessing that was before you introduced the stack object, because title is a natural property of the stack. Does the title appear in any inspector otherwise? Not that it need to, but could now.<br>\n\n<blockquote class=\"uncited\"><div>\ntext properties which are the defaults for cards<br>\nShould that not be on the card inspector then?\n</div></blockquote>\n\nno because they would be defaults for *all* cards in the stack. That is how they are used in OxT. I should have also included colours as well as text properties. <br>\n<br>\nSo the non-empty stack properties would override the system defaults to be used throughout the stack.</div></blockquote>",
+   "id": 22008,
+   "notices": [],
+   "subject": "Re: property of this cd",
+   "time": "2026-05-13T08:36:34+00:00"
+  }
+ ],
+ "title": "property of this cd"
+}

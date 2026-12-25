@@ -1,0 +1,547 @@
+{
+ "forum": 6,
+ "id": 2123,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Using the recent rebuilds of LiveCode 7.1.4 (which I'm going to switch around and go with 7.4.1), I've just compiled the engine for a Raspberry Pi.<br>\n<br>\nWhat follows is a walkthrough of sorts, with a link at the end of the posts. (Skip to the bottom if you want the short version):<br>\n<br>\nFirstly, It's worth mentioning that instead of trying to code this on the pi directly, I did it on my big linux desktop machine. It had to have the cross-compilation flags turned on, since that's an intel x64 chip, but it compiled there for the ARM pi no problem in about 10 minutes (with a bit of fiddling).<br>\n<br>\nSo that part wasn't too hard.... (actually, I'd better break this into multiple posts because the forum will time out on me otherwise).",
+   "id": 23655,
+   "notices": [],
+   "subject": "Life on pi",
+   "time": "2026-08-08T12:43:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Firstly, I have to find a space for it. So off I trundle to the (undecorated) spare room:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10924\" class=\"postimage\" alt=\"01_setup.jpg\"></dt>\n\t\t\t\t\t\t<dd>01_setup.jpg (136.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nApologies for the ad-hoc setup, but I have to kind of balance everything:<br>\n<br>\nThen having plugged in a keyboard and mouse, install gparted so I can format the memory stick:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10925\" class=\"postimage\" alt=\"02_gparted.jpg\"></dt>\n\t\t\t\t\t\t<dd>02_gparted.jpg (109.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNext, having formatted the stick, I think I need to just ignore this:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10926\" class=\"postimage\" alt=\"03_cantremove.jpg\"></dt>\n\t\t\t\t\t\t<dd>03_cantremove.jpg (99.96 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere's some of the specs of this pi, and may give you an idea just how slow this must be to use.<br>\nThe important thing is it's an ARM 64-bit pi hardware.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10927\" class=\"postimage\" alt=\"04_sysinfo.jpg\"></dt>\n\t\t\t\t\t\t<dd>04_sysinfo.jpg (116.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nMore system specs:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10928\" class=\"postimage\" alt=\"06_specs.jpg\"></dt>\n\t\t\t\t\t\t<dd>06_specs.jpg (153.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo now I can actually get into testing. LittleNemo very kindly sent me the current runrev folder that works on that pi (LC 7.0.4 I think?) -- but I can't get any joy in opening it. Yes, it is executable, but no dice.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10929\" class=\"postimage\" alt=\"05_old-IDE.jpg\"></dt>\n\t\t\t\t\t\t<dd>05_old-IDE.jpg (95.88 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nI even tried changing the names of things without \"(\" or spaces in the paths. No joy there.<br>\nSo what to do... it would have possibly been tempting to give up, but carrying on:<br>\n<br>\nI took my rebuilt engine and the Externals and swapped them in.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10930\" class=\"postimage\" alt=\"07_newEngine.jpg\"></dt>\n\t\t\t\t\t\t<dd>07_newEngine.jpg (110.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nAh, the engine tells me I need to run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo apt install libgtk2.0-0 libpango-1.0-0</code></pre></div>\n\n(I put this dialog in, although let the engine populate it, since I can't test for missing arm dependencies on an intel compile machine)...",
+   "id": 23656,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T12:57:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Having installed that, it runs:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10931\" class=\"postimage\" alt=\"08_confirming-architecture.jpg\"></dt>\n\t\t\t\t\t\t<dd>08_confirming-architecture.jpg (147.21 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nI also ran a file command here, so to confirm it is indeed a native 64-bit ARM engine.<br>\nNote: this is now using 7.4.1 build number.<br>\n<br>\nI then swapped in my toolset folder. This is so that the menus get formatted properly.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10932\" class=\"postimage\" alt=\"08b_toolset-swapped.jpg\"></dt>\n\t\t\t\t\t\t<dd>08b_toolset-swapped.jpg (130.3 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nThere is a problem though: You probably want to use your old tools stack with this LittleNemo, because the one I have included - the paint tools get borked. Honestly, I have no idea why at the moment. (Compare these two screenshots and the brush tools going AWOL).",
+   "id": 23657,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T13:00:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "So, how to get it back off this pi?<br>\nI thought I'd compress the folder, but xArchiver says nope:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10933\" class=\"postimage\" alt=\"09_compress1.jpg\"></dt>\n\t\t\t\t\t\t<dd>09_compress1.jpg (147.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOkay, let's try installing engrampa and see if that can...\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10934\" class=\"postimage\" alt=\"10-tryengrampa.jpg\"></dt>\n\t\t\t\t\t\t<dd>10-tryengrampa.jpg (145.27 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOh, nope it tried but no joy. Spontaneous panic and restart:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10935\" class=\"postimage\" alt=\"11-ohdear.jpg\"></dt>\n\t\t\t\t\t\t<dd>11-ohdear.jpg (134.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nOkay, back up... what other way can I do it?.... Oh yeah:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10936\" class=\"postimage\" alt=\"12-compress2.jpg\"></dt>\n\t\t\t\t\t\t<dd>12-compress2.jpg (160.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nGood, copy back to memory stick:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10937\" class=\"postimage\" alt=\"13-back-to-memstick.jpg\"></dt>\n\t\t\t\t\t\t<dd>13-back-to-memstick.jpg (94.45 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWhile I'm here, it would make sense to test Webtalk. This is in Firefox ESR (v something-or-other). It's really too slow to try and check on this hardware:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10938\" class=\"postimage\" alt=\"14-webtalk-test.jpg\"></dt>\n\t\t\t\t\t\t<dd>14-webtalk-test.jpg (99.71 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nHere's the hardware in question (which is running hot). I see where you get Neo from now:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10939\" class=\"postimage\" alt=\"15-thehardware.jpg\"></dt>\n\t\t\t\t\t\t<dd>15-thehardware.jpg (81.94 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe link for the pi-test build is renamed and is <a href=\"https://mega.nz/file/Hb5wSAAJ#rp3lq6zUdXN6j7ZZHJwzJq_mGLjhqGrZXmyGhMll_-k\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nI hope you can add to it and refine it LittleNemo because I can't do anything more with this than I have. I think you have far superior pi hardware than this setup, so it's likely a completely different experience.",
+   "id": 23658,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T13:06:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "OK, I’ve just had a look at all this… Thanks again for your efforts… I’m not familiar with DietPi and I’ve stuck with the official distribution. I’ll have a look at it – just give me a few days; I’ve got other things to work on (Eclipse 2026)… I still don’t understand why you didn’t go straight for a tar.gz command as you asked me to…  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">  Overworked?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\">",
+   "id": 23665,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T14:13:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "heh, I know -- I should have \"ate my own cooking\", as they say.<br>\nI am so used to right-clicking a folder and being able to compress an archive, so was initially looking for a GUI way to do it. Then I remembered the command-line variant.",
+   "id": 23667,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T14:16:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23665#p23665\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sat Aug 08, 2026 2:13 pm</span></cite>\nI’ll have a look at it – just give me a few days; I’ve got other things to work on\n</div></blockquote>\n\nNo problem at all. Would you object at all to being the maintainer for the Pi branch of OXT lite?<br>\nThe really cool thing about this: because in theory we now have ANOTHER system to add to the mix, all sharing the identical \"Toolset\" folder (Linux x32 intel, Linux x64 intel, Linux x64 ARM pi, Windows x32, Windows x64, MacOS PowerPC (to be tested more), MacOS Intel, MacOS ARM) -- in theory one set of IDE toolset changes to rule 'em all!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\nThe only thing stopping people from \"git-hubbing\" that folder (a term I just made up) is the fact that they are binary \"*.rev\" stacks (although there are a few \"*.livecodesscript\" files there too in the \"Libraries\" folder).<br>\n<br>\nBut, my plan is to move ahead with creating a unified Toolset folder which can be shared between all the above platforms.<br>\nI would love to think I had time for this, but if I'm being a realist: I don't.<br>\n<br>\nSo is this a call to arms? If anyone wanted to make real meaningful positive change to OXT Lite / OXT Neo -- then working on a collaborative unified toolset folder would be a great way forward. I'm just going to try tidying up some text sizes under Linux (done), then I'll <a href=\"https://mega.nz/file/eKYVVY7B#t-O4R68MXGnCyrjBkOzepYl67zQsrHjCKsv7M0x547Q\" class=\"postlink\" rel=\"nofollow ugc noopener\">share a link</a> (if people think that's a good idea?)",
+   "id": 23668,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-08T16:38:23+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div> No problem at all. Would you object at all to being the maintainer for the Pi branch of OXT lite?</div></blockquote>\n\nMmmmm… <br>\nI feel terribly old-school on this particular point. <br>\nI’ve never considered myself a proper developer, just one of ‘the rest of us’, as they say. <br>\n<br>\n<strong class=\"text-strong\">It’s not that I’m not interested (especially in combining Pi and OXTalk)</strong>, but, all things being equal, it’s too soon for me (I’ve got loads of details to sort out before I retire, and the devil’s in the details). <br>\n<br>\nWhat’s more, I need to get to grips with Git, which I’ve never used before. <br>\nAt work, we have a GitLab instance where I have an account I’ve never used: binaries aren’t allowed. <br>\nI also have a personal GitHub account that I’ve never used.<br>\nThis is just to say that it’s a way of working that I’m not familiar with and that I’ll need to learn. <br>\n<br>\nI’ll look into it with a \"coworker\", at the very least (or more), and not before the end of the first quarter of next year so that I’ve got a clearer head...<br>\n\n<blockquote class=\"uncited\"><div> More fun - The word ‘Git’ has always made me smile because, in my regional dialect, it sounds like the word for ‘duck’ and, in that dialect’s slang, it means ‘idiot’. - </div></blockquote>",
+   "id": 23683,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-09T17:40:49+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Understood, fully.<br>\nI have never got on with GitLab/GitHub -- in fact, I only mention it because other people probably want it in there.<br>\nIn my local dialect, git means someone who's an absolute scumbag... I thought the name was actually quite apt when it came to their website. I've got half an upload of OXT Lite in there from long ago, stuck in there. Can't fix it, can't delete it, so there it sits.",
+   "id": 23684,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-09T19:08:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div>The link for the pi-test build is renamed and is here.<br>\n<br>\nI hope you can add to it and refine it LittleNemo because I can't do anything more with this than I have. I think you have far superior pi hardware than this setup, so it's likely a completely different experience.<br>\nTop\n</div></blockquote>\n\nA first try with the pi-test build here:<br>\nI’ve flashed an SD card with the latest official Raspberry Pi OS: Trixie (Debian) Wayland for my standard 2GB Raspberry Pi 4 (I’ll unbox my 16GB Pi 5 later).<br>\nMy concern with Wayland is that I might not be able to use xRDP (technically and practically, I prefer RDP to VNC), as I access the Pi almost exclusively this way. I know that Wayland and xRDP don’t get on very well. Good news – it works!<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nLC 7.4.1 launches, feel good (Dr.)!<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\"> <br>\nI’ve got a problem with the fonts being too big for the Toolbar Text… I’ll sort that out later...<br>\nI opened a new stack, but the script editor played me ‘Back in Black’… Sorry, but I only listen to the Bon Scott era of AC/DC… I can only view the code in dark mode across the whole system, but for me it’s just awful. The Preferences settings aren’t working.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=10981&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10981&amp;t=1\" class=\"postimage\" alt=\"Capture d’écran 2026-08-14 à 11.52.08.png\" title=\"Capture d’écran 2026-08-14 à 11.52.08.png (2.42 MiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=10983&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10983&amp;t=1\" class=\"postimage\" alt=\"Capture d’écran 2026-08-14 à 11.52.37.png\" title=\"Capture d’écran 2026-08-14 à 11.52.37.png (2.49 MiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\nI tried to force the setting using Andy Piddock’s ‘Script Editor Themer’ (Seth) plugin<br>\n<a href=\"https://github.com/AndyPiddock/Seth\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/AndyPiddock/Seth</a><br>\nbut it didn’t affect the setting…<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=10984&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10984&amp;t=1\" class=\"postimage\" alt=\"Capture d’écran 2026-08-14 à 10.23.22.png\" title=\"Capture d’écran 2026-08-14 à 10.23.22.png (2.42 MiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\nIt’s difficult to manage the code via a message box without any reference. Please could you point me in the direction of the override that’s preventing the light theme from using the normal script editor.",
+   "id": 23785,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T10:53:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Just because posts have a habit of getting buried on this forum by other posts, <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=23776#p23776\" class=\"postlink\" rel=\"nofollow ugc noopener\">please see here</a> -- an adjusted toolset folder should fix those issues hopefully.<br>\n<br>\nGreat -- glad to see it functions. I wasn't 100% sure I'd done it correctly as it's my first forray into building for this platform. As mentioned, your pi hardware lends itself to a lot more than my (thing) does here. A lot of the hooks to build it were already in place, I just followed the breadcrumb trail (set out by Monte Goulding I think).",
+   "id": 23788,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T11:00:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\t\t<dl class=\"thumbnail\">\n\t\t\t<dt><a href=\"https://openxtalk.org/forum/download/file.php?id=10991&amp;mode=view\" rel=\"nofollow ugc noopener\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10991&amp;t=1\" class=\"postimage\" alt=\"Capture d’écran 2026-08-14 à 15.39.42.png\" title=\"Capture d’écran 2026-08-14 à 15.39.42.png (2.78 MiB)\"></a></dt>\n\t\t\t\t\t</dl>\n\t\t\n\t\t\n\t\t\n\t\t\t</div>\n\nDo LiveCode-Community Debug and Perfect serve any particular purpose?",
+   "id": 23798,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T13:44:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Perfect is a build artifact -- I think you can possibly remove it. I think the engine only uses it when building, but it might use it to compile lce files too.<br>\nThe debug version can be run via the terminal to dump extra debug messages (handy if you were getting crashes).",
+   "id": 23799,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T14:07:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Received 5/5",
+   "id": 23800,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T14:19:45+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "On a slightly anecdotal but curious note, I’m experiencing the same display bug as with version 7.04 when I connect to the Pi via a graphical SSH command: <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>ssh -Y <a href=\"https://openxtalk.org/cdn-cgi/l/email-protection\" class=\"__cf_email__\" rel=\"nofollow ugc noopener\">[email protected]</a> exec /etc/X11/Xsession</code></pre></div>\nThe menu buttons in the properties window don’t work: the menus don’t appear when clicked. In fact, the menu seems to open in the background because sometimes you end up selecting an item at random across the window...<br>\n<br>\nAn ultra short video :<br>\n<a href=\"https://e.pcloud.link/publink/show?code=XZB6Wy7ZWAY1tG6Q9AViX3nWEp3eDYjvdbCX\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://e.pcloud.link/publink/show?code ... 3eDYjvdbCX</a>",
+   "id": 23802,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T15:21:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hmmm. but the menus appear on the pi when used directly?<br>\nI wonder if it's the client you are connecting with. Sorry to be thick, but is this over RDP or VNC?",
+   "id": 23804,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T16:03:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "No, as I wrote: via SSH<br>\n<br>\nIt doesn’t really matter, it was just a bit of a side note… I’m not sure many people use SSH to connect to interfaces; it’s a bit slower than RDP or VNC.",
+   "id": 23806,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-14T16:14:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "LC-NEO Pi/64 - Dictionary Step 1:<br>\n<br>\nThe dictionary is also in Eclipse mode, but even in system dark mode it’s empty too.<br>\nI’ve just swapped in the dictionary stack from version 7.04 instead, just to get a clearer view. OK.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10997\" class=\"postimage\" alt=\"Capture d’écran 2026-08-15 à 10.27.10.png\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-08-15 à 10.27.10.png (1.46 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10998\" class=\"postimage\" alt=\"Capture d’écran 2026-08-15 à 11.22.03.png\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-08-15 à 11.22.03.png (1.37 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nThere’s been a lot of discussion about dictionary workarounds from here to there, which I haven’t really taken an interest in until now. Looking at how it works in 7.04, I should be able to import the content from 7.04, which should still be relevant in LC-NEO.",
+   "id": 23812,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-15T10:32:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I really am the king of suckers. The only thing missing was the ‘Documentation’ folder… <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=10999\" class=\"postimage\" alt=\"Capture d’écran 2026-08-15 à 17.24.26.png\"></dt>\n\t\t\t\t\t\t<dd>Capture d’écran 2026-08-15 à 17.24.26.png (1.34 MiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23815,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-15T15:28:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "LC-NEO Pi/64 - BackgroundColor of fields by default<br>\n<br>\nThe fields have a problem with inheriting the “BackgroundColor” from the Stack or the Card by default. The fields appear transparent even when the “Opaque” option is enabled. The same applies to the “ComboBox” menu button.<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11006\" class=\"postimage\" alt=\"BackgroundColorPi64.png\"></dt>\n\t\t\t\t\t\t<dd>BackgroundColorPi64.png (748.59 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11007\" class=\"postimage\" alt=\"BackgroundColorPi32.png\"></dt>\n\t\t\t\t\t\t<dd>BackgroundColorPi32.png (184.08 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23841,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-16T17:03:43+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've not specifically changed any of that, however I wonder if you can try:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the systemAppearance</code></pre></div>\n\nDoes the engine think you are in dark or light mode?<br>\n<br>\nIf you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put the lookandfeel</code></pre></div>\n\nWhat does it say?<br>\n<br>\nIf you run:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the lookandfeel to \"Appearance Manager\"</code></pre></div>\n\nDoes this clear it up?<br>\nIf so, then the engine thinks you are in dark mode.",
+   "id": 23842,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-16T17:19:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "1) Light<br>\n2) Appearance Manager<br>\n3) IDEM<br>\n<br>\n<br>\nWell, it’s not a big deal, but it just looks a bit ugly when you place the field on the Card. You can always force the field’s background colour...",
+   "id": 23843,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-16T17:43:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23843#p23843\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Sun Aug 16, 2026 5:43 pm</span></cite>\nWell, it’s not a big deal, but it just looks a bit ugly when you place the field on the Card. You can always force the field’s background colour...\n</div></blockquote>\n\nIt does. It's not something I've knowingly done. I've just tested my LCC 7 rejig on MacOS and get a similar thing, so it's not pi-specific.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11011\" class=\"postimage\" alt=\"Screenshot 2026-08-16 at 22.50.24.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-16 at 22.50.24.png (64.25 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAlthough it's worth mentioning it does change again when you open it in LCC 9:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11012\" class=\"postimage\" alt=\"Screenshot 2026-08-16 at 22.51.04.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-08-16 at 22.51.04.png (64.24 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23848,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-16T21:53:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "LC-NEO Pi/64 - revmenubar<br>\n<br>\nFor the time being, I’m putting the aesthetic tweaks to the menu bar on hold.<br>\nThe revmunubar by default:<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11023\" class=\"postimage\" alt=\"MenuBarOrigin.png\"></dt>\n\t\t\t\t\t\t<dd>MenuBarOrigin.png (411.04 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThe command I was using without any issues in the 32-bit version to change the font\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the font of stack “revmenubar” to “Piboto Condensed”;  set the textsize of stack “revmenubar” to 8; save stack “revmenubar”</code></pre></div>\nis not perfect but works almost good <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11024\" class=\"postimage\" alt=\"PibotoSet.png\"></dt>\n\t\t\t\t\t\t<dd>PibotoSet.png (964.92 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nbut causes a disaster once LC-NEO is restarted. <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11025\" class=\"postimage\" alt=\"PibotReaunch.png\"></dt>\n\t\t\t\t\t\t<dd>PibotReaunch.png (528.66 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nSo I suppose I’ll have to dig deeper. <br>\nNow is not the time.<br>\nI’d rather create some dummy applications to see if everything works.",
+   "id": 23868,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T10:25:42+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Yes, like many things, the way LC scripted that revMenubar and the controls on it, is overly complex to the point of only making sense to them. Things like that are really case in point as to why the IDE needs creating from the ground up.<br>\n<br>\nThe entire IDE is fully of examples of that kind of scripting (trying to be too clever).<br>\n<br>\nIf I were making it from the ground up, I'd have done it like this:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>put 10 into myPadding\nput \"Inspector,Code,Message Box,Group,Edit Group,Select Grouped,Messages,Errors,Sample Stacks,Tutorials,Resources, Dictionary,Test\" into myButtonNames\nreplace \",\" with return in myButtonNames -- now we have a list of all the buttons we are going to use, one list. Easy.\nput 0 into myButtonCount\nrepeat the number of lines in myButtonNames\n   add 1 to myButtonCount\n   put line myButtonCount of myButtonNames into myButtonTitle\n   put the formattedWidth of button myButtonTitle into tCorrectWidth -- I know my width now\n   set the width of button myButtonTitle to tCorrectWidth + myPadding\nend repeat</code></pre></div>\n\nThat would have set all my buttons to the correct width, no matter what font size or style I was using.<br>\n<br>\nI'd have probably then had a loop to set the left of each button to the right of the previous button, thereby aligning them in a horizontal row.<br>\n<br>\nAgain, easy.<br>\nBut the way it's currently done leads to many issues, and was definitely not created with a view to ever being easily changed. (Scripts should really be written so they make sense to everyone, not so they make sense to only one person).<br>\nBut the entire IDE is like this.<br>\n<br>\nIt only gets worse in LCC9.x, sometimes with controls and properties being set one way at the top of the script, then later down in the script, comments like \"not sure why this doesn't work, so we adjust for x\", and then more script which forces properties or controls into a set manner. (moving the controls and resetting the properties yet again). All wasted CPU cycles. There's plenty of 'patch-up-jobs' like that. This seems to have started around the LCC7 point. Before that, in LCC6.x it seemed a lot more logical, (neater for want of a better word). Reading the scripts, you get the impression one person didn't really know what another was doing, and they are fighting against eachother correcting multiple things again and again.<br>\nCombine that with multiple substacks which could be working against eachother, and then add behaviours (behaviors) into the mix which could actually be making things harder by injecting modifications into otherwise logical layouts, it only makes the problem worse.<br>\n<br>\nHey, but that's only my opinion of the classic IDE.<br>\nI think, if the toolset folder and stacks were at least to a point where they were functional (I'm still bamboozled by why the tools palette adjusts the icons based on platform: surely there's no need), then we can leave it at that point for LC traditionalists.<br>\n<br>\nI'd then kind of want to start afresh with a remade IDE (I already get told off for \"constantly tapping on that keyboard\"  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ), but some important questions come up:<br>\n<br>\n1. Are there enough people who'd actually care?<br>\n2. Who's going to be using a manual IDE anyway in 5 years? (unless AI falls flat on it's face)<br>\n3. How are we collaboratively working on it? -- need to build that system first!<br>\n4. Does this turn into a \"committee\" attempt at an IDE, where there's just objections and nobody actually does anything?<br>\n<br>\nI suppose I'm just cheesed off by the way things are currently set up.<br>\nEqually, it shouldn't be down to one person to make a remade IDE. Yet, who's to say my approach is right and someone else's approach is wrong? Just because I don't like the use of a variable name called CHEESE to contain the currently chosen tool, there's nothing wrong with it as far as the engine is concerned. But it doesn't make a damn bit of sense to anyone going back in and editing/correcting at a later date.<br>\n<br>\nBut there, we go back around in circles, to the same questions being asked 5 years ago!<br>\nI think I'll start on making a binary stack-to JSON converter (since <a href=\"https://www.openxtalk.org/forum/viewtopic.php?t=2134\" class=\"postlink\" rel=\"nofollow ugc noopener\">I already kind of did this anyway for WT</a>) and can adapt that. Then I'll create some kind of over-the-net collaborative system (just because I'm not happy with what's on offer so far, and this really needs to be an in-house tool, fit for purpose -- rather than a one-size-fits-all solution).",
+   "id": 23869,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T13:29:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I suppose no one has mapped out these objects to create a diagram of the relationships… or perhaps they have, but it’s well hidden within the organisation.<br>\nMy question might be a bit silly, but as my current experience with AI is limited to chatbots… Is there a more professional or local AI that could dissect these various ‘spaghetti bowls’ to map them out for us, based on a copy of the source folder or an extraction of the scripts? It seems to me that would be a really noble use of AI in this case!",
+   "id": 23870,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T15:42:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "LC-NEO Pi/64 Glitches in the Matrix<br>\n<br>\nI suspect that LC-Neo has some glitches lurking in the object preview… Is Agent Smith on his way?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11026\" class=\"postimage\" alt=\"GlitchesOnTheMatrix.png\"></dt>\n\t\t\t\t\t\t<dd>GlitchesOnTheMatrix.png (434.35 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nAll objects seem to be affected except one! The glitches appear when you shrink or move an object from right to left and/or upwards, with the glitches being much more pronounced on the right and less so on the left (?). I’ve highlighted certain frames to make them more visible. The only unaffected object is the default button, which then acts like an eraser to remove the glitches from the others… Funny!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> <br>\n<br>\nA short video here:<br>\n<a href=\"https://e.pcloud.link/publink/show?code=XZT5Ty7Zge3F1UO5wq4Q82UDCmsn9hQrMDvX\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://e.pcloud.link/publink/show?code ... sn9hQrMDvX</a><br>\n<br>\nAnd it’s the same here via an SSH connection with X11, so RDP isn’t to blame…<br>\n<a href=\"https://e.pcloud.link/publink/show?code=XZg5Ty7ZzvgV65URJ5VpCnvWztYS8SPpqaGX\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://e.pcloud.link/publink/show?code ... YS8SPpqaGX</a><br>\n<br>\nIt’s not a deal-breaker, but it’s very annoying when adjusting objects. Switching between ‘Run’ and ‘Edit’ refreshes the display. I don’t understand why any button with the ‘default’ option enabled doesn’t have this problem.",
+   "id": 23871,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T15:48:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div>2. Who’s going to be using a manual IDE anyway in 5 years? (unless AI falls flat on it’s face)</div></blockquote>\n\nEven though AI is set to turn all that on its head, I find it hard to believe that this will spell the end of all manual coding… In any case, for me, searching and finding things with my cat (<strong class=\"text-strong\">A</strong>nimal<strong class=\"text-strong\"> I</strong>ntelligence assistant)  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  will remain my little pleasure…<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11027\" class=\"postimage\" alt=\"ChatAI-LiveCode.jpeg\"></dt>\n\t\t\t\t\t\t<dd>ChatAI-LiveCode.jpeg (207.74 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nJust look at the people who are buying vinyl records again (not me… I hated them so much with all their crackling), getting back into film photography and even using a darkroom and developing with chemicals (yuck) – which I practiced. And Nolan’s films in film-based IMAX, shown in just a handful of cinemas worldwide…<br>\n<br>\nWe’ll probably have to find a balance…<br>\n\n<blockquote class=\"uncited\"><div>3. How are we collaboratively working on it? – need to build that system first!</div></blockquote>\n\nOn the subject of collaboration and the issue of Git without Hub, I was thinking of Codeberg, which is being talked about more and more…<br>\n<br>\n<a href=\"https://en.wikipedia.org/wiki/Codeberg\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://en.wikipedia.org/wiki/Codeberg</a><br>\n<br>\n<a href=\"https://docs.codeberg.org/getting-started/what-is-codeberg/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://docs.codeberg.org/getting-start ... -codeberg/</a><br>\n<br>\nBut they’ve just made an important decision regarding the use of AI (amending their terms of service to ban projects that consist mainly of AI-generated code.)<br>\n<a href=\"https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://blog.codeberg.org/protecting-ou ... -llms.html</a>",
+   "id": 23872,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T17:20:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That is some weird graphical glitch!<br>\nSilly question of the day, if you use the pi directly, do you get these glitches, or is it only when over a localhost/remote connection?<br>\nThere may be a card refresh hook that I'm missing -- I know the engine only draws bits of the card it thinks it needs to (to speed up rendering), but that might need refactoring for the pi.",
+   "id": 23873,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T18:59:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I’ll give it a go tomorrow, but in my experience it’s not down to the remote connection – if it were, other system apps would have the same problem. And how else can you explain that all the buttons with the default option aren’t affected… It’s a rendering issue with LC-NEO, not with the Pi session; the 64-bit system runs very smoothly. I’ll get back to you tomorrow.",
+   "id": 23875,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T19:17:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Don't get me wrong, I think you are correct: it is a bug with this LCC version. However, perhaps it's only a bug that manifests over an SSH/RDP connection? That's only a theory of course.<br>\nNot a specific problem with SSH, RDP (or other apps).",
+   "id": 23876,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-18T19:22:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Right then, either Agent Smith has gone off somewhere else, or I don’t know… either way, I don’t know…<br>\nIt just so happens that this morning I tested the Pi directly on the TV via HDMI at 1920x1280… (I’m on holiday). No glitches in the Matrix… OK, you were right.\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11030\" class=\"postimage\" alt=\"att_2d1bfad8f9e84c42a96ed72fb0fa9224.gif\"></dt>\n\t\t\t\t\t\t<dd>att_2d1bfad8f9e84c42a96ed72fb0fa9224.gif (10.57 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\nSo, I tried again straight away with a remote connection without a screen: no glitches, then again with a remote session and a local session running at the same time: no glitches in either session… I stretched everything, dragged things all over the place, nothing…<br>\nI don’t understand this, as over the last few days the glitches were constant, even after frequent reboots…<br>\nWe’ll put this problem – which apparently no longer exists – to one side, but if it’s an intermittent issue, that’s a bit of a pain…<br>\n<br>\nStill, on the HDMI screen session, the properties windows have no borders, so they can’t be moved… and they’re always in the background until you click on them. <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11029\" class=\"postimage\" alt=\"PiLocalTV.png\"></dt>\n\t\t\t\t\t\t<dd>PiLocalTV.png (181.78 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nWell, I’m going to set up a more robust test bench so I have all the graphics outputs available at the same time or get a better picture of the whole thing…...",
+   "id": 23894,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T09:26:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Well: here's a thought . . .<br>\n<br>\nI gather the Raspberry Pi is running some form of Debian 13 . . .<br>\n<br>\nOver here (i.e. 64-bit Intel running Debian 13 + XFCE) I have NO problems at all with Property palettes . . .<br>\n<br>\nI don't know if one can 'glue' XFCE onto Raspberry Pi Debian (¿ARM?).",
+   "id": 23895,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T09:52:25+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Hello Richmond,<br>\nI’m familiar with XFCE and at work I’ve used it on Linux remote desktop workstations with xRDP, so that our users – most of whom are on Windows – can connect to them via remote desktop… (Ubuntu by default often displays a black screen with xRDP). What’s more, I prefer XFCE’s classic, traditional desktop layout to Ubuntu’s Unity…<br>\n<br>\nUnfortunately, XFCE has its weaknesses. <br>\nTypically, at work, I can’t install it on Dell Core i7 All-in-One PCs that were originally destined for the garbage bin because of Microsoft and its Windows 11 – for security reasons (a total scandal) – so I had to switch straight back to Ubuntu to get the GPU drivers, etc., on this type of machine…<br>\n<br>\nAs for the Pi, I’m aiming to make LC-NEO suitable for everyone, so I’m sticking with the default distribution. <br>\nEspecially as the <span style=\"text-decoration:underline\">Pi and its default distribution really do handle all the hardware</span>, which is crucial for the Pi.<br>\nOf course, I could test other Linux desktop distributions on the Pi, but that would be a last resort.<br>\nThat’s actually the biggest problem with Linux, in my opinion: the fragmentation of talent across competing projects…",
+   "id": 23900,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T10:36:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Who’s going to be using a manual IDE anyway in 5 years?</div></blockquote>\n\n1. The people who are not doing their programming on BBC Micros:<br>\n<br>\n<a href=\"https://stardot.org.uk/forums/\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://stardot.org.uk/forums/</a><br>\n<br>\n2. The people who feel that school children need to know something about computational thinking and programming.<br>\n<br>\n3. \"Retro Farts\" like me.",
+   "id": 23903,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T11:45:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I only ask because there's no point creating a new IDE if nobody is going to use it.",
+   "id": 23905,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T13:15:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "When I searched on Google, it suggested its AI solutions. As he told me: \n<blockquote class=\"uncited\"><div>If you’re trying to solve a specific problem (such as reducing stack file sizes, debugging an old property, or handling profiles), let me know and I can provide you with a tailored script.</div></blockquote>\n\nSo I gave him this prompt:\n<blockquote class=\"uncited\"><div>I’m using a copy of LiveCode for Raspberry Pi running on Trixie Wayland with an HDMI display. The LiveCode interface windows display correctly, except for the property inspector window, which appears without its decorations, meaning that this window cannot be interacted with and appears in the background. The property inspector window displays with its normal decorations and in the foreground if you connect to the Pi via RDP or SSH… </div></blockquote>\n\nHis analysis:\n<blockquote class=\"uncited\"><div>This behaviour is typical of a conflict between Wayland’s window management (used by default on Raspberry Pi OS Trixie via the labwc compositor) and LiveCode’s legacy graphics engine (X11).<br>\nUnder native Wayland, the protocol does not enforce server-side window decorations. LiveCode’s property inspector uses a specific window type (often a palette or utility window), which the Wayland compositor (labwc) treats as a borderless window (Crescent/Chromeless) when displayed on the main HDMI screen.<br>\nConversely, when you connect via RDP or SSH -X, the session automatically switches to an XWayland server or a virtual X11 display, which correctly enforces and renders these backwards-compatible decorations.</div></blockquote>\n\nOne of the three answers was plausible, suggesting switching to X11 in Wayland. There is indeed an option in raspi-config to switch between LabWC and X11 and restart.<br>\n<br>\nI switched over to X11 and briefly noticed that the property inspector window was complete, which confirms that X11 works as I thought it would (I’d tested Bookworm in 32-bit mode with LC 7.04 and X11 was required). Unfortunately, the system froze. Switching to X11 made it unstable, even immediately after restarting…<br>\n<br>\n(to be continued…)",
+   "id": 23911,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T17:32:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div>I only ask because there's no point creating a new IDE if nobody is going to use it.</div></blockquote>\n\nIf there’s no IDE, it’s certain that nobody will be able to use it.<br>\nIf there is one, then those who’ve had enough of the graphical patterns imposed by the general average reflected by the AI will have something to get their teeth into…<br>\nPlease note that I fully understand the economic aspect of your question. It is a legitimate concern. <br>\nBut from a creative point of view, artists, artisans and creators don't ask themselves what people want; they ask themselves what they want...",
+   "id": 23912,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T17:48:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Please note that I fully understand the economic aspect of your question. </div></blockquote>\n\nThere ain't no 'economic question' about Open Source or OXT.",
+   "id": 23913,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T17:59:26+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=23913#p23913\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Wed Aug 19, 2026 5:59 pm</span></cite>\n<blockquote class=\"uncited\"><div>Please note that I fully understand the economic aspect of your question. </div></blockquote>\n\nThere ain't no 'economic question' about Open Source or OXT.\n</div></blockquote>\n\nTime is money!",
+   "id": 23914,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T18:00:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<blockquote class=\"uncited\"><div>Time is money!</div></blockquote>\n\nPossibly.<br>\n<br>\nBuddha didn't think so, nor did Jesus, nor did Bahu'allah, nor did Chaitanya, nor did quite a few other 'odd' people, who, for some odd reason, a lot of people say they respect.<br>\n<br>\nOn a MATERIALISTIC note:<br>\n<br>\nI have been running a language school for 22 years that has at its 'backbone' 12 machines running Xubuntu Linux deploying my standalones for EFL delivery and reinforcement that have given VALUE to my 'operation'.  All of those standalones were generated from:<br>\n<br>\nThe ORACLE free, for Linux only, version of Runtime Revolution 2.2.1.<br>\n<br>\nOpen Source versions of LiveCode.<br>\n<br>\nOpenXTalk Lite.",
+   "id": 23915,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T18:05:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It's not a money thing (I mean, that's not a real concern as far of any of this OXT lite work goes).<br>\nTime would usually be money, but then I'm not doing any of this during work time.<br>\n<br>\nNeither do I have to worry about 'customers' or if it's economically viable.<br>\n<br>\nHowever, it is time that I'll never get back, and so it's only worthwhile if there's likely to be someone using it.<br>\nEven if that's a handful of people, then it's something.<br>\n<br>\nI have made a functioning message box (single line and multi-line today), between other Webtalk bits. This message box doesn't depend on any \"revIDELibrary\" or anything like that. It just hooks into the engine directly.<br>\n<br>\nThat's the common theme I'm going for: make everything independent, so bugs don't scatter across stacks.<br>\nThat's interesting about the AI's X11 windowing diagnosis. I'd never heard of the labwc compositor in Wayland. That would make sense as Wayland support is probably completely lacking from LCC7. (I'll need to check).<br>\n<br>\nI wonder if you can change the window style to give you back your controls on the inspector (since the stack window can draw the controls fine).<br>\n<br>\nThe easy way to test this (don't worry, it'll revert when you relaunch the IDE) is to type this in the message box:<br>\n<span style=\"color:#ff0000\">Don't press return yet.</span>\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the style of the mousestack to modeless</code></pre></div>\n\nDon't press return yet. Position your cursor over the open inspector window, then press ctrl + return to run the command in the message box. Does that give you back your controls?",
+   "id": 23919,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-19T19:45:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "<blockquote class=\"uncited\"><div>set the style of the mousestack to modeless</div></blockquote>\n\nI tried your method using mousestack (I hadn’t thought of that; the AI had given me similar ideas but with the wrong stack names). With mousestack, you can see the inspector window refreshing, but the window remains headless…  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cry.gif\" width=\"15\" height=\"17\" alt=\":cry:\" title=\"Crying or Very Sad\"> <br>\n<br>\nI also tried the command with toplevel, even with the modal option, which should have blocked everything… nothing at all... <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_eek.gif\" width=\"15\" height=\"17\" alt=\":shock:\" title=\"Shocked\"> <br>\n<br>\nSo I tried “mousestack” with the “decorations” option with success, as I’d succeeded in changing the default “decorations” option by tweaking the properties of the \"revPropertyPalette 1\" that appears...<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11039\" class=\"postimage\" alt=\"2026-08-20_00-37A.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-20_00-37A.png (92.19 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11040\" class=\"postimage\" alt=\"2026-08-20_00-39_1B.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-20_00-39_1B.png (200.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nNote the Title Bar Selector is not headless... change the selection by default... and voilà!<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11042\" class=\"postimage\" alt=\"2026-08-20_00-40C.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-20_00-40C.png (24.68 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the decorations of the mousestack to \"title,close,minimize”.</code></pre></div> is OK too and more practical.<br>\n<br>\nStrangely enough, if you simply set ‘close’ as the ‘decorations’ option, the inspector window appears with all its attributes working (title, minimise, maximise, close).<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11041\" class=\"postimage\" alt=\"2026-08-20_09-05D.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-20_09-05D.png (387.6 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23928,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T07:49:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "Initially, the AI had provided an interesting command:<br>\n\n<blockquote class=\"uncited\"><div>Force LiveCode to run via XWayland (Recommended)<br>\nYou can force the LiveCode application to bypass the native Wayland layer and use the X11 compatibility built into Trixie.<br>\n Open a terminal. Launch LiveCode by adding the appropriate environment variable to the front of the command (adjust the name of the executable):</div></blockquote>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>GDK_BACKEND=x11 ./LiveCode\n</code></pre></div>\n\nLiveCode-Neo launches correctly in X11 mode (verified in the global environment variables within the IDE), but unfortunately the Properties Inspector still opens in headless mode...",
+   "id": 23930,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T08:47:47+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Hmmm, so you can force it into x11 mode, but I suppose we could put something in which runs your single line fix of setting the decorations of the inspector window.<br>\nIf we did it based on the platform, then it could be conditional.<br>\nIf you run: put the platform, I suppose that just returns \"linux\"<br>\nYou might be able to use one of the existing global variables in the message box to find a unique Pi identifier, and we could have a couple of if statements in the inspector window init script",
+   "id": 23933,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T09:06:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "It doesn't have to be conditional as the 'window furniture' you are aiming is the default on all platforms.",
+   "id": 23935,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T09:20:03+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "That’s interesting, but not the solution… I edited the following file:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>@Pi4-64b:~ $ sudo mousepad /etc/xdg/labwc/rc.ml</code></pre></div>\nby adding the following line to the &lt;windowRules&gt; section:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>&lt;windowRule identifier=\"LiveCode-Neo\" serverDecoration=”yes”&gt;</code></pre></div>\n\nAfter rebooting, here’s the situation: the LC-NEO windows have changed with a logo on the left<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11046\" class=\"postimage\" alt=\"screenShotJMT.png\"></dt>\n\t\t\t\t\t\t<dd>screenShotJMT.png (790.58 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\nUnfortunately, the Inspector window doesn’t seem to be benefiting from this… Still headless…<br>\nBelow the logo there’s a ‘Roll Up/Roll Down’ option which I find handy for keeping the system taskbar uncluttered… However, the ‘Decoration’ option cuts off the top of the window straight away. I haven’t found a way to undo it. Dangerous.<br>\nIt’s a shame – it could have been an interesting option...",
+   "id": 23938,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T11:49:57+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "No way with Trixie...<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11047\" class=\"postimage\" alt=\"2026-08-20_14-15.png\"></dt>\n\t\t\t\t\t\t<dd>2026-08-20_14-15.png (666.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 23939,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-20T12:18:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "It’s a workaround!<br>\nBut it seems to be working.<br>\nTrixie lets you switch between Wayland and X11, but the last few times I tried it, the system became very unstable…<br>\nAfter a quick: <div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>sudo apt install gldriver-test</code></pre></div> ...it seems to be working much better… <br>\nAnd the Property Inspector windows are no longer headless on HDMI screen…<br>\n<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11088\" class=\"postimage\" alt=\"gldriver-test-2026-08-23_15-49.png\"></dt>\n\t\t\t\t\t\t<dd>gldriver-test-2026-08-23_15-49.png (143.55 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\nThere’s quite a bit of feedback on the Pi forum about display issues with labwc… and switching back to X11 one way or another...",
+   "id": 23989,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-23T17:01:17+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "That's brilliant. So no IDE change needed, just a graphics driver by the sound of it.<br>\nNow, if only I could work out why that tools palette shifts the fill and line tools around under linux (and the pi by the look of it).",
+   "id": 23990,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-23T17:14:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I suspect that the way the Inspector panel works is to blame. <br>\nAll ‘normal’ windows work fine, as does the Tools panel. If the Inspector panel isn’t locked, it will display the properties of whatever you last clicked on. <br>\nIn fact, as a user, this behaviour has always annoyed me, and I spend my time locking every Inspector I open, if I remember to. I find this behaviour pointless and dangerous. <br>\nA single, independent main palette for all an object’s properties would, in my opinion, suffice and would be easier to maintain.<br>\n<br>\n<em class=\"text-italics\">I wasn’t able to take a screenshot, but</em> - no more now!<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11099\" class=\"postimage\" alt=\"screenShotJMT 2.png\"></dt>\n\t\t\t\t\t\t<dd>screenShotJMT 2.png (601.12 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n\n<br>\n...when I was testing it using the Title Bar Selector to ‘wake up’ the headless inspector palette—if it’s locked and I open another inspector palette—<strong class=\"text-strong\">and after stretching it to the right</strong> that one would sometimes appear with a one-pixel-wide title bar on the left, and occasionally, if I was lucky, clicking on it would open the full title bar… It’s a bit as if there were a sizing error – incompatible with labwc – whilst the palette was opening...",
+   "id": 23995,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-23T22:28:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "One more thing:  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> <br>\nIn Wayland – Labwc mode, the palettes in the Properties Inspector do not work as intended, even though they are officially set to mode 4. They remain hidden behind the other selected palettes.<br>\n<br>\nWayland-Labwc mode:<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=11100\" class=\"postimage\" alt=\"Labwc-mode4isNotPalette.png\"></dt>\n\t\t\t\t\t\t<dd>Labwc-mode4isNotPalette.png (711.17 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 24001,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-24T11:22:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "LittleNemo",
+   "author_id": 2127,
+   "html": "I wanted to try creating a standalone version; it would have been a stroke of luck if it had worked with Runtime/Linux/armv6-hf… and the revSaveAsStandAlone and revSBLibrary scripts used at the time…<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 24113,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-27T17:08:48+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=2127\" rel=\"nofollow ugc noopener\">LittleNemo</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=24113#p24113\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Thu Aug 27, 2026 5:08 pm</span></cite>\nI wanted to try creating a standalone version; it would have been a stroke of luck if it had worked with Runtime/Linux/armv6-hf… and the revSaveAsStandAlone and revSBLibrary scripts used at the time…<br>\n <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">\n</div></blockquote>\nJust a thought -- you had LCC 7.04 previously didn't you? -- I can't remember the exact version, (I've slept since!  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\"> ) Did that have a specific ARM pi standalone in the Runtime folder?<br>\nI don't have access to that, but if you have it, you could try copying it over to this LCC 7 version.",
+   "id": 24118,
+   "notices": [],
+   "subject": "Re: Life on pi",
+   "time": "2026-08-27T19:38:58+00:00"
+  }
+ ],
+ "title": "Life on pi"
+}

@@ -1,0 +1,147 @@
+{
+ "forum": 28,
+ "id": 1926,
+ "posts": [
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9709\" class=\"postimage\" alt=\"Slider.jpg\"></dt>\n\t\t\t\t\t\t<dd>Slider.jpg (2.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom solved 'exit mouseUp' freeze and Edge's borderWidth stability when saving. Thank you for those. I'm hoping he can fix problems I'm having testing user input with filter, 'empty', isNumber(), and isAlpha(). This is confusing. Can you sort it out?<br>\n----\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --test filter, not working\n--put \"1,2,3,,5\" into tInput\n--replace comma with return in tInput  --commaList to lineList\nput fld \"Input\" into tInput  --lineList of numbers with one line empty\n​if line 4 of tInput is empty then put \"empty\"  --*not working, not recognizing 'is empty'?\nfilter tInput without empty  --*not working with field data, but works with direct-code data\nput the number of lines in tInput\nend mouseUp\n</code></pre></div>\n----\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on mouseUp  --test 'empty', isNumber, isAlpha\n   put fld \"Input\" into tInput\n   put the number of lines in tInput into tLines\n   repeat with i = 1 to tLines\n      if line i of tInput is empty then\n         answer \"Line\" &amp;&amp;i&amp;&amp; \"is empty\" with \"OK\"  --*not working, hits every line as empty\n      end if\n      if isNumber(line i of tInput) is false then\n         answer \"Line\" &amp;&amp;i&amp;&amp; \"is not number\" with \"OK\"  --working, correctly hits letter and empty line\n      end if\n      if isAlpha(line i of tInput) is true then\n         answer \"Line\" &amp;&amp;i&amp;&amp; \"is a letter\" with \"OK\"  --*not working, doesn't hit letter\n      end if\n   end repeat\nend mouseUp\n</code></pre></div>\n----<br>\n- notify(\"Greeting\",\"Hello There!\")  --is icon URL, the 3rd param, optional?<br>\n- Slider thumb height expands faster than the slider's base.",
+   "id": 20939,
+   "notices": [],
+   "subject": "Testing User Input",
+   "time": "2026-03-20T20:43:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20939#p20939\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 20, 2026 8:43 pm</span></cite>\n- notify(\"Greeting\",\"Hello There!\")  --is icon URL, the 3rd param, optional?\n</div></blockquote>\nYes, it is -- you can omit it and it'll use your browser's icon (the notify API, at least on MacOS in a browser, seems to always use an icon)\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=97\" rel=\"nofollow ugc noopener\">TerryL</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=20939#p20939\" rel=\"nofollow ugc noopener\"><i></i></a><span class=\"responsive-hide\">Fri Mar 20, 2026 8:43 pm</span></cite>\n- Slider thumb height expands faster than the slider's base.\n</div></blockquote>\nLooking into that one now...<br>\nOh - I see what you mean, when you stretch it vertically, the grab-handle is being proportionally resized based on the original height of the slider.<br>\nHowever, what it really should do is resize to the same height of the slider, then add about 4 pixels to the height so it just pokes out the top and bottom of the slider (not proportionally).<br>\n<br>\nThanks for the other stuff, will look into that.",
+   "id": 20941,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-20T21:20:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Think I've got it.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/terryL-20-3-26.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">Please test here</a>. (Have updated rolling-release and live demo). Now time for bed as it's half-past midnight here.<br>\nHalf-fixed the slider. WIll continue that another time...",
+   "id": 20945,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-21T00:41:12+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "...after much consideration, think I've also sorted the 'hasSlider' bug on scrollbars.<br>\nI also spotted a bug where if you rotated the slider and tried to drag the bar, well you had a fight on your hands!<br>\n<br>\nFixed that at the same time too. <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/terryL-20-3-26.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">The test stack</a> should now behave itself. Not sure if this means you'll have to recreate sliders on existing stacks or not, because part of the problem was the stack was storing min-width and min-height properties for sliders. (which caused issues when the stack was loaded back in).<br>\n<br>\nEdit 2:<br>\nAlso updated so it understands colours too:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9712\" class=\"postimage\" alt=\"Screenshot 2026-03-21 at 12.05.18.png\"></dt>\n\t\t\t\t\t\t<dd>Screenshot 2026-03-21 at 12.05.18.png (25.5 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 20948,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-21T07:54:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "o Thank you Tom. I cleared cache on browser and yes, everything is working on your test stack! Take a well-deserved nap today. It was quite confusing to me, so I'm sure you had a mind-bender sorting it all out.",
+   "id": 20953,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-21T17:34:46+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "It was a pain - I spent one evening fixing the functions not working on the fields (as they'd only work on variables), up until midnight, then had a sleep - got up at 6am and fixed the scrollbar slider  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20954,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-21T21:13:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "Kdjanz",
+   "author_id": 65,
+   "html": "You realize of course that burnout is actually optional and not required?  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\">  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">    <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_lol.gif\" width=\"15\" height=\"17\" alt=\":lol:\" title=\"Laughing\">",
+   "id": 20959,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-22T05:10:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "1) Filter. I'm real sorry to bring this up, but 'filter lines of &lt;tContainer&gt; without empty' still not working using data from a field, wt-237 online. 'filter items of\" work fine using data from a field. Every other combination of lines/items/words are working.<br>\nput fld \"Display\" into tInput<br>\nfilter lines of tInput without empty  --not working using data from field, wt-237<br>\nput tInput<br>\n<br>\n2) keyUp/keyDown/rawKeyUp/rawKeyDown/keyHeld messages appear to be card script only. Maybe make field messages too?<br>\n<br>\n3) put tan(30)  --.577350 (degrees to tangent, works)<br>\nput atan(.577350)  --29.9999 (tangent to degrees, works)<br>\nput atan2(.577350,1)  --.523598 (tangent to radians = 0.523598573706056 * 180/pi = 29.9999 degrees, works)<br>\nWhy is the second param '1' needed?",
+   "id": 21033,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-26T17:34:10+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I took the atan2 syntax from the way LCC works.<br>\nI just threw this towards ChatGPT for an explanation, because the maths is over my head.<br>\n<br>\nHere's what Mr. Robot said:<br>\n\n<blockquote class=\"uncited\"><div>atan2 is the two-argument arctangent function. It calculates the angle (in radians) from the positive x-axis to the point (x, y).<br>\n<br>\nSyntax: atan2(y, x)<br>\n<br>\nIn your example:<br>\n<br>\natan2(0.577350, 1)<br>\ny = 0.577350<br>\nx = 1<br>\nThis represents the point (1, 0.577350)<br>\nThe result is the angle in radians from the x-axis to that point, which is approximately 0.5236 radians (or 30 degrees).<br>\n<br>\nWhy use atan2 instead of atan?<br>\n<br>\natan2(y, x) handles all four quadrants correctly and avoids division by zero<br>\natan(y/x) only gives results in two quadrants and fails when x=0<br>\nCommon uses:<br>\n<br>\nConverting Cartesian coordinates (x, y) to polar coordinates (angle, radius)<br>\nCalculating rotation angles<br>\nFinding the direction between two points</div></blockquote>",
+   "id": 21036,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-26T19:17:38+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Have fixed the:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>filter lines of 'x' without empty</code></pre></div>\nThis was getting tripped up with the fixes I put in to deal with Microsoft Edge. That messed the filter command up.<br>\nFixed that to handle the edge alternate code path. (even when you aren't using Edge).<br>\n<br>\nWill now see if I can add those handlerEvents to fields.",
+   "id": 21037,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-26T19:19:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "Okay, have also attached these handlers to fields. Wasn't too hard since they already exist.<br>\n<a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/terryL-26-03-2026.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">terryL-26-03-2026.json</a>",
+   "id": 21038,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-26T19:33:41+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "TerryL",
+   "author_id": 97,
+   "html": "Tom,<br>\n- The key messages for fields work nicely. Thanks.<br>\n- I understand the atan2 function a bit better now. From OXT Dictionary: \"Use the atan2 function to find the arc tangent of one number divided by another when sign is significant. In most cases, atan2(y,x) is equal to atan(y/x). However, if both y and x are negative, the sign of y/x is positive. In this case, the atan function returns an angle in the first quadrant, but the atan2 function returns an angle in the third quadrant.\"<br>\n- I'm stumped with this crazy 'filter lines of' thing. I'm sure you're sick of it too, and of me whining about it. I just can't make it work on Edge so I'll give up and move on. Thank you for trying and all your time spent on it.",
+   "id": 21072,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-27T18:48:02+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I have a feeling it's likely when you involve a field?<br>\nProbably the same issue as <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21056#p21056\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>. - I'm going to have a break for a couple of days, but I have a few ideas of how to sort it.<br>\n<br>\nTo test my theory, in Edge, can you visit this <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/testing-page2.html\" class=\"postlink\" rel=\"nofollow ugc noopener\">testing-page2</a>, and see if you get any failed tests.<br>\nIf you don't, please find the test (ctrl F) and go to \"<strong class=\"text-strong\"><em class=\"text-italics\">filter lines without empty</em></strong>\"<br>\n<br>\nIf that test passed, then it's likely the same field problem as above.",
+   "id": 21075,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-27T19:50:40+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "tperry2x",
+   "author_id": 1657,
+   "html": "I've specifically modified the way people interact with editing multi-line fields in Webtalk. Better to show invisible returns while the field is being edited, and replace them properly with returns when the mouse leaves them.<br>\nI believe this is probably the most compatible way. More <a href=\"https://www.openxtalk.org/forum/viewtopic.php?p=21110#p21110\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>, and a demo <a href=\"https://www.tsites.co.uk/sites/webtalk/progress/live-demo/index.html?stack=../../sample-stacks/neville-text-editing.json\" class=\"postlink\" rel=\"nofollow ugc noopener\">here</a>.<br>\n<br>\nOr rather, a picture (gif) might explain it better than my ramblings:\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=9798\" class=\"postimage\" alt=\"text.gif\"></dt>\n\t\t\t\t\t\t<dd>text.gif (67.87 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 21124,
+   "notices": [],
+   "subject": "Re: Testing User Input",
+   "time": "2026-03-29T19:12:26+00:00"
+  }
+ ],
+ "title": "Testing User Input"
+}
