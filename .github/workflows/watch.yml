@@ -1,14 +1,18 @@
-# Check every 15 minutes that the OpenXTalk forum is up, and say so in
-# an issue when it is not: an issue "The forum is down" is opened on the
-# first failed check (GitHub emails everyone watching this repository),
-# and commented on and closed when the forum answers again. While it
-# stays down nothing more is posted, so an outage is one email, not one
-# every 15 minutes.
+# Check every 15 minutes that the OpenXTalk forum is up, and that the
+# archive's copy of it is not old, and say so in an issue when something is
+# wrong: an issue "The forum is down" or "The forum's archive is behind" is
+# opened on the first failed check (GitHub emails everyone watching this
+# repository), and commented on and closed when all is well again. Until
+# then nothing more is posted, so an outage is one email, not one every
+# 15 minutes.
+#
+# The forum's host turns some of GitHub's machines away though the forum is
+# up, so a failed check is made again on another machine before it counts.
 #
 # Why this is safe:
 # - No secrets. The forum is read as a guest; the only credential is
-#   this run's own GITHUB_TOKEN, allowed only to read the code and
-#   write issues.
+#   this run's own GITHUB_TOKEN, allowed only to read the code and, in the
+#   last job, to write issues.
 # - It runs nothing from a pull request: only on its schedule and by
 #   hand. tools/check_forum.py's tests run in archive.yml.
 # - The issue text is made here, never taken from the forum.
@@ -33,11 +37,13 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
+    timeout-minutes: 15
+    permissions: &permissions
       contents: read
-      issues: write
-    steps:
+    outputs: &outputs
+      up: ${{ steps.check.outputs.up }}
+      reason: ${{ steps.check.outputs.reason }}
+    steps: &steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -45,27 +51,57 @@ jobs:
         id: check
         continue-on-error: true
         run: python3 tools/check_forum.py --github-output "$GITHUB_OUTPUT"
-      - name: Open, or close, the outage issue
+
+  check-again:
+    needs: check
+    if: needs.check.outputs.up != 'yes'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions: *permissions
+    outputs: *outputs
+    steps: *steps
+
+  tell:
+    needs: [check, check-again]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Is the archive's copy recent?
+        # One is made every day; two days is one that failed all day long.
+        id: copy
+        run: python3 tools/archive.py --data data --due 48 --github-output "$GITHUB_OUTPUT"
+      - name: Open, or close, the issues
         env:
           GH_TOKEN: ${{ github.token }}
-          UP: ${{ steps.check.outputs.up }}
-          REASON: ${{ steps.check.outputs.reason }}
+          UP: ${{ needs.check.outputs.up == 'yes' && 'yes' || needs.check-again.outputs.up }}
+          REASON: ${{ needs.check-again.outputs.reason }}
+          LATE: ${{ steps.copy.outputs.due }}
         run: |
-          title="The forum is down"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title \
-                 --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
           now=$(date -u +"%Y-%m-%d %H:%M UTC")
           run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if [ "$UP" = "yes" ]; then
-            if [ -n "$open" ]; then
-              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "The forum is answering again ($now, [check]($run))."
+          # tell <title> <is all well: yes or not> <what an issue says> <what is said when it closes>
+          tell() {
+            open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$1\" in:title" --json number,title \
+                   --jq ".[] | select(.title == \"$1\") | .number" | head -n1)
+            if [ "$2" = "yes" ]; then
+              [ -z "$open" ] || gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "$4"
+            elif [ -z "$open" ]; then
+              printf '%s\n\nThis issue is closed by itself when all is well again.\n' "$3" > body.md
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$1" --body-file body.md
             fi
-            exit 0
-          fi
-          [ -n "$REASON" ] || REASON="the check did not finish"
-          if [ -z "$open" ]; then
-            printf 'https://openxtalk.org/forum/ stopped answering as a forum at %s.\n\n%s\n\n[The failed check](%s). This issue is closed by itself when the forum is back.\n' \
-              "$now" "$REASON" "$run" > body.md
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
-          fi
-          exit 1
+          }
+          tell "The forum is down" "$UP" \
+            "https://openxtalk.org/forum/ stopped answering as a forum at $now, on two machines ([the failed check]($run)).
+
+          ${REASON:-the check did not finish}" \
+            "The forum is answering again ($now, [check]($run))."
+          tell "The forum's archive is behind" "$([ "$LATE" = no ] && echo yes)" \
+            "The last whole copy of the forum is more than two days old. [The daily runs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/archive.yml) say why ([check]($run))." \
+            "The archive is up to date again ($now, [check]($run))."
+          [ "$UP" = "yes" ]

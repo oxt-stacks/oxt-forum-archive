@@ -2,7 +2,7 @@
 
     GITHUB_TOKEN=... python3 tools/attachments.py --repo oxt-stacks/oxt-forum-archive
         [--data data] [--delay 1.0] [--max-files 1500] [--max-bytes 1500000000]
-        [--clear-only]
+        [--clear-only] [--github-output FILE]
 
 Every `download/file.php?id=N` that a post in data/topics names is
 downloaded once (as a guest) and stored as an asset of a GitHub release
@@ -29,7 +29,9 @@ for nothing: the workflow uses it on a day when the forum cannot be read.
 
 Each run copies at most --max-files files and --max-bytes bytes, so the
 first runs spread the backlog over a few days instead of one long pull
-from the forum.
+from the forum. When the forum's host answers in the forum's place
+(forum.py) the run stops copying, and with --github-output it sets
+refused=yes, so that the workflow lets another machine carry on.
 """
 
 import argparse
@@ -48,7 +50,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from archive import BASE, USER_AGENT, load, save  # noqa: E402
+from archive import load, save  # noqa: E402
+from forum import USER_AGENT, WAITING, Client, Refused, is_html, tell_github  # noqa: E402
 
 PER_RELEASE = 1000
 RETRY_MISSING_AFTER = timedelta(days=30)
@@ -120,49 +123,36 @@ def filename_of(headers, aid):
 
 
 class Forum:
-    """Downloads attachments from the forum, politely."""
+    """Downloads the forum's attached files and pictures, politely. Both
+    raise Refused when the forum's host answers in its place: that says
+    nothing about the file."""
 
-    def __init__(self, delay):
-        self.delay = delay
-        self._last = 0.0
+    def __init__(self, delay, client=None):
+        self.client = client or Client(delay)
 
     def download(self, aid):
         """(bytes, filename, content type), or None if the forum says it is gone."""
-        wait = self._last + self.delay - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last = time.monotonic()
-        req = urllib.request.Request(f"{BASE}download/file.php?id={aid}", headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                body = r.read()
-                ctype = r.headers.get("Content-Type", "application/octet-stream").split(";")[0]
-                if ctype == "text/html":
-                    return None  # phpBB's "file not found" or "not allowed" page
-                return body, filename_of(r.headers, aid), ctype
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 404, 410):
-                return None
-            raise
-
+        answer = self.client.get(f"download/file.php?id={aid}")
+        if is_html(answer.headers) or answer.status in (404, 410):
+            return None  # phpBB's "file not found" or "not allowed" page
+        if answer.status != 200:
+            raise Refused(answer.url, f"HTTP {answer.status}")
+        ctype = answer.headers.get("Content-Type", "application/octet-stream").split(";")[0]
+        return answer.body, filename_of(answer.headers, aid), ctype
 
     def picture(self, url):
         """(bytes, content type) of one of the forum's own pictures, or None."""
-        wait = self._last + self.delay - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                ctype = r.headers.get("Content-Type", "").split(";")[0].strip().lower()
-                if not ctype.startswith("image/") or ctype == "image/svg+xml":
-                    return None  # not a picture (or one that can carry script)
-                body = r.read(MAX_PICTURE + 1)
-                return None if len(body) > MAX_PICTURE else (body, ctype)
-        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            answer = self.client.get(url, pages_only=False)
+        except Refused as e:
+            if e.why == WAITING:
+                raise
             print(f"  picture not copied, {url}: {e}", file=sys.stderr)
-            return None
+            return None  # one address that does not work must not stop the run
+        ctype = answer.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if answer.status != 200 or not ctype.startswith("image/") or ctype == "image/svg+xml":
+            return None  # gone, or not a picture (or one that can carry script)
+        return None if len(answer.body) > MAX_PICTURE else (answer.body, ctype)
 
 
 class RateLimited(Exception):
@@ -329,11 +319,16 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
 
     todo = sorted(a for a in wanted if due(a))
     copied = sent = 0
-    limited = False
+    limited = refused = False
     for n, aid in enumerate(todo, 1):
-        if copied >= max_files or sent >= max_bytes or limited:
+        if copied >= max_files or sent >= max_bytes:
             break
-        got = forum.download(aid)
+        try:
+            got = forum.download(aid)
+        except Refused as e:
+            print(f"the forum cannot be read from this machine: {e}", file=sys.stderr)
+            refused = True
+            break
         if got is None:
             held[aid] = {"missing": now.replace(microsecond=0).isoformat()}
         else:
@@ -367,9 +362,14 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
 
     pcopied = 0
     for n, url in enumerate(sorted(u for u in pwanted if pdue(u)), 1):
-        if copied + pcopied >= max_files or sent >= max_bytes or limited:
+        if copied + pcopied >= max_files or sent >= max_bytes or limited or refused:
             break
-        got = forum.picture(url)
+        try:
+            got = forum.picture(url)
+        except Refused as e:
+            print(f"the forum cannot be read from this machine: {e}", file=sys.stderr)
+            refused = True
+            break
         if got is None:
             pics[url] = {"missing": now.replace(microsecond=0).isoformat()}
         else:
@@ -391,10 +391,10 @@ def run(data, forum, releases, max_files=1500, max_bytes=1_500_000_000, now=None
     if limited:
         print("GitHub kept asking to slow down; the next run carries on.", file=sys.stderr)
     return {"copied": copied, "removed": removed, "left": left,
-            "pictures": pcopied, "pictures_left": pleft, "limited": limited}
+            "pictures": pcopied, "pictures_left": pleft, "limited": limited, "refused": refused}
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", required=True)
     ap.add_argument("--data", default="data")
@@ -403,15 +403,17 @@ def main():
     ap.add_argument("--max-bytes", type=int, default=1_500_000_000)
     ap.add_argument("--clear-only", action="store_true",
                     help="only delete what is not wanted any more; asks the forum for nothing")
-    args = ap.parse_args()
+    ap.add_argument("--github-output", help="a workflow step's output file: sets refused=yes when the "
+                    "forum could not be read from here")
+    args = ap.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set")
     releases = Releases(args.repo, token)
     if args.clear_only:
         print(f"{clear(args.data, releases)} removed", file=sys.stderr)
-    else:
-        run(args.data, Forum(args.delay), releases, args.max_files, args.max_bytes)
+    elif run(args.data, Forum(args.delay), releases, args.max_files, args.max_bytes)["refused"]:
+        tell_github(args.github_output, refused="yes")
 
 
 if __name__ == "__main__":

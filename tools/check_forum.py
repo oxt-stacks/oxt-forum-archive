@@ -3,8 +3,9 @@
 A check passes when the forum's index and one topic both come back as
 real forum pages: HTTP 200, the forum's own markup, and not a host's
 "please wait" bot page or a Cloudflare error page. A page that fails is
-tried again (three tries, 20 seconds apart), because one dropped request
-is not an outage.
+asked for again (forum.py: past the host's waiting page for some minutes,
+and five times after any other failure), because one dropped request is
+not an outage.
 
 Prints one line per page and exits 0 when the forum is up, 1 when it is
 down. With --github-output it also writes `up=yes|no` and a one-line
@@ -12,10 +13,12 @@ down. With --github-output it also writes `up=yes|no` and a one-line
 """
 
 import argparse
+import os
 import sys
 import time
-import urllib.error
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from forum import BASE, Client, Refused, tell_github  # noqa: E402
 
 USER_AGENT = "oxt-forum-archive uptime check (+https://github.com/oxt-stacks/oxt-forum-archive)"
 
@@ -52,52 +55,33 @@ def judge(status, body):
     return None
 
 
-def fetch(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        return e.code, ""
-    except Exception as e:  # timeouts, refused connections, TLS errors
-        return "no answer (%s)" % e.__class__.__name__, ""
-
-
-def check(base, fetch=fetch, tries=3, wait=20, sleep=time.sleep):
-    """Return (up, lines). A page is down only if every try fails."""
-    lines, up = [], True
+def check(client):
+    """Return (up, lines). The first page that is down ends the check."""
+    lines = []
     for name, path in PAGES:
-        url = base + path
-        why = None
-        for attempt in range(1, tries + 1):
-            started = time.monotonic()
-            status, body = fetch(url)
-            why = judge(status, body)
-            ms = int((time.monotonic() - started) * 1000)
-            if why is None:
-                lines.append("%s: up (%d ms, try %d)" % (name, ms, attempt))
-                break
-            if attempt < tries:
-                sleep(wait)
+        started, before = time.monotonic(), client.count
+        try:
+            answer = client.get(path)
+            why = judge(answer.status, answer.body.decode("utf-8", "replace"))
+        except Refused as e:
+            why = e.why
+        tries = client.count - before
         if why is not None:
-            up = False
-            lines.append("%s: DOWN, %s (%d tries) %s" % (name, why, tries, url))
-    return up, lines
+            lines.append("%s: DOWN, %s (%d tries) %s" % (name, why, tries, client.base + path))
+            return False, lines
+        lines.append("%s: up (%d ms, try %d)" % (name, (time.monotonic() - started) * 1000, tries))
+    return True, lines
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--base", default="https://openxtalk.org/forum/")
+    ap.add_argument("--base", default=BASE)
     ap.add_argument("--github-output")
     args = ap.parse_args(argv)
-    up, lines = check(args.base)
+    up, lines = check(Client(0, base=args.base, agent=USER_AGENT))
     for line in lines:
         print(line)
-    if args.github_output:
-        reason = "; ".join(l for l in lines if "DOWN" in l) or "up"
-        with open(args.github_output, "a", encoding="utf-8") as f:
-            f.write("up=%s\n" % ("yes" if up else "no"))
-            f.write("reason=%s\n" % reason.replace("\n", " "))
+    tell_github(args.github_output, up="yes" if up else "no", reason=lines[-1] if not up else "up")
     return 0 if up else 1
 
 

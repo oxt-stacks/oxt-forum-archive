@@ -40,20 +40,27 @@ def text_of(fragment):
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
-def pagination_total(page, word):
-    """The '634 topics' / '126 posts' count in a pagination block."""
-    m = re.search(r'<div class="pagination">\s*([\d,]+)\s+' + word, page)
-    return int(m.group(1).replace(",", "")) if m else None
+def pagination(page, word):
+    """(how many `word` there are in all, how many a page holds) as the first
+    page of a list says it. The second is None when one page holds them all,
+    and both are when the page says nothing.
 
-
-def pagination_step(page):
-    """Items per page, from the page-jump box (data-per-page).
-
-    Counting the rows on a page would be wrong: a forum's announcements
-    are shown on every page on top of its own topics. None when the list
-    fits on one page (phpBB then draws no page-jump box)."""
-    m = re.search(r'data-per-page="(\d+)"', page)
-    return int(m.group(1)) if m and int(m.group(1)) > 0 else None
+    Counting the rows on a page would be wrong: a forum's announcements are
+    shown on every page on top of its own topics. phpBB says the number in
+    its page-jump box, but it draws that box only when there are more pages
+    than it shows links to, which is seven here. For two to six pages the
+    links themselves say it: the lowest is the second page's. (Until
+    2026-12-25 only the box was read, so the archive held the first page of
+    every topic and forum list that had two to six.)"""
+    for block in subtrees(page, "div", cls="pagination"):
+        m = re.match(r"\s*([\d,]+)\s+" + word, block)
+        if not m:
+            continue  # the page links of one topic in a forum's list
+        jump = re.search(r'data-per-page="(\d+)"', block)
+        starts = [int(jump.group(1))] if jump else [
+            int(s) for s in re.findall(r"[?&;]start=(\d+)", block)]
+        return int(m.group(1).replace(",", "")), min((s for s in starts if s > 0), default=None)
+    return None, None
 
 
 # --------------------------------------------------------------------------
@@ -252,14 +259,15 @@ def parse_forum(page, base):
     """One page of a forum's topic list, and its subforums."""
     crumbs = _breadcrumb_forums(page)
     title = re.search(r'<h2 class="forum-title"><a href="([^"]*)">(.*?)</a></h2>', page, re.S)
+    total, step = pagination(page, "topics?")
     out = {
         "id": query_int(title.group(1), "f") if title else None,
         "name": text_of(title.group(2)) if title else None,
         "parents": [f for f, _ in crumbs[:-1]],
         "subforums": [],
         "topics": [],
-        "topic_total": pagination_total(page, "topics?") or 0,
-        "step": pagination_step(page),
+        "topic_total": total or 0,
+        "step": step,
     }
     for row in subtrees(page, "li", cls="row"):
         sub = re.search(r'<a href="([^"]*viewforum\.php[^"]*)" class="forumtitle">(.*?)</a>(.*?)'
@@ -296,6 +304,7 @@ def parse_topic(page, base):
     """One page of a topic: its forum, title, total and posts."""
     crumbs = _breadcrumb_forums(page)
     title = re.search(r'<h2 class="topic-title"><a href="([^"]*)">(.*?)</a></h2>', page, re.S)
+    total, step = pagination(page, "posts?")
     posts = []
     for block in subtrees(page, "div", cls="post", id_prefix="p"):
         pid = re.search(r'<div id="post_content(\d+)"', block) or re.search(r'id="profile(\d+)"', block)
@@ -324,14 +333,22 @@ def parse_topic(page, base):
         "id": query_int(title.group(1), "t") if title else None,
         "title": text_of(title.group(2)) if title else None,
         "forum": crumbs[-1][0] if crumbs else None,
-        "post_total": pagination_total(page, "posts?") or len(posts),
-        "step": pagination_step(page),
+        "post_total": total or len(posts),
+        "step": step,
         "posts": posts,
     }
 
 
-def is_missing_topic(page):
-    """phpBB's own words for a topic or post that is gone (or not for guests)."""
+def message(page):
+    """What phpBB says when it has no page to show, or None. (Only there: a
+    post can say the same words.)"""
+    m = re.search(r'<div class="panel" id="message">.*?<h2 class="message-title">.*?</h2>(.*?)</div>', page, re.S)
+    return text_of(m.group(1)) if m else None
+
+
+def is_missing(page):
+    """phpBB's own words for a topic, post or forum that is gone (or not for guests)."""
     return bool(re.search(r"The requested topic does not exist|The requested post does not exist|"
                           r"You are not authorised to read this forum|"
-                          r"The requested forum does not exist", page))
+                          r"The requested forum does not exist|The forum you selected does not exist",
+                          message(page) or ""))
