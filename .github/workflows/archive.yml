@@ -72,6 +72,13 @@ jobs:
           case "$MAX_FILES" in ''|*[!0-9]*) echo "max_files must be a number"; exit 1;; esac
           python3 tools/attachments.py --repo "$GITHUB_REPOSITORY" --data data --delay 1.0 \
             --max-files "$MAX_FILES" --max-bytes 4000000000
+      - name: Remove files that are not wanted any more
+        # The step above does this too, but does not run on a day when the
+        # forum cannot be read. This needs only the data already here.
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/attachments.py --repo "$GITHUB_REPOSITORY" --data data --clear-only
       - name: Commit what was read
         # Also after a failed or timed-out run: every file written is complete,
         # so a long first run keeps the topics it got through.

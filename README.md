@@ -35,7 +35,9 @@ Once a day [`archive.yml`](.github/workflows/archive.yml):
    read again about once a week and edits are caught), one page a second;
 2. copies any attached file, and any picture of the forum's own, that it
    does not have yet into the releases (at most 1,500 a day unless a run
-   is started by hand with a higher number);
+   is started by hand with a higher number), and deletes from them what
+   it does not want any more (that also on a day when the forum cannot be
+   read);
 3. commits what changed to [`data/`](data/), one JSON file per topic;
 4. builds the pages from `data/` and publishes them on GitHub Pages.
 
