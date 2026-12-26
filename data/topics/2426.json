@@ -3,7 +3,7 @@
  "id": 2426,
  "posts": [
   {
-   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12568\" rel=\"nofollow ugc noopener\">showborderbug.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(793 Bytes) Downloaded 1 time</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12568\" rel=\"nofollow ugc noopener\">showborderbug.oxtstack.zip</a></dt>\n\t\t\t\t\t\t<dd>(793 Bytes) Downloaded 5 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
    "author": "neville",
    "author_id": 2136,
    "html": "If you turn off show border for a field, its background fill colour is no longer shown.<br>\n<br>\nThis bug also exists in OxT Lite 1.15. I don't think it goes back to CE.<br>\n<br>\nsee attached stack - use the Inspector to show/hide the border",
@@ -21,6 +21,46 @@
    "notices": [],
    "subject": "Re: show border bug",
    "time": "2026-12-25T20:43:39+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks for the stack neville, that cleared it up. And thanks Brian for trying it in LC11.<br>\n<br>\nIt does go back to CE. Your stack does exactly the same in 9.6.3, because it's an old LiveCode rule. Your field has no fill of its own (Background fill is empty in the Inspector's Colors section). A field like that is white while its border shows, and once the border is off it takes the colour of whatever is behind it. In your stack that's the card, which is set to 240,240,240. Old stacks are drawn that way, so I'm leaving that alone.<br>\n<br>\nTo keep it white, set Background fill on the field itself, or<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the backgroundColor of field 1 to \"white\"</code></pre></div>\n\nIn your stack it then stays white, border or no border.<br>\n<br>\nThere is a real bug close by, though. On a Mac in dark mode the field turned a lighter grey when the border went, even on a plain stack with no colours. I have a fix for that one, and it should be in 0.2.10.",
+   "id": 27940,
+   "notices": [],
+   "subject": "Re: show border bug",
+   "time": "2026-12-25T23:58:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "Well the old CE rule is just wrong! The border colour should have nothing to do with the fill colour. You'd think!! <br>\n<br>\nActually I have to admit I was sure I *had* set the fill colour - but the evidence is that I didn't. Sigh. So the field colour, in a world without fake news, should have been the inherited colour (from the card in this case). Explains why webtalk fields work the way they do. I can see why it was done - to make field text initially easier to read. But it's still a dishonest hack - they ought to have set the initial fill of a field to white to get the intended behaviour. Ah well, I can understand we have to live with it. At least the post uncovered another bug.",
+   "id": 27946,
+   "notices": [],
+   "subject": "Re: show border bug",
+   "time": "2026-12-26T11:58:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "\"0.2.10\" ???",
+   "id": 27951,
+   "notices": [],
+   "subject": "Re: show border bug",
+   "time": "2026-12-26T13:35:21+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Ha, yeah it's a weird one neville! Glad you posted it though, the dark mode fix made it into 0.2.10.<br>\n<br>\nAnd yep Paul, <a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/releases/tag/v0.2.10\" class=\"postlink\" rel=\"nofollow ugc noopener\">0.2.10</a> is out.",
+   "id": 27963,
+   "notices": [],
+   "subject": "Re: show border bug",
+   "time": "2026-12-26T20:30:45+00:00"
   }
  ],
  "title": "show border bug"

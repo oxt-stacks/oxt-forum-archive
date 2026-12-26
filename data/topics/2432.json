@@ -1,0 +1,57 @@
+{
+ "forum": 45,
+ "id": 2432,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Relayering crashes on macOS 15.x OXT-B v0.2.9...downloading 0.2.10 at the moment.<br>\n\n<blockquote class=\"uncited\"><div>\n<br>\nboth commands crash OXT-Beyond, each on its own, so this one can be reproduced. <br>\nI've reopened OXT-Beyond for you, and none of your stacks were open when it crashed.<br>\n<br>\nThe bug, for Seth: putting a group inside itself makes OXT-Beyond quit at once, and try doesn't catch it. With buttons b and c in group G, either of these does it:<br>\n<br>\nrelayer group \"G\" to front of group \"G\"<br>\nrelayer group \"G\" before button \"c\"<br>\n<br>\n- Version: OXT-Beyond 0.2.9 (engine 9.7.1)<br>\n- What happens: two places in the engine call each other endlessly until it runs out of memory for calls. All three crash reports, yesterday's and today's two, show the same two places.<br>\n- Likely cause: my guess is that the group becomes its own owner, so following the owners never ends.<br>\n- Suggested fix: refuse the move with a normal error, as libreXTalk does (\"a group can't go inside itself\").<br>\n<br>\nI ran them through the Claude bridge, not from the Message Box. The steps, the suggested fix and the crash report names are in docs/oxt-crashes.md, ready to pass on. That update is committed on my next branch, not merged yet.\n</div></blockquote>\n\nDoh! Now I gotta listen to Relayer again  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_biggrin.gif\" width=\"15\" height=\"17\" alt=\":D\" title=\"Very Happy\"> :<br>\n<span><span></span></span>",
+   "id": 27954,
+   "notices": [],
+   "subject": "OXT-Beyond Relayering crashes.",
+   "time": "2026-12-26T14:14:30+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "Oh wait, in OXT / Community a group <em class=\"text-italics\">CAN</em> go inside of another group, right? (I mean crashing aside, you can have groups of groups in that Engine).",
+   "id": 27955,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Relayering crashes.",
+   "time": "2026-12-26T14:19:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Yes, groups can be nested.  Background/shared groups must be on the card.<br>\nI can verify the error exists in 0.2.10",
+   "id": 27956,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Relayering crashes.",
+   "time": "2026-12-26T14:40:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Wait a moment.<br>\n<br>\nSurely relayering and nested groups are separate matters.",
+   "id": 27957,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Relayering crashes.",
+   "time": "2026-12-26T16:02:35+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Good find Paul! And thanks for checking Brian. It's fixed, should be in tonight's nightly.",
+   "id": 27959,
+   "notices": [],
+   "subject": "Re: OXT-Beyond Relayering crashes.",
+   "time": "2026-12-26T20:29:39+00:00"
+  }
+ ],
+ "title": "OXT-Beyond Relayering crashes."
+}

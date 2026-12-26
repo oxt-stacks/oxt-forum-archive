@@ -1,0 +1,77 @@
+{
+ "forum": 36,
+ "id": 2427,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<span><strong class=\"text-strong\">Sneak peek: what's cooking in OXT-Beyond Experimental</strong></span><br>\n<br>\nWe've been modernizing the engine from the inside out. The rule is simple: old stacks keep working. We read over 2,300 old stacks with the engine before and after, and got the same results.<br>\n<br>\n<strong class=\"text-strong\">Already in Experimental</strong>\n<ul>\n<li>File and folder code reworked on Windows, Mac and Linux, with most of the old Carbon file calls on Mac replaced by current ones</li>\n<li>Shell commands and processes rebuilt, with eleven old faults fixed</li>\n<li>Timers (<em class=\"text-italics\">send in</em>, <em class=\"text-italics\">wait</em>, <em class=\"text-italics\">move</em>) now run off a clock we can fake in tests</li>\n<li>iODBC updated from 3.52.5 to 3.52.16</li>\n<li>A visual effects memory leak on Mac fixed (273 MB down to about 33 MB after 125 effects)</li>\n<li>Damaged BMP, XPM, PPM and similar pictures no longer crash or hang the engine</li>\n<li>About 14,000 lines of dead code removed</li>\n</ul>\n<strong class=\"text-strong\">In final testing</strong>\n<ul>\n<li>Windows engine moved from the Visual Studio 2017 compiler to 2022</li>\n<li>Sockets rebuilt, with their own watcher thread</li>\n<li>Linux dates and times that follow your locale properly</li>\n<li>A GTK 3 build for Linux, alongside the GTK 2 one</li>\n<li>Two browser widget crashes on Windows fixed, including a rare one when opening the Dictionary</li>\n</ul>\n<strong class=\"text-strong\">Lined up right behind it</strong>\n<ul>\n<li>Handlers can delete the card, group or stack the engine is busy with. We tried 26,592 combinations: the old engine crashed or hung in 2,581 of them, the new one in none</li>\n<li>About a dozen single script lines that could crash or hang the engine, fixed</li>\n<li>Socket messages that came late or never now arrive on time</li>\n<li>The debugger no longer runs a failing line twice, and errors name the object whose script failed</li>\n<li>About 100 of the engine's 312 global variables untangled so far</li>\n</ul>\n<strong class=\"text-strong\">In the works</strong>\n<ul>\n<li>C++17 across the whole engine. Linux already builds and passes its tests, and the other platforms are next</li>\n<li>Every build now gets checked so that old externals keep loading</li>\n<li>A before and after look at every IDE window, in light and dark</li>\n</ul>\nThere are now more than 3,600 engine script tests behind all this. It all gets tried out in Experimental first, and nothing moves to regular OXT-Beyond until it has proven itself. More soon!",
+   "id": 27937,
+   "notices": [],
+   "subject": "Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-25T23:34:06+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "All of this looks really good.  I like to be on the bleeding edge, so I'm updating just about every day.  I guess I probably should switch the repo I clone locally to Experimental <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_e_smile.gif\" width=\"15\" height=\"17\" alt=\":)\" title=\"Smile\">",
+   "id": 27938,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-25T23:40:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Brian! This work will touch nearly every part of the engine, so I don't expect it to stay as smooth as it has been so far. Things are looking pretty good in both my own testing and the automated tests. But I don't have a Mac here, so on that side I'm relying on the automated tests and screenshot tours that run on GitHub's Macs. If trouble shows up, that's where I'd expect most of it.<br>\n<br>\nAs always, we're testing as thoroughly as we can, but this is deep engine work, so the road ahead in Experimental may be a bit bumpy. I do think it's worth the risk and the effort, though. Once it's done, the codebase should be much easier for anyone to work on.",
+   "id": 27939,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-25T23:52:11+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "The nice thing about having it local is that I could easily go back to any commit and recompile.  Also the core downloads are small enough that retaining a few to fall back on would be pretty easy to manage.<br>\n<br>\nI agree about the risk/reward.  Doing it on a separate branch/repo allows the work to move fast and breaking things would just be temporary.",
+   "id": 27944,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-26T00:53:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "I have a feeling that you are doing what should have been done with the engine some 10 years ago.",
+   "id": 27945,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-26T08:23:13+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "OpenXTalkPaul",
+   "author_id": 50,
+   "html": "\"Shell commands and processes rebuilt, with eleven old faults fixed\"<br>\nIn libreXT I was trying to get some things in for dealing with concurrent processes, like the ability to set a callback handler that reads/writes stdin/stdout.<br>\n<br>\nAnyway this is great work thanks for doing it Seth!<br>\nBTW, I noticed a few engine crashes while checking things against the OXT-B Engine,  hopefully Calude logged them all as I told it to maintain a list of quirks and dictionary mistakes it finds when it compares to it or reads its docs. I know one of the crashes was when it was with relayering controls on a card.",
+   "id": 27952,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-26T13:44:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Ha, better late than never Richmond!<br>\n<br>\nThanks Paul! That relayer crash is already fixed. If Claude logged any others, send them over.",
+   "id": 27962,
+   "notices": [],
+   "subject": "Re: Upcoming engine modernization effort in Experimental",
+   "time": "2026-12-26T20:30:32+00:00"
+  }
+ ],
+ "title": "Upcoming engine modernization effort in Experimental"
+}
