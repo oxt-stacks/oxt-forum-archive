@@ -41,6 +41,86 @@
    "notices": [],
    "subject": "Re: home.livecodescript",
    "time": "2026-12-29T00:31:22+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Sorry about that. The script uses timeout, which macOS doesn't have, and it hid the error so you had no way of knowing. Worse, it cleared out your stack-scripts folder too. This will bring it back:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>git restore stack-scripts</code></pre></div>\n\nYour actual stacks are fine. The fix is done and just finishing its checks, so hold off on running ide-stack-patch.sh again for now. I'll let you know as soon as it's in main. Sorry for the hassle, and thanks for catching it.",
+   "id": 28010,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T02:23:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Just read the PR on the fix.  I totally glossed over reading \"timeout\" as a command.  After installing that command I was able to generate the exports.  I now get the same 5 differences (which I'll ignore) that you show in the PR.<br>\n<br>\n(posts crossed)<br>\n<br>\nI used GitHub Desktop to restore the deleted files.",
+   "id": 28012,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T02:37:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I have not pushed the second PR, so once main is updated I'll just rebase everything before I push.",
+   "id": 28013,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T02:41:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "New complication.  Ordering of patches can be an issue.  Here is an example error:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>PATCH strict-revpreferencesgui.txt #44 | Toolset/palettes/revpreferencesgui.rev | button id 1461 of card id 1402 | FAILED the text to replace occurs 0 time(s) and the replacement 0 time(s)</code></pre></div>\nHere is my change:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>object: button id 1461 of card id 1402\nreplace:\n|   set the cScrnSharedMem of stack \"revPreferences\" to the hilite of me|\n|   send \"hToggleScreenSharedMemory\" to stack \"home\"|\nwith:\n|   set the cScrnSharedMem of stack \"revPreferences\" to the hilite of me|\n|   send \"revToggleScreenSharedMemory\" to stack \"home\"|</code></pre></div>\nThe change in the file that has the error changes to the one that mine changes from so neither from that file exist.  It looks like files are applied in alphabetical order for each stack.  For this change I'm going to rename the second update file so it is applied in the desired order.",
+   "id": 28016,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T04:28:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I went ahead and published my branch.  I didn't do the PR yet since I haven't had a chance to work on the commercial code removal piece.  I didn't want to kick off a full build and then restart it tomorrow/Wednesday when I had the next piece ready.  My thoughts for the prefs probably should be their own PR (factor all of the checks to a separate handler located directly below the reset code to make adding new preferences happen in one general location in the file).<br>\n<br>\n<a href=\"https://github.com/bwmilby/OpenXTalk-Beyond/tree/home-cleanup\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/bwmilby/OpenXTalk-Be ... me-cleanup</a>",
+   "id": 28017,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T04:52:44+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Is it possible to convert a .livecodescript file into a stack, then, possibly, muck around with it, and then save it back to a .livecodescript file?",
+   "id": 28018,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T08:22:50+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "You could, but not sure what you are after.  When you open a livecodescript file it becomes a stack in the IDE.  If you make a change in the IDE and just save, it stays a script.  You could save it as a standard stack at that point if you wanted.  Anything you do with the UI would be lost when going back.  There is not menu option to convert it back, but it is just a text file - copy paste the stack script.",
+   "id": 28023,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T15:03:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "My dormant code removal commit breaks something, so I need to test and revise it.  Since I've not done a PR, I'll fix and force push.",
+   "id": 28024,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T16:02:18+00:00"
   }
  ],
  "title": "home.livecodescript"
