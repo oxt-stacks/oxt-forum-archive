@@ -1,0 +1,47 @@
+{
+ "forum": 45,
+ "id": 2437,
+ "posts": [
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "One of the things I've been working with recently is Devolution (a stack by FourthWorld).  It is a minimal tools palette with buttons that show/hide different tools.  One if the features that it has is that it allow one to have the default tools palette hidden upon start.  The function does not work as written due to changes made in the IDE after 9.6.3.  I just tested LC11 and while it does flash, it is hidden right away.  I've implemented a delay to hide after 1500 milliseconds.  Due to this, I've taken a tour of the home.livecodescript stack to see if I could find a better way.  Some things found:<br>\n<br>\nIndents seem to randomly increase for several handler sections.<br>\n<br>\nHandlers with odd names: <strong class=\"text-strong\">tdelayClosingSplash</strong> and <strong class=\"text-strong\">tCloseSplashFully</strong><br>\n<br>\nIncorrectly named global: <strong class=\"text-strong\">tForkName</strong>. It is only defined as a global in home.  It is used in <strong class=\"text-strong\">stack_OpenXTalk_Lite_Dictionary_card_id_1002</strong> without defining it as a global so it ends up getting set to \"xtalk\" (line 47). It is used in 2 other files where the value is extracted from about.dat instead of using the global.  ide/Toolset/palettes/about.oxtstack - stack \"aboutstack\"; ide/Toolset/palettes/splash/revSplash.livecode - stack \"revSplash\".  Since the global value is initially set in <strong class=\"text-strong\">revInternal__SetupPaths</strong> which happens before <strong class=\"text-strong\">revInternal__SetupSplash</strong>, the global could probably be used everywhere instead of the dat file.<br>\n<br>\nTypo (line 417):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>   -- calling late inits\n   revInternal__setSplashStatus \"IDE loaded..\"\n</code></pre></div>\nShould be a single period or 3 periods<br>\n<br>\n<strong class=\"text-strong\">revInternal__InitialiseTools</strong> is called twice - <strong class=\"text-strong\">revInternal__openStack</strong> and <strong class=\"text-strong\">tCloseSplashFully</strong><br>\n<br>\nHow the new preferences are handled seems unnecessary. OXT-Beyond does not migrate anything from a prior instance's preference file, so there is no need to consider preferences being missing that were added in the Lite era.<br>\n<br>\nThere are chunks of code still based on commercial version that could be removed (they depend on being run on a machine with access to the repo).  <strong class=\"text-strong\">revInternal__StackFiles</strong> lines 853-875 is one such chunk.<br>\n<br>\nI could work on/suggest a PR.  I'd do one commit for the white space (or does that need to be a separate PR?).  I then could break up changes into separate commits however would be best (thinking one commit for each general issue).",
+   "id": 27992,
+   "notices": [],
+   "subject": "home.livecodescript",
+   "time": "2026-12-28T16:49:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Good finds Brian, a PR would be great. Can you put the white space in its own PR? Makes the real changes easier to read. One commit per issue is perfect for the rest.",
+   "id": 28000,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-28T21:11:59+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Will do.<br>\n<br>\nEDIT:  Submitted PR 855 for the white space removal.",
+   "id": 28004,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-28T21:28:19+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I'm a bit stuck on getting the script exports to work.  I applied the change:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tools/oxt/ide-stack-patch.sh _build/mac/Release/LiveCode-Community.app/Contents/MacOS/LiveCode-Community</code></pre></div>\nIt did say that it applied the change, but it ended with this:\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>stack-scripts/: 0 added, 0 changed, 2142 removed\nno dump of a stack under ide/Toolset/ or ide/Plugins/ in /var/folders/hy/h97yw34d1t13fk5ddwnzbj6r0000gn/T/tmp.yOksipPnPj</code></pre></div>\nIt looks like I need an actual stack dump first but the couple of commands I've tried didn't work.  Here's my last few attempts that just resulted in \"not dumped\" for every file (running from root of the repo):\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>tools/codebase-map/make_dumps.sh ./ _build/mac/Release/LiveCode-Community.app/Contents/MacOS/LiveCode-Community dumps\n\nbash tools/codebase-map/make_dumps.sh ~/Developer/OpenXTalk-Beyond /Users/milby/Developer/OpenXTalk-Beyond/_build/mac/Release/LiveCode-Community.app/Contents/MacOS/LiveCode-Community dumps</code></pre></div>\nI was able to set the env variables and run a single export manually, so I know the engine works to run the script.  I'm getting a list of every stack, so I feel that the paths are good.",
+   "id": 28008,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T00:31:22+00:00"
+  }
+ ],
+ "title": "home.livecodescript"
+}

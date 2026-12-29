@@ -306,7 +306,7 @@
    "attachments": "",
    "author": "SethMorrow",
    "author_id": 52,
-   "html": "<blockquote><div><cite>neville wrote:</cite>So unless OxT-Beyond has made some change in that feature, its my bug.</div></blockquote>\n\nGlad you found it! We haven't touched filter with regex at all, it's exactly as it came from LiveCode. The only thing under it that moved is PCRE, bumped to 8.45, which is just bug fixes. One gotcha though: filter with regex follows the caseSensitive (false by default), while matchText always cares about case. Set the caseSensitive to true or start the pattern with (?-i) if you need it.<br>\n\n<blockquote><div><cite>bwmilby wrote:</cite>user names are now case sensitive</div></blockquote>\n\nNope, and they won't be. Names get lowercased and trimmed at sign-up and sign-in, so \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection#793b101515393c01181409151c571a1614\" rel=\"nofollow ugc noopener\"><span class=\"__cf_email__\">[email protected]</span></a>\" and \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection#284a414444684d50494558444d064b4745\" rel=\"nofollow ugc noopener\"><span class=\"__cf_email__\">[email protected]</span></a>\" are the same account, which is what you saw in notes. The commit you probably saw was about Sign in with Google/GitHub, where the provider's internal account ID is now matched exactly. That never touches the name or email anyone types.",
+   "html": "<blockquote><div><cite>neville wrote:</cite>So unless OxT-Beyond has made some change in that feature, its my bug.</div></blockquote>\n\nGlad you found it! We haven't touched filter with regex at all, it's exactly as it came from LiveCode. The only thing under it that moved is PCRE, bumped to 8.45, which is just bug fixes. One gotcha though: filter with regex follows the caseSensitive (false by default), while matchText always cares about case. Set the caseSensitive to true or start the pattern with (?-i) if you need it.<br>\n\n<blockquote><div><cite>bwmilby wrote:</cite>user names are now case sensitive</div></blockquote>\n\nNope, and they won't be. Names get lowercased and trimmed at sign-up and sign-in, so \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection#2d6f4441416d68554c405d4148034e4240\" rel=\"nofollow ugc noopener\"><span class=\"__cf_email__\">[email protected]</span></a>\" and \"<a href=\"https://openxtalk.org/cdn-cgi/l/email-protection#5133383d3d113429303c213d347f323e3c\" rel=\"nofollow ugc noopener\"><span class=\"__cf_email__\">[email protected]</span></a>\" are the same account, which is what you saw in notes. The commit you probably saw was about Sign in with Google/GitHub, where the provider's internal account ID is now matched exactly. That never touches the name or email anyone types.",
    "id": 27699,
    "notices": [],
    "subject": "Re: Next up in experimental: Private Back ends",
@@ -491,6 +491,26 @@
    "notices": [],
    "subject": "Re: Next up in experimental: Private Back ends",
    "time": "2026-12-26T20:34:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "neville",
+   "author_id": 2136,
+   "html": "I now have the backend feature working with just a couple of hiccups along the way, and want to commend Seth on this feature,  the best thing since the best thing before sliced bread. If anything should convince people how useful the server engine is, this should be it.<br>\n<br>\nAs background, I administer a website for a national sporting organisation which manages tournaments and administration services such as memberships. Server-side processing is all in .lc scripts and .livecodescript libraries, (now) using the oxt-beyond-server engine. I needed a way to grant someone limited read-only access to our database, without full privileges. The client-side app using remote.lc and the private server-side livecodescript were trivially easy to write, test on my localhost Mac, and install on the production server. It all works beautifully and so simply. I didn't test the authentication features as I didn't need them for this particularly application.<br>\n<br>\nThe hiccups?<br>\n<br>\n1. Seth's ReadMe didn't (doesn't?) explicitly document how to deploy to an existing server. I followed my nose to create a subsite for a suitably modified remote.lc. It would have worked first time if I hadn't afoul of something I should have remembered:<br>\n   depending on the server configuration, the engine may have to be given a suffix .cgi (and reside in the cgi-bin directory)<br>\nI knew this was true for a Mac, but it also holds eg on the Dreamhost linux shared servers.<br>\n<br>\n2. I have two sites on Dreamhost. For some yet to be explained reason, I can't get the backend to respond on one of them. That site is protected from DDOS attacks by Cloudflare - that may be the reason, though I don't understand why that would be the case.<br>\n<br>\n3. Creating a standalone from the client-side stack I note that the standalone builder does not yet know about the required inclusions: SSL, Remote Client Library, JSON Codec Library, and the LIB URL and curlxt items.<br>\n<br>\nWhile on inclusions:  There is an inclusion for Segmented Controls - what's this for? I have a Segmented Control widget in my app, it works in the standalone without the inclusion.",
+   "id": 27987,
+   "notices": [],
+   "subject": "Re: Next up in experimental: Private Back ends",
+   "time": "2026-12-28T01:01:14+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks neville, glad it's working for you! The Standalone Builder will find Remote Client and everything it needs on its own in the next Experimental build, and the guide now covers existing sites and the .cgi thing. You don't need curlxt for this. You only need to tick Segmented Control if a script creates one, a widget already on a card goes in by itself. As for the other site, Cloudflare might be blocking the calls before they reach your server. What do you get back from it?",
+   "id": 27999,
+   "notices": [],
+   "subject": "Re: Next up in experimental: Private Back ends",
+   "time": "2026-12-28T21:11:44+00:00"
   }
  ],
  "title": "Next up in experimental: Private Back ends"
