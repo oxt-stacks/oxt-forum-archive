@@ -121,6 +121,66 @@
    "notices": [],
    "subject": "Re: home.livecodescript",
    "time": "2026-12-29T16:02:18+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "PR Submitted:<br>\n<a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/864\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/O ... d/pull/864</a><br>\n<br>\nIncidentally, the extra initialization of tools is what was causing the issue that brought me to look at home.  The reason that my initial edit caused a crash is that code tried to get settings for \"community plus\" since it was listed as the upgrade to \"community\".  That doesn't make sense, so I changed the upgrade to just say \"community\".<br>\n<br>\nI have several plugins that load at startup.  All of the work to hide the IDE and show it at once is probably misplaced.  Now you will end up seeing all of your plugins and then the menu will show up.",
+   "id": 28031,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-29T23:54:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "Here a video of how launch happens (without the change - Tools does not show on the updated version)\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12578\" rel=\"nofollow ugc noopener\">ScreenRecording.m4v</a></dt>\n\t\t\t\t\t\t<dd>(716.57 KiB) Downloaded 2 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>\nI have icons hidden, so it is just the text.",
+   "id": 28032,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-30T00:04:37+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "@bwmilby Thanks for all the work on this one! I pulled 864 into a new PR so I could add a few fixes on top, with all of your commits kept under your name:<br>\n<a href=\"https://github.com/SethMorrowSoftware/OpenXTalk-Beyond/pull/865\" class=\"postlink\" rel=\"nofollow ugc noopener\">https://github.com/SethMorrowSoftware/O ... d/pull/865</a><br>\n<br>\nTools not showing on your updated version turned out to be that extra initialization. It looked like a duplicate, but it was also the step that shows the palette, so with it gone Tools never came up for anybody. I put it back with a check, so now Tools shows on every start, and if a plugin like Devolution hides or closes it, it stays that way.<br>\n<br>\nI also moved the startup plugins so they load after the menu bar comes up, so you shouldn't see all your plugins first and then the menu anymore.<br>\n<br>\nA couple of smaller things in there: Dictionary favorites and notes carry over to the new folder, the forum button in the menu bar stays green, and I updated a test that was still looking for \"Community Plus\". Your \"Community\" edit is in just as you made it.<br>\n<br>\nI added tests that start the real IDE a few different ways, so we'll know if any of this breaks again. The patch order problem you hit is fixed in main too. Once the checks pass on 865 it goes into main, your commits included, so there's nothing you need to close or redo.<br>\n<br>\nA separate PR for the prefs sounds good to me, and I like having all the checks in one handler right below the reset code.<br>\n<br>\nIf you get a chance, try it with your plugins once it's in. You've got a better startup setup for testing this than I do!",
+   "id": 28037,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-30T02:18:29+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I actually already tested it.  I pulled the PR and launched it.  Things look much better and it \"feels\" like a faster startup.  I went back and observed the issue with my branch and the tools.  I think the issue is really the whole blend level stuff that was added in Lite.  That is what made the second call be required.  LC11 doesn't do any of that and just shows the tools the first time in that handler (no check for whether still launching).  I wasn't around when it was added, so not really sure why it was done this way.",
+   "id": 28038,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-30T02:39:27+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "bwmilby",
+   "author_id": 2134,
+   "html": "I just tested the release branch nightly.  Fixes are in and working properly.  Extra code removed from the plugin and tools stays hidden on launch (latest release version of Devolution works as expected).<br>\n<br>\nI just realized why this happened.  In the upstream versions of the IDE (9.6.3 &amp; current commercial), tools are fully initialized before plugins are loaded.  As such, hiding tools performed by the plugin works as intended.  In Lite (DPE?), the decision was made to double \"hide\" everything during the tools initialization using the blend level.  Then at the end of startup, it was \"initialized\" again which effectively reversed the \"hide\" (blend level) that was done the first time.  That is the behavior that you had to code around to make the plugin work the same as before while still showing tools.  I don't particularly care for that coding pattern.  Init should be one time and unhide should just be unhide.<br>\n<br>\nIs anyone still here that can answer the \"why\" for the double hide of IDE interface elements?  I'm wondering if it was to mask engine bugs that have since been solved (or possibly are ones that still need to be solved correctly).  My guess is that it was to fix something on the Linux build since my perception is that most of the thorny single OS UI issues exist there.<br>\n<br>\nIn any case, thanks for fixing my PR submission and getting it into the build.  Once the latest experimental finishes building I'll get it downloaded for a launch test on both of my systems.",
+   "id": 28047,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-30T13:07:54+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<em class=\"mention\">@bwmilby</em> Thanks for testing it, and glad Devolution is behaving again!<br>\n<br>\nI dug into the \"why\" a bit. From the history, it doesn't look like it was covering for an engine bug, on Linux or anywhere else. Lite 0.98 made the windows see-through at startup so the theme could be applied before anyone saw them (the comment in the code says \"don't show it yet\"). Then Lite 1.05 also hid Tools and added the second call, so that all the windows would show up at the same time. If anyone who was around back then remembers more to it, please chime in.<br>\n<br>\nThe theme reason has been gone since around Lite 1.14, so what's left is mostly cosmetic. I agree with you on the pattern: init should happen once, and unhide should just unhide. When we tried it with a single init and no hiding on Linux, Tools came up fine, just a little earlier, while the splash is still up. It's on the list to simplify, once it's been checked on Windows, Mac and the web IDE too.<br>\n<br>\nThanks again for the PR, and let me know how the experimental does on both of your systems!",
+   "id": 28048,
+   "notices": [],
+   "subject": "Re: home.livecodescript",
+   "time": "2026-12-30T14:42:45+00:00"
   }
  ],
  "title": "home.livecodescript"
