@@ -41,6 +41,116 @@
    "notices": [],
    "subject": "Re: State of the Onion",
    "time": "2026-12-30T21:12:20+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=28064#p28064\" rel=\"nofollow ugc noopener\"><i></i></a></cite>\nAs nursing my Mum (all a bit more full-on and EOL than I had anticipated), I'll try SHEBA on Experimental tomorrow, and the Devawriter.\n</div></blockquote>\n\nI'm really sorry to hear that. The testing can wait as long as it needs to, and it's much appreciated whenever you get to it.<br>\n\n<blockquote><div><cite><a href=\"https://openxtalk.org/forum/memberlist.php?mode=viewprofile&amp;u=53\" rel=\"nofollow ugc noopener\">richmond62</a> wrote: <a href=\"https://openxtalk.org/forum/viewtopic.php?p=28064#p28064\" rel=\"nofollow ugc noopener\"><i></i></a></cite>\nAt the moment I am chewing over with myself whether to implement that text direction with xTalk's text direction thing, or in a funny way of my own\n</div></blockquote>\n\nYour question was a good one: I tried it all out in Experimental 3, and it turned up three bugs on our side.<br>\n<br>\nSetting the textDirection to \"rtl\" does nothing visible by itself, because Unicode treats all Ethiopic letters as left-to-right. What does work is a pair of invisible override characters: U+202E before each line and U+202C after it, with the textAlign set to \"right\". The text stays in the order you typed it, so searching and line wrapping still work.<br>\n<br>\nThis is how that comes out in Experimental 3:<br>\n\n<ul>\n<li><strong class=\"text-strong\">In a field:</strong> right on Linux. On Windows the letters inside each word come out in the wrong order.</li>\n<li><strong class=\"text-strong\">PDF:</strong> wrong everywhere. Our export ignores the override characters.</li>\n<li><strong class=\"text-strong\">RTF:</strong> LibreOffice shows the direction correctly, but in its own font and size, because our export leaves those out for Ethiopic. The text engine that WordPad uses ignores the override characters.</li>\n</ul>\n\nI have fixes for all three of our bugs going through testing now, and they should be in the next Experimental. The font and size fix also helps Hebrew, Arabic, Thai and Hindi.<br>\n<br>\nSo I'd go with the override characters. If you need a PDF before then, your own way works today: make a copy with the letters reversed, just for the export. Break the text into lines before you reverse it, or the end of it lands on the top line.<br>\n<br>\nIf your early Ethiopic uses the Old South Arabian letters (U+10A60 onwards), you don't need any of this in a field. Unicode has those down as right-to-left already.<br>\n<br>\nThe attached stack shows the three ways side by side, and saves them as PDF and RTF so you can see what your own programs make of them.<br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12588\" class=\"postimage\" alt=\"Ethiopic Right to Left screenshot.png\"></dt>\n\t\t\t\t\t\t<dd>Ethiopic Right to Left screenshot.png (86.82 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12587\" rel=\"nofollow ugc noopener\">Ethiopic Right to Left.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(6.98 KiB) Downloaded 3 times</dd>\n\t\t</dl>\n\t\t\n\t\t\t</div>",
+   "id": 28069,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T00:15:15+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "Oddly enough, installing the Ethiopic font I use in <strong class=\"text-strong\">home/.library/share/fonts</strong> does NOT make the font show up in Beyond.<br>\n<br>\nNow I'll try this:<strong class=\"text-strong\"> /usr/local/share/fonts</strong><br>\n<br>\nand <strong class=\"text-strong\">fc-cache -fv</strong>.<br>\n<br>\nThat's queer: still no joy.",
+   "id": 28072,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T10:28:16+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "So: bloody-minded to the end, I decided to dig my own hole:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12590\" class=\"postimage\" alt=\"try1.jpg\"></dt>\n\t\t\t\t\t\t<dd>try1.jpg (67.05 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\n<strong class=\"text-strong\"><span>textAlign</span></strong> set to <strong class=\"text-strong\"><span>right</span></strong> . . .<br>\n<br>\nImage-as-button script:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12591\" class=\"postimage\" alt=\"try1_script.jpg\"></dt>\n\t\t\t\t\t\t<dd>try1_script.jpg (82.09 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nInitially seems OK, but as soon as the field width is reached everything goes pear-shaped.",
+   "id": 28075,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T11:14:56+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Next trick:</span></strong><br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>on openCard\n   set the textAlign of fld \"fOUTPUT\" to right\n   set the textDirection of fld \"fOUTPUT\" to rtl\nend openCard</code></pre></div>\n\nWhich makes NO difference at all.",
+   "id": 28076,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T11:22:28+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12592\" class=\"postimage\" alt=\"charming.png\"></dt>\n\t\t\t\t\t\t<dd>charming.png (229.31 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n- <br>\nWell the field on the right certainly does 'it', but users should NOT have to enter text in the wrong direction (digitising from original manuscripts would be a big pain-in-the-bum).",
+   "id": 28077,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T11:28:58+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>HOWEVER</span></strong>, amongst other things, the third field 'swallows' text:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12593\" class=\"postimage\" alt=\"nonWrap.png\"></dt>\n\t\t\t\t\t\t<dd>nonWrap.png (40.01 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nwhich is also problematic.<br>\n<br>\nObviously text wrapping in the IDE is 'off' at the moment.",
+   "id": 28078,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T11:32:53+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "Thanks Richmond, the pictures helped a lot. Most of this is Beyond's fault, not yours!<br>\n<br>\n<strong class=\"text-strong\">Font not showing up:</strong> on Linux, Beyond only reads the font list when it starts. Restart it and your font should be there. I've got a fix in testing so you won't have to.<br>\n<br>\n<strong class=\"text-strong\">Going pear-shaped / swallowing text:</strong> with no spaces, Beyond sees your whole text as one giant word, and right-aligned text wider than the field slides out of sight. That's our bug, and the fix is in testing too.<br>\n<br>\n<strong class=\"text-strong\">Typing backwards:</strong> agreed, nobody should have to. This lets you click the letters in normal reading order, and it works in the 0.2.10 you have now. In the card script:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>command addLetter pNumber\n   put numToCodepoint(pNumber) after fld \"fOUTPUT\"\n   if codepoint 1 of the last line of fld \"fOUTPUT\" is not numToCodepoint(0x202E) then\n      put numToCodepoint(0x202E) before the last line of fld \"fOUTPUT\"\n   end if\n   if the formattedWidth of fld \"fOUTPUT\" &gt; the width of fld \"fOUTPUT\" then\n      put return &amp; numToCodepoint(0x202E) before the last char of fld \"fOUTPUT\"\n   end if\nend addLetter\n</code></pre></div>\n\nIn each letter image, swap your \"put numToCodePoint...\" line for:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>addLetter XXX\n</code></pre></div>\n\nAnd once, in the message box:<br>\n\n<div class=\"codebox\"><p>Code: <a>Select all</a></p><pre><code>set the textAlign of fld \"fOUTPUT\" to \"right\"; set the dontWrap of fld \"fOUTPUT\" to true\n</code></pre></div>\n\nIt starts at the right edge and carries on underneath when a line is full (see picture). You can drop the textDirection line, it does nothing for Ethiopic.<br>\n<br>\nLet me know how Gondor gets on!",
+   "id": 28080,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T17:31:36+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "\"(see picture)\" . . . um.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 28082,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T18:20:32+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "SethMorrow",
+   "author_id": 52,
+   "html": "<img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_redface.gif\" width=\"15\" height=\"17\" alt=\":oops:\" title=\"Embarrassed\"> <br>\n\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12594\" class=\"postimage\" alt=\"typing-in-reading-order-0.2.10.png\"></dt>\n\t\t\t\t\t\t<dd>typing-in-reading-order-0.2.10.png (33.32 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 28083,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T18:24:33+00:00"
+  },
+  {
+   "attachments": "",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12595\" class=\"postimage\" alt=\"FnR.png\"></dt>\n\t\t\t\t\t\t<dd>FnR.png (22.42 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nGetting some text into the <strong class=\"text-strong\">FIND</strong> box on Debian XFCE is a right pox.<br>\n<br>\nAnd similarly with <strong class=\"text-strong\">Replace with</strong>.<br>\n<br>\nThen:<br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12596\" class=\"postimage\" alt=\"laughingMySocksOff.png\"></dt>\n\t\t\t\t\t\t<dd>laughingMySocksOff.png (138.69 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>",
+   "id": 28086,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T20:50:41+00:00"
+  },
+  {
+   "attachments": "<dl class=\"attachbox\">\n\t\t\t\t\t<dt>\n\t\t\t\t\t\tAttachments\n\t\t\t\t\t</dt>\n\t\t\t\t\t\t\t\t\t\t\t<dd>\n\t\t\t\n\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt><span class=\"imageset icon_topic_attach\"></span> <a class=\"postlink\" href=\"https://openxtalk.org/forum/download/file.php?id=12598\" rel=\"nofollow ugc noopener\">Gondor 2.oxtstack</a></dt>\n\t\t\t\t\t\t<dd>(50.54 KiB) Not downloaded yet</dd>\n\t\t</dl>\n\t\t\n\t\t\t</dd>\n\t\t\t\t\t\t\t\t\t</dl>",
+   "author": "richmond62",
+   "author_id": 53,
+   "html": "<strong class=\"text-strong\"><span>Lovely:</span></strong><br>\n-\n<div class=\"inline-attachment\">\n\t\t\t\n\t\t\n\t\t\t\t<dl class=\"file\">\n\t\t\t<dt class=\"attach-image\"><img src=\"https://openxtalk.org/forum/download/file.php?id=12597\" class=\"postimage\" alt=\"rockyOrWhat.png\"></dt>\n\t\t\t\t\t\t<dd>rockyOrWhat.png (71.29 KiB)</dd>\n\t\t</dl>\n\t\t\n\t\t\n\t\t\t</div>\n-<br>\nHOWEVER, I don't know why that should be necessary.<br>\n<br>\nThank you so much.  <img class=\"smilies\" src=\"https://openxtalk.org/forum/images/smilies/icon_cool.gif\" width=\"15\" height=\"17\" alt=\"8-)\" title=\"Cool\">",
+   "id": 28087,
+   "notices": [],
+   "subject": "Re: State of the Onion",
+   "time": "2026-12-31T21:00:02+00:00"
   }
  ],
  "title": "State of the Onion"
